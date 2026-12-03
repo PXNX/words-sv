@@ -80,6 +80,7 @@
       if (recorded !== target) {
         recorded = target;
         logAnswer(language, 'anagram', `ANAGRAM:${target}`, true);
+        void settings.recordStreak('anagram_completed');
       }
       return;
     }
