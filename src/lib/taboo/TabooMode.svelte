@@ -2,6 +2,7 @@
   import { tick, untrack } from 'svelte';
   import { num } from '#lib/format/num.svelte.js';
   import { haptic } from '#lib/feedback/haptics.js';
+import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
   import { playErrorSound, playSuccessSound } from '#lib/feedback/sounds.js';
   import { m } from '#lib/paraglide/messages.js';
   import { settings } from '#lib/state/settings.svelte.js';
@@ -121,7 +122,8 @@
       </div>
 
       {#if rating}
-        <div class="taboo-result" role="status" aria-live="polite">
+        <div class="taboo-result relative overflow-visible" role="status" aria-live="polite">
+          <ConfettiBurst active={rating.verdict === 'pass'} />
           <p class="taboo-verdict" class:taboo-pass={rating.verdict === 'pass'} class:taboo-close={rating.verdict === 'close'} class:taboo-fail={rating.verdict === 'fail'}>{verdictText}</p>
           {#if rating.forbidden.length > 0}
             <p class="taboo-note taboo-note-error">{m.taboo_forbidden_used({ words: rating.forbidden.join(', ') }, locale)}</p>
