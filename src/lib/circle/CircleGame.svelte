@@ -2,6 +2,7 @@
   import { logAnswer } from '#lib/progress/eventLog.js';
   import { num } from '#lib/format/num.svelte.js';
   import { haptic } from '#lib/feedback/haptics.js';
+import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
   import { unlockCosmetic } from '#lib/profile/cosmetics.svelte.js';
   import { m } from '#lib/paraglide/messages.js';
   import { settings } from '#lib/state/settings.svelte.js';
@@ -608,6 +609,7 @@
 <div class={selectionAreaClasses()} aria-live="polite">
   {#if celebration}
     <div class="relative z-[56] flex items-center justify-center w-full h-full gap-[.6rem] m-0 text-success animate-[completion-in_.24s_cubic-bezier(.23,1,.32,1)_both] motion-reduce:animate-none">
+      <ConfettiBurst active={celebration} />
       <span class="block w-[2.4rem] h-[3rem] flex-none [&_.story-character]:w-full [&_.story-character]:h-full" aria-hidden="true"><StoryCharacter id="lilith" mood="happy" /></span>
       <span class="grid gap-[.08rem] justify-items-start text-left">
         <strong class="text-success font-['DM_Serif_Display'] text-[1.05rem] font-normal tracking-[-.02em] leading-none">{labels.allDone}</strong>
