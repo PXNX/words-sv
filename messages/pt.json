@@ -417,5 +417,6 @@
   "anagram_win": "Desvendado!",
   "anagram_next": "Próxima palavra",
   "anagram_lilith_win": "Ronrom! Tu desvendaste!",
-  "home_anagram": "Organiza as letras para soletrar a palavra."
+  "home_anagram": "Organiza as letras para soletrar a palavra.",
+  "anagram_skip": "Saltar"
 }

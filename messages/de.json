@@ -1275,5 +1275,6 @@
   "anagram_win": "Entwirrt!",
   "anagram_next": "Nächstes Wort",
   "anagram_lilith_win": "Schnurr! Du hast es entwirrt!",
-  "home_anagram": "Bring die Buchstaben in die richtige Reihenfolge."
+  "home_anagram": "Bring die Buchstaben in die richtige Reihenfolge.",
+  "anagram_skip": "Überspringen"
 }
