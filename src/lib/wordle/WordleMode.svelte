@@ -8,6 +8,7 @@
   import WordleKeyboard from './WordleKeyboard.svelte';
   import { m } from '#lib/paraglide/messages.js';
   import { haptic } from '#lib/feedback/haptics.js';
+import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
   import { settings } from '#lib/state/settings.svelte.js';
   import { wordDefinitions, wordMetadata } from '#lib/data/vocabulary.js';
   import { wiktionaryUrl } from '#lib/vocab/wiktionary.js';
@@ -306,7 +307,8 @@ target = candidates.length > 0 ? (candidates[Math.floor(Math.random() * candidat
       <p class="min-h-[1rem] m-0 text-accent text-[.875rem] font-extrabold text-center" role="status" aria-live="polite">{notice}</p>
       <p class="sr-only" aria-live="polite">{announcement}</p>
       {#if answer}
-        <div class="wordle-result note-play grid justify-items-center gap-[.2rem] max-w-[min(100%,28rem)] p-[.6rem_.85rem] text-center" style:--reveal-delay={revealDelay}>
+        <div class="wordle-result note-play relative overflow-visible grid justify-items-center gap-[.2rem] max-w-[min(100%,28rem)] p-[.6rem_.85rem] text-center" style:--reveal-delay={revealDelay}>
+          <ConfettiBurst active={won} />
           <p class="m-0 text-[.875rem] font-extrabold" class:text-success={won} class:text-accent={!won}>{won ? `${labels.win} ${solvedLabel}` : revealLabel}</p>
           <p class="m-0 text-base-content font-['DM_Serif_Display'] text-[1.35rem] leading-tight" lang={language}>{#if answer.article}<span class="text-base-content/60 text-[1rem]">{answer.article}</span>{' '}{/if}{answer.spelling}</p>
           <p class="m-0 text-base-content/75 text-[.84rem] font-bold leading-[1.35]">{answer.definition ?? noDefinitionLabel}<a class="ms-1 font-extrabold text-accent underline underline-offset-2" href={answer.href} target="_blank" rel="noreferrer">Wiktionary</a></p>
