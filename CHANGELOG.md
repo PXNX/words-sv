@@ -11,6 +11,21 @@ names, scopes and summaries are never translated.
 
 ## Unreleased
 
+## v2.6.0 - 2026-12-03
+
+A new Anagram game and more joyful win celebrations.
+
+### New
+#### anagram
+- Add Anagram: unscramble the letters of a word, with a definition hint, keyboard input, skip and a streak that counts toward the day
+
+### Improved
+#### wordle
+- Bounce the winning row and burst confetti when a word is solved
+
+#### games
+- Burst confetti on Hangman, Circle and Taboo wins
+
 ## v2.5.0 - 2026-11-23
 
 A steadier Scribble lobby, more forgiving word order, a Telegram login you can try without a bot, and a grouped version history.
