@@ -3,6 +3,7 @@
   import { logAnswer } from '#lib/progress/eventLog.js';
   import { untrack } from 'svelte';
   import { haptic } from '#lib/feedback/haptics.js';
+import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
   import { playErrorSound, playSuccessSound } from '#lib/feedback/sounds.js';
   import { recordHangmanResult, unlockCosmetic } from '#lib/profile/cosmetics.svelte.js';
   import { reportGroupScore } from '#lib/games/groupGame.svelte.js';
@@ -196,7 +197,8 @@
       <p class="min-h-[1rem] m-0 text-[.875rem] font-extrabold text-center" class:text-success={!finished && notice?.tone === 'hit'} class:text-error={!finished && notice?.tone === 'miss'} class:text-base-content={!finished && notice?.tone === 'info'} aria-live="polite">{finished ? '' : notice?.text ?? ''}</p>
 
       {#if finished}
-        <div class="hm-reveal grid justify-items-center gap-[.4rem] text-center" role="status">
+        <div class="hm-reveal relative overflow-visible grid justify-items-center gap-[.4rem] text-center" role="status">
+          <ConfettiBurst active={won} />
           <p class={won ? 'm-0 text-success text-[.9rem] font-extrabold' : 'm-0 text-error text-[.9rem] font-extrabold'}>{resultText}</p>
           <p class="m-0 text-base-content font-['DM_Serif_Display'] text-[1.35rem] leading-tight">{revealSpelling}</p>
           {#if revealDefinition}<p class="m-0 max-w-[22rem] text-base-content/70 text-[.875rem] font-bold leading-[1.4]">{revealDefinition}</p>{/if}
