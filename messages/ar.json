@@ -892,5 +892,18 @@
   "alltag_price": "كيف تقول هذا السعر؟",
   "alltag_continue": "متابعة",
   "offline_pill": "دون اتصال – واصل التعلّم، كل شيء محفوظ",
-  "offline_needs_network": "يحتاج هذا إلى اتصال بالإنترنت."
+  "offline_needs_network": "يحتاج هذا إلى اتصال بالإنترنت.",
+  "mode_anagram": "الترتيب",
+  "anagram_empty": "لا توجد كلمات للترتيب في هذا المستوى بعد.",
+  "anagram_hint": "رتّب الحروف لتكوّن الكلمة.",
+  "anagram_build": "كلمتك",
+  "anagram_answer": "الإجابة",
+  "anagram_letters": "الحروف",
+  "anagram_pool": "الحروف المتاحة",
+  "anagram_full": "تم وضع كل الحروف",
+  "anagram_clear": "مسح",
+  "anagram_win": "أحسنت!",
+  "anagram_next": "الكلمة التالية",
+  "anagram_lilith_win": "خرخرة! رتّبتها!",
+  "home_anagram": "رتّب الحروف لتهجئة الكلمة."
 }

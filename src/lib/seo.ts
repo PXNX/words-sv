@@ -50,6 +50,12 @@ export const pages: Record<string, PageMeta> = {
     kicker: 'Wortspiel',
     icon: 'extension-rounded'
   },
+  '/anagram': {
+    title: 'Anagramm',
+    description: 'Bringe die Buchstaben durcheinander gewürfelter Wörter in die richtige Reihenfolge.',
+    kicker: 'Wortspiel',
+    icon: 'shuffle-rounded'
+  },
   '/scribble': {
     title: 'Scribble',
     description: 'Zeichne Wörter und errate Zeichnungen – allein, zu zweit oder in deiner Telegram-Gruppe.',

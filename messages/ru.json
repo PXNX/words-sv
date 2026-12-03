@@ -351,5 +351,18 @@
   "achievement_grammar_200": "200 заданий по грамматике",
   "achievement_mastered_200": "200 слов освоено",
   "achievement_streak_30": "30 дней подряд",
-  "cosmetic_hint_language": "Потренируй {count} слов на языке: {language}."
+  "cosmetic_hint_language": "Потренируй {count} слов на языке: {language}.",
+  "mode_anagram": "Анаграмма",
+  "anagram_empty": "Для этого уровня пока нет слов для анаграммы.",
+  "anagram_hint": "Расставь буквы в правильном порядке, чтобы получилось слово.",
+  "anagram_build": "Твоё слово",
+  "anagram_answer": "Ответ",
+  "anagram_letters": "Буквы",
+  "anagram_pool": "Доступные буквы",
+  "anagram_full": "Все буквы расставлены",
+  "anagram_clear": "Очистить",
+  "anagram_win": "Разгадано!",
+  "anagram_next": "Следующее слово",
+  "anagram_lilith_win": "Мур! Ты разгадал(а)!",
+  "home_anagram": "Расставь буквы, чтобы получилось слово."
 }

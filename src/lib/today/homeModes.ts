@@ -8,7 +8,7 @@ export type Channel = (typeof CHANNELS)[number];
 export type HomeGroup = 'games' | 'stories' | 'writing' | 'vocabulary' | 'grammar';
 
 export type HomeModeId =
-  | 'circle' | 'definitions' | 'wordle' | 'hangman' | 'taboo' | 'scribble'
+  | 'circle' | 'definitions' | 'wordle' | 'hangman' | 'anagram' | 'taboo' | 'scribble'
   | 'stories' | 'reading' | 'listen' | 'conversation'
   | 'sentence' | 'fullText'
   | 'vocab' | 'pronunciation' | 'script' | 'alltag' | 'dictionary' | 'falseFriends'
@@ -31,6 +31,7 @@ export const HOME_MODES: readonly HomeMode[] = [
   { id: 'definitions', href: '/circle/definitions', group: 'games', channels: ['play', 'read', 'words'], streak: 'definitions' },
   { id: 'wordle', href: '/wordle', group: 'games', channels: ['play', 'write'], streak: 'wordle' },
   { id: 'hangman', href: '/hangman', group: 'games', channels: ['play', 'words'], streak: 'hangman' },
+  { id: 'anagram', href: '/anagram', group: 'games', channels: ['play', 'words'], streak: null },
   { id: 'taboo', href: '/taboo', group: 'games', channels: ['play', 'write', 'speak'], streak: 'taboo' },
   { id: 'scribble', href: '/scribble', group: 'games', channels: ['play', 'words'], streak: null, languages: ['de', 'en'] },
   { id: 'stories', href: '/stories', group: 'stories', channels: ['read', 'hear'], streak: 'story' },
@@ -80,12 +81,12 @@ export type MixEntry = { step: MixStep; mode: HomeMode; done: boolean };
 const MIX_CANDIDATES: Record<MixStep, readonly HomeModeId[]> = {
   hear: ['listen', 'pronunciation', 'stories'],
   see: ['vocab', 'reading', 'definitions', 'alltag'],
-  do: ['grammarOrder', 'sentence', 'circle', 'wordle', 'grammarForms', 'hangman']
+  do: ['grammarOrder', 'sentence', 'circle', 'wordle', 'grammarForms', 'hangman', 'anagram']
 };
 const STYLE_FIRST: Record<LearningStyle, MixStep> = { mixed: 'see', hear: 'hear', see: 'see', write: 'do', do: 'do' };
 const STYLE_DO: Partial<Record<LearningStyle, readonly HomeModeId[]>> = {
-  write: ['sentence', 'grammarForms', 'grammarOrder', 'wordle', 'circle', 'hangman'],
-  do: ['grammarOrder', 'circle', 'wordle', 'hangman', 'sentence', 'grammarForms']
+  write: ['sentence', 'grammarForms', 'grammarOrder', 'wordle', 'circle', 'hangman', 'anagram'],
+  do: ['grammarOrder', 'circle', 'wordle', 'hangman', 'anagram', 'sentence', 'grammarForms']
 };
 
 /** A stable number per calendar day, so the mix changes daily but not on every visit. */
