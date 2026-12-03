@@ -892,5 +892,18 @@
   "alltag_price": "این قیمت را چطور می‌گویند؟",
   "alltag_continue": "ادامه",
   "offline_pill": "آفلاین – به یادگیری ادامه بده، همه‌چیز ذخیره می‌شود",
-  "offline_needs_network": "این کار به اتصال اینترنت نیاز دارد."
+  "offline_needs_network": "این کار به اتصال اینترنت نیاز دارد.",
+  "mode_anagram": "هم‌ریختگی",
+  "anagram_empty": "هنوز برای این سطح واژه‌ای برای هم‌ریختگی نیست.",
+  "anagram_hint": "حرف‌ها را مرتب کن تا واژه ساخته شود.",
+  "anagram_build": "واژهٔ تو",
+  "anagram_answer": "پاسخ",
+  "anagram_letters": "حرف‌ها",
+  "anagram_pool": "حرف‌های در دسترس",
+  "anagram_full": "همهٔ حرف‌ها گذاشته شدند",
+  "anagram_clear": "پاک کردن",
+  "anagram_win": "درست شد!",
+  "anagram_next": "واژهٔ بعدی",
+  "anagram_lilith_win": "خورخور! درستش کردی!",
+  "home_anagram": "حرف‌ها را مرتب کن تا واژه را بسازی."
 }

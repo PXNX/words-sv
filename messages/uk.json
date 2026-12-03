@@ -403,5 +403,18 @@
   "wordle_no_definition": "Для цього слова ще немає визначення.",
   "group_game_best": "Новий рекорд групи: {score}!",
   "group_game_score": "{score} балів у цьому раунді",
-  "group_game_hint": "Твій найкращий раунд враховується в таблиці групи в Telegram."
+  "group_game_hint": "Твій найкращий раунд враховується в таблиці групи в Telegram.",
+  "mode_anagram": "Анаграма",
+  "anagram_empty": "Для цього рівня ще немає слів для анаграми.",
+  "anagram_hint": "Розстав літери в правильному порядку, щоб утворилось слово.",
+  "anagram_build": "Твоє слово",
+  "anagram_answer": "Відповідь",
+  "anagram_letters": "Літери",
+  "anagram_pool": "Доступні літери",
+  "anagram_full": "Усі літери розставлено",
+  "anagram_clear": "Очистити",
+  "anagram_win": "Розгадано!",
+  "anagram_next": "Наступне слово",
+  "anagram_lilith_win": "Мур! Ти розгадав(ла)!",
+  "home_anagram": "Розстав літери, щоб утворилось слово."
 }
