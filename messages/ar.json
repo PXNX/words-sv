@@ -905,5 +905,6 @@
   "anagram_win": "أحسنت!",
   "anagram_next": "الكلمة التالية",
   "anagram_lilith_win": "خرخرة! رتّبتها!",
-  "home_anagram": "رتّب الحروف لتهجئة الكلمة."
+  "home_anagram": "رتّب الحروف لتهجئة الكلمة.",
+  "anagram_skip": "تخطي"
 }

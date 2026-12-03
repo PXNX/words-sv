@@ -99,6 +99,13 @@
     haptic('tap');
   }
 
+  function skip() {
+    if (won || !target) return;
+    recordMissedWord(language, target);
+    haptic('tap');
+    start();
+  }
+
   function onKeydown(event: KeyboardEvent) {
     if (event.ctrlKey || event.metaKey || event.altKey) return;
     const element = event.target as HTMLElement | null;
@@ -179,7 +186,10 @@
       </div>
 
       {#if !won}
-        <button type="button" class="btn-play btn-play-soft" onclick={clearAnswer} disabled={answer.length === 0}>{m.anagram_clear({}, { locale })}</button>
+        <div class="flex flex-wrap justify-center gap-[.5rem]">
+          <button type="button" class="btn-play btn-play-soft" onclick={clearAnswer} disabled={answer.length === 0}>{m.anagram_clear({}, { locale })}</button>
+          <button type="button" class="btn-play btn-play-soft" onclick={skip}>{m.anagram_skip({}, { locale })}</button>
+        </div>
       {/if}
 
       {#if won}

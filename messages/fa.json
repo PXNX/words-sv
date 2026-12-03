@@ -905,5 +905,6 @@
   "anagram_win": "درست شد!",
   "anagram_next": "واژهٔ بعدی",
   "anagram_lilith_win": "خورخور! درستش کردی!",
-  "home_anagram": "حرف‌ها را مرتب کن تا واژه را بسازی."
+  "home_anagram": "حرف‌ها را مرتب کن تا واژه را بسازی.",
+  "anagram_skip": "رد شدن"
 }

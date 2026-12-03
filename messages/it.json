@@ -67,5 +67,6 @@
   "anagram_win": "Risolto!",
   "anagram_next": "Parola successiva",
   "anagram_lilith_win": "Frrr! L’hai risolto!",
-  "home_anagram": "Riordina le lettere per comporre la parola."
+  "home_anagram": "Riordina le lettere per comporre la parola.",
+  "anagram_skip": "Salta"
 }

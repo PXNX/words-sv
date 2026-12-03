@@ -1275,5 +1275,6 @@
   "anagram_win": "Unscrambled!",
   "anagram_next": "Next word",
   "anagram_lilith_win": "Purr! You unscrambled it!",
-  "home_anagram": "Unscramble the letters to spell the word."
+  "home_anagram": "Unscramble the letters to spell the word.",
+  "anagram_skip": "Skip"
 }
