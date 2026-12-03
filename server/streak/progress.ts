@@ -16,6 +16,7 @@ const events = new Set([
 	'listen_completed',
 	'pronunciation_practised',
 	'hangman_completed',
+	'anagram_completed',
 	'taboo_completed',
 	'alltag_correct',
 	'sentence_completed',
@@ -23,7 +24,7 @@ const events = new Set([
 ]);
 const validDeviceId = (value: unknown): value is string => typeof value === 'string' && /^[a-zA-Z0-9_-]{16,64}$/.test(value);
 
-const COLUMNS = ['device_id', 'timezone', 'locale', 'day_key', 'vocab_correct', 'circle_completed', 'definitions_completed', 'wordle_completed', 'reading_completed', 'story_completed', 'grammar_correct', 'listen_completed', 'pronunciation_attempts', 'hangman_completed', 'taboo_completed', 'alltag_correct', 'sentence_completed', 'pro_shield_week', 'native_digits', 'current_qualified', 'last_qualified_day', 'streak_count', 'best_streak', 'vocabulary_goal', 'freezes', 'qualified_days', 'reward_collected', 'embers'];
+const COLUMNS = ['device_id', 'timezone', 'locale', 'day_key', 'vocab_correct', 'circle_completed', 'definitions_completed', 'wordle_completed', 'reading_completed', 'story_completed', 'grammar_correct', 'listen_completed', 'pronunciation_attempts', 'hangman_completed', 'anagram_completed', 'taboo_completed', 'alltag_correct', 'sentence_completed', 'pro_shield_week', 'native_digits', 'current_qualified', 'last_qualified_day', 'streak_count', 'best_streak', 'vocabulary_goal', 'freezes', 'qualified_days', 'reward_collected', 'embers'];
 const UPSERT = `INSERT INTO wordcircle_streak_devices (${COLUMNS.join(', ')})
 	VALUES (${COLUMNS.map(() => '?').join(', ')})
 	ON CONFLICT (device_id) DO UPDATE SET ${COLUMNS.slice(1).map((column) => `${column} = EXCLUDED.${column}`).join(', ')}, last_seen_at = now()`;
@@ -33,6 +34,7 @@ const MIGRATIONS = [
 	'ALTER TABLE wordcircle_streak_devices ADD COLUMN IF NOT EXISTS reward_collected SMALLINT NOT NULL DEFAULT 0, ADD COLUMN IF NOT EXISTS embers SMALLINT NULL',
 	'ALTER TABLE wordcircle_streak_devices ADD COLUMN IF NOT EXISTS sentence_completed SMALLINT NOT NULL DEFAULT 0',
 	'ALTER TABLE wordcircle_streak_devices ADD COLUMN IF NOT EXISTS taboo_completed SMALLINT NOT NULL DEFAULT 0',
+	'ALTER TABLE wordcircle_streak_devices ADD COLUMN IF NOT EXISTS anagram_completed SMALLINT NOT NULL DEFAULT 0',
 	'ALTER TABLE wordcircle_streak_devices ADD COLUMN IF NOT EXISTS pro_shield_week CHAR(8) NULL',
 	'ALTER TABLE wordcircle_streak_devices ADD COLUMN IF NOT EXISTS native_digits SMALLINT NOT NULL DEFAULT 0'
 ];
@@ -111,6 +113,7 @@ export default async function streakProgress(req: ApiRequest, res: ApiResponse) 
 			merged.storyCompleted = merged.storyCompleted || Boolean(snapshot.storyCompleted);
 			merged.listenCompleted = merged.listenCompleted || Boolean(snapshot.listenCompleted);
 			merged.hangmanCompleted = merged.hangmanCompleted || Boolean(snapshot.hangmanCompleted);
+			merged.anagramCompleted = merged.anagramCompleted || Boolean(snapshot.anagramCompleted);
 			merged.tabooCompleted = merged.tabooCompleted || Boolean(snapshot.tabooCompleted);
 			merged.sentenceCompleted = merged.sentenceCompleted || Boolean(snapshot.sentenceCompleted);
 			// The later week wins ("2026-W46" > "2026-W45"), so a shield used offline stays used.
@@ -146,6 +149,7 @@ export default async function streakProgress(req: ApiRequest, res: ApiResponse) 
 			listen_completed: next.listenCompleted ? 1 : 0,
 			pronunciation_attempts: next.pronunciationAttempts,
 			hangman_completed: next.hangmanCompleted ? 1 : 0,
+			anagram_completed: next.anagramCompleted ? 1 : 0,
 			taboo_completed: next.tabooCompleted ? 1 : 0,
 			alltag_correct: next.alltagCorrect,
 			sentence_completed: next.sentenceCompleted ? 1 : 0,
