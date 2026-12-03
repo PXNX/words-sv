@@ -33,6 +33,7 @@ const ACTIVITY_BY_EVENT: Partial<Record<StreakEvent, ActivityKind>> = {
   definitions_completed: 'circle',
   wordle_completed: 'wordle',
   hangman_completed: 'hangman',
+  anagram_completed: 'anagram',
   taboo_completed: 'taboo',
   alltag_correct: 'alltag'
 };
@@ -326,6 +327,7 @@ class SettingsStore {
       (event === 'story_completed' && this.streak.storyCompleted) ||
       (event === 'listen_completed' && this.streak.listenCompleted) ||
       (event === 'hangman_completed' && this.streak.hangmanCompleted) ||
+      (event === 'anagram_completed' && this.streak.anagramCompleted) ||
       (event === 'taboo_completed' && this.streak.tabooCompleted) ||
       (event === 'sentence_completed' && this.streak.sentenceCompleted)
     )) return;

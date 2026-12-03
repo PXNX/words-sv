@@ -31,7 +31,7 @@ export const HOME_MODES: readonly HomeMode[] = [
   { id: 'definitions', href: '/circle/definitions', group: 'games', channels: ['play', 'read', 'words'], streak: 'definitions' },
   { id: 'wordle', href: '/wordle', group: 'games', channels: ['play', 'write'], streak: 'wordle' },
   { id: 'hangman', href: '/hangman', group: 'games', channels: ['play', 'words'], streak: 'hangman' },
-  { id: 'anagram', href: '/anagram', group: 'games', channels: ['play', 'words'], streak: null },
+  { id: 'anagram', href: '/anagram', group: 'games', channels: ['play', 'words'], streak: 'anagram' },
   { id: 'taboo', href: '/taboo', group: 'games', channels: ['play', 'write', 'speak'], streak: 'taboo' },
   { id: 'scribble', href: '/scribble', group: 'games', channels: ['play', 'words'], streak: null, languages: ['de', 'en'] },
   { id: 'stories', href: '/stories', group: 'stories', channels: ['read', 'hear'], streak: 'story' },
