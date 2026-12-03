@@ -67,5 +67,6 @@
   "anagram_win": "¡Descifrado!",
   "anagram_next": "Siguiente palabra",
   "anagram_lilith_win": "¡Prrr! ¡Lo descifraste!",
-  "home_anagram": "Ordena las letras para deletrear la palabra."
+  "home_anagram": "Ordena las letras para deletrear la palabra.",
+  "anagram_skip": "Saltar"
 }

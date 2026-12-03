@@ -67,5 +67,6 @@
   "anagram_win": "Démêlé !",
   "anagram_next": "Mot suivant",
   "anagram_lilith_win": "Ronron ! Tu l’as démêlé !",
-  "home_anagram": "Remets les lettres dans l’ordre pour épeler le mot."
+  "home_anagram": "Remets les lettres dans l’ordre pour épeler le mot.",
+  "anagram_skip": "Passer"
 }
