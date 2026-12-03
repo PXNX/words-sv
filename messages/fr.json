@@ -54,5 +54,18 @@
   "wordle_no_definition": "Aucune définition n’est encore disponible pour ce mot.",
   "group_game_best": "Nouveau record du groupe : {score} !",
   "group_game_score": "{score} points cette manche",
-  "group_game_hint": "Ta meilleure manche compte sur le classement du groupe dans Telegram."
+  "group_game_hint": "Ta meilleure manche compte sur le classement du groupe dans Telegram.",
+  "mode_anagram": "Anagramme",
+  "anagram_empty": "Aucun mot d’anagramme disponible pour ce niveau pour l’instant.",
+  "anagram_hint": "Remets les lettres dans le bon ordre pour former le mot.",
+  "anagram_build": "Ton mot",
+  "anagram_answer": "Réponse",
+  "anagram_letters": "Lettres",
+  "anagram_pool": "Réserve de lettres",
+  "anagram_full": "Toutes les lettres placées",
+  "anagram_clear": "Effacer",
+  "anagram_win": "Démêlé !",
+  "anagram_next": "Mot suivant",
+  "anagram_lilith_win": "Ronron ! Tu l’as démêlé !",
+  "home_anagram": "Remets les lettres dans l’ordre pour épeler le mot."
 }

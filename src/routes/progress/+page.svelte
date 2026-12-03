@@ -64,6 +64,7 @@
     modeDefinitions: m.mode_definitions({}, { locale: settings.interfaceLocale }),
     modeWordle: m.mode_wordle({}, { locale: settings.interfaceLocale }),
     modeHangman: m.mode_hangman({}, { locale: settings.interfaceLocale }),
+    modeAnagram: m.mode_anagram({}, { locale: settings.interfaceLocale }),
     alltag: m.mode_alltag({}, { locale: settings.interfaceLocale }),
     completed: m.completed({}, { locale: settings.interfaceLocale }),
     vocab: m.stats_vocab({}, { locale: settings.interfaceLocale }),
@@ -182,6 +183,7 @@
     circle: m.mode_crossword({}, { locale: settings.interfaceLocale }),
     wordle: m.mode_wordle({}, { locale: settings.interfaceLocale }),
     hangman: m.mode_hangman({}, { locale: settings.interfaceLocale }),
+    anagram: m.mode_anagram({}, { locale: settings.interfaceLocale }),
     taboo: m.mode_taboo({}, { locale: settings.interfaceLocale }),
     alltag: m.mode_alltag({}, { locale: settings.interfaceLocale }),
     tricky_cleared: ''

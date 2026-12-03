@@ -1262,5 +1262,18 @@
   "error_generic_title": "Diese Seite ist falsch abgebogen.",
   "error_generic_body": "Lilith konnte diese Seite nicht laden ({status}). Versuch es noch einmal oder geh zur Startseite.",
   "error_home": "Zurück zu WordCircle",
-  "error_try_again": "Noch einmal versuchen"
+  "error_try_again": "Noch einmal versuchen",
+  "mode_anagram": "Anagramm",
+  "anagram_empty": "Für dieses Level gibt es noch keine Anagramm-Wörter.",
+  "anagram_hint": "Bring die Buchstaben in die richtige Reihenfolge.",
+  "anagram_build": "Dein Wort",
+  "anagram_answer": "Antwort",
+  "anagram_letters": "Buchstaben",
+  "anagram_pool": "Buchstabenpool",
+  "anagram_full": "Alle Buchstaben gesetzt",
+  "anagram_clear": "Leeren",
+  "anagram_win": "Entwirrt!",
+  "anagram_next": "Nächstes Wort",
+  "anagram_lilith_win": "Schnurr! Du hast es entwirrt!",
+  "home_anagram": "Bring die Buchstaben in die richtige Reihenfolge."
 }

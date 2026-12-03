@@ -1262,5 +1262,18 @@
   "error_generic_title": "This page took a wrong turn.",
   "error_generic_body": "Lilith could not load this page ({status}). Try again or head home.",
   "error_home": "Back to WordCircle",
-  "error_try_again": "Try again"
+  "error_try_again": "Try again",
+  "mode_anagram": "Anagram",
+  "anagram_empty": "No anagram words are available for this level yet.",
+  "anagram_hint": "Unscramble the letters to form the word.",
+  "anagram_build": "Your word",
+  "anagram_answer": "Answer",
+  "anagram_letters": "Letters",
+  "anagram_pool": "Letter pool",
+  "anagram_full": "All letters placed",
+  "anagram_clear": "Clear",
+  "anagram_win": "Unscrambled!",
+  "anagram_next": "Next word",
+  "anagram_lilith_win": "Purr! You unscrambled it!",
+  "home_anagram": "Unscramble the letters to spell the word."
 }

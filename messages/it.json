@@ -54,5 +54,18 @@
   "wordle_no_definition": "Non c’è ancora una definizione per questa parola.",
   "group_game_best": "Nuovo record del gruppo: {score}!",
   "group_game_score": "{score} punti in questo turno",
-  "group_game_hint": "Il tuo miglior turno conta nella classifica del gruppo su Telegram."
+  "group_game_hint": "Il tuo miglior turno conta nella classifica del gruppo su Telegram.",
+  "mode_anagram": "Anagramma",
+  "anagram_empty": "Non ci sono ancora parole per l’anagramma a questo livello.",
+  "anagram_hint": "Riordina le lettere per formare la parola.",
+  "anagram_build": "La tua parola",
+  "anagram_answer": "Risposta",
+  "anagram_letters": "Lettere",
+  "anagram_pool": "Lettere disponibili",
+  "anagram_full": "Tutte le lettere posizionate",
+  "anagram_clear": "Cancella",
+  "anagram_win": "Risolto!",
+  "anagram_next": "Parola successiva",
+  "anagram_lilith_win": "Frrr! L’hai risolto!",
+  "home_anagram": "Riordina le lettere per comporre la parola."
 }

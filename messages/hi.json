@@ -351,5 +351,18 @@
   "achievement_grammar_200": "200 व्याकरण अभ्यास",
   "achievement_mastered_200": "200 शब्दों में महारत",
   "achievement_streak_30": "लगातार 30 दिन",
-  "cosmetic_hint_language": "{language} में {count} शब्दों का अभ्यास करें।"
+  "cosmetic_hint_language": "{language} में {count} शब्दों का अभ्यास करें।",
+  "mode_anagram": "शब्द-उलटफेर",
+  "anagram_empty": "इस स्तर के लिए अभी कोई शब्द-उलटफेर शब्द उपलब्ध नहीं है।",
+  "anagram_hint": "अक्षरों को सही क्रम में लगाकर शब्द बनाओ।",
+  "anagram_build": "तुम्हारा शब्द",
+  "anagram_answer": "उत्तर",
+  "anagram_letters": "अक्षर",
+  "anagram_pool": "उपलब्ध अक्षर",
+  "anagram_full": "सभी अक्षर रखे जा चुके हैं",
+  "anagram_clear": "साफ़ करें",
+  "anagram_win": "सुलझ गया!",
+  "anagram_next": "अगला शब्द",
+  "anagram_lilith_win": "गुर्र! तुमने सुलझा लिया!",
+  "home_anagram": "अक्षरों को सही क्रम में लगाकर शब्द बनाओ।"
 }

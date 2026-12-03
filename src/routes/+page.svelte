@@ -43,6 +43,7 @@ import { haptic } from '#lib/feedback/haptics.js';
   import IconSpellcheck from '~icons/material-symbols/spellcheck-rounded';
   import IconQuiz from '~icons/material-symbols/quiz-rounded';
   import IconHangman from '~icons/material-symbols/extension-rounded';
+  import IconShuffle from '~icons/material-symbols/shuffle-rounded';
   import IconBrush from '~icons/material-symbols/brush-rounded';
   import IconTaboo from '~icons/material-symbols/record-voice-over-rounded';
   import IconMic from '~icons/material-symbols/mic-rounded';
@@ -92,6 +93,7 @@ import { haptic } from '#lib/feedback/haptics.js';
     modeDefinitions: m.mode_definitions({}, { locale: settings.interfaceLocale }),
     homeDefinitions: m.home_definitions({}, { locale: settings.interfaceLocale }),
     homeHangman: m.home_hangman({}, { locale: settings.interfaceLocale }),
+    homeAnagram: m.home_anagram({}, { locale: settings.interfaceLocale }),
     homeTaboo: m.home_taboo({}, { locale: settings.interfaceLocale }),
     homePronunciation: m.home_pronunciation({}, { locale: settings.interfaceLocale }),
     conversation: m.mode_conversation({}, { locale: settings.interfaceLocale }),
@@ -108,6 +110,7 @@ import { haptic } from '#lib/feedback/haptics.js';
     modeWordle: m.mode_wordle({}, { locale: settings.interfaceLocale }),
     modeGrammar: m.mode_grammar({}, { locale: settings.interfaceLocale }),
     modeHangman: m.mode_hangman({}, { locale: settings.interfaceLocale }),
+    modeAnagram: m.mode_anagram({}, { locale: settings.interfaceLocale }),
     modeTaboo: m.mode_taboo({}, { locale: settings.interfaceLocale }),
     pronunciation: m.mode_pronunciation({}, { locale: settings.interfaceLocale }),
     modeScript: m.mode_script({}, { locale: settings.interfaceLocale }),
@@ -170,6 +173,7 @@ import { haptic } from '#lib/feedback/haptics.js';
     definitions: { icon: IconFactCheck, title: labels.modeDefinitions, text: labels.homeDefinitions },
     wordle: { icon: IconSpellcheck, title: labels.modeWordle, text: labels.homeWordle },
     hangman: { icon: IconHangman, title: labels.modeHangman, text: labels.homeHangman },
+    anagram: { icon: IconShuffle, title: labels.modeAnagram, text: labels.homeAnagram },
     scribble: { icon: IconBrush, title: m.mode_scribble({}, { locale: settings.interfaceLocale }), text: m.home_scribble({}, { locale: settings.interfaceLocale }) },
     taboo: { icon: IconTaboo, title: labels.modeTaboo, text: labels.homeTaboo },
     stories: { icon: IconStory, title: labels.story, text: labels.homeStory },

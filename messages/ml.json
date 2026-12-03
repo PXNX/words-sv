@@ -351,5 +351,18 @@
   "achievement_grammar_200": "200 വ്യാകരണ പരിശീലനങ്ങൾ",
   "achievement_mastered_200": "200 വാക്കുകൾ പഠിച്ചു",
   "achievement_streak_30": "തുടർച്ചയായി 30 ദിവസം",
-  "cosmetic_hint_language": "{language} ഭാഷയിൽ {count} വാക്കുകൾ പരിശീലിക്കുക."
+  "cosmetic_hint_language": "{language} ഭാഷയിൽ {count} വാക്കുകൾ പരിശീലിക്കുക.",
+  "mode_anagram": "അക്ഷരക്കളരി",
+  "anagram_empty": "ഈ നിലയ്ക്ക് അക്ഷരക്കളരി വാക്കുകൾ ഇതുവരെ ഇല്ല.",
+  "anagram_hint": "അക്ഷരങ്ങൾ ശരിയായ ക്രമത്തിൽ അടുക്കി വാക്ക് ഉണ്ടാക്കൂ.",
+  "anagram_build": "നിന്റെ വാക്ക്",
+  "anagram_answer": "ഉത്തരം",
+  "anagram_letters": "അക്ഷരങ്ങൾ",
+  "anagram_pool": "ലഭ്യമായ അക്ഷരങ്ങൾ",
+  "anagram_full": "എല്ലാ അക്ഷരങ്ങളും വച്ചു",
+  "anagram_clear": "മായ്ക്കുക",
+  "anagram_win": "ശരി!",
+  "anagram_next": "അടുത്ത വാക്ക്",
+  "anagram_lilith_win": "മുര്‍! നീ അത് ശരിയാക്കി!",
+  "home_anagram": "അക്ഷരങ്ങൾ ശരിയായി അടുക്കി വാക്ക് ഉണ്ടാക്കൂ."
 }
