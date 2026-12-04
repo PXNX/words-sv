@@ -1337,5 +1337,16 @@
   "listening_lab_good": "Richtig gehört!",
   "listening_lab_close": "Fast — hör nochmal hin.",
   "listening_lab_bad": "Noch nicht ganz — versuch es leiser oder spiel es nochmal ab.",
-  "listening_lab_volume": "Lautstärke Geräusch"
+  "listening_lab_volume": "Lautstärke Geräusch",
+  "mode_speakingPrompts": "Sprechimpulse",
+  "home_speaking_prompts": "Antworte laut auf kurze Impulse und werde flüssiger beim Sprechen.",
+  "speaking_prompts_title": "Sprechimpulse",
+  "speaking_prompts_kicker": "Mündlich üben",
+  "speaking_prompts_lead": "Antworte laut auf offene Fragen. Übe, Sätze zu bilden und frei zu sprechen.",
+  "speaking_prompts_prompt": "Dein Impuls",
+  "speaking_prompts_hint": "Tipp",
+  "speaking_prompts_keywords": "Schlüsselwörter",
+  "speaking_prompts_good": "Gut! Du hast {count} Schlüsselwörter verwendet.",
+  "speaking_prompts_try": "Versuche, einige Schlüsselwörter in deine Antwort einzubauen.",
+  "speaking_prompts_empty": "Für diese Sprache sind noch keine Impulse verfügbar."
 }

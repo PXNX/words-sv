@@ -7,5 +7,6 @@ describe('learning mode wiring', () => {
     expect(byId.get('grammarTopics')).toMatchObject({ href: '/grammar/topics', streak: 'grammar' });
     expect(byId.get('shadowing')).toMatchObject({ href: '/shadowing', streak: 'pronunciation' });
     expect(byId.get('listeningLab')).toMatchObject({ href: '/listening-lab', streak: 'listen' });
+    expect(byId.get('speakingPrompts')).toMatchObject({ href: '/speaking', streak: 'pronunciation' });
   });
 });
