@@ -1336,5 +1336,6 @@
   "listening_lab_answer": "Antwort",
   "listening_lab_good": "Richtig gehört!",
   "listening_lab_close": "Fast — hör nochmal hin.",
-  "listening_lab_bad": "Noch nicht ganz — versuch es leiser oder spiel es nochmal ab."
+  "listening_lab_bad": "Noch nicht ganz — versuch es leiser oder spiel es nochmal ab.",
+  "listening_lab_volume": "Lautstärke Geräusch"
 }

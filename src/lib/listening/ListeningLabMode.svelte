@@ -22,6 +22,7 @@
 
   let index = $state(0);
   let envId = $state<NoiseKind>('cafe');
+  let noiseLevel = $state(70);
   let accentId = $state<string>('');
   let heard = $state('');
   let verdict = $state<'idle' | 'good' | 'close' | 'bad'>('idle');
@@ -65,10 +66,11 @@
     stopPlayback();
     playing = true;
     haptic('tap');
-    if (env.level > 0) {
+    const scaled = { ...env, level: env.level * (noiseLevel / 100) };
+    if (scaled.level > 0) {
       audioCtx = audioCtx ?? new AudioContext();
       if (audioCtx.state === 'suspended') await audioCtx.resume().catch(() => {});
-      stopNoiseFn = startNoise(audioCtx, env).stop;
+      stopNoiseFn = startNoise(audioCtx, scaled).stop;
     }
     const u = new SpeechSynthesisUtterance(target);
     const v = accent ? pickVoice(voices, accent) : null;
@@ -141,6 +143,10 @@
           </select>
         </label>
       {/if}
+      <label class="ctrl">
+        <span>{m.listening_lab_volume({}, { locale })}</span>
+        <input type="range" min="0" max="100" bind:value={noiseLevel} />
+      </label>
     </div>
 
     <div class="info-grid">
