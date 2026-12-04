@@ -88,3 +88,11 @@ describe('stored daily aggregates', async () => {
     expect(normalizeDailyAggregate({ ...aggregate, correct: '3' })).toBeNull();
   });
 });
+
+describe('event modes', () => {
+  it('includes pairs and anagram', async () => {
+    const { EVENT_MODES } = await import('../src/lib/progress/events');
+    expect(EVENT_MODES).toContain('pairs');
+    expect(EVENT_MODES).toContain('anagram');
+  });
+});
