@@ -11,6 +11,17 @@ names, scopes and summaries are never translated.
 
 ## Unreleased
 
+## v2.8.0 - 2026-12-04
+
+Grammar topics, shadowing, and listening lab with noise and accents
+
+### New
+#### bot-api
+- Add lang and bridge payload parse endpoints
+
+#### learning
+- Add grammar topics, shadowing, and listening lab modes
+
 ## v2.7.0 - 2026-12-04
 
 Pairs memory game, Rust bot API service, and broader test coverage
