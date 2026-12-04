@@ -168,6 +168,124 @@ export const GRAMMAR_TOPICS: GrammarTopic[] = [
       { prompt: { de: 'Yesterday I ___ a movie.', en: 'Yesterday I ___ a movie.' }, choices: ['watch', 'watched', 'watching'], correct: 'watched', explanation: { de: 'Vergangenheit, regelmäßig: watched.', en: 'Past, regular: watched.' } },
       { prompt: { de: 'They ___ to the park last Sunday.', en: 'They ___ to the park last Sunday.' }, choices: ['go', 'went', 'gone'], correct: 'went', explanation: { de: 'go ist unregelmäßig: went.', en: 'go is irregular: went.' } }
     ]
+  },
+  {
+    id: 'de-adjektivendung',
+    lang: 'de',
+    level: 'A2',
+    title: { de: 'Adjektivendungen: Grundmuster', en: 'Adjective endings: basic patterns' },
+    summary: { de: 'Adjektive vor Nomen ändern ihre Endung.', en: 'Adjectives before nouns change their ending.' },
+    rule: {
+      de: 'Nach dem bestimmten Artikel (der/die/das) bekommen Adjektive oft -e oder -en: der kleine Mann, den kleinen Mann, die kleine Frau, das kleine Kind. Nach einem unbestimmten Artikel (ein/eine) sind die Endungen ähnlich dem bestimmten Artikel: ein kleiner Mann, eine kleine Frau, ein kleines Kind.',
+      en: 'After definite articles (der/die/das), adjectives often take -e or -en: der kleine Mann, den kleinen Mann, die kleine Frau, das kleine Kind. After indefinite articles, endings resemble definite article signals: ein kleiner Mann, eine kleine Frau, ein kleines Kind.'
+    },
+    examples: [
+      { de: 'der kleine Hund', en: 'the small dog', note: { de: 'Nominativ maskulin', en: 'nominative masculine' } },
+      { de: 'ich sehe den kleinen Hund', en: 'I see the small dog', note: { de: 'Akkusativ maskulin → -en', en: 'accusative masculine → -en' } },
+      { de: 'eine kleine Katze', en: 'a small cat', note: { de: 'feminin', en: 'feminine' } }
+    ],
+    practice: [
+      { prompt: { de: 'Ich sehe den klein___ Hund.', en: 'I see the small dog.' }, choices: ['e', 'en', 'es'], correct: 'en', explanation: { de: 'Akkusativ maskulin nach bestimmtem Artikel: den kleinen Hund.', en: 'Accusative masculine after definite article: den kleinen Hund.' } },
+      { prompt: { de: 'Das ist ein gut___ Buch.', en: 'That is a good book.' }, choices: ['e', 'es', 'en'], correct: 'es', explanation: { de: 'Neutrum Nominativ mit ein: ein gutes Buch.', en: 'Neuter nominative with ein: ein gutes Buch.' } }
+    ]
+  },
+  {
+    id: 'de-modalverben',
+    lang: 'de',
+    level: 'A1',
+    title: { de: 'Modalverben: können, müssen, wollen', en: 'Modal verbs: können, müssen, wollen' },
+    summary: { de: 'Modalverben ändern die Bedeutung des Hauptverbs.', en: 'Modal verbs change the meaning of the main verb.' },
+    rule: {
+      de: 'Modalverben stehen auf Position 2, das Hauptverb steht am Satzende im Infinitiv. Häufige Modalverben: können (ability), müssen (necessity), wollen (want), dürfen (permission), sollen (should).',
+      en: 'Modal verbs go in position 2; the main verb goes to the end in infinitive form. Common modals: können (can), müssen (must), wollen (want), dürfen (may), sollen (should).'
+    },
+    examples: [
+      { de: 'Ich kann schwimmen.', en: 'I can swim.' },
+      { de: 'Wir müssen heute lernen.', en: 'We must study today.' },
+      { de: 'Sie will Kaffee trinken.', en: 'She wants to drink coffee.' }
+    ],
+    practice: [
+      { prompt: { de: 'Ich ___ Deutsch sprechen.', en: 'I ___ speak German.' }, choices: ['kann', 'kannst', 'können'], correct: 'kann', explanation: { de: 'ich kann – Modalverb konjugiert, Hauptverb am Ende.', en: 'ich kann – modal conjugated, main verb at end.' } },
+      { prompt: { de: 'Du ___ deine Hausaufgaben machen.', en: 'You ___ do your homework.' }, choices: ['muss', 'musst', 'müssen'], correct: 'musst', explanation: { de: 'du musst – 2. Person Singular.', en: 'du musst – 2nd person singular.' } }
+    ]
+  },
+  {
+    id: 'de-praepositionen',
+    lang: 'de',
+    level: 'A2',
+    title: { de: 'Präpositionen: Dativ oder Akkusativ', en: 'Prepositions: dative or accusative' },
+    summary: { de: 'Manche Präpositionen verlangen immer Dativ oder Akkusativ, manche wechseln.', en: 'Some prepositions always take dative or accusative; some switch.' },
+    rule: {
+      de: 'Immer Dativ: mit, nach, bei, seit, von, zu, aus. Immer Akkusativ: für, durch, ohne, um, gegen. Wechselpräpositionen (in, an, auf, über, unter, vor, hinter, neben, zwischen): Dativ für Ort (wo?), Akkusativ für Richtung (wohin?).',
+      en: 'Always dative: mit, nach, bei, seit, von, zu, aus. Always accusative: für, durch, ohne, um, gegen. Two-way prepositions (in, an, auf...): dative for location (where?), accusative for direction (where to?).'
+    },
+    examples: [
+      { de: 'Ich fahre mit dem Bus.', en: 'I go by bus.', note: { de: 'mit + Dativ', en: 'mit + dative' } },
+      { de: 'Das Geschenk ist für den Vater.', en: 'The gift is for the father.', note: { de: 'für + Akkusativ', en: 'für + accusative' } },
+      { de: 'Ich gehe in die Schule.', en: 'I go to school.', note: { de: 'Richtung → Akkusativ', en: 'direction → accusative' } },
+      { de: 'Ich bin in der Schule.', en: 'I am at school.', note: { de: 'Ort → Dativ', en: 'location → dative' } }
+    ],
+    practice: [
+      { prompt: { de: 'Ich gehe mit ___ Freundin ins Kino.', en: 'I go to the cinema with ___ friend.' }, choices: ['meine', 'meiner', 'meinen'], correct: 'meiner', explanation: { de: 'mit verlangt Dativ: mit meiner Freundin.', en: 'mit takes dative: mit meiner Freundin.' } },
+      { prompt: { de: 'Er stellt das Buch auf ___ Tisch.', en: 'He puts the book on ___ table.' }, choices: ['den', 'dem', 'der'], correct: 'den', explanation: { de: 'Richtung (wohin?) → Akkusativ: auf den Tisch.', en: 'Direction (where to?) → accusative: auf den Tisch.' } }
+    ]
+  },
+  {
+    id: 'de-weil-dass',
+    lang: 'de',
+    level: 'B1',
+    title: { de: 'Nebensätze: weil und dass', en: 'Subordinate clauses: weil and dass' },
+    summary: { de: 'Im Nebensatz steht das konjugierte Verb am Ende.', en: 'In a subordinate clause, the conjugated verb goes to the end.' },
+    rule: {
+      de: 'Nach Konjunktionen wie weil, dass, wenn, obwohl steht das konjugierte Verb am Satzende. Der Nebensatz kann vor oder nach dem Hauptsatz stehen. Steht er zuerst, beginnt der Hauptsatz mit dem Verb.',
+      en: 'After conjunctions like weil, dass, wenn, obwohl, the conjugated verb moves to the end. The subordinate clause can come before or after the main clause. If it comes first, the main clause starts with the verb.'
+    },
+    examples: [
+      { de: 'Ich bleibe zu Hause, weil ich müde bin.', en: 'I stay home because I am tired.' },
+      { de: 'Ich weiß, dass du recht hast.', en: 'I know that you are right.' },
+      { de: 'Weil es regnet, nehme ich einen Schirm.', en: 'Because it rains, I take an umbrella.', note: { de: 'Nebensatz zuerst → Verb im Hauptsatz zuerst', en: 'Subclause first → verb first in main clause' } }
+    ],
+    practice: [
+      { prompt: { de: 'Welcher Satz ist richtig?', en: 'Which sentence is correct?' }, choices: ['Ich lerne Deutsch, weil ich will in Deutschland arbeiten.', 'Ich lerne Deutsch, weil ich in Deutschland arbeiten will.', 'Ich lerne Deutsch, weil will ich in Deutschland arbeiten.'], correct: 'Ich lerne Deutsch, weil ich in Deutschland arbeiten will.', explanation: { de: 'Im weil-Satz steht das Verb "will" am Ende.', en: 'In the weil-clause, the verb "will" goes to the end.' } }
+    ]
+  },
+  {
+    id: 'en-articles',
+    lang: 'en',
+    level: 'A1',
+    title: { de: 'Englische Artikel: a, an, the', en: 'English articles: a, an, the' },
+    summary: { de: 'Wann benutzt man a/an und wann the?', en: 'When to use a/an and when to use the?' },
+    rule: {
+      de: 'a/an für etwas Unbestimmtes oder zum ersten Mal genanntes: a book, an apple. "an" vor Vokal-Laut. "the" für etwas Bestimmtes, Bekanntes oder Einzigartiges: the sun, the book I bought. Kein Artikel bei allgemeinen Pluralen und vielen Abstrakta.',
+      en: 'Use a/an for something non-specific or mentioned for the first time: a book, an apple. "an" before vowel sounds. Use "the" for specific, known, or unique things: the sun, the book I bought. No article for general plurals and many abstract nouns.'
+    },
+    examples: [
+      { de: 'I saw a cat. The cat was black.', en: 'I saw a cat. The cat was black.', note: { de: 'erst a, dann the', en: 'first a, then the' } },
+      { de: 'She is an engineer.', en: 'She is an engineer.', note: { de: 'an vor Vokal-Laut', en: 'an before vowel sound' } }
+    ],
+    practice: [
+      { prompt: { de: 'I need ___ umbrella.', en: 'I need ___ umbrella.' }, choices: ['a', 'an', 'the'], correct: 'an', explanation: { de: '"umbrella" beginnt mit Vokal-Laut → an.', en: '"umbrella" starts with a vowel sound → an.' } },
+      { prompt: { de: '___ moon is bright tonight.', en: '___ moon is bright tonight.' }, choices: ['A', 'An', 'The'], correct: 'The', explanation: { de: 'Etwas Einzigartiges/bekanntes → the.', en: 'Something unique/known → the.' } }
+    ]
+  },
+  {
+    id: 'en-present-continuous',
+    lang: 'en',
+    level: 'A1',
+    title: { de: 'Present Continuous: gerade jetzt', en: 'Present Continuous: happening now' },
+    summary: { de: 'Für Handlungen, die gerade passieren.', en: 'For actions happening right now.' },
+    rule: {
+      de: 'Present Continuous: am/is/are + Verb-ing. Man nutzt es für Dinge, die gerade passieren oder temporär sind. Signalwörter: now, at the moment, right now.',
+      en: 'Present continuous: am/is/are + verb-ing. Use it for things happening now or temporarily. Signal words: now, at the moment, right now.'
+    },
+    examples: [
+      { de: 'I am reading a book right now.', en: 'I am reading a book right now.' },
+      { de: 'She is working at the moment.', en: 'She is working at the moment.' }
+    ],
+    practice: [
+      { prompt: { de: 'Look! It ___ outside.', en: 'Look! It ___ outside.' }, choices: ['rains', 'is raining', 'rain'], correct: 'is raining', explanation: { de: 'Gerade jetzt passiert es → is raining.', en: 'Happening now → is raining.' } },
+      { prompt: { de: 'They ___ football right now.', en: 'They ___ football right now.' }, choices: ['play', 'are playing', 'plays'], correct: 'are playing', explanation: { de: 'they + are + verb-ing.', en: 'they + are + verb-ing.' } }
+    ]
   }
 ];
 
