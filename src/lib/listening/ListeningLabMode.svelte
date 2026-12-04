@@ -150,11 +150,11 @@
     </div>
 
     <div class="info-grid">
-      <div class="info-card"><p class="info-label">{m.listening_lab_environment({}, { locale })}</p><p>{text(env.description)}</p></div>
-      {#if accent}<div class="info-card"><p class="info-label">{m.listening_lab_tip({}, { locale })}</p><p>{text(accent.tip)}</p></div>{/if}
+      <div class="info-card pop-in"><p class="info-label">{m.listening_lab_environment({}, { locale })}</p><p>{text(env.description)}</p></div>
+      {#if accent}<div class="info-card pop-in"><p class="info-label">{m.listening_lab_tip({}, { locale })}</p><p>{text(accent.tip)}</p></div>{/if}
     </div>
 
-    <div class="card">
+    <div class="card pop-in">
       <div class="actions">
         <button class="btn-play btn-play-go" onclick={() => play()} disabled={playing}><IconVolume /> {playing ? m.listening_lab_playing({}, { locale }) : m.listening_lab_play({}, { locale })}</button>
         <button class="btn-play" onclick={() => play(0.7)} disabled={playing}>{m.listening_lab_slow({}, { locale })}</button>
@@ -169,14 +169,14 @@
       </div>
 
       {#if showAnswer}
-        <div class="reveal">
+        <div class="reveal pop-in">
           <p class="info-label">{m.listening_lab_answer({}, { locale })}</p>
           <p class="target">{target}</p>
         </div>
       {/if}
 
       {#if verdict !== 'idle' && score !== null}
-        <div class="verdict" class:good={verdict === 'good'} class:close={verdict === 'close'} class:bad={verdict === 'bad'} role="status">
+        <div class="verdict pop-in" class:good={verdict === 'good'} class:close={verdict === 'close'} class:bad={verdict === 'bad'} role="status">
           <p class="verdict-score">{score}%</p>
           <p>{verdict === 'good' ? m.listening_lab_good({}, { locale }) : verdict === 'close' ? m.listening_lab_close({}, { locale }) : m.listening_lab_bad({}, { locale })}</p>
         </div>

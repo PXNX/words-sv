@@ -129,7 +129,7 @@
   {#if !pool.length}
     <div class="note-play p-4 text-center">{m.shadowing_empty({}, { locale })}</div>
   {:else if current}
-    <div class="card">
+    <div class="card pop-in">
       <p class="prompt-label">{m.shadowing_prompt({}, { locale })}</p>
       <p class="target">{target}</p>
       <div class="actions">
@@ -149,14 +149,14 @@
       {/if}
 
       {#if interim || heard}
-        <div class="heard">
+        <div class="heard pop-in">
           <p class="heard-label">{m.shadowing_heard({}, { locale })}</p>
           <p class="heard-text">{heard || interim}</p>
         </div>
       {/if}
 
       {#if verdict !== 'idle' && score !== null}
-        <div class="verdict" class:good={verdict === 'good'} class:close={verdict === 'close'} class:retry={verdict === 'retry'} role="status">
+        <div class="verdict pop-in" class:good={verdict === 'good'} class:close={verdict === 'close'} class:retry={verdict === 'retry'} role="status">
           <p class="verdict-score">{score}%</p>
           <p>{verdict === 'good' ? m.shadowing_good({}, { locale }) : verdict === 'close' ? m.shadowing_close({}, { locale }) : m.shadowing_retry({}, { locale })}</p>
         </div>

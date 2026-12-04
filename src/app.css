@@ -245,6 +245,7 @@ html.dark { --play-line: #0b1626; }
     font-family: 'DM Sans', sans-serif;
     font-size: .875rem;
     font-weight: 900;
+    transition: transform .12s ease, box-shadow .12s ease, filter .12s ease;
     letter-spacing: .07em;
     line-height: 1.2;
     text-transform: uppercase;
@@ -265,6 +266,8 @@ html.dark { --play-line: #0b1626; }
   .btn-play-ink { background: #172a45; color: #fffdf7; }
   .btn-play-sun { background: #e6a527; color: #172a45; }
   .btn-play-go { background: #34824d; color: #fffdf7; }
+  .btn-play:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(0.99); }
+  .btn-play:active:not(:disabled) { transform: translateY(1px); box-shadow: 1px 1px 0 rgba(23,42,69,.22); }
   .btn-play-soft { border-color: rgba(23, 42, 69, .45); box-shadow: 2px 2px 0 rgba(23, 42, 69, .22); color: #3d4b60; }
   @media (hover: hover) {
     .btn-play-soft:not(:disabled):hover { border-color: var(--play-line); box-shadow: 3px 3px 0 rgba(23, 42, 69, .3); color: #172a45; }
