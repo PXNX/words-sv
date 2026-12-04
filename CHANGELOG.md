@@ -11,6 +11,20 @@ names, scopes and summaries are never translated.
 
 ## Unreleased
 
+## v2.9.0 - 2026-12-04
+
+Speaking prompts, deeper grammar topics, and adjustable listening noise
+
+### New
+#### grammar
+- Deepen grammar topics with six more detailed drills
+
+#### listening
+- Add adjustable noise level to listening lab
+
+#### oral
+- Add speaking prompts mode with keyword feedback
+
 ## v2.8.0 - 2026-12-04
 
 Grammar topics, shadowing, and listening lab with noise and accents
