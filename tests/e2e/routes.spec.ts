@@ -11,6 +11,7 @@ const routes = [
   '/settings',
   '/grammar/topics',
   '/shadowing',
+  '/speaking',
   '/listening-lab'
 ];
 

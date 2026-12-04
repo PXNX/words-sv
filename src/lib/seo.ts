@@ -146,6 +146,12 @@ export const pages: Record<string, PageMeta> = {
     kicker: 'Sprechen',
     icon: 'mic-rounded'
   },
+  '/speaking': {
+    title: 'Sprechimpulse',
+    description: 'Antworte laut auf offene Fragen und übe freies Sprechen mit hilfreichen Schlüsselwörtern.',
+    kicker: 'Sprechen',
+    icon: 'mic-rounded'
+  },
   '/alltag': {
     title: 'Emoji',
     description: 'Präpositionen, Zahlen und Farben für den Alltag.',
