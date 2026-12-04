@@ -56,6 +56,12 @@ export const pages: Record<string, PageMeta> = {
     kicker: 'Wortspiel',
     icon: 'shuffle-rounded'
   },
+  '/pairs': {
+    title: 'Paare',
+    description: 'Finde zusammengehörige Wort- und Bedeutungs-Paare – drehe die Karten um und merke dir, wo sie liegen.',
+    kicker: 'Wortspiel',
+    icon: 'grid-view-rounded'
+  },
   '/scribble': {
     title: 'Scribble',
     description: 'Zeichne Wörter und errate Zeichnungen – allein, zu zweit oder in deiner Telegram-Gruppe.',

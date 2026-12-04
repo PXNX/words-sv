@@ -68,5 +68,14 @@
   "anagram_next": "Siguiente palabra",
   "anagram_lilith_win": "¡Prrr! ¡Lo descifraste!",
   "home_anagram": "Ordena las letras para deletrear la palabra.",
-  "anagram_skip": "Saltar"
+  "anagram_skip": "Saltar",
+  "mode_pairs": "Parejas",
+  "pairs_empty": "Todavía no hay suficientes palabras con definiciones para parejas en este nivel.",
+  "pairs_moves": "Movimientos: {count}",
+  "pairs_grid": "Cuadrícula de cartas",
+  "pairs_hidden": "Carta oculta",
+  "pairs_win": "¡Todas las parejas encontradas en {count} movimientos!",
+  "pairs_next": "Nueva ronda",
+  "pairs_lilith_win": "¡Prrr! ¡Las encontraste todas!",
+  "home_pairs": "Empareja palabras con su significado volteando cartas."
 }

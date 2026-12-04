@@ -16,12 +16,13 @@ export type StreakEvent =
 	| 'pronunciation_practised'
 	| 'hangman_completed'
 	| 'anagram_completed'
+	| 'pairs_completed'
 	| 'taboo_completed'
 	| 'alltag_correct'
 	| 'sentence_completed'
 	| 'reward_collected';
 
-export type StreakMode = 'vocab' | 'circle' | 'definitions' | 'wordle' | 'reading' | 'story' | 'grammar' | 'listen' | 'pronunciation' | 'hangman' | 'anagram' | 'taboo' | 'alltag' | 'sentence';
+export type StreakMode = 'vocab' | 'circle' | 'definitions' | 'wordle' | 'reading' | 'story' | 'grammar' | 'listen' | 'pronunciation' | 'hangman' | 'anagram' | 'pairs' | 'taboo' | 'alltag' | 'sentence';
 
 export type ClientStreak = {
 	dateKey: string;
@@ -36,6 +37,7 @@ export type ClientStreak = {
 	pronunciationAttempts: number;
 	hangmanCompleted: boolean;
 	anagramCompleted: boolean;
+	pairsCompleted: boolean;
 	tabooCompleted: boolean;
 	alltagCorrect: number;
 	sentenceCompleted: boolean;
@@ -156,6 +158,7 @@ function defaultState(now = new Date()): ClientStreak {
 		pronunciationAttempts: 0,
 		hangmanCompleted: false,
 		anagramCompleted: false,
+		pairsCompleted: false,
 		tabooCompleted: false,
 		alltagCorrect: 0,
 		sentenceCompleted: false,
@@ -259,6 +262,7 @@ export function readStreak(now = new Date()) {
 			listenCompleted: Boolean(saved.listenCompleted),
 			hangmanCompleted: Boolean(saved.hangmanCompleted),
 			anagramCompleted: Boolean(saved.anagramCompleted),
+			pairsCompleted: Boolean(saved.pairsCompleted),
 			tabooCompleted: Boolean(saved.tabooCompleted),
 			sentenceCompleted: Boolean(saved.sentenceCompleted),
 			qualified: Boolean(saved.qualified),
@@ -274,7 +278,7 @@ export function readStreak(now = new Date()) {
 }
 
 const DAY_COUNTERS = ['vocabCorrect', 'grammarCorrect', 'pronunciationAttempts', 'alltagCorrect'] as const;
-const DAY_FLAGS = ['circleCompleted', 'definitionsCompleted', 'wordleCompleted', 'readingCompleted', 'storyCompleted', 'listenCompleted', 'hangmanCompleted', 'anagramCompleted', 'tabooCompleted', 'sentenceCompleted'] as const;
+const DAY_FLAGS = ['circleCompleted', 'definitionsCompleted', 'wordleCompleted', 'readingCompleted', 'storyCompleted', 'listenCompleted', 'hangmanCompleted', 'anagramCompleted', 'pairsCompleted', 'tabooCompleted', 'sentenceCompleted'] as const;
 
 /**
  * The server's streak over the device's: every field the server sent wins, the rest stay. Today's
@@ -320,6 +324,7 @@ export function qualifiesToday(state: ClientStreak): boolean {
 		state.pronunciationAttempts >= PRONUNCIATION_GOAL ||
 		state.hangmanCompleted ||
 		state.anagramCompleted ||
+		state.pairsCompleted ||
 		state.tabooCompleted ||
 		state.alltagCorrect >= ALLTAG_GOAL ||
 		state.sentenceCompleted
@@ -378,6 +383,7 @@ export function applyLocalEvent(current: ClientStreak, event: StreakEvent, now =
 	if (event === 'pronunciation_practised') next.pronunciationAttempts += 1;
 	if (event === 'hangman_completed') next.hangmanCompleted = true;
 	if (event === 'anagram_completed') next.anagramCompleted = true;
+	if (event === 'pairs_completed') next.pairsCompleted = true;
 	if (event === 'taboo_completed') next.tabooCompleted = true;
 	if (event === 'alltag_correct') next.alltagCorrect += 1;
 	if (event === 'sentence_completed') next.sentenceCompleted = true;
@@ -474,6 +480,7 @@ export function modeDone(state: ClientStreak, mode: StreakMode): boolean {
 	if (mode === 'listen') return state.listenCompleted;
 	if (mode === 'hangman') return state.hangmanCompleted;
 	if (mode === 'anagram') return state.anagramCompleted;
+	if (mode === 'pairs') return state.pairsCompleted;
 	if (mode === 'taboo') return state.tabooCompleted;
 	if (mode === 'alltag') return state.alltagCorrect >= ALLTAG_GOAL;
 	if (mode === 'sentence') return state.sentenceCompleted;

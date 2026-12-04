@@ -1276,5 +1276,14 @@
   "anagram_next": "Nächstes Wort",
   "anagram_lilith_win": "Schnurr! Du hast es entwirrt!",
   "home_anagram": "Bring die Buchstaben in die richtige Reihenfolge.",
-  "anagram_skip": "Überspringen"
+  "anagram_skip": "Überspringen",
+  "mode_pairs": "Paare",
+  "pairs_empty": "Für dieses Level gibt es noch nicht genug Wörter mit Definitionen für Paare.",
+  "pairs_moves": "Züge: {count}",
+  "pairs_grid": "Kartenfeld",
+  "pairs_hidden": "Verdeckte Karte",
+  "pairs_win": "Alle Paare in {count} Zügen gefunden!",
+  "pairs_next": "Neue Runde",
+  "pairs_lilith_win": "Schnurr! Du hast alle gefunden!",
+  "home_pairs": "Finde Wort-Bedeutungs-Paare, indem du Karten umdrehst."
 }

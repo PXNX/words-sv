@@ -33,6 +33,8 @@ export interface StoredStreak {
 	hangmanCompleted?: boolean | number;
 	anagram_completed?: boolean | number;
 	anagramCompleted?: boolean | number;
+	pairs_completed?: boolean | number;
+	pairsCompleted?: boolean | number;
 	taboo_completed?: boolean | number;
 	tabooCompleted?: boolean | number;
 	alltag_correct?: number;
@@ -73,6 +75,7 @@ export interface StreakState {
 	pronunciationAttempts: number;
 	hangmanCompleted: boolean;
 	anagramCompleted: boolean;
+	pairsCompleted: boolean;
 	tabooCompleted: boolean;
 	alltagCorrect: number;
 	sentenceCompleted: boolean;
@@ -183,6 +186,7 @@ export function stateForToday(stored: StoredStreak | null | undefined, timeZone:
 			pronunciationAttempts: numberField(stored?.pronunciation_attempts ?? stored?.pronunciationAttempts),
 			hangmanCompleted: Boolean(stored?.hangman_completed ?? stored?.hangmanCompleted),
 			anagramCompleted: Boolean(stored?.anagram_completed ?? stored?.anagramCompleted),
+			pairsCompleted: Boolean(stored?.pairs_completed ?? stored?.pairsCompleted),
 			tabooCompleted: Boolean(stored?.taboo_completed ?? stored?.tabooCompleted),
 			alltagCorrect: numberField(stored?.alltag_correct ?? stored?.alltagCorrect),
 			sentenceCompleted: Boolean(stored?.sentence_completed ?? stored?.sentenceCompleted),
@@ -224,6 +228,7 @@ export function stateForToday(stored: StoredStreak | null | undefined, timeZone:
 		pronunciationAttempts: 0,
 		hangmanCompleted: false,
 		anagramCompleted: false,
+		pairsCompleted: false,
 		tabooCompleted: false,
 		alltagCorrect: 0,
 		sentenceCompleted: false,
@@ -252,6 +257,7 @@ export function qualifiesToday(state: StreakState) {
 		state.pronunciationAttempts >= PRONUNCIATION_GOAL ||
 		state.hangmanCompleted ||
 		state.anagramCompleted ||
+		state.pairsCompleted ||
 		state.tabooCompleted ||
 		state.alltagCorrect >= ALLTAG_GOAL ||
 		state.sentenceCompleted
@@ -300,6 +306,7 @@ export function applyStreakEvent(stored: StoredStreak | null | undefined, timeZo
 	if (event === 'pronunciation_practised') state.pronunciationAttempts += 1;
 	if (event === 'hangman_completed') state.hangmanCompleted = true;
 	if (event === 'anagram_completed') state.anagramCompleted = true;
+	if (event === 'pairs_completed') state.pairsCompleted = true;
 	if (event === 'taboo_completed') state.tabooCompleted = true;
 	if (event === 'alltag_correct') state.alltagCorrect += 1;
 	if (event === 'sentence_completed') state.sentenceCompleted = true;
