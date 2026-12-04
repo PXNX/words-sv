@@ -37,4 +37,48 @@ describe('pairs', () => {
     expect(isMatch(a!, b!)).toBe(true);
     expect(isMatch(a!, a!)).toBe(false);
   });
+
+  it('does not match cards from different pairs', () => {
+    const deck = buildDeck(
+      [
+        { word: 'HAUS', definition: 'Gebäude' },
+        { word: 'BAUM', definition: 'Pflanze' }
+      ],
+      () => 0
+    );
+    const hausWord = deck.find((c) => c.pairId === 'HAUS' && c.kind === 'word')!;
+    const baumDef = deck.find((c) => c.pairId === 'BAUM' && c.kind === 'definition')!;
+    expect(isMatch(hausWord, baumDef)).toBe(false);
+  });
+
+  it('matches by pair id, not by kind (deck never produces same-kind pair)', () => {
+    const deck = buildDeck([{ word: 'HAUS', definition: 'Gebäude' }], () => 0);
+    const word = deck.find((c) => c.kind === 'word')!;
+    const word2 = { ...word, id: 99 };
+    expect(isMatch(word, word2)).toBe(true);
+  });
+
+  it('falls back to recent words when not enough fresh candidates', () => {
+    const candidates = [
+      { word: 'HAUS', definition: 'a' },
+      { word: 'BAUM', definition: 'b' }
+    ];
+    const picked = pickPairs(candidates, 2, ['HAUS', 'BAUM'], () => 0);
+    expect(picked).toHaveLength(2);
+  });
+
+  it('returns empty when no candidates', () => {
+    expect(pickPairs([], 3, [])).toEqual([]);
+    expect(pairsCandidates([], { HAUS: 'x' }, de)).toEqual([]);
+  });
+
+  it('builds deterministic deck with rng', () => {
+    const pairs = [
+      { word: 'A', definition: '1' },
+      { word: 'B', definition: '2' }
+    ];
+    const a = buildDeck(pairs, () => 0);
+    const b = buildDeck(pairs, () => 0);
+    expect(a.map((c) => `${c.pairId}:${c.kind}`)).toEqual(b.map((c) => `${c.pairId}:${c.kind}`));
+  });
 });
