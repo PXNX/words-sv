@@ -1348,5 +1348,6 @@
   "speaking_prompts_keywords": "Schlüsselwörter",
   "speaking_prompts_good": "Gut! Du hast {count} Schlüsselwörter verwendet.",
   "speaking_prompts_try": "Versuche, einige Schlüsselwörter in deine Antwort einzubauen.",
-  "speaking_prompts_empty": "Für diese Sprache sind noch keine Impulse verfügbar."
+  "speaking_prompts_empty": "Für diese Sprache sind noch keine Impulse verfügbar.",
+  "listening_lab_slow": "Langsam abspielen"
 }

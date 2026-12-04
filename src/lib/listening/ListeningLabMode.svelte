@@ -61,7 +61,7 @@
     playing = false;
   }
 
-  async function play() {
+  async function play(rateOverride?: number) {
     if (!target) return;
     stopPlayback();
     playing = true;
@@ -75,7 +75,7 @@
     const u = new SpeechSynthesisUtterance(target);
     const v = accent ? pickVoice(voices, accent) : null;
     if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = speechLocale; }
-    u.rate = accent?.rate ?? 0.95;
+    u.rate = rateOverride ?? accent?.rate ?? 0.95;
     u.pitch = accent?.pitch ?? 1;
     u.onend = () => { stopNoiseFn?.(); stopNoiseFn = null; playing = false; };
     u.onerror = () => { stopNoiseFn?.(); stopNoiseFn = null; playing = false; };
@@ -156,7 +156,8 @@
 
     <div class="card">
       <div class="actions">
-        <button class="btn-play btn-play-go" onclick={play} disabled={playing}><IconVolume /> {playing ? m.listening_lab_playing({}, { locale }) : m.listening_lab_play({}, { locale })}</button>
+        <button class="btn-play btn-play-go" onclick={() => play()} disabled={playing}><IconVolume /> {playing ? m.listening_lab_playing({}, { locale }) : m.listening_lab_play({}, { locale })}</button>
+        <button class="btn-play" onclick={() => play(0.7)} disabled={playing}>{m.listening_lab_slow({}, { locale })}</button>
         <button class="btn-play" onclick={next}><IconSkipNext /> {m.shadowing_next({}, { locale })}</button>
       </div>
 
