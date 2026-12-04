@@ -137,8 +137,8 @@
   .heard, .feedback { padding: .75rem; border-radius: 10px; background: rgba(23,42,69,.04); display: grid; gap: .4rem; }
   .heard-text, .feedback-text { margin: 0; font-weight: 700; color: var(--ink,#172a45); }
   .chips { display: flex; flex-wrap: wrap; gap: .35rem; }
-  .chip { padding: .2rem .55rem; border-radius: 999px; font-size: .78rem; font-weight: 700; background: rgba(23,42,69,.08); color: var(--ink,#172a45); }
-  .chip.hit { background: color-mix(in oklch, var(--color-success,#3f8a5a) 20%, #fffdf7); color: #1f5a35; }
+  .chip { padding: .2rem .55rem; border-radius: 999px; font-size: .78rem; font-weight: 700; background: rgba(23,42,69,.08); color: var(--ink,#172a45); transition: transform .15s ease, background-color .2s ease, color .2s ease; }
+  .chip.hit { background: color-mix(in oklch, var(--color-success,#3f8a5a) 20%, #fffdf7); color: #1f5a35; transform: scale(1.04); }
   :global(html.dark) .title, :global(html.dark) .prompt, :global(html.dark) .heard-text, :global(html.dark) .feedback-text, :global(html.dark) .chip { color: #fffdf7; }
   :global(html.dark) .lead, :global(html.dark) .prompt-label, :global(html.dark) .hint, :global(html.dark) .heard-label { color: rgba(255,253,247,.72); }
   :global(html.dark) .card { background: #213a5d; border-color: rgba(255,253,247,.18); }
