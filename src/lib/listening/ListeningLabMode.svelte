@@ -159,6 +159,9 @@
         <button class="btn-play btn-play-go" onclick={() => play()} disabled={playing}><IconVolume /> {playing ? m.listening_lab_playing({}, { locale }) : m.listening_lab_play({}, { locale })}</button>
         <button class="btn-play" onclick={() => play(0.7)} disabled={playing}>{m.listening_lab_slow({}, { locale })}</button>
         <button class="btn-play" onclick={next}><IconSkipNext /> {m.shadowing_next({}, { locale })}</button>
+        {#if playing}
+          <span class="eq" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+        {/if}
       </div>
 
       <label class="answer-label" for="lab-heard">{m.listening_lab_type({}, { locale })}</label>
@@ -197,7 +200,13 @@
   .info-card, .card { padding: 1rem; border: 2px solid rgba(23,42,69,.12); border-radius: 14px; background: color-mix(in oklch, #fffdf7 94%, var(--sun, #e6a527)); display: grid; gap: .5rem; }
   .info-label { margin: 0; font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--clay, #8e4322); }
   .info-card p { margin: 0; }
-  .actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+  .eq { display: inline-flex; gap: 3px; align-items: end; height: 1.2rem; margin-left: .25rem; }
+  .eq span { width: 4px; height: 40%; border-radius: 2px; background: var(--clay, #8e4322); animation: eq .8s ease-in-out infinite; }
+  .eq span:nth-child(2) { animation-delay: .1s; }
+  .eq span:nth-child(3) { animation-delay: .2s; }
+  .eq span:nth-child(4) { animation-delay: .3s; }
+  @keyframes eq { 0%,100% { height: 30%; opacity: .5; } 50% { height: 100%; opacity: 1; } }
   .answer-label { font-weight: 700; font-size: .85rem; color: var(--ink, #172a45); }
   .answer { width: 100%; padding: .75rem; border-radius: 10px; border: 2px solid rgba(23,42,69,.2); background: #fffdf7; font: inherit; resize: vertical; }
   .reveal { padding: .75rem; border-radius: 10px; background: rgba(23,42,69,.04); }
