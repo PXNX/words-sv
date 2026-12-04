@@ -116,12 +116,13 @@
       </div>
 
       <div class="pairs-grid" role="group" aria-label={m.pairs_grid({}, { locale })}>
-        {#each deck as card (card.id)}
+        {#each deck as card, i (card.id)}
           {@const faceUp = isFaceUp(card)}
           {@const isMatched = matched.has(card.pairId)}
           <button
             type="button"
-            class="pairs-card"
+            class="pairs-card pop-in"
+            style="animation-delay: {i * 35}ms"
             class:face-up={faceUp}
             class:matched={isMatched}
             onclick={() => flip(card)}
