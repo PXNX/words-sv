@@ -145,6 +145,7 @@
         <p class="topic-level">{text(selected.title)}</p>
         <p class="practice-progress">{progress}</p>
       </div>
+      <div class="progress-track" aria-hidden="true"><div class="progress-fill" style="width: {(practiceIndex / selected.practice.length) * 100}%"></div></div>
 
       <p class="practice-prompt">{text(current.prompt)}</p>
 
@@ -214,6 +215,8 @@
   .example-note { font-size: .72rem; font-weight: 800; color: var(--clay, #8e4322); white-space: nowrap; }
   .practice-head { display: flex; justify-content: space-between; gap: .5rem; align-items: baseline; }
   .practice-progress { font-weight: 800; font-size: .82rem; }
+  .progress-track { height: .45rem; border-radius: 999px; background: rgba(23,42,69,.1); overflow: hidden; }
+  .progress-fill { height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--sun, #e6a527), var(--color-success, #3f8a5a)); transition: width .25s ease; }
   .practice-prompt { margin: 0; font-size: clamp(1.1rem, 3vw, 1.45rem); font-weight: 800; color: var(--ink, #172a45); }
   .choices { display: grid; gap: .5rem; }
   .choice { display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding: .8rem 1rem; border-radius: 12px; border: 2px solid rgba(23,42,69,.2); background: #fffdf7; color: var(--ink, #172a45); font-weight: 700; cursor: pointer; text-align: left; }
