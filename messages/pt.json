@@ -418,5 +418,14 @@
   "anagram_next": "Próxima palavra",
   "anagram_lilith_win": "Ronrom! Tu desvendaste!",
   "home_anagram": "Organiza as letras para soletrar a palavra.",
-  "anagram_skip": "Saltar"
+  "anagram_skip": "Saltar",
+  "mode_pairs": "Pares",
+  "pairs_empty": "Ainda não há palavras com definições suficientes para pares neste nível.",
+  "pairs_moves": "Jogadas: {count}",
+  "pairs_grid": "Grelha de cartas",
+  "pairs_hidden": "Carta escondida",
+  "pairs_win": "Todos os pares encontrados em {count} jogadas!",
+  "pairs_next": "Nova ronda",
+  "pairs_lilith_win": "Ronrom! Encontraste todos!",
+  "home_pairs": "Combina palavras com os seus significados virando cartas."
 }

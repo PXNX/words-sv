@@ -68,5 +68,14 @@
   "anagram_next": "Mot suivant",
   "anagram_lilith_win": "Ronron ! Tu l’as démêlé !",
   "home_anagram": "Remets les lettres dans l’ordre pour épeler le mot.",
-  "anagram_skip": "Passer"
+  "anagram_skip": "Passer",
+  "mode_pairs": "Paires",
+  "pairs_empty": "Pas encore assez de mots avec définitions pour les paires à ce niveau.",
+  "pairs_moves": "Coups : {count}",
+  "pairs_grid": "Grille de cartes",
+  "pairs_hidden": "Carte cachée",
+  "pairs_win": "Toutes les paires trouvées en {count} coups !",
+  "pairs_next": "Nouvelle manche",
+  "pairs_lilith_win": "Ronron ! Tu les as toutes trouvées !",
+  "home_pairs": "Associe les mots à leur sens en retournant les cartes."
 }
