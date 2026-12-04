@@ -13,7 +13,7 @@ export type HomeModeId =
   | 'sentence' | 'fullText'
   | 'vocab' | 'pronunciation' | 'script' | 'alltag' | 'dictionary' | 'falseFriends'
   | 'grammarFill' | 'grammarDetermine' | 'grammarOrder' | 'grammarForms' | 'grammarTopics'
-  | 'shadowing' | 'listeningLab';
+  | 'shadowing' | 'listeningLab' | 'speakingPrompts';
 
 export type HomeMode = {
   id: HomeModeId;
@@ -46,6 +46,7 @@ export const HOME_MODES: readonly HomeMode[] = [
   { id: 'vocab', href: '/vocab', group: 'vocabulary', channels: ['words', 'hear', 'read'], streak: 'vocab' },
   { id: 'pronunciation', href: '/pronunciation', group: 'vocabulary', channels: ['speak', 'hear'], streak: 'pronunciation' },
   { id: 'shadowing', href: '/shadowing', group: 'vocabulary', channels: ['speak', 'hear'], streak: 'pronunciation' },
+  { id: 'speakingPrompts', href: '/speaking', group: 'vocabulary', channels: ['speak', 'hear'], streak: 'pronunciation' },
   { id: 'script', href: '/script', group: 'vocabulary', channels: ['read', 'words'], streak: null, languages: ['uk'] },
   { id: 'alltag', href: '/alltag', group: 'vocabulary', channels: ['words'], streak: 'alltag' },
   { id: 'dictionary', href: '/dictionary', group: 'vocabulary', channels: ['words', 'read'], streak: null },
@@ -84,7 +85,7 @@ export type MixStep = 'hear' | 'see' | 'do';
 export type MixEntry = { step: MixStep; mode: HomeMode; done: boolean };
 
 const MIX_CANDIDATES: Record<MixStep, readonly HomeModeId[]> = {
-  hear: ['listen', 'pronunciation', 'stories', 'listeningLab', 'shadowing'],
+  hear: ['listen', 'pronunciation', 'stories', 'listeningLab', 'shadowing', 'speakingPrompts'],
   see: ['vocab', 'reading', 'definitions', 'alltag', 'grammarTopics', 'listeningLab'],
   do: ['grammarOrder', 'sentence', 'circle', 'wordle', 'grammarForms', 'hangman', 'anagram', 'pairs', 'grammarTopics']
 };

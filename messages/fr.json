@@ -129,5 +129,16 @@
   "listening_lab_good": "You got it!",
   "listening_lab_close": "Almost — listen again.",
   "listening_lab_bad": "Not quite — try again with the noise lower or replay.",
-  "listening_lab_volume": "Niveau de bruit"
+  "listening_lab_volume": "Niveau de bruit",
+  "mode_speakingPrompts": "Speaking prompts",
+  "home_speaking_prompts": "Answer short prompts out loud and build speaking fluency.",
+  "speaking_prompts_title": "Speaking prompts",
+  "speaking_prompts_kicker": "Oral practice",
+  "speaking_prompts_lead": "Answer open prompts out loud. Practice forming sentences and speaking freely.",
+  "speaking_prompts_prompt": "Your prompt",
+  "speaking_prompts_hint": "Hint",
+  "speaking_prompts_keywords": "Keywords",
+  "speaking_prompts_good": "Good! You used {count} keywords.",
+  "speaking_prompts_try": "Try to include some of the keywords in your answer.",
+  "speaking_prompts_empty": "No prompts available for this language yet."
 }
