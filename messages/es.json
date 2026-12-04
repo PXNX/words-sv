@@ -128,5 +128,6 @@
   "listening_lab_answer": "Respuesta",
   "listening_lab_good": "You got it!",
   "listening_lab_close": "Almost — listen again.",
-  "listening_lab_bad": "Not quite — try again with the noise lower or replay."
+  "listening_lab_bad": "Not quite — try again with the noise lower or replay.",
+  "listening_lab_volume": "Nivel de ruido"
 }
