@@ -23,6 +23,10 @@ pub fn lang_of(language_code: Option<&str>) -> &'static str {
     }
 }
 
+pub fn supported_lang(lang: &str) -> &'static str {
+    if lang == "de" { "de" } else { "en" }
+}
+
 fn legal(ctx: &TextContext) -> HashMap<&'static str, String> {
     HashMap::from([
         ("terms", format!("{}/bedingungen", ctx.legal_base_url)),

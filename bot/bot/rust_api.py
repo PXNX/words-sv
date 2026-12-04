@@ -62,6 +62,23 @@ async def is_bridge_payload(payload: str, client: httpx.AsyncClient | None = Non
     return bool(data.get("ok"))
 
 
+async def parse_bridge_payload(payload: str, client: httpx.AsyncClient | None = None) -> dict[str, Any] | None:
+    data = await _post("/bridge/parse-payload", {"payload": payload}, client=client)
+    if data is None:
+        return None
+    if not data.get("ok"):
+        return {"ok": False}
+    return {"ok": True, "kind": data.get("kind"), "code": data.get("code")}
+
+
+async def lang_of(language_code: str | None, client: httpx.AsyncClient | None = None) -> str | None:
+    data = await _get("/lang", params={"code": language_code}, client=client)
+    if not isinstance(data, dict):
+        return None
+    lang = data.get("lang")
+    return lang if isinstance(lang, str) else None
+
+
 async def cut_utf16(value: str, units: int, client: httpx.AsyncClient | None = None) -> str | None:
     data = await _post("/bridge/cut", {"value": value, "units": units}, client=client)
     if data is None:
