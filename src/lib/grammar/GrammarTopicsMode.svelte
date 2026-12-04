@@ -102,8 +102,8 @@
     </div>
 
     <div class="topics-grid">
-      {#each topics as topic (topic.id)}
-        <button class="topic-card panel-play" onclick={() => openTopic(topic)}>
+      {#each topics as topic, i (topic.id)}
+        <button class="topic-card panel-play pop-in" style="animation-delay: {i * 40}ms" onclick={() => openTopic(topic)}>
           <span class="topic-level">{topic.level}</span>
           <span class="topic-title">{text(topic.title)}</span>
           <span class="topic-summary">{text(topic.summary)}</span>
@@ -116,7 +116,7 @@
     </div>
 
   {:else if selected && phase === 'learn'}
-    <div class="panel-play topic-detail">
+    <div class="panel-play topic-detail pop-in">
       <button class="topic-back" onclick={back}><IconArrowBack /> {m.grammar_topics_back({}, { locale })}</button>
       <p class="topic-level">{selected.level}</p>
       <h2 class="topics-heading">{text(selected.title)}</h2>
@@ -139,7 +139,7 @@
     </div>
 
   {:else if selected && phase === 'practice' && current}
-    <div class="panel-play topic-detail">
+    <div class="panel-play topic-detail pop-in">
       <button class="topic-back" onclick={back}><IconArrowBack /> {m.grammar_topics_back({}, { locale })}</button>
       <div class="practice-head">
         <p class="topic-level">{text(selected.title)}</p>
@@ -156,6 +156,8 @@
             class="choice"
             class:correct={picked && isCorrect}
             class:wrong={isPicked && !isCorrect}
+            class:learn-correct={picked && isCorrect}
+            class:learn-wrong={isPicked && !isCorrect}
             class:dimmed={picked && !isCorrect && !isPicked}
             disabled={!!picked}
             onclick={() => choose(choice)}
@@ -168,7 +170,7 @@
       </div>
 
       {#if showExplanation && picked}
-        <div class="explanation" class:ok={picked === current.correct} class:bad={picked !== current.correct}>
+        <div class="explanation pop-in" class:ok={picked === current.correct} class:bad={picked !== current.correct}>
           <p>{text(current.explanation)}</p>
         </div>
         <button class="btn-play btn-play-go" onclick={next}>{m.continue_button({}, { locale })}</button>
@@ -176,7 +178,7 @@
     </div>
 
   {:else if selected && phase === 'done'}
-    <div class="panel-play topic-detail topic-done">
+    <div class="panel-play topic-detail topic-done pop-in">
       <ConfettiBurst active={score >= 60} />
       <p class="topic-level">{text(selected.title)}</p>
       <h2 class="topics-heading">{score >= 60 ? m.grammar_topics_done_good({}, { locale }) : m.grammar_topics_done_try({}, { locale })}</h2>
