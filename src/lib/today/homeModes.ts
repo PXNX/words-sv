@@ -12,7 +12,8 @@ export type HomeModeId =
   | 'stories' | 'reading' | 'listen' | 'conversation'
   | 'sentence' | 'fullText'
   | 'vocab' | 'pronunciation' | 'script' | 'alltag' | 'dictionary' | 'falseFriends'
-  | 'grammarFill' | 'grammarDetermine' | 'grammarOrder' | 'grammarForms';
+  | 'grammarFill' | 'grammarDetermine' | 'grammarOrder' | 'grammarForms' | 'grammarTopics'
+  | 'shadowing' | 'listeningLab';
 
 export type HomeMode = {
   id: HomeModeId;
@@ -38,11 +39,13 @@ export const HOME_MODES: readonly HomeMode[] = [
   { id: 'stories', href: '/stories', group: 'stories', channels: ['read', 'hear'], streak: 'story' },
   { id: 'reading', href: '/reading', group: 'stories', channels: ['read'], streak: 'reading' },
   { id: 'listen', href: '/listen', group: 'stories', channels: ['hear'], streak: 'listen' },
+  { id: 'listeningLab', href: '/listening-lab', group: 'stories', channels: ['hear', 'read'], streak: 'listen' },
   { id: 'conversation', href: '/conversation', group: 'stories', channels: ['speak', 'hear', 'write'], streak: null },
   { id: 'sentence', href: '/sentence', group: 'writing', channels: ['write'], streak: 'sentence' },
   { id: 'fullText', href: '/sentence/full', group: 'writing', channels: ['write'], streak: 'sentence' },
   { id: 'vocab', href: '/vocab', group: 'vocabulary', channels: ['words', 'hear', 'read'], streak: 'vocab' },
   { id: 'pronunciation', href: '/pronunciation', group: 'vocabulary', channels: ['speak', 'hear'], streak: 'pronunciation' },
+  { id: 'shadowing', href: '/shadowing', group: 'vocabulary', channels: ['speak', 'hear'], streak: 'pronunciation' },
   { id: 'script', href: '/script', group: 'vocabulary', channels: ['read', 'words'], streak: null, languages: ['uk'] },
   { id: 'alltag', href: '/alltag', group: 'vocabulary', channels: ['words'], streak: 'alltag' },
   { id: 'dictionary', href: '/dictionary', group: 'vocabulary', channels: ['words', 'read'], streak: null },
@@ -50,7 +53,8 @@ export const HOME_MODES: readonly HomeMode[] = [
   { id: 'grammarFill', href: '/grammar?mode=fill', group: 'grammar', channels: ['grammar'], streak: 'grammar' },
   { id: 'grammarDetermine', href: '/grammar?mode=determine', group: 'grammar', channels: ['grammar', 'read'], streak: 'grammar' },
   { id: 'grammarOrder', href: '/grammar?mode=order', group: 'grammar', channels: ['grammar', 'write'], streak: 'grammar' },
-  { id: 'grammarForms', href: '/grammar?mode=forms', group: 'grammar', channels: ['grammar', 'write'], streak: 'grammar', languages: ['de'] }
+  { id: 'grammarForms', href: '/grammar?mode=forms', group: 'grammar', channels: ['grammar', 'write'], streak: 'grammar', languages: ['de'] },
+  { id: 'grammarTopics', href: '/grammar/topics', group: 'grammar', channels: ['grammar', 'read'], streak: 'grammar', languages: ['de', 'en'] }
 ];
 
 export const HOME_GROUPS: readonly HomeGroup[] = ['games', 'stories', 'writing', 'vocabulary', 'grammar'];
@@ -80,14 +84,14 @@ export type MixStep = 'hear' | 'see' | 'do';
 export type MixEntry = { step: MixStep; mode: HomeMode; done: boolean };
 
 const MIX_CANDIDATES: Record<MixStep, readonly HomeModeId[]> = {
-  hear: ['listen', 'pronunciation', 'stories'],
-  see: ['vocab', 'reading', 'definitions', 'alltag'],
-  do: ['grammarOrder', 'sentence', 'circle', 'wordle', 'grammarForms', 'hangman', 'anagram', 'pairs']
+  hear: ['listen', 'pronunciation', 'stories', 'listeningLab', 'shadowing'],
+  see: ['vocab', 'reading', 'definitions', 'alltag', 'grammarTopics', 'listeningLab'],
+  do: ['grammarOrder', 'sentence', 'circle', 'wordle', 'grammarForms', 'hangman', 'anagram', 'pairs', 'grammarTopics']
 };
 const STYLE_FIRST: Record<LearningStyle, MixStep> = { mixed: 'see', hear: 'hear', see: 'see', write: 'do', do: 'do' };
 const STYLE_DO: Partial<Record<LearningStyle, readonly HomeModeId[]>> = {
   write: ['sentence', 'grammarForms', 'grammarOrder', 'wordle', 'circle', 'hangman', 'anagram'],
-  do: ['grammarOrder', 'circle', 'wordle', 'hangman', 'anagram', 'pairs', 'sentence', 'grammarForms']
+  do: ['grammarOrder', 'circle', 'wordle', 'hangman', 'anagram', 'pairs', 'grammarTopics', 'sentence', 'grammarForms']
 };
 
 /** A stable number per calendar day, so the mix changes daily but not on every visit. */

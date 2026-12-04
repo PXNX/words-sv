@@ -8,7 +8,10 @@ const routes = [
   '/pairs',
   '/grammar',
   '/progress',
-  '/settings'
+  '/settings',
+  '/grammar/topics',
+  '/shadowing',
+  '/listening-lab'
 ];
 
 test.describe('routes', () => {

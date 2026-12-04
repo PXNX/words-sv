@@ -140,6 +140,12 @@ export const pages: Record<string, PageMeta> = {
     kicker: 'Vokabeln',
     icon: 'mic-rounded'
   },
+  '/shadowing': {
+    title: 'Nachsprechen',
+    description: 'Höre Sätze, sprich sie laut nach und trainiere Rhythmus, Aussprache und Flüssigkeit.',
+    kicker: 'Sprechen',
+    icon: 'mic-rounded'
+  },
   '/alltag': {
     title: 'Emoji',
     description: 'Präpositionen, Zahlen und Farben für den Alltag.',
@@ -151,6 +157,12 @@ export const pages: Record<string, PageMeta> = {
     description: 'Lücken füllen, Formen bestimmen, Sätze bauen und falsche Freunde erkennen.',
     kicker: 'Grammatik',
     icon: 'edit-note-rounded'
+  },
+  '/grammar/topics': {
+    title: 'Grammatik-Themen',
+    description: 'Vertiefe Grammatik mit klaren Regeln, Beispielen und kurzen Übungen – Thema für Thema.',
+    kicker: 'Grammatik',
+    icon: 'school-rounded'
   },
   '/stories': {
     title: 'Geschichten',
@@ -167,6 +179,12 @@ export const pages: Record<string, PageMeta> = {
   '/listen': {
     title: 'Geschichten hören',
     description: 'Höre kurze Geschichten mit natürlichen Stimmen und steuere die Wiedergabe.',
+    kicker: 'Hören',
+    icon: 'headphones-rounded'
+  },
+  '/listening-lab': {
+    title: 'Hör-Labor',
+    description: 'Trainiere dein Hörverstehen mit Hintergrundgeräuschen wie Flughafen oder Baustelle und mit Akzenten wie Schottisch, Indisch, Australisch oder Schweizerdeutsch.',
     kicker: 'Hören',
     icon: 'headphones-rounded'
   },
