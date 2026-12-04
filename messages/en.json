@@ -1276,5 +1276,14 @@
   "anagram_next": "Next word",
   "anagram_lilith_win": "Purr! You unscrambled it!",
   "home_anagram": "Unscramble the letters to spell the word.",
-  "anagram_skip": "Skip"
+  "anagram_skip": "Skip",
+  "mode_pairs": "Pairs",
+  "pairs_empty": "Not enough words with definitions for pairs at this level yet.",
+  "pairs_moves": "Moves: {count}",
+  "pairs_grid": "Card grid",
+  "pairs_hidden": "Hidden card",
+  "pairs_win": "All pairs found in {count} moves!",
+  "pairs_next": "New round",
+  "pairs_lilith_win": "Purr! You found them all!",
+  "home_pairs": "Match words to their meanings by flipping cards."
 }

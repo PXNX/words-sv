@@ -31,6 +31,7 @@ export const ServerStreakSchema = v.object({
   pronunciationAttempts: v.optional(count),
   hangmanCompleted: v.optional(v.boolean()),
   anagramCompleted: v.optional(v.boolean()),
+  pairsCompleted: v.optional(v.boolean()),
   tabooCompleted: v.optional(v.boolean()),
   alltagCorrect: v.optional(count),
   sentenceCompleted: v.optional(v.boolean()),

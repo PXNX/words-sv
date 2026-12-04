@@ -68,5 +68,14 @@
   "anagram_next": "Parola successiva",
   "anagram_lilith_win": "Frrr! L’hai risolto!",
   "home_anagram": "Riordina le lettere per comporre la parola.",
-  "anagram_skip": "Salta"
+  "anagram_skip": "Salta",
+  "mode_pairs": "Coppie",
+  "pairs_empty": "Non ci sono ancora abbastanza parole con definizioni per le coppie a questo livello.",
+  "pairs_moves": "Mosse: {count}",
+  "pairs_grid": "Griglia di carte",
+  "pairs_hidden": "Carta coperta",
+  "pairs_win": "Tutte le coppie trovate in {count} mosse!",
+  "pairs_next": "Nuovo giro",
+  "pairs_lilith_win": "Frrr! Le hai trovate tutte!",
+  "home_pairs": "Abbina le parole al loro significato girando le carte."
 }

@@ -906,5 +906,14 @@
   "anagram_next": "الكلمة التالية",
   "anagram_lilith_win": "خرخرة! رتّبتها!",
   "home_anagram": "رتّب الحروف لتهجئة الكلمة.",
-  "anagram_skip": "تخطي"
+  "anagram_skip": "تخطي",
+  "mode_pairs": "الأزواج",
+  "pairs_empty": "لا توجد كلمات كافية بتعريفات للأزواج في هذا المستوى بعد.",
+  "pairs_moves": "الحركات: {count}",
+  "pairs_grid": "شبكة البطاقات",
+  "pairs_hidden": "بطاقة مخفية",
+  "pairs_win": "تم إيجاد كل الأزواج في {count} حركة!",
+  "pairs_next": "جولة جديدة",
+  "pairs_lilith_win": "خرخرة! وجدتها كلها!",
+  "home_pairs": "طابق الكلمات بمعانيها بقلب البطاقات."
 }
