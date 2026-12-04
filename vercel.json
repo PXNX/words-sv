@@ -7,7 +7,7 @@
   "outputDirectory": "build",
   "routes": [
     { "handle": "filesystem" },
-    { "src": "/(circle(?:/definitions)?|wordle|hangman|anagram|pairs|scribble|taboo|vocab|sentence(?:/full)?|pronunciation|conversation|alltag|grammar|stories|reading|listen|progress|repeat|stats|settings|script|changelog|placement|mock|dictionary|insights|credits|store|impressum|datenschutz|bedingungen)/?", "dest": "/$1/index.html" },
+    { "src": "/(circle(?:/definitions)?|wordle|hangman|anagram|pairs|scribble|taboo|vocab|sentence(?:/full)?|pronunciation|shadowing|conversation|alltag|grammar(?:/topics)?|stories|reading|listen|listening-lab|progress|repeat|stats|settings|script|changelog|placement|mock|dictionary|insights|credits|store|impressum|datenschutz|bedingungen)/?", "dest": "/$1/index.html" },
     { "src": "/api/(.*)", "dest": "/api/proxy?path=$1" }
   ]
 }
