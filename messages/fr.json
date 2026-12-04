@@ -140,5 +140,6 @@
   "speaking_prompts_keywords": "Keywords",
   "speaking_prompts_good": "Good! You used {count} keywords.",
   "speaking_prompts_try": "Try to include some of the keywords in your answer.",
-  "speaking_prompts_empty": "No prompts available for this language yet."
+  "speaking_prompts_empty": "No prompts available for this language yet.",
+  "listening_lab_slow": "Lire lentement"
 }
