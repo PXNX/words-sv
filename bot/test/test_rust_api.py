@@ -62,3 +62,27 @@ def test_service_failure_returns_none(monkeypatch):
     client = httpx.AsyncClient(transport=httpx.MockTransport(handler))
     assert asyncio.run(rust_api.get_version(client=client)) is None
     asyncio.run(client.aclose())
+
+def test_parse_bridge_payload(monkeypatch):
+    monkeypatch.setenv("BOT_API_URL", "http://bot-api.test")
+
+    def handler(request: httpx.Request):
+        assert request.url.path == "/bridge/parse-payload"
+        return httpx.Response(200, json={"ok": True, "kind": "r", "code": "abcdefgh"})
+
+    client = httpx.AsyncClient(transport=httpx.MockTransport(handler))
+    assert asyncio.run(rust_api.parse_bridge_payload("r_abcdefgh", client=client)) == {"ok": True, "kind": "r", "code": "abcdefgh"}
+    asyncio.run(client.aclose())
+
+
+def test_lang_of(monkeypatch):
+    monkeypatch.setenv("BOT_API_URL", "http://bot-api.test")
+
+    def handler(request: httpx.Request):
+        assert request.url.path == "/lang"
+        assert request.url.params["code"] == "de-AT"
+        return httpx.Response(200, json={"lang": "de"})
+
+    client = httpx.AsyncClient(transport=httpx.MockTransport(handler))
+    assert asyncio.run(rust_api.lang_of("de-AT", client=client)) == "de"
+    asyncio.run(client.aclose())
