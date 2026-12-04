@@ -30,4 +30,20 @@ describe('listening lab', () => {
     const profile = ACCENT_PROFILES.find((a) => a.id === 'en-india')!;
     expect(pickVoice(voices, profile)?.lang).toBe('en-IN');
   });
+
+  it('every accent has a tip and voice hints', () => {
+    for (const a of ACCENT_PROFILES) {
+      expect(a.voiceHints.length).toBeGreaterThan(0);
+      expect(a.tip.de.length).toBeGreaterThan(5);
+      expect(a.tip.en.length).toBeGreaterThan(5);
+    }
+  });
+
+  it('noise envs have labels and levels', () => {
+    for (const e of NOISE_ENVS) {
+      expect(e.label.de).toBeTruthy();
+      expect(e.level).toBeGreaterThanOrEqual(0);
+      expect(e.level).toBeLessThanOrEqual(1);
+    }
+  });
 });
