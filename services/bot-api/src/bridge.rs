@@ -6,23 +6,34 @@ pub struct CutRequest {
     pub units: usize,
 }
 
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+pub struct BridgePayload {
+    pub kind: String,
+    pub code: String,
+}
+
 pub fn is_bridge_payload(payload: &str) -> bool {
-    let bytes = payload.as_bytes();
-    if bytes.len() < 10 || bytes.len() > 42 {
-        // r_ + 8..40 = 10..42 chars minmax? actually payload like r_<code> where code 8-40
-        // python: ^[rilg]_[A-Za-z0-9_-]{8,40}$
-    }
+    parse_bridge_payload(payload).is_some()
+}
+
+pub fn parse_bridge_payload(payload: &str) -> Option<BridgePayload> {
     let mut chars = payload.chars();
-    let Some(first) = chars.next() else { return false };
+    let first = chars.next()?;
     if !matches!(first, 'r' | 'i' | 'l' | 'g') {
-        return false;
+        return None;
     }
-    if chars.next() != Some('_') {
-        return false;
+    if chars.next()? != '_' {
+        return None;
     }
     let rest: String = chars.collect();
     let len = rest.chars().count();
-    (8..=40).contains(&len) && rest.chars().all(|c| c.is_ascii_alphanumeric() || c == '_' || c == '-')
+    if !(8..=40).contains(&len) {
+        return None;
+    }
+    if !rest.chars().all(|c| c.is_ascii_alphanumeric() || c == '_' || c == '-') {
+        return None;
+    }
+    Some(BridgePayload { kind: first.to_string(), code: rest })
 }
 
 /// Cuts `value` to at most `units` UTF-16 code units, matching the python bot behavior.
@@ -51,6 +62,14 @@ mod tests {
         assert!(!is_bridge_payload("x_abcdefgh"));
         assert!(!is_bridge_payload("r_short"));
         assert!(!is_bridge_payload("r_abc defgh"));
+    }
+
+    #[test]
+    fn parse_bridge_payload_extracts_kind_and_code() {
+        let p = parse_bridge_payload("g_ABCdef12_-34").unwrap();
+        assert_eq!(p.kind, "g");
+        assert_eq!(p.code, "ABCdef12_-34");
+        assert!(parse_bridge_payload("bad").is_none());
     }
 
     #[test]

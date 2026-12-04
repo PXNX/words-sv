@@ -127,6 +127,23 @@ async fn cut_utf16(Json(req): Json<CutReq>) -> Json<CutResp> {
     Json(CutResp { value: bridge::cut_utf16(&req.value, req.units) })
 }
 
+async fn parse_bridge_payload(Json(req): Json<PayloadReq>) -> (StatusCode, Json<serde_json::Value>) {
+    match bridge::parse_bridge_payload(&req.payload) {
+        Some(p) => (StatusCode::OK, Json(serde_json::json!({ "ok": true, "kind": p.kind, "code": p.code }))),
+        None => (StatusCode::OK, Json(serde_json::json!({ "ok": false }))),
+    }
+}
+
+#[derive(Deserialize)]
+struct LangQuery {
+    code: Option<String>,
+}
+
+async fn lang(Query(q): Query<LangQuery>) -> Json<serde_json::Value> {
+    let lang = texts::lang_of(q.code.as_deref());
+    Json(serde_json::json!({ "lang": lang }))
+}
+
 async fn get_version() -> Json<serde_json::Value> {
     let env = std::env::var("APP_VERSION").ok();
     let cwd = std::env::current_dir().ok();
@@ -141,7 +158,9 @@ fn app() -> Router {
         .route("/games/{id}", get(get_game))
         .route("/games/format-top", post(format_top))
         .route("/text", post(get_text))
+        .route("/lang", get(lang))
         .route("/bridge/is-payload", post(is_bridge_payload))
+        .route("/bridge/parse-payload", post(parse_bridge_payload))
         .route("/bridge/cut", post(cut_utf16))
         .route("/version", get(get_version))
 }
@@ -267,5 +286,31 @@ mod tests {
         let app = app();
         let resp = app.oneshot(Request::builder().uri("/games/nope").body(Body::empty()).unwrap()).await.unwrap();
         assert_eq!(resp.status(), StatusCode::NOT_FOUND);
+    }
+
+    #[tokio::test]
+    async fn lang_endpoint() {
+        let app = app();
+        let resp = app.oneshot(Request::builder().uri("/lang?code=de-AT").body(Body::empty()).unwrap()).await.unwrap();
+        let json = body_json(resp).await;
+        assert_eq!(json["lang"], "de");
+
+        let app = super::app();
+        let resp = app.oneshot(Request::builder().uri("/lang?code=en").body(Body::empty()).unwrap()).await.unwrap();
+        let json = body_json(resp).await;
+        assert_eq!(json["lang"], "en");
+    }
+
+    #[tokio::test]
+    async fn parse_bridge_payload_endpoint() {
+        let app = app();
+        let req = Request::builder().method("POST").uri("/bridge/parse-payload")
+            .header("content-type", "application/json")
+            .body(Body::from(r#"{"payload":"r_abcdefgh"}"#)).unwrap();
+        let resp = app.oneshot(req).await.unwrap();
+        let json = body_json(resp).await;
+        assert_eq!(json["ok"], true);
+        assert_eq!(json["kind"], "r");
+        assert_eq!(json["code"], "abcdefgh");
     }
 }
