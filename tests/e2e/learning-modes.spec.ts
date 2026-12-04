@@ -27,4 +27,10 @@ test.describe('learning modes', () => {
     await expect(page.locator('body')).toContainText(/Listening lab|Hör-Labor/);
     await expect(page.locator('select').first()).toBeVisible();
   });
+
+  test('speaking prompts shows prompt and controls', async ({ page }) => {
+    await page.goto('/speaking');
+    await expect(page.locator('body')).toContainText(/Speaking prompts|Sprechimpulse/);
+    await expect(page.locator('button')).toHaveCountGreaterThan(0);
+  });
 });
