@@ -89,7 +89,7 @@
   {#if !current}
     <div class="note-play p-4 text-center">{m.speaking_prompts_empty({}, { locale })}</div>
   {:else}
-    <div class="card">
+    <div class="card pop-in">
       <p class="prompt-label">{m.speaking_prompts_prompt({}, { locale })}</p>
       <p class="prompt">{promptText}</p>
       <p class="hint">{m.speaking_prompts_hint({}, { locale })}: {hintText}</p>
@@ -106,10 +106,10 @@
       </div>
       {#if !supported}<p class="note-play p-3 text-sm">{m.shadowing_no_mic({}, { locale })}</p>{/if}
       {#if heard || interim}
-        <div class="heard"><p class="heard-label">{m.shadowing_heard({}, { locale })}</p><p class="heard-text">{heard || interim}</p></div>
+        <div class="heard pop-in"><p class="heard-label">{m.shadowing_heard({}, { locale })}</p><p class="heard-text">{heard || interim}</p></div>
       {/if}
       {#if heard}
-        <div class="feedback" role="status">
+        <div class="feedback pop-in" role="status">
           <p class="heard-label">{m.speaking_prompts_keywords({}, { locale })}</p>
           <div class="chips">
             {#each current.keywords as k}
