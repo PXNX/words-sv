@@ -11,6 +11,18 @@ names, scopes and summaries are never translated.
 
 ## Unreleased
 
+## v2.7.0 - 2026-12-04
+
+Pairs memory game, Rust bot API service, and broader test coverage
+
+### New
+#### pairs
+- Add pairs memory match game
+
+#### bot-api
+- Add Rust REST service for bot logic
+- Add Python client for Rust bot-api service
+
 ## v2.6.0 - 2026-12-03
 
 A new Anagram game and more joyful win celebrations.
