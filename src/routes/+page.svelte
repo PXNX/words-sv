@@ -61,6 +61,7 @@ import { haptic } from '#lib/feedback/haptics.js';
   import IconHeadphones from '~icons/material-symbols/headphones-rounded';
   import IconExplore from '~icons/material-symbols/explore-rounded';
   import IconForum from '~icons/material-symbols/forum-rounded';
+  import IconSchool from '~icons/material-symbols/school-rounded';
   import IconEar from '~icons/material-symbols/hearing';
   import IconEye from '~icons/material-symbols/visibility-rounded';
   import IconHand from '~icons/material-symbols/touch-app-rounded';
@@ -132,6 +133,12 @@ import { haptic } from '#lib/feedback/haptics.js';
     grammarDetermine: m.grammar_determine({}, { locale: settings.interfaceLocale }),
     grammarOrder: m.grammar_order({}, { locale: settings.interfaceLocale }),
     grammarFalseFriends: m.grammar_false_friends({}, { locale: settings.interfaceLocale }),
+    grammarTopics: m.grammar_topics_title({}, { locale: settings.interfaceLocale }),
+    homeGrammarTopics: m.home_grammar_topics({}, { locale: settings.interfaceLocale }),
+    shadowing: m.shadowing_title({}, { locale: settings.interfaceLocale }),
+    homeShadowing: m.home_shadowing({}, { locale: settings.interfaceLocale }),
+    listeningLab: m.listening_lab_title({}, { locale: settings.interfaceLocale }),
+    homeListeningLab: m.home_listening_lab({}, { locale: settings.interfaceLocale }),
     streakModeDone: m.streak_mode_done({}, { locale: settings.interfaceLocale }),
     story: m.story_title({}, { locale: settings.interfaceLocale }),
     homeStory: m.story_home({}, { locale: settings.interfaceLocale }),
@@ -183,11 +190,13 @@ import { haptic } from '#lib/feedback/haptics.js';
     stories: { icon: IconStory, title: labels.story, text: labels.homeStory },
     reading: { icon: IconMenuBook, title: labels.reading, text: labels.homeReading },
     listen: { icon: IconHeadphones, title: labels.listen, text: labels.homeListen },
+    listeningLab: { icon: IconHeadphones, title: labels.listeningLab, text: labels.homeListeningLab },
     conversation: { icon: IconForum, title: labels.conversation, text: labels.homeConversation },
     sentence: { icon: IconPen, title: labels.modeSentence, text: labels.homeSentence },
     fullText: { icon: IconArticle, title: labels.modeFullText, text: labels.homeFullText },
     vocab: { icon: IconQuiz, title: labels.wordQuiz, text: labels.homeVocab },
     pronunciation: { icon: IconMic, title: labels.pronunciation, text: labels.homePronunciation },
+    shadowing: { icon: IconMic, title: labels.shadowing, text: labels.homeShadowing },
     script: { icon: IconTranslate, title: labels.modeScript, text: labels.homeScript },
     alltag: { icon: IconEmoji, title: labels.alltag, text: labels.homeAlltag },
     dictionary: { icon: IconDictionary, title: m.dictionary_title({}, { locale: settings.interfaceLocale }), text: m.home_dictionary({}, { locale: settings.interfaceLocale }) },
@@ -195,7 +204,8 @@ import { haptic } from '#lib/feedback/haptics.js';
     grammarFill: { icon: IconEditNote, title: labels.grammarFill, text: labels.homeGrammar },
     grammarDetermine: { icon: IconFactCheck, title: labels.grammarDetermine, text: labels.homeDetermine },
     grammarOrder: { icon: IconSort, title: labels.grammarOrder, text: labels.homeOrder },
-    grammarForms: { icon: IconForms, title: m.grammar_forms({}, { locale: settings.interfaceLocale }), text: m.home_forms({}, { locale: settings.interfaceLocale }) }
+    grammarForms: { icon: IconForms, title: m.grammar_forms({}, { locale: settings.interfaceLocale }), text: m.home_forms({}, { locale: settings.interfaceLocale }) },
+    grammarTopics: { icon: IconSchool, title: labels.grammarTopics, text: labels.homeGrammarTopics }
   });
   const groupLabels = $derived<Record<HomeGroup, string>>({ games: labels.gamesGroup, stories: labels.story, writing: labels.sentenceGroup, vocabulary: labels.vocabularyGroup, grammar: labels.grammarGroup });
   const channelLabels = $derived<Record<Channel | 'all', string>>({
