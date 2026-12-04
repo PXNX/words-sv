@@ -310,6 +310,7 @@ html.dark { --play-line: #0b1626; }
     border-radius: 20px 13px 18px 14px / 14px 18px 13px 20px;
     background: #fffdf7;
     box-shadow: 4px 4px 0 var(--play-line);
+    transition: box-shadow .18s ease, transform .18s ease;
   }
   html.dark .panel-play { background: #213a5d; }
   /* Soft amber note for hints and explanations */
