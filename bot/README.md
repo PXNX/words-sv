@@ -57,9 +57,16 @@ cargo test
 
 ## Deploy the bot
 
-The bot is a long-running process (`cargo run --release` or the built `ptb-words` binary) in `bot/`;
+The bot is a long-running process (the built `ptb-words` binary, or `cargo run --release`) in `bot/`;
 it creates its tables on start. It needs `.env` with `TELEGRAM`, `ADMINS`, `DATABASE_URL` and `TELEGRAM_BRIDGE_SECRET` (see
 `example.env`). After pulling new code, rebuild and restart it: the code is only read at start-up.
+
+Docker (build from the repo root):
+
+```sh
+docker build -f bot/Dockerfile --build-arg APP_VERSION=$(node -p "require('./package.json').version") -t ptb-words .
+docker run --env-file bot/.env ptb-words
+```
 
 ## Deploy the Mini App on Telegram Serverless
 

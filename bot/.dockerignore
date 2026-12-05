@@ -1,0 +1,6 @@
+target/
+.env
+.git/
+.pytest_cache/
+__pycache__/
+miniapp/node_modules/
