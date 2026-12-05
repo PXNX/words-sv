@@ -11,6 +11,21 @@ names, scopes and summaries are never translated.
 
 ## Unreleased
 
+## v2.10.0 - 2026-12-05
+
+Surprise mode picker on home and livelier confetti celebrations.
+
+### New
+#### home
+- Add a "Surprise me" button that starts a random mode, preferring ones not done today
+
+### Improved
+#### feedback
+- Make confetti bursts use gravity, drag, and spin for more joyful win celebrations
+
+#### bot
+- Port the Telegram bot from Python to Rust with CI and a container image
+
 ## v2.9.0 - 2026-12-04
 
 Speaking prompts, deeper grammar topics, and adjustable listening noise
