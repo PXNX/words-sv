@@ -11,6 +11,15 @@ names, scopes and summaries are never translated.
 
 ## Unreleased
 
+## v2.17.0 - 2026-12-05
+
+Taboo combo streaks.
+
+### New
+#### taboo
+- Add a win-combo badge that celebrates consecutive passed explanations
+
+
 ## v2.16.0 - 2026-12-05
 
 Pairs combo streaks.
