@@ -105,8 +105,11 @@ export function comprehensionTexts<Block>(texts: readonly MockText<Block>[]): Mo
 }
 
 /** Builds the test for a level from its word entries (no word is asked twice) and, when given, one of the level's texts. */
-export function buildMockTest<Block = unknown>(language: string, level: Level, entries: Readonly<Record<string, ExamEntry>>, random: () => number, texts: readonly MockText<Block>[] = []): MockTest<Block> {
-  const words = shuffle(Object.keys(entries).filter((word) => entries[word]!.definition), random);
+export function buildMockTest<Block = unknown>(language: string, level: Level, entries: Readonly<Record<string, ExamEntry>>, random: () => number, texts: readonly MockText<Block>[] = [], weights?: ReadonlyMap<string, number>): MockTest<Block> {
+  const base = Object.keys(entries).filter((word) => entries[word]!.definition);
+  const words = weights
+    ? [...base].sort((a, b) => ((weights.get(b) ?? 0) - (weights.get(a) ?? 0)) || (random() - 0.5))
+    : shuffle(base, random);
   const used = new Set<string>();
   const take = (count: number, make: (word: string) => ExamItem | null): ExamItem[] => {
     const out: ExamItem[] = [];
@@ -143,6 +146,120 @@ export function buildMockTest<Block = unknown>(language: string, level: Level, e
 /** The sections a test has, in the order they are taken; speaking only where speech can be transcribed. */
 export function mockSections(test: MockTest, options: { speaking?: boolean } = {}): MockSection[] {
   return [...(['reading', 'text', 'listening', 'language'] as const).filter((section) => test.items[section].length), 'writing', ...(options.speaking ? ['speaking' as const] : [])];
+}
+
+export type MockSectionGuide = {
+  section: MockSection;
+  /** Real exam-style instruction shown before the section starts. */
+  de: string;
+  en: string;
+  /** A short kind tip the learner can reveal on request. */
+  tipDe: string;
+  tipEn: string;
+};
+
+const SECTION_GUIDES: Record<MockSection, MockSectionGuide> = {
+  reading: {
+    section: 'reading',
+    de: 'Du siehst ein Wort. Wähle die passende Bedeutung. Lies ruhig und genau – im echten Test zählt jede Antwort.',
+    en: 'You see a word. Choose the matching meaning. Read carefully — in the real exam every answer counts.',
+    tipDe: 'Tipp: Lies alle Antworten, bevor du wählst. Schließe zuerst Antworten aus, die sicher nicht passen.',
+    tipEn: 'Tip: Read all answers before choosing. First rule out options that clearly do not fit.'
+  },
+  text: {
+    section: 'text',
+    de: 'Lies den Text aufmerksam. Danach beantwortest du Fragen zum Inhalt. Du darfst im Text nachschauen.',
+    en: 'Read the text carefully. Then answer questions about it. You may look back at the text.',
+    tipDe: 'Tipp: Suche im Text nach Schlüsselwörtern aus der Frage. Die Antwort steht oft im selben Absatz.',
+    tipEn: 'Tip: Look for keywords from the question in the text. The answer is often in the same paragraph.'
+  },
+  listening: {
+    section: 'listening',
+    de: 'Du hörst ein Wort. Wähle die richtige Bedeutung. Im echten Test wird nur kurz vorgespielt – du kannst hier bei Bedarf nochmal hören.',
+    en: 'You hear a word. Choose the right meaning. In a real exam it plays only briefly — here you can listen again if you need to.',
+    tipDe: 'Tipp: Höre auf den Wortklang und bekannte Wortteile. Wenn du unsicher bist, vergleiche die Optionen.',
+    tipEn: 'Tip: Listen for the sound and familiar word parts. If unsure, compare the options.'
+  },
+  language: {
+    section: 'language',
+    de: 'Grammatik und Wortformen: Wähle die Form, die in den Satz passt. Achte auf Artikel, Endungen und Verbformen.',
+    en: 'Grammar and word forms: choose the form that fits the sentence. Pay attention to articles, endings and verb forms.',
+    tipDe: 'Tipp: Lies den ganzen Satz. Das Verb und der Kasus zeigen oft, welche Form richtig ist.',
+    tipEn: 'Tip: Read the whole sentence. The verb and case often show which form is right.'
+  },
+  writing: {
+    section: 'writing',
+    de: 'Schreibe einen kurzen Text zur Aufgabe. Achte auf Inhalt, Satzbau und passende Wörter. Es muss nicht perfekt sein.',
+    en: 'Write a short text for the task. Pay attention to content, sentence structure and fitting words. It does not need to be perfect.',
+    tipDe: 'Tipp: Plane kurz: Einleitung, 2–3 Punkte, Schluss. Einfache klare Sätze sind besser als komplizierte Fehler.',
+    tipEn: 'Tip: Plan briefly: opening, 2–3 points, ending. Simple clear sentences are better than complicated mistakes.'
+  },
+  speaking: {
+    section: 'speaking',
+    de: 'Sprich zur Aufgabe. Sprich deutlich und in ganzen Sätzen. Kleine Fehler sind normal – wichtig ist, dass du verstanden wirst.',
+    en: 'Speak about the task. Speak clearly and in full sentences. Small mistakes are normal — what matters is being understood.',
+    tipDe: 'Tipp: Beginne mit einem einfachen Satz zur Aufgabe. Wenn dir ein Wort fehlt, umschreibe es.',
+    tipEn: 'Tip: Start with a simple sentence about the task. If a word is missing, describe it another way.'
+  }
+};
+
+export function sectionGuide(section: MockSection): MockSectionGuide {
+  return SECTION_GUIDES[section];
+}
+
+/** A gentle starter the learner can use when they feel stuck (on request). */
+export function writingStarter(level: Level, lang: string): string {
+  const de: Record<Level, string> = {
+    a1: 'Hallo! Ich heiße ... Ich komme aus ...',
+    a2: 'Hallo! Ich möchte dir von ... erzählen. Zuerst ...',
+    b1: 'Meiner Meinung nach ist das Thema wichtig, weil ... Ein Beispiel ist ...',
+    b2: 'Das Thema hat Vorteile und Nachteile. Einerseits ..., andererseits ... Meiner Ansicht nach ...',
+    c1: 'Die Frage, wie ..., ist heute besonders relevant. Einerseits ..., andererseits ... Abschließend ...',
+    c2: 'Die Behauptung, dass ..., wirft eine grundsätzliche Frage auf. Zwar ..., jedoch ... Insgesamt ...'
+  };
+  const en: Record<Level, string> = {
+    a1: 'Hello! My name is ... I am from ...',
+    a2: 'Hello! I want to tell you about ... First ...',
+    b1: 'In my opinion this topic is important because ... One example is ...',
+    b2: 'This topic has advantages and disadvantages. On the one hand ..., on the other hand ... In my view ...',
+    c1: 'The question of how ... is especially relevant today. On the one hand ..., on the other hand ... In conclusion ...',
+    c2: 'The claim that ... raises a fundamental question. Although ..., however ... Overall ...'
+  };
+  return (lang === 'de' ? de : en)[level];
+}
+
+export type MockMistake = {
+  section: Exclude<MockSection, 'writing' | 'speaking'>;
+  item: ExamItem;
+  chosen: string | null;
+};
+
+/** Wrong or skipped answers, for a kind post-exam review. */
+export function mockMistakes(test: MockTest, answers: Partial<Record<MockSection, readonly ExamAnswer[]>>): MockMistake[] {
+  const mistakes: MockMistake[] = [];
+  for (const section of ['reading', 'text', 'listening', 'language'] as const) {
+    for (const item of test.items[section]) {
+      const given = (answers[section] ?? []).find((answer) => answer.item.id === item.id);
+      const chosen = given?.chosen ?? null;
+      if (chosen !== item.correct) mistakes.push({ section, item, chosen });
+    }
+  }
+  return mistakes;
+}
+
+/** Picks one wrong option to hide as a kind hint (never the correct one). */
+export function eliminateWrongOption(item: ExamItem, random: () => number = Math.random): string | null {
+  const wrong = item.options.filter((option) => option !== item.correct);
+  if (!wrong.length) return null;
+  return wrong[Math.floor(random() * wrong.length)] ?? null;
+}
+
+/** Sections under the pass line, weakest first, for targeted practice suggestions. */
+export function weakMockSections(result: MockResult): MockSection[] {
+  return (Object.entries(result.sections) as [MockSection, number][])
+    .filter(([, score]) => score < MOCK_PASS)
+    .sort((a, b) => a[1] - b[1])
+    .map(([section]) => section);
 }
 
 /** Scores the answers per section and the writing text; the result passes at 60 % with no section under 35 %. */

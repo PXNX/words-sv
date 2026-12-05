@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { appendMockResult, bestMockResult, buildMockTest, comprehensionTexts, mockSections, MOCK_SIZES, parseMockResults, scoreMockTest } from '../src/lib/assessment/mockTest';
+import { appendMockResult, bestMockResult, buildMockTest, comprehensionTexts, eliminateWrongOption, mockMistakes, mockSections, MOCK_SIZES, parseMockResults, scoreMockTest, sectionGuide, weakMockSections, writingStarter } from '../src/lib/assessment/mockTest';
 import { seededRandom } from '../src/lib/assessment/placement';
 import a1 from '../src/lib/data/de.a1.json';
 import b1 from '../src/lib/data/de.b1.json';
@@ -78,5 +78,37 @@ describe('mock test', () => {
     expect(mockSections(test)).toEqual(['reading', 'text', 'listening', 'language', 'writing']);
     const right = test.items.text.map((item) => ({ item, chosen: item.correct }));
     expect(scoreMockTest(test, { text: right }, '', 'de').sections.text).toBe(1);
+  });
+
+  it('gives section guidance and kind starters', () => {
+    for (const section of ['reading', 'text', 'listening', 'language', 'writing', 'speaking'] as const) {
+      const guide = sectionGuide(section);
+      expect(guide.section).toBe(section);
+      expect(guide.en.length).toBeGreaterThan(20);
+      expect(guide.tipDe.length).toBeGreaterThan(10);
+    }
+    expect(writingStarter('a1', 'en')).toContain('Hello');
+    expect(writingStarter('b2', 'de').length).toBeGreaterThan(10);
+  });
+
+  it('weights weak words first when building a test', () => {
+    const weighted = buildMockTest('en', 'a1', a1 as Entries, seededRandom(11), [], new Map([['Haus', 100], ['Kind', 80]]));
+    const words = weighted.items.reading.map((item) => item.word);
+    expect(words.slice(0, 4)).toEqual(expect.arrayContaining(['Haus', 'Kind']));
+  });
+
+  it('eliminates one wrong option and reports mistakes', () => {
+    const item = { id: 'x', kind: 'meaning' as const, level: 'a1' as const, word: 'x', options: ['right', 'w1', 'w2'], correct: 'right' };
+    const eliminated = eliminateWrongOption(item, () => 0);
+    expect(eliminated).not.toBe('right');
+    expect(['w1', 'w2']).toContain(eliminated);
+
+    const test = buildMockTest('de', 'a1', a1 as Entries, seededRandom(12));
+    const answers = { reading: test.items.reading.map((entry, index) => ({ item: entry, chosen: index === 0 ? entry.correct : entry.options.find((o) => o !== entry.correct) ?? null })) };
+    const result = scoreMockTest(test, answers, '', 'de', 1);
+    const mistakes = mockMistakes(test, answers);
+    expect(mistakes.length).toBeGreaterThan(0);
+    expect(mistakes.every((miss) => miss.chosen !== miss.item.correct)).toBe(true);
+    expect(weakMockSections({ ...result, sections: { reading: 0.1, listening: 0.9 } })).toEqual(['reading']);
   });
 });
