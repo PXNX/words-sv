@@ -11,6 +11,15 @@ names, scopes and summaries are never translated.
 
 ## Unreleased
 
+## v2.15.0 - 2026-12-05
+
+Streak milestone celebration on the home screen.
+
+### New
+#### home
+- Celebrate streak milestones (3/7/14/21/30/50/75/100 days) with a banner and confetti
+
+
 ## v2.14.0 - 2026-12-05
 
 Anagram combo streaks.
