@@ -1383,5 +1383,6 @@
   "home_today_stats_empty": "Start a round and build learning time",
   "home_goal_done": "Daily goal reached!",
   "home_goal_progress": "{minutes} of {goal} min today",
-  "home_due_review": "Review due: {count} words"
+  "home_due_review": "Review due: {count} words",
+  "home_streak_milestone": "{count}-day streak! Amazing!"
 }
