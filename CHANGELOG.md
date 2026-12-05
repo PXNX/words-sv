@@ -11,6 +11,15 @@ names, scopes and summaries are never translated.
 
 ## Unreleased
 
+## v2.19.0 - 2026-12-05
+
+Quick practice card for tricky words on the home screen.
+
+### New
+#### home
+- Show a "Practice tricky words" card with recent missed words linking to stories
+
+
 ## v2.18.0 - 2026-12-05
 
 "New" discovery badges on unvisited modes.
