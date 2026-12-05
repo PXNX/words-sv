@@ -223,7 +223,7 @@
         {@const chosen = settings.voiceQuality === id}
         {@const group = voiceGroups[id]}
         <li class="model-card" class:chosen>
-          <button type="button" class="model-pick" role="radio" aria-checked={chosen} onclick={() => chooseVoice(id)} disabled={state === 'none'}>
+          <button type="button" class="model-pick" role="radio" aria-checked={chosen} onclick={() => chooseVoice(id)}>
             <span class="model-radio" aria-hidden="true"></span>
             <span class="model-text">
               <span class="model-name">{engineNames[id]()}{#if id === 'standard'}<span class="model-default">{m.models_default({}, { locale })}</span>{/if}</span>
@@ -274,7 +274,7 @@
         {@const state = modelState(model)}
         {@const chosen = !noLlm && settings.chatModel === model.id}
         <li class="model-card" class:chosen>
-          <button type="button" class="model-pick" role="radio" aria-checked={chosen} onclick={() => pickModel(model)} disabled={!localModel.downloaded.includes(model.id)}>
+          <button type="button" class="model-pick" role="radio" aria-checked={chosen} onclick={() => pickModel(model)}>
             <span class="model-radio" aria-hidden="true"></span>
             <span class="model-text">
               <span class="model-name">{model.label}{#if isRecommended(model, settings.lang)}<span class="model-best" title={m.models_best_for({ language: languageName }, { locale })}><IconStar aria-hidden="true" /> {m.models_best_for({ language: languageName }, { locale })}</span>{/if}</span>
