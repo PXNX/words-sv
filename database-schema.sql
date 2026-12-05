@@ -204,3 +204,22 @@ CREATE INDEX IF NOT EXISTS wordcircle_scribble_guesses_round_idx ON wordcircle_s
 -- Live Scribble presence: a player's page asks for the state every second; one that stopped asking
 -- has been closed, so they drop out of turns and standings until they come back.
 ALTER TABLE wordcircle_scribble_players ADD COLUMN IF NOT EXISTS last_seen TIMESTAMPTZ NOT NULL DEFAULT now();
+
+-- Learning telemetry: per device, per day, per mode (time/counts). Aggregated on ingest; used for
+-- the admin dashboard and a learner's own stats. No personal data beyond the opaque device id.
+CREATE TABLE IF NOT EXISTS wordcircle_telemetry_daily (
+  device_id VARCHAR(64) NOT NULL,
+  day DATE NOT NULL,
+  mode VARCHAR(32) NOT NULL,
+  seconds INTEGER NOT NULL DEFAULT 0,
+  rounds INTEGER NOT NULL DEFAULT 0,
+  correct INTEGER NOT NULL DEFAULT 0,
+  wrong INTEGER NOT NULL DEFAULT 0,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  PRIMARY KEY (device_id, day, mode)
+);
+CREATE INDEX IF NOT EXISTS wordcircle_telemetry_daily_day_idx ON wordcircle_telemetry_daily (day);
+
+-- Account role for admin dashboard access.
+ALTER TABLE wordcircle_telegram_links ADD COLUMN IF NOT EXISTS is_admin BOOLEAN NOT NULL DEFAULT false;
+ALTER TABLE wordcircle_telegram_links ADD COLUMN IF NOT EXISTS email VARCHAR(320) NULL;

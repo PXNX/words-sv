@@ -1373,5 +1373,12 @@
   "mock_kind_note": "Kleiner Hinweis: Fehler sind nicht schlimm – sie zeigen genau, was dich stärker macht.",
   "mock_realistic_note": "Prüfungsmodus: Kein Feedback bis zum Ende, wie in der echten Prüfung. Wenn du möchtest, kannst du dir einen sanften Tipp holen.",
   "home_surprise": "Überrasch mich",
-  "home_surprise_hint": "Zufälliger Modus für dich"
+  "home_surprise_hint": "Zufälliger Modus für dich",
+  "game_combo": "Combo ×{count}",
+  "insights_time_by_mode": "Zeit pro Modus",
+  "insights_total_time": "Gesamt: {time}",
+  "insights_no_time": "Noch keine Zeitdaten. Spiel ein paar Runden!",
+  "insights_time_spent": "Zeit",
+  "home_today_stats": "Heute: {time} · {rounds} Runden",
+  "home_today_stats_empty": "Starte eine Runde und sammle Lernzeit"
 }

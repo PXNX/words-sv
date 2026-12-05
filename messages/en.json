@@ -1373,5 +1373,12 @@
   "mock_kind_note": "Kind note: mistakes are not bad — they show exactly what will make you stronger.",
   "mock_realistic_note": "Exam mode: no feedback until the end, just like the real test. You can ask for a gentle hint when you need one.",
   "home_surprise": "Surprise me",
-  "home_surprise_hint": "A random mode for you"
+  "home_surprise_hint": "A random mode for you",
+  "game_combo": "Combo ×{count}",
+  "insights_time_by_mode": "Time by mode",
+  "insights_total_time": "Total: {time}",
+  "insights_no_time": "No time data yet. Play a few rounds!",
+  "insights_time_spent": "Time",
+  "home_today_stats": "Today: {time} · {rounds} rounds",
+  "home_today_stats_empty": "Start a round and build learning time"
 }
