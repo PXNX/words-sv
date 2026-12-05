@@ -1,10 +1,16 @@
-__pycache__/
+# Rust
+/target/
+
+# Python leftovers (local venvs/logs)
+/__pycache__/
 *.py[cod]
 .pytest_cache/
-.env
 .venv
 venv/
 logs/
+
+# Local config
+.env
 bot/data/
 *.db
 .idea/

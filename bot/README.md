@@ -1,6 +1,6 @@
 # ptb-words
 
-Lives in the words-sv repository under `bot/` (its own history was merged in with it); the paths below are relative to `bot/`.
+Lives in the words-sv repository under `bot/`.
 
 Telegram bot [@word_circle_bot](https://t.me/word_circle_bot) for the WordCircle language app
 ([words-sv](https://words-sv.vercel.app)).
@@ -27,14 +27,14 @@ Telegram bot [@word_circle_bot](https://t.me/word_circle_bot) for the WordCircle
   winner. The rounds run in WordCircle's server (`server/_lib/scribbleGame.ts`); nothing goes to the chat.
 - `/version` shows the WordCircle version (from the repository's `package.json`, or `APP_VERSION`
   when only `bot/` is deployed) with a link to its changelog entry.
-- `/set_cmd` (admins only) sets the profile photo (`bot/res/img/profile.jpg`), name, description and short description in German and English.
+- `/set_cmd` (admins only) sets the profile photo (`res/img/profile.jpg`), name, description and short description in German and English.
 
 ## Layout
 
 | Path | What |
 | --- | --- |
-| `bot/` | python-telegram-bot app (long polling). Owns every update, including `pre_checkout_query` and `successful_payment`. |
-| `bot/store.py` | PostgreSQL donation ledger (`DATABASE_URL`; kept for tax retention). |
+| `src/` | Rust bot (long polling). Owns every update, including `pre_checkout_query` and `successful_payment`. |
+| `res/` | Bot profile assets (photo used by `/set_cmd`). |
 | `miniapp/` | Donation Mini App on [Telegram Serverless](https://core.telegram.org/bots/serverless): static page in `web/`, endpoints `me` and `donate` in `tgcloud/endpoints/`. |
 
 Why the split: Serverless hosts the Mini App front-end and verifies `initData` before an endpoint runs,
@@ -45,18 +45,21 @@ for updates. The `miniapp` project therefore has no `handlers/`.
 ## Run locally
 
 ```sh
-python -m venv venv && venv\Scripts\pip install -r bot\requirements.txt
-copy example.env .env   # fill in TELEGRAM and DATABASE_URL
-run.bat
-set TEST_DATABASE_URL=postgresql://...   # an empty database, for the ledger test
-venv\Scripts\python -m pytest test
+cp example.env .env   # fill in TELEGRAM and DATABASE_URL
+cargo run
+```
+
+Run tests:
+
+```sh
+cargo test
 ```
 
 ## Deploy the bot
 
-The bot is a long-running process (`python main.py` in `bot/`, see `run.bat`) next to a PostgreSQL database;
-it creates its table on start. It needs `.env` with `TELEGRAM`, `ADMINS`, `DATABASE_URL` and `TELEGRAM_BRIDGE_SECRET` (see
-`example.env`). After pulling new code, restart it: the code is only read at start-up.
+The bot is a long-running process (`cargo run --release` or the built `ptb-words` binary) in `bot/`;
+it creates its tables on start. It needs `.env` with `TELEGRAM`, `ADMINS`, `DATABASE_URL` and `TELEGRAM_BRIDGE_SECRET` (see
+`example.env`). After pulling new code, rebuild and restart it: the code is only read at start-up.
 
 ## Deploy the Mini App on Telegram Serverless
 
