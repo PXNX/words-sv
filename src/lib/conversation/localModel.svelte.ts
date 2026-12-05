@@ -45,7 +45,7 @@ export const localModel = $state<{
   provider: 'local' | 'cloud';
 }>({ provider: 'local', status: 'idle', progress: 0, text: '', cached: false, downloaded: [], loaded: null, bytesPerSecond: 0, tokensPerSecond: 0, lastStats: null, device: null, downloads: {} });
 
-export type ModelDownload = { progress: number; bytesPerSecond: number; failed?: boolean };
+export type ModelDownload = { progress: number; bytesPerSecond: number; downloadedMB?: number; totalMB?: number; failed?: boolean };
 const running = new Map<ChatModelId, Promise<void>>();
 
 const speed = createSpeedMeter();
@@ -199,13 +199,17 @@ export function downloadModelFiles(modelId: ChatModelId): Promise<void> {
     }
     const id = webllmId(model, localModel.device.f16);
     const meter = createSpeedMeter();
-    localModel.downloads[modelId] = { progress: 0, bytesPerSecond: 0 };
+    localModel.downloads[modelId] = { progress: 0, bytesPerSecond: 0, downloadedMB: 0, totalMB: model.downloadMB };
     try {
       await runJob(`model-download|${id}`, model.label, '/settings', (control) => worker.request('download', { model: id }, { onUpdate: (reply) => {
         const entry = localModel.downloads[modelId];
         if (entry) {
           entry.progress = reply.progress;
-          if (reply.bytes !== undefined) entry.bytesPerSecond = meter.sample(reply.bytes);
+          if (reply.bytes !== undefined) {
+            entry.bytesPerSecond = meter.sample(reply.bytes);
+            entry.downloadedMB = reply.bytes / (1024 * 1024);
+          }
+          if (reply.totalBytes !== undefined) entry.totalMB = reply.totalBytes / (1024 * 1024);
           // The conversation may be waiting for this very download to load it.
           if (localModel.status === 'loading' && chosenModel().id === modelId) {
             localModel.progress = reply.progress;
