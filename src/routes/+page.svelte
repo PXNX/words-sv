@@ -73,6 +73,7 @@ import { haptic } from '#lib/feedback/haptics.js';
   import { readContinuations } from '#lib/today/continuations.js';
   import { todayTotals, formatDurationShort } from '#lib/stats/telemetrySummary.js';
   import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
+  import IconTrophy from '~icons/fluent-emoji-flat/trophy';
   import type { Component } from 'svelte';
 
   const interfaceDirection = $derived(getTextDirection(settings.interfaceLocale));
@@ -91,6 +92,17 @@ import { haptic } from '#lib/feedback/haptics.js';
     if (localStorage.getItem(key)) return;
     localStorage.setItem(key, '1');
     goalCelebrated = true;
+  });
+
+  const STREAK_MILESTONES = new Set([3, 7, 14, 21, 30, 50, 75, 100]);
+  const streakMilestone = $derived(STREAK_MILESTONES.has(settings.streak.streakCount) ? settings.streak.streakCount : 0);
+  let celebratedMilestone = $state(0);
+  $effect(() => {
+    if (!streakMilestone || typeof localStorage === 'undefined') return;
+    const key = `wordcircle-streak-milestone-${streakMilestone}`;
+    if (localStorage.getItem(key)) return;
+    localStorage.setItem(key, '1');
+    celebratedMilestone = streakMilestone;
   });
   // Existing users who finished the language step before names existed still get asked once.
   const needsName = $derived(!rootOnboarding && !settings.firstName);
@@ -470,6 +482,10 @@ import { haptic } from '#lib/feedback/haptics.js';
     <!-- One daily card: the streak, the next best step and what is waiting to be continued. -->
     <MissedStreakSheet repair={repairOffer} />
     <section class="panel-play home-daily" aria-label={labels.dailyChallenge}>
+      {#if celebratedMilestone > 0}
+        <ConfettiBurst active={true} />
+        <p class="home-milestone pop-in" role="status" aria-live="polite"><IconTrophy class="home-milestone-icon" aria-hidden="true" />{m.home_streak_milestone({ count: num(celebratedMilestone) }, { locale: settings.interfaceLocale })}</p>
+      {/if}
       <StreakStrip />
       <div class="home-goal" aria-live="polite">
         <ConfettiBurst active={goalCelebrated} />
@@ -613,6 +629,11 @@ import { haptic } from '#lib/feedback/haptics.js';
   /* overflow clips the row backgrounds to the rounded corners; min-height keeps the scrolling grid from squeezing the card */
   .home-daily { position:relative;z-index:1;display:grid;min-height:min-content;overflow:hidden; }
   .home-today-stats { margin:0; color:var(--text-soft); font-size:var(--text-xs); font-weight:800; }
+  .home-milestone { margin:0; display:flex; align-items:center; gap:.5rem; padding:.7rem .9rem; background:linear-gradient(90deg,rgba(251,191,36,.22),rgba(94,196,131,.12)); color:#7a4b00; font-size:var(--text-sm); font-weight:900; border-bottom:1.5px solid rgba(217,119,6,.18); }
+  :global(html.dark) .home-milestone { color:#fcd34d; background:linear-gradient(90deg,rgba(251,191,36,.12),rgba(94,196,131,.08)); }
+  .home-milestone :global(.home-milestone-icon) { width:1.3rem; height:1.3rem; flex:none; animation:milestone-bounce .7s cubic-bezier(.34,1.56,.64,1) both; }
+  @keyframes milestone-bounce { 0%{transform:scale(.4) rotate(-10deg);opacity:0} 60%{transform:scale(1.15) rotate(6deg)} 100%{transform:scale(1) rotate(0);opacity:1} }
+  @media (prefers-reduced-motion:reduce) { .home-milestone :global(.home-milestone-icon) { animation:none; } }
   .home-goal { padding:.55rem .85rem 0; display:grid; gap:.35rem; }
   .home-goal-row { display:flex; align-items:baseline; justify-content:space-between; gap:.5rem; flex-wrap:wrap; }
   .home-goal-label { color:var(--color-accent); font-size:var(--text-xs); font-weight:900; }
