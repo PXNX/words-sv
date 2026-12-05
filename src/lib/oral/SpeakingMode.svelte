@@ -73,7 +73,7 @@
     if (!current) return;
     const lower = text.toLowerCase();
     matched = current.keywords.filter((k) => lower.includes(k.toLowerCase()));
-    if (matched.length > 0) { playSuccessSound(settings.sound, 'pronunciation'); haptic('success'); void settings.recordStreak('pronunciation_correct'); }
+    if (matched.length > 0) { playSuccessSound(settings.sound, 'pronunciation'); haptic('success'); void settings.recordStreak('pronunciation_practised'); }
     logAnswer(lang, 'speak', `PROMPT:${current.id}`, matched.length > 0);
   }
 

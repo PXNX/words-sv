@@ -19,7 +19,7 @@ test.describe('learning modes', () => {
   test('shadowing shows a sentence and controls', async ({ page }) => {
     await page.goto('/shadowing');
     await expect(page.locator('body')).toContainText(/Shadowing|Nachsprechen/);
-    await expect(page.locator('button')).toHaveCountGreaterThan(0);
+    expect(await page.locator('button').count()).toBeGreaterThan(0);
   });
 
   test('listening lab shows noise and accent controls', async ({ page }) => {
@@ -31,6 +31,6 @@ test.describe('learning modes', () => {
   test('speaking prompts shows prompt and controls', async ({ page }) => {
     await page.goto('/speaking');
     await expect(page.locator('body')).toContainText(/Speaking prompts|Sprechimpulse/);
-    await expect(page.locator('button')).toHaveCountGreaterThan(0);
+    expect(await page.locator('button').count()).toBeGreaterThan(0);
   });
 });
