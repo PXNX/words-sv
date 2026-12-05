@@ -81,6 +81,8 @@ import { haptic } from '#lib/feedback/haptics.js';
   let rootOnboarding = $state(false);
   let streakTimer: number | null = null;
   let todayTime = $state({ seconds: 0, rounds: 0 });
+  const DAILY_GOAL_SECONDS = 5 * 60;
+  const todayGoalPct = $derived(Math.min(100, Math.round((todayTime.seconds / DAILY_GOAL_SECONDS) * 100)));
   // Existing users who finished the language step before names existed still get asked once.
   const needsName = $derived(!rootOnboarding && !settings.firstName);
   // Keeps the welcome flow open through its name, character and finale steps after the language.
@@ -460,7 +462,15 @@ import { haptic } from '#lib/feedback/haptics.js';
     <MissedStreakSheet repair={repairOffer} />
     <section class="panel-play home-daily" aria-label={labels.dailyChallenge}>
       <StreakStrip />
-      <p class="home-today-stats" aria-live="polite">{todayTime.rounds > 0 || todayTime.seconds > 0 ? m.home_today_stats({ time: formatDurationShort(todayTime.seconds), rounds: num(todayTime.rounds) }, { locale: settings.interfaceLocale }) : m.home_today_stats_empty({}, { locale: settings.interfaceLocale })}</p>
+      <div class="home-goal" aria-live="polite">
+        <div class="home-goal-row">
+          <p class="home-today-stats">{todayTime.rounds > 0 || todayTime.seconds > 0 ? m.home_today_stats({ time: formatDurationShort(todayTime.seconds), rounds: num(todayTime.rounds) }, { locale: settings.interfaceLocale }) : m.home_today_stats_empty({}, { locale: settings.interfaceLocale })}</p>
+          <span class="home-goal-label">{todayGoalPct >= 100 ? m.home_goal_done({}, { locale: settings.interfaceLocale }) : m.home_goal_progress({ minutes: num(Math.floor(todayTime.seconds / 60)), goal: num(5) }, { locale: settings.interfaceLocale })}</span>
+        </div>
+        <div class="home-goal-track" role="progressbar" aria-valuenow={todayGoalPct} aria-valuemin={0} aria-valuemax={100} aria-label={m.home_goal_progress({ minutes: num(Math.floor(todayTime.seconds / 60)), goal: num(5) }, { locale: settings.interfaceLocale })}>
+          <div class="home-goal-fill" class:done={todayGoalPct >= 100} style={`width:${todayGoalPct}%`}></div>
+        </div>
+      </div>
       {#if repairOffer}
         <div class="home-daily-row home-repair">
           <p>{labels.streakRepairHint(repairOffer.streakCount, REPAIR_WORDS)}</p>
@@ -586,7 +596,16 @@ import { haptic } from '#lib/feedback/haptics.js';
 
   /* overflow clips the row backgrounds to the rounded corners; min-height keeps the scrolling grid from squeezing the card */
   .home-daily { position:relative;z-index:1;display:grid;min-height:min-content;overflow:hidden; }
-  .home-today-stats { margin:0; padding:.55rem .85rem 0; color:var(--text-soft); font-size:var(--text-xs); font-weight:800; }
+  .home-today-stats { margin:0; color:var(--text-soft); font-size:var(--text-xs); font-weight:800; }
+  .home-goal { padding:.55rem .85rem 0; display:grid; gap:.35rem; }
+  .home-goal-row { display:flex; align-items:baseline; justify-content:space-between; gap:.5rem; flex-wrap:wrap; }
+  .home-goal-label { color:var(--color-accent); font-size:var(--text-xs); font-weight:900; }
+  .home-goal-track { height:.55rem; border-radius:999px; background:rgba(19,92,64,.1); overflow:hidden; border:1.5px solid rgba(19,92,64,.12); }
+  :global(html.dark) .home-goal-track { background:rgba(124,202,164,.1); border-color:rgba(124,202,164,.18); }
+  .home-goal-fill { height:100%; border-radius:999px; background:linear-gradient(90deg,#2f8f5b,#7ed9a3); transition:width .5s cubic-bezier(.34,1.2,.64,1); min-width:0; }
+  .home-goal-fill.done { background:linear-gradient(90deg,#2f8f5b,#f0c36a,#7ed9a3); background-size:200% 100%; animation:goal-shimmer 1.6s ease-in-out infinite; box-shadow:0 0 0 2px rgba(240,195,106,.18); }
+  @keyframes goal-shimmer { 0%,100% { background-position:0% 50%; } 50% { background-position:100% 50%; } }
+  @media (prefers-reduced-motion:reduce) { .home-goal-fill { transition:none; } .home-goal-fill.done { animation:none; } }
   .home-daily > :global(* + *) { border-top:1.5px dashed var(--line-soft); }
   .home-daily-row { color:inherit;text-decoration:none; }
   .home-daily-row:focus-visible { outline:3px dashed var(--sun);outline-offset:-3px; }

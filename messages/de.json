@@ -1380,5 +1380,7 @@
   "insights_no_time": "Noch keine Zeitdaten. Spiel ein paar Runden!",
   "insights_time_spent": "Zeit",
   "home_today_stats": "Heute: {time} · {rounds} Runden",
-  "home_today_stats_empty": "Starte eine Runde und sammle Lernzeit"
+  "home_today_stats_empty": "Starte eine Runde und sammle Lernzeit",
+  "home_goal_done": "Tagesziel geschafft!",
+  "home_goal_progress": "{minutes} von {goal} Min. heute"
 }
