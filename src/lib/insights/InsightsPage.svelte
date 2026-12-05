@@ -17,6 +17,7 @@
   import { variant } from '#lib/experiments/experiments.svelte.js';
   import { flagsAsText, readFlags, removeFlag, writeFlags, type ContentFlag } from '#lib/content/flags.js';
   import { dailyActivity, modeAccuracy, returnRates } from './insights.js';
+  import { readLocalTelemetry } from '#lib/stats/telemetry.js';
   import IconCopy from '~icons/material-symbols/content-copy-rounded';
   import IconClose from '~icons/material-symbols/close-rounded';
 
@@ -37,6 +38,23 @@
   const pictures = $derived(presentationReport(mine, 'image'));
   const animations = $derived(presentationReport(mine, 'animation'));
   const experimentKeys = Object.keys(EXPERIMENTS) as ExperimentKey[];
+  const telemetry = $derived(readLocalTelemetry().filter((b) => b.seconds > 0 || b.rounds > 0));
+  const timeByMode = $derived(() => {
+    const map = new Map<string, { seconds: number; rounds: number; correct: number; wrong: number }>();
+    for (const b of telemetry) {
+      const cur = map.get(b.mode) ?? { seconds: 0, rounds: 0, correct: 0, wrong: 0 };
+      cur.seconds += b.seconds; cur.rounds += b.rounds; cur.correct += b.correct; cur.wrong += b.wrong;
+      map.set(b.mode, cur);
+    }
+    return [...map.entries()].map(([mode, v]) => ({ mode, ...v })).sort((a,b) => b.seconds - a.seconds);
+  });
+  const totalSeconds = $derived(timeByMode().reduce((s, r) => s + r.seconds, 0));
+  function fmtDuration(sec: number) {
+    const m = Math.floor(sec / 60);
+    if (m < 60) return `${num(m)} min`;
+    const h = Math.floor(m / 60);
+    return `${num(h)} h ${num(m % 60)} min`;
+  }
 
   const modeNames = $derived<Partial<Record<EventMode, string>>>({
     vocab: m.mode_word_quiz({}, locale), reading: m.reading_title({}, locale), listen: m.story_listen({}, locale), speak: m.mode_pronunciation({}, locale),
@@ -117,6 +135,28 @@
     {/if}
   </section>
 
+  <section class="panel-play" aria-labelledby="insights-time">
+    <h2 id="insights-time">{m.insights_time_by_mode({}, locale)}</h2>
+    {#if timeByMode().length}
+      <p class="insights-note">{m.insights_total_time({ time: fmtDuration(totalSeconds) }, locale)}</p>
+      <table>
+        <thead><tr><th scope="col">{m.insights_mode({}, locale)}</th><th scope="col">{m.insights_time_spent({}, locale)}</th><th scope="col">{m.insights_answers({}, locale)}</th><th scope="col">{m.insights_right({}, locale)}</th></tr></thead>
+        <tbody>
+          {#each timeByMode() as row (row.mode)}
+            <tr>
+              <th scope="row">{modeNames[row.mode as EventMode] ?? row.mode}</th>
+              <td>{fmtDuration(row.seconds)}</td>
+              <td>{num(row.rounds)}</td>
+              <td>{row.rounds ? percent(row.correct / row.rounds) : '–'}</td>
+            </tr>
+          {/each}
+        </tbody>
+      </table>
+    {:else}
+      <p class="insights-note">{loaded ? m.insights_no_time({}, locale) : m.insights_loading({}, locale)}</p>
+    {/if}
+  </section>
+
   <section class="panel-play" aria-labelledby="insights-experiments">
     <h2 id="insights-experiments">{m.insights_experiments({}, locale)}</h2>
     <p class="insights-note">{m.insights_experiments_hint({}, locale)}</p>
@@ -147,6 +187,8 @@
       <p class="insights-note">{m.insights_flags_empty({}, locale)}</p>
     {/if}
   </section>
+
+  <p class="insights-note insights-admin-link"><a href="/insights/admin">Admin</a></p>
 </main>
 
 <style>
@@ -181,4 +223,6 @@
   .insights-flags strong { font-size:var(--text-sm);overflow-wrap:anywhere; }
   .insights-flags span { color:var(--text-soft);font-size:var(--text-xs);font-weight:600;overflow-wrap:anywhere; }
   .insights section > .btn-play { justify-self:start; }
+  .insights-admin-link { text-align:center; margin: .25rem 0 0; }
+  .insights-admin-link a { color: var(--text-soft); font-size: var(--text-xs); font-weight: 700; }
 </style>
