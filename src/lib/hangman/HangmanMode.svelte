@@ -9,6 +9,7 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
   import { reportGroupScore } from '#lib/games/groupGame.svelte.js';
   import { hangmanScore } from '#lib/games/groupGameRules.js';
   import { m } from '#lib/paraglide/messages.js';
+  import IconFire from '~icons/fluent-emoji-flat/fire';
   import { settings } from '#lib/state/settings.svelte.js';
   import { spokenWord, wordDefinitions, wordMetadata, type Language } from '#lib/data/vocabulary.js';
   import { wiktionaryUrl } from '#lib/vocab/wiktionary.js';
@@ -117,6 +118,7 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
 
   // A lost round's word goes on the story mode's practice list.
   let recordedLoss = '';
+  let winCombo = $state(0);
   $effect(() => {
     if (!lost || recordedLoss === target) return;
     recordedLoss = target;
@@ -128,6 +130,7 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
     if (!finished || !target || recordedCompletion === target) return;
     recordedCompletion = target;
     logAnswer(language, 'hangman', `HANGMAN:${target}`, won);
+    if (won) winCombo += 1; else winCombo = 0;
     void settings.recordStreak('hangman_completed');
     if (won) playSuccessSound(settings.sound, 'pronunciation');
     haptic(won ? 'win' : 'error');
@@ -185,6 +188,11 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
         </span>
       </div>
 
+      {#if winCombo >= 2}
+        {#key winCombo}
+          <p class="hm-combo" aria-live="polite"><IconFire class="hm-combo-icon" aria-hidden="true" /> {m.game_combo({ count: String(winCombo) }, { locale: settings.interfaceLocale })}</p>
+        {/key}
+      {/if}
       <div class="flex flex-wrap justify-center gap-[clamp(.2rem,1.2vw,.35rem)] text-[clamp(1.35rem,7vw,2.2rem)]" role="img" aria-label={wordLabel}>
         {#each letters as letter, index (index)}
           {@const shown = guessedSet.has(letter)}
@@ -233,8 +241,13 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
   :global(html.dark) .hm-slot-won { border-bottom-color: #7fc08f; }
   :global(html.dark) .hm-slot-missed { color: #f08a80; border-bottom-color: #f08a80; }
 
+  .hm-combo { margin:0; display:inline-flex; align-items:center; gap:.35rem; justify-self:center; padding:.28rem .75rem; border:2px solid #d97706; border-radius:999px; background:rgba(251,191,36,.18); color:#92400e; font-size:.8rem; font-weight:900; letter-spacing:.02em; box-shadow:2px 2px 0 rgba(146,64,14,.18); animation:hm-combo-pop .38s cubic-bezier(.34,1.56,.64,1) both; }
+  .hm-combo :global(.hm-combo-icon) { width:1rem; height:1rem; flex:none; }
+  :global(html.dark) .hm-combo { background:rgba(251,191,36,.14); color:#fcd34d; border-color:#f59e0b; }
+  @keyframes hm-combo-pop { 0% { opacity:0; transform:scale(.7) translateY(.3rem); } 60% { transform:scale(1.08) translateY(-.05rem); } 100% { opacity:1; transform:scale(1) translateY(0); } }
+
   @media (prefers-reduced-motion: reduce) {
-    .hm-part, .hm-letter, .hm-reveal { animation: none; }
+    .hm-part, .hm-letter, .hm-reveal, .hm-combo { animation: none; }
     .hm-life { transition: none; }
   }
 </style>
