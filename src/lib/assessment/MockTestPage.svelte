@@ -28,9 +28,14 @@
   import type { ReadingBlock } from '#lib/story/readingTexts.js';
   import { supportsExam, type ExamAnswer, type ExamEntry, type ExamItem } from './examItems.js';
   import { PLACEMENT_LEVELS, seededRandom } from './placement.js';
-  import { appendMockResult, bestMockResult, buildMockTest, mockSections, type MockText, MOCK_PASS, MOCK_RESULTS_KEY, MOCK_SECTION_MIN, parseMockResults, scoreMockTest, type MockResult, type MockSection, type MockTest } from './mockTest.js';
+  import { appendMockResult, bestMockResult, buildMockTest, eliminateWrongOption, mockMistakes, mockSections, sectionGuide, weakMockSections, writingStarter, type MockMistake, type MockText, MOCK_PASS, MOCK_RESULTS_KEY, MOCK_SECTION_MIN, parseMockResults, scoreMockTest, type MockResult, type MockSection, type MockTest } from './mockTest.js';
+  import { weakSpotWeights } from '#lib/story/weakSpots.js';
+  import { readMissedWords } from '#lib/story/missedWords.js';
+  import { ledgerEntriesFor, readReviewLedger } from '#lib/review/ledger.js';
+  import { normalizeReviewProgress, VOCABULARY_REVIEW_STORAGE_PREFIX } from '#lib/vocab/spacedRepetition.js';
+  import { vocabularyLevels } from '#lib/data/vocabulary.js';
 
-  type Phase = 'loading' | 'intro' | 'questions' | 'writing' | 'speaking' | 'result' | 'unavailable';
+  type Phase = 'loading' | 'intro' | 'section-intro' | 'questions' | 'writing' | 'speaking' | 'result' | 'unavailable';
   type Recognition = { lang: string; continuous: boolean; interimResults: boolean; start: () => void; stop: () => void; abort: () => void; onresult: ((event: { resultIndex: number; results: ArrayLike<ArrayLike<{ transcript: string }> & { isFinal: boolean }> }) => void) | null; onerror: ((event: { error: string }) => void) | null; onend: (() => void) | null };
   type RecognitionCtor = new () => Recognition;
 
@@ -59,6 +64,12 @@
   let spokenRubric = $state<RubricScore | null>(null);
   let recognition: Recognition | null = null;
   const entries: Partial<Record<Level, Record<string, ExamEntry>>> = {};
+  // Kind assistance (on request): a hidden wrong option / a tip / a writing starter.
+  let eliminated = $state<string | null>(null);
+  let showHint = $state(false);
+  let showStarter = $state(false);
+  let showReview = $state(false);
+  let mistakes = $state<MockMistake[]>([]);
 
   const section = $derived(sections[sectionIndex]);
   const questions = $derived(section && section !== 'writing' && section !== 'speaking' && test ? test.items[section] : []);
@@ -66,10 +77,14 @@
   const best = $derived(bestMockResult(history, language, level));
   const words = $derived(text.trim() ? text.trim().split(/\s+/u).length : 0);
   const answered = $derived(Object.values(answers).reduce((sum, list) => sum + (list?.length ?? 0), 0));
-  const totalQuestions = $derived(test ? test.items.reading.length + test.items.listening.length + test.items.language.length : 0);
-  const extraSteps = $derived(sections.includes('speaking') ? 2 : 1);
-  const progress = $derived(phase === 'speaking' ? (totalQuestions + 1) / (totalQuestions + extraSteps) : phase === 'writing' ? totalQuestions / (totalQuestions + extraSteps) : answered / Math.max(1, totalQuestions + extraSteps));
+  const totalQuestions = $derived(test ? test.items.reading.length + test.items.listening.length + test.items.language.length + test.items.text.length : 0);
+  const extraSteps = $derived((sections.includes('writing') ? 1 : 0) + (sections.includes('speaking') ? 1 : 0));
+  const progress = $derived(phase === 'speaking' ? (totalQuestions + (sections.includes('writing') ? 1 : 0)) / Math.max(1, totalQuestions + extraSteps) : phase === 'writing' ? totalQuestions / Math.max(1, totalQuestions + extraSteps) : answered / Math.max(1, totalQuestions + extraSteps));
   const spokenWords = $derived(`${spoken} ${hearing}`.trim() ? `${spoken} ${hearing}`.trim().split(/\s+/u).length : 0);
+  const currentGuide = $derived(sectionGuide(sections[sectionIndex] ?? 'reading'));
+  const weakSections = $derived(result ? weakMockSections(result) : []);
+  const practiceHref = (key: MockSection) => ({ reading: '/alltag', text: '/reading', listening: '/listen', language: '/grammar/topics', writing: '/write', speaking: '/speaking' } as const)[key];
+  const practiceLabel = (key: MockSection) => ({ reading: m.mock_practice_reading, text: m.mock_practice_text, listening: m.mock_practice_listening, language: m.mock_practice_language, writing: m.mock_practice_writing, speaking: m.mock_practice_speaking } as const)[key]({}, locale);
 
   const sectionName = (key: MockSection) => ({ reading: m.mock_section_reading, text: m.mock_section_text, listening: m.mock_section_listening, language: m.mock_section_language, writing: m.mock_section_writing, speaking: m.mock_section_speaking })[key]({}, locale);
   // Leaving the page mid-recording releases the microphone.
@@ -112,12 +127,38 @@
     }
   }
 
+  function readProgressMap(lang: string, upto: Level): Record<string, import('#lib/vocab/spacedRepetition.js').ReviewProgress> {
+    const progress: Record<string, import('#lib/vocab/spacedRepetition.js').ReviewProgress> = {};
+    const rank = vocabularyLevels.indexOf(upto);
+    const levels = rank >= 0 ? vocabularyLevels.slice(0, rank + 1) : [upto];
+    for (const entry of levels) {
+      try {
+        const parsed: unknown = JSON.parse(localStorage.getItem(`${VOCABULARY_REVIEW_STORAGE_PREFIX}:${lang}:${entry}`) ?? '{}');
+        if (!parsed || typeof parsed !== 'object') continue;
+        for (const [word, value] of Object.entries(parsed)) progress[word] = normalizeReviewProgress(value);
+      } catch { /* ignore broken storage */ }
+    }
+    return progress;
+  }
+
+  function computeWeights(): ReadonlyMap<string, number> | undefined {
+    try {
+      const missed = readMissedWords(language);
+      const ledger = ledgerEntriesFor(readReviewLedger(), language);
+      const progress = readProgressMap(language, level);
+      const weights = weakSpotWeights({ missed, ledger, progress }, Date.now());
+      return weights.size ? weights : undefined;
+    } catch {
+      return undefined;
+    }
+  }
+
   async function start() {
     if (starting) return;
     starting = true;
     const texts = await levelTexts();
     starting = false;
-    const built = buildMockTest(language, level, entries[level] ?? {}, seededRandom(Date.now()), texts);
+    const built = buildMockTest(language, level, entries[level] ?? {}, seededRandom(Date.now()), texts, computeWeights());
     test = built;
     sections = mockSections(built, { speaking: speakingSupported });
     sectionIndex = 0;
@@ -129,7 +170,28 @@
     result = null;
     rubric = null;
     spokenRubric = null;
-    phase = sections[0] === 'writing' ? 'writing' : 'questions';
+    eliminated = null;
+    showHint = false;
+    showStarter = false;
+    showReview = false;
+    mistakes = [];
+    phase = 'section-intro';
+  }
+
+  function resetHint() {
+    eliminated = null;
+    showHint = false;
+  }
+
+  function beginSection() {
+    const current = sections[sectionIndex];
+    if (!current) { finish(); return; }
+    resetHint();
+    showStarter = false;
+    itemIndex = 0;
+    if (current === 'writing') phase = 'writing';
+    else if (current === 'speaking') phase = 'speaking';
+    else phase = 'questions';
   }
 
   function choose(chosen: string | null) {
@@ -139,15 +201,21 @@
     haptic('tap');
     if (itemIndex < questions.length - 1) {
       itemIndex += 1;
+      resetHint();
       return;
     }
     itemIndex = 0;
     sectionIndex += 1;
-    if (sections[sectionIndex] === 'writing') phase = 'writing';
+    resetHint();
+    if (sections[sectionIndex]) phase = 'section-intro';
+    else finish();
   }
 
   function handIn() {
-    if (sections.includes('speaking')) phase = 'speaking';
+    if (listening) stopListening();
+    sectionIndex += 1;
+    resetHint();
+    if (sections[sectionIndex]) phase = 'section-intro';
     else finish();
   }
 
@@ -198,6 +266,7 @@
     rubric = scoreRubric(text, language, level);
     spokenRubric = speaking ? scoreSpokenRubric(spoken, language, level) : null;
     result = scoreMockTest(test, answers, text, language, Date.now(), speaking ? spoken : undefined);
+    mistakes = mockMistakes(test, answers);
     logAnswer(language, 'write', `MOCK:WRITE:${test.writing.id}`, null, { level, score: rubric.total });
     if (spokenRubric) logAnswer(language, 'speak', `MOCK:SPEAK:${test.speaking.id}`, null, { level, score: spokenRubric.total });
     history = appendMockResult(history, result);
@@ -238,6 +307,7 @@
       <span class="mock-lilith" aria-hidden="true"><StoryCharacter id="lilith" mood="curious" /></span>
       <h1>{m.mock_heading({}, locale)}</h1>
       <p>{m.mock_intro({ pass: percent(MOCK_PASS), min: percent(MOCK_SECTION_MIN) }, locale)}</p>
+      <p class="mock-kind-note">{m.mock_realistic_note({}, locale)}</p>
       <div class="mock-levels" role="radiogroup" aria-label={m.mock_level_label({}, locale)}>
         {#each levels as entry (entry)}
           <button type="button" role="radio" aria-checked={entry === level} class:active={entry === level} onclick={() => (level = entry)}>{entry.toUpperCase()}</button>
@@ -245,6 +315,14 @@
       </div>
       <p class="mock-best">{best ? m.mock_best({ percent: percent(best.total) }, locale) : ' '}</p>
       <button type="button" class="btn-play btn-play-ink mock-cta" onclick={start} disabled={starting}>{m.mock_start({ level: level.toUpperCase() }, locale)}</button>
+    </div>
+  {:else if phase === 'section-intro'}
+    <div class="mock-panel" in:fly={{ y: 16, duration: ms(280) }}>
+      <p class="mock-section">{sectionName(sections[sectionIndex] ?? 'reading')} · {m.mock_section_intro({}, locale)}</p>
+      <h1 class="mock-section-title">{sectionName(sections[sectionIndex] ?? 'reading')}</h1>
+      <p class="mock-guide">{settings.interfaceLocale === 'de' ? currentGuide.de : currentGuide.en}</p>
+      <p class="mock-kind-note">{m.mock_kind_note({}, locale)}</p>
+      <button type="button" class="btn-play btn-play-ink mock-cta" onclick={beginSection}>{m.mock_section_start({}, locale)}</button>
     </div>
   {:else if phase === 'questions' && item && section}
     <p class="mock-section">{sectionName(section)} · {m.placement_question({ current: num(itemIndex + 1), total: num(questions.length) }, locale)}</p>
@@ -267,9 +345,22 @@
         {:else if item.kind === 'grammar'}
           <p class="mock-sentence" lang={language} dir="ltr">{item.before}<span class="mock-gap">___</span>{item.after ? ` ${item.after}`.replace(/^ ([.,!?])/u, '$1') : ''}</p>
         {/if}
+        <div class="mock-help">
+          <button type="button" class="mock-help-btn" onclick={() => (showHint = !showHint)}>{showHint ? m.mock_hint_hide({}, locale) : m.mock_hint({}, locale)}</button>
+          {#if showHint}
+            <div class="mock-help-panel" in:fly={{ y: 8, duration: ms(180) }}>
+              <p>{settings.interfaceLocale === 'de' ? sectionGuide(section).tipDe : sectionGuide(section).tipEn}</p>
+              {#if !eliminated}
+                <button type="button" class="mock-help-action" onclick={() => (eliminated = eliminateWrongOption(item!, Math.random))}>{m.mock_eliminate({}, locale)}</button>
+              {:else}
+                <p class="mock-eliminated">{m.mock_eliminated({}, locale)}</p>
+              {/if}
+            </div>
+          {/if}
+        </div>
         <div class="mock-options" class:long={item.kind === 'meaning' || item.kind === 'listening' || item.kind === 'comprehension'} lang={language} dir="ltr">
           {#each item.options as option (option)}
-            <button type="button" class="btn-play btn-play-choice" onclick={() => choose(option)}>{option}</button>
+            <button type="button" class="btn-play btn-play-choice" class:eliminated={option === eliminated} disabled={option === eliminated} onclick={() => choose(option)}>{option}</button>
           {/each}
         </div>
         <button type="button" class="mock-skip" onclick={() => choose(null)}>{m.placement_skip({}, locale)}</button>
@@ -279,6 +370,12 @@
     <div class="mock-card" in:fly={{ x: 24, duration: ms(220) }}>
       <p class="mock-section">{sectionName('writing')}</p>
       <p class="mock-prompt">{settings.interfaceLocale === 'de' ? test.writing.de : test.writing.en}</p>
+      <div class="mock-help">
+        <button type="button" class="mock-help-btn" onclick={() => (showStarter = !showStarter)}>{showStarter ? m.mock_starter_hide({}, locale) : m.mock_starter({}, locale)}</button>
+        {#if showStarter}
+          <p class="mock-help-panel" in:fly={{ y: 8, duration: ms(180) }}>{writingStarter(level, settings.interfaceLocale)}</p>
+        {/if}
+      </div>
       <textarea class="mock-text" bind:value={text} rows={10} lang={language} placeholder={m.full_text_placeholder({}, locale)}></textarea>
       <p class="mock-words">{m.sentence_words({ count: num(words) }, locale)}</p>
       <button type="button" class="btn-play btn-play-ink mock-cta" onclick={handIn}>{sections.includes('speaking') ? m.mock_next({}, locale) : m.mock_finish({}, locale)}</button>
@@ -288,6 +385,12 @@
       <p class="mock-section">{sectionName('speaking')}</p>
       <p class="mock-prompt">{settings.interfaceLocale === 'de' ? test.speaking.de : test.speaking.en}</p>
       <p class="mock-hint">{m.mock_speaking_hint({}, locale)}</p>
+      <div class="mock-help">
+        <button type="button" class="mock-help-btn" onclick={() => (showStarter = !showStarter)}>{showStarter ? m.mock_starter_hide({}, locale) : m.mock_starter({}, locale)}</button>
+        {#if showStarter}
+          <p class="mock-help-panel" in:fly={{ y: 8, duration: ms(180) }}>{writingStarter(level, settings.interfaceLocale)}</p>
+        {/if}
+      </div>
       <button type="button" class="btn-play btn-play-round mock-mic {listening ? 'btn-play-ink listening' : 'btn-play-soft'}" onclick={() => (listening ? stopListening() : startListening())} aria-pressed={listening} aria-label={listening ? m.mock_speaking_stop({}, locale) : m.mock_speaking_start({}, locale)}>
         {#if listening}<IconStop aria-hidden="true" />{:else}<IconMic aria-hidden="true" />{/if}
       </button>
@@ -307,6 +410,35 @@
           <li class:low={value < MOCK_SECTION_MIN}><span>{sectionName(key)}</span><span class="mock-score-bar"><i style={`width:${value * 100}%`}></i></span><b>{percent(value)}</b></li>
         {/each}
       </ol>
+      <p class="mock-kind-note">{m.mock_kind_note({}, locale)}</p>
+      {#if weakSections.length}
+        <div class="mock-practice">
+          <p class="mock-practice-title">{m.mock_practice_next({}, locale)}</p>
+          <div class="mock-practice-links">
+            {#each weakSections as key (key)}
+              <a class="btn-play btn-play-soft mock-practice-link" href={practiceHref(key)}>{practiceLabel(key)}</a>
+            {/each}
+          </div>
+        </div>
+      {/if}
+      <div class="mock-review">
+        <button type="button" class="mock-help-btn" onclick={() => (showReview = !showReview)}>{m.mock_review({}, locale)} ({mistakes.length})</button>
+        {#if showReview}
+          {#if mistakes.length === 0}
+            <p class="mock-help-panel">{m.mock_review_empty({}, locale)}</p>
+          {:else}
+            <ol class="mock-review-list">
+              {#each mistakes as miss (`${miss.section}:${miss.item.id}`)}
+                <li class="mock-review-item">
+                  <p class="mock-review-q">{miss.item.kind === 'grammar' ? `${miss.item.before ?? ''} ___ ${miss.item.after ?? ''}`.trim() : miss.item.word ?? miss.item.id}</p>
+                  <p class="mock-review-a wrong"><span>{m.mock_review_wrong({}, locale)}:</span> {miss.chosen ?? m.mock_review_skipped({}, locale)}</p>
+                  <p class="mock-review-a right"><span>{m.mock_review_right({}, locale)}:</span> {miss.item.correct}</p>
+                </li>
+              {/each}
+            </ol>
+          {/if}
+        {/if}
+      </div>
       {#if rubric}<RubricCard {rubric} />{/if}
       {#if spokenRubric}<RubricCard rubric={spokenRubric} />{/if}
       <button type="button" class="btn-play btn-play-ink mock-cta" onclick={start}>{m.mock_again({}, locale)}</button>
@@ -346,6 +478,27 @@
   .mock-options button { min-height:2.9rem;justify-content:center;text-align:center;text-transform:none;font-size:.95rem;line-height:1.35;white-space:normal; }
   .mock-options.long button { justify-content:flex-start;text-align:start;padding-block:.55rem; }
   .mock-skip { justify-self:center;padding:.3rem .5rem;border:0;background:none;color:#596477;font:inherit;font-size:.9rem;font-weight:800;text-decoration:underline;text-underline-offset:2px;cursor:pointer; }
+  .mock-help { display:grid;gap:.45rem;justify-items:start;text-align:start; }
+  .mock-help-btn { padding:.25rem 0;border:0;background:none;color:#a45e38;font:inherit;font-size:.88rem;font-weight:800;text-decoration:underline;text-underline-offset:3px;cursor:pointer; }
+  .mock-help-panel { margin:0;padding:.7rem .85rem;border-radius:.8rem;background:rgba(230,165,39,.1);color:#4a5568;font-size:.9rem;font-weight:700;line-height:1.5; }
+  .mock-help-action { margin-top:.45rem;padding:.35rem .65rem;border:1px solid rgba(164,94,56,.35);border-radius:999px;background:#fffdf7;color:#a45e38;font:inherit;font-size:.82rem;font-weight:800;cursor:pointer; }
+  .mock-eliminated { margin:.45rem 0 0;color:#34824d;font-size:.84rem;font-weight:800; }
+  .mock-options button.eliminated { opacity:.35;text-decoration:line-through;filter:saturate(.2); }
+  .mock-kind-note { margin:0;padding:.65rem .8rem;border-radius:.8rem;background:rgba(52,130,77,.08);color:#3f6a52;font-size:.86rem;font-weight:700;line-height:1.45; }
+  .mock-section-title { margin:0;color:#172a45;font-family:'DM Serif Display',serif;font-size:clamp(1.5rem,7vw,2rem);font-weight:400; }
+  .mock-guide { margin:0;color:#4a5568;font-size:.96rem;font-weight:700;line-height:1.55; }
+  .mock-practice { display:grid;gap:.5rem;width:100%;text-align:start; }
+  .mock-practice-title { margin:0;color:#172a45;font-size:.9rem;font-weight:900; }
+  .mock-practice-links { display:flex;flex-wrap:wrap;gap:.45rem; }
+  .mock-practice-link { min-height:2.2rem;padding:.35rem .8rem;font-size:.84rem;text-decoration:none; }
+  .mock-review { display:grid;gap:.55rem;width:100%;text-align:start; }
+  .mock-review-list { display:grid;gap:.55rem;margin:0;padding:0;list-style:none; }
+  .mock-review-item { padding:.7rem .8rem;border-radius:.8rem;background:rgba(23,42,69,.04); }
+  .mock-review-q { margin:0 0 .3rem;color:#172a45;font-size:.92rem;font-weight:800; }
+  .mock-review-a { margin:0;font-size:.84rem;font-weight:700;line-height:1.4; }
+  .mock-review-a span { font-weight:900; }
+  .mock-review-a.wrong { color:#b24a3b; }
+  .mock-review-a.right { color:#2f7a4b; }
   .mock-text { width:100%;min-height:14rem;padding:.8rem .9rem;border:1px solid rgba(23,42,69,.2);border-radius:.9rem;background:#fffdf7;color:#243449;font:inherit;font-size:1rem;font-weight:500;line-height:1.7;text-align:start;resize:vertical; }
   .mock-text:focus-visible { outline:2px solid #e6a527;outline-offset:2px; }
   .mock-text-box { width:100%;max-height:min(42vh,20rem);overflow-y:auto;padding:.8rem .9rem;border:1px solid rgba(23,42,69,.16);border-radius:.9rem;background:#fffdf7;text-align:start; }
@@ -381,4 +534,12 @@
   :global(html.dark) .mock-text-box { border-color:rgba(255,253,247,.24);background:#152b47; }
   :global(html.dark) .mock-text-box h2,:global(html.dark) .mock-text-box p { color:rgba(255,253,247,.92); }
   :global(html.dark) .mock-hint { color:rgba(255,253,247,.72); }
+  :global(html.dark) .mock-help-panel { background:rgba(230,165,39,.14);color:rgba(255,253,247,.88); }
+  :global(html.dark) .mock-help-action { background:#152b47;color:#f2c57a;border-color:rgba(242,197,122,.35); }
+  :global(html.dark) .mock-kind-note { background:rgba(52,130,77,.16);color:#b7e0c4; }
+  :global(html.dark) .mock-section-title,:global(html.dark) .mock-practice-title,:global(html.dark) .mock-review-q { color:#fffdf7; }
+  :global(html.dark) .mock-guide { color:rgba(255,253,247,.78); }
+  :global(html.dark) .mock-review-item { background:rgba(255,253,247,.06); }
+  :global(html.dark) .mock-review-a.wrong { color:#f2a09a; }
+  :global(html.dark) .mock-review-a.right { color:#9edbb6; }
 </style>
