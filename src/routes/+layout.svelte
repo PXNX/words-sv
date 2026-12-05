@@ -7,6 +7,7 @@
 	import { goto, onNavigate } from '$app/navigation';
 	import { page, updated } from '$app/state';
 import { onMount } from 'svelte';
+	import { startModeTimer, stopModeTimer } from '#lib/stats/telemetry.js';
 import { getTextDirection, locales, localizeHref, setLocale } from '#lib/paraglide/runtime.js';
 import { m } from '#lib/paraglide/messages.js';
 import { settings } from '#lib/state/settings.svelte.js';
@@ -52,6 +53,26 @@ import { haptic } from '#lib/feedback/haptics.js';
 	}
 
 	const routePath = $derived(page.url.pathname.replace(/\/+$/, '') || '/');
+
+	function modeFromPath(path: string): string | null {
+		const map: Record<string, string> = {
+			'/circle': 'circle', '/circle/definitions': 'definitions', '/wordle': 'wordle', '/hangman': 'hangman',
+			'/anagram': 'anagram', '/pairs': 'pairs', '/taboo': 'taboo', '/scribble': 'scribble',
+			'/stories': 'story', '/reading': 'reading', '/listen': 'listen', '/conversation': 'conversation',
+			'/sentence': 'sentence', '/sentence/full': 'sentence', '/vocab': 'vocab', '/pronunciation': 'pronunciation',
+			'/script': 'script', '/alltag': 'alltag', '/dictionary': 'dictionary', '/grammar': 'grammar',
+			'/grammar/topics': 'grammar', '/shadowing': 'shadowing', '/listening-lab': 'listen', '/speaking': 'speak'
+		};
+		return map[path] ?? null;
+	}
+
+	$effect(() => {
+		const mode = modeFromPath(routePath);
+		if (!mode) return;
+		startModeTimer(mode);
+		return () => stopModeTimer(mode);
+	});
+
 	const isHome = $derived(routePath === '/');
 	const isListPage = $derived(routePath === '/settings' || routePath === '/progress' || routePath === '/repeat' || routePath === '/dictionary' || routePath === '/insights');
 	// The hub pages share the dock; inside a mode the corner's home button leads back instead.

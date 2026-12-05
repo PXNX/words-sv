@@ -71,6 +71,7 @@ import { haptic } from '#lib/feedback/haptics.js';
   import { defaultAvatar } from '#lib/profile/avatar.js';
   import { CHANNELS, HOME_GROUPS, dailyMix, modesForChannel, modesForLanguage, type Channel, type HomeGroup, type HomeMode, type HomeModeId, type MixStep } from '#lib/today/homeModes.js';
   import { readContinuations } from '#lib/today/continuations.js';
+  import { todayTotals, formatDurationShort } from '#lib/stats/telemetrySummary.js';
   import type { Component } from 'svelte';
 
   const interfaceDirection = $derived(getTextDirection(settings.interfaceLocale));
@@ -79,6 +80,7 @@ import { haptic } from '#lib/feedback/haptics.js';
 
   let rootOnboarding = $state(false);
   let streakTimer: number | null = null;
+  let todayTime = $state({ seconds: 0, rounds: 0 });
   // Existing users who finished the language step before names existed still get asked once.
   const needsName = $derived(!rootOnboarding && !settings.firstName);
   // Keeps the welcome flow open through its name, character and finale steps after the language.
@@ -413,6 +415,10 @@ import { haptic } from '#lib/feedback/haptics.js';
     return labels.todayDone;
   }
 
+  function refreshTodayStats() {
+    todayTime = todayTotals();
+  }
+
   onMount(() => {
     if (!settings.hasStoredInterfaceLocale()) settings.applyPreferredInterfaceLocale();
     const storedChannel = localStorage.getItem(CHANNEL_KEY);
@@ -422,7 +428,8 @@ import { haptic } from '#lib/feedback/haptics.js';
     pickingLook = rootOnboarding || !settings.firstName;
     void settings.refreshStreak().then(refreshToday);
     loadWeakFeature();
-    streakTimer = window.setInterval(() => void settings.refreshStreak().then(refreshToday), 30_000);
+    refreshTodayStats();
+    streakTimer = window.setInterval(() => { void settings.refreshStreak().then(refreshToday); refreshTodayStats(); }, 30_000);
     return () => {
       if (streakTimer !== null) window.clearInterval(streakTimer);
     };
@@ -453,6 +460,7 @@ import { haptic } from '#lib/feedback/haptics.js';
     <MissedStreakSheet repair={repairOffer} />
     <section class="panel-play home-daily" aria-label={labels.dailyChallenge}>
       <StreakStrip />
+      <p class="home-today-stats" aria-live="polite">{todayTime.rounds > 0 || todayTime.seconds > 0 ? m.home_today_stats({ time: formatDurationShort(todayTime.seconds), rounds: num(todayTime.rounds) }, { locale: settings.interfaceLocale }) : m.home_today_stats_empty({}, { locale: settings.interfaceLocale })}</p>
       {#if repairOffer}
         <div class="home-daily-row home-repair">
           <p>{labels.streakRepairHint(repairOffer.streakCount, REPAIR_WORDS)}</p>
@@ -578,6 +586,7 @@ import { haptic } from '#lib/feedback/haptics.js';
 
   /* overflow clips the row backgrounds to the rounded corners; min-height keeps the scrolling grid from squeezing the card */
   .home-daily { position:relative;z-index:1;display:grid;min-height:min-content;overflow:hidden; }
+  .home-today-stats { margin:0; padding:.55rem .85rem 0; color:var(--text-soft); font-size:var(--text-xs); font-weight:800; }
   .home-daily > :global(* + *) { border-top:1.5px dashed var(--line-soft); }
   .home-daily-row { color:inherit;text-decoration:none; }
   .home-daily-row:focus-visible { outline:3px dashed var(--sun);outline-offset:-3px; }

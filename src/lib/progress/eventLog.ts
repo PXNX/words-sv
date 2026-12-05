@@ -5,6 +5,7 @@
  */
 import { itemId, isLevel, sessionId as newSessionId, type LangCode, type SessionId } from '#lib/domain/types.js';
 import { aggregateKey, compactEvents, normalizeDailyAggregate, normalizeLearningEvent, skillForMode, type DailyAggregate, type EventMode, type LearningEvent, type LearningEventInput } from './events.js';
+import { recordModeResult } from '#lib/stats/telemetry.js';
 
 const DB_NAME = 'wordcircle-events-v1';
 const DB_VERSION = 1;
@@ -75,6 +76,7 @@ export function logLearningEvent(input: LearningEventInput): LearningEvent {
 
 /** Shorthand for an answer or completion outside the review ledger (texts, games, writing). */
 export function logAnswer(lang: string, mode: EventMode, item: string, correct: boolean | null, extra: { level?: string; score?: number } = {}): LearningEvent {
+  recordModeResult(mode, correct);
   return logLearningEvent({
     lang: lang as LangCode,
     mode,
