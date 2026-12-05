@@ -55,9 +55,17 @@ export function readDueVocabulary(language: Language, level: VocabularyLevel, no
   const words = wordPools[language]?.[level] ?? [];
   const progressByWord = readLevelProgress(language, level);
   let due = 0;
-  for (const word of words) {
-    const progress = normalizeReviewProgress(progressByWord[word]);
-    if ((progress.lapses ?? 0) > 0 || (progress.dueAt > 0 && progress.dueAt <= now)) due += 1;
+  if (words.length > 0) {
+    for (const word of words) {
+      const progress = normalizeReviewProgress(progressByWord[word]);
+      if ((progress.lapses ?? 0) > 0 || (progress.dueAt > 0 && progress.dueAt <= now)) due += 1;
+    }
+    return due;
+  }
+  // Pool not loaded yet: count due entries directly from stored progress.
+  for (const progress of Object.values(progressByWord)) {
+    const p = normalizeReviewProgress(progress);
+    if ((p.lapses ?? 0) > 0 || (p.dueAt > 0 && p.dueAt <= now)) due += 1;
   }
   return due;
 }

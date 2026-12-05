@@ -487,9 +487,9 @@ import { haptic } from '#lib/feedback/haptics.js';
           <a class="btn-play btn-play-ink btn-play-sm" href="/vocab?repair=1">{labels.streakRepairCta}</a>
         </div>
       {/if}
-      {#if wordDue > 0}
-        <a class="home-daily-row home-continue home-due" href="/vocab">
-          <span class="home-continue-label">{m.home_due_review({ count: num(wordDue) }, { locale: settings.interfaceLocale })}</span>
+      {#if (wordDue + grammarDue) > 0}
+        <a class="home-daily-row home-continue home-due" href={grammarDue > wordDue ? '/grammar' : '/vocab'}>
+          <span class="home-continue-label">{m.home_due_review({ count: num(wordDue + grammarDue) }, { locale: settings.interfaceLocale })}</span>
           <IconChevronRight class="home-continue-arrow rtl:rotate-180" aria-hidden="true" />
         </a>
       {/if}
