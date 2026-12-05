@@ -1382,5 +1382,6 @@
   "home_today_stats": "Today: {time} · {rounds} rounds",
   "home_today_stats_empty": "Start a round and build learning time",
   "home_goal_done": "Daily goal reached!",
-  "home_goal_progress": "{minutes} of {goal} min today"
+  "home_goal_progress": "{minutes} of {goal} min today",
+  "home_due_review": "Review due: {count} words"
 }

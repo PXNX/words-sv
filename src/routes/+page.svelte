@@ -477,6 +477,12 @@ import { haptic } from '#lib/feedback/haptics.js';
           <a class="btn-play btn-play-ink btn-play-sm" href="/vocab?repair=1">{labels.streakRepairCta}</a>
         </div>
       {/if}
+      {#if wordDue > 0}
+        <a class="home-daily-row home-continue home-due" href="/vocab">
+          <span class="home-continue-label">{m.home_due_review({ count: num(wordDue) }, { locale: settings.interfaceLocale })}</span>
+          <IconChevronRight class="home-continue-arrow rtl:rotate-180" aria-hidden="true" />
+        </a>
+      {/if}
       {#if todayPlan}
         <a class="home-daily-row home-today" href={session.href}>
           <span class="home-today-icon" aria-hidden="true"><IconExplore /></span>
@@ -626,6 +632,8 @@ import { haptic } from '#lib/feedback/haptics.js';
   @keyframes home-nudge-rtl { 0%,100% { translate:0 0; } 50% { translate:-.2rem 0; } }
   .home-continue { display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:.55rem;padding:.65rem .9rem; }
   @media (hover:hover) { .home-continue:hover { background:color-mix(in oklch,var(--sun) 14%,transparent); } .home-today:hover { background:color-mix(in oklch,var(--sun-soft) 80%,var(--sun)); } }
+  .home-due .home-continue-label { color: #b45309; }
+  :global(html.dark) .home-due .home-continue-label { color: #fbbf24; }
   .home-continue-label { overflow:hidden;color:var(--text);font-size:var(--text-xs);font-weight:800;line-height:1.3;text-overflow:ellipsis;white-space:nowrap; }
   .home-continue-detail { color:var(--text-soft);font-size:var(--text-xs);font-weight:900;font-variant-numeric:tabular-nums; }
   .home-continue :global(.home-continue-arrow), .home-surprise :global(.home-continue-arrow) { width:1.1rem;height:1.1rem;color:var(--clay); }

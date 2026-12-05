@@ -1382,5 +1382,6 @@
   "home_today_stats": "Heute: {time} · {rounds} Runden",
   "home_today_stats_empty": "Starte eine Runde und sammle Lernzeit",
   "home_goal_done": "Tagesziel geschafft!",
-  "home_goal_progress": "{minutes} von {goal} Min. heute"
+  "home_goal_progress": "{minutes} von {goal} Min. heute",
+  "home_due_review": "Wiederholen fällig: {count} Wörter"
 }
