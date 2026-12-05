@@ -72,6 +72,7 @@ import { haptic } from '#lib/feedback/haptics.js';
   import { CHANNELS, HOME_GROUPS, dailyMix, modesForChannel, modesForLanguage, type Channel, type HomeGroup, type HomeMode, type HomeModeId, type MixStep } from '#lib/today/homeModes.js';
   import { readContinuations } from '#lib/today/continuations.js';
   import { todayTotals, formatDurationShort } from '#lib/stats/telemetrySummary.js';
+  import { visitedModes } from '#lib/today/modeVisits.js';
   import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
   import IconTrophy from '~icons/fluent-emoji-flat/trophy';
   import type { Component } from 'svelte';
@@ -83,6 +84,7 @@ import { haptic } from '#lib/feedback/haptics.js';
   let rootOnboarding = $state(false);
   let streakTimer: number | null = null;
   let todayTime = $state({ seconds: 0, rounds: 0 });
+  let seenModes = $state<Set<string>>(new Set());
   const DAILY_GOAL_SECONDS = 5 * 60;
   const todayGoalPct = $derived(Math.min(100, Math.round((todayTime.seconds / DAILY_GOAL_SECONDS) * 100)));
   let goalCelebrated = $state(false);
@@ -440,6 +442,22 @@ import { haptic } from '#lib/feedback/haptics.js';
 
   function refreshTodayStats() {
     todayTime = todayTotals();
+    // Seed visits on first run so existing users don't see every card as "New".
+    const seen = visitedModes();
+    if (seen.size === 0 && typeof localStorage !== 'undefined') {
+      const seeded = new Set<string>();
+      for (const mode of modesForLanguage(settings.lang)) {
+        if (mode.streak && modeDone(settings.streak, mode.streak)) seeded.add(mode.id);
+      }
+      // If user has any progress, mark those as seen and mark home as initialized.
+      if (seeded.size > 0) {
+        localStorage.setItem('wordcircle-mode-visits-v1', JSON.stringify([...seeded, '__init__']));
+        seenModes = new Set(seeded);
+        return;
+      }
+    }
+    seen.delete('__init__');
+    seenModes = seen;
   }
 
   onMount(() => {
@@ -568,7 +586,9 @@ import { haptic } from '#lib/feedback/haptics.js';
           {@const CardIcon = card.icon}
           {@const done = mode.streak ? modeDone(settings.streak, mode.streak) : false}
           {@const due = dueFor(mode.id)}
+          {@const isNew = seenModes.size > 0 && !seenModes.has(mode.id)}
           <a class="card-play" class:streak-done={done} href={mode.href} style={`--skill:var(--skill-${mode.channels[0]})`}>
+            {#if isNew}<span class="home-new-badge">{m.home_new_mode({}, { locale: settings.interfaceLocale })}</span>{/if}
             <span class="home-icon" aria-hidden="true"><CardIcon /></span>
             <h3>{card.title}</h3>
             <p>{card.text}</p>
@@ -721,6 +741,10 @@ import { haptic } from '#lib/feedback/haptics.js';
   .home-games p { margin:0;color:var(--text-soft);font-size:var(--text-xs);font-weight:600;line-height:1.35; }
   .home-games .card-play :global(.today-check) { top:.6rem;inset-inline:auto .6rem; }
   .home-due-badge { margin-top:.2rem;padding:.12rem .5rem;border:1.5px solid var(--clay);border-radius:999px;background:#fff2e8;color:#8e4322;font-size:.6875rem;font-weight:900;line-height:1.3;white-space:nowrap; }
+  .home-new-badge { position:absolute; top:.55rem; right:.55rem; padding:.12rem .45rem; border-radius:999px; background:#5fc26f; color:#fffdf7; font-size:.625rem; font-weight:900; letter-spacing:.04em; text-transform:uppercase; box-shadow:0 4px 10px rgba(47,143,91,.25); animation:new-badge-pop .35s cubic-bezier(.34,1.56,.64,1) both; }
+  :global([dir='rtl']) .home-new-badge { right:auto; left:.55rem; }
+  @keyframes new-badge-pop { 0%{transform:scale(.5);opacity:0} 100%{transform:scale(1);opacity:1} }
+  @media (prefers-reduced-motion:reduce) { .home-new-badge { animation:none; } }
   @media (hover:hover) { .home-games .card-play:hover .home-icon { rotate:-8deg;animation:home-icon-wiggle .55s ease-in-out; } }
   @keyframes home-icon-wiggle { 0%,100% { rotate:0deg;scale:1; } 30% { rotate:-12deg;scale:1.12; } 60% { rotate:9deg;scale:1.08; } }
 
