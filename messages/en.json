@@ -1380,5 +1380,7 @@
   "insights_no_time": "No time data yet. Play a few rounds!",
   "insights_time_spent": "Time",
   "home_today_stats": "Today: {time} · {rounds} rounds",
-  "home_today_stats_empty": "Start a round and build learning time"
+  "home_today_stats_empty": "Start a round and build learning time",
+  "home_goal_done": "Daily goal reached!",
+  "home_goal_progress": "{minutes} of {goal} min today"
 }
