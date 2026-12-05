@@ -11,6 +11,18 @@ names, scopes and summaries are never translated.
 
 ## Unreleased
 
+## v2.12.0 - 2026-12-05
+
+Daily goal progress and Hangman combo streaks.
+
+### New
+#### home
+- Add an animated daily 5-minute learning-goal progress bar
+
+#### hangman
+- Add a win-combo badge that celebrates consecutive solved words
+
+
 ## v2.11.0 - 2026-12-05
 
 Learning-time stats, admin usage dashboard, and a Wordle combo badge.
