@@ -9,6 +9,7 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
   import { spokenWord, wordDefinitions, type Language } from '#lib/data/vocabulary.js';
   import { logAnswer } from '#lib/progress/eventLog.js';
   import { recordMissedWord } from '#lib/story/missedWords.js';
+  import IconFire from '~icons/fluent-emoji-flat/fire';
   import { nextTabooWord, rateDescription, relatedForms, tabooCandidates, type TabooRating } from './taboo';
 
   let { words, language, level }: { words: string[]; language: string; level: string } = $props();
@@ -24,6 +25,7 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
   let recent = $state<string[]>([]);
   let recorded = '';
   let input = $state<HTMLTextAreaElement>();
+  let winCombo = $state(0);
 
   const locale = $derived({ locale: settings.interfaceLocale });
   const related = $derived(target ? relatedForms(target, words) : []);
@@ -62,10 +64,12 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
       const passed = result.verdict === 'pass';
       logAnswer(language, 'taboo', `TABOO:${target}`, passed, { level, score: result.score / 100 });
       if (passed) {
+        winCombo += 1;
         playSuccessSound(settings.sound, 'pronunciation');
         haptic('win');
         void settings.recordStreak('taboo_completed');
       } else {
+        winCombo = 0;
         playErrorSound(settings.sound, 'vocab');
         haptic('error');
         recordMissedWord(language, target);
@@ -76,6 +80,7 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
   // Skipping reveals the word's own description, then moves on.
   function skip() {
     if (!target || done) return;
+    winCombo = 0;
     revealed = true;
     recordMissedWord(language, target);
     haptic('tap');
@@ -109,6 +114,11 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
     <div class="note-play p-[1.25rem] text-accent text-[.9rem] font-extrabold text-center justify-self-center">{m.taboo_empty({}, locale)}</div>
   {:else}
     <div class="panel-play w-[min(100%,28rem)] justify-self-center grid gap-[clamp(.7rem,3vw,1rem)] px-[clamp(1rem,5vw,1.6rem)] py-[clamp(1rem,4vw,1.4rem)]">
+      {#if winCombo >= 2}
+        {#key winCombo}
+          <p class="taboo-combo" aria-live="polite"><IconFire class="taboo-combo-icon" aria-hidden="true" /> {m.game_combo({ count: String(winCombo) }, { locale: settings.interfaceLocale })}</p>
+        {/key}
+      {/if}
       <p class="taboo-kicker">{m.taboo_kicker({}, locale)}</p>
 
       <div class="taboo-head">
@@ -228,7 +238,12 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
   :global(html.dark) .taboo-fail,
   :global(html.dark) .taboo-note-error { color:#f08a80; }
 
+  .taboo-combo { margin:0; display:inline-flex; align-items:center; gap:.35rem; justify-self:center; padding:.28rem .75rem; border:2px solid #d97706; border-radius:999px; background:rgba(251,191,36,.18); color:#92400e; font-size:.8rem; font-weight:900; letter-spacing:.02em; box-shadow:2px 2px 0 rgba(146,64,14,.18); animation:taboo-combo-pop .38s cubic-bezier(.34,1.56,.64,1) both; }
+  .taboo-combo :global(.taboo-combo-icon) { width:1rem; height:1rem; flex:none; }
+  :global(html.dark) .taboo-combo { background:rgba(251,191,36,.14); color:#fcd34d; border-color:#f59e0b; }
+  @keyframes taboo-combo-pop { 0% { opacity:0; transform:scale(.7) translateY(.3rem); } 60% { transform:scale(1.08) translateY(-.05rem); } 100% { opacity:1; transform:scale(1) translateY(0); } }
+
   @media (prefers-reduced-motion: reduce) {
-    .taboo-result, .taboo-definition { animation:none; }
+    .taboo-result, .taboo-definition, .taboo-combo { animation:none; }
   }
 </style>
