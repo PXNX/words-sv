@@ -11,6 +11,7 @@
   import type { Mood } from '#lib/story/stories.js';
   import { logAnswer } from '#lib/progress/eventLog.js';
   import { untrack } from 'svelte';
+  import IconFire from '~icons/fluent-emoji-flat/fire';
 
   let { words, language, level }: { words: string[]; language: string; level: string } = $props();
 
@@ -24,6 +25,7 @@
   let won = $state(false);
   let recorded = '';
   let pairCount = $state(PAIR_COUNT);
+  let winCombo = $state(0);
 
   const locale = $derived(settings.interfaceLocale);
   const learn = $derived({ locale: settings.lang });
@@ -71,6 +73,7 @@
         haptic('success');
         if (next.size === pairCount && deck.length > 0) {
           won = true;
+          winCombo += 1;
           playSuccessSound(settings.sound, 'pronunciation');
           haptic('win');
           if (recorded !== 'win') {
@@ -110,6 +113,11 @@
     <div class="note-play p-[1.25rem] text-accent text-[.9rem] font-extrabold text-center">{m.pairs_empty({}, { locale })}</div>
   {:else}
     <div class="panel-play w-[min(100%,34rem)] justify-self-center grid content-center justify-items-center gap-[.85rem] px-[clamp(.8rem,4vw,1.2rem)] py-[clamp(.9rem,3vw,1.2rem)]">
+      {#if winCombo >= 2}
+        {#key winCombo}
+          <p class="pairs-combo" aria-live="polite"><IconFire class="pairs-combo-icon" aria-hidden="true" /> {m.game_combo({ count: String(winCombo) }, { locale: settings.interfaceLocale })}</p>
+        {/key}
+      {/if}
       <div class="flex items-end justify-center gap-[.6rem]">
         <Companion id="lilith" mood={lilithMood} line={lilithLine} />
         <p class="m-0 text-base-content/70 text-[.84rem] font-bold">{m.pairs_moves({ count: String(moves) }, { locale })}</p>
@@ -221,5 +229,10 @@
   :global(html.dark) .pairs-card.matched .pairs-back { background: color-mix(in oklch, var(--color-success, #3f8a5a) 30%, #172a45); border-color: #7fc08f; }
 
   @media (max-width: 420px) { .pairs-grid { gap: .35rem; } .pairs-text { font-size: .6rem; } }
-  @media (prefers-reduced-motion: reduce) { .pairs-inner, .pairs-card.matched { transition: none; animation: none; } }
+  .pairs-combo { margin:0; display:inline-flex; align-items:center; gap:.35rem; justify-self:center; padding:.28rem .75rem; border:2px solid #d97706; border-radius:999px; background:rgba(251,191,36,.18); color:#92400e; font-size:.8rem; font-weight:900; letter-spacing:.02em; box-shadow:2px 2px 0 rgba(146,64,14,.18); animation:pairs-combo-pop .38s cubic-bezier(.34,1.56,.64,1) both; }
+  .pairs-combo :global(.pairs-combo-icon) { width:1rem; height:1rem; flex:none; }
+  :global(html.dark) .pairs-combo { background:rgba(251,191,36,.14); color:#fcd34d; border-color:#f59e0b; }
+  @keyframes pairs-combo-pop { 0% { opacity:0; transform:scale(.7) translateY(.3rem); } 60% { transform:scale(1.08) translateY(-.05rem); } 100% { opacity:1; transform:scale(1) translateY(0); } }
+
+  @media (prefers-reduced-motion: reduce) { .pairs-inner, .pairs-card.matched, .pairs-combo { transition: none; animation: none; } }
 </style>
