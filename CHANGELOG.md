@@ -11,6 +11,15 @@ names, scopes and summaries are never translated.
 
 ## Unreleased
 
+## v2.13.1 - 2026-12-05
+
+Fix due-review nudge when vocabulary pool is not loaded yet.
+
+### Fixed
+#### home
+- Show due-review nudge reliably and include grammar due count
+
+
 ## v2.13.0 - 2026-12-05
 
 Review-due nudge and a confetti celebration for the daily goal.
