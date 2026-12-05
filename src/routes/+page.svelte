@@ -304,6 +304,7 @@ import { haptic } from '#lib/feedback/haptics.js';
   let wordDue = $state(0);
   let grammarDue = $state(0);
   let readingDue = $state(0);
+  let missedPreview = $state<string[]>([]);
   // Today's mix: one step each for ear, eye and hand (today/homeModes.ts).
   const mixIcons: Record<MixStep, Component> = { hear: IconEar, see: IconEye, do: IconHand };
   const mixLabels = $derived<Record<MixStep, string>>({ hear: m.mix_hear({}, { locale: settings.interfaceLocale }), see: m.mix_see({}, { locale: settings.interfaceLocale }), do: m.mix_do({}, { locale: settings.interfaceLocale }) });
@@ -331,9 +332,11 @@ import { haptic } from '#lib/feedback/haptics.js';
     grammarDue = dueReviewEntries(settings.lang).filter(({ entry }) => entry.source === 'grammar').length;
     const reading = readingToday();
     readingDue = reading ? reading.total - reading.answered : 0;
+    const missed = readMissedWords(settings.lang);
+    missedPreview = missed.slice(0, 3).map((entry) => entry.word);
     todayPlan = buildTodayPlan({
       dueWords: wordDue,
-      markedWords: readMissedWords(settings.lang).length,
+      markedWords: missed.length,
       reading,
       streakQualified: settings.streak.qualified,
       vocabCorrect: settings.streak.vocabCorrect,
@@ -527,6 +530,15 @@ import { haptic } from '#lib/feedback/haptics.js';
           <IconChevronRight class="home-continue-arrow rtl:rotate-180" aria-hidden="true" />
         </a>
       {/if}
+      {#if missedPreview.length > 0}
+        <a class="home-daily-row home-tricky" href="/stories">
+          <span class="home-tricky-copy">
+            <span class="home-continue-label">{m.home_tricky_words({}, { locale: settings.interfaceLocale })}</span>
+            <span class="home-tricky-chips">{#each missedPreview as word (word)}<span class="home-tricky-chip">{word}</span>{/each}</span>
+          </span>
+          <IconChevronRight class="home-continue-arrow rtl:rotate-180" aria-hidden="true" />
+        </a>
+      {/if}
       {#if todayPlan}
         <a class="home-daily-row home-today" href={session.href}>
           <span class="home-today-icon" aria-hidden="true"><IconExplore /></span>
@@ -685,6 +697,11 @@ import { haptic } from '#lib/feedback/haptics.js';
   @media (hover:hover) { .home-continue:hover { background:color-mix(in oklch,var(--sun) 14%,transparent); } .home-today:hover { background:color-mix(in oklch,var(--sun-soft) 80%,var(--sun)); } }
   .home-due .home-continue-label { color: #b45309; }
   :global(html.dark) .home-due .home-continue-label { color: #fbbf24; }
+  .home-tricky { gap:.6rem; }
+  .home-tricky-copy { display:grid; gap:.3rem; min-width:0; }
+  .home-tricky-chips { display:flex; flex-wrap:wrap; gap:.3rem; }
+  .home-tricky-chip { padding:.12rem .45rem; border-radius:999px; background:rgba(217,84,106,.1); color:#a23a4c; font-size:var(--text-xs); font-weight:800; }
+  :global(html.dark) .home-tricky-chip { background:rgba(240,138,128,.14); color:#f3b2aa; }
   .home-continue-label { overflow:hidden;color:var(--text);font-size:var(--text-xs);font-weight:800;line-height:1.3;text-overflow:ellipsis;white-space:nowrap; }
   .home-continue-detail { color:var(--text-soft);font-size:var(--text-xs);font-weight:900;font-variant-numeric:tabular-nums; }
   .home-continue :global(.home-continue-arrow), .home-surprise :global(.home-continue-arrow) { width:1.1rem;height:1.1rem;color:var(--clay); }
