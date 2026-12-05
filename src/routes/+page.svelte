@@ -72,6 +72,7 @@ import { haptic } from '#lib/feedback/haptics.js';
   import { CHANNELS, HOME_GROUPS, dailyMix, modesForChannel, modesForLanguage, type Channel, type HomeGroup, type HomeMode, type HomeModeId, type MixStep } from '#lib/today/homeModes.js';
   import { readContinuations } from '#lib/today/continuations.js';
   import { todayTotals, formatDurationShort } from '#lib/stats/telemetrySummary.js';
+  import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
   import type { Component } from 'svelte';
 
   const interfaceDirection = $derived(getTextDirection(settings.interfaceLocale));
@@ -83,6 +84,14 @@ import { haptic } from '#lib/feedback/haptics.js';
   let todayTime = $state({ seconds: 0, rounds: 0 });
   const DAILY_GOAL_SECONDS = 5 * 60;
   const todayGoalPct = $derived(Math.min(100, Math.round((todayTime.seconds / DAILY_GOAL_SECONDS) * 100)));
+  let goalCelebrated = $state(false);
+  $effect(() => {
+    if (todayGoalPct < 100 || typeof localStorage === 'undefined') return;
+    const key = `wordcircle-goal-celebrated-${settings.streak.dateKey || new Date().toISOString().slice(0,10)}`;
+    if (localStorage.getItem(key)) return;
+    localStorage.setItem(key, '1');
+    goalCelebrated = true;
+  });
   // Existing users who finished the language step before names existed still get asked once.
   const needsName = $derived(!rootOnboarding && !settings.firstName);
   // Keeps the welcome flow open through its name, character and finale steps after the language.
@@ -463,6 +472,7 @@ import { haptic } from '#lib/feedback/haptics.js';
     <section class="panel-play home-daily" aria-label={labels.dailyChallenge}>
       <StreakStrip />
       <div class="home-goal" aria-live="polite">
+        <ConfettiBurst active={goalCelebrated} />
         <div class="home-goal-row">
           <p class="home-today-stats">{todayTime.rounds > 0 || todayTime.seconds > 0 ? m.home_today_stats({ time: formatDurationShort(todayTime.seconds), rounds: num(todayTime.rounds) }, { locale: settings.interfaceLocale }) : m.home_today_stats_empty({}, { locale: settings.interfaceLocale })}</p>
           <span class="home-goal-label">{todayGoalPct >= 100 ? m.home_goal_done({}, { locale: settings.interfaceLocale }) : m.home_goal_progress({ minutes: num(Math.floor(todayTime.seconds / 60)), goal: num(5) }, { locale: settings.interfaceLocale })}</span>
