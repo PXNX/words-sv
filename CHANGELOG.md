@@ -11,6 +11,15 @@ names, scopes and summaries are never translated.
 
 ## Unreleased
 
+## v2.14.0 - 2026-12-05
+
+Anagram combo streaks.
+
+### New
+#### anagram
+- Add a win-combo badge that celebrates consecutive solved anagrams
+
+
 ## v2.13.1 - 2026-12-05
 
 Fix due-review nudge when vocabulary pool is not loaded yet.
