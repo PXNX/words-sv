@@ -11,6 +11,24 @@ names, scopes and summaries are never translated.
 
 ## Unreleased
 
+## v2.11.0 - 2026-12-05
+
+Learning-time stats, admin usage dashboard, and a Wordle combo badge.
+
+### New
+#### wordle
+- Add a win-combo badge that celebrates consecutive solved words
+
+#### stats
+- Show today's learning time and rounds on the home screen
+- Track learning time per mode locally and sync aggregated telemetry to the server
+- Add an admin usage dashboard with time, rounds, accuracy by mode, and learning-progress totals
+
+### Fixed
+#### settings
+- Let voice and conversation models be selected before download so the download flow is clearer
+
+
 ## v2.10.0 - 2026-12-05
 
 Surprise mode picker on home and livelier confetti celebrations.
