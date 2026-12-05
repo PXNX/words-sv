@@ -1384,5 +1384,6 @@
   "home_goal_done": "Tagesziel geschafft!",
   "home_goal_progress": "{minutes} von {goal} Min. heute",
   "home_due_review": "Wiederholen fällig: {count} Wörter",
-  "home_streak_milestone": "{count}-Tage-Serie! Stark!"
+  "home_streak_milestone": "{count}-Tage-Serie! Stark!",
+  "home_new_mode": "Neu"
 }

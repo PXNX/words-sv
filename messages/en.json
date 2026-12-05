@@ -1384,5 +1384,6 @@
   "home_goal_done": "Daily goal reached!",
   "home_goal_progress": "{minutes} of {goal} min today",
   "home_due_review": "Review due: {count} words",
-  "home_streak_milestone": "{count}-day streak! Amazing!"
+  "home_streak_milestone": "{count}-day streak! Amazing!",
+  "home_new_mode": "New"
 }
