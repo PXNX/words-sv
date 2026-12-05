@@ -12,6 +12,7 @@
   import type { Mood } from '#lib/story/stories.js';
   import { logAnswer } from '#lib/progress/eventLog.js';
   import { recordMissedWord } from '#lib/story/missedWords.js';
+  import IconFire from '~icons/fluent-emoji-flat/fire';
   import { untrack } from 'svelte';
 
   let { words, language, level }: { words: string[]; language: string; level: string } = $props();
@@ -26,6 +27,7 @@
   let shaking = $state(false);
   let recorded = '';
   let nextId = 0;
+  let winCombo = $state(0);
 
   const locale = $derived(settings.interfaceLocale);
   const learn = $derived({ locale: settings.lang });
@@ -75,6 +77,7 @@
   function check() {
     if (isAnagramSolved(target, answer.map((tile) => tile.letter))) {
       won = true;
+      winCombo += 1;
       playSuccessSound(settings.sound, 'wordle');
       haptic('win');
       if (recorded !== target) {
@@ -148,6 +151,11 @@
     <div class="note-play p-[1.25rem] text-accent text-[.9rem] font-extrabold text-center">{m.anagram_empty({}, { locale })}</div>
   {:else}
     <div class="panel-play w-[min(100%,30rem)] justify-self-center grid content-center justify-items-center gap-[1rem] px-[clamp(1rem,5vw,1.6rem)] py-[clamp(1rem,4vw,1.4rem)]">
+      {#if winCombo >= 2}
+        {#key winCombo}
+          <p class="anagram-combo" aria-live="polite"><IconFire class="anagram-combo-icon" aria-hidden="true" /> {m.game_combo({ count: String(winCombo) }, { locale: settings.interfaceLocale })}</p>
+        {/key}
+      {/if}
       <div class="flex items-end justify-center gap-[.6rem]">
         <Companion id="lilith" mood={lilithMood} line={lilithLine} />
         {#if !won && definition === null}
@@ -247,4 +255,9 @@
   :global(html.dark) .anagram-tile-answer { background: color-mix(in oklch, var(--go, #3f8a5a) 28%, #172a45); }
   :global(html.dark) .anagram-slot { border-color: rgba(255,253,247,.22); background: rgba(255,253,247,.04); }
   @media (prefers-reduced-motion: reduce) { .anagram-shake, .anagram-reveal { animation: none; } .anagram-tile { transition: none; } }
+  .anagram-combo { margin:0; display:inline-flex; align-items:center; gap:.35rem; justify-self:center; padding:.28rem .75rem; border:2px solid #d97706; border-radius:999px; background:rgba(251,191,36,.18); color:#92400e; font-size:.8rem; font-weight:900; letter-spacing:.02em; box-shadow:2px 2px 0 rgba(146,64,14,.18); animation:anagram-combo-pop .38s cubic-bezier(.34,1.56,.64,1) both; }
+  .anagram-combo :global(.anagram-combo-icon) { width:1rem; height:1rem; flex:none; }
+  :global(html.dark) .anagram-combo { background:rgba(251,191,36,.14); color:#fcd34d; border-color:#f59e0b; }
+  @keyframes anagram-combo-pop { 0% { opacity:0; transform:scale(.7) translateY(.3rem); } 60% { transform:scale(1.08) translateY(-.05rem); } 100% { opacity:1; transform:scale(1) translateY(0); } }
+  @media (prefers-reduced-motion: reduce) { .anagram-combo { animation:none; } }
 </style>
