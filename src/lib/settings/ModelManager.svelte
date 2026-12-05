@@ -235,9 +235,9 @@
             <div class="model-foot">
               {#if state === 'downloading' && voiceDownloads[id]}
                 {@const download = voiceDownloads[id]!}
-                <DownloadProgress progress={download.progress} phase="download" detail={`${mb(download.downloaded)} / ${mb(download.total)}`} />
+                <DownloadProgress progress={download.progress} phase="download" bytesPerSecond={download.bytesPerSecond} detail={`${mb(download.downloaded)} / ${mb(download.total)}`} />
               {:else if state === 'downloading'}
-                <DownloadProgress progress={naturalState.progress[lang] ?? 0} phase="download" detail={`${mb(naturalState.downloaded[lang] ?? 0)} / ${mb(naturalState.total[lang] ?? voiceDownloadMB(id))}`} />
+                <DownloadProgress progress={naturalState.progress[lang] ?? 0} phase="download" bytesPerSecond={naturalState.bytesPerSecond[lang] ?? 0} detail={`${mb(naturalState.downloaded[lang] ?? 0)} / ${mb(naturalState.total[lang] ?? voiceDownloadMB(id))}`} />
               {:else if state === 'downloaded'}
                 <span class="model-ok"><IconCheck aria-hidden="true" /> {chosen ? m.models_in_use({}, { locale }) : m.models_downloaded({}, { locale })}</span>
                 <button type="button" class="btn-play btn-play-sm btn-play-soft" class:confirm={confirming === group} onclick={() => remove(group)} onblur={() => { if (confirming === group) confirming = null; }}><IconDelete aria-hidden="true" />{confirming === group ? m.models_confirm({}, { locale }) : m.models_delete({}, { locale })}</button>

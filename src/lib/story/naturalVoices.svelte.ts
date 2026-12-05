@@ -9,6 +9,7 @@ import { castEngineVoices, engineFootprint, engineFor, voiceEngines, type Engine
 import { prepareSupertonic, speakSupertonic } from '#lib/voice/supertonic.js';
 import { prepareStyleTts, speakStyleTts } from '#lib/voice/styleTts.js';
 import { createPriorityQueue, type Priority } from '#lib/audio/priorityQueue.js';
+import { createSpeedMeter } from '#lib/offline/downloadSpeed.js';
 
 /*
  * The one entry point for rendered speech: every mode calls synthesizeNatural / playNatural, and the
@@ -216,9 +217,11 @@ export const naturalState = $state<{
   downloaded: Partial<Record<Language, number>>;
   total: Partial<Record<Language, number>>;
   remaining: Partial<Record<Language, number | null>>;
+  // Bytes per second while a voice is downloading/loading (best effort), for a consistent download UI.
+  bytesPerSecond: Partial<Record<Language, number>>;
   // Why the last load failed, shown in the settings next to the voice.
   error: Partial<Record<Language, string>>;
-}>({ status: {}, model: {}, progress: {}, downloaded: {}, total: {}, remaining: {}, error: {} });
+}>({ status: {}, model: {}, progress: {}, downloaded: {}, total: {}, remaining: {}, bytesPerSecond: {}, error: {} });
 
 type Reply = { type: 'progress'; loaded: number; total: number } | { type: 'done'; pcm?: Float32Array; sampleRate?: number } | { type: 'error'; message: string };
 let worker: Worker | null = null;
@@ -291,12 +294,15 @@ async function loadNatural(language: Language) {
   naturalState.downloaded[language] = 0;
   naturalState.total[language] = totalMegabytes;
   naturalState.remaining[language] = null;
+  naturalState.bytesPerSecond[language] = 0;
   const startedAt = performance.now();
+  const speed = createSpeedMeter();
   let finishedMegabytes = 0;
   const update = (fraction: number, megabytes = finishedMegabytes) => {
     const now = performance.now();
     naturalState.progress[language] = fraction;
     naturalState.downloaded[language] = Math.min(totalMegabytes, megabytes);
+    naturalState.bytesPerSecond[language] = speed.sample(megabytes * 1_000_000);
     const elapsed = (now - startedAt) / 1000;
     // Too little data at the very beginning gives wild estimates; wait for a real sample.
     if (fraction >= 0.02 && elapsed >= 0.8) naturalState.remaining[language] = Math.max(0, elapsed / fraction - elapsed);
@@ -312,11 +318,13 @@ async function loadNatural(language: Language) {
     }
     naturalState.downloaded[language] = totalMegabytes;
     naturalState.remaining[language] = 0;
+    naturalState.bytesPerSecond[language] = 0;
     naturalState.status[language] = 'ready';
   } catch (error) {
     console.error(`Voices for ${language} failed to load`, error);
     naturalState.error[language] = error instanceof Error ? error.message : String(error);
     naturalState.remaining[language] = null;
+    naturalState.bytesPerSecond[language] = 0;
     naturalState.status[language] = 'failed';
   }
 }
@@ -356,28 +364,33 @@ async function loadModelEngine(language: Language, engine: VoiceEngineId, prepar
   naturalState.downloaded[language] = 0;
   naturalState.total[language] = totalMegabytes;
   naturalState.remaining[language] = null;
+  naturalState.bytesPerSecond[language] = 0;
   const startedAt = performance.now();
+  const speed = createSpeedMeter();
   try {
     await prepare((loaded, total) => {
       const fraction = total ? loaded / total : 0;
       naturalState.progress[language] = fraction;
       naturalState.downloaded[language] = Math.min(totalMegabytes, loaded / 1_000_000);
+      naturalState.bytesPerSecond[language] = speed.sample(loaded);
       const elapsed = (performance.now() - startedAt) / 1000;
       if (fraction >= 0.02 && elapsed >= 0.8) naturalState.remaining[language] = Math.max(0, elapsed / fraction - elapsed);
     });
     naturalState.downloaded[language] = totalMegabytes;
     naturalState.remaining[language] = 0;
+    naturalState.bytesPerSecond[language] = 0;
     naturalState.status[language] = 'ready';
   } catch (error) {
     console.error(`Voices for ${language} failed to load`, error);
     naturalState.error[language] = error instanceof Error ? error.message : String(error);
     naturalState.remaining[language] = null;
+    naturalState.bytesPerSecond[language] = 0;
     naturalState.status[language] = 'failed';
   }
 }
 
 /** Engines downloading in the settings without being chosen, with their progress (or why they failed). */
-export const voiceDownloads = $state<Partial<Record<VoiceEngineId, { progress: number; downloaded: number; total: number; error?: string }>>>({});
+export const voiceDownloads = $state<Partial<Record<VoiceEngineId, { progress: number; downloaded: number; total: number; bytesPerSecond: number; error?: string }>>>({});
 const engineDownloads = new Map<VoiceEngineId, Promise<void>>();
 
 /**
@@ -391,10 +404,15 @@ export function downloadVoiceEngine(engine: VoiceEngineId, language: Language): 
   const modelEngine = modelEngines[engine];
   const models = modelEngine ? [] : modelsOf(language);
   const total = modelEngine ? engineFootprint(engine)?.megabytes ?? 0 : piperMegabytes(language);
-  voiceDownloads[engine] = { progress: 0, downloaded: 0, total };
+  const speed = createSpeedMeter();
+  voiceDownloads[engine] = { progress: 0, downloaded: 0, total, bytesPerSecond: 0 };
   const report = (fraction: number, megabytes: number) => {
     const entry = voiceDownloads[engine];
-    if (entry) { entry.progress = fraction; entry.downloaded = Math.min(total, megabytes); }
+    if (entry) {
+      entry.progress = fraction;
+      entry.downloaded = Math.min(total, megabytes);
+      entry.bytesPerSecond = speed.sample(megabytes * 1_000_000);
+    }
   };
   const task = (async () => {
     try {
@@ -412,7 +430,7 @@ export function downloadVoiceEngine(engine: VoiceEngineId, language: Language): 
       delete voiceDownloads[engine];
     } catch (error) {
       console.error(`Voices of ${engine} failed to download`, error);
-      voiceDownloads[engine] = { progress: 0, downloaded: 0, total, error: error instanceof Error ? error.message : String(error) };
+      voiceDownloads[engine] = { progress: 0, downloaded: 0, total, bytesPerSecond: 0, error: error instanceof Error ? error.message : String(error) };
     }
   })().finally(() => engineDownloads.delete(engine));
   engineDownloads.set(engine, task);
