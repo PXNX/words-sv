@@ -1,0 +1,46 @@
+name: CI Bot
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'bot/**'
+      - '.github/workflows/ci-bot.yml'
+  pull_request:
+    paths:
+      - 'bot/**'
+      - '.github/workflows/ci-bot.yml'
+
+concurrency:
+  group: ci-bot-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: bot
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Cargo
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            bot/target
+          key: cargo-bot-${{ runner.os }}-${{ hashFiles('bot/Cargo.lock') }}
+          restore-keys: cargo-bot-${{ runner.os }}-
+
+      - name: Check
+        run: cargo check --locked
+
+      - name: Test
+        run: cargo test --locked
