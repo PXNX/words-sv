@@ -1371,5 +1371,7 @@
   "mock_practice_writing": "Schreiben üben",
   "mock_practice_speaking": "Sprechen üben",
   "mock_kind_note": "Kleiner Hinweis: Fehler sind nicht schlimm – sie zeigen genau, was dich stärker macht.",
-  "mock_realistic_note": "Prüfungsmodus: Kein Feedback bis zum Ende, wie in der echten Prüfung. Wenn du möchtest, kannst du dir einen sanften Tipp holen."
+  "mock_realistic_note": "Prüfungsmodus: Kein Feedback bis zum Ende, wie in der echten Prüfung. Wenn du möchtest, kannst du dir einen sanften Tipp holen.",
+  "home_surprise": "Überrasch mich",
+  "home_surprise_hint": "Zufälliger Modus für dich"
 }
