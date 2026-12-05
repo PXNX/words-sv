@@ -11,6 +11,16 @@ names, scopes and summaries are never translated.
 
 ## Unreleased
 
+## v2.13.0 - 2026-12-05
+
+Review-due nudge and a confetti celebration for the daily goal.
+
+### New
+#### home
+- Show a review-due nudge when vocabulary reviews are waiting
+- Celebrate reaching the daily learning goal with a confetti burst
+
+
 ## v2.12.0 - 2026-12-05
 
 Daily goal progress and Hangman combo streaks.
