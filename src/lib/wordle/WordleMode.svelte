@@ -175,9 +175,13 @@ target = candidates.length > 0 ? (candidates[Math.floor(Math.random() * candidat
     const finished = normalized === target || entries.length >= maxAttempts;
     if (finished && !practiceActive) logAnswer(language, 'wordle', `WORDLE:${target}`, normalized === target, { level, score: normalized === target ? (maxAttempts + 1 - entries.length) / maxAttempts : 0 });
     if (normalized === target) {
+      if (!practiceActive) winCombo += 1;
       announcement = `${row}. ${labels.win} ${solvedLabel}`;
       onWin(entries.length);
-    } else if (entries.length >= maxAttempts) announcement = `${row}. ${revealLabel} ${target}`;
+    } else if (entries.length >= maxAttempts) {
+      if (!practiceActive) winCombo = 0;
+      announcement = `${row}. ${revealLabel} ${target}`;
+    }
     else announcement = row;
   }
 
@@ -258,6 +262,7 @@ target = candidates.length > 0 ? (candidates[Math.floor(Math.random() * candidat
 
   // A lost round's word goes on the story mode's practice list.
   let recordedLoss = '';
+  let winCombo = $state(0);
   $effect(() => {
     if (!exhausted || practiceActive || !target || recordedLoss === target) return;
     recordedLoss = target;
@@ -280,9 +285,14 @@ target = candidates.length > 0 ? (candidates[Math.floor(Math.random() * candidat
   class="flex-1 min-h-0 grid grid-rows-[auto_1fr_auto] content-stretch gap-[clamp(.75rem,2.8vw,1.2rem)] pt-[clamp(1.25rem,7svh,4rem)] px-[clamp(.8rem,3vw,1.25rem)] pb-[clamp(1rem,3vw,1.5rem)] overflow-x-hidden overflow-y-auto bg-[linear-gradient(180deg,rgba(237,228,213,.8),rgba(255,253,247,.65))] dark:bg-[linear-gradient(180deg,#213a5d,#172a45)]"
   aria-label={labels.title}
 >
-  <header class="flex items-end justify-center">
+  <header class="grid justify-items-center gap-2">
     <h1 class="sr-only">{labels.title}</h1>
     <Companion id="lilith" mood={practiceActive ? 'happy' : lilithMood} size="sm" />
+    {#if winCombo >= 2}
+      {#key winCombo}
+        <p class="wordle-combo" aria-live="polite">🔥 {m.game_combo({ count: String(winCombo) }, { locale: settings.interfaceLocale })}</p>
+      {/key}
+    {/if}
   </header>
 
   {#if practiceActive && tutorialRound}
@@ -328,5 +338,8 @@ target = candidates.length > 0 ? (candidates[Math.floor(Math.random() * candidat
   /* The answer and the next-word button arrive once the last row has turned over. */
   .wordle-result { animation:wordle-result .32s cubic-bezier(.34,1.3,.64,1) backwards;animation-delay:var(--reveal-delay,0ms); }
   @keyframes wordle-result { from { opacity:0;translate:0 .4rem; } }
-  @media (prefers-reduced-motion:reduce) { .wordle-result { animation:none; } }
+  .wordle-combo { margin:0;padding:.28rem .75rem;border:2px solid #d97706;border-radius:999px;background:rgba(251,191,36,.18);color:#92400e;font-size:.8rem;font-weight:900;letter-spacing:.02em;box-shadow:2px 2px 0 rgba(146,64,14,.18);animation:combo-pop .38s cubic-bezier(.34,1.56,.64,1) both; }
+  :global(html.dark) .wordle-combo { background:rgba(251,191,36,.14);color:#fcd34d;border-color:#f59e0b; }
+  @keyframes combo-pop { 0% { opacity:0;transform:scale(.7) translateY(.3rem); } 60% { transform:scale(1.08) translateY(-.05rem); } 100% { opacity:1;transform:scale(1) translateY(0); } }
+  @media (prefers-reduced-motion:reduce) { .wordle-result,.wordle-combo { animation:none; } }
 </style>
