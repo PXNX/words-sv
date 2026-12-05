@@ -285,10 +285,11 @@
           <div class="model-foot">
             {#if state === 'downloading'}
               {@const download = localModel.downloads[model.id]!}
-              <DownloadProgress progress={download.progress} phase="download" bytesPerSecond={download.bytesPerSecond} />
+              <DownloadProgress progress={download.progress} phase="download" bytesPerSecond={download.bytesPerSecond} detail={download.downloadedMB !== undefined ? `${mb(download.downloadedMB)} / ${mb(download.totalMB ?? model.downloadMB)}` : mb(model.downloadMB)} />
               <button type="button" class="btn-play btn-play-sm btn-play-soft" onclick={() => cancelModelDownload(model.id)}><IconClose aria-hidden="true" />{m.models_cancel({}, { locale })}</button>
             {:else if state === 'loading'}
-              <DownloadProgress progress={localModel.progress} phase={loadingPhase(localModel.text, Boolean(localModel.downloads[model.id]))} bytesPerSecond={localModel.downloads[model.id] ? localModel.bytesPerSecond : 0} />
+              {@const download = localModel.downloads[model.id]}
+              <DownloadProgress progress={localModel.progress} phase={loadingPhase(localModel.text, Boolean(download))} bytesPerSecond={download ? localModel.bytesPerSecond : 0} detail={download?.downloadedMB !== undefined ? `${mb(download.downloadedMB)} / ${mb(download.totalMB ?? model.downloadMB)}` : ''} />
             {:else if state === 'loaded' || state === 'downloaded'}
               <span class="model-state">
                 <ModelStatus downloaded inMemory={state === 'loaded'} downloadMB={model.downloadMB} memoryMB={modelGpuMB(model)} hint={false} />
