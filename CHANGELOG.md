@@ -11,6 +11,15 @@ names, scopes and summaries are never translated.
 
 ## Unreleased
 
+## v2.16.0 - 2026-12-05
+
+Pairs combo streaks.
+
+### New
+#### pairs
+- Add a win-combo badge that celebrates consecutive solved rounds
+
+
 ## v2.15.0 - 2026-12-05
 
 Streak milestone celebration on the home screen.
