@@ -29,7 +29,7 @@ SvelteKit app (static adapter, PWA), Svelte 5 runes, Paraglide i18n. Code is gro
 | App shell | `app/`, `routes/+layout.svelte` | `StartupLoader.svelte`, `TutorialDialog.svelte` |
 | Vocabulary data | `data/` | `vocabulary.ts` (word pools per language and level) |
 | API server (runs next to its PostgreSQL database, not on Vercel) | `server/` + `api/proxy.ts` | `server/main.ts` (Bun server, hourly reminders), endpoints for streak sync, push, Telegram, progress sync; Vercel only forwards `/api/*` through `api/proxy.ts` to `API_ORIGIN` |
-| Telegram bot (@word_circle_bot) | `bot/` (Python with PostgreSQL, runs as its own process, not on Vercel) | `bot/bot/main.py`, `bot/bot/store.py`, see `bot/README.md` |
+| Telegram bot (@word_circle_bot) | `bot/` (Rust with PostgreSQL, runs as its own process, not on Vercel) | `bot/src/main.rs`, `bot/src/store.rs`, see `bot/README.md` |
 
 Conventions:
 
