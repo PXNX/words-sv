@@ -14,6 +14,7 @@
 <script lang="ts">
   import { num } from '#lib/format/num.svelte.js';
   import { onMount } from 'svelte';
+  import { goto } from '$app/navigation';
   import { m } from '#lib/paraglide/messages.js';
   import { getTextDirection } from '#lib/paraglide/runtime.js';
   import { settings } from '#lib/state/settings.svelte.js';
@@ -68,7 +69,7 @@ import { haptic } from '#lib/feedback/haptics.js';
   import IconCheck from '~icons/material-symbols/check-rounded';
   import PhysicsTiles from '#lib/app/PhysicsTiles.svelte';
   import { defaultAvatar } from '#lib/profile/avatar.js';
-  import { CHANNELS, HOME_GROUPS, dailyMix, modesForChannel, type Channel, type HomeGroup, type HomeMode, type HomeModeId, type MixStep } from '#lib/today/homeModes.js';
+  import { CHANNELS, HOME_GROUPS, dailyMix, modesForChannel, modesForLanguage, type Channel, type HomeGroup, type HomeMode, type HomeModeId, type MixStep } from '#lib/today/homeModes.js';
   import { readContinuations } from '#lib/today/continuations.js';
   import type { Component } from 'svelte';
 
@@ -153,6 +154,8 @@ import { haptic } from '#lib/feedback/haptics.js';
     todayKicker: m.today_kicker({}, { locale: settings.interfaceLocale }),
     todayDone: m.today_done({}, { locale: settings.interfaceLocale }),
     todayStart: m.today_start({}, { locale: settings.interfaceLocale }),
+    surprise: m.home_surprise({}, { locale: settings.interfaceLocale }),
+    surpriseHint: m.home_surprise_hint({}, { locale: settings.interfaceLocale }),
     todaySession: (steps: number, minutes: number) => m.today_session({ steps, minutes }, { locale: settings.interfaceLocale }),
     todayDue: (count: number, minutes: number) => m.today_due({ count, minutes }, { locale: settings.interfaceLocale }),
     todayReading: (title: string, number: number) => m.today_reading({ title, number }, { locale: settings.interfaceLocale }),
@@ -385,6 +388,17 @@ import { haptic } from '#lib/feedback/haptics.js';
       return null;
     }
   }
+  function surpriseMe(): void {
+    const modes = modesForLanguage(settings.lang);
+    const fresh = modes.filter((mode) => !mode.streak || !modeDone(settings.streak, mode.streak));
+    const pool = fresh.length > 0 ? fresh : modes;
+    const pick = pool[Math.floor(Math.random() * pool.length)];
+    if (!pick) return;
+    playSoundEffect(settings.sound, 'pop');
+    haptic('select');
+    void goto(pick.href);
+  }
+
   function todayTitle(plan: TodayPlan): string {
     if (plan.kind === 'due') return labels.todayDue(plan.count, estimatedMinutes(plan.count));
     if (plan.kind === 'reading') return labels.todayReading(plan.title, plan.answered + 1);
@@ -463,6 +477,14 @@ import { haptic } from '#lib/feedback/haptics.js';
           <IconChevronRight class="home-continue-arrow rtl:rotate-180" aria-hidden="true" />
         </a>
       {/each}
+      <button type="button" class="home-daily-row home-surprise" onclick={surpriseMe}>
+        <span class="home-surprise-icon" aria-hidden="true"><IconShuffle /></span>
+        <span class="home-surprise-copy">
+          <strong>{labels.surprise}</strong>
+          <small>{labels.surpriseHint}</small>
+        </span>
+        <IconChevronRight class="home-continue-arrow rtl:rotate-180" aria-hidden="true" />
+      </button>
     </section>
     <!-- Today's mix: three short steps that reach the ear, the eye and the hand. -->
     <section class="home-mix" aria-labelledby="home-mix-title">
@@ -578,7 +600,15 @@ import { haptic } from '#lib/feedback/haptics.js';
   @media (hover:hover) { .home-continue:hover { background:color-mix(in oklch,var(--sun) 14%,transparent); } .home-today:hover { background:color-mix(in oklch,var(--sun-soft) 80%,var(--sun)); } }
   .home-continue-label { overflow:hidden;color:var(--text);font-size:var(--text-xs);font-weight:800;line-height:1.3;text-overflow:ellipsis;white-space:nowrap; }
   .home-continue-detail { color:var(--text-soft);font-size:var(--text-xs);font-weight:900;font-variant-numeric:tabular-nums; }
-  .home-continue :global(.home-continue-arrow) { width:1.1rem;height:1.1rem;color:var(--clay); }
+  .home-continue :global(.home-continue-arrow), .home-surprise :global(.home-continue-arrow) { width:1.1rem;height:1.1rem;color:var(--clay); }
+  .home-surprise { display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.7rem;padding:.65rem .9rem;border:0;background:transparent;width:100%;cursor:pointer;text-align:start;font:inherit;color:inherit; -webkit-tap-highlight-color:transparent; }
+  .home-surprise-icon { display:grid;place-items:center;width:2.2rem;height:2.2rem;flex:none;border:2px solid var(--ink);border-radius:50% 46% 52% 48% / 48% 52% 46% 50%;background:color-mix(in oklch,var(--sun) 28%,var(--paper));color:var(--ink);transition:transform var(--dur-move) var(--ease-spring); }
+  .home-surprise-icon :global(svg) { width:1.2rem;height:1.2rem; }
+  .home-surprise-copy { display:grid;gap:.05rem;min-width:0; }
+  .home-surprise-copy strong { color:var(--ink);font-size:var(--text-sm);font-weight:800;line-height:1.3; }
+  .home-surprise-copy small { color:var(--text-soft);font-size:.8rem;font-weight:700;line-height:1.35; }
+  @media (hover:hover) { .home-surprise:hover { background:color-mix(in oklch,var(--sun) 14%,transparent); } .home-surprise:hover .home-surprise-icon { transform:rotate(-18deg) scale(1.06); } }
+  .home-surprise:active .home-surprise-icon { transform:rotate(18deg) scale(.96); }
 
   /* Today's mix */
   .home-mix { display:grid;gap:.5rem; }

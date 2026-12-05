@@ -1371,5 +1371,7 @@
   "mock_practice_writing": "Practice writing",
   "mock_practice_speaking": "Practice speaking",
   "mock_kind_note": "Kind note: mistakes are not bad — they show exactly what will make you stronger.",
-  "mock_realistic_note": "Exam mode: no feedback until the end, just like the real test. You can ask for a gentle hint when you need one."
+  "mock_realistic_note": "Exam mode: no feedback until the end, just like the real test. You can ask for a gentle hint when you need one.",
+  "home_surprise": "Surprise me",
+  "home_surprise_hint": "A random mode for you"
 }
