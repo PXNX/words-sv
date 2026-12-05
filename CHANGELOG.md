@@ -11,6 +11,15 @@ names, scopes and summaries are never translated.
 
 ## Unreleased
 
+## v2.18.0 - 2026-12-05
+
+"New" discovery badges on unvisited modes.
+
+### New
+#### home
+- Show small "New" badges on modes the learner has not opened yet
+
+
 ## v2.17.0 - 2026-12-05
 
 Taboo combo streaks.
