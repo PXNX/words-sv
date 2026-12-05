@@ -101,12 +101,12 @@
   }
 
   function evaluate(text: string) {
-    const result = evaluateAttempt(target, text, lang);
-    const s = Math.round(result.score * 100);
+    const result = evaluateAttempt([text], target, lang);
+    const s = result.matched ? 100 : (result.heard ? 45 : 0);
     score = s;
     verdict = s >= 85 ? 'good' : s >= 60 ? 'close' : 'retry';
     logAnswer(lang, 'speak', `SHADOW:${target.slice(0, 40)}`, s >= 60);
-    if (s >= 60) { playSuccessSound(settings.sound, 'pronunciation'); haptic('success'); void settings.recordStreak('pronunciation_correct'); }
+    if (s >= 60) { playSuccessSound(settings.sound, 'pronunciation'); haptic('success'); void settings.recordStreak('pronunciation_practised'); }
     else { playErrorSound(settings.sound, 'vocab'); haptic('error'); }
   }
 

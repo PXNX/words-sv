@@ -5,7 +5,7 @@
   import { m } from '#lib/paraglide/messages.js';
   import { settings } from '#lib/state/settings.svelte.js';
   import { wordDefinitions, type Language } from '#lib/data/vocabulary.js';
-  import { keyboardLayoutFor } from '#lib/wordle/keyboardLayouts';
+  import { keyboardLayoutFor } from '#lib/wordle/keyboardLayouts.js';
   import { buildDeck, isMatch, pairsCandidates, pickPairs, type PairsCard } from './pairs';
   import Companion from '#lib/story/Companion.svelte';
   import type { Mood } from '#lib/story/stories.js';

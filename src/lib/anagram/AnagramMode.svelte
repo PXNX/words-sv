@@ -6,7 +6,7 @@
   import { settings } from '#lib/state/settings.svelte.js';
   import { spokenWord, wordDefinitions, wordMetadata, type Language } from '#lib/data/vocabulary.js';
   import { wiktionaryUrl } from '#lib/vocab/wiktionary.js';
-  import { keyboardLayoutFor } from '#lib/wordle/keyboardLayouts';
+  import { keyboardLayoutFor } from '#lib/wordle/keyboardLayouts.js';
   import { anagramCandidates, isAnagramSolved, nextAnagramWord, scrambleWord } from './anagram';
   import Companion from '#lib/story/Companion.svelte';
   import type { Mood } from '#lib/story/stories.js';
