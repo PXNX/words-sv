@@ -11,6 +11,14 @@ names, scopes and summaries are never translated.
 
 ## Unreleased
 
+## v2.20.38 - 2026-12-06
+
+Continue row hover nudge.
+
+### Improved
+#### home
+- Nudge continue rows on hover
+
 ## v2.20.37 - 2026-12-06
 
 Channel chip pulse.
