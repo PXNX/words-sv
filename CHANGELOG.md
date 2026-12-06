@@ -11,6 +11,20 @@ names, scopes and summaries are never translated.
 
 ## Unreleased
 
+## v2.20.19 - 2026-12-06
+
+Mix icon polish and setup notes.
+
+### Improved
+#### home
+- Smooth background transition on mix step icons
+#### streak
+- Add performance hint to the Today badge
+
+### Changed
+#### docs
+- Note Google auth setup in todo
+
 ## v2.20.18 - 2026-12-06
 
 Playful reward button.
