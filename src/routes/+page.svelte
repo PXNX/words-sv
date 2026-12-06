@@ -726,7 +726,7 @@ import { haptic } from '#lib/feedback/haptics.js';
   .home-daily-row:focus-visible { outline:3px dashed var(--sun);outline-offset:-3px; }
   .home-repair { display:grid;justify-items:center;gap:.4rem;padding:.7rem .9rem;background:#fff4d9;text-align:center; }
   .home-repair p { margin:0;color:var(--ink);font-size:var(--text-xs);font-weight:800;line-height:1.4; }
-  .home-today { display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.7rem;padding:.75rem .9rem;background:var(--sun-soft); transition: transform .2s ease, box-shadow .2s ease; }
+  .home-today { display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.7rem;padding:.75rem .9rem;background:var(--sun-soft); transition: transform .2s ease, box-shadow .2s ease; will-change: transform; }
   .home-today.needs-practice { animation: todayNeedsPulse 2.5s ease-in-out infinite; }
   @keyframes todayNeedsPulse { 0%,100%{ box-shadow: 0 0 0 0 rgba(230,165,39,0); } 50%{ box-shadow: 0 0 0 6px rgba(230,165,39,.25); } }
   @media (prefers-reduced-motion:reduce){ .home-today.needs-practice{ animation:none; } }
