@@ -11,6 +11,19 @@ names, scopes and summaries are never translated.
 
 ## Unreleased
 
+## v2.20.21 - 2026-12-06
+
+Richer streaks and home polish.
+
+### Improved
+#### home
+- Lift game cards with shadow on hover
+- Smooth mix step background transitions
+- Pulse the Today card when you have not practiced yet
+#### streak
+- Playful hover scale on freeze badge
+- Intensify flame glow and speed for longer streaks
+
 ## v2.20.20 - 2026-12-06
 
 Hover polish.
