@@ -11,6 +11,16 @@ names, scopes and summaries are never translated.
 
 ## Unreleased
 
+## v2.20.26 - 2026-12-06
+
+Streak and goal polish.
+
+### Improved
+#### streak
+- Glow pulse on the today streak dot
+#### home
+- Playful hover on the goal label
+
 ## v2.20.25 - 2026-12-06
 
 Mix step hover polish.
