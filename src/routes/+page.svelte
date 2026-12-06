@@ -641,7 +641,7 @@ import { haptic } from '#lib/feedback/haptics.js';
   .home-header > :global(.physics-tiles) { z-index:0;inset-inline-start:46%;inset-block-start:-1.2rem; }
   .home-hello,.home-family { position:relative;z-index:1; }
   .home-hello { display:grid;gap:.45rem;min-width:0;padding-bottom:.35rem; }
-  .home-me { display:block;width:2.9rem;height:2.9rem;overflow:hidden;border:2px solid var(--ink);border-radius:50% 46% 52% 48% / 48% 52% 46% 50%;background:var(--sun-soft);box-shadow:2px 2px 0 var(--ink);transition:translate var(--dur-move) var(--ease-spring),box-shadow var(--dur-move) var(--ease-spring), transform .2s ease; }
+  .home-me { display:block;width:2.9rem;height:2.9rem;overflow:hidden;border:2px solid var(--ink);border-radius:50% 46% 52% 48% / 48% 52% 46% 50%;background:var(--sun-soft);box-shadow:2px 2px 0 var(--ink);transition:translate var(--dur-move) var(--ease-spring),box-shadow var(--dur-move) var(--ease-spring), transform .2s ease; will-change: transform; }
   .home-me :global(.story-character) { width:100%;height:118%;margin-top:6%; }
   .home-me:active { translate:2px 2px;box-shadow:0 0 0 var(--ink); }
   .home-me:hover { transform: translateY(-2px) scale(1.05); }
@@ -709,7 +709,7 @@ import { haptic } from '#lib/feedback/haptics.js';
   .home-today { display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.7rem;padding:.75rem .9rem;background:var(--sun-soft); transition: transform .2s ease, box-shadow .2s ease; }
   .home-today:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,.08); }
   @media (prefers-reduced-motion:reduce){ .home-today{ transition:none; } .home-today:hover{ transform:none; box-shadow:none; } .home-today:hover .home-today-start{ transform:none; filter:none; } }
-  .home-today-icon { display:grid;place-items:center;width:2.4rem;height:2.4rem;flex:none;border:2px solid var(--ink);border-radius:50% 46% 52% 48% / 48% 52% 46% 50%;background:var(--paper);color:var(--clay);animation:home-today-glow 2.8s ease-in-out infinite, homeIconBob 3s ease-in-out infinite; }
+  .home-today-icon { display:grid;place-items:center;width:2.4rem;height:2.4rem;flex:none;border:2px solid var(--ink);border-radius:50% 46% 52% 48% / 48% 52% 46% 50%;background:var(--paper);color:var(--clay);animation:home-today-glow 2.8s ease-in-out infinite, homeIconBob 3s ease-in-out infinite; will-change: transform; }
   .home-today-icon :global(svg) { width:1.3rem;height:1.3rem; }
   @keyframes home-today-glow { 0%,100% { box-shadow:0 0 0 0 rgba(230,165,39,0); } 50% { box-shadow:0 0 0 .35rem rgba(230,165,39,.35); } }
   @keyframes homeIconBob { 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-3px); } }
@@ -765,7 +765,7 @@ import { haptic } from '#lib/feedback/haptics.js';
   .home-mix-step:hover .home-mix-icon { transform: rotate(-8deg) scale(1.1); }
   .home-mix-step:active { translate:2px 2px;box-shadow:1px 1px 0 var(--ink); transform: scale(0.97); }
   .home-mix-step:focus-visible { outline:3px dashed var(--sun);outline-offset:3px; }
-  .home-mix-icon { display:grid;place-items:center;width:2.3rem;height:2.3rem;border:2px solid var(--ink);border-radius:50%;background:var(--skill);color:var(--paper); transition: transform .2s ease; }
+  .home-mix-icon { display:grid;place-items:center;width:2.3rem;height:2.3rem;border:2px solid var(--ink);border-radius:50%;background:var(--skill);color:var(--paper); transition: transform .2s ease; will-change: transform; }
   .home-mix-icon :global(svg) { width:1.25rem;height:1.25rem; }
   .home-mix-step small { color:var(--text-soft);font-size:.6875rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase; }
   .home-mix-step strong { font-size:var(--text-xs);font-weight:800;line-height:1.2;overflow-wrap:anywhere; }
