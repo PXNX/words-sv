@@ -20,6 +20,7 @@
   import { settings } from '#lib/state/settings.svelte.js';
   import WelcomeFlow from '#lib/app/WelcomeFlow.svelte';
   import HomeCast from '#lib/home/HomeCast.svelte';
+  import HomeMix from '#lib/home/HomeMix.svelte';
   import InstallAppHint from '#lib/pwa/InstallAppHint.svelte';
   import UpdateAppHint from '#lib/pwa/UpdateAppHint.svelte';
   import { playSoundEffect } from '#lib/feedback/sounds.js';
@@ -63,11 +64,7 @@ import { haptic } from '#lib/feedback/haptics.js';
   import IconExplore from '~icons/material-symbols/explore-rounded';
   import IconForum from '~icons/material-symbols/forum-rounded';
   import IconSchool from '~icons/material-symbols/school-rounded';
-  import IconEar from '~icons/material-symbols/hearing';
-  import IconEye from '~icons/material-symbols/visibility-rounded';
-  import IconHand from '~icons/material-symbols/touch-app-rounded';
-  import IconCheck from '~icons/material-symbols/check-rounded';
-  import { CHANNELS, HOME_GROUPS, dailyMix, modesForChannel, modesForLanguage, type Channel, type HomeGroup, type HomeMode, type HomeModeId, type MixStep } from '#lib/today/homeModes.js';
+  import { CHANNELS, HOME_GROUPS, dailyMix, modesForChannel, modesForLanguage, type Channel, type HomeGroup, type HomeMode, type HomeModeId } from '#lib/today/homeModes.js';
   import { readContinuations } from '#lib/today/continuations.js';
   import { todayTotals, formatDurationShort } from '#lib/stats/telemetrySummary.js';
   import { visitedModes } from '#lib/today/modeVisits.js';
@@ -282,9 +279,6 @@ import { haptic } from '#lib/feedback/haptics.js';
   let grammarDue = $state(0);
   let readingDue = $state(0);
   let missedPreview = $state<string[]>([]);
-  // Today's mix: one step each for ear, eye and hand (today/homeModes.ts).
-  const mixIcons: Record<MixStep, Component> = { hear: IconEar, see: IconEye, do: IconHand };
-  const mixLabels = $derived<Record<MixStep, string>>({ hear: m.mix_hear({}, { locale: settings.interfaceLocale }), see: m.mix_see({}, { locale: settings.interfaceLocale }), do: m.mix_do({}, { locale: settings.interfaceLocale }) });
   const mix = $derived(dailyMix({ language: settings.lang, dateKey: settings.streak.dateKey, style: settings.learningStyle, dueWords: wordDue, isDone: (mode) => modeDone(settings.streak, mode) }));
   const mixDone = $derived(mix.filter((entry) => entry.done).length);
   // The card's one action: the ready-made round, then whatever the daily mix still leaves open.
@@ -540,24 +534,7 @@ import { haptic } from '#lib/feedback/haptics.js';
         <IconChevronRight class="home-continue-arrow rtl:rotate-180" aria-hidden="true" />
       </button>
     </section>
-    <!-- Today's mix: three short steps that reach the ear, the eye and the hand. -->
-    <section class="home-mix" aria-labelledby="home-mix-title">
-      <ConfettiBurst active={mixCelebrated} />
-      <header><h2 id="home-mix-title">{m.mix_title({}, { locale: settings.interfaceLocale })}</h2><span class="home-mix-count" class:complete={mixDone === mix.length}>{m.mix_progress({ done: num(mixDone), total: num(mix.length) }, { locale: settings.interfaceLocale })}</span></header>
-      <ol>
-        {#each mix as entry (entry.step)}
-          {@const StepIcon = mixIcons[entry.step]}
-          <li>
-            <a class="home-mix-step" class:done={entry.done} href={entry.mode.href} style={`--skill:var(--skill-${entry.mode.channels[0]})`}>
-              <span class="home-mix-icon" aria-hidden="true">{#if entry.done}<IconCheck />{:else}<StepIcon />{/if}</span>
-              <small>{mixLabels[entry.step]}</small>
-              <strong>{modeCards[entry.mode.id].title}</strong>
-            </a>
-          </li>
-        {/each}
-      </ol>
-      {#if mixDone === mix.length}<p>{m.mix_done({}, { locale: settings.interfaceLocale })}</p>{:else if mixDone === 0}<p>{m.mix_hint({}, { locale: settings.interfaceLocale })}</p>{/if}
-    </section>
+    <HomeMix {mix} {mixDone} celebrated={mixCelebrated} {modeCards} />
     </div>
     <div class="home-main">
     <div class="home-chips" role="radiogroup" aria-label={m.channel_filter({}, { locale: settings.interfaceLocale })}>
@@ -605,7 +582,7 @@ import { haptic } from '#lib/feedback/haptics.js';
   .home-milestone-badge { display:grid; place-items:center; flex:none; }
   @keyframes milestone-bounce { 0%{transform:scale(.4) rotate(-10deg);opacity:0} 60%{transform:scale(1.15) rotate(6deg)} 100%{transform:scale(1) rotate(0);opacity:1} }
   @keyframes homeMilestoneWiggle { 0%,100%{ transform: rotate(0) scale(1); } 25%{ transform: rotate(-8deg) scale(1.1); } 75%{ transform: rotate(8deg) scale(1.1); } }
-  @media (prefers-reduced-motion:reduce) { .home-milestone :global(.home-milestone-icon) { animation:none; } .home-milestone:hover .home-milestone-badge{ animation:none; } .home-mix-step:hover,.home-mix-step:active{ transform:none; } .home-mix-step:hover .home-mix-icon{ transform:none; } }
+  @media (prefers-reduced-motion:reduce) { .home-milestone :global(.home-milestone-icon) { animation:none; } .home-milestone:hover .home-milestone-badge{ animation:none; } }
   .home-goal { padding:.55rem .85rem 0; display:grid; gap:.35rem; }
   .home-goal-row { display:flex; align-items:baseline; justify-content:space-between; gap:.5rem; flex-wrap:wrap; }
   .home-goal-meta { display:inline-flex; align-items:center; gap:.45rem; flex-wrap:wrap; justify-content:flex-end; }
@@ -688,34 +665,6 @@ import { haptic } from '#lib/feedback/haptics.js';
   @keyframes homeSurpriseWiggle { 0%{ transform:rotate(0deg) scale(1); } 25%{ transform:rotate(-30deg) scale(1.08); } 55%{ transform:rotate(-10deg) scale(1.05); } 80%{ transform:rotate(-24deg) scale(1.06); } 100%{ transform:rotate(-18deg) scale(1.06); } }
   .home-surprise:active .home-surprise-icon { animation:none; transform:rotate(18deg) scale(.96); }
 
-  /* Today's mix */
-  .home-mix { display:grid;gap:.5rem; position:relative; }
-  .home-mix header { display:flex;align-items:baseline;justify-content:space-between;gap:.6rem; }
-  .home-mix h2,.home-group-heading { margin:0;color:var(--clay);font-size:var(--text-xs);font-weight:900;letter-spacing:.12em;text-transform:uppercase; }
-  .home-mix-count { color:var(--text-soft);font-size:var(--text-xs);font-weight:900;font-variant-numeric:tabular-nums; transition: transform .2s ease, color .2s ease; }
-  .home-mix-count.complete { color:var(--go); animation: mixCountPop .5s cubic-bezier(.2,1.4,.4,1); }
-  .home-mix-count:hover { transform: scale(1.1); }
-  @keyframes mixCountPop { 0%{ transform:scale(.85) rotate(-3deg); } 40%{ transform:scale(1.2) rotate(2deg); } 70%{ transform:scale(0.98) rotate(-1deg); } 100%{ transform:scale(1) rotate(0deg); } }
-  @media (prefers-reduced-motion:reduce){ .home-mix-count.complete{ animation:none; } .home-mix-count:hover{ transform:none; } }
-  .home-mix ol { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin:0;padding:0;list-style:none; }
-  .home-mix-step { position:relative;display:grid;justify-items:center;gap:.15rem;height:100%;padding:.7rem .35rem .6rem;border:2px solid var(--ink);border-radius:16px 11px 15px 12px / 12px 15px 11px 16px;background:color-mix(in oklch,var(--skill) 14%,var(--surface));box-shadow:3px 3px 0 var(--ink);color:var(--text);text-align:center;text-decoration:none;-webkit-tap-highlight-color:transparent;transition:translate var(--dur-move) var(--ease-spring),box-shadow var(--dur-move) var(--ease-spring),transform .2s ease, background-color .3s ease; will-change: transform, box-shadow; }
-  .home-mix-step:hover { transform: translateY(-2px); box-shadow: 4px 5px 0 var(--ink); }
-  .home-mix-step:hover .home-mix-icon { transform: rotate(-8deg) scale(1.1); }
-  .home-mix-step:active { translate:2px 2px;box-shadow:1px 1px 0 var(--ink); transform: scale(0.97); }
-  .home-mix-step:focus-visible { outline:3px dashed var(--sun);outline-offset:3px; }
-  .home-mix-icon { display:grid;place-items:center;width:2.3rem;height:2.3rem;border:2px solid var(--ink);border-radius:50%;background:var(--skill);color:var(--paper); transition: transform .2s ease, background-color .3s ease; will-change: transform; }
-  .home-mix-icon :global(svg) { width:1.25rem;height:1.25rem; }
-  .home-mix-step small { color:var(--text-soft);font-size:.6875rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase; }
-  .home-mix-step strong { font-size:var(--text-xs);font-weight:800;line-height:1.2;overflow-wrap:anywhere; }
-  .home-mix-step.done { background:var(--go-soft); }
-  .home-mix-step.done .home-mix-icon { background:var(--go);animation:play-pop .4s var(--ease-spring) both; position:relative; }
-  .home-mix-step.done .home-mix-icon::after { content:''; position:absolute; inset:-3px; border-radius:50%; border:2px solid var(--go); animation: mixIconRing .9s ease-out both; pointer-events:none; }
-  @keyframes mixIconRing { 0%{ transform:scale(1); opacity:.7; } 100%{ transform:scale(1.5); opacity:0; } }
-  .home-mix p { margin:0;color:var(--text-soft);font-size:var(--text-xs);font-weight:700;line-height:1.4; }
-  /* The steps are joined by a dotted path, so the three read as one small journey. */
-  .home-mix li { position:relative; }
-  .home-mix li + li::before { content:'';position:absolute;top:1.85rem;inset-inline-start:-.5rem;width:.5rem;border-top:2px dotted var(--ink); }
-
   /* Filter chips: a row that scrolls sideways and bleeds to the screen's edge */
   .home-chips { display:flex;gap:.45rem;margin:0 calc(clamp(1rem,4.4vw,1.4rem) * -1);padding:.15rem clamp(1rem,4.4vw,1.4rem) .35rem;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity; }
   .home-chips::-webkit-scrollbar { display:none; }
@@ -758,8 +707,7 @@ import { haptic } from '#lib/feedback/haptics.js';
   .home-legal a:hover { text-decoration:underline; color: var(--text); }
 
   @media (prefers-reduced-motion:reduce) {
-    .home-games .card-play,.home-today-icon,.home-today-start :global(svg),.home-mix-step.done .home-mix-icon { animation:none; }
-    .home-mix-step.done .home-mix-icon::after { animation:none; }
+    .home-games .card-play,.home-today-icon,.home-today-start :global(svg) { animation:none; }
     .home-chips button:hover{ transform:none; }
     .home-chips button:hover i { transform:none; }
     .home-chips button.selected { animation:none; }
@@ -794,15 +742,11 @@ import { haptic } from '#lib/feedback/haptics.js';
   :global(html.dark) .home-repair { background:#2b4a73; }:global(html.dark) .home-repair p { color:var(--paper); }
   :global(html.dark) .home-today { background:#2b4a73; }
   :global(html.dark) .home-today-icon { border-color:var(--ink-deep);background:var(--surface);color:var(--sun); }
-  :global(html.dark) .home-today-copy small,:global(html.dark) .home-mix h2,:global(html.dark) .home-group-heading { color:#f0c06a; }
+  :global(html.dark) .home-today-copy small,:global(html.dark) .home-group-heading { color:#f0c06a; }
   :global(html.dark) .home-today-copy strong { color:var(--paper); }
   :global(html.dark) .home-today-session { color:#d6dfeb; }
   :global(html.dark) .home-today-start { border-color:var(--sun);background:var(--sun);color:var(--ink); }
   :global(html.dark) .home-continue :global(.home-continue-arrow) { color:var(--sun); }
-  :global(html.dark) .home-mix-step { border-color:var(--ink-deep);box-shadow:3px 3px 0 var(--ink-deep); }
-  :global(html.dark) .home-mix-step.done { background:color-mix(in oklch,var(--go) 35%,var(--surface)); }
-  :global(html.dark) .home-mix-icon { border-color:var(--ink-deep);color:var(--ink); }
-  :global(html.dark) .home-mix li + li::before { border-top-color:color-mix(in oklch,var(--paper) 45%,transparent); }
   :global(html.dark) .home-chips button { border-color:var(--ink-deep); }
   :global(html.dark) .home-chips button.selected { background:var(--sun);color:var(--ink);box-shadow:2px 2px 0 var(--ink-deep); --chip-shadow:var(--ink-deep); }
   :global(html.dark) .home-icon { border-color:var(--ink-deep);background:color-mix(in oklch,var(--skill) 30%,var(--surface-2));color:var(--skill); }
