@@ -11,6 +11,14 @@ names, scopes and summaries are never translated.
 
 ## Unreleased
 
+## v2.20.6 - 2026-12-06
+
+Softer home hover.
+
+### Improved
+#### home
+- Subtle hover highlight on the due review row
+
 ## v2.20.5 - 2026-12-06
 
 Tactile home cards.
