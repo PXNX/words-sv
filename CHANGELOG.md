@@ -11,6 +11,15 @@ names, scopes and summaries are never translated.
 
 ## Unreleased
 
+## v2.20.31 - 2026-12-06
+
+Press feedback polish.
+
+### Improved
+#### home
+- Press feedback on game cards
+- Press feedback on the Today card
+
 ## v2.20.30 - 2026-12-06
 
 Family hover tilt.
