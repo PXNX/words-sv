@@ -719,7 +719,9 @@ import { haptic } from '#lib/feedback/haptics.js';
   .home-due:hover { background: rgba(217,84,106,.06); }
   :global(html.dark) .home-due .home-continue-label { color: #fbbf24; }
   :global(html.dark) .home-due:hover { background: rgba(240,138,128,.08); }
-  .home-tricky { gap:.6rem; }
+  .home-tricky { gap:.6rem; transition: background .2s ease; }
+  .home-tricky:hover { background: rgba(217,84,106,.05); }
+  :global(html.dark) .home-tricky:hover { background: rgba(240,138,128,.08); }
   .home-tricky-copy { display:grid; gap:.3rem; min-width:0; }
   .home-tricky-chips { display:flex; flex-wrap:wrap; gap:.3rem; }
   .home-tricky-chip { padding:.12rem .45rem; border-radius:999px; background:rgba(217,84,106,.1); color:#a23a4c; font-size:var(--text-xs); font-weight:800; transition: transform .15s ease; }
