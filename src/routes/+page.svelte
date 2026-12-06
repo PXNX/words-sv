@@ -669,7 +669,7 @@ import { haptic } from '#lib/feedback/haptics.js';
   :global(html.dark) .home-milestone { color:#fcd34d; background:linear-gradient(90deg,rgba(251,191,36,.12),rgba(94,196,131,.08)); }
   .home-milestone :global(.home-milestone-icon) { width:1.3rem; height:1.3rem; flex:none; animation:milestone-bounce .7s cubic-bezier(.34,1.56,.64,1) both; }
   @keyframes milestone-bounce { 0%{transform:scale(.4) rotate(-10deg);opacity:0} 60%{transform:scale(1.15) rotate(6deg)} 100%{transform:scale(1) rotate(0);opacity:1} }
-  @media (prefers-reduced-motion:reduce) { .home-milestone :global(.home-milestone-icon) { animation:none; } .home-mix-step:hover{ transform:none; } }
+  @media (prefers-reduced-motion:reduce) { .home-milestone :global(.home-milestone-icon) { animation:none; } .home-mix-step:hover,.home-mix-step:active{ transform:none; } }
   .home-goal { padding:.55rem .85rem 0; display:grid; gap:.35rem; }
   .home-goal-row { display:flex; align-items:baseline; justify-content:space-between; gap:.5rem; flex-wrap:wrap; }
   .home-goal-meta { display:inline-flex; align-items:center; gap:.45rem; flex-wrap:wrap; justify-content:flex-end; }
@@ -744,7 +744,7 @@ import { haptic } from '#lib/feedback/haptics.js';
   .home-mix ol { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin:0;padding:0;list-style:none; }
   .home-mix-step { position:relative;display:grid;justify-items:center;gap:.15rem;height:100%;padding:.7rem .35rem .6rem;border:2px solid var(--ink);border-radius:16px 11px 15px 12px / 12px 15px 11px 16px;background:color-mix(in oklch,var(--skill) 14%,var(--surface));box-shadow:3px 3px 0 var(--ink);color:var(--text);text-align:center;text-decoration:none;-webkit-tap-highlight-color:transparent;transition:translate var(--dur-move) var(--ease-spring),box-shadow var(--dur-move) var(--ease-spring),transform .2s ease; }
   .home-mix-step:hover { transform: translateY(-2px); }
-  .home-mix-step:active { translate:2px 2px;box-shadow:1px 1px 0 var(--ink); }
+  .home-mix-step:active { translate:2px 2px;box-shadow:1px 1px 0 var(--ink); transform: scale(0.97); }
   .home-mix-step:focus-visible { outline:3px dashed var(--sun);outline-offset:3px; }
   .home-mix-icon { display:grid;place-items:center;width:2.3rem;height:2.3rem;border:2px solid var(--ink);border-radius:50%;background:var(--skill);color:var(--paper); }
   .home-mix-icon :global(svg) { width:1.25rem;height:1.25rem; }
