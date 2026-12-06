@@ -11,6 +11,16 @@ names, scopes and summaries are never translated.
 
 ## Unreleased
 
+## v2.20.0 - 2026-12-06
+
+Home today accuracy and playful polish.
+
+### Improved
+#### home
+- Show today’s accuracy next to the daily goal on the home card
+- Animate the accuracy badge and goal label with playful feedback
+- Lift the Today card on hover for a snappier feel
+
 ## v2.19.0 - 2026-12-05
 
 Quick practice card for tricky words on the home screen.
