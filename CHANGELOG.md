@@ -11,6 +11,14 @@ names, scopes and summaries are never translated.
 
 ## Unreleased
 
+## v2.20.48 - 2026-12-06
+
+Today title hover.
+
+### Improved
+#### home
+- Scale the Today title on hover
+
 ## v2.20.47 - 2026-12-06
 
 Continue label accent.
