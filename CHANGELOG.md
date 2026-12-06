@@ -11,6 +11,23 @@ names, scopes and summaries are never translated.
 
 ## Unreleased
 
+## v2.26.0 - 2026-12-06
+
+Polish for streak and home.
+
+### Improved
+#### streak
+- Playful hover effect on the best streak badge
+- Performance hint for the streak link
+- Playful hover on the week dots
+#### home
+- Gentle pulse on the selected channel chip
+- Nudge continue rows on hover
+- Playful hover on the accuracy badge
+- Wiggle the streak milestone trophy on hover
+- Performance hint for the Today card
+- Wiggle new badges when hovering game cards
+
 ## v2.25.0 - 2026-12-06
 
 Polish for home and streak.
