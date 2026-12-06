@@ -773,9 +773,9 @@ import { haptic } from '#lib/feedback/haptics.js';
   .home-surprise-icon { display:grid;place-items:center;width:2.2rem;height:2.2rem;flex:none;border:2px solid var(--ink);border-radius:50% 46% 52% 48% / 48% 52% 46% 50%;background:color-mix(in oklch,var(--sun) 28%,var(--paper));color:var(--ink);transition:transform var(--dur-move) var(--ease-spring); will-change: transform; }
   .home-surprise-icon :global(svg) { width:1.2rem;height:1.2rem; }
   .home-surprise-copy { display:grid;gap:.05rem;min-width:0; }
-  .home-surprise-copy strong { color:var(--ink);font-size:var(--text-sm);font-weight:800;line-height:1.3; }
+  .home-surprise-copy strong { color:var(--ink);font-size:var(--text-sm);font-weight:800;line-height:1.3; transition: color .2s ease; }
   .home-surprise-copy small { color:var(--text-soft);font-size:.8rem;font-weight:700;line-height:1.35; }
-  @media (hover:hover) { .home-surprise:hover { background:color-mix(in oklch,var(--sun) 14%,transparent); } .home-surprise:hover .home-surprise-icon { transform:rotate(-18deg) scale(1.06); animation: homeSurpriseWiggle .5s ease; } }
+  @media (hover:hover) { .home-surprise:hover { background:color-mix(in oklch,var(--sun) 14%,transparent); } .home-surprise:hover .home-surprise-icon { transform:rotate(-18deg) scale(1.06); animation: homeSurpriseWiggle .5s ease; } .home-surprise:hover .home-surprise-copy strong { color: var(--color-accent); } }
   @keyframes homeSurpriseWiggle { 0%,100%{ rotate:-18deg; } 25%{ rotate:-30deg; } 50%{ rotate:-10deg; } 75%{ rotate:-24deg; } }
   .home-surprise:active .home-surprise-icon { transform:rotate(18deg) scale(.96); }
 
