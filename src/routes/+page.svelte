@@ -811,9 +811,9 @@ import { haptic } from '#lib/feedback/haptics.js';
   .home-chips { display:flex;gap:.45rem;margin:0 calc(clamp(1rem,4.4vw,1.4rem) * -1);padding:.15rem clamp(1rem,4.4vw,1.4rem) .35rem;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity; }
   .home-chips::-webkit-scrollbar { display:none; }
   .home-chips button { flex:none;display:inline-flex;align-items:center;gap:.35rem;min-height:2.4rem;padding:.3rem .85rem;border:2px solid var(--ink);border-radius:999px;background:var(--surface);color:var(--text);font:inherit;font-size:var(--text-sm);font-weight:800;scroll-snap-align:start;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color var(--dur-quick) ease,color var(--dur-quick) ease,scale var(--dur-move) var(--ease-spring),box-shadow var(--dur-move) var(--ease-spring),transform .2s ease; }
-  .home-chips button i { width:.6rem;height:.6rem;border-radius:50%;background:var(--skill); }
+  .home-chips button i { width:.6rem;height:.6rem;border-radius:50%;background:var(--skill); transition: transform .2s ease; }
   .home-chips button:active { scale:.94; }
-  @media (hover:hover){ .home-chips button:hover:not(.selected){ transform: translateY(-2px); } }
+  @media (hover:hover){ .home-chips button:hover:not(.selected){ transform: translateY(-2px); } .home-chips button:hover i { transform: scale(1.4); } }
   .home-chips button.selected { background:var(--ink);color:var(--paper);box-shadow:2px 2px 0 var(--sun); animation: chipSelectedPulse 2.8s ease-in-out infinite; }
   .home-chips button:focus-visible { outline:3px dashed var(--sun);outline-offset:2px; }
 
@@ -853,6 +853,7 @@ import { haptic } from '#lib/feedback/haptics.js';
     .home-me:hover{ transform:none; }
     .home-family-people:hover :global(.story-character){ transform:none; }
     .home-chips button:hover{ transform:none; }
+    .home-chips button:hover i { transform:none; }
     .home-chips button.selected { animation:none; }
     .home-continue:hover{ transform:none; }
     .home-continue:hover :global(.home-continue-arrow){ transform:none; }
