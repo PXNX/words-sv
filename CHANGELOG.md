@@ -11,6 +11,14 @@ names, scopes and summaries are never translated.
 
 ## Unreleased
 
+## v2.20.47 - 2026-12-06
+
+Continue label accent.
+
+### Improved
+#### home
+- Accent color for continue labels on hover
+
 ## v2.20.46 - 2026-12-06
 
 Channel dot hover.
