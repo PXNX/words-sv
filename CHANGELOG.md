@@ -11,6 +11,14 @@ names, scopes and summaries are never translated.
 
 ## Unreleased
 
+## v2.20.49 - 2026-12-06
+
+Continue detail performance.
+
+### Improved
+#### home
+- Performance hint for the continue detail
+
 ## v2.20.48 - 2026-12-06
 
 Today title hover.
