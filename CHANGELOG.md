@@ -11,6 +11,14 @@ names, scopes and summaries are never translated.
 
 ## Unreleased
 
+## v2.20.36 - 2026-12-06
+
+Streak link performance.
+
+### Improved
+#### streak
+- Performance hint for the streak link
+
 ## v2.20.35 - 2026-12-06
 
 Best streak hover.
