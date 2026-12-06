@@ -133,10 +133,11 @@
   .streak-day { display:grid;justify-items:center;gap:.25rem; }
   .streak-day small { color:var(--text-soft);font-size:.6875rem;font-weight:800;line-height:1;text-transform:uppercase; }
   .streak-day.today-open small,.streak-day.today-done small { color:var(--text);font-weight:900; }
-  .streak-dot { position:relative;display:grid;place-items:center;width:1.9rem;height:1.9rem;border-radius:50%;color:var(--paper); }
+  .streak-dot { position:relative;display:grid;place-items:center;width:1.9rem;height:1.9rem;border-radius:50%;color:var(--paper); transition: transform .2s ease; }
   .streak-dot :global(svg) { width:1.1rem;height:1.1rem; }
   .missed .streak-dot { background:transparent;box-shadow:inset 0 0 0 2px var(--line-soft); }
   .streak-day.done .streak-dot { background:var(--sun);box-shadow:inset 0 0 0 2px #c9832f;color:var(--ink); }
+  .streak-day:hover .streak-dot { transform: scale(1.15); }
   .today-done .streak-dot { background:#e8622c;box-shadow:0 0 0 2px var(--ink);animation:day-pop .5s var(--ease-spring), ember-glow 2.4s ease-in-out .6s infinite; }
   .today-open svg { width:100%;height:100%;rotate:-90deg;overflow:visible; }
   .today-open .track { fill:none;stroke:var(--line-soft);stroke-width:2.6; }
@@ -162,7 +163,7 @@
   @keyframes flame-flicker { 0%,100% { scale:1;rotate:0deg; } 30% { scale:1.04 1.08;rotate:-2deg; } 60% { scale:.98 1.03;rotate:1.5deg; } }
   @keyframes day-pop { from { scale:.4; } to { scale:1; } }
   @keyframes ember-glow { 0%,100% { box-shadow:0 0 0 0 rgba(230,165,39,0); } 50% { box-shadow:0 0 0 4px rgba(230,165,39,.22); } }
-  @media (prefers-reduced-motion:reduce) { .qualified .streak-flame :global(svg),.today-done .streak-dot,.streak-collect,.streak-main:hover .streak-flame :global(svg) { animation:none; } .streak-collect:hover:not(:disabled){ transform:none; } .streak-main:hover{ transform:none; } .streak-main:hover .streak-best{ transform:none; } }
+  @media (prefers-reduced-motion:reduce) { .qualified .streak-flame :global(svg),.today-done .streak-dot,.streak-collect,.streak-main:hover .streak-flame :global(svg),.streak-day:hover .streak-dot { animation:none; transform:none; } .streak-collect:hover:not(:disabled){ transform:none; } .streak-main:hover{ transform:none; } .streak-main:hover .streak-best{ transform:none; } }
 
   :global(html.dark) .streak-flame { border-color:var(--ink-deep);background:var(--surface-2);box-shadow:3px 3px 0 var(--ink-deep);color:color-mix(in oklch,var(--paper) 35%,transparent); }
   :global(html.dark) .qualified .streak-flame { background:var(--sun);color:#c8431a; }
