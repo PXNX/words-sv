@@ -11,6 +11,15 @@ names, scopes and summaries are never translated.
 
 ## Unreleased
 
+## v2.20.16 - 2026-12-06
+
+Polish and performance.
+
+### Improved
+#### home
+- Smooth color transitions on the accuracy badge
+- Add performance hints for animated home elements
+
 ## v2.20.15 - 2026-12-06
 
 Mix complete celebration.
