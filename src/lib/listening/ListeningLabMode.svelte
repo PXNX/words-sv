@@ -201,7 +201,7 @@
   .info-label { margin: 0; font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--clay, #8e4322); }
   .info-card p { margin: 0; }
   .actions { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
-  .eq { display: inline-flex; gap: 3px; align-items: end; height: 1.2rem; margin-left: .25rem; }
+  .eq { display: inline-flex; gap: 3px; align-items: end; height: 1.2rem; margin-inline-start: .25rem; }
   .eq span { width: 4px; height: 40%; border-radius: 2px; background: var(--clay, #8e4322); animation: eq .8s ease-in-out infinite; }
   .eq span:nth-child(2) { animation-delay: .1s; }
   .eq span:nth-child(3) { animation-delay: .2s; }

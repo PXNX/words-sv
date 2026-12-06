@@ -173,7 +173,7 @@
   .card { display: grid; gap: .85rem; padding: 1rem; border: 2px solid rgba(23,42,69,.12); border-radius: 16px; background: color-mix(in oklch, #fffdf7 92%, var(--sun, #e6a527)); }
   .target { margin: 0; font-size: clamp(1.2rem, 3.5vw, 1.8rem); font-weight: 800; color: var(--ink, #172a45); line-height: 1.3; }
   .actions { display: flex; flex-wrap: wrap; gap: .5rem; }
-  .actions :global(svg) { margin-right: .25rem; }
+  .actions :global(svg) { margin-inline-end: .25rem; }
   .listening { animation: pulse 1.2s ease-in-out infinite; }
   @keyframes pulse { 50% { box-shadow: 0 0 0 6px color-mix(in oklch, var(--clay, #8e4322) 20%, transparent); } }
   .heard { padding: .75rem; border-radius: 10px; background: rgba(23,42,69,.04); }
