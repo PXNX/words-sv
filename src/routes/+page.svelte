@@ -811,7 +811,7 @@ import { haptic } from '#lib/feedback/haptics.js';
   .home-chips button i { width:.6rem;height:.6rem;border-radius:50%;background:var(--skill); }
   .home-chips button:active { scale:.94; }
   @media (hover:hover){ .home-chips button:hover:not(.selected){ transform: translateY(-2px); } }
-  .home-chips button.selected { background:var(--ink);color:var(--paper);box-shadow:2px 2px 0 var(--sun); }
+  .home-chips button.selected { background:var(--ink);color:var(--paper);box-shadow:2px 2px 0 var(--sun); animation: chipSelectedPulse 2.8s ease-in-out infinite; }
   .home-chips button:focus-visible { outline:3px dashed var(--sun);outline-offset:2px; }
 
   /* Exercise cards: each takes the colour of what it trains */
@@ -820,6 +820,7 @@ import { haptic } from '#lib/feedback/haptics.js';
   .home-games .card-play { position:relative;display:grid;grid-template-rows:auto auto 1fr auto;justify-items:start;gap:.3rem;padding:.85rem .8rem .8rem;color:inherit;text-align:start;text-decoration:none;cursor:pointer;animation:home-card-pop .5s var(--ease-spring) both; }
   .home-games .card-play:nth-child(2) { animation-delay:.05s; } .home-games .card-play:nth-child(3) { animation-delay:.1s; } .home-games .card-play:nth-child(4) { animation-delay:.15s; } .home-games .card-play:nth-child(n+5) { animation-delay:.2s; }
   @keyframes home-card-pop { from { opacity:0;translate:0 .9rem;scale:.94; } }
+  @keyframes chipSelectedPulse { 0%,100%{ box-shadow:2px 2px 0 var(--sun); } 50%{ box-shadow:4px 4px 0 var(--sun); } }
   .home-games > :nth-child(4n+1) { --tilt:-.6deg; } .home-games > :nth-child(4n+2) { --tilt:.5deg; } .home-games > :nth-child(4n+3) { --tilt:.4deg; } .home-games > :nth-child(4n) { --tilt:-.5deg; }
   .home-games .card-play.streak-done { background:color-mix(in oklch,var(--go-soft) 55%,var(--surface)); }
   .home-icon { display:grid;place-items:center;width:2.7rem;height:2.7rem;border:2px solid var(--ink);border-radius:48% 52% 46% 54% / 54% 46% 52% 48%;background:color-mix(in oklch,var(--skill) 26%,var(--paper));color:color-mix(in oklch,var(--skill) 62%,var(--ink));transition:rotate var(--dur-move) var(--ease-spring); }
@@ -848,6 +849,7 @@ import { haptic } from '#lib/feedback/haptics.js';
     .home-me:hover{ transform:none; }
     .home-family-people:hover :global(.story-character){ transform:none; }
     .home-chips button:hover{ transform:none; }
+    .home-chips button.selected { animation:none; }
     .home-continue:hover :global(.home-continue-arrow){ transform:none; }
     .home-continue:hover .home-continue-detail{ transform:none; }
     .home-lilith-hearts span { animation:none;opacity:1; }
