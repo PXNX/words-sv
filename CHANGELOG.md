@@ -11,6 +11,14 @@ names, scopes and summaries are never translated.
 
 ## Unreleased
 
+## v2.20.39 - 2026-12-06
+
+Accuracy badge hover.
+
+### Improved
+#### home
+- Playful hover on the accuracy badge
+
 ## v2.20.38 - 2026-12-06
 
 Continue row hover nudge.
