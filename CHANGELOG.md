@@ -11,6 +11,14 @@ names, scopes and summaries are never translated.
 
 ## Unreleased
 
+## v2.20.5 - 2026-12-06
+
+Tactile home cards.
+
+### Improved
+#### home
+- Add tactile press feedback to mix cards
+
 ## v2.20.4 - 2026-12-06
 
 More home sparkle.
