@@ -83,10 +83,11 @@ import { haptic } from '#lib/feedback/haptics.js';
 
   let rootOnboarding = $state(false);
   let streakTimer: number | null = null;
-  let todayTime = $state({ seconds: 0, rounds: 0 });
+  let todayTime = $state({ seconds: 0, rounds: 0, correct: 0, wrong: 0 });
   let seenModes = $state<Set<string>>(new Set());
   const DAILY_GOAL_SECONDS = 5 * 60;
   const todayGoalPct = $derived(Math.min(100, Math.round((todayTime.seconds / DAILY_GOAL_SECONDS) * 100)));
+  const todayAccuracy = $derived((todayTime.correct + todayTime.wrong) > 0 ? Math.round((todayTime.correct / (todayTime.correct + todayTime.wrong)) * 100) : null);
   let goalCelebrated = $state(false);
   $effect(() => {
     if (todayGoalPct < 100 || typeof localStorage === 'undefined') return;
@@ -512,7 +513,10 @@ import { haptic } from '#lib/feedback/haptics.js';
         <ConfettiBurst active={goalCelebrated} />
         <div class="home-goal-row">
           <p class="home-today-stats">{todayTime.rounds > 0 || todayTime.seconds > 0 ? m.home_today_stats({ time: formatDurationShort(todayTime.seconds), rounds: num(todayTime.rounds) }, { locale: settings.interfaceLocale }) : m.home_today_stats_empty({}, { locale: settings.interfaceLocale })}</p>
-          <span class="home-goal-label">{todayGoalPct >= 100 ? m.home_goal_done({}, { locale: settings.interfaceLocale }) : m.home_goal_progress({ minutes: num(Math.floor(todayTime.seconds / 60)), goal: num(5) }, { locale: settings.interfaceLocale })}</span>
+          <span class="home-goal-meta">
+            {#if todayAccuracy !== null}<span class="home-accuracy" class:good={todayAccuracy >= 80}>{m.home_today_accuracy({ percent: num(todayAccuracy) }, { locale: settings.interfaceLocale })}</span>{/if}
+            <span class="home-goal-label">{todayGoalPct >= 100 ? m.home_goal_done({}, { locale: settings.interfaceLocale }) : m.home_goal_progress({ minutes: num(Math.floor(todayTime.seconds / 60)), goal: num(5) }, { locale: settings.interfaceLocale })}</span>
+          </span>
         </div>
         <div class="home-goal-track" role="progressbar" aria-valuenow={todayGoalPct} aria-valuemin={0} aria-valuemax={100} aria-label={m.home_goal_progress({ minutes: num(Math.floor(todayTime.seconds / 60)), goal: num(5) }, { locale: settings.interfaceLocale })}>
           <div class="home-goal-fill" class:done={todayGoalPct >= 100} style={`width:${todayGoalPct}%`}></div>
@@ -668,6 +672,11 @@ import { haptic } from '#lib/feedback/haptics.js';
   @media (prefers-reduced-motion:reduce) { .home-milestone :global(.home-milestone-icon) { animation:none; } }
   .home-goal { padding:.55rem .85rem 0; display:grid; gap:.35rem; }
   .home-goal-row { display:flex; align-items:baseline; justify-content:space-between; gap:.5rem; flex-wrap:wrap; }
+  .home-goal-meta { display:inline-flex; align-items:center; gap:.45rem; flex-wrap:wrap; justify-content:flex-end; }
+  .home-accuracy { padding:.12rem .45rem; border-radius:999px; background:rgba(19,92,64,.08); color:var(--text-soft); font-size:var(--text-xs); font-weight:900; }
+  .home-accuracy.good { background:rgba(94,196,131,.16); color:#1f7a4a; }
+  :global(html.dark) .home-accuracy { background:rgba(124,202,164,.1); }
+  :global(html.dark) .home-accuracy.good { color:#9be3b8; }
   .home-goal-label { color:var(--color-accent); font-size:var(--text-xs); font-weight:900; }
   .home-goal-track { height:.55rem; border-radius:999px; background:rgba(19,92,64,.1); overflow:hidden; border:1.5px solid rgba(19,92,64,.12); }
   :global(html.dark) .home-goal-track { background:rgba(124,202,164,.1); border-color:rgba(124,202,164,.18); }

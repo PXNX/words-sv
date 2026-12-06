@@ -1386,5 +1386,6 @@
   "home_due_review": "Review due: {count} words",
   "home_streak_milestone": "{count}-day streak! Amazing!",
   "home_new_mode": "New",
-  "home_tricky_words": "Practice tricky words"
+  "home_tricky_words": "Practice tricky words",
+  "home_today_accuracy": "{percent}% correct"
 }
