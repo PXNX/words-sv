@@ -11,6 +11,15 @@ names, scopes and summaries are never translated.
 
 ## Unreleased
 
+## v2.20.4 - 2026-12-06
+
+More home sparkle.
+
+### Improved
+#### home
+- Gently pulse new mode badges
+- Pop the Today card start button on hover
+
 ## v2.20.3 - 2026-12-06
 
 Tiny home polish.
