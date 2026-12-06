@@ -515,7 +515,7 @@ import { haptic } from '#lib/feedback/haptics.js';
           <p class="home-today-stats">{todayTime.rounds > 0 || todayTime.seconds > 0 ? m.home_today_stats({ time: formatDurationShort(todayTime.seconds), rounds: num(todayTime.rounds) }, { locale: settings.interfaceLocale }) : m.home_today_stats_empty({}, { locale: settings.interfaceLocale })}</p>
           <span class="home-goal-meta">
             {#if todayAccuracy !== null}<span class="home-accuracy" class:good={todayAccuracy >= 80}>{m.home_today_accuracy({ percent: num(todayAccuracy) }, { locale: settings.interfaceLocale })}</span>{/if}
-            <span class="home-goal-label">{todayGoalPct >= 100 ? m.home_goal_done({}, { locale: settings.interfaceLocale }) : m.home_goal_progress({ minutes: num(Math.floor(todayTime.seconds / 60)), goal: num(5) }, { locale: settings.interfaceLocale })}</span>
+            <span class="home-goal-label" class:done={todayGoalPct>=100}>{todayGoalPct >= 100 ? m.home_goal_done({}, { locale: settings.interfaceLocale }) : m.home_goal_progress({ minutes: num(Math.floor(todayTime.seconds / 60)), goal: num(5) }, { locale: settings.interfaceLocale })}</span>
           </span>
         </div>
         <div class="home-goal-track" role="progressbar" aria-valuenow={todayGoalPct} aria-valuemin={0} aria-valuemax={100} aria-label={m.home_goal_progress({ minutes: num(Math.floor(todayTime.seconds / 60)), goal: num(5) }, { locale: settings.interfaceLocale })}>
@@ -680,6 +680,9 @@ import { haptic } from '#lib/feedback/haptics.js';
   :global(html.dark) .home-accuracy { background:rgba(124,202,164,.1); }
   :global(html.dark) .home-accuracy.good { color:#9be3b8; }
   .home-goal-label { color:var(--color-accent); font-size:var(--text-xs); font-weight:900; }
+  .home-goal-label.done { animation: goalLabelBounce .6s cubic-bezier(.2,1.4,.4,1); }
+  @keyframes goalLabelBounce { 0%,100%{ transform:translateY(0); } 40%{ transform:translateY(-2px) scale(1.05); } }
+  @media (prefers-reduced-motion:reduce){ .home-goal-label.done{ animation:none; } }
   .home-goal-track { height:.55rem; border-radius:999px; background:rgba(19,92,64,.1); overflow:hidden; border:1.5px solid rgba(19,92,64,.12); }
   :global(html.dark) .home-goal-track { background:rgba(124,202,164,.1); border-color:rgba(124,202,164,.18); }
   .home-goal-fill { height:100%; border-radius:999px; background:linear-gradient(90deg,#2f8f5b,#7ed9a3); transition:width .5s cubic-bezier(.34,1.2,.64,1); min-width:0; }
