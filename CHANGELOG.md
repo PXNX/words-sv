@@ -11,6 +11,14 @@ names, scopes and summaries are never translated.
 
 ## Unreleased
 
+## v2.20.46 - 2026-12-06
+
+Channel dot hover.
+
+### Improved
+#### home
+- Animate channel chip dots on hover
+
 ## v2.20.45 - 2026-12-06
 
 Surprise hover accent.
