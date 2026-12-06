@@ -11,6 +11,14 @@ names, scopes and summaries are never translated.
 
 ## Unreleased
 
+## v2.20.2 - 2026-12-06
+
+Gentler home feedback.
+
+### Improved
+#### home
+- Pulse high-accuracy badges for extra encouragement
+
 ## v2.20.1 - 2026-12-06
 
 More playful home touches.
