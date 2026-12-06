@@ -741,7 +741,7 @@ import { haptic } from '#lib/feedback/haptics.js';
   @keyframes homeIconBob { 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-3px); } }
   .home-today-copy { display:grid;gap:.1rem;min-width:0; }
   .home-today-copy small { color:var(--clay);font-size:.6875rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase; }
-  .home-today-copy strong { color:var(--ink);font-size:var(--text-sm);font-weight:800;line-height:1.3; }
+  .home-today-copy strong { color:var(--ink);font-size:var(--text-sm);font-weight:800;line-height:1.3; transition: transform .2s ease; }
   .home-today-session { color:var(--text-soft);font-size:.8rem;font-weight:700;line-height:1.35; }
   .home-today-start { display:inline-flex;align-items:center;gap:.1rem;flex:none;padding:.35rem .45rem .35rem .7rem;border:2px solid var(--ink);border-radius:999px;background:var(--ink);color:var(--paper);font-size:var(--text-xs);font-weight:900;white-space:nowrap; transition: transform .2s ease, filter .2s ease; will-change: transform; }
   .home-today:hover .home-today-start { transform: scale(1.06); filter: brightness(1.1); animation: startBtnBounce .5s ease; }
@@ -751,7 +751,7 @@ import { haptic } from '#lib/feedback/haptics.js';
   :global([dir='rtl']) .home-today-start :global(svg) { animation-name:home-nudge-rtl; }
   @keyframes home-nudge-rtl { 0%,100% { translate:0 0; } 50% { translate:-.2rem 0; } }
   .home-continue { display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:.55rem;padding:.65rem .9rem; transition: transform .2s ease, background .2s ease; }
-  @media (hover:hover) { .home-continue:hover { background:color-mix(in oklch,var(--sun) 14%,transparent); transform: translateX(2px); } .home-continue:hover .home-continue-label { color: var(--color-accent); } .home-continue:hover :global(.home-continue-arrow) { transform: translateX(4px); } .home-continue:hover .home-continue-detail { transform: scale(1.08); } .home-today:hover { background:color-mix(in oklch,var(--sun-soft) 80%,var(--sun)); } }
+  @media (hover:hover) { .home-continue:hover { background:color-mix(in oklch,var(--sun) 14%,transparent); transform: translateX(2px); } .home-continue:hover .home-continue-label { color: var(--color-accent); } .home-continue:hover :global(.home-continue-arrow) { transform: translateX(4px); } .home-continue:hover .home-continue-detail { transform: scale(1.08); } .home-today:hover { background:color-mix(in oklch,var(--sun-soft) 80%,var(--sun)); } .home-today:hover .home-today-copy strong { transform: scale(1.03); } }
   .home-due { transition: background .2s ease, transform .2s ease; }
   .home-due .home-continue-label { color: #b45309; }
   .home-due:hover { background: rgba(217,84,106,.06); transform: translateY(-2px); }
@@ -858,6 +858,7 @@ import { haptic } from '#lib/feedback/haptics.js';
     .home-continue:hover{ transform:none; }
     .home-continue:hover :global(.home-continue-arrow){ transform:none; }
     .home-continue:hover .home-continue-detail{ transform:none; }
+    .home-today:hover .home-today-copy strong{ transform:none; }
     .home-lilith-hearts span { animation:none;opacity:1; }
     .home-lilith-burst { display:none; }
     .home-games .card-play:hover { transform:none; } .home-games .card-play:hover .home-icon { animation:none;rotate:none; }
