@@ -748,8 +748,8 @@ import { haptic } from '#lib/feedback/haptics.js';
   @keyframes home-nudge { 0%,100% { translate:0 0; } 50% { translate:.2rem 0; } }
   :global([dir='rtl']) .home-today-start :global(svg) { animation-name:home-nudge-rtl; }
   @keyframes home-nudge-rtl { 0%,100% { translate:0 0; } 50% { translate:-.2rem 0; } }
-  .home-continue { display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:.55rem;padding:.65rem .9rem; }
-  @media (hover:hover) { .home-continue:hover { background:color-mix(in oklch,var(--sun) 14%,transparent); } .home-continue:hover :global(.home-continue-arrow) { transform: translateX(2px); } .home-continue:hover .home-continue-detail { transform: scale(1.08); } .home-today:hover { background:color-mix(in oklch,var(--sun-soft) 80%,var(--sun)); } }
+  .home-continue { display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:.55rem;padding:.65rem .9rem; transition: transform .2s ease, background .2s ease; }
+  @media (hover:hover) { .home-continue:hover { background:color-mix(in oklch,var(--sun) 14%,transparent); transform: translateX(2px); } .home-continue:hover :global(.home-continue-arrow) { transform: translateX(4px); } .home-continue:hover .home-continue-detail { transform: scale(1.08); } .home-today:hover { background:color-mix(in oklch,var(--sun-soft) 80%,var(--sun)); } }
   .home-due { transition: background .2s ease, transform .2s ease; }
   .home-due .home-continue-label { color: #b45309; }
   .home-due:hover { background: rgba(217,84,106,.06); transform: translateY(-2px); }
@@ -850,6 +850,7 @@ import { haptic } from '#lib/feedback/haptics.js';
     .home-family-people:hover :global(.story-character){ transform:none; }
     .home-chips button:hover{ transform:none; }
     .home-chips button.selected { animation:none; }
+    .home-continue:hover{ transform:none; }
     .home-continue:hover :global(.home-continue-arrow){ transform:none; }
     .home-continue:hover .home-continue-detail{ transform:none; }
     .home-lilith-hearts span { animation:none;opacity:1; }
