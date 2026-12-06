@@ -837,8 +837,9 @@ import { haptic } from '#lib/feedback/haptics.js';
   :global([dir='rtl']) .home-new-badge { right:auto; left:.55rem; }
   @keyframes new-badge-pop { 0%{transform:scale(.5);opacity:0} 100%{transform:scale(1);opacity:1} }
   @keyframes new-badge-pulse { 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.08); } }
+  @keyframes new-badge-wiggle { 0%,100%{ transform: rotate(0) scale(1); } 25%{ transform: rotate(-6deg) scale(1.1); } 75%{ transform: rotate(6deg) scale(1.1); } }
   @media (prefers-reduced-motion:reduce) { .home-new-badge { animation:none; } }
-  @media (hover:hover) { .home-games .card-play { transition: transform .2s ease, box-shadow .2s ease; } .home-games .card-play:hover { transform: rotate(-1.5deg) translateY(-2px); box-shadow: 4px 6px 0 rgba(0,0,0,.12); } .home-games .card-play:hover .home-icon { rotate:-8deg;animation:home-icon-wiggle .55s ease-in-out; } .home-games .card-play:active { transform: translateY(0) scale(0.97); box-shadow: 2px 2px 0 rgba(0,0,0,.12); } .home-milestone:hover :global(.home-milestone-icon) { animation: homeMilestoneWiggle .5s ease; } }
+  @media (hover:hover) { .home-games .card-play { transition: transform .2s ease, box-shadow .2s ease; } .home-games .card-play:hover { transform: rotate(-1.5deg) translateY(-2px); box-shadow: 4px 6px 0 rgba(0,0,0,.12); } .home-games .card-play:hover .home-icon { rotate:-8deg;animation:home-icon-wiggle .55s ease-in-out; } .home-games .card-play:hover .home-new-badge { animation: new-badge-wiggle .4s ease; } .home-games .card-play:active { transform: translateY(0) scale(0.97); box-shadow: 2px 2px 0 rgba(0,0,0,.12); } .home-milestone:hover :global(.home-milestone-icon) { animation: homeMilestoneWiggle .5s ease; } }
   @keyframes home-icon-wiggle { 0%,100% { rotate:0deg;scale:1; } 30% { rotate:-12deg;scale:1.12; } 60% { rotate:9deg;scale:1.08; } }
 
   .home-legal { display:flex;flex-wrap:wrap;justify-content:center;gap:.3rem 1rem;padding-top:.3rem; }
