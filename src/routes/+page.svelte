@@ -666,8 +666,9 @@ import { haptic } from '#lib/feedback/haptics.js';
 
   .home-family { flex:none;display:flex;align-items:flex-end;height:5.6rem; }
   .home-family-people { display:flex;align-items:flex-end;height:100%;padding:.5rem .8rem 0 .5rem;border:2px solid var(--ink);border-bottom-width:0;border-radius:3rem 3rem .4rem .4rem;background:radial-gradient(circle at 50% 85%,var(--sun-soft),color-mix(in oklch,var(--sun-soft) 45%,var(--paper)) 70%);overflow:hidden; }
-  .home-family-people :global(.story-character) { width:3.5rem;height:4.8rem;transform-origin:50% 100%;animation:home-hop 9s ease-in-out infinite; }
+  .home-family-people :global(.story-character) { width:3.5rem;height:4.8rem;transform-origin:50% 100%;animation:home-hop 9s ease-in-out infinite; transition: transform .25s ease; }
   .home-family-people :global(.story-character + .story-character) { margin-inline-start:-.85rem;animation-delay:1.3s; }
+  .home-family-people:hover :global(.story-character) { transform: rotate(-4deg) translateY(-2px); }
   .home-family::after { content:'';position:absolute;inset:auto -.5rem 0;height:2px;border-radius:2px;background:var(--ink); }
   @keyframes home-hop { 0%,88%,100% { translate:0 0;scale:1; } 91% { translate:0 0;scale:1.06 .94; } 94% { translate:0 -.6rem;scale:.97 1.04; } 97% { translate:0 0;scale:1.03 .97; } }
   .home-lilith { position:relative;display:block;width:3.9rem;height:4.9rem;transform-origin:50% 100%;animation:lilith-breathe 4.5s ease-in-out infinite; }.home-lilith :global(.story-character) { width:100%;height:100%; }
@@ -844,6 +845,7 @@ import { haptic } from '#lib/feedback/haptics.js';
     .home-title,.home-family-people :global(.story-character),.home-lilith,.home-lilith-pet.petting,.home-games .card-play,.home-today-icon,.home-today-start :global(svg),.home-mix-step.done .home-mix-icon { animation:none; }
     .home-mix-step.done .home-mix-icon::after { animation:none; }
     .home-me:hover{ transform:none; }
+    .home-family-people:hover :global(.story-character){ transform:none; }
     .home-chips button:hover{ transform:none; }
     .home-continue:hover :global(.home-continue-arrow){ transform:none; }
     .home-lilith-hearts span { animation:none;opacity:1; }
