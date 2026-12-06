@@ -811,8 +811,8 @@ import { haptic } from '#lib/feedback/haptics.js';
   @keyframes home-icon-wiggle { 0%,100% { rotate:0deg;scale:1; } 30% { rotate:-12deg;scale:1.12; } 60% { rotate:9deg;scale:1.08; } }
 
   .home-legal { display:flex;flex-wrap:wrap;justify-content:center;gap:.3rem 1rem;padding-top:.3rem; }
-  .home-legal a { color:var(--text-soft);font-size:var(--text-xs);font-weight:700;text-decoration:none; }
-  .home-legal a:hover { text-decoration:underline; }
+  .home-legal a { color:var(--text-soft);font-size:var(--text-xs);font-weight:700;text-decoration:none; transition: color .2s ease; }
+  .home-legal a:hover { text-decoration:underline; color: var(--text); }
 
   @media (prefers-reduced-motion:reduce) {
     .home-title,.home-family-people :global(.story-character),.home-lilith,.home-lilith-pet.petting,.home-games .card-play,.home-today-icon,.home-today-start :global(svg),.home-mix-step.done .home-mix-icon { animation:none; }
