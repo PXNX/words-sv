@@ -631,9 +631,10 @@ import { haptic } from '#lib/feedback/haptics.js';
   .home-header > :global(.physics-tiles) { z-index:0;inset-inline-start:46%;inset-block-start:-1.2rem; }
   .home-hello,.home-family { position:relative;z-index:1; }
   .home-hello { display:grid;gap:.45rem;min-width:0;padding-bottom:.35rem; }
-  .home-me { display:block;width:2.9rem;height:2.9rem;overflow:hidden;border:2px solid var(--ink);border-radius:50% 46% 52% 48% / 48% 52% 46% 50%;background:var(--sun-soft);box-shadow:2px 2px 0 var(--ink);transition:translate var(--dur-move) var(--ease-spring),box-shadow var(--dur-move) var(--ease-spring); }
+  .home-me { display:block;width:2.9rem;height:2.9rem;overflow:hidden;border:2px solid var(--ink);border-radius:50% 46% 52% 48% / 48% 52% 46% 50%;background:var(--sun-soft);box-shadow:2px 2px 0 var(--ink);transition:translate var(--dur-move) var(--ease-spring),box-shadow var(--dur-move) var(--ease-spring), transform .2s ease; }
   .home-me :global(.story-character) { width:100%;height:118%;margin-top:6%; }
   .home-me:active { translate:2px 2px;box-shadow:0 0 0 var(--ink); }
+  .home-me:hover { transform: translateY(-2px) scale(1.05); }
   .home-me:focus-visible { outline:3px dashed var(--sun);outline-offset:3px; }
   .home-title { margin:0;color:var(--text);font-family:var(--font-display);font-size:clamp(1.75rem,8vw,2.4rem);font-weight:400;letter-spacing:-.03em;line-height:1;overflow-wrap:anywhere;animation:home-rise var(--dur-show) var(--ease-spring) both; }
   .home-cast-note { color:var(--text-soft);font-size:var(--text-xs);font-weight:700;line-height:1.3; }
@@ -801,6 +802,7 @@ import { haptic } from '#lib/feedback/haptics.js';
 
   @media (prefers-reduced-motion:reduce) {
     .home-title,.home-family-people :global(.story-character),.home-lilith,.home-lilith-pet.petting,.home-games .card-play,.home-today-icon,.home-today-start :global(svg),.home-mix-step.done .home-mix-icon { animation:none; }
+    .home-me:hover{ transform:none; }
     .home-lilith-hearts span { animation:none;opacity:1; }
     .home-lilith-burst { display:none; }
     .home-games .card-play:hover { transform:none; } .home-games .card-play:hover .home-icon { animation:none;rotate:none; }
