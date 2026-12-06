@@ -11,6 +11,14 @@ names, scopes and summaries are never translated.
 
 ## Unreleased
 
+## v2.20.8 - 2026-12-06
+
+Daily mix celebration.
+
+### Improved
+#### home
+- Celebrate completed daily mix with a playful count pop
+
 ## v2.20.7 - 2026-12-06
 
 More home hover polish.
