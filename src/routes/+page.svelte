@@ -697,7 +697,7 @@ import { haptic } from '#lib/feedback/haptics.js';
   .home-repair p { margin:0;color:var(--ink);font-size:var(--text-xs);font-weight:800;line-height:1.4; }
   .home-today { display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.7rem;padding:.75rem .9rem;background:var(--sun-soft); transition: transform .2s ease, box-shadow .2s ease; }
   .home-today:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,.08); }
-  @media (prefers-reduced-motion:reduce){ .home-today{ transition:none; } .home-today:hover{ transform:none; box-shadow:none; } }
+  @media (prefers-reduced-motion:reduce){ .home-today{ transition:none; } .home-today:hover{ transform:none; box-shadow:none; } .home-today:hover .home-today-start{ transform:none; filter:none; } }
   .home-today-icon { display:grid;place-items:center;width:2.4rem;height:2.4rem;flex:none;border:2px solid var(--ink);border-radius:50% 46% 52% 48% / 48% 52% 46% 50%;background:var(--paper);color:var(--clay);animation:home-today-glow 2.8s ease-in-out infinite, homeIconBob 3s ease-in-out infinite; }
   .home-today-icon :global(svg) { width:1.3rem;height:1.3rem; }
   @keyframes home-today-glow { 0%,100% { box-shadow:0 0 0 0 rgba(230,165,39,0); } 50% { box-shadow:0 0 0 .35rem rgba(230,165,39,.35); } }
@@ -706,7 +706,8 @@ import { haptic } from '#lib/feedback/haptics.js';
   .home-today-copy small { color:var(--clay);font-size:.6875rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase; }
   .home-today-copy strong { color:var(--ink);font-size:var(--text-sm);font-weight:800;line-height:1.3; }
   .home-today-session { color:var(--text-soft);font-size:.8rem;font-weight:700;line-height:1.35; }
-  .home-today-start { display:inline-flex;align-items:center;gap:.1rem;flex:none;padding:.35rem .45rem .35rem .7rem;border:2px solid var(--ink);border-radius:999px;background:var(--ink);color:var(--paper);font-size:var(--text-xs);font-weight:900;white-space:nowrap; }
+  .home-today-start { display:inline-flex;align-items:center;gap:.1rem;flex:none;padding:.35rem .45rem .35rem .7rem;border:2px solid var(--ink);border-radius:999px;background:var(--ink);color:var(--paper);font-size:var(--text-xs);font-weight:900;white-space:nowrap; transition: transform .2s ease, filter .2s ease; }
+  .home-today:hover .home-today-start { transform: scale(1.06); filter: brightness(1.1); }
   .home-today-start :global(svg) { width:1rem;height:1rem;animation:home-nudge 1.6s ease-in-out infinite; }
   @keyframes home-nudge { 0%,100% { translate:0 0; } 50% { translate:.2rem 0; } }
   :global([dir='rtl']) .home-today-start :global(svg) { animation-name:home-nudge-rtl; }
