@@ -11,6 +11,14 @@ names, scopes and summaries are never translated.
 
 ## Unreleased
 
+## v2.20.42 - 2026-12-06
+
+Today card performance.
+
+### Improved
+#### home
+- Performance hint for the Today card
+
 ## v2.20.41 - 2026-12-06
 
 Week dots hover.
