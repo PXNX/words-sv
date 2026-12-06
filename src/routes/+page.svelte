@@ -706,9 +706,10 @@ import { haptic } from '#lib/feedback/haptics.js';
   :global(html.dark) .home-accuracy { background:rgba(124,202,164,.1); }
   :global(html.dark) .home-accuracy.good { color:#9be3b8; }
   .home-goal-label { color:var(--color-accent); font-size:var(--text-xs); font-weight:900; transition: transform .2s ease; }
-  .home-goal-label.done { animation: goalLabelBounce .6s cubic-bezier(.2,1.4,.4,1); }
+  .home-goal-label.done { animation: goalLabelBounce .6s cubic-bezier(.2,1.4,.4,1), goalDoneGlow 2.5s ease-in-out .7s infinite; }
   .home-goal-label:hover:not(.done) { transform: scale(1.05); }
   @keyframes goalLabelBounce { 0%,100%{ transform:translateY(0); } 40%{ transform:translateY(-2px) scale(1.05); } }
+  @keyframes goalDoneGlow { 0%,100%{ text-shadow: 0 0 0 rgba(240,195,106,0); } 50%{ text-shadow: 0 0 8px rgba(240,195,106,.6); } }
   @media (prefers-reduced-motion:reduce){ .home-goal-label.done{ animation:none; } .home-goal-label:hover:not(.done){ transform:none; } }
   .home-goal-track { height:.55rem; border-radius:999px; background:rgba(19,92,64,.1); overflow:hidden; border:1.5px solid rgba(19,92,64,.12); }
   :global(html.dark) .home-goal-track { background:rgba(124,202,164,.1); border-color:rgba(124,202,164,.18); }
