@@ -11,6 +11,15 @@ names, scopes and summaries are never translated.
 
 ## Unreleased
 
+## v2.20.1 - 2026-12-06
+
+More playful home touches.
+
+### Improved
+#### home
+- Add playful hover lift to mix cards
+- Add gentle bob animation to the Today card icon
+
 ## v2.20.0 - 2026-12-06
 
 Home today accuracy and playful polish.
