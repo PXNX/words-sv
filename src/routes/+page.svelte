@@ -749,7 +749,7 @@ import { haptic } from '#lib/feedback/haptics.js';
   :global([dir='rtl']) .home-today-start :global(svg) { animation-name:home-nudge-rtl; }
   @keyframes home-nudge-rtl { 0%,100% { translate:0 0; } 50% { translate:-.2rem 0; } }
   .home-continue { display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:.55rem;padding:.65rem .9rem; }
-  @media (hover:hover) { .home-continue:hover { background:color-mix(in oklch,var(--sun) 14%,transparent); } .home-continue:hover :global(.home-continue-arrow) { transform: translateX(2px); } .home-today:hover { background:color-mix(in oklch,var(--sun-soft) 80%,var(--sun)); } }
+  @media (hover:hover) { .home-continue:hover { background:color-mix(in oklch,var(--sun) 14%,transparent); } .home-continue:hover :global(.home-continue-arrow) { transform: translateX(2px); } .home-continue:hover .home-continue-detail { transform: scale(1.08); } .home-today:hover { background:color-mix(in oklch,var(--sun-soft) 80%,var(--sun)); } }
   .home-due { transition: background .2s ease, transform .2s ease; }
   .home-due .home-continue-label { color: #b45309; }
   .home-due:hover { background: rgba(217,84,106,.06); transform: translateY(-2px); }
@@ -760,12 +760,12 @@ import { haptic } from '#lib/feedback/haptics.js';
   :global(html.dark) .home-tricky:hover { background: rgba(240,138,128,.08); }
   .home-tricky-copy { display:grid; gap:.3rem; min-width:0; }
   .home-tricky-chips { display:flex; flex-wrap:wrap; gap:.3rem; }
-  .home-tricky-chip { padding:.12rem .45rem; border-radius:999px; background:rgba(217,84,106,.1); color:#a23a4c; font-size:var(--text-xs); font-weight:800; transition: transform .2s cubic-bezier(.2,1.4,.4,1); }
+  .home-tricky-chip { padding:.12rem .45rem; border-radius:999px; background:rgba(217,84,106,.1); color:#a23a4c; font-size:var(--text-xs); font-weight:800; transition: transform .2s cubic-bezier(.2,1.4,.4,1); will-change: transform; }
   .home-tricky-chip:hover { transform: scale(1.08); }
   @media (prefers-reduced-motion:reduce){ .home-tricky-chip:hover{ transform:none; } }
   :global(html.dark) .home-tricky-chip { background:rgba(240,138,128,.14); color:#f3b2aa; }
   .home-continue-label { overflow:hidden;color:var(--text);font-size:var(--text-xs);font-weight:800;line-height:1.3;text-overflow:ellipsis;white-space:nowrap; }
-  .home-continue-detail { color:var(--text-soft);font-size:var(--text-xs);font-weight:900;font-variant-numeric:tabular-nums; }
+  .home-continue-detail { color:var(--text-soft);font-size:var(--text-xs);font-weight:900;font-variant-numeric:tabular-nums; transition: transform .2s ease; }
   .home-continue :global(.home-continue-arrow), .home-surprise :global(.home-continue-arrow) { width:1.1rem;height:1.1rem;color:var(--clay); transition: transform .2s ease; }
   .home-surprise { display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.7rem;padding:.65rem .9rem;border:0;background:transparent;width:100%;cursor:pointer;text-align:start;font:inherit;color:inherit; -webkit-tap-highlight-color:transparent; }
   .home-surprise-icon { display:grid;place-items:center;width:2.2rem;height:2.2rem;flex:none;border:2px solid var(--ink);border-radius:50% 46% 52% 48% / 48% 52% 46% 50%;background:color-mix(in oklch,var(--sun) 28%,var(--paper));color:var(--ink);transition:transform var(--dur-move) var(--ease-spring); will-change: transform; }
@@ -849,6 +849,7 @@ import { haptic } from '#lib/feedback/haptics.js';
     .home-family-people:hover :global(.story-character){ transform:none; }
     .home-chips button:hover{ transform:none; }
     .home-continue:hover :global(.home-continue-arrow){ transform:none; }
+    .home-continue:hover .home-continue-detail{ transform:none; }
     .home-lilith-hearts span { animation:none;opacity:1; }
     .home-lilith-burst { display:none; }
     .home-games .card-play:hover { transform:none; } .home-games .card-play:hover .home-icon { animation:none;rotate:none; }
