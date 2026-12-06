@@ -11,6 +11,14 @@ names, scopes and summaries are never translated.
 
 ## Unreleased
 
+## v2.20.9 - 2026-12-06
+
+Playful game cards.
+
+### Improved
+#### home
+- Add a playful tilt and lift to game cards on hover
+
 ## v2.20.8 - 2026-12-06
 
 Daily mix celebration.
