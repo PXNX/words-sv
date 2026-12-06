@@ -11,6 +11,14 @@ names, scopes and summaries are never translated.
 
 ## Unreleased
 
+## v2.20.3 - 2026-12-06
+
+Tiny home polish.
+
+### Improved
+#### home
+- Add playful hover pop to tricky-word chips
+
 ## v2.20.2 - 2026-12-06
 
 Gentler home feedback.
