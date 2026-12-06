@@ -718,7 +718,9 @@ import { haptic } from '#lib/feedback/haptics.js';
   .home-tricky { gap:.6rem; }
   .home-tricky-copy { display:grid; gap:.3rem; min-width:0; }
   .home-tricky-chips { display:flex; flex-wrap:wrap; gap:.3rem; }
-  .home-tricky-chip { padding:.12rem .45rem; border-radius:999px; background:rgba(217,84,106,.1); color:#a23a4c; font-size:var(--text-xs); font-weight:800; }
+  .home-tricky-chip { padding:.12rem .45rem; border-radius:999px; background:rgba(217,84,106,.1); color:#a23a4c; font-size:var(--text-xs); font-weight:800; transition: transform .15s ease; }
+  .home-tricky-chip:hover { transform: scale(1.08); }
+  @media (prefers-reduced-motion:reduce){ .home-tricky-chip:hover{ transform:none; } }
   :global(html.dark) .home-tricky-chip { background:rgba(240,138,128,.14); color:#f3b2aa; }
   .home-continue-label { overflow:hidden;color:var(--text);font-size:var(--text-xs);font-weight:800;line-height:1.3;text-overflow:ellipsis;white-space:nowrap; }
   .home-continue-detail { color:var(--text-soft);font-size:var(--text-xs);font-weight:900;font-variant-numeric:tabular-nums; }
