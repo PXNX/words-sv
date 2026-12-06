@@ -11,6 +11,14 @@ names, scopes and summaries are never translated.
 
 ## Unreleased
 
+## v2.20.18 - 2026-12-06
+
+Playful reward button.
+
+### Improved
+#### streak
+- Scale the collect reward button on hover
+
 ## v2.20.17 - 2026-12-06
 
 Playful streak flame.
