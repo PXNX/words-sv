@@ -11,6 +11,23 @@ names, scopes and summaries are never translated.
 
 ## Unreleased
 
+## v2.21.0 - 2026-12-06
+
+Polish for home.
+
+### Improved
+#### home
+- Add playful hover lift to mix cards
+- Add gentle bob animation to the Today card icon
+- Pulse high-accuracy badges for extra encouragement
+- Add playful hover pop to tricky-word chips
+- Gently pulse new mode badges
+- Pop the Today card start button on hover
+- Add tactile press feedback to mix cards
+- Subtle hover highlight on the due review row
+- Subtle hover highlight on tricky words row
+- Springy hover on tricky word chips
+
 ## v2.20.0 - 2026-12-06
 
 Home today accuracy and playful polish.
