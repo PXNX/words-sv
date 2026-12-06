@@ -11,6 +11,14 @@ names, scopes and summaries are never translated.
 
 ## Unreleased
 
+## v2.20.43 - 2026-12-06
+
+New badge wiggle.
+
+### Improved
+#### home
+- Wiggle new badges when hovering game cards
+
 ## v2.20.42 - 2026-12-06
 
 Today card performance.
