@@ -11,6 +11,15 @@ names, scopes and summaries are never translated.
 
 ## Unreleased
 
+## v2.20.29 - 2026-12-06
+
+Joyful home and goal polish.
+
+### Improved
+#### home
+- Glow pulse on the goal done label
+- Lilith wiggles playfully on hover
+
 ## v2.20.28 - 2026-12-06
 
 Icy streak polish.

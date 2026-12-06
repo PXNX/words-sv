@@ -1,7 +1,7 @@
 {
   "name": "word-circle-sv",
   "private": true,
-  "version": "2.20.28",
+  "version": "2.20.29",
   "type": "module",
   "engines": {
     "bun": ">=1.4.0"
