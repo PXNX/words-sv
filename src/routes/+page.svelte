@@ -779,9 +779,10 @@ import { haptic } from '#lib/feedback/haptics.js';
   .home-games p { margin:0;color:var(--text-soft);font-size:var(--text-xs);font-weight:600;line-height:1.35; }
   .home-games .card-play :global(.today-check) { top:.6rem;inset-inline:auto .6rem; }
   .home-due-badge { margin-top:.2rem;padding:.12rem .5rem;border:1.5px solid var(--clay);border-radius:999px;background:#fff2e8;color:#8e4322;font-size:.6875rem;font-weight:900;line-height:1.3;white-space:nowrap; }
-  .home-new-badge { position:absolute; top:.55rem; right:.55rem; padding:.12rem .45rem; border-radius:999px; background:#5fc26f; color:#fffdf7; font-size:.625rem; font-weight:900; letter-spacing:.04em; text-transform:uppercase; box-shadow:0 4px 10px rgba(47,143,91,.25); animation:new-badge-pop .35s cubic-bezier(.34,1.56,.64,1) both; }
+  .home-new-badge { position:absolute; top:.55rem; right:.55rem; padding:.12rem .45rem; border-radius:999px; background:#5fc26f; color:#fffdf7; font-size:.625rem; font-weight:900; letter-spacing:.04em; text-transform:uppercase; box-shadow:0 4px 10px rgba(47,143,91,.25); animation:new-badge-pop .35s cubic-bezier(.34,1.56,.64,1) both, new-badge-pulse 2.8s ease-in-out 1.2s infinite; }
   :global([dir='rtl']) .home-new-badge { right:auto; left:.55rem; }
   @keyframes new-badge-pop { 0%{transform:scale(.5);opacity:0} 100%{transform:scale(1);opacity:1} }
+  @keyframes new-badge-pulse { 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.08); } }
   @media (prefers-reduced-motion:reduce) { .home-new-badge { animation:none; } }
   @media (hover:hover) { .home-games .card-play:hover .home-icon { rotate:-8deg;animation:home-icon-wiggle .55s ease-in-out; } }
   @keyframes home-icon-wiggle { 0%,100% { rotate:0deg;scale:1; } 30% { rotate:-12deg;scale:1.12; } 60% { rotate:9deg;scale:1.08; } }
