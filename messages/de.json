@@ -1386,5 +1386,6 @@
   "home_due_review": "Wiederholen fällig: {count} Wörter",
   "home_streak_milestone": "{count}-Tage-Serie! Stark!",
   "home_new_mode": "Neu",
-  "home_tricky_words": "Knifflige Wörter üben"
+  "home_tricky_words": "Knifflige Wörter üben",
+  "home_today_accuracy": "{percent}% richtig"
 }

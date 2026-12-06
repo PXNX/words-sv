@@ -25,12 +25,16 @@ export function todayTotals() {
 	const today = dayKey();
 	let seconds = 0;
 	let rounds = 0;
+	let correct = 0;
+	let wrong = 0;
 	for (const b of readLocalTelemetry()) {
 		if (b.day !== today) continue;
 		seconds += b.seconds;
 		rounds += b.rounds;
+		correct += b.correct;
+		wrong += b.wrong;
 	}
-	return { seconds, rounds };
+	return { seconds, rounds, correct, wrong };
 }
 
 export function formatDurationShort(sec: number): string {
