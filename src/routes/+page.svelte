@@ -684,6 +684,7 @@ import { haptic } from '#lib/feedback/haptics.js';
   .home-lilith-pet { display:block;margin-inline-start:-1.25rem;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transform-origin:50% 100%; }
   .home-lilith-pet:focus-visible { outline:3px dashed var(--sun);outline-offset:2px;border-radius:1rem; }
   .home-lilith-pet.petting { animation:lilith-wiggle .9s var(--ease-spring); }
+  @media (hover:hover) { .home-lilith-pet:hover:not(.petting) { animation: lilith-wiggle .6s ease; } }
   @keyframes lilith-wiggle { 0%,100% { rotate:0deg; } 20% { rotate:-4deg; } 45% { rotate:3deg; } 70% { rotate:-1.5deg; } }
   @keyframes lilith-breathe { 0%,100% { scale:1; } 50% { scale:1.018 1.012; } }
 
@@ -849,6 +850,7 @@ import { haptic } from '#lib/feedback/haptics.js';
     .home-lilith-burst { display:none; }
     .home-games .card-play:hover { transform:none; } .home-games .card-play:hover .home-icon { animation:none;rotate:none; }
     .home-surprise:hover .home-surprise-icon { animation:none; }
+    .home-lilith-pet:hover:not(.petting){ animation:none; }
   }
   @media (min-width:640px) {
     .home-view { gap:1.7rem; }
