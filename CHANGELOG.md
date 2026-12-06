@@ -11,6 +11,23 @@ names, scopes and summaries are never translated.
 
 ## Unreleased
 
+## v2.24.0 - 2026-12-06
+
+Polish for home and streak.
+
+### Improved
+#### home
+- Celebrate round milestones with confetti
+- Lift the due review row on hover
+- Heartbeat the Today icon when you have not practiced yet
+- Playful wiggle on the Surprise icon hover
+- Performance hint for the Surprise icon
+- Ring pop animation on completed mix icons
+- Stronger lift and shadow on mix step hover
+- Performance hint for mix step cards
+#### streak
+- Add press feedback to the collect reward button
+
 ## v2.23.0 - 2026-12-06
 
 Polish for streak and home.
