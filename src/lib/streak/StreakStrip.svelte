@@ -120,7 +120,8 @@
   .streak-count small { color:var(--text-soft);font-size:var(--text-xs);font-weight:800;line-height:1.3; }
   .streak-side { margin-inline-start:auto;display:grid;justify-items:end;gap:.3rem; }
   .streak-best { padding:.15rem .55rem;border:1.5px solid var(--line-soft);border-radius:999px;color:var(--text-soft);font-size:var(--text-xs);font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums; }
-  .streak-freeze { display:inline-flex;align-items:center;gap:.15rem;color:#3f7fb3;font-size:var(--text-sm);font-weight:900; }
+  .streak-freeze { display:inline-flex;align-items:center;gap:.15rem;color:#3f7fb3;font-size:var(--text-sm);font-weight:900; transition: transform .2s ease; }
+  .streak-freeze:hover { transform: scale(1.15); }
   .streak-freeze :global(svg) { width:1rem;height:1rem; }
 
   .streak-days { display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.2rem;margin:0;padding:0;list-style:none; }
