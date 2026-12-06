@@ -11,6 +11,14 @@ names, scopes and summaries are never translated.
 
 ## Unreleased
 
+## v2.20.35 - 2026-12-06
+
+Best streak hover.
+
+### Improved
+#### streak
+- Playful hover effect on the best streak badge
+
 ## v2.20.34 - 2026-12-06
 
 Hover polish.
