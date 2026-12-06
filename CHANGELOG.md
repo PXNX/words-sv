@@ -11,6 +11,14 @@ names, scopes and summaries are never translated.
 
 ## Unreleased
 
+## v2.20.24 - 2026-12-06
+
+Mix icon celebration.
+
+### Improved
+#### home
+- Ring pop animation on completed mix icons
+
 ## v2.20.23 - 2026-12-06
 
 More playful home touches.
