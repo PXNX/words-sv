@@ -11,6 +11,14 @@ names, scopes and summaries are never translated.
 
 ## Unreleased
 
+## v2.20.33 - 2026-12-06
+
+Bouncier mix counter.
+
+### Improved
+#### home
+- Bouncier pop animation for the mix counter
+
 ## v2.20.32 - 2026-12-06
 
 Due badge pop-in.
