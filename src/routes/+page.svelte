@@ -807,7 +807,7 @@ import { haptic } from '#lib/feedback/haptics.js';
   @keyframes new-badge-pop { 0%{transform:scale(.5);opacity:0} 100%{transform:scale(1);opacity:1} }
   @keyframes new-badge-pulse { 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.08); } }
   @media (prefers-reduced-motion:reduce) { .home-new-badge { animation:none; } }
-  @media (hover:hover) { .home-games .card-play:hover { transform: rotate(-1.5deg) translateY(-2px); transition: transform .2s ease; } .home-games .card-play:hover .home-icon { rotate:-8deg;animation:home-icon-wiggle .55s ease-in-out; } }
+  @media (hover:hover) { .home-games .card-play { transition: transform .2s ease, box-shadow .2s ease; } .home-games .card-play:hover { transform: rotate(-1.5deg) translateY(-2px); box-shadow: 4px 6px 0 rgba(0,0,0,.12); } .home-games .card-play:hover .home-icon { rotate:-8deg;animation:home-icon-wiggle .55s ease-in-out; } }
   @keyframes home-icon-wiggle { 0%,100% { rotate:0deg;scale:1; } 30% { rotate:-12deg;scale:1.12; } 60% { rotate:9deg;scale:1.08; } }
 
   .home-legal { display:flex;flex-wrap:wrap;justify-content:center;gap:.3rem 1rem;padding-top:.3rem; }
