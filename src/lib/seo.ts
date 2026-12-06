@@ -235,6 +235,18 @@ export const pages: Record<string, PageMeta> = {
     description: 'Lernsprache, Oberflächensprache, Niveau und Darstellung anpassen.',
     kicker: 'WordCircle',
     icon: 'settings-rounded'
+  },
+  '/profile': {
+    title: 'Dein Profil',
+    description: 'Dein Profil: Figur und Aussehen, deine Serie und Freunde einladen.',
+    kicker: 'Profil',
+    icon: 'account-circle-rounded'
+  },
+  '/insights/admin': {
+    title: 'Statistik-Admin',
+    description: 'Interne Auswertung der Nutzungsstatistik.',
+    kicker: 'Intern',
+    icon: 'leaderboard-rounded'
   }
 };
 
