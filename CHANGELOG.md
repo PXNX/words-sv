@@ -11,6 +11,14 @@ names, scopes and summaries are never translated.
 
 ## Unreleased
 
+## v2.20.45 - 2026-12-06
+
+Surprise hover accent.
+
+### Improved
+#### home
+- Accent color on Surprise hover
+
 ## v2.20.44 - 2026-12-06
 
 Today and mix hover polish.
