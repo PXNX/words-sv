@@ -1385,6 +1385,7 @@
   "home_goal_progress": "{minutes} von {goal} Min. heute",
   "home_due_review": "Wiederholen fällig: {count} Wörter",
   "home_streak_milestone": "{count}-Tage-Serie! Stark!",
+  "home_round_milestone": "{count} Runden heute!",
   "home_new_mode": "Neu",
   "home_tricky_words": "Knifflige Wörter üben",
   "home_today_accuracy": "{percent}% richtig"
