@@ -11,6 +11,29 @@ names, scopes and summaries are never translated.
 
 ## Unreleased
 
+## v2.23.0 - 2026-12-06
+
+Polish for streak and home.
+
+### Improved
+#### streak
+- Wiggle the streak flame when hovering the streak link
+- Scale the collect reward button on hover
+- Add performance hint to the Today badge
+- Lift the streak link on hover
+- Playful hover scale on freeze badge
+- Intensify flame glow and speed for longer streaks
+#### home
+- Smooth background transition on mix step icons
+- Smooth hover color on legal links
+- Lift game cards with shadow on hover
+- Smooth mix step background transitions
+- Pulse the Today card when you have not practiced yet
+
+### Changed
+#### docs
+- Note Google auth setup in todo
+
 ## v2.22.0 - 2026-12-06
 
 Polish for home.
