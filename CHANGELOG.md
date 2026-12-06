@@ -11,6 +11,17 @@ names, scopes and summaries are never translated.
 
 ## Unreleased
 
+## v2.20.22 - 2026-12-06
+
+Celebrations and polish.
+
+### Improved
+#### home
+- Celebrate round milestones with confetti
+- Lift the due review row on hover
+#### streak
+- Add press feedback to the collect reward button
+
 ## v2.20.21 - 2026-12-06
 
 Richer streaks and home polish.
