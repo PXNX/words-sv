@@ -11,6 +11,23 @@ names, scopes and summaries are never translated.
 
 ## Unreleased
 
+## v2.22.0 - 2026-12-06
+
+Polish for home.
+
+### Improved
+#### home
+- Celebrate completed daily mix with a playful count pop
+- Add a playful tilt and lift to game cards on hover
+- Playful hover lift on the profile avatar
+- Add playful hover lift to channel filter chips
+- Nudge continue arrows on hover
+- Wiggle mix step icons on hover
+- Gentle pulse on due badges
+- Celebrate completing the daily mix with confetti
+- Smooth color transitions on the accuracy badge
+- Add performance hints for animated home elements
+
 ## v2.21.0 - 2026-12-06
 
 Polish for home.
