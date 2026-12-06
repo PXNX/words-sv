@@ -11,6 +11,26 @@ names, scopes and summaries are never translated.
 
 ## Unreleased
 
+## v2.25.0 - 2026-12-06
+
+Polish for home and streak.
+
+### Improved
+#### streak
+- Glow pulse on the today streak dot
+- Icy glow on freeze badge hover
+#### home
+- Playful hover on the goal label
+- Bounce the Start button when hovering the Today card
+- Glow pulse on the goal done label
+- Lilith wiggles playfully on hover
+- Playful tilt on family characters hover
+- Press feedback on game cards
+- Press feedback on the Today card
+- Pop-in animation when the due review badge appears
+- Bouncier pop animation for the mix counter
+- Playful hover effects on tricky chips and continue details
+
 ## v2.24.0 - 2026-12-06
 
 Polish for home and streak.
