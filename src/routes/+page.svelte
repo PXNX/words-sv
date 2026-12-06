@@ -790,7 +790,9 @@ import { haptic } from '#lib/feedback/haptics.js';
   .home-mix-step small { color:var(--text-soft);font-size:.6875rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase; }
   .home-mix-step strong { font-size:var(--text-xs);font-weight:800;line-height:1.2;overflow-wrap:anywhere; }
   .home-mix-step.done { background:var(--go-soft); }
-  .home-mix-step.done .home-mix-icon { background:var(--go);animation:play-pop .4s var(--ease-spring) both; }
+  .home-mix-step.done .home-mix-icon { background:var(--go);animation:play-pop .4s var(--ease-spring) both; position:relative; }
+  .home-mix-step.done .home-mix-icon::after { content:''; position:absolute; inset:-3px; border-radius:50%; border:2px solid var(--go); animation: mixIconRing .9s ease-out both; pointer-events:none; }
+  @keyframes mixIconRing { 0%{ transform:scale(1); opacity:.7; } 100%{ transform:scale(1.5); opacity:0; } }
   .home-mix p { margin:0;color:var(--text-soft);font-size:var(--text-xs);font-weight:700;line-height:1.4; }
   /* The steps are joined by a dotted path, so the three read as one small journey. */
   .home-mix li { position:relative; }
@@ -836,6 +838,7 @@ import { haptic } from '#lib/feedback/haptics.js';
 
   @media (prefers-reduced-motion:reduce) {
     .home-title,.home-family-people :global(.story-character),.home-lilith,.home-lilith-pet.petting,.home-games .card-play,.home-today-icon,.home-today-start :global(svg),.home-mix-step.done .home-mix-icon { animation:none; }
+    .home-mix-step.done .home-mix-icon::after { animation:none; }
     .home-me:hover{ transform:none; }
     .home-chips button:hover{ transform:none; }
     .home-continue:hover :global(.home-continue-arrow){ transform:none; }
