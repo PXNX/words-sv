@@ -742,9 +742,9 @@ import { haptic } from '#lib/feedback/haptics.js';
   @keyframes home-nudge-rtl { 0%,100% { translate:0 0; } 50% { translate:-.2rem 0; } }
   .home-continue { display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:.55rem;padding:.65rem .9rem; }
   @media (hover:hover) { .home-continue:hover { background:color-mix(in oklch,var(--sun) 14%,transparent); } .home-continue:hover :global(.home-continue-arrow) { transform: translateX(2px); } .home-today:hover { background:color-mix(in oklch,var(--sun-soft) 80%,var(--sun)); } }
-  .home-due { transition: background .2s ease; }
+  .home-due { transition: background .2s ease, transform .2s ease; }
   .home-due .home-continue-label { color: #b45309; }
-  .home-due:hover { background: rgba(217,84,106,.06); }
+  .home-due:hover { background: rgba(217,84,106,.06); transform: translateY(-2px); }
   :global(html.dark) .home-due .home-continue-label { color: #fbbf24; }
   :global(html.dark) .home-due:hover { background: rgba(240,138,128,.08); }
   .home-tricky { gap:.6rem; transition: background .2s ease; }
@@ -818,7 +818,7 @@ import { haptic } from '#lib/feedback/haptics.js';
   .home-games .card-play :global(.today-check) { top:.6rem;inset-inline:auto .6rem; }
   .home-due-badge { margin-top:.2rem;padding:.12rem .5rem;border:1.5px solid var(--clay);border-radius:999px;background:#fff2e8;color:#8e4322;font-size:.6875rem;font-weight:900;line-height:1.3;white-space:nowrap; animation: dueBadgePulse 2.2s ease-in-out infinite; }
   @keyframes dueBadgePulse { 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.06); } }
-  @media (prefers-reduced-motion:reduce){ .home-due-badge{ animation:none; } }
+  @media (prefers-reduced-motion:reduce){ .home-due-badge{ animation:none; } .home-due:hover{ transform:none; } }
   .home-new-badge { position:absolute; top:.55rem; right:.55rem; padding:.12rem .45rem; border-radius:999px; background:#5fc26f; color:#fffdf7; font-size:.625rem; font-weight:900; letter-spacing:.04em; text-transform:uppercase; box-shadow:0 4px 10px rgba(47,143,91,.25); animation:new-badge-pop .35s cubic-bezier(.34,1.56,.64,1) both, new-badge-pulse 2.8s ease-in-out 1.2s infinite; }
   :global([dir='rtl']) .home-new-badge { right:auto; left:.55rem; }
   @keyframes new-badge-pop { 0%{transform:scale(.5);opacity:0} 100%{transform:scale(1);opacity:1} }
