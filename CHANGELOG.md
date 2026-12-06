@@ -11,6 +11,14 @@ names, scopes and summaries are never translated.
 
 ## Unreleased
 
+## v2.20.11 - 2026-12-06
+
+Playful channel chips.
+
+### Improved
+#### home
+- Add playful hover lift to channel filter chips
+
 ## v2.20.10 - 2026-12-06
 
 Profile avatar pop.
