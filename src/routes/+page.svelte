@@ -789,7 +789,9 @@ import { haptic } from '#lib/feedback/haptics.js';
   .home-games h3 { margin:.15rem 0 0;color:var(--text);font-family:var(--font-display);font-size:1.15rem;font-weight:400;line-height:1.15;overflow-wrap:anywhere; }
   .home-games p { margin:0;color:var(--text-soft);font-size:var(--text-xs);font-weight:600;line-height:1.35; }
   .home-games .card-play :global(.today-check) { top:.6rem;inset-inline:auto .6rem; }
-  .home-due-badge { margin-top:.2rem;padding:.12rem .5rem;border:1.5px solid var(--clay);border-radius:999px;background:#fff2e8;color:#8e4322;font-size:.6875rem;font-weight:900;line-height:1.3;white-space:nowrap; }
+  .home-due-badge { margin-top:.2rem;padding:.12rem .5rem;border:1.5px solid var(--clay);border-radius:999px;background:#fff2e8;color:#8e4322;font-size:.6875rem;font-weight:900;line-height:1.3;white-space:nowrap; animation: dueBadgePulse 2.2s ease-in-out infinite; }
+  @keyframes dueBadgePulse { 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.06); } }
+  @media (prefers-reduced-motion:reduce){ .home-due-badge{ animation:none; } }
   .home-new-badge { position:absolute; top:.55rem; right:.55rem; padding:.12rem .45rem; border-radius:999px; background:#5fc26f; color:#fffdf7; font-size:.625rem; font-weight:900; letter-spacing:.04em; text-transform:uppercase; box-shadow:0 4px 10px rgba(47,143,91,.25); animation:new-badge-pop .35s cubic-bezier(.34,1.56,.64,1) both, new-badge-pulse 2.8s ease-in-out 1.2s infinite; }
   :global([dir='rtl']) .home-new-badge { right:auto; left:.55rem; }
   @keyframes new-badge-pop { 0%{transform:scale(.5);opacity:0} 100%{transform:scale(1);opacity:1} }
