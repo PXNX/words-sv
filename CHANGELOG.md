@@ -11,6 +11,14 @@ names, scopes and summaries are never translated.
 
 ## Unreleased
 
+## v2.20.12 - 2026-12-06
+
+Nudging arrows.
+
+### Improved
+#### home
+- Nudge continue arrows on hover
+
 ## v2.20.11 - 2026-12-06
 
 Playful channel chips.
