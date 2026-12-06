@@ -11,6 +11,14 @@ names, scopes and summaries are never translated.
 
 ## Unreleased
 
+## v2.20.37 - 2026-12-06
+
+Channel chip pulse.
+
+### Improved
+#### home
+- Gentle pulse on the selected channel chip
+
 ## v2.20.36 - 2026-12-06
 
 Streak link performance.
