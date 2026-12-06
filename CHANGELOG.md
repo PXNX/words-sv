@@ -11,6 +11,16 @@ names, scopes and summaries are never translated.
 
 ## Unreleased
 
+## v2.20.20 - 2026-12-06
+
+Hover polish.
+
+### Improved
+#### streak
+- Lift the streak link on hover
+#### home
+- Smooth hover color on legal links
+
 ## v2.20.19 - 2026-12-06
 
 Mix icon polish and setup notes.
