@@ -109,6 +109,7 @@
   .streak-strip { display:grid;gap:.75rem;padding:1rem 1rem .9rem;font-family:var(--font-body); }
   .streak-main { display:flex;align-items:center;gap:.8rem;color:inherit;text-decoration:none;border-radius:14px; }
   .streak-main:focus-visible { outline:3px dashed var(--sun);outline-offset:3px; }
+  .streak-main:hover .streak-flame :global(svg) { animation: streakFlameWiggle .4s ease; }
   .streak-flame { flex:none;display:grid;place-items:center;width:3.6rem;height:3.6rem;border:2px solid var(--ink);border-radius:50% 46% 52% 48% / 48% 52% 46% 50%;background:var(--paper-2);box-shadow:3px 3px 0 var(--ink);color:color-mix(in oklch,var(--ink) 35%,transparent);transition:background-color .4s ease,color .4s ease; }
   .streak-flame :global(svg) { width:2.2rem;height:2.2rem; }
   .qualified .streak-flame { background:var(--sun);color:#e8622c; }
@@ -148,10 +149,11 @@
   .streak-collect:disabled { opacity:.6;cursor:default; }
   .streak-ember { width:.5rem;height:.5rem;border-radius:50% 50% 50% 0;rotate:-45deg;background:var(--sun); }
 
+  @keyframes streakFlameWiggle { 0%,100%{ transform:rotate(0deg) scale(1); } 25%{ transform:rotate(-8deg) scale(1.1); } 75%{ transform:rotate(8deg) scale(1.1); } }
   @keyframes flame-flicker { 0%,100% { scale:1;rotate:0deg; } 30% { scale:1.04 1.08;rotate:-2deg; } 60% { scale:.98 1.03;rotate:1.5deg; } }
   @keyframes day-pop { from { scale:.4; } to { scale:1; } }
   @keyframes ember-glow { 0%,100% { box-shadow:0 0 0 0 rgba(230,165,39,0); } 50% { box-shadow:0 0 0 4px rgba(230,165,39,.22); } }
-  @media (prefers-reduced-motion:reduce) { .qualified .streak-flame :global(svg),.today-done .streak-dot,.streak-collect { animation:none; } }
+  @media (prefers-reduced-motion:reduce) { .qualified .streak-flame :global(svg),.today-done .streak-dot,.streak-collect,.streak-main:hover .streak-flame :global(svg) { animation:none; } }
 
   :global(html.dark) .streak-flame { border-color:var(--ink-deep);background:var(--surface-2);box-shadow:3px 3px 0 var(--ink-deep);color:color-mix(in oklch,var(--paper) 35%,transparent); }
   :global(html.dark) .qualified .streak-flame { background:var(--sun);color:#c8431a; }
