@@ -765,7 +765,7 @@ import { haptic } from '#lib/feedback/haptics.js';
   .home-mix-step:hover .home-mix-icon { transform: rotate(-8deg) scale(1.1); }
   .home-mix-step:active { translate:2px 2px;box-shadow:1px 1px 0 var(--ink); transform: scale(0.97); }
   .home-mix-step:focus-visible { outline:3px dashed var(--sun);outline-offset:3px; }
-  .home-mix-icon { display:grid;place-items:center;width:2.3rem;height:2.3rem;border:2px solid var(--ink);border-radius:50%;background:var(--skill);color:var(--paper); transition: transform .2s ease; will-change: transform; }
+  .home-mix-icon { display:grid;place-items:center;width:2.3rem;height:2.3rem;border:2px solid var(--ink);border-radius:50%;background:var(--skill);color:var(--paper); transition: transform .2s ease, background-color .3s ease; will-change: transform; }
   .home-mix-icon :global(svg) { width:1.25rem;height:1.25rem; }
   .home-mix-step small { color:var(--text-soft);font-size:.6875rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase; }
   .home-mix-step strong { font-size:var(--text-xs);font-weight:800;line-height:1.2;overflow-wrap:anywhere; }
