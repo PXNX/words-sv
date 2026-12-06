@@ -11,6 +11,14 @@ names, scopes and summaries are never translated.
 
 ## Unreleased
 
+## v2.20.17 - 2026-12-06
+
+Playful streak flame.
+
+### Improved
+#### streak
+- Wiggle the streak flame when hovering the streak link
+
 ## v2.20.16 - 2026-12-06
 
 Polish and performance.
