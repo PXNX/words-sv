@@ -11,6 +11,14 @@ names, scopes and summaries are never translated.
 
 ## Unreleased
 
+## v2.20.10 - 2026-12-06
+
+Profile avatar pop.
+
+### Improved
+#### home
+- Playful hover lift on the profile avatar
+
 ## v2.20.9 - 2026-12-06
 
 Playful game cards.
