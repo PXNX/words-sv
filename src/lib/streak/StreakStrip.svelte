@@ -107,7 +107,7 @@
 
 <style>
   .streak-strip { display:grid;gap:.75rem;padding:1rem 1rem .9rem;font-family:var(--font-body); }
-  .streak-main { display:flex;align-items:center;gap:.8rem;color:inherit;text-decoration:none;border-radius:14px; transition: transform .2s ease; }
+  .streak-main { display:flex;align-items:center;gap:.8rem;color:inherit;text-decoration:none;border-radius:14px; transition: transform .2s ease; will-change: transform; }
   .streak-main:focus-visible { outline:3px dashed var(--sun);outline-offset:3px; }
   .streak-main:hover { transform: translateY(-2px); }
   .streak-main:hover .streak-flame :global(svg) { animation: streakFlameWiggle .4s ease; }
