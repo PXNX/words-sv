@@ -11,6 +11,15 @@ names, scopes and summaries are never translated.
 
 ## Unreleased
 
+## v2.20.44 - 2026-12-06
+
+Today and mix hover polish.
+
+### Improved
+#### home
+- Warm glow on Today card hover
+- Playful hover on the mix counter
+
 ## v2.20.43 - 2026-12-06
 
 New badge wiggle.
