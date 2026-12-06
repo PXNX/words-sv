@@ -705,10 +705,11 @@ import { haptic } from '#lib/feedback/haptics.js';
   @media (prefers-reduced-motion:reduce){ .home-accuracy{ animation:none; } }
   :global(html.dark) .home-accuracy { background:rgba(124,202,164,.1); }
   :global(html.dark) .home-accuracy.good { color:#9be3b8; }
-  .home-goal-label { color:var(--color-accent); font-size:var(--text-xs); font-weight:900; }
+  .home-goal-label { color:var(--color-accent); font-size:var(--text-xs); font-weight:900; transition: transform .2s ease; }
   .home-goal-label.done { animation: goalLabelBounce .6s cubic-bezier(.2,1.4,.4,1); }
+  .home-goal-label:hover:not(.done) { transform: scale(1.05); }
   @keyframes goalLabelBounce { 0%,100%{ transform:translateY(0); } 40%{ transform:translateY(-2px) scale(1.05); } }
-  @media (prefers-reduced-motion:reduce){ .home-goal-label.done{ animation:none; } }
+  @media (prefers-reduced-motion:reduce){ .home-goal-label.done{ animation:none; } .home-goal-label:hover:not(.done){ transform:none; } }
   .home-goal-track { height:.55rem; border-radius:999px; background:rgba(19,92,64,.1); overflow:hidden; border:1.5px solid rgba(19,92,64,.12); }
   :global(html.dark) .home-goal-track { background:rgba(124,202,164,.1); border-color:rgba(124,202,164,.18); }
   .home-goal-fill { height:100%; border-radius:999px; background:linear-gradient(90deg,#2f8f5b,#7ed9a3); transition:width .5s cubic-bezier(.34,1.2,.64,1); min-width:0; }
