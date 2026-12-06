@@ -11,6 +11,15 @@ names, scopes and summaries are never translated.
 
 ## Unreleased
 
+## v2.20.7 - 2026-12-06
+
+More home hover polish.
+
+### Improved
+#### home
+- Subtle hover highlight on tricky words row
+- Springy hover on tricky word chips
+
 ## v2.20.6 - 2026-12-06
 
 Softer home hover.
