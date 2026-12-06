@@ -10,6 +10,7 @@
   import { noteLinked } from '#lib/sync/cloudSync.svelte.js';
   import TelegramAccount from './TelegramAccount.svelte';
   import DonateButton from '#lib/store/DonateButton.svelte';
+  import GiftCard from '#lib/store/GiftCard.svelte';
   import WebGpuStatus from './WebGpuStatus.svelte';
   import SettingsSection from './ui/SettingsSection.svelte';
   import SettingRow from './ui/SettingRow.svelte';
@@ -403,6 +404,7 @@
           <small class="settings-invite-pro">{m.invite_pro_hint({ days: num(7) }, { locale: settings.interfaceLocale })}</small>
         </SettingRow>
       {/if}
+      <div class="settings-gift"><GiftCard /></div>
       <button type="button" class="settings-nav" onclick={shareApp}><IconShare aria-hidden="true" /><span>{labels.shareApp}</span><IconChevronRight aria-hidden="true" class="rtl:rotate-180" /></button>
       {#if telegramHref}<a class="settings-nav" href={telegramHref} target="_blank" rel="noreferrer"><IconTelegram aria-hidden="true" /><span>{labels.telegramShare}</span><IconChevronRight aria-hidden="true" class="rtl:rotate-180" /></a>{/if}
       <h3 class="settings-sub">{sectionTitles.about}</h3>
@@ -469,6 +471,7 @@
   .settings-invite-goal small { font-size:.8125rem;font-weight:800;color:#2a6fa8; }
   :global(html.dark) .settings-invite-goal small { color:#9cc8ec; }
   .settings-invite-pro { display:block;font-size:.8125rem;font-weight:700;line-height:1.4;color:var(--text-soft); }
+  .settings-gift { margin:.7rem 0; }
   .settings-voice-test { display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin-top:.55rem; }
   .settings-voice-test :global(svg) { width:.85rem;height:.85rem; }
   .settings-voice-test small { font-size:.8125rem;font-weight:700;opacity:.65; }
