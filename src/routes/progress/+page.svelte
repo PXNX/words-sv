@@ -3,7 +3,7 @@
   import { onMount } from 'svelte';
   import { m } from '#lib/paraglide/messages.js';
   import { getTextDirection } from '#lib/paraglide/runtime.js';
-  import { settings, FIRST_NAME_MAX_LENGTH } from '#lib/state/settings.svelte.js';
+  import { settings } from '#lib/state/settings.svelte.js';
   import { playableLanguages, wordMetadata, type Language } from '#lib/data/vocabulary.js';
   import { readVocabularyProgressByLanguage } from '#lib/vocab/spacedRepetition.js';
   import { readGrammarProgressByLanguage } from '#lib/grammar/learning.js';
@@ -13,11 +13,7 @@
   import { buildWeeklyRecap, weekStartTimestamp } from '#lib/progress/weeklyRecap.js';
   import { buildAchievements, readEarnedAchievements, unlockedCount, type AchievementId } from '#lib/progress/achievements.js';
   import IconCheck from '~icons/material-symbols/check-circle-rounded';
-  import IconEdit from '~icons/material-symbols/edit-rounded';
-  import IconClose from '~icons/material-symbols/close-rounded';
   import StoryCharacter from '#lib/story/StoryCharacter.svelte';
-  import { slide } from 'svelte/transition';
-  import AvatarEditor from '#lib/profile/AvatarEditor.svelte';
   import { readScribbleWins } from '#lib/scribble/scribbleWins.js';
   import { cloudSync } from '#lib/sync/cloudSync.svelte.js';
   import { checkAchievementRewards, cosmetics } from '#lib/profile/cosmetics.svelte.js';
@@ -29,6 +25,7 @@
   import ExamCoach from '#lib/progress/ExamCoach.svelte';
   import MemoryMap from '#lib/progress/MemoryMap.svelte';
   import ProgressStreak from '#lib/progress/ProgressStreak.svelte';
+  import ProgressProfile from '#lib/progress/ProgressProfile.svelte';
 
   const interfaceDirection = $derived(getTextDirection(settings.interfaceLocale));
 
@@ -65,12 +62,6 @@
     weekShare: m.week_share({}, { locale: settings.interfaceLocale }),
     weekShared: m.week_shared({}, { locale: settings.interfaceLocale }),
     weekEmpty: m.week_empty({}, { locale: settings.interfaceLocale }),
-    profileTitle: m.profile_title({}, { locale: settings.interfaceLocale }),
-    profileHint: m.profile_hint({}, { locale: settings.interfaceLocale }),
-    profileNameEdit: m.profile_name_edit({}, { locale: settings.interfaceLocale }),
-    profileNameSave: m.profile_name_save({}, { locale: settings.interfaceLocale }),
-    profileNameCancel: m.profile_name_cancel({}, { locale: settings.interfaceLocale }),
-    profileNameEmpty: m.profile_name_empty({}, { locale: settings.interfaceLocale }),
     achievementsTitle: m.achievements_title({}, { locale: settings.interfaceLocale }),
     achievementsUnlocked: (done: number, total: number) => m.achievements_unlocked({ done: num(done), total: num(total) }, { locale: settings.interfaceLocale }),
     achievementsNone: m.achievements_none({}, { locale: settings.interfaceLocale })
@@ -122,11 +113,6 @@
   const activity = $derived(activityFor(allActivity, settings.lang));
   const ledger = $derived(Object.fromEntries(Object.entries(allLedger).filter(([key]) => key.startsWith(`${settings.lang}:`))) as ReviewLedger);
   let shareNote = $state('');
-  // The name and the character are edited right here, not in the settings panel.
-  // The look editor opens from the face or its button (and straight away with /progress?look=1).
-  let editingLook = $state(false);
-  let editingName = $state(false);
-  let nameDraft = $state('');
 
   const masteredWords = $derived(vocabProgress[settings.lang]?.masteredWords ?? 0);
   const achievements = $derived(buildAchievements({
@@ -194,28 +180,9 @@
     return wordMetadata[language]?.[word.toLocaleUpperCase()]?.spelling ?? word.toLocaleLowerCase();
   }
 
-  function startNameEdit() {
-    nameDraft = settings.firstName;
-    editingName = true;
-  }
-  function submitName(event: SubmitEvent) {
-    event.preventDefault();
-    const name = nameDraft.trim();
-    if (!name) return;
-    settings.setFirstName(name);
-    nameDraft = settings.firstName;
-    editingName = false;
-  }
-  function cancelNameEdit() {
-    editingName = false;
-    nameDraft = settings.firstName;
-  }
-
   onMount(() => {
-    editingLook = new URLSearchParams(location.search).get('look') === '1';
     allActivity = readActivity();
     allLedger = readReviewLedger();
-    nameDraft = settings.firstName;
   });
 </script>
 
@@ -227,37 +194,7 @@
   <div class="progress-columns">
   <div class="progress-col">
 
-  <!-- Customising: the learner's name and own story character, edited right here; colours and sets
-       for Telegram Stars are tried on and bought inside the editor. -->
-  <section class="panel-play mt-[1.2rem] px-4 pt-[.9rem] pb-4" aria-labelledby="progress-profile-heading">
-    <h2 id="progress-profile-heading" class="m-0 text-accent text-[.8125rem] font-extrabold tracking-[.12em] uppercase">{labels.profileTitle}</h2>
-    <div class="profile-head">
-      <button type="button" class="profile-face" onclick={() => (editingLook = !editingLook)} aria-label={m.profile_edit({}, { locale: settings.interfaceLocale })} aria-expanded={editingLook}><StoryCharacter id="kumar" avatar={settings.avatar ?? defaultAvatar} mood="happy" /></button>
-      <div class="min-w-0 flex-1">
-        {#if editingName}
-          <form class="flex items-center gap-[.3rem]" onsubmit={submitName}>
-            <!-- svelte-ignore a11y_autofocus -->
-            <input class="progress-name-input" bind:value={nameDraft} type="text" autocomplete="given-name" autocapitalize="words" maxlength={FIRST_NAME_MAX_LENGTH} aria-label={labels.profileNameEdit} autofocus />
-            <button type="submit" class="progress-edit" aria-label={labels.profileNameSave} title={labels.profileNameSave}><IconCheck aria-hidden="true" /></button>
-            <button type="button" class="progress-edit" aria-label={labels.profileNameCancel} title={labels.profileNameCancel} onclick={cancelNameEdit}><IconClose aria-hidden="true" /></button>
-          </form>
-        {:else}
-          <div class="flex items-center gap-[.35rem]">
-            <p class="progress-name">{settings.firstName || labels.profileNameEmpty}</p>
-            <button type="button" class="progress-edit" aria-label={labels.profileNameEdit} title={labels.profileNameEdit} onclick={startNameEdit}><IconEdit aria-hidden="true" /></button>
-          </div>
-        {/if}
-        <p class="m-0 mt-[.25rem] text-base-content/65 text-[.8125rem] font-bold leading-[1.4]">{labels.profileHint}</p>
-      </div>
-    </div>
-    <!-- The editor stays folded away until asked for, so the page opens on the learner's progress. -->
-    <button type="button" class="btn-play btn-play-sm {editingLook ? 'btn-play-soft' : 'btn-play-sun'} mt-[.7rem]" onclick={() => (editingLook = !editingLook)} aria-expanded={editingLook}>{editingLook ? m.cosmetic_close({}, { locale: settings.interfaceLocale }) : m.profile_edit({}, { locale: settings.interfaceLocale })}</button>
-    {#if editingLook}
-      <div class="mt-[.8rem]" transition:slide={{ duration: 260 }}>
-        <AvatarEditor value={settings.avatar ?? defaultAvatar} onchange={(next) => settings.setAvatar(next)} shop />
-      </div>
-    {/if}
-  </section>
+  <ProgressProfile />
 
   <!-- Not signed in with Telegram yet: the offer to save progress there (and to buy bundles and Pro). -->
   {#if cloudSync.linked === false}
@@ -375,18 +312,7 @@
     .progress-col > :global(* + *) { margin-top: .9rem; }
     .progress-columns > .progress-col:last-child > :global(:first-child) { margin-top: 0; }
   }
-  .profile-head { display:flex;align-items:center;gap:.8rem;margin-top:.45rem; }
-  .profile-face { flex:none;width:4.2rem;height:4.2rem;padding:0;overflow:hidden;border:2px solid var(--play-line);border-radius:50% 46% 52% 48% / 48% 52% 46% 50%;background:var(--sun-soft);box-shadow:var(--play-shadow);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:translate var(--dur-move) var(--ease-spring),box-shadow var(--dur-move) var(--ease-spring); }
-  .profile-face :global(.story-character) { width:100%;height:118%;margin-top:6%; }
-  .profile-face:active { translate:2px 2px;box-shadow:var(--play-shadow-press); }
-  .profile-face:focus-visible { outline:3px dashed var(--sun);outline-offset:3px; }
-  :global(html.dark) .profile-face { background:#2b4a73; }
   .progress-group { margin: 1.6rem 0 0; color: var(--color-accent); font-size: .84rem; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; text-align: center; }
-  .progress-name { margin:0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text);font-family:'DM Serif Display',serif;font-size:1.35rem;line-height:1.1; }
-  .progress-name-input { min-width:0;flex:1;min-height:2rem;padding:.15rem .5rem;border:2px solid var(--play-line);border-radius:.55rem;background:#fffdf7;color:#172a45;font-size:.95rem;font-weight:800;outline:0; }
-  .progress-edit { display:grid;place-items:center;flex:none;width:1.7rem;height:1.7rem;padding:0;border:1.5px solid var(--play-line);border-radius:999px;background:transparent;color:var(--play-ink,#172a45);cursor:pointer; }
-  .progress-edit :global(svg) { width:1rem;height:1rem; }
-  .progress-edit:focus-visible,.progress-name-input:focus-visible { outline:2px solid #e6a527;outline-offset:2px; }
   .week-chart { margin:.7rem 0 .2rem; }
   .week-chart figcaption { color:var(--text-soft);font-size:.8125rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase; }
   .week-bars { display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.35rem;height:7rem;margin-top:.45rem;padding-bottom:1.1rem;position:relative;background:linear-gradient(rgba(23,42,69,.1),rgba(23,42,69,.1)) left bottom 1.1rem / 100% 1px no-repeat; }
@@ -416,7 +342,6 @@
   .achievement.done { opacity:1;background:rgba(230,165,39,.12);border-color:#e6a527; }
   .achievement-label { color:var(--play-ink,#172a45);font-size:.84rem;font-weight:800;line-height:1.25; }
   .achievement-progress { color:var(--play-ink,#172a45);opacity:.55;font-size:.8125rem;font-weight:800; }
-  :global(html.dark) .progress-name-input { border-color:#0b1626;background:#2b4a70;color:#fffdf7; }
   :global(html.dark) .achievement { border-color:rgba(255,253,247,.2); }
   :global(html.dark) .achievement.done { border-color:#e6a527;background:rgba(230,165,39,.16); }
 </style>
