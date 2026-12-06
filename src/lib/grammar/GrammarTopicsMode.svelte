@@ -200,7 +200,7 @@
   .topics-heading { margin: 0; font-family: 'DM Serif Display', serif; font-size: clamp(1.5rem, 4vw, 2.2rem); color: var(--ink, #172a45); line-height: 1.1; }
   .topics-lead, .topic-rule, .topic-summary, .example-en, .practice-progress { margin: 0; color: color-mix(in oklch, var(--ink, #172a45) 72%, white); }
   .topics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .75rem; }
-  .topic-card { text-align: left; padding: 1rem; display: grid; gap: .35rem; border: 2px solid rgba(23,42,69,.18); cursor: pointer; transition: transform .15s ease, box-shadow .15s ease; }
+  .topic-card { text-align: start; padding: 1rem; display: grid; gap: .35rem; border: 2px solid rgba(23,42,69,.18); cursor: pointer; transition: transform .15s ease, box-shadow .15s ease; }
   .topic-card:hover { transform: translateY(-2px); box-shadow: 4px 6px 0 rgba(23,42,69,.12); }
   .topic-level { font-size: .68rem; font-weight: 900; letter-spacing: .06em; color: var(--clay, #8e4322); }
   .topic-title { font-weight: 800; font-size: 1rem; color: var(--ink, #172a45); }
@@ -219,7 +219,7 @@
   .progress-fill { height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--sun, #e6a527), var(--color-success, #3f8a5a)); transition: width .25s ease; }
   .practice-prompt { margin: 0; font-size: clamp(1.1rem, 3vw, 1.45rem); font-weight: 800; color: var(--ink, #172a45); }
   .choices { display: grid; gap: .5rem; }
-  .choice { display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding: .8rem 1rem; border-radius: 12px; border: 2px solid rgba(23,42,69,.2); background: #fffdf7; color: var(--ink, #172a45); font-weight: 700; cursor: pointer; text-align: left; }
+  .choice { display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding: .8rem 1rem; border-radius: 12px; border: 2px solid rgba(23,42,69,.2); background: #fffdf7; color: var(--ink, #172a45); font-weight: 700; cursor: pointer; text-align: start; }
   .choice:hover:not(:disabled) { border-color: rgba(23,42,69,.45); transform: translateY(-1px); }
   .choice.correct { border-color: var(--color-success, #3f8a5a); background: color-mix(in oklch, var(--color-success, #3f8a5a) 14%, #fffdf7); }
   .choice.wrong { border-color: #b54a4a; background: color-mix(in oklch, #b54a4a 12%, #fffdf7); }
