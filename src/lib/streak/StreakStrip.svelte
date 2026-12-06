@@ -153,6 +153,7 @@
   .streak-nudge.urgent { color:var(--color-accent); }
   .streak-collect { display:inline-flex;align-items:center;gap:.3rem;padding:.25rem .65rem;border:1.5px solid #c9832f;border-radius:999px;background:#fff4d9;color:#a45e38;font:inherit;font-size:var(--text-xs);font-weight:900;cursor:pointer;animation:ember-glow 2.4s ease-in-out infinite; transition: transform .2s ease; }
   .streak-collect:hover:not(:disabled) { transform: scale(1.08); }
+  .streak-collect:active:not(:disabled) { transform: scale(0.96); }
   .streak-collect:disabled { opacity:.6;cursor:default; }
   .streak-ember { width:.5rem;height:.5rem;border-radius:50% 50% 50% 0;rotate:-45deg;background:var(--sun); }
 
