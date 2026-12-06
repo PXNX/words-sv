@@ -11,6 +11,14 @@ names, scopes and summaries are never translated.
 
 ## Unreleased
 
+## v2.20.28 - 2026-12-06
+
+Icy streak polish.
+
+### Improved
+#### streak
+- Icy glow on freeze badge hover
+
 ## v2.20.27 - 2026-12-06
 
 Today card hover bounce.
