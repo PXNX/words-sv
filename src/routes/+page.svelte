@@ -714,8 +714,11 @@ import { haptic } from '#lib/feedback/haptics.js';
   @keyframes home-nudge-rtl { 0%,100% { translate:0 0; } 50% { translate:-.2rem 0; } }
   .home-continue { display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:.55rem;padding:.65rem .9rem; }
   @media (hover:hover) { .home-continue:hover { background:color-mix(in oklch,var(--sun) 14%,transparent); } .home-today:hover { background:color-mix(in oklch,var(--sun-soft) 80%,var(--sun)); } }
+  .home-due { transition: background .2s ease; }
   .home-due .home-continue-label { color: #b45309; }
+  .home-due:hover { background: rgba(217,84,106,.06); }
   :global(html.dark) .home-due .home-continue-label { color: #fbbf24; }
+  :global(html.dark) .home-due:hover { background: rgba(240,138,128,.08); }
   .home-tricky { gap:.6rem; }
   .home-tricky-copy { display:grid; gap:.3rem; min-width:0; }
   .home-tricky-chips { display:flex; flex-wrap:wrap; gap:.3rem; }
