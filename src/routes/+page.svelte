@@ -745,7 +745,9 @@ import { haptic } from '#lib/feedback/haptics.js';
   .home-mix header { display:flex;align-items:baseline;justify-content:space-between;gap:.6rem; }
   .home-mix h2,.home-group-heading { margin:0;color:var(--clay);font-size:var(--text-xs);font-weight:900;letter-spacing:.12em;text-transform:uppercase; }
   .home-mix-count { color:var(--text-soft);font-size:var(--text-xs);font-weight:900;font-variant-numeric:tabular-nums; }
-  .home-mix-count.complete { color:var(--go); }
+  .home-mix-count.complete { color:var(--go); animation: mixCountPop .5s cubic-bezier(.2,1.4,.4,1); }
+  @keyframes mixCountPop { 0%{ transform:scale(.9); } 60%{ transform:scale(1.15); } 100%{ transform:scale(1); } }
+  @media (prefers-reduced-motion:reduce){ .home-mix-count.complete{ animation:none; } }
   .home-mix ol { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin:0;padding:0;list-style:none; }
   .home-mix-step { position:relative;display:grid;justify-items:center;gap:.15rem;height:100%;padding:.7rem .35rem .6rem;border:2px solid var(--ink);border-radius:16px 11px 15px 12px / 12px 15px 11px 16px;background:color-mix(in oklch,var(--skill) 14%,var(--surface));box-shadow:3px 3px 0 var(--ink);color:var(--text);text-align:center;text-decoration:none;-webkit-tap-highlight-color:transparent;transition:translate var(--dur-move) var(--ease-spring),box-shadow var(--dur-move) var(--ease-spring),transform .2s ease; }
   .home-mix-step:hover { transform: translateY(-2px); }
