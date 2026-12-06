@@ -11,6 +11,14 @@ names, scopes and summaries are never translated.
 
 ## Unreleased
 
+## v2.20.15 - 2026-12-06
+
+Mix complete celebration.
+
+### Improved
+#### home
+- Celebrate completing the daily mix with confetti
+
 ## v2.20.14 - 2026-12-06
 
 Pulsing due badges.
