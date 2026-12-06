@@ -727,6 +727,8 @@ import { haptic } from '#lib/feedback/haptics.js';
   .home-today:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,.08); }
   @media (prefers-reduced-motion:reduce){ .home-today{ transition:none; } .home-today:hover{ transform:none; box-shadow:none; } .home-today:hover .home-today-start{ transform:none; filter:none; } }
   .home-today-icon { display:grid;place-items:center;width:2.4rem;height:2.4rem;flex:none;border:2px solid var(--ink);border-radius:50% 46% 52% 48% / 48% 52% 46% 50%;background:var(--paper);color:var(--clay);animation:home-today-glow 2.8s ease-in-out infinite, homeIconBob 3s ease-in-out infinite; will-change: transform; }
+  .home-today.needs-practice .home-today-icon { animation:home-today-glow 2.8s ease-in-out infinite, homeIconBob 3s ease-in-out infinite, homeIconHeartbeat 1.8s ease-in-out infinite; }
+  @keyframes homeIconHeartbeat { 0%,100%{ transform: scale(1); } 14%{ transform: scale(1.12); } 28%{ transform: scale(1); } 42%{ transform: scale(1.08); } 56%{ transform: scale(1); } }
   .home-today-icon :global(svg) { width:1.3rem;height:1.3rem; }
   @keyframes home-today-glow { 0%,100% { box-shadow:0 0 0 0 rgba(230,165,39,0); } 50% { box-shadow:0 0 0 .35rem rgba(230,165,39,.35); } }
   @keyframes homeIconBob { 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-3px); } }
