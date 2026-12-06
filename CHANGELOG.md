@@ -11,6 +11,14 @@ names, scopes and summaries are never translated.
 
 ## Unreleased
 
+## v2.20.13 - 2026-12-06
+
+Playful mix icons.
+
+### Improved
+#### home
+- Wiggle mix step icons on hover
+
 ## v2.20.12 - 2026-12-06
 
 Nudging arrows.
