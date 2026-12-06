@@ -11,6 +11,14 @@ names, scopes and summaries are never translated.
 
 ## Unreleased
 
+## v2.20.30 - 2026-12-06
+
+Family hover tilt.
+
+### Improved
+#### home
+- Playful tilt on family characters hover
+
 ## v2.20.29 - 2026-12-06
 
 Joyful home and goal polish.
