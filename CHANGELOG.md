@@ -11,6 +11,24 @@ names, scopes and summaries are never translated.
 
 ## Unreleased
 
+## v2.27.0 - 2026-12-06
+
+Polish for home and streak.
+
+### Improved
+#### home
+- Warm glow on Today card hover
+- Playful hover on the mix counter
+- Accent color on Surprise hover
+- Animate channel chip dots on hover
+- Accent color for continue labels on hover
+- Scale the Today title on hover
+- Performance hint for the continue detail
+
+### Fixed
+#### home
+- Fixed conflicting hover and pulse animations on the home page and the streak strip
+
 ## v2.26.0 - 2026-12-06
 
 Polish for streak and home.
