@@ -694,7 +694,9 @@ import { haptic } from '#lib/feedback/haptics.js';
   .home-daily-row:focus-visible { outline:3px dashed var(--sun);outline-offset:-3px; }
   .home-repair { display:grid;justify-items:center;gap:.4rem;padding:.7rem .9rem;background:#fff4d9;text-align:center; }
   .home-repair p { margin:0;color:var(--ink);font-size:var(--text-xs);font-weight:800;line-height:1.4; }
-  .home-today { display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.7rem;padding:.75rem .9rem;background:var(--sun-soft); }
+  .home-today { display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.7rem;padding:.75rem .9rem;background:var(--sun-soft); transition: transform .2s ease, box-shadow .2s ease; }
+  .home-today:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,.08); }
+  @media (prefers-reduced-motion:reduce){ .home-today{ transition:none; } .home-today:hover{ transform:none; box-shadow:none; } }
   .home-today-icon { display:grid;place-items:center;width:2.4rem;height:2.4rem;flex:none;border:2px solid var(--ink);border-radius:50% 46% 52% 48% / 48% 52% 46% 50%;background:var(--paper);color:var(--clay);animation:home-today-glow 2.8s ease-in-out infinite; }
   .home-today-icon :global(svg) { width:1.3rem;height:1.3rem; }
   @keyframes home-today-glow { 0%,100% { box-shadow:0 0 0 0 rgba(230,165,39,0); } 50% { box-shadow:0 0 0 .35rem rgba(230,165,39,.35); } }
