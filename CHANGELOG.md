@@ -11,6 +11,14 @@ names, scopes and summaries are never translated.
 
 ## Unreleased
 
+## v2.20.40 - 2026-12-06
+
+Milestone trophy wiggle.
+
+### Improved
+#### home
+- Wiggle the streak milestone trophy on hover
+
 ## v2.20.39 - 2026-12-06
 
 Accuracy badge hover.
