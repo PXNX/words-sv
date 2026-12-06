@@ -116,6 +116,16 @@ import { haptic } from '#lib/feedback/haptics.js';
     localStorage.setItem(key, '1');
     celebratedMilestone = streakMilestone;
   });
+  const ROUND_MILESTONES = new Set([10, 25, 50]);
+  const roundMilestone = $derived(ROUND_MILESTONES.has(todayTime.rounds) ? todayTime.rounds : 0);
+  let celebratedRoundMilestone = $state(0);
+  $effect(() => {
+    if (!roundMilestone || typeof localStorage === 'undefined') return;
+    const key = `wordcircle-round-milestone-${settings.streak.dateKey || new Date().toISOString().slice(0,10)}-${roundMilestone}`;
+    if (localStorage.getItem(key)) return;
+    localStorage.setItem(key, '1');
+    celebratedRoundMilestone = roundMilestone;
+  });
   // Existing users who finished the language step before names existed still get asked once.
   const needsName = $derived(!rootOnboarding && !settings.firstName);
   // Keeps the welcome flow open through its name, character and finale steps after the language.
@@ -520,6 +530,10 @@ import { haptic } from '#lib/feedback/haptics.js';
       <StreakStrip />
       <div class="home-goal" aria-live="polite">
         <ConfettiBurst active={goalCelebrated} />
+        {#if celebratedRoundMilestone > 0}
+          <ConfettiBurst active={true} />
+          <p class="home-round-milestone pop-in" role="status" aria-live="polite">🎉 {num(celebratedRoundMilestone)} rounds today!</p>
+        {/if}
         <div class="home-goal-row">
           <p class="home-today-stats">{todayTime.rounds > 0 || todayTime.seconds > 0 ? m.home_today_stats({ time: formatDurationShort(todayTime.seconds), rounds: num(todayTime.rounds) }, { locale: settings.interfaceLocale }) : m.home_today_stats_empty({}, { locale: settings.interfaceLocale })}</p>
           <span class="home-goal-meta">
@@ -676,8 +690,8 @@ import { haptic } from '#lib/feedback/haptics.js';
   /* overflow clips the row backgrounds to the rounded corners; min-height keeps the scrolling grid from squeezing the card */
   .home-daily { position:relative;z-index:1;display:grid;min-height:min-content;overflow:hidden; }
   .home-today-stats { margin:0; color:var(--text-soft); font-size:var(--text-xs); font-weight:800; }
-  .home-milestone { margin:0; display:flex; align-items:center; gap:.5rem; padding:.7rem .9rem; background:linear-gradient(90deg,rgba(251,191,36,.22),rgba(94,196,131,.12)); color:#7a4b00; font-size:var(--text-sm); font-weight:900; border-bottom:1.5px solid rgba(217,119,6,.18); }
-  :global(html.dark) .home-milestone { color:#fcd34d; background:linear-gradient(90deg,rgba(251,191,36,.12),rgba(94,196,131,.08)); }
+  .home-milestone, .home-round-milestone { margin:0; display:flex; align-items:center; gap:.5rem; padding:.7rem .9rem; background:linear-gradient(90deg,rgba(251,191,36,.22),rgba(94,196,131,.12)); color:#7a4b00; font-size:var(--text-sm); font-weight:900; border-bottom:1.5px solid rgba(217,119,6,.18); }
+  :global(html.dark) .home-milestone, :global(html.dark) .home-round-milestone { color:#fcd34d; background:linear-gradient(90deg,rgba(251,191,36,.12),rgba(94,196,131,.08)); }
   .home-milestone :global(.home-milestone-icon) { width:1.3rem; height:1.3rem; flex:none; animation:milestone-bounce .7s cubic-bezier(.34,1.56,.64,1) both; }
   @keyframes milestone-bounce { 0%{transform:scale(.4) rotate(-10deg);opacity:0} 60%{transform:scale(1.15) rotate(6deg)} 100%{transform:scale(1) rotate(0);opacity:1} }
   @media (prefers-reduced-motion:reduce) { .home-milestone :global(.home-milestone-icon) { animation:none; } .home-mix-step:hover,.home-mix-step:active{ transform:none; } .home-mix-step:hover .home-mix-icon{ transform:none; } }
