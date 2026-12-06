@@ -700,11 +700,12 @@ import { haptic } from '#lib/feedback/haptics.js';
   .home-goal { padding:.55rem .85rem 0; display:grid; gap:.35rem; }
   .home-goal-row { display:flex; align-items:baseline; justify-content:space-between; gap:.5rem; flex-wrap:wrap; }
   .home-goal-meta { display:inline-flex; align-items:center; gap:.45rem; flex-wrap:wrap; justify-content:flex-end; }
-  .home-accuracy { padding:.12rem .45rem; border-radius:999px; background:rgba(19,92,64,.08); color:var(--text-soft); font-size:var(--text-xs); font-weight:900; animation: homeBadgePop .35s cubic-bezier(.2,1.4,.4,1); transition: background-color .2s ease, color .2s ease; }
+  .home-accuracy { padding:.12rem .45rem; border-radius:999px; background:rgba(19,92,64,.08); color:var(--text-soft); font-size:var(--text-xs); font-weight:900; animation: homeBadgePop .35s cubic-bezier(.2,1.4,.4,1); transition: background-color .2s ease, color .2s ease, transform .2s ease; }
   .home-accuracy.good { background:rgba(94,196,131,.16); color:#1f7a4a; animation: homeBadgePop .35s cubic-bezier(.2,1.4,.4,1), homeGoodPulse 2.4s ease-in-out 1s infinite; }
+  .home-accuracy:hover { transform: scale(1.08); }
   @keyframes homeBadgePop { from { transform:scale(.75); opacity:0; } to { transform:scale(1); opacity:1; } }
   @keyframes homeGoodPulse { 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.06); } }
-  @media (prefers-reduced-motion:reduce){ .home-accuracy{ animation:none; } }
+  @media (prefers-reduced-motion:reduce){ .home-accuracy{ animation:none; } .home-accuracy:hover{ transform:none; } }
   :global(html.dark) .home-accuracy { background:rgba(124,202,164,.1); }
   :global(html.dark) .home-accuracy.good { color:#9be3b8; }
   .home-goal-label { color:var(--color-accent); font-size:var(--text-xs); font-weight:900; transition: transform .2s ease; }
