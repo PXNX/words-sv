@@ -11,6 +11,14 @@ names, scopes and summaries are never translated.
 
 ## Unreleased
 
+## v2.20.32 - 2026-12-06
+
+Due badge pop-in.
+
+### Improved
+#### home
+- Pop-in animation when the due review badge appears
+
 ## v2.20.31 - 2026-12-06
 
 Press feedback polish.
