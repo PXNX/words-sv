@@ -11,6 +11,16 @@ names, scopes and summaries are never translated.
 
 ## Unreleased
 
+## v2.20.23 - 2026-12-06
+
+More playful home touches.
+
+### Improved
+#### home
+- Heartbeat the Today icon when you have not practiced yet
+- Playful wiggle on the Surprise icon hover
+- Performance hint for the Surprise icon
+
 ## v2.20.22 - 2026-12-06
 
 Celebrations and polish.
