@@ -59,7 +59,7 @@
 
 <div class="streak-strip" class:qualified={streak.qualified}>
   <a class="streak-main" href="/progress" aria-label={`${m.streak({}, locale)}: ${num(streak.streakCount)}`}>
-    <span class="streak-flame" aria-hidden="true"><IconFlame /></span>
+    <span class="streak-flame" class:hot={streak.streakCount>=7} class:super={streak.streakCount>=30} aria-hidden="true"><IconFlame /></span>
     <span class="streak-count">
       <strong>{num(streak.streakCount)}</strong>
       <small>{streak.streakCount === 1 ? m.streak_day_label_one({}, locale) : m.streak_day_label({}, locale)}</small>
@@ -115,6 +115,10 @@
   .streak-flame :global(svg) { width:2.2rem;height:2.2rem; }
   .qualified .streak-flame { background:var(--sun);color:#e8622c; }
   .qualified .streak-flame :global(svg) { animation:flame-flicker 3.2s ease-in-out infinite;transform-origin:50% 90%; }
+  .streak-flame.hot.qualified { box-shadow: 3px 3px 0 var(--ink), 0 0 12px rgba(230,98,44,.5); }
+  .streak-flame.hot.qualified :global(svg) { animation-duration: 2.4s; }
+  .streak-flame.super.qualified { box-shadow: 3px 3px 0 var(--ink), 0 0 20px rgba(230,98,44,.7); }
+  .streak-flame.super.qualified :global(svg) { animation-duration: 1.8s; filter: drop-shadow(0 0 4px rgba(255,200,0,.6)); }
   .streak-count { display:grid;min-width:0; }
   .streak-count strong { color:var(--text);font-family:var(--font-display);font-size:2.9rem;font-weight:400;line-height:.95;font-variant-numeric:tabular-nums; }
   .streak-count small { color:var(--text-soft);font-size:var(--text-xs);font-weight:800;line-height:1.3; }
