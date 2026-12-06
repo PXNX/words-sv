@@ -203,10 +203,6 @@ import { haptic } from '#lib/feedback/haptics.js';
     streakRepairHint: (count: number, need: number) => m.streak_repair_hint({ count, need }, { locale: settings.interfaceLocale }),
     streakRepairCta: m.streak_repair_cta({}, { locale: settings.interfaceLocale }),
     dailyChallenge: m.daily_challenge({}, { locale: settings.interfaceLocale }),
-    imprint: m.legal_imprint({}, { locale: settings.interfaceLocale }),
-    privacy: m.legal_privacy({}, { locale: settings.interfaceLocale }),
-    terms: m.legal_terms({}, { locale: settings.interfaceLocale }),
-    legal: m.legal_nav({}, { locale: settings.interfaceLocale })
   });
 
   // The welcome flow keeps itself on screen until its finale; the language is stored as soon as
@@ -562,7 +558,6 @@ import { haptic } from '#lib/feedback/haptics.js';
         {/each}
       </div>
     {/each}
-    <nav class="home-legal" aria-label={labels.legal}><a href="/impressum">{labels.imprint}</a><a href="/datenschutz">{labels.privacy}</a><a href="/bedingungen">{labels.terms}</a><a href="/credits">{m.legal_credits({}, { locale: settings.interfaceLocale })}</a></nav>
     </div>
   {/if}
 </section>
@@ -702,9 +697,6 @@ import { haptic } from '#lib/feedback/haptics.js';
   @media (hover:hover) { .home-games .card-play:hover { rotate: calc(var(--tilt, 0deg) * 1.6); translate: 0 -2px; box-shadow: var(--play-shadow-lift); } .home-games .card-play:hover .home-icon { rotate:-8deg; animation:home-icon-wiggle .55s ease-in-out; } .home-games .card-play:hover .home-new-badge > span { animation: new-badge-wiggle .4s ease; } .home-games .card-play:active { translate: 2px 2px; scale: .97; box-shadow: var(--play-shadow-press); } .home-milestone:hover .home-milestone-badge { animation: homeMilestoneWiggle .5s ease; } }
   @keyframes home-icon-wiggle { 0% { rotate:0deg; } 35% { rotate:-14deg; } 70% { rotate:-5deg; } 100% { rotate:-8deg; } }
 
-  .home-legal { display:flex;flex-wrap:wrap;justify-content:center;gap:.3rem 1rem;padding-top:.3rem; }
-  .home-legal a { color:var(--text-soft);font-size:var(--text-xs);font-weight:700;text-decoration:none; transition: color .2s ease; }
-  .home-legal a:hover { text-decoration:underline; color: var(--text); }
 
   @media (prefers-reduced-motion:reduce) {
     .home-games .card-play,.home-today-icon,.home-today-start :global(svg) { animation:none; }

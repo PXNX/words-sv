@@ -89,7 +89,12 @@
     inviteCopied: m.invite_copied({}, { locale: settings.interfaceLocale }),
     inviteCount: (count: number) => m.invite_count({ count }, { locale: settings.interfaceLocale }),
     inviteShareText: m.invite_share_text({}, { locale: settings.interfaceLocale }),
-    shareApp: m.share_app({}, { locale: settings.interfaceLocale })
+    shareApp: m.share_app({}, { locale: settings.interfaceLocale }),
+    legalNav: m.legal_nav({}, { locale: settings.interfaceLocale }),
+    legalImprint: m.legal_imprint({}, { locale: settings.interfaceLocale }),
+    legalPrivacy: m.legal_privacy({}, { locale: settings.interfaceLocale }),
+    legalTerms: m.legal_terms({}, { locale: settings.interfaceLocale }),
+    legalCredits: m.legal_credits({}, { locale: settings.interfaceLocale })
   });
   const interfaceDirection = $derived(getTextDirection(settings.interfaceLocale));
   const voiceStatus = $derived(naturalState.status[settings.lang] ?? 'idle');
@@ -414,6 +419,7 @@
         <IconChevronRight aria-hidden="true" class="rtl:rotate-180" />
       </button>
       <a class="settings-nav" href="https://github.com/PXNX/words-sv" target="_blank" rel="noreferrer"><IconGithub aria-hidden="true" /><span>GitHub · PXNX/words-sv</span><IconChevronRight aria-hidden="true" class="rtl:rotate-180" /></a>
+      <nav class="settings-legal" aria-label={labels.legalNav}><a href="/impressum">{labels.legalImprint}</a><a href="/datenschutz">{labels.legalPrivacy}</a><a href="/bedingungen">{labels.legalTerms}</a><a href="/credits">{labels.legalCredits}</a></nav>
     </SettingsSection>
   </div>
 </aside>
@@ -472,6 +478,9 @@
   :global(html.dark) .settings-invite-goal small { color:#9cc8ec; }
   .settings-invite-pro { display:block;font-size:.8125rem;font-weight:700;line-height:1.4;color:var(--text-soft); }
   .settings-gift { margin:.7rem 0; }
+  .settings-legal { display:flex;flex-wrap:wrap;gap:.3rem 1rem;padding-top:.55rem;border-top:1px solid color-mix(in srgb,currentColor 12%,transparent); }
+  .settings-legal a { color:inherit;font-size:.8125rem;font-weight:700;opacity:.7;text-decoration:none; transition: opacity .2s ease; }
+  .settings-legal a:hover { opacity:1;text-decoration:underline; }
   .settings-voice-test { display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin-top:.55rem; }
   .settings-voice-test :global(svg) { width:.85rem;height:.85rem; }
   .settings-voice-test small { font-size:.8125rem;font-weight:700;opacity:.65; }
