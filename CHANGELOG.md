@@ -11,6 +11,14 @@ names, scopes and summaries are never translated.
 
 ## Unreleased
 
+## v2.20.14 - 2026-12-06
+
+Pulsing due badges.
+
+### Improved
+#### home
+- Gentle pulse on due badges
+
 ## v2.20.13 - 2026-12-06
 
 Playful mix icons.
