@@ -730,7 +730,7 @@ import { haptic } from '#lib/feedback/haptics.js';
   .home-today.needs-practice { animation: todayNeedsPulse 2.5s ease-in-out infinite; }
   @keyframes todayNeedsPulse { 0%,100%{ box-shadow: 0 0 0 0 rgba(230,165,39,0); } 50%{ box-shadow: 0 0 0 6px rgba(230,165,39,.25); } }
   @media (prefers-reduced-motion:reduce){ .home-today.needs-practice{ animation:none; } }
-  .home-today:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,.08); }
+  .home-today:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(230,165,39,.18); }
   .home-today:active { transform: translateY(0) scale(0.995); }
   @media (prefers-reduced-motion:reduce){ .home-today{ transition:none; } .home-today:hover{ transform:none; box-shadow:none; } .home-today:hover .home-today-start{ transform:none; filter:none; animation:none; } }
   .home-today-icon { display:grid;place-items:center;width:2.4rem;height:2.4rem;flex:none;border:2px solid var(--ink);border-radius:50% 46% 52% 48% / 48% 52% 46% 50%;background:var(--paper);color:var(--clay);animation:home-today-glow 2.8s ease-in-out infinite, homeIconBob 3s ease-in-out infinite; will-change: transform; }
