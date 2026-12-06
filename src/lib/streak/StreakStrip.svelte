@@ -136,7 +136,7 @@
   .streak-dot :global(svg) { width:1.1rem;height:1.1rem; }
   .missed .streak-dot { background:transparent;box-shadow:inset 0 0 0 2px var(--line-soft); }
   .streak-day.done .streak-dot { background:var(--sun);box-shadow:inset 0 0 0 2px #c9832f;color:var(--ink); }
-  .today-done .streak-dot { background:#e8622c;box-shadow:0 0 0 2px var(--ink);animation:day-pop .5s var(--ease-spring); }
+  .today-done .streak-dot { background:#e8622c;box-shadow:0 0 0 2px var(--ink);animation:day-pop .5s var(--ease-spring), ember-glow 2.4s ease-in-out .6s infinite; }
   .today-open svg { width:100%;height:100%;rotate:-90deg;overflow:visible; }
   .today-open .track { fill:none;stroke:var(--line-soft);stroke-width:2.6; }
   .today-open .value { fill:none;stroke:var(--sun);stroke-width:2.6;stroke-linecap:round;transition:stroke-dashoffset .45s ease; }
