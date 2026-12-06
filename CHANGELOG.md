@@ -11,6 +11,14 @@ names, scopes and summaries are never translated.
 
 ## Unreleased
 
+## v2.20.41 - 2026-12-06
+
+Week dots hover.
+
+### Improved
+#### streak
+- Playful hover on the week dots
+
 ## v2.20.40 - 2026-12-06
 
 Milestone trophy wiggle.
