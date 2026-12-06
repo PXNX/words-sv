@@ -11,6 +11,15 @@ names, scopes and summaries are never translated.
 
 ## Unreleased
 
+## v2.20.25 - 2026-12-06
+
+Mix step hover polish.
+
+### Improved
+#### home
+- Stronger lift and shadow on mix step hover
+- Performance hint for mix step cards
+
 ## v2.20.24 - 2026-12-06
 
 Mix icon celebration.
