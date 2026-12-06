@@ -729,6 +729,7 @@ import { haptic } from '#lib/feedback/haptics.js';
   @keyframes todayNeedsPulse { 0%,100%{ box-shadow: 0 0 0 0 rgba(230,165,39,0); } 50%{ box-shadow: 0 0 0 6px rgba(230,165,39,.25); } }
   @media (prefers-reduced-motion:reduce){ .home-today.needs-practice{ animation:none; } }
   .home-today:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,.08); }
+  .home-today:active { transform: translateY(0) scale(0.995); }
   @media (prefers-reduced-motion:reduce){ .home-today{ transition:none; } .home-today:hover{ transform:none; box-shadow:none; } .home-today:hover .home-today-start{ transform:none; filter:none; animation:none; } }
   .home-today-icon { display:grid;place-items:center;width:2.4rem;height:2.4rem;flex:none;border:2px solid var(--ink);border-radius:50% 46% 52% 48% / 48% 52% 46% 50%;background:var(--paper);color:var(--clay);animation:home-today-glow 2.8s ease-in-out infinite, homeIconBob 3s ease-in-out infinite; will-change: transform; }
   .home-today.needs-practice .home-today-icon { animation:home-today-glow 2.8s ease-in-out infinite, homeIconBob 3s ease-in-out infinite, homeIconHeartbeat 1.8s ease-in-out infinite; }
@@ -834,7 +835,7 @@ import { haptic } from '#lib/feedback/haptics.js';
   @keyframes new-badge-pop { 0%{transform:scale(.5);opacity:0} 100%{transform:scale(1);opacity:1} }
   @keyframes new-badge-pulse { 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.08); } }
   @media (prefers-reduced-motion:reduce) { .home-new-badge { animation:none; } }
-  @media (hover:hover) { .home-games .card-play { transition: transform .2s ease, box-shadow .2s ease; } .home-games .card-play:hover { transform: rotate(-1.5deg) translateY(-2px); box-shadow: 4px 6px 0 rgba(0,0,0,.12); } .home-games .card-play:hover .home-icon { rotate:-8deg;animation:home-icon-wiggle .55s ease-in-out; } }
+  @media (hover:hover) { .home-games .card-play { transition: transform .2s ease, box-shadow .2s ease; } .home-games .card-play:hover { transform: rotate(-1.5deg) translateY(-2px); box-shadow: 4px 6px 0 rgba(0,0,0,.12); } .home-games .card-play:hover .home-icon { rotate:-8deg;animation:home-icon-wiggle .55s ease-in-out; } .home-games .card-play:active { transform: translateY(0) scale(0.97); box-shadow: 2px 2px 0 rgba(0,0,0,.12); } }
   @keyframes home-icon-wiggle { 0%,100% { rotate:0deg;scale:1; } 30% { rotate:-12deg;scale:1.12; } 60% { rotate:9deg;scale:1.08; } }
 
   .home-legal { display:flex;flex-wrap:wrap;justify-content:center;gap:.3rem 1rem;padding-top:.3rem; }
