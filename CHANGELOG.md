@@ -11,6 +11,14 @@ names, scopes and summaries are never translated.
 
 ## Unreleased
 
+## v2.20.34 - 2026-12-06
+
+Hover polish.
+
+### Improved
+#### home
+- Playful hover effects on tricky chips and continue details
+
 ## v2.20.33 - 2026-12-06
 
 Bouncier mix counter.
