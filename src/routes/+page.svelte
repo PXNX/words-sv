@@ -767,7 +767,8 @@ import { haptic } from '#lib/feedback/haptics.js';
   .home-surprise-copy { display:grid;gap:.05rem;min-width:0; }
   .home-surprise-copy strong { color:var(--ink);font-size:var(--text-sm);font-weight:800;line-height:1.3; }
   .home-surprise-copy small { color:var(--text-soft);font-size:.8rem;font-weight:700;line-height:1.35; }
-  @media (hover:hover) { .home-surprise:hover { background:color-mix(in oklch,var(--sun) 14%,transparent); } .home-surprise:hover .home-surprise-icon { transform:rotate(-18deg) scale(1.06); } }
+  @media (hover:hover) { .home-surprise:hover { background:color-mix(in oklch,var(--sun) 14%,transparent); } .home-surprise:hover .home-surprise-icon { transform:rotate(-18deg) scale(1.06); animation: homeSurpriseWiggle .5s ease; } }
+  @keyframes homeSurpriseWiggle { 0%,100%{ rotate:-18deg; } 25%{ rotate:-30deg; } 50%{ rotate:-10deg; } 75%{ rotate:-24deg; } }
   .home-surprise:active .home-surprise-icon { transform:rotate(18deg) scale(.96); }
 
   /* Today's mix */
@@ -841,6 +842,7 @@ import { haptic } from '#lib/feedback/haptics.js';
     .home-lilith-hearts span { animation:none;opacity:1; }
     .home-lilith-burst { display:none; }
     .home-games .card-play:hover { transform:none; } .home-games .card-play:hover .home-icon { animation:none;rotate:none; }
+    .home-surprise:hover .home-surprise-icon { animation:none; }
   }
   @media (min-width:640px) {
     .home-view { gap:1.7rem; }
