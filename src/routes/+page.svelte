@@ -694,9 +694,10 @@ import { haptic } from '#lib/feedback/haptics.js';
   .home-today-stats { margin:0; color:var(--text-soft); font-size:var(--text-xs); font-weight:800; }
   .home-milestone, .home-round-milestone { margin:0; display:flex; align-items:center; gap:.5rem; padding:.7rem .9rem; background:linear-gradient(90deg,rgba(251,191,36,.22),rgba(94,196,131,.12)); color:#7a4b00; font-size:var(--text-sm); font-weight:900; border-bottom:1.5px solid rgba(217,119,6,.18); }
   :global(html.dark) .home-milestone, :global(html.dark) .home-round-milestone { color:#fcd34d; background:linear-gradient(90deg,rgba(251,191,36,.12),rgba(94,196,131,.08)); }
-  .home-milestone :global(.home-milestone-icon) { width:1.3rem; height:1.3rem; flex:none; animation:milestone-bounce .7s cubic-bezier(.34,1.56,.64,1) both; }
+  .home-milestone :global(.home-milestone-icon) { width:1.3rem; height:1.3rem; flex:none; animation:milestone-bounce .7s cubic-bezier(.34,1.56,.64,1) both; transition: transform .2s ease; }
   @keyframes milestone-bounce { 0%{transform:scale(.4) rotate(-10deg);opacity:0} 60%{transform:scale(1.15) rotate(6deg)} 100%{transform:scale(1) rotate(0);opacity:1} }
-  @media (prefers-reduced-motion:reduce) { .home-milestone :global(.home-milestone-icon) { animation:none; } .home-mix-step:hover,.home-mix-step:active{ transform:none; } .home-mix-step:hover .home-mix-icon{ transform:none; } }
+  @keyframes homeMilestoneWiggle { 0%,100%{ transform: rotate(0) scale(1); } 25%{ transform: rotate(-8deg) scale(1.1); } 75%{ transform: rotate(8deg) scale(1.1); } }
+  @media (prefers-reduced-motion:reduce) { .home-milestone :global(.home-milestone-icon) { animation:none; } .home-milestone:hover :global(.home-milestone-icon){ animation:none; } .home-mix-step:hover,.home-mix-step:active{ transform:none; } .home-mix-step:hover .home-mix-icon{ transform:none; } }
   .home-goal { padding:.55rem .85rem 0; display:grid; gap:.35rem; }
   .home-goal-row { display:flex; align-items:baseline; justify-content:space-between; gap:.5rem; flex-wrap:wrap; }
   .home-goal-meta { display:inline-flex; align-items:center; gap:.45rem; flex-wrap:wrap; justify-content:flex-end; }
@@ -837,7 +838,7 @@ import { haptic } from '#lib/feedback/haptics.js';
   @keyframes new-badge-pop { 0%{transform:scale(.5);opacity:0} 100%{transform:scale(1);opacity:1} }
   @keyframes new-badge-pulse { 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.08); } }
   @media (prefers-reduced-motion:reduce) { .home-new-badge { animation:none; } }
-  @media (hover:hover) { .home-games .card-play { transition: transform .2s ease, box-shadow .2s ease; } .home-games .card-play:hover { transform: rotate(-1.5deg) translateY(-2px); box-shadow: 4px 6px 0 rgba(0,0,0,.12); } .home-games .card-play:hover .home-icon { rotate:-8deg;animation:home-icon-wiggle .55s ease-in-out; } .home-games .card-play:active { transform: translateY(0) scale(0.97); box-shadow: 2px 2px 0 rgba(0,0,0,.12); } }
+  @media (hover:hover) { .home-games .card-play { transition: transform .2s ease, box-shadow .2s ease; } .home-games .card-play:hover { transform: rotate(-1.5deg) translateY(-2px); box-shadow: 4px 6px 0 rgba(0,0,0,.12); } .home-games .card-play:hover .home-icon { rotate:-8deg;animation:home-icon-wiggle .55s ease-in-out; } .home-games .card-play:active { transform: translateY(0) scale(0.97); box-shadow: 2px 2px 0 rgba(0,0,0,.12); } .home-milestone:hover :global(.home-milestone-icon) { animation: homeMilestoneWiggle .5s ease; } }
   @keyframes home-icon-wiggle { 0%,100% { rotate:0deg;scale:1; } 30% { rotate:-12deg;scale:1.12; } 60% { rotate:9deg;scale:1.08; } }
 
   .home-legal { display:flex;flex-wrap:wrap;justify-content:center;gap:.3rem 1rem;padding-top:.3rem; }
