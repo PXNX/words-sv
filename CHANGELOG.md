@@ -11,6 +11,14 @@ names, scopes and summaries are never translated.
 
 ## Unreleased
 
+## v2.20.27 - 2026-12-06
+
+Today card hover bounce.
+
+### Improved
+#### home
+- Bounce the Start button when hovering the Today card
+
 ## v2.20.26 - 2026-12-06
 
 Streak and goal polish.
