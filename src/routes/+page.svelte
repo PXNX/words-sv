@@ -89,12 +89,21 @@ import { haptic } from '#lib/feedback/haptics.js';
   const todayGoalPct = $derived(Math.min(100, Math.round((todayTime.seconds / DAILY_GOAL_SECONDS) * 100)));
   const todayAccuracy = $derived((todayTime.correct + todayTime.wrong) > 0 ? Math.round((todayTime.correct / (todayTime.correct + todayTime.wrong)) * 100) : null);
   let goalCelebrated = $state(false);
+  let mixCelebrated = $state(false);
   $effect(() => {
     if (todayGoalPct < 100 || typeof localStorage === 'undefined') return;
     const key = `wordcircle-goal-celebrated-${settings.streak.dateKey || new Date().toISOString().slice(0,10)}`;
     if (localStorage.getItem(key)) return;
     localStorage.setItem(key, '1');
     goalCelebrated = true;
+  });
+  $effect(() => {
+    if (typeof localStorage === 'undefined') return;
+    if (mixDone < mix.length) return;
+    const key = `wordcircle-mix-celebrated-${settings.streak.dateKey || new Date().toISOString().slice(0,10)}`;
+    if (localStorage.getItem(key)) return;
+    localStorage.setItem(key, '1');
+    mixCelebrated = true;
   });
 
   const STREAK_MILESTONES = new Set([3, 7, 14, 21, 30, 50, 75, 100]);
@@ -572,6 +581,7 @@ import { haptic } from '#lib/feedback/haptics.js';
     </section>
     <!-- Today's mix: three short steps that reach the ear, the eye and the hand. -->
     <section class="home-mix" aria-labelledby="home-mix-title">
+      <ConfettiBurst active={mixCelebrated} />
       <header><h2 id="home-mix-title">{m.mix_title({}, { locale: settings.interfaceLocale })}</h2><span class="home-mix-count" class:complete={mixDone === mix.length}>{m.mix_progress({ done: num(mixDone), total: num(mix.length) }, { locale: settings.interfaceLocale })}</span></header>
       <ol>
         {#each mix as entry (entry.step)}
@@ -742,7 +752,7 @@ import { haptic } from '#lib/feedback/haptics.js';
   .home-surprise:active .home-surprise-icon { transform:rotate(18deg) scale(.96); }
 
   /* Today's mix */
-  .home-mix { display:grid;gap:.5rem; }
+  .home-mix { display:grid;gap:.5rem; position:relative; }
   .home-mix header { display:flex;align-items:baseline;justify-content:space-between;gap:.6rem; }
   .home-mix h2,.home-group-heading { margin:0;color:var(--clay);font-size:var(--text-xs);font-weight:900;letter-spacing:.12em;text-transform:uppercase; }
   .home-mix-count { color:var(--text-soft);font-size:var(--text-xs);font-weight:900;font-variant-numeric:tabular-nums; }
