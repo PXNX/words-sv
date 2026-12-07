@@ -91,10 +91,10 @@
 
   <section class="panel-play invite-card" style="--i:2" aria-labelledby="invite-how">
     <h2 id="invite-how">{m.invite_how_title({}, locale)}</h2>
-    <ol class="invite-steps">
-      <li><span class="invite-step-icon" aria-hidden="true"><IconShare /></span><span><strong>{m.invite_how_share({}, locale)}</strong><small>{m.invite_how_share_text({}, locale)}</small></span></li>
-      <li><span class="invite-step-icon" aria-hidden="true"><IconGroupAdd /></span><span><strong>{m.invite_how_join({}, locale)}</strong><small>{m.invite_how_join_text({}, locale)}</small></span></li>
-      <li><span class="invite-step-icon" aria-hidden="true"><IconStar /></span><span><strong>{m.invite_how_reward({}, locale)}</strong><small>{m.invite_how_reward_text({ target: num(INVITE_REWARD_TARGET) }, locale)}</small></span></li>
+    <ol class="invite-steps stagger-in">
+      <li style="--i:0"><span class="invite-step-icon" aria-hidden="true"><IconShare /></span><span><strong>{m.invite_how_share({}, locale)}</strong><small>{m.invite_how_share_text({}, locale)}</small></span></li>
+      <li style="--i:1"><span class="invite-step-icon" aria-hidden="true"><IconGroupAdd /></span><span><strong>{m.invite_how_join({}, locale)}</strong><small>{m.invite_how_join_text({}, locale)}</small></span></li>
+      <li style="--i:2"><span class="invite-step-icon" aria-hidden="true"><IconStar /></span><span><strong>{m.invite_how_reward({}, locale)}</strong><small>{m.invite_how_reward_text({ target: num(INVITE_REWARD_TARGET) }, locale)}</small></span></li>
     </ol>
     {#if telegram?.linked}<p class="invite-done"><IconCheck aria-hidden="true" />{m.invite_how_linked({}, locale)}</p>{/if}
   </section>

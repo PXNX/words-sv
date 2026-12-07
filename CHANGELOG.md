@@ -13,6 +13,10 @@ translated.
 ## Unreleased
 
 ### Improved
+#### profile
+- The invite steps settle in one after another
+
+### Improved
 #### mock
 - The Full/Quick choice is remembered for the next visit
 
