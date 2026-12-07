@@ -13,6 +13,10 @@ translated.
 ## Unreleased
 
 ### Improved
+#### script
+- Learn the script from the keyboard on a desktop: Enter starts the quiz, 1–4 answer
+
+### Improved
 #### placement
 
 - Answer the placement exam from the keyboard on a desktop (1–5 to choose, Enter to move on)

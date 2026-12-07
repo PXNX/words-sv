@@ -11,6 +11,7 @@
   import { shuffled } from '#lib/grammar/learning.js';
   import { scriptFor, type ScriptLetter } from '#lib/script/script.js';
   import type { Language } from '#lib/data/vocabulary.js';
+  import { isTypingTarget, quizKeyAction } from '#lib/learn/keyboard.js';
 
   let { language }: { language: Language } = $props();
 
@@ -58,6 +59,21 @@
     stage = 'quiz';
   }
 
+  // On a desktop: Enter starts the quiz (and the next one from the result), 1-4 answer.
+  function handleKeydown(event: KeyboardEvent) {
+    if (event.metaKey || event.ctrlKey || event.altKey || isTypingTarget(event.target)) return;
+    if (stage !== 'quiz') {
+      // Enter on a focused card or button belongs to that control.
+      const onControl = event.target instanceof Element && event.target.closest('button');
+      if (event.key === 'Enter' && !onControl) { event.preventDefault(); startQuiz(); }
+      return;
+    }
+    const action = quizKeyAction(event.key, { choices: questions[index]?.options.length ?? 0, answer: picked === null ? null : picked === questions[index]?.answer ? 'correct' : 'wrong' });
+    if (action?.type !== 'choose') return;
+    const option = questions[index]?.options[action.index];
+    if (option) { event.preventDefault(); choose(option); }
+  }
+
   function choose(option: string) {
     const question = questions[index]!;
     if (picked !== null) return;
@@ -80,6 +96,8 @@
     }, 650);
   }
 </script>
+
+<svelte:window onkeydown={handleKeydown} />
 
 <main class="script" dir={info?.direction ?? 'auto'} lang={language}>
   {#if !info}
@@ -131,6 +149,7 @@
             >{option}</button>
           {/each}
         </div>
+        <p class="script-keys" aria-hidden="true">{m.quiz_keys({ count: questions[index]!.options.length }, locale)}</p>
       </div>
     {/key}
   {:else}
@@ -148,6 +167,8 @@
 <style>
   .script { flex:1;min-height:0;overflow-y:auto;width:100%;max-width:40rem;margin-inline:auto;padding:clamp(3.2rem,10vw,3.8rem) clamp(1rem,5vw,2rem) 2rem;display:grid;align-content:start;gap:.9rem;font-family:'DM Sans',sans-serif; }
   .script-empty { margin:0;font-size:.95rem;font-weight:700;opacity:.7; }
+  .script-keys { margin:.15rem 0 0;text-align:center;color:#7b8494;font-size:.75rem;font-weight:800;letter-spacing:.04em; }
+  @media (pointer: coarse) { .script-keys { display:none; } }
   .script-header { display:flex;align-items:end;justify-content:space-between;gap:.8rem; }
   .script-kicker { margin:0;color:#a45e38;font-size:.8125rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase; }
   :global(html.dark) .script-kicker { color:#e6a527; }
