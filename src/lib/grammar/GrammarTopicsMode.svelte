@@ -132,7 +132,7 @@
       <p class="topics-lead">{m.grammar_topics_lead({}, { locale })}</p>
     </div>
 
-    <div class="topics-grid">
+    <div class="topics-grid stagger-in">
       {#each topics as topic, i (topic.id)}
         <button class="topic-card panel-play pop-in" style="animation-delay: {i * 40}ms" onclick={() => openTopic(topic)}>
           <span class="topic-level">{topic.level}</span>

@@ -13,6 +13,10 @@ translated.
 ## Unreleased
 
 ### Improved
+#### grammar
+- The topic cards settle in one after another
+
+### Improved
 #### profile
 - With no level yet, the profile offers the placement test instead of only saying so
 
