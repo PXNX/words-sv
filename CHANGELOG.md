@@ -12,6 +12,20 @@ translated.
 
 ## Unreleased
 
+### New
+#### conversation
+- Audio to audio: the partner's replies are spoken, the mic stays open, and speaking interrupts the reply like on a phone call; the audio mode is remembered
+#### profile
+- A dedicated profile page: your character with its look editor, your streak, friends and inviting, the Pro gift, and a way to your progress
+#### settings
+- The legal links (imprint, privacy, terms, credits) moved into Settings → About
+
+### Improved
+#### changelog
+- The version history is kept by day, and a folded entry still shows its date and summary
+#### rtl
+- Right-to-left fixes for alignment and spacing in grammar topics, the listening lab and shadowing
+
 ## 2026-12-06
 
 Polish for home and streak.
