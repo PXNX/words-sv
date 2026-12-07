@@ -379,8 +379,16 @@ html.dark { --play-line: #0b1626; }
 
   @keyframes play-pop { 0% { scale: .6; opacity: 0; } 65% { scale: 1.06; opacity: 1; } 100% { scale: 1; } }
   .pop-in { animation: play-pop .38s var(--play-ease) both; }
-  /* A list of cards settling in one after another: set --i on each child for its place. */
+  /* A list of cards settling in one after another. --i can be set inline, or comes from the
+     child's place (the nth-child rules below), so a container only needs the class. */
   @keyframes card-settle { from { opacity: 0; translate: 0 .7rem; scale: .97; } }
+  .stagger-in > :nth-child(2) { --i: 1; }
+  .stagger-in > :nth-child(3) { --i: 2; }
+  .stagger-in > :nth-child(4) { --i: 3; }
+  .stagger-in > :nth-child(5) { --i: 4; }
+  .stagger-in > :nth-child(6) { --i: 5; }
+  .stagger-in > :nth-child(7) { --i: 6; }
+  .stagger-in > :nth-child(8) { --i: 7; }
   .stagger-in > * { animation: card-settle .45s var(--ease-spring) both; animation-delay: calc(var(--i, 0) * 55ms); }
 
   @media (prefers-reduced-motion: reduce) {

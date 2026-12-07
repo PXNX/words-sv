@@ -13,6 +13,10 @@ translated.
 ## Unreleased
 
 ### Improved
+#### settings
+- The sections rise in one after another
+
+### Improved
 #### repeat
 - A due word opens in the dictionary with one tap, with its article and meaning
 

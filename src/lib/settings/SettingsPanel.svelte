@@ -296,7 +296,7 @@
     <strong>WordCircle</strong>
   </header>
 
-  <div class="settings-columns">
+  <div class="settings-columns stagger-in">
     <!-- The learner and their account first: who they are and whether their progress is saved -->
     <section class="settings-me-card panel-play" aria-label={labels.profileTitle}>
       <a class="settings-me" href="/profile?look=1">
