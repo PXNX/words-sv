@@ -1451,5 +1451,8 @@
   "invite_public_link": "View your shared profile",
   "invite_reward_earned": "Reward reached – your character gets the exclusive top!",
   "reading_all_solved": "All questions solved",
-  "conversation_choose_partner": "Who do you want to talk to?"
+  "conversation_choose_partner": "Who do you want to talk to?",
+  "mock_band_ready": "Ready for the exam!",
+  "mock_band_close": "Almost ready – a bit more practice",
+  "mock_band_practice": "More practice will help"
 }

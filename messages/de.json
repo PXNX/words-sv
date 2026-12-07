@@ -1451,5 +1451,8 @@
   "invite_public_link": "Dein geteiltes Profil ansehen",
   "invite_reward_earned": "Belohnung erreicht – deine Figur bekommt das exklusive Oberteil!",
   "reading_all_solved": "Alle Fragen gelöst",
-  "conversation_choose_partner": "Mit wem möchtest du sprechen?"
+  "conversation_choose_partner": "Mit wem möchtest du sprechen?",
+  "mock_band_ready": "Bereit für die Prüfung!",
+  "mock_band_close": "Fast bereit – noch etwas üben",
+  "mock_band_practice": "Weiter üben lohnt sich"
 }

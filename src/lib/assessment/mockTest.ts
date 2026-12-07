@@ -336,3 +336,12 @@ export function mockTrend(results: readonly MockResult[], lang: string): number 
   if (!newest || !previous) return null;
   return Math.round((newest.total - previous.total) * 100);
 }
+
+export type MockBand = 'ready' | 'close' | 'practice';
+
+/** How the result reads: clearly ready, around the pass mark, or worth more practice. */
+export function mockBand(total: number): MockBand {
+  if (total >= 0.8) return 'ready';
+  if (total >= MOCK_PASS) return 'close';
+  return 'practice';
+}

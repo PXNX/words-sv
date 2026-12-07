@@ -13,6 +13,10 @@ translated.
 ## Unreleased
 
 ### Improved
+#### mock
+- The result tells you how ready you are: ready, almost, or worth more practice
+
+### Improved
 #### conversation
 - Pick who you talk to from the cast instead of only drawing a random partner
 

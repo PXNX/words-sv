@@ -30,7 +30,7 @@
   import type { ReadingBlock } from '#lib/story/readingTexts.js';
   import { supportsExam, type ExamAnswer, type ExamEntry, type ExamItem } from './examItems.js';
   import { PLACEMENT_LEVELS, seededRandom } from './placement.js';
-  import { appendMockResult, bestMockResult, buildMockTest, eliminateWrongOption, formatClock, mockMistakes, mockSections, mockTrend, recentMockResults, sectionGuide, sectionSeconds, weakMockSections, writingStarter, type MockMistake, type MockText, MOCK_PASS, MOCK_RESULTS_KEY, MOCK_SECTION_MIN, parseMockResults, scoreMockTest, type MockResult, type MockSection, type MockTest } from './mockTest.js';
+  import { appendMockResult, bestMockResult, buildMockTest, eliminateWrongOption, formatClock, mockBand, mockMistakes, mockSections, mockTrend, recentMockResults, sectionGuide, sectionSeconds, weakMockSections, writingStarter, type MockMistake, type MockText, MOCK_PASS, MOCK_RESULTS_KEY, MOCK_SECTION_MIN, parseMockResults, scoreMockTest, type MockResult, type MockSection, type MockTest } from './mockTest.js';
   import { weakSpotWeights } from '#lib/story/weakSpots.js';
   import { readMissedWords } from '#lib/story/missedWords.js';
   import { ledgerEntriesFor, readReviewLedger } from '#lib/review/ledger.js';
@@ -490,11 +490,13 @@
       <button type="button" class="mock-skip" onclick={skipSpeaking}>{m.mock_speaking_skip({}, locale)}</button>
     </div>
   {:else if phase === 'result' && result}
+    {@const band = mockBand(result.total)}
     <div class="mock-panel" in:scale={{ start: 0.88, duration: ms(380), easing: backOut }}>
       <span class="mock-lilith" aria-hidden="true"><StoryCharacter id="lilith" mood={result.passed ? 'happy' : 'curious'} /></span>
       <ConfettiBurst active={result.passed} />
       <p class="mock-badge" class:passed={result.passed}>{percent(result.total)}</p>
       <h1>{result.passed ? m.mock_passed({ level: level.toUpperCase() }, locale) : m.mock_not_passed({ level: level.toUpperCase() }, locale)}</h1>
+      <p class="mock-band {band}">{band === 'ready' ? m.mock_band_ready({}, locale) : band === 'close' ? m.mock_band_close({}, locale) : m.mock_band_practice({}, locale)}</p>
       <ol class="mock-scores">
         {#each sections as key (key)}
           {@const value = result.sections[key] ?? 0}
@@ -641,6 +643,13 @@
   .mock-words { margin:0;justify-self:end;color:#7b8494;font-size:.875rem;font-weight:800; }
   .mock-badge { justify-self:center;margin:0;padding:.4rem 1rem;border-radius:1rem;background:#c9604e;color:#fffdf7 !important;font-size:1.5rem !important;font-weight:900 !important; }
   .mock-badge.passed { background:#34824d; }
+  .mock-band { margin:0;padding:.2rem .65rem;border-radius:999px;font-size:.84rem;font-weight:900; }
+  .mock-band.ready { background:rgba(52,130,77,.16);color:#2f7a4b; }
+  .mock-band.close { background:rgba(230,165,39,.2);color:#8a5a00; }
+  .mock-band.practice { background:rgba(23,42,69,.08);color:#4a5568; }
+  :global(html.dark) .mock-band.ready { background:rgba(126,217,163,.18);color:#9edbb6; }
+  :global(html.dark) .mock-band.close { background:rgba(230,165,39,.2);color:#f0c06a; }
+  :global(html.dark) .mock-band.practice { background:rgba(255,253,247,.1);color:rgba(255,253,247,.75); }
   .mock-scores { display:grid;gap:.4rem;margin:0;padding:0;list-style:none;text-align:start; }
   .mock-scores li { display:grid;grid-template-columns:6.5rem 1fr 3.2rem;align-items:center;gap:.5rem;font-size:.9rem;font-weight:900;color:#243449; }
   .mock-scores b { text-align:end; }
