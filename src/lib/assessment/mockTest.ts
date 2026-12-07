@@ -17,6 +17,10 @@ export const MOCK_QUICK_SIZES = { reading: 5, text: 3, listening: 3, language: 3
 export type MockLength = 'full' | 'quick';
 export type MockSizes = { reading: number; text: number; listening: number; language: number };
 export const MOCK_LENGTH_SIZES: Record<MockLength, MockSizes> = { full: MOCK_SIZES, quick: MOCK_QUICK_SIZES };
+/** A stored length setting: anything that is not "quick" means the full test. */
+export function parseMockLength(value: unknown): MockLength {
+	return value === 'quick' ? 'quick' : 'full';
+}
 export const MOCK_PASS = 0.6;
 /** A section under this share fails the test even when the average passes, as in the real exams. */
 export const MOCK_SECTION_MIN = 0.35;

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { appendMockResult, bestMockResult, buildMockTest, comprehensionTexts, eliminateWrongOption, formatClock, mockBand, mockMistakes, mockTrend, recentMockResults, mockSections, MOCK_LENGTH_SIZES, MOCK_QUICK_SIZES, MOCK_SIZES, MOCK_SPEAKING_SECONDS, MOCK_WRITING_SECONDS, parseMockResults, scoreMockTest, sectionGuide, sectionSeconds, weakMockSections, writingStarter } from '../src/lib/assessment/mockTest';
+import { appendMockResult, bestMockResult, buildMockTest, comprehensionTexts, eliminateWrongOption, formatClock, mockBand, mockMistakes, mockTrend, recentMockResults, mockSections, MOCK_LENGTH_SIZES, MOCK_QUICK_SIZES, MOCK_SIZES, MOCK_SPEAKING_SECONDS, parseMockLength, MOCK_WRITING_SECONDS, parseMockResults, scoreMockTest, sectionGuide, sectionSeconds, weakMockSections, writingStarter } from '../src/lib/assessment/mockTest';
 import { seededRandom } from '../src/lib/assessment/placement';
 import a1 from '../src/lib/data/de.a1.json';
 import b1 from '../src/lib/data/de.b1.json';
@@ -169,5 +169,14 @@ describe('exam length', () => {
     const full = buildMockTest('de', 'a1', entries as Entries, seededRandom(7));
     expect(full.items.reading).toHaveLength(MOCK_SIZES.reading);
     expect(MOCK_LENGTH_SIZES.full).toBe(MOCK_SIZES);
+  });
+});
+
+describe('the length setting', () => {
+  it('reads only a known length, the full test otherwise', () => {
+    expect(parseMockLength('quick')).toBe('quick');
+    expect(parseMockLength('full')).toBe('full');
+    expect(parseMockLength('huge')).toBe('full');
+    expect(parseMockLength(null)).toBe('full');
   });
 });

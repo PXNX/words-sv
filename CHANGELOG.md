@@ -13,6 +13,10 @@ translated.
 ## Unreleased
 
 ### Improved
+#### mock
+- The Full/Quick choice is remembered for the next visit
+
+### Improved
 #### grammar
 - The topic cards settle in one after another
 

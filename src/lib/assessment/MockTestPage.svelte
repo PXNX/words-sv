@@ -30,7 +30,7 @@
   import type { ReadingBlock } from '#lib/story/readingTexts.js';
   import { supportsExam, type ExamAnswer, type ExamEntry, type ExamItem } from './examItems.js';
   import { PLACEMENT_LEVELS, seededRandom } from './placement.js';
-  import { appendMockResult, bestMockResult, buildMockTest, eliminateWrongOption, formatClock, mockBand, mockMistakes, mockSections, mockTrend, recentMockResults, sectionGuide, sectionSeconds, weakMockSections, writingStarter, type MockMistake, type MockText, MOCK_PASS, MOCK_RESULTS_KEY, MOCK_SECTION_MIN, parseMockResults, scoreMockTest, type MockResult, type MockSection, type MockTest, MOCK_LENGTH_SIZES, type MockLength } from './mockTest.js';
+  import { appendMockResult, bestMockResult, buildMockTest, eliminateWrongOption, formatClock, mockBand, mockMistakes, mockSections, mockTrend, recentMockResults, sectionGuide, sectionSeconds, weakMockSections, writingStarter, type MockMistake, type MockText, MOCK_PASS, MOCK_RESULTS_KEY, MOCK_SECTION_MIN, parseMockResults, scoreMockTest, type MockResult, type MockSection, type MockTest, MOCK_LENGTH_SIZES, parseMockLength, type MockLength } from './mockTest.js';
   import { weakSpotWeights } from '#lib/story/weakSpots.js';
   import { readMissedWords } from '#lib/story/missedWords.js';
   import { ledgerEntriesFor, readReviewLedger } from '#lib/review/ledger.js';
@@ -53,8 +53,14 @@
   let level = $state<Level>(settings.vocabularyLevel);
   let test = $state<MockTest<ReadingBlock> | null>(null);
   let starting = $state(false);
-  // A full sitting or the short daily version of the same test.
-  let length = $state<MockLength>('full');
+  // A full sitting or the short daily version of the same test; the choice is kept.
+  const LENGTH_KEY = 'wordcircle-mock-length';
+  const readLength = (): MockLength => { try { return parseMockLength(localStorage.getItem(LENGTH_KEY)); } catch { return 'full'; } };
+  let length = $state<MockLength>(readLength());
+  function chooseLength(next: MockLength) {
+    length = next;
+    try { localStorage.setItem(LENGTH_KEY, next); } catch { /* it lasts for this visit */ }
+  }
   let sections = $state<MockSection[]>([]);
   let sectionIndex = $state(0);
   let itemIndex = $state(0);
@@ -407,8 +413,8 @@
         {/each}
       </div>
       <div class="mock-levels mock-lengths" role="radiogroup" aria-label={m.mock_length({}, locale)}>
-        <button type="button" role="radio" aria-checked={length === 'full'} class:active={length === 'full'} onclick={() => (length = 'full')}>{m.mock_length_full({}, locale)}</button>
-        <button type="button" role="radio" aria-checked={length === 'quick'} class:active={length === 'quick'} onclick={() => (length = 'quick')}>{m.mock_length_quick({}, locale)}</button>
+        <button type="button" role="radio" aria-checked={length === 'full'} class:active={length === 'full'} onclick={() => chooseLength('full')}>{m.mock_length_full({}, locale)}</button>
+        <button type="button" role="radio" aria-checked={length === 'quick'} class:active={length === 'quick'} onclick={() => chooseLength('quick')}>{m.mock_length_quick({}, locale)}</button>
       </div>
       <p class="mock-best">{best ? m.mock_best({ percent: percent(best.total) }, locale) : ' '}</p>
       {#if recent.length > 1}
