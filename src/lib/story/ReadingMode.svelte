@@ -108,6 +108,19 @@ import { page } from '$app/state';
   let closeButton = $state<HTMLButtonElement | null>(null);
   let wordTrigger: HTMLButtonElement | null = null;
   let speaking = $state(false);
+  // Questions and options come in a fresh order each visit (kept while the page is open), so a
+  // second read of the same text is not just memory. Progress stays keyed by the original index.
+  const sessionSeed = Math.floor(Math.random() * 2 ** 31);
+  function shuffled<T>(items: readonly T[], salt: number): T[] {
+    const order = [...items];
+    let seed = (sessionSeed + salt) >>> 0;
+    const random = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 2 ** 32; };
+    for (let index = order.length - 1; index > 0; index -= 1) {
+      const swap = Math.floor(random() * (index + 1));
+      [order[index], order[swap]] = [order[swap]!, order[index]!];
+    }
+    return order;
+  }
   let speechSupported = $state(false);
   let voices = $state<SpeechSynthesisVoice[]>([]);
 
@@ -417,7 +430,7 @@ import { page } from '$app/state';
       <section class="reading-questions" aria-label={labels.questions}>
         <h2>{labels.questions}</h2>
         <ol>
-          {#each current.questions as question, index (index)}
+          {#each shuffled(current.questions.map((question, index) => ({ question, index })), 0) as { question, index } (index)}
             <li class:solved={currentSolved[index]}>
               <span class="reading-question-badge" aria-hidden="true">{#if currentSolved[index]}<IconCheck />{:else}<IconQuestion />{/if}</span>
               <div>
@@ -425,7 +438,7 @@ import { page } from '$app/state';
                 <!-- The options stay in place after the answer: the right one turns green with a check,
                      a wrong pick red with a cross, so nothing below jumps. -->
                 <div class="reading-options">
-                  {#each question.options as option (option)}
+                  {#each shuffled(question.options, index + 1) as option (option)}
                     {@const missed = currentWrong[index]?.includes(option)}
                     {@const right = Boolean(currentSolved[index]) && isCorrectAnswer(question, option)}
                     <button type="button" class="btn-play btn-play-choice" class:missed class:right disabled={missed || Boolean(currentSolved[index])} onclick={() => choose(option, index)}><span>{option}</span><span class="reading-mark">{#if right}<IconCheck aria-hidden="true" />{:else if missed}<IconClose aria-hidden="true" />{/if}</span></button>
