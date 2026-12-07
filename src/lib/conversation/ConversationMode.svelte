@@ -460,6 +460,20 @@
     partner = partnerFor(id, storiesFor(lang, level, settings.includeLowerVocabulary), lang, settings.firstName) ?? partner;
   }
 
+  // On a desktop: Enter starts the conversation from the setup, Escape stops the voice or the mic.
+  function handleKeydown(event: KeyboardEvent) {
+    if (event.metaKey || event.ctrlKey || event.altKey) return;
+    const target = event.target instanceof Element ? event.target : null;
+    if (target?.closest('input, textarea, select, [contenteditable="true"], dialog')) return;
+    if (event.key === 'Escape') {
+      if (phase === 'speaking') { event.preventDefault(); stopAudio(); phase = 'waiting'; }
+      else if (phase === 'listening') { event.preventDefault(); stopListening(); }
+      return;
+    }
+    if (event.key !== 'Enter' || target?.closest('button, a')) return;
+    if (phase === 'setup') { event.preventDefault(); void startRound(); }
+  }
+
   async function startRound() {
     roundToken += 1;
     stopListening();
@@ -558,6 +572,8 @@
   // The voice model is prepared when the partner first speaks (speak() below), not on opening
   // the page: merely looking at the setup screen must not download or allocate a voice.
 </script>
+
+<svelte:window onkeydown={handleKeydown} />
 
 <section class="talk" aria-label={labels.title}>
   {#if phase === 'setup'}

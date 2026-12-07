@@ -12,6 +12,10 @@ translated.
 
 ## Unreleased
 
+### Improved
+#### conversation
+- Keyboard on a desktop: Enter starts the conversation, Escape stops the partner's voice or the microphone
+
 ## 2026-12-07
 
 A profile page, timed mock exams and audio-to-audio conversations
