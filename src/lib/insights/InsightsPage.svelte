@@ -174,10 +174,15 @@
   <section class="panel-play" aria-labelledby="insights-flags">
     <h2 id="insights-flags">{m.insights_flags({}, locale)}</h2>
     {#if flags.length}
-      <ul class="insights-flags">
+      <ul class="insights-flags stagger-in">
         {#each flags as flag (flag.item)}
+          {@const flagged = flag.kind === 'word' && flag.item.includes(':') ? flag.item.slice(flag.item.indexOf(':') + 1) : null}
           <li>
-            <div><strong lang={flag.language}>{flag.text || flag.item}</strong>{#if flag.note}<span>{flag.note}</span>{/if}</div>
+            <div>
+              {#if flagged}<a class="insights-flag-word" href={`/dictionary?word=${encodeURIComponent(flagged)}`}><strong lang={flag.language}>{flag.text || flag.item}</strong></a>
+              {:else}<strong lang={flag.language}>{flag.text || flag.item}</strong>{/if}
+              {#if flag.note}<span>{flag.note}</span>{/if}
+            </div>
             <button type="button" class="btn-play btn-play-round btn-play-sm btn-play-soft" onclick={() => dropFlag(flag.item)} aria-label={m.flag_remove({}, locale)}><IconClose aria-hidden="true" /></button>
           </li>
         {/each}
@@ -226,6 +231,8 @@
   .insights-flags li { display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.5rem .6rem;border:2px solid var(--line-soft);border-radius:12px; }
   .insights-flags div { display:grid;gap:.1rem;min-width:0; }
   .insights-flags strong { font-size:var(--text-sm);overflow-wrap:anywhere; }
+  .insights-flag-word { color:inherit;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px; }
+  .insights-flag-word:hover strong { color:var(--color-accent); }
   .insights-flags span { color:var(--text-soft);font-size:var(--text-xs);font-weight:600;overflow-wrap:anywhere; }
   .insights section > .btn-play { justify-self:start; }
   .insights-admin-link { text-align:center; margin: .25rem 0 0; }

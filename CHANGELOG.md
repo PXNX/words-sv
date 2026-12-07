@@ -13,6 +13,10 @@ translated.
 ## Unreleased
 
 ### Improved
+#### insights
+- A flagged word opens in the dictionary, and the flags cascade in
+
+### Improved
 #### conversation
 - Keyboard on a desktop: Enter starts the conversation, Escape stops the partner's voice or the microphone
 
