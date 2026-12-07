@@ -12,6 +12,10 @@ translated.
 
 ## Unreleased
 
+### New
+#### dictionary
+- Browse the dictionary by level when you are not searching, with a word list and "load more"
+
 ### Improved
 #### app
 - The voice engine registry loads only when a voice is really used, cutting about 11 KB from the first visit

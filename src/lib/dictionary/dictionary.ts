@@ -117,3 +117,13 @@ export function randomEntry(entries: readonly DictionaryEntry[], random: () => n
   if (!entries.length) return null;
   return entries[Math.min(entries.length - 1, Math.floor(random() * entries.length))] ?? null;
 }
+
+/**
+ * The dictionary of one level for browsing, alphabetically and capped, so a level can be read
+ * like a word list instead of only searched. `total` says how many the level really has.
+ */
+export function byLevel(entries: readonly DictionaryEntry[], level: string, limit = 60): { list: DictionaryEntry[]; total: number } {
+  const ofLevel = entries.filter((entry) => entry.level === level);
+  const sorted = [...ofLevel].sort((left, right) => left.word.localeCompare(right.word));
+  return { list: sorted.slice(0, Math.max(0, limit)), total: ofLevel.length };
+}

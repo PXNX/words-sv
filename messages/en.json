@@ -1507,5 +1507,8 @@
   "backup_confirm": "Your current data will be replaced. Continue?",
   "backup_invalid": "That is not a WordCircle backup.",
   "settings_tutorials_again": "Show the tutorials again",
-  "settings_tutorials_reset": "Done – they will show on your next visit"
+  "settings_tutorials_reset": "Done – they will show on your next visit",
+  "dictionary_browse": "Browse",
+  "dictionary_browse_note": "{shown} of {total} words",
+  "dictionary_more_words": "Load more ({count})"
 }

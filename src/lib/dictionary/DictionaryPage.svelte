@@ -13,7 +13,7 @@
   import { settings } from '#lib/state/settings.svelte.js';
   import { num } from '#lib/format/num.svelte.js';
   import { haptic } from '#lib/feedback/haptics.js';
-  import { loadLevel, vocabularyLevels, type Language } from '#lib/data/vocabulary.js';
+  import { loadLevel, vocabularyLevels, type Language, type VocabularyLevel } from '#lib/data/vocabulary.js';
   import { transliterate } from '#lib/script/script.js';
   import { lookupReadingWord, type ReadingWordInfo } from '#lib/story/readingWords.js';
   import { markWordForRepeat } from '#lib/vocab/spacedRepetition.js';
@@ -22,7 +22,7 @@
   import { playWordClip } from '#lib/audio/wordBank.svelte.js';
   import { naturalSupported } from '#lib/story/naturalVoices.svelte.js';
   import BottomSheet from '#lib/app/BottomSheet.svelte';
-  import { buildIndex, nextHitIndex, randomEntry, search, splitCompound, type DictionaryEntry, type DictionaryIndex } from './dictionary.js';
+  import { buildIndex, byLevel, nextHitIndex, randomEntry, search, splitCompound, type DictionaryEntry, type DictionaryIndex } from './dictionary.js';
   import WordOfDay from './WordOfDay.svelte';
   import IconSearch from '~icons/material-symbols/search-rounded';
   import IconVolume from '~icons/material-symbols/volume-up-rounded';
@@ -44,6 +44,9 @@
   let speaking = $state(false);
   // The result the keyboard is on (Arrow keys), -1 while none is.
   let active = $state(-1);
+  // Browsing a level when there is no query: which level, and how many words are shown.
+  let browseLevel = $state<VocabularyLevel | null>(null);
+  let browseShown = $state(60);
 
   async function load(language: Language) {
     index = null;
@@ -172,11 +175,36 @@
       {:else if index}
         <p class="dictionary-empty">{m.dictionary_none({}, locale)}</p>
       {/if}
-    {:else if recentEntries.length}
-      <h2>{m.dictionary_recent({}, locale)}</h2>
-      <div class="dictionary-recent">
-        {#each recentEntries as entry (entry.word)}<button type="button" onclick={() => show(entry)} lang={settings.lang}>{entry.spelling}</button>{/each}
+    {:else}
+      {#if recentEntries.length}
+        <h2>{m.dictionary_recent({}, locale)}</h2>
+        <div class="dictionary-recent">
+          {#each recentEntries as entry (entry.word)}<button type="button" onclick={() => show(entry)} lang={settings.lang}>{entry.spelling}</button>{/each}
+        </div>
+      {/if}
+      <!-- Without a query the whole dictionary can be browsed, one level at a time. -->
+      <h2>{m.dictionary_browse({}, locale)}</h2>
+      <div class="dictionary-levels" role="group" aria-label={m.dictionary_browse({}, locale)}>
+        {#each vocabularyLevels as entry (entry)}
+          <button type="button" class="dictionary-level-chip" class:active={browseLevel === entry} aria-pressed={browseLevel === entry} onclick={() => { browseLevel = browseLevel === entry ? null : entry; browseShown = 60; }}>{entry.toUpperCase()}</button>
+        {/each}
       </div>
+      {#if browseLevel && index}
+        {@const browsing = byLevel(index.entries, browseLevel, browseShown)}
+        <p class="dictionary-browse-note">{m.dictionary_browse_note({ shown: num(browsing.list.length), total: num(browsing.total) }, locale)}</p>
+        <ul>
+          {#each browsing.list as entry (entry.word)}
+            <li><button type="button" class="dictionary-hit" onclick={() => show(entry)}>
+              <span class="dictionary-word" lang={settings.lang}>{headword(entry)}</span>
+              <span class="dictionary-level">{entry.level.toUpperCase()}</span>
+              <small lang={settings.lang}>{entry.definition}</small>
+            </button></li>
+          {/each}
+        </ul>
+        {#if browsing.list.length < browsing.total}
+          <button type="button" class="btn-play btn-play-soft btn-play-sm dictionary-more" onclick={() => (browseShown += 60)}>{m.dictionary_more_words({ count: num(Math.min(60, browsing.total - browsing.list.length)) }, locale)}</button>
+        {/if}
+      {/if}
     {/if}
   </section>
 </main>
@@ -231,6 +259,14 @@
   .dictionary-dice :global(svg) { width:1.15rem;height:1.15rem; }
   @media (prefers-reduced-motion: reduce) { .dictionary-dice { transition:none; } .dictionary-dice:hover, .dictionary-dice:active { rotate:none; } }
   .dictionary-results { min-height:16rem; }
+  .dictionary-levels { display:flex;flex-wrap:wrap;gap:.35rem;margin:.35rem 0 .2rem; }
+  .dictionary-level-chip { padding:.25rem .6rem;border:1.5px solid color-mix(in oklch,currentColor 22%,transparent);border-radius:999px;background:transparent;color:inherit;font:inherit;font-size:.84rem;font-weight:900;cursor:pointer;transition:background-color .2s ease,color .2s ease,transform .2s var(--ease-spring); }
+  .dictionary-level-chip:hover { transform: translateY(-1px); }
+  .dictionary-level-chip.active { background:var(--ink);border-color:var(--ink);color:var(--paper); }
+  .dictionary-browse-note { margin:.2rem 0 .35rem;color:var(--text-soft);font-size:.8125rem;font-weight:800; }
+  .dictionary-more { justify-self:center;margin-top:.5rem; }
+  @media (prefers-reduced-motion: reduce) { .dictionary-level-chip { transition:none; } .dictionary-level-chip:hover { transform:none; } }
+  :global(html.dark) .dictionary-level-chip.active { background:var(--sun);border-color:var(--sun);color:var(--ink); }
   .dictionary-results ul { display:grid;gap:.35rem;margin:0;padding:0;list-style:none; }
   .dictionary-hit { display:grid;grid-template-columns:1fr auto;gap:.15rem .6rem;width:100%;padding:.55rem .7rem;border:0;border-radius:.8rem;background:color-mix(in srgb,currentColor 5%,transparent);color:inherit;font:inherit;text-align:start;cursor:pointer;transition:background-color .15s,translate .15s; }
   .dictionary-hit.active { background:color-mix(in srgb,currentColor 12%,transparent); outline:2px solid var(--sun); outline-offset:-2px; }
