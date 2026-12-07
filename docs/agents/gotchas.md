@@ -43,8 +43,9 @@ Things that cost time before. Check the list when a failure looks unrelated to y
 
 ## The browser preview
 
-- `/conversation` can take the whole preview tab down (the target closes, even in a production
-  build): its module graph plus the model runtime is the heaviest page in the app and a
+- `/conversation` can take the whole preview tab down (the target closes - reproduced in dev,
+  in a production build, in the default and an incognito profile, while every other route stays
+  up): its module graph plus the model runtime is the heaviest page in the app and a
   memory-limited headless browser may not survive it. That is an environment limit, not proof of
   a render error - verify conversation changes with `bun run check`, the unit tests and a real
   browser instead of concluding the page is broken.
