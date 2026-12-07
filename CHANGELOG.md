@@ -12,6 +12,10 @@ translated.
 
 ## Unreleased
 
+### New
+#### settings
+- "Show the tutorials again" reopens the guided first round of every game on your next visit
+
 ### Fixed
 #### settings
 - The sections rise in their real order again (the backup card no longer waits longer than the ones after it)

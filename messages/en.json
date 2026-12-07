@@ -1505,5 +1505,7 @@
   "backup_export": "Download backup",
   "backup_import": "Load backup",
   "backup_confirm": "Your current data will be replaced. Continue?",
-  "backup_invalid": "That is not a WordCircle backup."
+  "backup_invalid": "That is not a WordCircle backup.",
+  "settings_tutorials_again": "Show the tutorials again",
+  "settings_tutorials_reset": "Done – they will show on your next visit"
 }

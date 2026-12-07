@@ -27,3 +27,14 @@ export function markTutorialSeen(game: TutorialGame) {
 export function hasPracticeRound(language: string): language is 'de' | 'en' {
   return language === 'de' || language === 'en';
 }
+
+/** Forgets every seen tutorial, so each game opens its guided round again on the next visit. */
+export function resetTutorials(storage: Pick<Storage, 'removeItem'> = localStorage): void {
+  for (const key of Object.values(KEYS)) {
+    try {
+      storage.removeItem(key);
+    } catch {
+      // Blocked storage: the tutorials stay as they are.
+    }
+  }
+}

@@ -1505,5 +1505,7 @@
   "backup_export": "Sicherung herunterladen",
   "backup_import": "Sicherung laden",
   "backup_confirm": "Deine jetzigen Daten werden ersetzt. Fortfahren?",
-  "backup_invalid": "Das ist keine WordCircle-Sicherung."
+  "backup_invalid": "Das ist keine WordCircle-Sicherung.",
+  "settings_tutorials_again": "Tutorials erneut anzeigen",
+  "settings_tutorials_reset": "Erledigt – sie erscheinen beim nächsten Start"
 }
