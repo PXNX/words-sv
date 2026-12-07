@@ -21,6 +21,8 @@
   const pro = PRODUCTS.find((product) => product.kind === 'pro')!;
   const active = $derived(proActive());
   const linked = $derived(cloudSync.linked === true || storeState.linked === true);
+  // The page may show one sign-in prompt for all cards instead of one per card.
+  let { showSignIn = true }: { showSignIn?: boolean } = $props();
   let notice = $state('');
 
   async function purchase() {
@@ -41,7 +43,7 @@
   {#if !active}
     {#if linked}
       <button type="button" class="btn-play btn-play-ink btn-play-sm pro-buy" disabled={storeState.buying !== null || !network.online} onclick={purchase}><IconStar aria-hidden="true" />{m.store_buy({ stars: num(pro.stars) }, locale)}</button>
-    {:else}
+    {:else if showSignIn}
       <div class="pro-signin"><StoreSignIn /></div>
     {/if}
   {/if}

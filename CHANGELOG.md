@@ -13,6 +13,10 @@ translated.
 ## Unreleased
 
 ### Improved
+#### store
+- The shop asks you to sign in once at the top instead of repeating the same prompt in every card
+
+### Improved
 #### pronunciation
 - Shortcuts on a desktop: L or Space hears the sample, M toggles the mic, N is the next word, D the meaning
 

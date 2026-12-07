@@ -18,6 +18,8 @@
   const locale = $derived({ locale: settings.interfaceLocale });
   const freeze = PRODUCTS.find((entry) => entry.kind === 'freeze')!;
   const linked = $derived(cloudSync.linked === true || storeState.linked === true);
+  // The page may show one sign-in prompt for all cards instead of one per card.
+  let { showSignIn = true }: { showSignIn?: boolean } = $props();
   let notice = $state('');
 
   async function purchase() {
@@ -40,7 +42,7 @@
   </div>
   {#if linked}
     <button type="button" class="btn-play btn-play-ink btn-play-sm freeze-buy" disabled={storeState.buying !== null || !network.online} onclick={purchase}><IconStar aria-hidden="true" />{m.store_buy({ stars: num(freeze.stars) }, locale)}</button>
-  {:else}
+  {:else if showSignIn}
     <div class="freeze-signin"><StoreSignIn /></div>
   {/if}
   {#if notice}<p class="freeze-notice" role="status">{notice}</p>{/if}

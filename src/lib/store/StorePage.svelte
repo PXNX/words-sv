@@ -9,11 +9,16 @@
   import ProCard from './ProCard.svelte';
   import FreezeCard from './FreezeCard.svelte';
   import GiftCard from './GiftCard.svelte';
+  import StoreSignIn from './StoreSignIn.svelte';
+  import { storeState } from './storeClient.svelte.js';
+  import { cloudSync } from '#lib/sync/cloudSync.svelte.js';
   import IconStore from '~icons/material-symbols/storefront-rounded';
   import IconPalette from '~icons/material-symbols/palette-rounded';
   import IconChevronRight from '~icons/material-symbols/chevron-right-rounded';
 
   const locale = $derived({ locale: settings.interfaceLocale });
+  // One sign-in prompt for the whole shop instead of one in every card.
+  const linked = $derived(cloudSync.linked === true || storeState.linked === true);
 </script>
 
 <section class="store-view" aria-label={m.store_page_title({}, locale)}>
@@ -25,10 +30,14 @@
     </div>
   </header>
 
+  {#if !linked}
+    <div class="store-signin panel-play"><StoreSignIn /></div>
+  {/if}
+
   <div class="store-cards stagger-in">
-    <div style="--i:0"><ProCard /></div>
-    <div style="--i:1"><FreezeCard /></div>
-    <div style="--i:2"><GiftCard /></div>
+    <div style="--i:0"><ProCard showSignIn={false} /></div>
+    <div style="--i:1"><FreezeCard showSignIn={false} /></div>
+    <div style="--i:2"><GiftCard showSignIn={false} /></div>
   </div>
 
   <a class="store-more panel-play" href="/profile">

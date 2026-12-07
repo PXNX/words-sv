@@ -20,6 +20,8 @@
   const locale = $derived({ locale: settings.interfaceLocale });
   const gift = PRODUCTS.find((entry) => entry.kind === 'gift')!;
   const linked = $derived(cloudSync.linked === true || storeState.linked === true);
+  // The page may show one sign-in prompt for all cards instead of one per card.
+  let { showSignIn = true }: { showSignIn?: boolean } = $props();
   const latest = $derived(storeState.gifts[0] ?? null);
   let notice = $state('');
   let copied = $state(false);
@@ -64,7 +66,7 @@
     </div>
   {:else if linked}
     <button type="button" class="btn-play btn-play-ink btn-play-sm gift-buy" disabled={storeState.buying !== null || !network.online} onclick={purchase}><IconStar aria-hidden="true" />{m.store_buy({ stars: num(gift.stars) }, locale)}</button>
-  {:else}
+  {:else if showSignIn}
     <div class="gift-signin"><StoreSignIn /></div>
   {/if}
   {#if notice}<p class="gift-notice" role="status">{notice}</p>{/if}
