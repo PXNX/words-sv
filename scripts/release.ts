@@ -22,7 +22,9 @@ export function cutChangelog(markdown: string, version: AppVersion, date: string
   const nextDay = markdown.slice(headingEnd).search(/^## /mu);
   const end = nextDay < 0 ? markdown.length : headingEnd + nextDay;
   const manual = parseChangelog(`## 2000-01-01\n\n${markdown.slice(headingEnd, end)}`)[0]?.entries ?? {};
-  const fromCommits = commitEntries(commitSubjects);
+  // Curated Unreleased entries say what the learner sees; commits only fill in when none were
+  // written, so internal fixes never leak into the changelog.
+  const fromCommits = Object.keys(manual).length ? {} : commitEntries(commitSubjects);
   const entries: ChangeEntries = {};
   for (const source of [manual, fromCommits]) {
     for (const [type, items] of Object.entries(source) as Array<[ChangeType, ChangeEntry[]]>) {
