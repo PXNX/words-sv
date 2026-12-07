@@ -21,6 +21,7 @@
   import WelcomeFlow from '#lib/app/WelcomeFlow.svelte';
   import HomeCast from '#lib/home/HomeCast.svelte';
   import HomeMix from '#lib/home/HomeMix.svelte';
+  import HomeWordOfDay from '#lib/home/HomeWordOfDay.svelte';
   import InstallAppHint from '#lib/pwa/InstallAppHint.svelte';
   import UpdateAppHint from '#lib/pwa/UpdateAppHint.svelte';
   import { playSoundEffect } from '#lib/feedback/sounds.js';
@@ -529,6 +530,7 @@ import { haptic } from '#lib/feedback/haptics.js';
         <IconChevronRight class="home-continue-arrow rtl:rotate-180" aria-hidden="true" />
       </button>
     </section>
+    <HomeWordOfDay />
     <HomeMix {mix} {mixDone} celebrated={mixCelebrated} {modeCards} />
     </div>
     <div class="home-main">
@@ -538,6 +540,7 @@ import { haptic } from '#lib/feedback/haptics.js';
       {/each}
     </div>
     {#each cardGroups as entry (entry.group ?? channel)}
+      <section class="home-group">
       {#if entry.group}<h2 class="home-group-heading">{groupLabels[entry.group]}</h2>{/if}
       <div class="home-games">
         {#each entry.modes as mode (mode.id)}
@@ -556,13 +559,14 @@ import { haptic } from '#lib/feedback/haptics.js';
           </a>
         {/each}
       </div>
+      </section>
     {/each}
     </div>
   {/if}
 </section>
 
 <style>
-  .home-view { flex:1 1 auto;min-height:0;display:grid;grid-auto-rows:max-content;align-content:start;gap:1.5rem;padding:clamp(2rem,7vh,3.4rem) clamp(1rem,4.4vw,1.4rem) 1.8rem;overflow-x:hidden;overflow-y:auto;font-family:var(--font-body); }
+  .home-view { flex:1 1 auto;min-height:0;width:100%;max-inline-size:100rem;margin-inline:auto;display:grid;grid-auto-rows:max-content;align-content:start;gap:1.5rem;padding:clamp(2rem,7vh,3.4rem) clamp(1rem,4.4vw,1.4rem) 1.8rem;overflow-x:hidden;overflow-y:auto;font-family:var(--font-body); }
   /* the welcome card sits in the middle of the screen instead of hanging at the top */
   .home-view.welcoming { align-content:safe center; }
   .home-side,.home-main { display:contents; }
@@ -670,7 +674,8 @@ import { haptic } from '#lib/feedback/haptics.js';
   .home-chips button:focus-visible { outline:3px dashed var(--sun);outline-offset:2px; }
 
   /* Exercise cards: each takes the colour of what it trains */
-  .home-group-heading { margin-bottom:-.5rem; }
+  .home-group { display:grid;gap:.6rem;min-width:0; }
+  .home-group-heading { margin:0; }
   .home-games { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem; }
   .home-games .card-play { position:relative;display:grid;grid-template-rows:auto auto 1fr auto;justify-items:start;gap:.3rem;padding:.85rem .8rem .8rem;color:inherit;text-align:start;text-decoration:none;cursor:pointer;animation:home-card-pop .5s var(--ease-spring) both; }
   .home-games .card-play:nth-child(2) { animation-delay:.05s; } .home-games .card-play:nth-child(3) { animation-delay:.1s; } .home-games .card-play:nth-child(4) { animation-delay:.15s; } .home-games .card-play:nth-child(n+5) { animation-delay:.2s; }
@@ -720,6 +725,13 @@ import { haptic } from '#lib/feedback/haptics.js';
     .home-games { gap:.9rem; }
   }
   @media (min-width:760px) { .home-games { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+  /* Tablets: the day card and the word of the day sit side by side, the mix and the cards run full width. */
+  @media (min-width:760px) and (max-width:899px) {
+    .home-view { grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:start;column-gap:1rem; }
+    :global(.home-header),.home-chips,:global(.home-mix),.home-group { grid-column:1 / -1; }
+    .home-daily { grid-column:1; }
+    :global(.home-word) { grid-column:2; }
+  }
   @media (min-width:700px) and (min-height:560px) { .home-view { padding:clamp(1.4rem,3vw,2.2rem) clamp(1.5rem,4vw,3rem) 1.6rem; } .home-chips { margin-inline:0;padding-inline:0;flex-wrap:wrap;overflow:visible; } }
   /* Tablets and desktops with the width for it: cast, daily card and mix stay in a sticky column on
      the left while the exercise cards fill the width on the right. */
@@ -728,6 +740,16 @@ import { haptic } from '#lib/feedback/haptics.js';
     .home-side { position:sticky;top:0;display:grid;align-content:start;gap:1.2rem; }
     .home-main { display:grid;align-content:start;gap:1.2rem; }
     .home-games { grid-template-columns:repeat(auto-fill,minmax(11rem,1fr)); }
+  }
+  /* Desktops: the cards flow in two columns beside the sticky day column, so a wide screen shows
+     far more at once than one long strip. */
+  @media (min-width:1280px) and (min-height:560px) {
+    .home-view { grid-template-columns:minmax(21rem,25rem) minmax(0,1fr);column-gap:clamp(1.5rem,3vw,2.6rem); }
+    .home-main { display:block;columns:2;column-gap:1.1rem; }
+    .home-main > * { break-inside:avoid;margin-bottom:1.1rem; }
+    .home-main > :last-child { margin-bottom:0; }
+    .home-chips { column-span:all; }
+    .home-games { grid-template-columns:repeat(auto-fill,minmax(12.5rem,1fr)); }
   }
 
   :global(html.dark) .home-repair { background:#2b4a73; }:global(html.dark) .home-repair p { color:var(--paper); }

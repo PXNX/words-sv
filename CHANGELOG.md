@@ -12,6 +12,16 @@ translated.
 
 ## Unreleased
 
+### New
+#### home
+- Word of the day: one word you have not learned yet or keep getting wrong, with its article, type, explanation and pronunciation
+#### profile
+- Your language levels on your identity card – the level you reached in every language you practised
+- An invite page with your shared profile, invite link, friends count and the reward progress
+#### app
+- More room on tablets and desktops: every page's sheet grows with the screen, the home cards flow in two columns on wide screens, and tablets pair the day card with the word of the day
+- The mock exam intro shows your recent attempts and whether you are improving
+
 ### Improved
 #### mock
 - The mock exam intro shows your recent attempts and whether you are improving

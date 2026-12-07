@@ -242,6 +242,12 @@ export const pages: Record<string, PageMeta> = {
     kicker: 'Profil',
     icon: 'account-circle-rounded'
   },
+  '/invite': {
+    title: 'Freunde einladen',
+    description: 'Teile deinen Einladungslink: Freunde lernen mit dir, und du sammelst Glut und Belohnungen.',
+    kicker: 'Freunde',
+    icon: 'group-add-rounded'
+  },
   '/insights/admin': {
     title: 'Statistik-Admin',
     description: 'Interne Auswertung der Nutzungsstatistik.',

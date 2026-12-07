@@ -81,7 +81,7 @@ import { haptic } from '#lib/feedback/haptics.js';
 	});
 
 	const isHome = $derived(routePath === '/');
-	const isListPage = $derived(routePath === '/settings' || routePath === '/progress' || routePath === '/repeat' || routePath === '/dictionary' || routePath === '/insights');
+	const isListPage = $derived(routePath === '/settings' || routePath === '/progress' || routePath === '/repeat' || routePath === '/dictionary' || routePath === '/insights' || routePath === '/profile' || routePath === '/invite');
 	// The hub pages share the dock; inside a mode the corner's home button leads back instead.
 	const isHub = $derived(isHome || (isListPage && routePath !== '/insights'));
 	// A game opened from Telegram's Play button stays that game: no way out into the rest of the app.
@@ -278,14 +278,20 @@ onMount(() => {
 		.game-paper.paper-wide { --paper-width:1000px; }
 		/* A tablet or a desktop has room for more than a phone column: every kind of page grows. */
 		@media (min-width:1024px) {
-			.game-paper { --paper-width:720px; }
-			.game-paper.paper-list { --paper-width:880px; }
-			.game-paper.paper-wide { --paper-width:1120px; }
+			.game-paper { --paper-width:740px; }
+			.game-paper.paper-list { --paper-width:920px; }
+			.game-paper.paper-wide { --paper-width:1200px; }
 		}
 		@media (min-width:1280px) {
-			.game-paper { --paper-width:780px; }
-			.game-paper.paper-list { --paper-width:980px; }
-			.game-paper.paper-wide { --paper-width:1280px; }
+			.game-paper { --paper-width:820px; }
+			.game-paper.paper-list { --paper-width:1040px; }
+			.game-paper.paper-wide { --paper-width:1360px; }
+		}
+		/* Very wide screens: the sheet keeps growing instead of leaving half the window empty. */
+		@media (min-width:1600px) {
+			.game-paper { --paper-width:900px; }
+			.game-paper.paper-list { --paper-width:1180px; }
+			.game-paper.paper-wide { --paper-width:1560px; }
 		}
 		/* Settings use the whole screen instead of a framed sheet with its own scroll box. */
 		:global(.game-shell:has(.paper-full)) { padding:var(--tg-inset-top) 0 var(--tg-inset-bottom);background-color:#ede4d5; }

@@ -11,6 +11,7 @@
   import { settings } from '#lib/state/settings.svelte.js';
   import { slide } from 'svelte/transition';
   import AvatarEditor from './AvatarEditor.svelte';
+  import ProfileIdentity from './ProfileIdentity.svelte';
   import StoryCharacter from '#lib/story/StoryCharacter.svelte';
   import { defaultAvatar } from './avatar.js';
   import StreakStrip from '#lib/streak/StreakStrip.svelte';
@@ -69,6 +70,7 @@
         <p class="profile-hint">{m.profile_hint({}, locale)}</p>
       </div>
     </div>
+    {#if !editingLook}<ProfileIdentity />{/if}
     <button type="button" class="btn-play btn-play-sm {editingLook ? 'btn-play-soft' : 'btn-play-sun'} profile-edit-btn" onclick={() => (editingLook = !editingLook)} aria-expanded={editingLook}>{editingLook ? m.cosmetic_close({}, locale) : m.profile_edit({}, locale)}</button>
     {#if editingLook}
       <div class="profile-editor" transition:slide={{ duration: 260 }}>
@@ -95,6 +97,7 @@
       {/if}
       <small class="profile-invite-pro">{m.invite_pro_hint({ days: num(7) }, locale)}</small>
     {/if}
+    <a class="profile-progress" href="/invite">{m.invite_title({}, locale)}<IconChevronRight aria-hidden="true" class="rtl:rotate-180" /></a>
     <div class="profile-gift"><GiftCard /></div>
   </section>
 </section>
