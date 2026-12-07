@@ -1,6 +1,5 @@
 <script lang="ts">
   import ModelManager from './ModelManager.svelte';
-  import { num } from '#lib/format/num.svelte.js';
   import { m } from '#lib/paraglide/messages.js';
   import { getTextDirection } from '#lib/paraglide/runtime.js';
   import { settings, interfaceLocales } from '#lib/state/settings.svelte.js';
