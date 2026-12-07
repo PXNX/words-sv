@@ -91,7 +91,7 @@
     <div class="profile-gift"><GiftCard /></div>
   </section>
 
-  <ProgressAchievements />
+  <div class="profile-achievements"><ProgressAchievements /></div>
 
 </section>
 
@@ -100,6 +100,8 @@
   .profile-title { margin:0;text-align:center;color:var(--text);font-family:var(--font-display);font-size:clamp(1.6rem,7vw,2.2rem);font-weight:400;letter-spacing:-.03em;line-height:1; }
   @media (min-width:760px) { .profile-view { grid-template-columns:repeat(2,minmax(0,1fr));align-items:start; } .profile-title { grid-column:1 / -1; } .profile-card:last-child { grid-column:1 / -1; } }
   .profile-card { display:grid;gap:.6rem;padding:.9rem .95rem 1rem; }
+  .profile-achievements { display:grid; }
+  @media (min-width:760px) { .profile-achievements { grid-column:1 / -1; } }
   .profile-kicker { margin:0;color:var(--color-accent);font-size:.8125rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase; }
   .profile-head { display:flex;align-items:center;gap:.8rem; }
   .profile-face { flex:none;width:4.6rem;height:4.6rem;padding:0;overflow:hidden;border:2px solid var(--play-line);border-radius:50% 46% 52% 48% / 48% 52% 46% 50%;background:var(--sun-soft);box-shadow:var(--play-shadow);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:translate var(--dur-move) var(--ease-spring),box-shadow var(--dur-move) var(--ease-spring); }

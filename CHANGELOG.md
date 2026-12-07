@@ -14,6 +14,10 @@ translated.
 
 ### Improved
 #### profile
+- The achievements fill the whole width on a tablet or desktop instead of one half column
+
+### Improved
+#### profile
 - Achievements now live on your profile, and the daily streak only on your progress page
 - The profile is no longer published from the app, and the invite page no longer previews how others see you
 #### home
