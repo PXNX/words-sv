@@ -34,6 +34,7 @@
   import { cloud, setCloudMode } from './cloudModel.svelte.js';
   import { isUsageLimitError } from './openRouter.js';
   import { aiAvailable, usesAi } from './aiChoice.svelte.js';
+  import { conversationAudio, setConversationAudio, CONVERSATION_AUDIO_MODES, type ConversationAudio } from './conversationAudio.svelte.js';
   import AiSwitch from './AiSwitch.svelte';
   import { choicesOpen, replyChoices, respond, startScript, type ScriptState, type ScriptTurn, type ScriptWord, type Verdict } from './scripted.js';
   import IconVolume from '~icons/material-symbols/volume-up-rounded';
@@ -98,6 +99,11 @@
     replay: m.conversation_replay({}, { locale }),
     newPartner: m.conversation_new_partner({}, { locale }),
     handsFree: m.conversation_hands_free({}, { locale }),
+    audioMode: m.conversation_audio_mode({}, { locale }),
+    audioText: m.conversation_audio_text({}, { locale }),
+    audioVoice: m.conversation_audio_voice({}, { locale }),
+    audioDuplex: m.conversation_audio_duplex({}, { locale }),
+    bargeIn: m.conversation_barge_in({}, { locale }),
     you: m.conversation_you({}, { locale }),
     noRecognition: m.conversation_no_recognition({}, { locale }),
     cloudRecognition: m.conversation_cloud_recognition({}, { locale }),
@@ -118,7 +124,10 @@
   let liveHeard = $state('');
   let typed = $state('');
   let typing = $state(false);
-  let handsFree = $state(true);
+  // How this conversation speaks and listens: text, voice, or audio to audio (the duplex loop).
+  let audioMode = $state<ConversationAudio>(conversationAudio());
+  // The hands-free mic follows the audio mode: text never opens it on its own.
+  let handsFree = $state(conversationAudio() !== 'text');
   let playingTurn = $state<number | null>(null);
   // A short burst of joy on the partner's face when the learner uses one of the words.
   let cheer = $state(false);
@@ -232,6 +241,13 @@
     if (token === audioToken) playingTurn = null;
   }
 
+  function chooseAudioMode(next: ConversationAudio) {
+    audioMode = next;
+    setConversationAudio(next);
+    handsFree = next !== 'text';
+    if (next === 'text') stopListening();
+  }
+
   function replay(index: number) {
     stopListening();
     const turn = turns[index];
@@ -252,9 +268,16 @@
     if (phase === 'listening') phase = 'waiting';
   }
 
+  // Audio to audio keeps the mic open while the partner talks, so speaking interrupts them.
+  const bargeIn = $derived(audioMode === 'duplex');
+  // What the partner is saying right now, to tell the learner's voice from the speaker's echo.
+  let speakingText = '';
+
   function startListening() {
-    if (!recognitionCtor || phase === 'thinking' || phase === 'speaking') return;
-    stopAudio();
+    if (!recognitionCtor || phase === 'thinking') return;
+    const interrupting = bargeIn && phase === 'speaking';
+    if (phase === 'speaking' && !interrupting) return;
+    if (!interrupting) stopAudio();
     stopListening();
     const instance = new recognitionCtor();
     recognition = instance;
@@ -268,8 +291,13 @@
       if (recognition !== instance) return;
       const result = event.results[event.results.length - 1];
       const text = result?.[0]?.transcript?.trim() ?? '';
-      liveHeard = text;
-      if (result?.isFinal && text) finalText = text;
+      if (!interrupting) liveHeard = text;
+      if (result?.isFinal && text) {
+        // The partner's own voice through the speakers is not the learner speaking.
+        if (interrupting && speakingText.toLowerCase().includes(text.toLowerCase())) return;
+        finalText = text;
+        if (interrupting) { stopAudio(); phase = 'listening'; }
+      }
     };
     instance.onerror = (event) => {
       if (recognition !== instance) return;
@@ -279,11 +307,13 @@
       if (recognition !== instance) return;
       recognition = null;
       liveHeard = '';
+      // Without words the interrupt was only noise: the reply keeps going.
+      if (interrupting && !finalText) return;
       phase = 'waiting';
       if (finalText) void submit(finalText);
     };
-    phase = 'listening';
-    try { instance.start(); } catch { phase = 'waiting'; }
+    if (!interrupting) phase = 'listening';
+    try { instance.start(); } catch { if (!interrupting) phase = 'waiting'; }
   }
 
   async function partnerTurn() {
@@ -313,7 +343,11 @@
     turns = [...turns, { speaker: 'partner', text: reply }];
     void scrollToEnd();
     phase = 'speaking';
-    await speak(reply, turns.length - 1);
+    speakingText = reply;
+    // Audio to audio: the mic opens while the partner still talks, ready to interrupt.
+    if (audioMode !== 'text' && bargeIn && handsFree && recognitionSupported && !typing && !scriptDone) startListening();
+    if (audioMode !== 'text') await speak(reply, turns.length - 1);
+    speakingText = '';
     // The learner may have interrupted the reply by tapping the mic: then they are already talking.
     if (token !== roundToken || phase !== 'speaking') return;
     phase = 'waiting';
@@ -535,6 +569,13 @@
       {/if}
       <p class="talk-text">{labels.intro}</p>
       <span class="talk-level">Level {level.toUpperCase()}</span>
+      <!-- How the conversation reaches the ear: typed, spoken, or the full audio loop. -->
+      <div class="talk-audio-mode" role="group" aria-label={labels.audioMode}>
+        {#each CONVERSATION_AUDIO_MODES as mode (mode)}
+          <button type="button" class="talk-audio-option" class:active={audioMode === mode} aria-pressed={audioMode === mode} onclick={() => chooseAudioMode(mode)}>{mode === 'text' ? labels.audioText : mode === 'voice' ? labels.audioVoice : labels.audioDuplex}</button>
+        {/each}
+      </div>
+      {#if audioMode === 'duplex'}<p class="talk-hint">{labels.bargeIn}</p>{/if}
       {#if aiAvailable()}<AiSwitch mode="conversation" />{/if}
       {#if withAi}
         <p class="talk-model">{labels.model(activeModelLabel())} · <a href="/settings">{labels.changeModel}</a></p>
@@ -673,6 +714,13 @@
   .talk-story { margin:0;font-size:.95rem;font-style:italic;opacity:.75; }
   .talk-text { margin:0;font-size:.95rem;line-height:1.45; }
   .talk-level { padding:.2rem .65rem;border-radius:999px;background:#172a45;color:#fffdf7;font-size:.84rem;font-weight:900;letter-spacing:.1em; }
+
+  .talk-audio-mode { display:inline-flex;flex-wrap:wrap;gap:.3rem;padding:.2rem;border:1.5px solid rgba(23,42,69,.2);border-radius:999px;background:#fffdf7; }
+  .talk-audio-option { padding:.28rem .7rem;border:0;border-radius:999px;background:none;color:inherit;font:inherit;font-size:.8125rem;font-weight:900;cursor:pointer;transition:background-color .2s ease,color .2s ease; }
+  .talk-audio-option.active { background:#172a45;color:#fffdf7; }
+  .talk-audio-option:focus-visible { outline:2px solid #e6a527;outline-offset:2px; }
+  :global(html.dark) .talk-audio-mode { border-color:rgba(255,253,247,.25);background:#213a5d; }
+  :global(html.dark) .talk-audio-option.active { background:#e6a527;color:#172a45; }
   :global(html.dark) .talk-level { background:#e6a527;color:#172a45; }
   .talk-model { margin:0;font-size:.875rem;font-weight:800;opacity:.7; }
   .talk-model a { color:#a45e38;text-decoration:underline;text-underline-offset:2px; }
