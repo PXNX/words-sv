@@ -1,7 +1,6 @@
-// Parses CHANGELOG.md (maintained by scripts/release.ts) into typed releases for the version
-// history sheet (app/ChangelogSheet.svelte). Only tagged versions are returned; the "Unreleased"
-// section is skipped.
-import { compareVersions, isAppVersion, type AppVersion } from './version.js';
+// Parses CHANGELOG.md (maintained by hand and scripts/release.ts) into typed day entries for the
+// version history sheet (app/ChangelogSheet.svelte). The changelog is kept by UTC day, not by SemVer
+// release: one `## YYYY-MM-DD` heading per day, newest first. The "Unreleased" section is skipped.
 
 export const CHANGE_TYPES = ['new', 'improved', 'fixed', 'migration', 'known'] as const;
 export type ChangeType = (typeof CHANGE_TYPES)[number];
@@ -29,17 +28,25 @@ export interface ChangeScopeGroup {
 }
 
 export interface ChangelogRelease {
-  version: AppVersion;
-  /** ISO date `YYYY-MM-DD`. */
+  /** The UTC day, ISO `YYYY-MM-DD`; also the entry's identity. */
   date: string;
-  /** One-line English summary, shown as the release's highlight. */
+  /** One-line English summary, shown as the day's highlight. */
   summary: string;
   entries: ChangeEntries;
 }
 
 export class ChangelogError extends Error {}
 
-const RELEASE_HEADING = /^## \[?v?([^\]\s]+)\]?\s+[-–—]\s+(\d{4}-\d{2}-\d{2})\s*$/u;
+const DAY_HEADING = /^## (\d{4}-\d{2}-\d{2})\s*$/u;
+
+const DAY = /^\d{4}-\d{2}-\d{2}$/u;
+
+/** Whether a string is a UTC day heading value (`YYYY-MM-DD`) naming a real calendar day. */
+export function isChangelogDay(value: string): boolean {
+  if (!DAY.test(value)) return false;
+  const date = new Date(`${value}T00:00:00Z`);
+  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value;
+}
 
 /** Consecutive entries that share a scope, in first-appearance order (unscoped entries first). */
 export function groupByScope(entries: readonly ChangeEntry[]): ChangeScopeGroup[] {
@@ -73,10 +80,10 @@ export function parseChangelog(markdown: string): ChangelogRelease[] {
         skipping = true;
         continue;
       }
-      const match = RELEASE_HEADING.exec(line);
-      if (!match || !isAppVersion(match[1]) || Number.isNaN(Date.parse(match[2]!))) throw new ChangelogError(`${at}: expected "## vMAJOR.MINOR.PATCH - YYYY-MM-DD", got "${line}"`);
+      const match = DAY_HEADING.exec(line);
+      if (!match || !isChangelogDay(match[1]!)) throw new ChangelogError(`${at}: expected "## YYYY-MM-DD", got "${line}"`);
       skipping = false;
-      current = { version: match[1], date: match[2]!, summary: '', entries: {} };
+      current = { date: match[1]!, summary: '', entries: {} };
       releases.push(current);
     } else if (skipping || !current) {
       continue;
@@ -97,9 +104,9 @@ export function parseChangelog(markdown: string): ChangelogRelease[] {
       current.summary = line.trim();
     }
   }
-  const versions = releases.map((release) => release.version);
-  if (new Set(versions).size !== versions.length) throw new ChangelogError('duplicate release heading');
-  return releases.sort((a, b) => compareVersions(b.version, a.version));
+  const days = releases.map((release) => release.date);
+  if (new Set(days).size !== days.length) throw new ChangelogError('duplicate day heading');
+  return releases.sort((a, b) => b.date.localeCompare(a.date));
 }
 
 const COMMIT = /^(\w+)(?:\(([^)]*)\))?(!)?:\s*(.+)$/u;
@@ -140,11 +147,11 @@ export function entriesMarkdown(entries: ChangeEntries): string {
 
 /** Releases newer than the last one the learner has opened the page for. */
 export function unseenReleases(releases: readonly ChangelogRelease[], lastSeen: string | null): ChangelogRelease[] {
-  if (!lastSeen || !isAppVersion(lastSeen)) return [...releases];
-  return releases.filter((release) => compareVersions(release.version, lastSeen) > 0);
+  if (!lastSeen || !isChangelogDay(lastSeen)) return [...releases];
+  return releases.filter((release) => release.date > lastSeen);
 }
 
-/** Anchor id for a release, e.g. `v1.2.0`. */
-export function releaseAnchor(version: AppVersion): string {
-  return `v${version}`;
+/** Anchor id for a day entry, e.g. `2026-12-07`. */
+export function releaseAnchor(date: string): string {
+  return date;
 }

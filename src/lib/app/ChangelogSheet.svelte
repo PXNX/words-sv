@@ -13,10 +13,8 @@
   import { CHANGE_TYPES, groupByScope, unseenReleases, type ChangeType, type ChangelogRelease } from './changelog.js';
   import { lastSeenVersion, markVersionSeen } from './changelogSeen.js';
   import { releases } from './releases.js';
-  import { appVersion } from './version.js';
   import { changelogSheet } from './changelogSheet.svelte.js';
 
-  const current = appVersion(__APP_VERSION__);
   const locale = $derived({ locale: settings.interfaceLocale });
   const direction = $derived(getTextDirection(settings.interfaceLocale));
   let unseen = $state<Set<string>>(new Set());
@@ -33,9 +31,9 @@
   // Read on every opening, before the newest release counts as seen, so the badges last this visit.
   $effect(() => {
     if (!changelogSheet.open) return;
-    unseen = new Set(unseenReleases(releases, lastSeenVersion()).map((release) => release.version));
+    unseen = new Set(unseenReleases(releases, lastSeenVersion()).map((release) => release.date));
     const newest = releases[0];
-    if (newest) markVersionSeen(newest.version);
+    if (newest) markVersionSeen(newest.date);
   });
 
   function releaseDate(release: ChangelogRelease) {
@@ -45,12 +43,12 @@
 </script>
 
 <BottomSheet bind:open={changelogSheet.open} title={m.changelog_title({}, locale)}>
-  <p class="changelog-version">{m.changelog_version({ version: current }, locale)}</p>
-  {#each releases as release, index (release.version)}
-    <details class="panel-play changelog-release" open={index < 2 || unseen.has(release.version) || release.version === current}>
+  <p class="changelog-version">{m.changelog_version({ version: __APP_VERSION__ }, locale)}</p>
+  {#each releases as release, index (release.date)}
+    <details class="panel-play changelog-release" open={index < 2 || unseen.has(release.date)}>
       <summary>
-        <span class="changelog-number" dir="ltr">{release.version}</span>
-        {#if unseen.has(release.version)}<span class="changelog-badge">{m.changelog_unseen({}, locale)}</span>{/if}
+        <span class="changelog-number" dir="ltr">{release.date}</span>
+        {#if unseen.has(release.date)}<span class="changelog-badge">{m.changelog_unseen({}, locale)}</span>{/if}
         <span class="changelog-date">{releaseDate(release)}</span>
       </summary>
       <p class="changelog-highlight" dir="ltr" lang="en">{release.summary}</p>

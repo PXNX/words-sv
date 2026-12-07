@@ -37,7 +37,7 @@
     } catch {}
     news = whatsNew(releases, lastSeenVersion(), returning);
     // A fresh install starts with everything seen, so only later updates are celebrated.
-    markVersionSeen(newest.version);
+    markVersionSeen(newest.date);
     if (news) haptic('success');
   });
 
@@ -65,7 +65,7 @@
         {#each pieces as piece}<i style={`--c:${piece.color};--x:${piece.left}%;--d:${piece.delay}s;--s:${piece.spin}`}></i>{/each}
       </div>
       <span class="news-lilith" aria-hidden="true"><StoryCharacter id="lilith" mood="happy" /><span class="news-hearts"><b>♥</b><b>♥</b><b>♥</b></span></span>
-      <h2 id="news-title">{m.whats_new_title({ version: newest.version }, locale)}</h2>
+      <h2 id="news-title">{m.whats_new_title({ date: newest.date }, locale)}</h2>
       <p class="news-highlight" dir="ltr" lang="en">{newest.summary}</p>
       {#if news.features.length}
         <ul class="news-features" lang="en" dir="ltr">
