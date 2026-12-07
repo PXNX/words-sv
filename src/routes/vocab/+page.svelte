@@ -438,9 +438,10 @@
     position += 1;
   }
   function optionStateClasses(word: string) {
+    // The verdict settles with the same spring (and shake) the learning cards use elsewhere.
     if (answerStatus === 'wrong' && word === currentWord) return 'bg-success text-[#fffdf7] !opacity-100 learn-reveal';
-    if (answerStatus !== null && word === currentWord) return 'bg-success text-[#fffdf7] !opacity-100';
-    if (answerStatus === 'wrong' && word === selectedChoice) return 'border-[#c0392b] bg-[#fdecea] text-[#b03224] shadow-none !opacity-100 dark:border-[#f08a7e] dark:bg-[#5a2420] dark:text-[#ffc2b8]';
+    if (answerStatus !== null && word === currentWord) return 'bg-success text-[#fffdf7] !opacity-100 learn-correct';
+    if (answerStatus === 'wrong' && word === selectedChoice) return 'border-[#c0392b] bg-[#fdecea] text-[#b03224] shadow-none !opacity-100 learn-wrong dark:border-[#f08a7e] dark:bg-[#5a2420] dark:text-[#ffc2b8]';
     return '';
   }
 

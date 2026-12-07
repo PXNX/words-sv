@@ -13,6 +13,10 @@ translated.
 ## Unreleased
 
 ### Improved
+#### vocab
+- A right answer settles with a spring and a wrong one shakes, like the learning cards elsewhere
+
+### Improved
 #### store
 - The shop asks you to sign in once at the top instead of repeating the same prompt in every card
 
