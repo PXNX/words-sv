@@ -13,6 +13,10 @@ translated.
 ## Unreleased
 
 ### Improved
+#### pronunciation
+- Every label and status line speaks your interface language, not a hardcoded English
+
+### Improved
 #### script
 - Learn the script from the keyboard on a desktop: Enter starts the quiz, 1–4 answer
 

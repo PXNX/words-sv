@@ -1,5 +1,6 @@
 <script lang="ts">
   import { recordAnswer } from '#lib/profile/cosmetics.svelte.js';
+  import { m } from '#lib/paraglide/messages.js';
   import { onMount, untrack } from 'svelte';
   import { settings } from '#lib/state/settings.svelte.js';
   import { wordDefinitions, wordMetadata } from '#lib/data/vocabulary.js';
@@ -405,30 +406,30 @@
   });
 </script>
 
-<section class="flex-1 min-h-0 grid content-center justify-items-center gap-4 p-[clamp(1rem,4vw,2rem)] overflow-y-auto bg-[color:#ede4d5] dark:bg-[color:#213a5d]" aria-label="Pronunciation practice">
+<section class="flex-1 min-h-0 grid content-center justify-items-center gap-4 p-[clamp(1rem,4vw,2rem)] overflow-y-auto bg-[color:#ede4d5] dark:bg-[color:#213a5d]" aria-label={m.pronunciation_practice({}, { locale: settings.interfaceLocale })}>
   {#if currentWord}
-    <h1 class="m-0 text-center text-base-content font-['DM_Serif_Display'] text-[clamp(1.4rem,6vw,2rem)] font-normal leading-none">Listen & repeat</h1>
+    <h1 class="m-0 text-center text-base-content font-['DM_Serif_Display'] text-[clamp(1.4rem,6vw,2rem)] font-normal leading-none">{m.pronunciation_title({}, { locale: settings.interfaceLocale })}</h1>
     <article class="w-[min(100%,26rem)] grid justify-items-center gap-5 p-[clamp(1.4rem,7vw,2.2rem)] rounded-2xl border border-neutral bg-neutral-content shadow-[0_12px_30px_rgba(23,42,69,.12)]">
       <div class="grid justify-items-center gap-1 text-center">
         <div class="flex items-center gap-[.5rem]">
           <p class="m-0 text-base-content font-['DM_Serif_Display'] text-[clamp(2rem,10vw,3.3rem)] tracking-[.05em] leading-tight">{spelling}</p>
-          <button type="button" class="btn-play btn-play-soft btn-play-round btn-play-sm flex-none" onclick={() => (showDefinition = !showDefinition)} aria-expanded={showDefinition} aria-label={showDefinition ? 'Hide meaning' : 'Show meaning'}><IconHelp aria-hidden="true" /></button>
+          <button type="button" class="btn-play btn-play-soft btn-play-round btn-play-sm flex-none" onclick={() => (showDefinition = !showDefinition)} aria-expanded={showDefinition} aria-label={showDefinition ? m.pronunciation_hide_meaning({}, { locale: settings.interfaceLocale }) : m.pronunciation_show_meaning({}, { locale: settings.interfaceLocale })}><IconHelp aria-hidden="true" /></button>
         </div>
         {#if matchState === 'incorrect' && correction}
-          <p class="m-0 text-[1rem] font-mono tracking-[.03em]" lang={settings.lang} title="Underlined = wrong sound · struck through = missing · + = extra" aria-label={`Correct pronunciation: ${ipa}`}>/{#each correction as segment, index (index)}<span class={segment.status === 'match' ? 'text-accent/80' : segment.status === 'sub' ? 'px-[.05em] rounded-sm bg-error/15 text-error font-bold underline decoration-2 underline-offset-[3px]' : segment.status === 'extra' ? 'text-error/60 text-[.6em] align-super' : 'px-[.05em] rounded-sm bg-error/15 text-error/60 line-through'}>{segment.status === 'extra' ? `+${segment.char}` : segment.char}</span>{/each}/</p>
-        {:else if ipa}<p class="m-0 text-accent/80 text-[.95rem] font-mono tracking-[.02em]" lang={settings.lang} aria-label={`International Phonetic Alphabet: ${ipa}`}>/{ipa}/</p>{/if}
-        {#if showDefinition}<p class="m-0 mt-[.4rem] max-w-[22rem] text-base-content/70 text-[.9rem] font-bold leading-[1.4]">{definition ?? 'No definition is available for this word yet.'} <a class="text-accent font-extrabold underline underline-offset-2" href={wiktionaryUrl(settings.lang, spelling)} target="_blank" rel="noreferrer">Wiktionary</a></p>{/if}
+          <p class="m-0 text-[1rem] font-mono tracking-[.03em]" lang={settings.lang} title={m.pronunciation_legend({}, { locale: settings.interfaceLocale })} aria-label={m.pronunciation_correct_ipa({ ipa }, { locale: settings.interfaceLocale })}>/{#each correction as segment, index (index)}<span class={segment.status === 'match' ? 'text-accent/80' : segment.status === 'sub' ? 'px-[.05em] rounded-sm bg-error/15 text-error font-bold underline decoration-2 underline-offset-[3px]' : segment.status === 'extra' ? 'text-error/60 text-[.6em] align-super' : 'px-[.05em] rounded-sm bg-error/15 text-error/60 line-through'}>{segment.status === 'extra' ? `+${segment.char}` : segment.char}</span>{/each}/</p>
+        {:else if ipa}<p class="m-0 text-accent/80 text-[.95rem] font-mono tracking-[.02em]" lang={settings.lang} aria-label={m.pronunciation_ipa({ ipa }, { locale: settings.interfaceLocale })}>/{ipa}/</p>{/if}
+        {#if showDefinition}<p class="m-0 mt-[.4rem] max-w-[22rem] text-base-content/70 text-[.9rem] font-bold leading-[1.4]">{definition ?? m.pronunciation_no_definition({}, { locale: settings.interfaceLocale })} <a class="text-accent font-extrabold underline underline-offset-2" href={wiktionaryUrl(settings.lang, spelling)} target="_blank" rel="noreferrer">Wiktionary</a></p>{/if}
       </div>
 
       <div class="flex items-center gap-[.6rem]">
-        <button type="button" class="btn-play btn-play-ink btn-play-round flex-none" onclick={speak} disabled={!canPlay} aria-label={speaking ? 'Playing sample' : 'Play audio sample'}><IconVolume aria-hidden="true" /></button>
+        <button type="button" class="btn-play btn-play-ink btn-play-round flex-none" onclick={speak} disabled={!canPlay} aria-label={speaking ? m.pronunciation_playing({}, { locale: settings.interfaceLocale }) : m.pronunciation_play({}, { locale: settings.interfaceLocale })}><IconVolume aria-hidden="true" /></button>
         <div class={`wave-panel wave-state-${waveState}`} aria-hidden="true">
           {#each waveform as level, index (index)}
             <span class="wave-bar" class:wave-active={speaking || (exclusiveMic && listening && hearingSound)} style={`--wave-delay:${index * 40}ms;--wave-height:${level}rem;`}></span>
           {/each}
         </div>
         {#if micSupported}
-          <button type="button" class="wave-toggle" onclick={toggleListening} aria-label={listening ? 'Pause listening' : 'Resume listening'}>
+          <button type="button" class="wave-toggle" onclick={toggleListening} aria-label={listening ? m.pronunciation_pause_listening({}, { locale: settings.interfaceLocale }) : m.pronunciation_resume_listening({}, { locale: settings.interfaceLocale })}>
             {#if listening}<IconMic class="w-[1.05rem] h-[1.05rem]" aria-hidden="true" />{:else}<IconMicOff class="w-[1.05rem] h-[1.05rem]" aria-hidden="true" />{/if}
           </button>
         {/if}
@@ -436,28 +437,28 @@
 
       <div class="min-h-[2.6rem] grid justify-items-center content-start gap-[.35rem] text-center text-[.9rem] font-extrabold" role="status" aria-live="polite">
         {#if recognitionNeedsTap}
-          <button type="button" class="btn-play btn-play-sm" onclick={() => startListening(true)}><IconMic aria-hidden="true" />Tap to start listening</button>
+          <button type="button" class="btn-play btn-play-sm" onclick={() => startListening(true)}><IconMic aria-hidden="true" />{m.pronunciation_tap_start({}, { locale: settings.interfaceLocale })}</button>
         {:else if recognitionStalled}
-          <p class="flex items-center gap-[.35rem] m-0 text-error"><IconMicOff class="w-[1rem] h-[1rem]" aria-hidden="true" />Speech recognition isn't responding.</p>
-          <button type="button" class="btn-play btn-play-sm" onclick={retryAfterStall}>Try again</button>
+          <p class="flex items-center gap-[.35rem] m-0 text-error"><IconMicOff class="w-[1rem] h-[1rem]" aria-hidden="true" />{m.pronunciation_recognizing({}, { locale: settings.interfaceLocale })}</p>
+          <button type="button" class="btn-play btn-play-sm" onclick={retryAfterStall}>{m.pronunciation_retry({}, { locale: settings.interfaceLocale })}</button>
         {:else if matchState === 'correct'}
-          <p class="flex items-center gap-[.35rem] m-0 text-success"><IconCheck class="w-[1.1rem] h-[1.1rem]" aria-hidden="true" />Great pronunciation!</p>
+          <p class="flex items-center gap-[.35rem] m-0 text-success"><IconCheck class="w-[1.1rem] h-[1.1rem]" aria-hidden="true" />{m.pronunciation_great({}, { locale: settings.interfaceLocale })}</p>
         {:else if matchState === 'incorrect'}
-          <p class="flex items-center gap-[.35rem] m-0 text-error"><IconClose class="w-[1.1rem] h-[1.1rem]" aria-hidden="true" />Not quite{#if heard} — heard "{heard}"{/if}.</p>
-          <p class="m-0 text-base-content/55 font-bold">{speaking ? 'Listen to the correct way…' : correction ? 'The marked sounds were off. Try again.' : 'Try again.'}</p>
+          <p class="flex items-center gap-[.35rem] m-0 text-error"><IconClose class="w-[1.1rem] h-[1.1rem]" aria-hidden="true" />{m.pronunciation_not_quite({}, { locale: settings.interfaceLocale })}{#if heard} — {m.pronunciation_heard({ heard }, { locale: settings.interfaceLocale })}{/if}.</p>
+          <p class="m-0 text-base-content/55 font-bold">{speaking ? m.pronunciation_listen_correct({}, { locale: settings.interfaceLocale }) : correction ? m.pronunciation_marked_off({}, { locale: settings.interfaceLocale }) : m.pronunciation_try_again({}, { locale: settings.interfaceLocale })}</p>
         {:else if listening && !recognitionSupported}
-          <p class="m-0 text-base-content/50 font-bold">Your speech can't be checked in this browser — use the sample to practise.</p>
+          <p class="m-0 text-base-content/50 font-bold">{m.pronunciation_cannot_check({}, { locale: settings.interfaceLocale })}</p>
         {:else if listening}
-          <p class="flex items-center gap-[.35rem] m-0 text-accent"><span class="listening-dot" aria-hidden="true"></span>{liveHeard ? `"${liveHeard}"` : 'Say the word…'}</p>
+          <p class="flex items-center gap-[.35rem] m-0 text-accent"><span class="listening-dot" aria-hidden="true"></span>{liveHeard ? `"${liveHeard}"` : m.pronunciation_say_word({}, { locale: settings.interfaceLocale })}</p>
         {:else if !micSupported}
-          <p class="m-0 text-base-content/50 font-bold">Microphone input isn't available in this browser.</p>
+          <p class="m-0 text-base-content/50 font-bold">{m.pronunciation_no_mic({}, { locale: settings.interfaceLocale })}</p>
         {:else}
-          <p class="m-0 text-base-content/50 font-bold">Tap the mic to start listening.</p>
+          <p class="m-0 text-base-content/50 font-bold">{m.pronunciation_tap_mic({}, { locale: settings.interfaceLocale })}</p>
         {/if}
       </div>
     </article>
-    <button type="button" class={`btn-play ${matchState === 'correct' ? 'btn-play-go' : 'btn-play-ink'}`} onclick={nextWord}>Next word</button>
-  {:else}<p class="text-accent font-bold">No pronunciation words are available.</p>{/if}
+    <button type="button" class={`btn-play ${matchState === 'correct' ? 'btn-play-go' : 'btn-play-ink'}`} onclick={nextWord}>{m.pronunciation_next({}, { locale: settings.interfaceLocale })}</button>
+  {:else}<p class="text-accent font-bold">{m.pronunciation_none({}, { locale: settings.interfaceLocale })}</p>{/if}
 </section>
 
 <style>
