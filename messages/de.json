@@ -1481,5 +1481,9 @@
   "pronunciation_no_mic": "Mikrofon ist in diesem Browser nicht verfügbar.",
   "pronunciation_tap_mic": "Tippe aufs Mikrofon, um zuzuhören.",
   "pronunciation_next": "Nächstes Wort",
-  "pronunciation_none": "Keine Aussprache-Wörter verfügbar."
+  "pronunciation_none": "Keine Aussprache-Wörter verfügbar.",
+  "store_page_title": "Shop",
+  "store_page_lead": "Alles für deine Serie und deine Figur – bezahlt wird mit Telegram Stars.",
+  "store_page_items": "Figuren-Teile",
+  "store_page_items_hint": "Hüte, Oberteile und Farben für deine Figur ansehen und kaufen."
 }

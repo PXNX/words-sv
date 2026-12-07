@@ -12,6 +12,10 @@ translated.
 
 ## Unreleased
 
+### New
+#### store
+- A shop page gathers Pro, the streak shield, the Pro gift and the way to your character items
+
 ### Improved
 #### pronunciation
 - Every label and status line speaks your interface language, not a hardcoded English

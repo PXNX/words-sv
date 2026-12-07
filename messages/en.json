@@ -1481,5 +1481,9 @@
   "pronunciation_no_mic": "Microphone input isn't available in this browser.",
   "pronunciation_tap_mic": "Tap the mic to start listening.",
   "pronunciation_next": "Next word",
-  "pronunciation_none": "No pronunciation words are available."
+  "pronunciation_none": "No pronunciation words are available.",
+  "store_page_title": "Shop",
+  "store_page_lead": "Everything for your streak and your character – paid with Telegram Stars.",
+  "store_page_items": "Character items",
+  "store_page_items_hint": "See and buy hats, tops and colours for your character."
 }

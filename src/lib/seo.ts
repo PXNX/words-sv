@@ -236,6 +236,12 @@ export const pages: Record<string, PageMeta> = {
     kicker: 'Fortschritt',
     icon: 'local-fire-department-rounded'
   },
+  '/store': {
+    title: 'Shop',
+    description: 'WordCircle Pro, Streak-Schutz und Geschenke für Freunde – mit Telegram Stars kaufen.',
+    kicker: 'WordCircle',
+    icon: 'storefront-rounded'
+  },
   '/settings': {
     title: 'Einstellungen',
     description: 'Lernsprache, Oberflächensprache, Niveau und Darstellung anpassen.',
