@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildDeck, isMatch, pairsCandidates, pickPairs } from '../src/lib/pairs/pairs';
+import { buildDeck, isMatch, moveInGrid, pairsCandidates, pickPairs } from '../src/lib/pairs/pairs';
 import { keyboardLayoutFor } from '../src/lib/wordle/keyboardLayouts';
 
 const de = keyboardLayoutFor('de');
@@ -80,5 +80,30 @@ describe('pairs', () => {
     const a = buildDeck(pairs, () => 0);
     const b = buildDeck(pairs, () => 0);
     expect(a.map((c) => `${c.pairId}:${c.kind}`)).toEqual(b.map((c) => `${c.pairId}:${c.kind}`));
+  });
+});
+
+describe('arrow keys on the card grid', () => {
+  it('stays inside a row and moves between rows', () => {
+    // 10 cards in 4 columns: rows of 4, 4 and 2.
+    expect(moveInGrid(1, 'ArrowRight', 4, 10)).toBe(2);
+    expect(moveInGrid(3, 'ArrowRight', 4, 10)).toBe(3);
+    expect(moveInGrid(8, 'ArrowRight', 4, 10)).toBe(9);
+    expect(moveInGrid(0, 'ArrowLeft', 4, 10)).toBe(0);
+    expect(moveInGrid(9, 'ArrowDown', 4, 10)).toBe(9);
+    expect(moveInGrid(2, 'ArrowUp', 4, 10)).toBe(0);
+    expect(moveInGrid(5, 'ArrowUp', 4, 10)).toBe(1);
+    expect(moveInGrid(5, 'ArrowDown', 4, 10)).toBe(9);
+  });
+
+  it('follows the reading direction', () => {
+    expect(moveInGrid(1, 'ArrowRight', 4, 10, true)).toBe(0);
+    expect(moveInGrid(1, 'ArrowLeft', 4, 10, true)).toBe(2);
+  });
+
+  it('starts from an end when nothing is focused', () => {
+    expect(moveInGrid(-1, 'ArrowDown', 4, 10)).toBe(0);
+    expect(moveInGrid(-1, 'ArrowLeft', 4, 10)).toBe(9);
+    expect(moveInGrid(0, 'ArrowDown', 4, 0)).toBe(-1);
   });
 });

@@ -13,6 +13,10 @@ translated.
 ## Unreleased
 
 ### Improved
+#### pairs
+- Walk the card board with the arrow keys on a desktop, following the reading direction
+
+### Improved
 #### mock
 - Take the mock exam from the keyboard on a desktop: Enter starts a section, 1–5 answer
 

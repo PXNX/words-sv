@@ -6,7 +6,7 @@
   import { settings } from '#lib/state/settings.svelte.js';
   import { wordDefinitions, type Language } from '#lib/data/vocabulary.js';
   import { keyboardLayoutFor } from '#lib/wordle/keyboardLayouts.js';
-  import { buildDeck, isMatch, pairsCandidates, pickPairs, type PairsCard } from './pairs';
+  import { buildDeck, isMatch, moveInGrid, pairsCandidates, pickPairs, type GridKey, type PairsCard } from './pairs';
   import Companion from '#lib/story/Companion.svelte';
   import type { Mood } from '#lib/story/stories.js';
   import { logAnswer } from '#lib/progress/eventLog.js';
@@ -93,6 +93,19 @@
     }
   }
 
+  // A desktop walks the board with the arrow keys; Enter or Space flips the focused card.
+  function onCardKeydown(event: KeyboardEvent) {
+    const key = event.key;
+    if (key !== 'ArrowLeft' && key !== 'ArrowRight' && key !== 'ArrowUp' && key !== 'ArrowDown') return;
+    const grid = (event.currentTarget as HTMLElement).closest('.pairs-grid');
+    if (!grid) return;
+    const cards = [...grid.querySelectorAll<HTMLButtonElement>('.pairs-card')];
+    const index = cards.indexOf(document.activeElement as HTMLButtonElement);
+    const next = moveInGrid(index, key as GridKey, 4, cards.length, document.documentElement.dir === 'rtl');
+    if (next < 0) return;
+    event.preventDefault();
+    cards[next]?.focus();
+  }
   function isFaceUp(card: PairsCard): boolean {
     return flipped.includes(card.id) || matched.has(card.pairId);
   }
@@ -133,6 +146,7 @@
             class:face-up={faceUp}
             class:matched={isMatched}
             onclick={() => flip(card)}
+            onkeydown={onCardKeydown}
             aria-label={faceUp ? card.text : m.pairs_hidden({}, { locale })}
             aria-pressed={faceUp}
           >
