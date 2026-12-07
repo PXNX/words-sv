@@ -14,6 +14,10 @@ translated.
 
 ### Improved
 #### profile
+- With no level yet, the profile offers the placement test instead of only saying so
+
+### Improved
+#### profile
 - The achievements fill the whole width on a tablet or desktop instead of one half column
 
 ### Improved

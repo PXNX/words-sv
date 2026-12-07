@@ -100,6 +100,7 @@
       </ul>
     {:else}
       <small class="identity-caption">{m.profile_levels_none({}, locale)}</small>
+      <a class="identity-placement" href="/placement">{m.placement_link({}, locale)}</a>
     {/if}
   </div>
 </div>
@@ -124,6 +125,9 @@
   @media (prefers-reduced-motion: reduce) { .identity-share { transition:none; } .identity-share:hover { transform:none; } .identity-share.copied { animation:none; } }
   .identity-name { overflow:hidden;color:var(--text);font-family:var(--font-display);font-size:1.4rem;font-weight:400;line-height:1.1;text-overflow:ellipsis;white-space:nowrap; }
   .identity-caption { color:var(--text-soft);font-size:.8125rem;font-weight:700;line-height:1.35; }
+  .identity-placement { justify-self:start;padding:.2rem .6rem;border:1.5px solid color-mix(in oklch,currentColor 25%,transparent);border-radius:999px;color:var(--color-accent);font-size:.8125rem;font-weight:900;text-decoration:none; transition: transform .2s var(--ease-spring), background-color .2s ease; }
+  .identity-placement:hover { transform: translateY(-1px); background:color-mix(in oklch,currentColor 6%,transparent); }
+  @media (prefers-reduced-motion: reduce) { .identity-placement { transition:none; } .identity-placement:hover { transform:none; } }
   .identity-levels { display:flex;flex-wrap:wrap;gap:.3rem;margin:0;padding:0;list-style:none; }
   .identity-level { display:inline-flex;align-items:center;gap:.3rem;padding:.12rem .45rem .12rem .35rem;border:1.5px solid color-mix(in oklch,currentColor 22%,transparent);border-radius:999px;color:var(--text-soft);font-size:.8125rem;font-weight:900; }
   .identity-level.has-level { border-color:var(--sun);background:color-mix(in oklch,var(--sun) 18%,transparent);color:var(--text); }
