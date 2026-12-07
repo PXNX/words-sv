@@ -107,7 +107,13 @@
           </a>
           <ul class="m-0 mt-[.3rem] px-[.2rem] flex flex-wrap gap-[.25rem] list-none">
             {#each groupEntries.slice(0, 8) as { item } (item)}
-              <li class="px-[.45rem] py-[.14rem] border border-base-content/15 rounded-full bg-base-200/50 text-base-content/70 text-[.8125rem] font-bold">{itemLabel(item)}</li>
+              <li>
+                {#if group.source === 'vocab' || group.source === 'reading'}
+                  <a class="repeat-word" href={`/dictionary?word=${encodeURIComponent(itemLabel(item))}`}>{itemLabel(item)}</a>
+                {:else}
+                  <span class="repeat-word">{itemLabel(item)}</span>
+                {/if}
+              </li>
             {/each}
             {#if groupEntries.length > 8}<li class="px-[.45rem] py-[.14rem] text-base-content/50 text-[.8125rem] font-bold">+{groupEntries.length - 8}</li>{/if}
           </ul>
@@ -120,4 +126,6 @@
 <style>
   /* Tablets and desktops put the groups side by side; phones keep one card per row. */
   @media (min-width:900px) { .repeat-groups { grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; column-gap:.7rem; } }
+  .repeat-word { display:inline-block;padding:.14rem .45rem;border:1px solid color-mix(in oklch,currentColor 15%,transparent);border-radius:999px;background:color-mix(in oklch,currentColor 6%,transparent);color:color-mix(in oklch,currentColor 70%,transparent);font-size:.8125rem;font-weight:700;text-decoration:none;transition:background-color .15s ease,color .15s ease; }
+  a.repeat-word:hover { background:color-mix(in oklch,currentColor 12%,transparent);color:inherit; }
 </style>

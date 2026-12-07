@@ -13,6 +13,10 @@ translated.
 ## Unreleased
 
 ### Improved
+#### repeat
+- A due word opens in the dictionary with one tap, with its article and meaning
+
+### Improved
 #### dictionary
 - A dice button opens a random dictionary word; the Widerruf page is linked from the settings' legal links
 
