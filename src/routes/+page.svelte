@@ -21,7 +21,6 @@
   import WelcomeFlow from '#lib/app/WelcomeFlow.svelte';
   import HomeCast from '#lib/home/HomeCast.svelte';
   import HomeMix from '#lib/home/HomeMix.svelte';
-  import HomeWordOfDay from '#lib/home/HomeWordOfDay.svelte';
   import InstallAppHint from '#lib/pwa/InstallAppHint.svelte';
   import UpdateAppHint from '#lib/pwa/UpdateAppHint.svelte';
   import { playSoundEffect } from '#lib/feedback/sounds.js';
@@ -530,7 +529,6 @@ import { haptic } from '#lib/feedback/haptics.js';
         <IconChevronRight class="home-continue-arrow rtl:rotate-180" aria-hidden="true" />
       </button>
     </section>
-    <HomeWordOfDay />
     <HomeMix {mix} {mixDone} celebrated={mixCelebrated} {modeCards} />
     </div>
     <div class="home-main">

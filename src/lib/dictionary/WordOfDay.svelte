@@ -9,7 +9,7 @@
   import { loadLevel, wordDefinitions, wordMetadata, wordPools } from '#lib/data/vocabulary.js';
   import { MASTERY_THRESHOLD, readLevelStates } from '#lib/vocab/spacedRepetition.js';
   import { readMissedWords } from '#lib/story/missedWords.js';
-  import { pickWordOfDay, wordOfDayPool, type WordOfDayPick } from '#lib/dictionary/wordOfDay.js';
+  import { pickWordOfDay, wordOfDayPool, type WordOfDayPick } from './wordOfDay.js';
   import { playWordClip } from '#lib/audio/wordBank.svelte.js';
   import IconVolume from '~icons/material-symbols/volume-up-rounded';
   import IconBolt from '~icons/material-symbols/bolt-rounded';

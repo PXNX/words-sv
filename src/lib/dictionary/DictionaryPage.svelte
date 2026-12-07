@@ -23,6 +23,7 @@
   import { naturalSupported } from '#lib/story/naturalVoices.svelte.js';
   import BottomSheet from '#lib/app/BottomSheet.svelte';
   import { buildIndex, nextHitIndex, search, splitCompound, type DictionaryEntry, type DictionaryIndex } from './dictionary.js';
+  import WordOfDay from './WordOfDay.svelte';
   import IconSearch from '~icons/material-symbols/search-rounded';
   import IconVolume from '~icons/material-symbols/volume-up-rounded';
   import IconRepeat from '~icons/material-symbols/repeat-rounded';
@@ -146,6 +147,8 @@
     <!-- svelte-ignore a11y_autofocus -->
     <input type="search" bind:value={query} onkeydown={onSearchKeydown} placeholder={m.dictionary_search({}, locale)} aria-label={m.dictionary_search({}, locale)} lang={settings.lang} autocomplete="off" spellcheck="false" autofocus />
   </label>
+
+  <WordOfDay />
 
   <!-- The results area keeps a minimum height, so typing never makes the page jump. -->
   <section class="dictionary-results" aria-live="polite">
