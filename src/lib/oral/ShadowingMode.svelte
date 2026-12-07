@@ -8,6 +8,8 @@
   import { isSentenceLanguage, orderExercisePool } from '#lib/grammar/sentenceBuilder.js';
   import { evaluateAttempt } from '#lib/vocab/speechMatch.js';
   import { logAnswer } from '#lib/progress/eventLog.js';
+  import { shadowingKeyAction } from './shadowingKeys.js';
+  import { isTypingTarget } from '#lib/learn/keyboard.js';
   import IconVolume from '~icons/material-symbols/volume-up-rounded';
   import IconMic from '~icons/material-symbols/mic-rounded';
   import IconStop from '~icons/material-symbols/stop-rounded';
@@ -110,6 +112,18 @@
     else { playErrorSound(settings.sound, 'vocab'); haptic('error'); }
   }
 
+  // On a desktop: L or Space hears the sentence, M toggles the mic, N is the next sentence.
+  function handleKeydown(event: KeyboardEvent) {
+    if (event.metaKey || event.ctrlKey || event.altKey || isTypingTarget(event.target)) return;
+    const action = shadowingKeyAction(event.key, { supported });
+    if (!action) return;
+    event.preventDefault();
+    if (action === 'listen') speak();
+    else if (action === 'next') next();
+    else if (listening) stopListening();
+    else startListening();
+  }
+
   function next() {
     stopListening();
     index = (index + 1) % Math.max(pool.length, 1);
@@ -119,6 +133,8 @@
     score = null;
   }
 </script>
+
+<svelte:window onkeydown={handleKeydown} />
 
 <section class="shadowing panel-play" aria-label={m.shadowing_title({}, { locale })}>
   <h1 class="sr-only">{m.shadowing_title({}, { locale })}</h1>
@@ -143,6 +159,7 @@
         {/if}
         <button class="btn-play" onclick={next}><IconSkipNext /> {m.shadowing_next({}, { locale })}</button>
       </div>
+      <p class="shadowing-keys" aria-hidden="true">{m.speaking_keys({}, { locale })}</p>
 
       {#if !supported}
         <p class="note-play p-3 text-sm">{m.shadowing_no_mic({}, { locale })}</p>
@@ -173,6 +190,8 @@
   .card { display: grid; gap: .85rem; padding: 1rem; border: 2px solid rgba(23,42,69,.12); border-radius: 16px; background: color-mix(in oklch, #fffdf7 92%, var(--sun, #e6a527)); }
   .target { margin: 0; font-size: clamp(1.2rem, 3.5vw, 1.8rem); font-weight: 800; color: var(--ink, #172a45); line-height: 1.3; }
   .actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .shadowing-keys { margin:.1rem 0 0;text-align:center;color:var(--text-soft);font-size:.75rem;font-weight:800;letter-spacing:.04em; }
+  @media (pointer: coarse) { .shadowing-keys { display:none; } }
   .actions :global(svg) { margin-inline-end: .25rem; }
   .listening { animation: pulse 1.2s ease-in-out infinite; }
   @keyframes pulse { 50% { box-shadow: 0 0 0 6px color-mix(in oklch, var(--clay, #8e4322) 20%, transparent); } }

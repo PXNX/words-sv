@@ -13,6 +13,10 @@ translated.
 ## Unreleased
 
 ### Improved
+#### shadowing
+- Shortcuts on a desktop: L or Space hears the sentence, M toggles the mic, N is the next sentence
+
+### Improved
 #### dictionary
 - The level chips also move with the arrow keys
 
