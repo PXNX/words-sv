@@ -29,6 +29,7 @@
   import IconPause from '~icons/material-symbols/pause-rounded';
   import IconRewind from '~icons/material-symbols/fast-rewind-rounded';
   import IconForward from '~icons/material-symbols/fast-forward-rounded';
+  import IconReplay from '~icons/material-symbols/replay-rounded';
   import { formatDateTime, formatNumber } from '#lib/format/format.js';
 
   const STORY_TARGETS: Record<string, number> = { a1: 200, a2: 250, b1: 320, b2: 380, c1: 420, c2: 480 };
@@ -112,6 +113,10 @@
     newAudio: m.story_listen_new({}, { locale: settings.interfaceLocale }),
     history: m.story_listen_history({}, { locale: settings.interfaceLocale }),
     play: m.home_play({}, { locale: settings.interfaceLocale }),
+    pause: m.listen_pause({}, { locale: settings.interfaceLocale }),
+    previous: m.listen_previous({}, { locale: settings.interfaceLocale }),
+    back: m.listen_back({}, { locale: settings.interfaceLocale }),
+    forward: m.listen_forward({}, { locale: settings.interfaceLocale }),
     again: m.learning_again({}, { locale: settings.interfaceLocale }),
     unsupported: m.learning_speech_unavailable({}, { locale: settings.interfaceLocale }),
     recapTitle: m.listen_recap_title({}, { locale: settings.interfaceLocale }),
@@ -1096,9 +1101,10 @@
           <input class="listen-seek" type="range" min="0" max={duration} step="0.1" value={position} oninput={seek} aria-label={labels.listen} />
           <div class="listen-time"><span>{formatTime(position)}</span><span>{formatTime(duration)}</span></div>
           <div class="listen-controls">
-            <button type="button" class="listen-control" onclick={prevTrack} aria-label="Previous" title="Previous"><IconRewind aria-hidden="true" /></button>
-            <button type="button" class="listen-control listen-control-main" onclick={togglePlay} aria-label={playing ? 'Pause' : labels.play} title={playing ? 'Pause' : labels.play}>{#if playing}<IconPause aria-hidden="true" />{:else}<IconPlay aria-hidden="true" />{/if}</button>
-            <button type="button" class="listen-control" onclick={() => skip(15)} aria-label="Forward 15 seconds" title="Forward 15 seconds"><IconForward aria-hidden="true" /></button>
+            <button type="button" class="listen-control" onclick={prevTrack} aria-label={labels.previous} title={labels.previous}><IconRewind aria-hidden="true" /></button>
+            <button type="button" class="listen-control" onclick={() => skip(-15)} aria-label={labels.back} title={labels.back}><IconReplay aria-hidden="true" /></button>
+            <button type="button" class="listen-control listen-control-main" onclick={togglePlay} aria-label={playing ? labels.pause : labels.play} title={playing ? labels.pause : labels.play}>{#if playing}<IconPause aria-hidden="true" />{:else}<IconPlay aria-hidden="true" />{/if}</button>
+            <button type="button" class="listen-control" onclick={() => skip(15)} aria-label={labels.forward} title={labels.forward}><IconForward aria-hidden="true" /></button>
           </div>
           <button type="button" class="btn-play btn-play-sm listen-new" onclick={startSession}>{labels.newAudio}</button>
         </div>
