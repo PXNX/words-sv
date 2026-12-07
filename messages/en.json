@@ -366,7 +366,8 @@
   "invite_how_reward_text": "Every friend brings embers – at {target} friends your character gets an exclusive top.",
   "invite_how_linked": "Your Telegram account is linked.",
   "profile_levels_title": "Your levels",
-  "profile_levels_none": "No level yet – practise a few words and it shows up here.",  "vocab_recap_title": "Round complete",
+  "profile_levels_none": "No level yet – practise a few words and it shows up here.",
+  "vocab_recap_title": "Round complete",
   "vocab_recap_score": "{correct} of {total} words right on the first try.",
   "vocab_recap_tricky": "These words need another round",
   "vocab_recap_practise": "Practise the {count} tricky words",
@@ -1416,5 +1417,7 @@
   "word_of_day_missed": "To review",
   "word_of_day_look_up": "In the dictionary",
   "word_of_day_flip": "Tap for the meaning",
-  "word_of_day_no_explanation": "No dictionary explanation for this word yet."
+  "word_of_day_no_explanation": "No dictionary explanation for this word yet.",
+  "profile_share": "Share profile",
+  "profile_share_text": "{name} · {levels} – WordCircle"
 }
