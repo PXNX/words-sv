@@ -55,6 +55,7 @@ export function mockDatabase({ devices = {}, links = [], invites = [], gifts = [
 		gifts,
 		pro,
 		snapshots,
+		// eslint-disable-next-line @typescript-eslint/no-explicit-any -- a stand-in for the pg driver, which takes any parameter values
 		async execute(sql: string, params: any[] = []) {
 			if (/^(CREATE|ALTER)/.test(sql)) return [{}];
 			if (sql.startsWith('SELECT code, sender_user_id, days, redeemed_by FROM wordcircle_gifts')) return [[gifts.find((gift) => gift.code === params[0]) ?? null]];

@@ -161,7 +161,6 @@
   // The word as it is written, without its article: what a recall card asks for.
   const currentSpelling = $derived(wordMetadata[settings.lang]?.[currentWord]?.spelling ?? currentWord);
   const currentPicture = $derived(currentWord ? pictureFor(settings.lang, currentWord) : null);
-  const recall = $derived(isRecall(promptKind));
   const heardFirst = $derived(promptKind === 'listen' || promptKind === 'dictation');
   const builtWord = $derived(placed.map((index) => tiles[index]).join(''));
   const promptLabel = $derived(promptKind === 'meaning' ? labels.chooseDefinition : promptKind === 'picture' ? labels.picturePrompt : promptKind === 'listen' ? labels.chooseWord
@@ -418,7 +417,6 @@
     if (position >= queue.length - 1) { finishSession(); return; }
     position += 1;
   }
-  function optionText(word: string) { return isDefinitionPrompt ? definitions[word] : displayWord(word); }
   function optionStateClasses(word: string) {
     if (answerStatus === 'wrong' && word === currentWord) return 'bg-success text-[#fffdf7] !opacity-100 learn-reveal';
     if (answerStatus !== null && word === currentWord) return 'bg-success text-[#fffdf7] !opacity-100';

@@ -1,6 +1,5 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import { m } from '#lib/paraglide/messages.js';
   import { settings } from '#lib/state/settings.svelte.js';
   import { num } from '#lib/format/num.svelte.js';
 
@@ -14,7 +13,6 @@
   let loading = $state(false);
   let error = $state('');
   let data = $state<Summary | null>(null);
-  const locale = $derived({ locale: settings.interfaceLocale });
 
   function fmtDuration(sec: number) {
     const m = Math.floor(sec / 60);
