@@ -1,4 +1,6 @@
-import { beforeAll, describe, expect, test } from 'vitest';
+import { afterEach, beforeAll, describe, expect, it, test, vi } from 'vitest';
+import { fakeIndexedDb } from './support/indexedDb';
+import { withStorage } from './support/storage';
 import { orderWords } from '../src/lib/audio/wordBankWords.js';
 import { articleFor, loadLevel, spokenWord, vocabularyLevels } from '../src/lib/data/vocabulary.js';
 
@@ -42,4 +44,77 @@ describe('spokenWord', () => {
 		expect(articleFor('de', 'GIBTESNICHT')).toBe('');
 		expect(spokenWord('de', 'GIBTESNICHT')).toBe('GIBTESNICHT');
 	});
+});
+
+// The voice models are browser-only; this test is about the bank around the store.
+const h = vi.hoisted(() => ({
+  clipFromPcm: vi.fn((samples: Int16Array, sampleRate: number, playbackRate: number, volume: number) => ({ buffer: { duration: samples.length / sampleRate }, playbackRate, volume })),
+  playNatural: vi.fn(async () => ({ done: Promise.resolve(), seconds: 0.1, position: () => 0, stop: () => {} })),
+  naturalSupported: vi.fn(() => true),
+  naturalReady: vi.fn(() => true),
+  prepareNatural: vi.fn(async () => undefined),
+  synthesizeNaturalOnce: vi.fn(async () => ({ buffer: { duration: 1 }, playbackRate: 1, volume: 1 })),
+  pcmFromClip: vi.fn(() => new Int16Array([1, 2, 3]))
+}));
+vi.mock('#lib/story/naturalVoices.svelte.js', () => h);
+
+// Fresh modules and database per test: the bank keeps its known words in memory.
+async function fresh() {
+  vi.resetModules();
+  vi.stubGlobal('indexedDB', fakeIndexedDb());
+  const { settings } = await import('../src/lib/state/settings.svelte');
+  const store = await import('../src/lib/audio/wordAudioStore');
+  const bank = await import('../src/lib/audio/wordBank.svelte');
+  return { settings, store, bank };
+}
+
+afterEach(() => {
+  vi.clearAllMocks();
+  vi.unstubAllGlobals();
+});
+
+describe('the shared word bank', () => {
+  it('reads a stored clip and then knows it', async () => {
+    await withStorage({}, async () => {
+      const { settings, store, bank } = await fresh();
+      await store.writeWordAudio(`${settings.clipVoiceKey}|de|Haus`, { samples: Int16Array.from([1, 2, 3]), sampleRate: 24_000, playbackRate: 1, volume: 1, savedAt: 1 });
+      expect(bank.hasWordAudio('de', 'Haus')).toBe(false);
+      const clip = await bank.loadWordClip('de', 'Haus');
+      expect(clip).not.toBeNull();
+      expect(h.clipFromPcm).toHaveBeenCalledWith(expect.any(Int16Array), 24_000, 1, 1);
+      expect(bank.hasWordAudio('de', 'Haus')).toBe(true);
+      // The second read comes from memory, not the store.
+      await bank.loadWordClip('de', 'Haus');
+      expect(h.clipFromPcm).toHaveBeenCalledTimes(1);
+    });
+  });
+
+  it('gives nothing for a word that was never rendered', async () => {
+    await withStorage({}, async () => {
+      const { bank } = await fresh();
+      await expect(bank.loadWordClip('de', 'Nope')).resolves.toBeNull();
+      await expect(bank.playWordClip('de', 'Nope')).resolves.toBeNull();
+      expect(h.playNatural).not.toHaveBeenCalled();
+    });
+  });
+
+  it('plays a stored clip', async () => {
+    await withStorage({}, async () => {
+      const { settings, store, bank } = await fresh();
+      await store.writeWordAudio(`${settings.clipVoiceKey}|de|Baum`, { samples: Int16Array.from([4]), sampleRate: 24_000, playbackRate: 1, volume: 1, savedAt: 1 });
+      await bank.playWordClip('de', 'Baum');
+      expect(h.playNatural).toHaveBeenCalledOnce();
+    });
+  });
+
+  it('forgets the known words when the audio is deleted', async () => {
+    await withStorage({}, async () => {
+      const { settings, store, bank } = await fresh();
+      await store.writeWordAudio(`${settings.clipVoiceKey}|de|Haus`, { samples: Int16Array.from([1]), sampleRate: 24_000, playbackRate: 1, volume: 1, savedAt: 1 });
+      await bank.loadWordClip('de', 'Haus');
+      expect(bank.hasWordAudio('de', 'Haus')).toBe(true);
+      bank.forgetWordAudio();
+      expect(bank.hasWordAudio('de', 'Haus')).toBe(false);
+    });
+  });
 });
