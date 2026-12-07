@@ -18,6 +18,7 @@ import donate from './donate/index.js';
 import gamesScore from './games/score.js';
 import gamesScribble from './games/scribble.js';
 import progressSync from './progress/sync.js';
+import profilePublic from './profile/public.js';
 import push from './push/index.js';
 import store from './store/index.js';
 import streakProgress from './streak/progress.js';
@@ -40,6 +41,7 @@ export const ROUTES: Record<string, Handler> = {
 	'games/score': gamesScore,
 	'games/scribble': gamesScribble,
 	'progress/sync': progressSync,
+	'profile/public': profilePublic,
 	push,
 	store,
 	'streak/progress': streakProgress,

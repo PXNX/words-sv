@@ -91,6 +91,18 @@ CREATE TABLE IF NOT EXISTS wordcircle_progress_snapshots (
   updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
+-- The public profile a player opted to share: an identity snapshot under a random share code
+-- (never the Telegram id), deleted when they unpublish.
+CREATE TABLE IF NOT EXISTS wordcircle_public_profiles (
+  telegram_user_id BIGINT NOT NULL PRIMARY KEY,
+  code VARCHAR(16) NOT NULL UNIQUE,
+  name VARCHAR(64) NOT NULL,
+  avatar TEXT NOT NULL,
+  levels TEXT NOT NULL,
+  streak INTEGER NOT NULL DEFAULT 0,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
 -- Telegram group games: one session per Play press, valid for a day.
 CREATE TABLE IF NOT EXISTS wordcircle_game_sessions (
   id CHAR(32) NOT NULL PRIMARY KEY,
