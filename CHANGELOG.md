@@ -12,6 +12,10 @@ translated.
 
 ## Unreleased
 
+### Improved
+#### alltag
+- The drill's title, lead and prompts speak your interface language
+
 ## 2026-12-07
 
 A profile page, timed mock exams and audio-to-audio conversations

@@ -1490,5 +1490,10 @@
   "story_keys": "1–{count} wählen",
   "speaking_keys": "L hören · M sprechen · N weiter",
   "settings_section_more": "Teilen und mehr",
-  "reading_keys": "1–{count} antworten"
+  "reading_keys": "1–{count} antworten",
+  "alltag_page_title": "Alltag",
+  "alltag_page_lead": "Präpositionen, Zahlen, Farben und Tiere.",
+  "alltag_choose_meaning": "Wähle die Bedeutung.",
+  "alltag_which_number": "Welche Zahl ist das?",
+  "alltag_spell_number": "Wie schreibt man diese Zahl?"
 }

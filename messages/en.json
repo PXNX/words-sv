@@ -1490,5 +1490,10 @@
   "story_keys": "1–{count} to choose",
   "speaking_keys": "L listen · M speak · N next",
   "settings_section_more": "Share and more",
-  "reading_keys": "1–{count} to answer"
+  "reading_keys": "1–{count} to answer",
+  "alltag_page_title": "Everyday German",
+  "alltag_page_lead": "Prepositions, numbers, colours and animals.",
+  "alltag_choose_meaning": "Choose the meaning.",
+  "alltag_which_number": "Which number is this?",
+  "alltag_spell_number": "How is this number spelled?"
 }
