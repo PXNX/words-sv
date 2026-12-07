@@ -1496,5 +1496,6 @@
   "alltag_choose_meaning": "Wähle die Bedeutung.",
   "alltag_which_number": "Welche Zahl ist das?",
   "alltag_spell_number": "Wie schreibt man diese Zahl?",
-  "sentence_submit_hint": "Strg/⌘ + Enter zum Absenden"
+  "sentence_submit_hint": "Strg/⌘ + Enter zum Absenden",
+  "scribble_keys": "1–{count} wählen"
 }

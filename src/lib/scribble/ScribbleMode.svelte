@@ -21,6 +21,7 @@
   import ScribbleInvite from './ScribbleInvite.svelte';
   import GroupScribble from './GroupScribble.svelte';
   import { answerOptions, checkGuess, DIFFICULTIES, drawableWords, pickDifficulty, pickWords, radioStep, roundPoints, roundTiming, type Difficulty, type ScribbleSpeed, type ScribbleTime } from './scribble';
+  import { isTypingTarget, quizKeyAction } from '#lib/learn/keyboard.js';
   import IconCheck from '~icons/material-symbols/check-rounded';
   import IconCross from '~icons/material-symbols/close-rounded';
   import IconTimer from '~icons/material-symbols/timer-rounded';
@@ -210,6 +211,19 @@
     return [...new Set([word, display(word), ...pictureTranslations(language, word)])];
   }
 
+
+  // On a desktop the guess options answer by number (1-4), like the other quizzes.
+  function handleOptionsKeydown(event: KeyboardEvent) {
+    if (finished || spell || event.metaKey || event.ctrlKey || event.altKey || isTypingTarget(event.target)) return;
+    if (view !== 'guess' && view !== 'choose') return;
+    const action = quizKeyAction(event.key, { choices: options.length, answer: null });
+    if (action?.type !== 'choose') return;
+    const option = options[action.index];
+    if (option === undefined) return;
+    event.preventDefault();
+    if (view === 'guess') finishGuess(option);
+    else friendGuess(option);
+  }
 </script>
 
 {#snippet optionButtons(onpick: (word: string) => void)}
@@ -221,6 +235,7 @@
         {display(option)}{#if isRight}<IconCheck aria-label={m.scribble_mark_right({}, learn)} />{:else if isWrong}<IconCross aria-label={m.scribble_mark_wrong({}, learn)} />{/if}
       </button>
     {/each}
+    <p class="scribble-keys" aria-hidden="true">{m.scribble_keys({ count: options.length }, locale)}</p>
   </div>
 {/snippet}
 
@@ -231,6 +246,8 @@
     <button type="submit" class="btn-play btn-play-ink" disabled={!typed.trim()}>{m.scribble_spell_submit({}, locale)}</button>
   </form>
 {/snippet}
+
+<svelte:window onkeydown={handleOptionsKeydown} />
 
 <section class="scribble" aria-labelledby="scribble-title">
   <header class="scribble-head">
@@ -347,6 +364,8 @@
   .scribble-stage { display:grid;gap:.8rem;justify-items:stretch; }
   .scribble-prompt { margin:0;text-align:center;font-size:1.05rem;font-weight:800; }
   .scribble-options { display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:.55rem; }
+  .scribble-keys { grid-column:1 / -1;margin:0;text-align:center;color:#7b8494;font-size:.75rem;font-weight:800;letter-spacing:.04em; }
+  @media (pointer: coarse) { .scribble-keys { display:none; } }
   .scribble-options .right { background:#34824d;color:#fffdf7; }
   .scribble-options .wrong { background:#c4522e;color:#fffdf7; }
   .scribble-choice { gap:.45rem; }

@@ -13,6 +13,10 @@ translated.
 ## Unreleased
 
 ### Improved
+#### scribble
+- Guess from the keyboard on a desktop: 1–4 pick an answer
+
+### Improved
 #### sentence
 - Submit a text with Ctrl/⌘ + Enter from the writing field, with a hint next to the word count
 
