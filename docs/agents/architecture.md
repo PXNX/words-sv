@@ -31,9 +31,12 @@ Browser (static SvelteKit PWA)  ──/api/*──▶  API server (Bun)  ──�
 ## The API server (`server/`)
 
 A Bun HTTP server next to the database. It handles the Telegram login/start flows, streak and
-progress sync, push reminders, statistics and the Telegram group games. Routes live under
-`server/<area>/index.ts` and are small functions over a `Database` interface; `server/_lib/` holds
-the shared pieces (store, Telegram helpers, the mock database used in tests and mock mode).
+progress sync, push reminders, statistics, the Stars store and the Telegram group games, and serves
+the opt-in public profiles (`server/profile/public.ts`, looked up by a random share code - never the
+Telegram id). Routes live under `server/<area>/index.ts` and are small functions over a `Database`
+interface; `server/_lib/` holds the shared pieces (store, Telegram helpers, the mock database used
+in tests and mock mode). Every table is created both in `database-schema.sql` and by the endpoint
+that uses it (`CREATE TABLE IF NOT EXISTS`), so a deployment needs no manual migration step.
 
 ## The Telegram bot (`bot/`)
 
@@ -57,6 +60,7 @@ A separate Rust process (tokio + reqwest + teloxide) that long-polls Telegram, f
 | Something shared (card, button, sound) | `src/app.css`, `src/lib/feedback/`, the owning feature |
 | Text the learner reads | `messages/de.json` + `messages/en.json` |
 | A page's metadata | `src/lib/seo.ts` and the route list in `vercel.json` |
+| A new hub page | `src/routes/<page>/+page.svelte` (thin wrapper) + the feature component |
 | Streak, sync, Telegram, games on the server | `server/` (+ `database-schema.sql`) |
 | The bot | `bot/` |
 | A release | `CHANGELOG.md` (by UTC day), `bun scripts/release.ts` |

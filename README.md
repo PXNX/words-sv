@@ -66,16 +66,16 @@ is a thin wrapper around its feature's main component.
 
 | Area | Where |
 | --- | --- |
-| Routes | `src/routes/` (home, games, stories, reading, listen, conversation, grammar, mock, profile, progress, settings, ...) |
+| Routes | `src/routes/` (home, games, stories, reading, listen, conversation, grammar, mock, placement, profile + a shared profile under `/profile/<code>`, invite, store, progress, repeat, dictionary, insights, settings, Widerruf/legal pages) |
 | Word modes | `src/lib/vocab/`, `circle/`, `wordle/`, `hangman/`, `grammar/`, `pairs/`, `taboo/`, `scribble/` |
 | Stories and audio | `src/lib/story/` (`StoryMode`, `ReadingMode`, `ListenMode`, cast, speech) |
 | Conversation and models | `src/lib/conversation/` |
 | Speech engines | `src/lib/voice/`, `src/lib/story/naturalVoices.svelte.ts` |
 | Assessment and exam prep | `src/lib/assessment/` |
-| Profile, progress, streak | `src/lib/profile/`, `progress/`, `streak/`, `review/` |
+| Profile, progress, streak | `src/lib/profile/` (`ProfilePage`, `InvitePage`, `ProfileIdentity`, levels), `progress/`, `streak/`, `review/` |
 | Settings and app shell | `src/lib/settings/`, `app/`, `src/routes/+layout.svelte` |
 | Vocabulary data | `src/lib/data/` (`vocabulary.ts`, `<language>.<level>.json`) |
-| API server | `server/`, `api/proxy.ts` |
+| API server | `server/`, `api/proxy.ts` (streak/progress sync, Telegram, push, store, public profiles, group games) |
 | Telegram bot | `bot/` (Rust, see `bot/README.md`) |
 | Tests | `tests/` (`tests/vitest.server.config.ts`) |
 | Scripts | `scripts/` (content QA, brand images, releases, budgets) |
