@@ -20,6 +20,8 @@
   import { scoreRubric, type RubricScore } from '#lib/sentence/levelRubric.js';
   import RubricCard from '#lib/sentence/RubricCard.svelte';
   import StoryCharacter from '#lib/story/StoryCharacter.svelte';
+  import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
+  import IconTimer from '~icons/material-symbols/timer-rounded';
   import IconVolume from '~icons/material-symbols/volume-up-rounded';
   import IconMic from '~icons/material-symbols/mic-rounded';
   import IconStop from '~icons/material-symbols/stop-rounded';
@@ -28,7 +30,7 @@
   import type { ReadingBlock } from '#lib/story/readingTexts.js';
   import { supportsExam, type ExamAnswer, type ExamEntry, type ExamItem } from './examItems.js';
   import { PLACEMENT_LEVELS, seededRandom } from './placement.js';
-  import { appendMockResult, bestMockResult, buildMockTest, eliminateWrongOption, mockMistakes, mockSections, sectionGuide, weakMockSections, writingStarter, type MockMistake, type MockText, MOCK_PASS, MOCK_RESULTS_KEY, MOCK_SECTION_MIN, parseMockResults, scoreMockTest, type MockResult, type MockSection, type MockTest } from './mockTest.js';
+  import { appendMockResult, bestMockResult, buildMockTest, eliminateWrongOption, formatClock, mockMistakes, mockSections, sectionGuide, sectionSeconds, weakMockSections, writingStarter, type MockMistake, type MockText, MOCK_PASS, MOCK_RESULTS_KEY, MOCK_SECTION_MIN, parseMockResults, scoreMockTest, type MockResult, type MockSection, type MockTest } from './mockTest.js';
   import { weakSpotWeights } from '#lib/story/weakSpots.js';
   import { readMissedWords } from '#lib/story/missedWords.js';
   import { ledgerEntriesFor, readReviewLedger } from '#lib/review/ledger.js';
@@ -70,8 +72,16 @@
   let showStarter = $state(false);
   let showReview = $state(false);
   let mistakes = $state<MockMistake[]>([]);
+  // The countdown of the running section, like the real exam's clock.
+  let remaining = $state(0);
+  let timeUp = $state(false);
+  let timer: number | null = null;
+  let usedSeconds = $state<Partial<Record<MockSection, number>>>({});
 
   const section = $derived(sections[sectionIndex]);
+  const sectionLimit = $derived(section && test ? sectionSeconds(section === 'writing' || section === 'speaking' ? 0 : (test.items[section]?.length ?? 0), section) : 0);
+  const clockShare = $derived(sectionLimit ? remaining / sectionLimit : 0);
+  const clockLow = $derived(remaining > 0 && remaining <= 30);
   const questions = $derived(section && section !== 'writing' && section !== 'speaking' && test ? test.items[section] : []);
   const item = $derived<ExamItem | undefined>(questions[itemIndex]);
   const best = $derived(bestMockResult(history, language, level));
@@ -88,7 +98,7 @@
 
   const sectionName = (key: MockSection) => ({ reading: m.mock_section_reading, text: m.mock_section_text, listening: m.mock_section_listening, language: m.mock_section_language, writing: m.mock_section_writing, speaking: m.mock_section_speaking })[key]({}, locale);
   // Leaving the page mid-recording releases the microphone.
-  $effect(() => () => { listening = false; recognition?.abort(); });
+  $effect(() => () => { listening = false; recognition?.abort(); stopClock(); });
   const recognitionCtor = (): RecognitionCtor | null => {
     if (typeof window === 'undefined') return null;
     const scope = window as unknown as { SpeechRecognition?: RecognitionCtor; webkitSpeechRecognition?: RecognitionCtor };
@@ -176,6 +186,9 @@
     showReview = false;
     mistakes = [];
     phase = 'section-intro';
+    stopClock();
+    remaining = 0;
+    usedSeconds = {};
   }
 
   function resetHint() {
@@ -183,6 +196,43 @@
     showHint = false;
   }
 
+  function stopClock() {
+    if (timer !== null) { window.clearInterval(timer); timer = null; }
+  }
+  function startClock() {
+    stopClock();
+    const current = section;
+    if (!current) return;
+    remaining = sectionLimit;
+    timeUp = false;
+    const startedAt = Date.now();
+    timer = window.setInterval(() => {
+      remaining = Math.max(0, sectionLimit - Math.round((Date.now() - startedAt) / 1000));
+      if (remaining === 0) {
+        stopClock();
+        timeUp = true;
+        usedSeconds = { ...usedSeconds, [current]: sectionLimit };
+        expireSection(current);
+      }
+    }, 500);
+  }
+  // The clock ran out: the section ends the way the exam ends it, with what was written so far.
+  function expireSection(current: MockSection) {
+    haptic('tap');
+    if (current === 'writing') { handIn(); return; }
+    if (current === 'speaking') { finish(); return; }
+    const rest = questions.slice(itemIndex);
+    if (rest.length) {
+      const unanswered = [...(answers[current] ?? [])];
+      for (const missing of rest) unanswered.push({ item: missing, chosen: null });
+      answers = { ...answers, [current]: unanswered };
+    }
+    itemIndex = 0;
+    sectionIndex += 1;
+    resetHint();
+    if (sections[sectionIndex]) phase = 'section-intro';
+    else finish();
+  }
   function beginSection() {
     const current = sections[sectionIndex];
     if (!current) { finish(); return; }
@@ -192,6 +242,7 @@
     if (current === 'writing') phase = 'writing';
     else if (current === 'speaking') phase = 'speaking';
     else phase = 'questions';
+    startClock();
   }
 
   function choose(chosen: string | null) {
@@ -205,6 +256,8 @@
       return;
     }
     itemIndex = 0;
+    if (section) usedSeconds = { ...usedSeconds, [section]: Math.max(0, sectionLimit - remaining) };
+    stopClock();
     sectionIndex += 1;
     resetHint();
     if (sections[sectionIndex]) phase = 'section-intro';
@@ -213,6 +266,8 @@
 
   function handIn() {
     if (listening) stopListening();
+    if (section) usedSeconds = { ...usedSeconds, [section]: Math.max(0, sectionLimit - remaining) };
+    stopClock();
     sectionIndex += 1;
     resetHint();
     if (sections[sectionIndex]) phase = 'section-intro';
@@ -261,6 +316,7 @@
 
   function finish() {
     if (!test) return;
+    stopClock();
     if (listening) stopListening();
     const speaking = sections.includes('speaking');
     rubric = scoreRubric(text, language, level);
@@ -298,6 +354,10 @@
     <p class="mock-kicker">{m.mock_title({ level: level.toUpperCase() }, locale)}</p>
     <!-- Always there, so nothing below moves when the test starts -->
     <span class="mock-bar" aria-hidden="true" class:hidden={phase !== 'questions' && phase !== 'writing'}><i style={`width:${progress * 100}%`}></i></span>
+    {#if phase === 'questions' || phase === 'writing' || phase === 'speaking'}
+      <span class="mock-clock" class:low={clockLow} aria-label={`${m.mock_time({}, locale)}: ${formatClock(remaining)}`}><IconTimer aria-hidden="true" />{formatClock(remaining)}</span>
+      <span class="mock-clock-bar" aria-hidden="true"><i class:low={clockLow} style={`width:${Math.round(clockShare * 100)}%`}></i></span>
+    {/if}
   </header>
 
   {#if phase === 'loading'}
@@ -308,6 +368,7 @@
       <h1>{m.mock_heading({}, locale)}</h1>
       <p>{m.mock_intro({ pass: percent(MOCK_PASS), min: percent(MOCK_SECTION_MIN) }, locale)}</p>
       <p class="mock-kind-note">{m.mock_realistic_note({}, locale)}</p>
+      <p class="mock-timed-note">{m.mock_timed_note({}, locale)}</p>
       <div class="mock-levels" role="radiogroup" aria-label={m.mock_level_label({}, locale)}>
         {#each levels as entry (entry)}
           <button type="button" role="radio" aria-checked={entry === level} class:active={entry === level} onclick={() => (level = entry)}>{entry.toUpperCase()}</button>
@@ -322,6 +383,7 @@
       <h1 class="mock-section-title">{sectionName(sections[sectionIndex] ?? 'reading')}</h1>
       <p class="mock-guide">{settings.interfaceLocale === 'de' ? currentGuide.de : currentGuide.en}</p>
       <p class="mock-kind-note">{m.mock_kind_note({}, locale)}</p>
+      {#if timeUp}<p class="mock-time-up" role="status">{m.mock_time_up({}, locale)}</p>{/if}
       <button type="button" class="btn-play btn-play-ink mock-cta" onclick={beginSection}>{m.mock_section_start({}, locale)}</button>
     </div>
   {:else if phase === 'questions' && item && section}
@@ -402,12 +464,13 @@
   {:else if phase === 'result' && result}
     <div class="mock-panel" in:scale={{ start: 0.88, duration: ms(380), easing: backOut }}>
       <span class="mock-lilith" aria-hidden="true"><StoryCharacter id="lilith" mood={result.passed ? 'happy' : 'curious'} /></span>
+      <ConfettiBurst active={result.passed} />
       <p class="mock-badge" class:passed={result.passed}>{percent(result.total)}</p>
       <h1>{result.passed ? m.mock_passed({ level: level.toUpperCase() }, locale) : m.mock_not_passed({ level: level.toUpperCase() }, locale)}</h1>
       <ol class="mock-scores">
         {#each sections as key (key)}
           {@const value = result.sections[key] ?? 0}
-          <li class:low={value < MOCK_SECTION_MIN}><span>{sectionName(key)}</span><span class="mock-score-bar"><i style={`width:${value * 100}%`}></i></span><b>{percent(value)}</b></li>
+          <li class:low={value < MOCK_SECTION_MIN}><span>{sectionName(key)}</span><span class="mock-score-bar"><i style={`width:${value * 100}%`}></i></span><b>{percent(value)}</b>{#if usedSeconds[key] !== undefined}<small class="mock-score-time">{formatClock(usedSeconds[key]!)}</small>{/if}</li>
         {/each}
       </ol>
       <p class="mock-kind-note">{m.mock_kind_note({}, locale)}</p>
@@ -457,6 +520,21 @@
   .mock-bar.hidden { visibility:hidden; }
   .mock-bar i { display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#e6a527,#34824d);transition:width .35s cubic-bezier(.23,1,.32,1); }
   .mock-loading { margin-top:4rem; }
+  .mock-clock { justify-self:center; display:inline-flex; align-items:center; gap:.25rem; padding:.12rem .55rem; border-radius:999px; background:rgba(23,42,69,.08); color:#243449; font-size:.875rem; font-weight:900; font-variant-numeric:tabular-nums; }
+  .mock-clock :global(svg) { width:1rem;height:1rem; }
+  .mock-clock.low { background:rgba(192,57,43,.12); color:#b24a3b; animation:mock-clock-pulse 1.4s ease-in-out infinite; }
+  @keyframes mock-clock-pulse { 50% { scale:1.04; } }
+  .mock-clock-bar { height:.25rem;border-radius:999px;background:rgba(23,42,69,.1);overflow:hidden; }
+  .mock-clock-bar i { display:block;height:100%;border-radius:inherit;background:#34824d;transition:width .5s linear; }
+  .mock-clock-bar i.low { background:#c0392b; }
+  .mock-timed-note { margin:0;color:#7b8494;font-size:.84rem;font-weight:700;line-height:1.45; }
+  .mock-time-up { margin:0;padding:.5rem .7rem;border-radius:.7rem;background:rgba(192,57,43,.1);color:#b24a3b;font-size:.88rem;font-weight:800; }
+  .mock-score-time { color:#7b8494;font-size:.8rem;font-weight:800;font-variant-numeric:tabular-nums; }
+  @media (prefers-reduced-motion: reduce) { .mock-clock.low { animation:none; } .mock-clock-bar i { transition:none; } }
+  :global(html.dark) .mock-clock { background:rgba(255,253,247,.12); color:#fffdf7; }
+  :global(html.dark) .mock-clock.low { background:rgba(240,138,128,.18); color:#f2a09a; }
+  :global(html.dark) .mock-clock-bar { background:rgba(255,253,247,.14); }
+  :global(html.dark) .mock-timed-note, :global(html.dark) .mock-score-time { color:rgba(255,253,247,.6); }
   .mock-lilith { justify-self:center;display:block;width:5rem;height:6rem; }
   .mock-panel { display:grid;gap:.75rem;width:100%; }
   .mock h1 { margin:0;color:#172a45;font-family:'DM Serif Display',serif;font-size:clamp(1.7rem,8vw,2.3rem);font-weight:400;line-height:1.05; }
