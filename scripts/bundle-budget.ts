@@ -14,7 +14,10 @@ import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
 
 // Set a little above the sizes measured when they were introduced, so growth is a decision, not an accident.
-export const BUDGETS_KB = { shell: 180, route: 260, pack: 60, story: 50, locale: 50 } as const;
+// The locale budget is 60: every locale chunk carries its own translations *plus* the ~29 KB German
+// fallback it falls back to, and one interface language is fetched at a time. It still catches the
+// real mistake, all languages ending up in one statically imported chunk (checked separately below).
+export const BUDGETS_KB = { shell: 180, route: 260, pack: 60, story: 50, locale: 60 } as const;
 
 type Chunk = { file: string; src?: string; name?: string; isEntry?: boolean; isDynamicEntry?: boolean; imports?: string[]; css?: string[] };
 type Manifest = Record<string, Chunk>;
