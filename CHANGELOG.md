@@ -13,6 +13,10 @@ translated.
 ## Unreleased
 
 ### Improved
+#### progress
+- The week's bars grow in one after another, with a reduced-motion fallback
+
+### Improved
 #### mock
 - The result bars grow in one after another and the score badge pops in, with a reduced-motion fallback
 

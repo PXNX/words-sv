@@ -268,7 +268,14 @@
   .week-chart figcaption { color:var(--text-soft);font-size:.8125rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase; }
   .week-bars { display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.35rem;height:7rem;margin-top:.45rem;padding-bottom:1.1rem;position:relative;background:linear-gradient(rgba(23,42,69,.1),rgba(23,42,69,.1)) left bottom 1.1rem / 100% 1px no-repeat; }
   .week-bar { position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-width:0;cursor:default; }
-  .week-fill { width:min(100%,1.6rem);border-radius:4px 4px 0 0;background:#e6a527;transition:height .45s cubic-bezier(.23,1,.32,1); }
+  .week-fill { width:min(100%,1.6rem);border-radius:4px 4px 0 0;background:#e6a527;transition:height .45s cubic-bezier(.23,1,.32,1); transform-origin:bottom center; animation:week-grow .55s cubic-bezier(.34,1.4,.64,1) both; }
+  @keyframes week-grow { from { scale: 1 0; } }
+  .week-bar:nth-child(2) .week-fill { animation-delay: .05s; }
+  .week-bar:nth-child(3) .week-fill { animation-delay: .1s; }
+  .week-bar:nth-child(4) .week-fill { animation-delay: .15s; }
+  .week-bar:nth-child(5) .week-fill { animation-delay: .2s; }
+  .week-bar:nth-child(6) .week-fill { animation-delay: .25s; }
+  .week-bar:nth-child(7) .week-fill { animation-delay: .3s; }
   .week-bar.today .week-fill { background:#c9832f; }
   .week-value { margin-bottom:.15rem;color:var(--play-ink,#172a45);font-size:.8125rem;font-weight:900;line-height:1; }
   .week-day { position:absolute;bottom:-1.1rem;color:var(--text-soft);font-size:.8125rem;font-weight:800;white-space:nowrap; }
@@ -278,7 +285,7 @@
   .mode-share-name { overflow:hidden;text-overflow:ellipsis;white-space:nowrap; }
   .mode-share-bar { height:.4rem;border-radius:999px;background:rgba(23,42,69,.08);overflow:hidden; }
   .mode-share-bar span { display:block;height:100%;border-radius:inherit;background:#e6a527; }
-  @media (prefers-reduced-motion:reduce) { .week-fill { transition:none; } }
+  @media (prefers-reduced-motion:reduce) { .week-fill { transition:none; animation:none; } }
   :global(html.dark) .week-bars { background-image:linear-gradient(rgba(255,253,247,.16),rgba(255,253,247,.16)); }
   :global(html.dark) .mode-share-bar { background:rgba(255,253,247,.14); }
   :global(html.dark) .week-bar.today .week-fill { background:#f0c06a; }
