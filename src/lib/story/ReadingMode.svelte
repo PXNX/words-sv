@@ -11,6 +11,7 @@ import { page } from '$app/state';
   import { playErrorSound, playSuccessSound } from '#lib/feedback/sounds.js';
   import { readingCatalog } from './storyPacks.svelte';
   import { isCorrectAnswer, readingParagraphs } from './prose';
+  import { shelfProgress } from './shelfProgress';
   import {
     isReadingArticle,
     lookupReadingWord,
@@ -85,7 +86,8 @@ import { page } from '$app/state';
     currentCase: m.reading_word_current_case({}, { locale: settings.interfaceLocale }),
     character: m.reading_character({}, { locale: settings.interfaceLocale }),
     recapMark: m.reading_recap_mark({}, { locale: settings.interfaceLocale }),
-    recapNext: m.reading_recap_next({}, { locale: settings.interfaceLocale })
+    recapNext: m.reading_recap_next({}, { locale: settings.interfaceLocale }),
+    allSolved: m.reading_all_solved({}, { locale: settings.interfaceLocale })
   });
   const interfaceDirection = $derived(getTextDirection(settings.interfaceLocale));
   const name = $derived(settings.firstName);
@@ -402,11 +404,17 @@ import { page } from '$app/state';
       </summary>
       <ul>
         {#each catalog as item (item.id)}
+          {@const shelf = shelfProgress(solved, item)}
           <li>
             <button type="button" class:active={item.id === current.id} onclick={() => select(item.id)}>
               <span class="reading-shelf-level">{item.level.toUpperCase()}</span>
               <span class="reading-shelf-title" lang={item.language}>{item.title}</span>
               <span class="reading-shelf-kind">{item.kind === 'text' ? labels.textKind : labels.storyKind}</span>
+              {#if shelf.done}
+                <span class="reading-shelf-done" aria-label={labels.allSolved}><IconCheck /></span>
+              {:else if shelf.answered > 0}
+                <span class="reading-shelf-count">{num(shelf.answered)}/{num(shelf.total)}</span>
+              {/if}
             </button>
           </li>
         {/each}
@@ -561,6 +569,9 @@ import { page } from '$app/state';
   .reading-shelf-level { min-width:1.5rem;color:#a45e38;font-family:'DM Sans',sans-serif;font-size:.8125rem;font-weight:900;letter-spacing:.06em; }
   .reading-shelf-title { overflow:hidden;font-family:'DM Sans',sans-serif;font-size:.9rem;font-weight:800;text-overflow:ellipsis;white-space:nowrap; }
   .reading-shelf-kind { color:#596477;font-family:'DM Sans',sans-serif;font-size:.8125rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase; }
+  .reading-shelf-count { margin-inline-start:auto;color:#7b8494;font-size:.75rem;font-weight:900;font-variant-numeric:tabular-nums; }
+  .reading-shelf-done { margin-inline-start:auto;display:grid;place-items:center;width:1.1rem;height:1.1rem;border-radius:50%;background:#34824d;color:#fffdf7; }
+  .reading-shelf-done :global(svg) { width:.75rem;height:.75rem; }
   .reading-paper { width:min(100%,44rem);margin:0 auto;padding:clamp(1.15rem,5.4vw,2.2rem) clamp(.95rem,5vw,2.2rem);border:1px solid rgba(23,42,69,.16);border-radius:1.1rem;background:#fffdf7;box-shadow:0 8px 22px rgba(23,42,69,.07);scroll-margin-top:.8rem; }
   .reading-paragraph { margin:0 0 .95em;color:#243449;font-family:'DM Sans',sans-serif;font-size:clamp(.94rem,3.8vw,1.02rem);font-weight:500;line-height:1.85;overflow-wrap:break-word;text-wrap:pretty; }
   .reading-paragraph:last-child { margin-bottom:0; }

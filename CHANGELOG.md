@@ -13,6 +13,10 @@ translated.
 ## Unreleased
 
 ### Improved
+#### reading
+- The text shelf shows how far you got in each text, with a check when every question is solved
+
+### Improved
 #### store
 - Pro shows how many days are left, not just the end date
 #### profile
