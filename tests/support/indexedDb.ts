@@ -30,6 +30,7 @@ class FakeTransaction {
     if (!store) throw new Error(`no object store ${name}`);
     return {
       getAll: () => this.#request(() => [...store.values()]),
+      getAllKeys: () => this.#request(() => [...store.keys()]),
       get: (key: unknown) => this.#request(() => store.get(key)),
       put: (value: unknown, key?: unknown) => this.#request(() => {
         const keyPath = this.keyPaths.get(name);
