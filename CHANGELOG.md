@@ -13,6 +13,10 @@ translated.
 ## Unreleased
 
 ### New
+#### grammar
+- Three more English topics: present perfect vs past simple, conditionals type 1 and 2, and comparatives
+
+### New
 #### settings
 - Backup and restore: your settings, streak, progress and reviews as one file you can keep and load back
 

@@ -286,6 +286,67 @@ export const GRAMMAR_TOPICS: GrammarTopic[] = [
       { prompt: { de: 'Look! It ___ outside.', en: 'Look! It ___ outside.' }, choices: ['rains', 'is raining', 'rain'], correct: 'is raining', explanation: { de: 'Gerade jetzt passiert es → is raining.', en: 'Happening now → is raining.' } },
       { prompt: { de: 'They ___ football right now.', en: 'They ___ football right now.' }, choices: ['play', 'are playing', 'plays'], correct: 'are playing', explanation: { de: 'they + are + verb-ing.', en: 'they + are + verb-ing.' } }
     ]
+  },
+  {
+    id: 'en-present-perfect',
+    lang: 'en',
+    level: 'A2',
+    title: { de: 'Present Perfect oder Simple Past?', en: 'Present Perfect or Past Simple?' },
+    summary: { de: 'Erfahrungen und Ergebnisse gegen abgeschlossene Vergangenheit.', en: 'Experiences and results versus a finished past.' },
+    rule: {
+      de: 'Present Perfect: have/has + 3. Form – wenn die Zeit nicht genannt oder wichtig ist (I have seen this film). Simple Past: für eine abgeschlossene Handlung mit Zeitpunkt (I saw it yesterday). Signalwörter: already, yet, ever, never, just → Present Perfect; yesterday, last week, in 2020 → Simple Past.',
+      en: 'Present perfect: have/has + past participle when the time is unnamed or irrelevant (I have seen this film). Past simple for a finished action at a known time (I saw it yesterday). Signal words: already, yet, ever, never, just → present perfect; yesterday, last week, in 2020 → past simple.'
+    },
+    examples: [
+      { de: 'I have never eaten sushi.', en: 'I have never eaten sushi.', note: { de: 'Erfahrung, kein Zeitpunkt', en: 'experience, no time' } },
+      { de: 'We went to Berlin in 2020.', en: 'We went to Berlin in 2020.', note: { de: 'abgeschlossen, Zeitpunkt genannt', en: 'finished, time named' } },
+      { de: 'She has just finished her homework.', en: 'She has just finished her homework.' }
+    ],
+    practice: [
+      { prompt: { de: 'I ___ my keys – I cannot find them anywhere.', en: 'I ___ my keys – I cannot find them anywhere.' }, choices: ['lost', 'have lost', 'losing'], correct: 'have lost', explanation: { de: 'Das Ergebnis zählt jetzt → have lost.', en: 'The result matters now → have lost.' } },
+      { prompt: { de: 'We ___ the museum last Monday.', en: 'We ___ the museum last Monday.' }, choices: ['have visited', 'visited', 'visit'], correct: 'visited', explanation: { de: 'last Monday ist ein abgeschlossener Zeitpunkt → Simple Past.', en: 'last Monday is a finished time → past simple.' } },
+      { prompt: { de: 'Have you ever ___ to Ireland?', en: 'Have you ever ___ to Ireland?' }, choices: ['be', 'been', 'went'], correct: 'been', explanation: { de: 'have + 3. Form: be → been.', en: 'have + past participle: be → been.' } }
+    ]
+  },
+  {
+    id: 'en-conditionals',
+    lang: 'en',
+    level: 'B1',
+    title: { de: 'If-Sätze: Typ 1 und 2', en: 'Conditionals: type 1 and 2' },
+    summary: { de: 'Was wirklich passiert – und was nur möglich wäre.', en: 'What really happens – and what would only be possible.' },
+    rule: {
+      de: 'Typ 1 (real): If + Present, will + Grundform – If it rains, I will stay home. Typ 2 (unwirklich): If + Past, would + Grundform – If I had more time, I would travel. Typ 2 beschreibt etwas, das jetzt nicht so ist.',
+      en: 'Type 1 (real): if + present, will + base form – If it rains, I will stay home. Type 2 (unreal): if + past, would + base form – If I had more time, I would travel. Type 2 describes something that is not true now.'
+    },
+    examples: [
+      { de: 'If you study, you will pass the exam.', en: 'If you study, you will pass the exam.', note: { de: 'Typ 1: realistisch', en: 'type 1: realistic' } },
+      { de: 'If I were rich, I would buy a boat.', en: 'If I were rich, I would buy a boat.', note: { de: 'Typ 2: nur gedacht', en: 'type 2: imagined' } }
+    ],
+    practice: [
+      { prompt: { de: 'If it ___ tomorrow, we will cancel the picnic.', en: 'If it ___ tomorrow, we will cancel the picnic.' }, choices: ['rains', 'rained', 'will rain'], correct: 'rains', explanation: { de: 'Typ 1: nach if steht das Present, nicht will.', en: 'Type 1: after if use the present, not will.' } },
+      { prompt: { de: 'If I ___ you, I would apologise.', en: 'If I ___ you, I would apologise.' }, choices: ['am', 'were', 'will be'], correct: 'were', explanation: { de: 'Typ 2: if + Past; bei be nimmt man were.', en: 'Type 2: if + past; with be use were.' } },
+      { prompt: { de: 'She would come if you ___ her.', en: 'She would come if you ___ her.' }, choices: ['ask', 'asked', 'will ask'], correct: 'asked', explanation: { de: 'would im Hauptsatz → Past nach if.', en: 'would in the main clause → past after if.' } }
+    ]
+  },
+  {
+    id: 'en-comparatives',
+    lang: 'en',
+    level: 'A2',
+    title: { de: 'Steigerung: bigger, the biggest', en: 'Comparatives: bigger, the biggest' },
+    summary: { de: 'Kurze und lange Adjektive steigern sich unterschiedlich.', en: 'Short and long adjectives compare differently.' },
+    rule: {
+      de: 'Kurze Adjektive: -er / the -est (big → bigger → the biggest; bei einem Vokal + Konsonanten wird der Konsonant verdoppelt). Lange Adjektive: more / the most (interesting → more interesting). Unregelmäßig: good → better → best, bad → worse → worst. Vergleich: than (bigger than me); Gleichheit: as … as.',
+      en: 'Short adjectives: -er / the -est (big → bigger → the biggest; double the final consonant after one vowel). Long adjectives: more / the most (interesting → more interesting). Irregular: good → better → best, bad → worse → worst. Compare with than; equality with as … as.'
+    },
+    examples: [
+      { de: 'This bag is heavier than mine.', en: 'This bag is heavier than mine.' },
+      { de: 'It is the most beautiful city I know.', en: 'It is the most beautiful city I know.' }
+    ],
+    practice: [
+      { prompt: { de: 'My brother is ___ than me.', en: 'My brother is ___ than me.' }, choices: ['tall', 'taller', 'tallest'], correct: 'taller', explanation: { de: 'Vergleich mit than → -er.', en: 'Comparison with than → -er.' } },
+      { prompt: { de: 'That was the ___ film of the year.', en: 'That was the ___ film of the year.' }, choices: ['good', 'better', 'best'], correct: 'best', explanation: { de: 'Superlativ von good ist best.', en: 'The superlative of good is best.' } },
+      { prompt: { de: 'This task is ___ than the last one.', en: 'This task is ___ than the last one.' }, choices: ['difficult', 'more difficult', 'most difficult'], correct: 'more difficult', explanation: { de: 'Langes Adjektiv: more + Adjektiv.', en: 'Long adjective: more + adjective.' } }
+    ]
   }
 ];
 
