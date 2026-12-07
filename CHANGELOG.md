@@ -13,6 +13,10 @@ translated.
 ## Unreleased
 
 ### Improved
+#### alltag
+- Play the everyday drill from the keyboard on a desktop: 1–4 answer, Enter moves on
+
+### Improved
 #### circle
 - Walk the board with the arrow keys in definitions mode and open a cell with Enter
 

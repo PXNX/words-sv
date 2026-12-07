@@ -7,6 +7,7 @@
   import { m } from '#lib/paraglide/messages.js';
   import { logAnswer } from '#lib/progress/eventLog.js';
   import { everydayRound, type EverydayItem } from './everyday.js';
+  import { isTypingTarget, quizKeyAction } from '#lib/learn/keyboard.js';
 
   type Item = { word: string; meaning: string; category: 'Präpositionen' | 'Zahlen' | 'Farben' | 'Tiere' };
   const items: Item[] = [
@@ -73,7 +74,22 @@
     resetChoices();
   }
   $effect(() => { current; resetChoices(); });
+  // On a desktop: 1-4 answer, Enter moves on.
+  function handleKeydown(event: KeyboardEvent) {
+    if (event.metaKey || event.ctrlKey || event.altKey || isTypingTarget(event.target)) return;
+    const action = quizKeyAction(event.key, { choices: options.length, answer: answer === null ? null : answer === expected ? 'correct' : 'wrong' });
+    if (!action) return;
+    event.preventDefault();
+    if (action.type === 'choose') {
+      const value = options[action.index];
+      if (value) choose(value);
+    } else {
+      next();
+    }
+  }
 </script>
+
+<svelte:window onkeydown={handleKeydown} />
 
 <section class="quiz-stage flex-1 min-h-0 grid justify-items-center gap-4 p-[clamp(1rem,4vw,2rem)] overflow-y-auto bg-[color:#ede4d5] dark:bg-[color:#213a5d]" aria-label="Emoji vocabulary">
   <header class="text-center"><span class="text-accent text-[.8125rem] font-extrabold tracking-[.14em] uppercase">Emoji · {current.category}</span><h1 class="my-[.16rem] text-base-content font-['DM_Serif_Display'] text-[clamp(1.7rem,7vw,2.65rem)] font-normal leading-none">Everyday German</h1><p class="m-0 text-base-content/60 text-[.84rem] font-extrabold">Präpositionen, Zahlen, Farben und Tiere.</p></header>
@@ -86,7 +102,12 @@
   {:else}
   <article class="w-[min(100%,28rem)] h-[14.5rem] grid content-center justify-items-center gap-3 px-[1.2rem] py-[1rem] overflow-hidden panel-play">{#if current.category === 'Farben' || current.category === 'Tiere'}<span class="text-[clamp(4rem,18vw,5.5rem)] leading-none" aria-hidden="true">{currentEmoji}</span><p class="m-0 text-base-content font-['DM_Serif_Display'] text-[clamp(2rem,10vw,3.3rem)] tracking-[.05em]">{current.word}</p><p class="m-0 text-accent text-[.84rem] font-extrabold">Choose the meaning.</p>{:else if current.category === 'Zahlen'}<span class="text-[1.8rem]" aria-hidden="true">{currentEmoji}</span><p class="m-0 text-base-content font-['DM_Serif_Display'] text-[clamp(2rem,10vw,3.3rem)] tracking-[.05em]">{numberReverse ? current.meaning : current.word}</p><p class="m-0 text-accent text-[.84rem] font-extrabold">{numberReverse ? 'Which number is this?' : 'How is this number spelled?'}</p>{:else}<span class="text-[1.8rem]" aria-hidden="true">{currentEmoji}</span><p class="m-0 text-base-content font-['DM_Serif_Display'] text-[clamp(2rem,10vw,3.3rem)] tracking-[.05em]">{current.word}</p><p class="m-0 text-accent text-[.84rem] font-extrabold">Choose the meaning.</p>{/if}</article>
   {/if}
-  <div class="w-[min(100%,28rem)] grid content-start gap-[.45rem] min-h-[13.8rem]" lang={drill ? settings.lang : undefined}>{#each options as choice}<button type="button" value={choice} onclick={() => choose(choice)} disabled={answer !== null} class="btn-play btn-play-choice has-flag w-full disabled:opacity-100 {answer !== null && choice === expected ? 'bg-success text-[#fffdf7]' : answer === choice ? 'border-error bg-[#fff2e8] text-error shadow-none' : ''}">{choice}<span class="choice-flag">{#if answer !== null && choice === expected}<IconCheck aria-hidden="true" />{:else if answer === choice}<IconClose class="text-error" aria-hidden="true" />{/if}</span></button>{/each}</div>
+  <div class="w-[min(100%,28rem)] grid content-start gap-[.45rem] min-h-[13.8rem]" lang={drill ? settings.lang : undefined}>{#each options as choice}<button type="button" value={choice} onclick={() => choose(choice)} disabled={answer !== null} class="btn-play btn-play-choice has-flag w-full disabled:opacity-100 {answer !== null && choice === expected ? 'bg-success text-[#fffdf7]' : answer === choice ? 'border-error bg-[#fff2e8] text-error shadow-none' : ''}">{choice}<span class="choice-flag">{#if answer !== null && choice === expected}<IconCheck aria-hidden="true" />{:else if answer === choice}<IconClose class="text-error" aria-hidden="true" />{/if}</span></button>{/each}<p class="alltag-keys" aria-hidden="true">{m.quiz_keys({ count: options.length }, { locale: settings.interfaceLocale })}</p></div>
   <!-- Always in place, so the choices do not move when it appears. -->
   <button class="btn-play btn-play-ink {answer ? '' : 'invisible'}" onclick={next} tabindex={answer ? 0 : -1} aria-hidden={!answer}>{m.alltag_continue({}, { locale: settings.interfaceLocale })}</button>
 </section>
+
+<style>
+  .alltag-keys { margin:0;text-align:center;color:var(--text-soft);font-size:.75rem;font-weight:800;letter-spacing:.04em; }
+  @media (pointer: coarse) { .alltag-keys { display:none; } }
+</style>
