@@ -202,17 +202,3 @@ export function roundTiming(rule: Pick<DifficultyRule, 'seconds' | 'drawShare'>,
   const share = Math.min(0.92, rule.drawShare * SPEED_FACTOR[speed]);
   return { seconds, drawMs: Math.round(seconds * share * 1000) };
 }
-
-/**
- * Where an arrow key moves a single-choice row (like a native radio group): left/right step and
- * wrap, up/down step the other way, and the horizontal keys follow the reading direction in a
- * right-to-left interface. Returns null for other keys or an empty row.
- */
-export function radioStep(index: number, key: string, count: number, rtl = false): number | null {
-  if (count <= 0) return null;
-  const horizontal = key === 'ArrowRight' ? (rtl ? -1 : 1) : key === 'ArrowLeft' ? (rtl ? 1 : -1) : 0;
-  const vertical = key === 'ArrowDown' ? 1 : key === 'ArrowUp' ? -1 : 0;
-  const step = horizontal || vertical;
-  if (!step) return null;
-  return (Math.max(0, index) + step + count) % count;
-}

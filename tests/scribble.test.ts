@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { answerOptions, checkGuess, drawableWords, editDistance, foldGuess, guessPoints, orderStrokes, outlinePoints, pickWords, radioStep } from '../src/lib/scribble/scribble';
+import { answerOptions, checkGuess, drawableWords, editDistance, foldGuess, guessPoints, orderStrokes, outlinePoints, pickWords } from '../src/lib/scribble/scribble';
 
 const seeded = (seed = 1) => () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
 
@@ -119,22 +119,5 @@ describe('Scribble timing settings', async () => {
   it('always lets Lilith finish before the clock runs out', () => {
     const slowHard = roundTiming(DIFFICULTIES.hard, 'short', 'slow');
     expect(slowHard.drawMs).toBeLessThan(slowHard.seconds * 1000);
-  });
-});
-
-describe('arrow keys in a choice row', () => {
-  it('steps and wraps horizontally, the other way in rtl', () => {
-    expect(radioStep(0, 'ArrowRight', 3)).toBe(1);
-    expect(radioStep(2, 'ArrowRight', 3)).toBe(0);
-    expect(radioStep(0, 'ArrowLeft', 3)).toBe(2);
-    expect(radioStep(0, 'ArrowRight', 3, true)).toBe(2);
-    expect(radioStep(0, 'ArrowLeft', 3, true)).toBe(1);
-  });
-
-  it('steps with up and down, and ignores other keys', () => {
-    expect(radioStep(1, 'ArrowDown', 3)).toBe(2);
-    expect(radioStep(0, 'ArrowUp', 3)).toBe(2);
-    expect(radioStep(1, 'Enter', 3)).toBeNull();
-    expect(radioStep(1, 'ArrowRight', 0)).toBeNull();
   });
 });

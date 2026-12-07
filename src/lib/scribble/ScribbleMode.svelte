@@ -20,7 +20,8 @@
   import LilithSketch from './LilithSketch.svelte';
   import ScribbleInvite from './ScribbleInvite.svelte';
   import GroupScribble from './GroupScribble.svelte';
-  import { answerOptions, checkGuess, DIFFICULTIES, drawableWords, pickDifficulty, pickWords, radioStep, roundPoints, roundTiming, type Difficulty, type ScribbleSpeed, type ScribbleTime } from './scribble';
+  import { answerOptions, checkGuess, DIFFICULTIES, drawableWords, pickDifficulty, pickWords, roundPoints, roundTiming, type Difficulty, type ScribbleSpeed, type ScribbleTime } from './scribble';
+  import { radioStep } from '#lib/learn/choiceNav.js';
   import { isTypingTarget, quizKeyAction } from '#lib/learn/keyboard.js';
   import IconCheck from '~icons/material-symbols/check-rounded';
   import IconCross from '~icons/material-symbols/close-rounded';

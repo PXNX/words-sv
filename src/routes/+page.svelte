@@ -27,6 +27,7 @@
 import { haptic } from '#lib/feedback/haptics.js';
   import { type Language } from '#lib/data/vocabulary.js';
   import { REPAIR_WORDS, modeDone, type StreakRepair } from '#lib/streak/clientStreak.js';
+  import { radioStep } from '#lib/learn/choiceNav.js';
   import TodayBadge from '#lib/streak/TodayBadge.svelte';
   import StreakStrip from '#lib/streak/StreakStrip.svelte';
   import MissedStreakSheet from '#lib/streak/MissedStreakSheet.svelte';
@@ -255,12 +256,24 @@ import { haptic } from '#lib/feedback/haptics.js';
   });
   // The chip the learner last picked comes back on the next visit.
   const CHANNEL_KEY = 'wordcircle-home-channel-v1';
+  const CHANNEL_OPTIONS: readonly (Channel | 'all')[] = ['all', ...CHANNELS];
   let channel = $state<Channel | 'all'>('all');
   function chooseChannel(next: Channel | 'all') {
     channel = next;
     localStorage.setItem(CHANNEL_KEY, next);
   }
   const visibleModes = $derived(modesForChannel(channel, settings.lang));
+  // The chips are a radio group, so arrows move between them (and follow the reading direction).
+  function onChannelKeydown(event: KeyboardEvent, option: Channel | 'all') {
+    const next = radioStep(CHANNEL_OPTIONS.indexOf(option), event.key, CHANNEL_OPTIONS.length, document.documentElement.dir === 'rtl');
+    if (next === null) return;
+    event.preventDefault();
+    const target = CHANNEL_OPTIONS[next];
+    if (!target) return;
+    chooseChannel(target);
+    const row = (event.currentTarget as HTMLElement).closest('.home-chips');
+    void Promise.resolve().then(() => row?.querySelectorAll<HTMLButtonElement>('[role="radio"]')[next]?.focus());
+  }
   // With "All" the cards keep their groups; a single channel is one flat list, its main modes first.
   const cardGroups = $derived<{ group: HomeGroup | null; modes: HomeMode[] }[]>(channel === 'all'
     ? HOME_GROUPS.map((group) => ({ group, modes: visibleModes.filter((mode) => mode.group === group) })).filter((entry) => entry.modes.length > 0)
@@ -533,8 +546,8 @@ import { haptic } from '#lib/feedback/haptics.js';
     </div>
     <div class="home-main">
     <div class="home-chips" role="radiogroup" aria-label={m.channel_filter({}, { locale: settings.interfaceLocale })}>
-      {#each ['all', ...CHANNELS] as const as option (option)}
-        <button type="button" role="radio" aria-checked={channel === option} class:selected={channel === option} style={option === 'all' ? '' : `--skill:var(--skill-${option})`} onclick={() => chooseChannel(option)}>{#if option !== 'all'}<i aria-hidden="true"></i>{/if}{channelLabels[option]}</button>
+      {#each CHANNEL_OPTIONS as option (option)}
+        <button type="button" role="radio" aria-checked={channel === option} tabindex={channel === option ? 0 : -1} class:selected={channel === option} style={option === 'all' ? '' : `--skill:var(--skill-${option})`} onclick={() => chooseChannel(option)} onkeydown={(event) => onChannelKeydown(event, option)}>{#if option !== 'all'}<i aria-hidden="true"></i>{/if}{channelLabels[option]}</button>
       {/each}
     </div>
     {#each cardGroups as entry (entry.group ?? channel)}

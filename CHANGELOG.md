@@ -12,6 +12,10 @@ translated.
 
 ## Unreleased
 
+### Improved
+#### home
+- The channel chips behave like a real radio group: arrow keys move between them, and only the chosen one is in the tab order
+
 ### New
 #### settings
 - "Show the tutorials again" reopens the guided first round of every game on your next visit
