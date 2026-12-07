@@ -309,4 +309,5 @@
   :global(html.dark) .placement h1,:global(html.dark) .placement-word { color:#fffdf7; }
   :global(html.dark) .placement-panel p,:global(html.dark) .placement-note { color:rgba(255,253,247,.72); }
   :global(html.dark) .placement-bar { background:rgba(255,253,247,.14); }
+  :global(html.dark) .placement-kicker { color:#e6a527; }
 </style>

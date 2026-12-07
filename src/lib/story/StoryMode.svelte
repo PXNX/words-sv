@@ -1141,4 +1141,5 @@ const firstTry = $derived(interactiveIndices.filter((index) => !wrong[index]?.le
   :global(html.dark) .story-options button.missed { border-color:#f08a7e;background:rgba(192,57,43,.2);color:#ffc2b8; }
   :global(html.dark) .story-word { background:rgba(230,165,39,.36); }
   :global(html.dark) .story-listen { box-shadow:2px 2px 0 #0b1626;color:#e6a527; }
+  :global(html.dark) .story-header p,:global(html.dark) .story-bubble b,:global(html.dark) .story-prompt { color:#f0b94a; }
 </style>

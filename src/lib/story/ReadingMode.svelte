@@ -717,4 +717,5 @@ import { page } from '$app/state';
   :global(html.dark) .word-sheet-cases dt small { background:#e6a527;color:#152b47; }
   :global(html.dark) .word-sheet-hint { color:rgba(255,253,247,.62); }
   :global(html.dark) .character-portrait { border-color:rgba(255,253,247,.2);background:radial-gradient(circle at 50% 34%,#2b4a73 0%,#152b47 72%); }
+  :global(html.dark) .reading-shelf-count,:global(html.dark) .reading-keys,:global(html.dark) .reading-hint { color:rgba(255,253,247,.72); }
 </style>

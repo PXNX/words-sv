@@ -74,4 +74,5 @@
   :global(html.dark) .cloud-note { color:rgba(255,253,247,.68); }
   :global(html.dark) label { color:rgba(255,253,247,.9); }
   :global(html.dark) label a { color:#f0c46a; }
+  :global(html.dark) .cloud-status { color:#86efac; }
 </style>

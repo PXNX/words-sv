@@ -16,6 +16,10 @@ translated.
 #### legal
 - The legal pages now live at English URLs (`/privacy`, `/imprint`, `/terms`, `/withdrawal`); old links redirect
 
+### Fixed
+#### dark mode
+- Kickers, speaker names, hints and status colors stay readable on the dark background
+
 ### New
 #### grammar
 - A German topic on the two-way prepositions (Akkusativ for direction, Dativ for place)

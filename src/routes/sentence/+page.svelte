@@ -124,4 +124,5 @@
   :global(html.dark) .writing-prompt-topic { color: #fffdf7; }
   :global(html.dark) .writing-prompt-hint { color: rgba(255, 253, 247, 0.7); }
   :global(html.dark) .writing-area { border-color: rgba(255, 253, 247, 0.24); background: #152b47; color: rgba(255, 253, 247, 0.9); }
+  :global(html.dark) .writing-meta { color: rgba(255, 253, 247, .72); }
 </style>

@@ -712,4 +712,7 @@
   :global(html.dark) .mock-review-item { background:rgba(255,253,247,.06); }
   :global(html.dark) .mock-review-a.wrong { color:#f2a09a; }
   :global(html.dark) .mock-review-a.right { color:#9edbb6; }
+  :global(html.dark) .mock-kicker { color:#e6a527; }
+  :global(html.dark) .mock-trend { color:#86efac; }
+  :global(html.dark) .mock-trend.down { color:#ffc2b8; }
 </style>

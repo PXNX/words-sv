@@ -198,4 +198,5 @@
   :global(html.dark) .reference-body { color: rgba(255, 253, 247, 0.9); }
   :global(html.dark) .writing-area { border-color: rgba(255, 253, 247, 0.24); background: #152b47; color: rgba(255, 253, 247, 0.9); }
   :global(html.dark) .progress { background: rgba(255, 253, 247, 0.14); }
+  :global(html.dark) .writing-meta { color: rgba(255, 253, 247, .72); }
 </style>

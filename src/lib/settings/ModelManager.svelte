@@ -401,4 +401,6 @@
   .model-summary { display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem;margin-top:.9rem;font-size:.875rem;font-weight:700;opacity:.85; }
   .models :global(.btn-play svg) { width:.95rem;height:.95rem; }
   :global(html.dark) .model-best { background:#e6a527;color:#172a45; }
+  :global(html.dark) .model-ok { color:#86efac; }
+  :global(html.dark) .model-warn { color:#fcd34d; }
 </style>
