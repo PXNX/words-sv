@@ -1497,5 +1497,6 @@
   "alltag_which_number": "Which number is this?",
   "alltag_spell_number": "How is this number spelled?",
   "sentence_submit_hint": "Ctrl/⌘ + Enter to submit",
-  "scribble_keys": "1–{count} to choose"
+  "scribble_keys": "1–{count} to choose",
+  "pronunciation_keys": "L listen · M speak · N next"
 }

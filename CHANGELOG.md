@@ -13,6 +13,10 @@ translated.
 ## Unreleased
 
 ### Improved
+#### pronunciation
+- Shortcuts on a desktop: L or Space hears the sample, M toggles the mic, N is the next word, D the meaning
+
+### Improved
 #### scribble
 - Guess from the keyboard on a desktop: 1–4 pick an answer
 

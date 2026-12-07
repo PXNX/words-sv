@@ -1,6 +1,8 @@
 <script lang="ts">
   import { recordAnswer } from '#lib/profile/cosmetics.svelte.js';
   import { m } from '#lib/paraglide/messages.js';
+  import { pronunciationKeyAction } from './pronunciationKeys.js';
+  import { isTypingTarget } from '#lib/learn/keyboard.js';
   import { onMount, untrack } from 'svelte';
   import { settings } from '#lib/state/settings.svelte.js';
   import { wordDefinitions, wordMetadata } from '#lib/data/vocabulary.js';
@@ -404,7 +406,22 @@
       if (currentWord) void startListening();
     });
   });
+
+  // On a desktop: L or Space hears the sample, M toggles the mic, N is the next word, D the meaning.
+  function handleKeydown(event: KeyboardEvent) {
+    if (event.metaKey || event.ctrlKey || event.altKey || isTypingTarget(event.target)) return;
+    const action = pronunciationKeyAction(event.key, { speaking, micSupported });
+    if (!action) return;
+    event.preventDefault();
+    if (action === 'play') void speak();
+    else if (action === 'next') nextWord();
+    else if (action === 'definition') showDefinition = !showDefinition;
+    else if (listening) stopListening();
+    else void startListening(true);
+  }
 </script>
+
+<svelte:window onkeydown={handleKeydown} />
 
 <section class="flex-1 min-h-0 grid content-center justify-items-center gap-4 p-[clamp(1rem,4vw,2rem)] overflow-y-auto bg-[color:#ede4d5] dark:bg-[color:#213a5d]" aria-label={m.pronunciation_practice({}, { locale: settings.interfaceLocale })}>
   {#if currentWord}
@@ -458,6 +475,7 @@
       </div>
     </article>
     <button type="button" class={`btn-play ${matchState === 'correct' ? 'btn-play-go' : 'btn-play-ink'}`} onclick={nextWord}>{m.pronunciation_next({}, { locale: settings.interfaceLocale })}</button>
+    <p class="pronunciation-keys" aria-hidden="true">{m.pronunciation_keys({}, { locale: settings.interfaceLocale })}</p>
   {:else}<p class="text-accent font-bold">{m.pronunciation_none({}, { locale: settings.interfaceLocale })}</p>{/if}
 </section>
 
@@ -480,4 +498,6 @@
   @media (prefers-reduced-motion: reduce) { .wave-bar.wave-active { animation:none;transform:scaleY(.8); } .listening-dot { animation:none; } }
   :global(html.dark) .wave-panel { border-color:rgba(255,253,247,.2);background:rgba(255,253,247,.06); }
   :global(html.dark) .wave-toggle { border-color:rgba(255,253,247,.32);color:#e6a527; }
+  .pronunciation-keys { margin:0;text-align:center;color:var(--text-soft);font-size:.75rem;font-weight:800;letter-spacing:.04em; }
+  @media (pointer: coarse) { .pronunciation-keys { display:none; } }
 </style>
