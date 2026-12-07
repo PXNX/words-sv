@@ -37,7 +37,6 @@ import { haptic } from '#lib/feedback/haptics.js';
   import { readDueVocabulary } from '#lib/vocab/spacedRepetition.js';
   import { readMissedWords } from '#lib/story/missedWords.js';
   import { dueReviewEntries } from '#lib/review/ledger.js';
-  import IconSettings from '~icons/material-symbols/settings-rounded';
   import IconChevronRight from '~icons/material-symbols/chevron-right-rounded';
   import IconDictionary from '~icons/material-symbols/menu-book-rounded';
   import IconTranslate from '~icons/material-symbols/translate-rounded';

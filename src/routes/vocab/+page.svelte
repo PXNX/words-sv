@@ -24,7 +24,7 @@
   import SessionDots, { type DotState } from '#lib/learn/SessionDots.svelte';
   import { gradeFromAnswer, type Grade } from '#lib/review/scheduler.js';
   import type { ReviewProgress } from '#lib/vocab/spacedRepetition.js';
-  import { checkTyped, isBuildable, isRecall, pickPromptKind, scrambleLetters, type PromptKind } from '#lib/learn/modality.js';
+  import { checkTyped, isBuildable, pickPromptKind, scrambleLetters, type PromptKind } from '#lib/learn/modality.js';
   import { pictureFor } from '#lib/learn/pictures.js';
   import { wordMetadata } from '#lib/data/vocabulary.js';
   import PhysicsTiles from '#lib/app/PhysicsTiles.svelte';

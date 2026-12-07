@@ -132,16 +132,6 @@
   }
 </script>
 
-<!-- Eyes and mouth shared by the newer animals: they follow the mood and blink like the rest -->
-{#snippet basicEyes(left: number, right: number, y: number, r: number)}
-  {#if mood === 'happy'}
-    <path class="story-eyes" d="M{left - r} {y + 1}q{r} {-r * 1.4} {r * 2} 0M{right - r} {y + 1}q{r} {-r * 1.4} {r * 2} 0" fill="none" stroke="#172a45" stroke-width="2.4" stroke-linecap="round" />
-  {:else}
-    <g class="story-eyes"><circle cx={left} cy={y} r={mood === 'surprised' ? r * 1.3 : r} fill="#172a45" /><circle cx={right} cy={y} r={mood === 'surprised' ? r * 1.3 : r} fill="#172a45" /><circle cx={left + r * 0.35} cy={y - r * 0.4} r={r * 0.35} fill="#fffdf7" /><circle cx={right + r * 0.35} cy={y - r * 0.4} r={r * 0.35} fill="#fffdf7" /></g>
-  {/if}
-  {#if mood === 'sad'}<path d="M{left - r * 1.6} {y - r * 2.2}q{r * 1.6} 0 {r * 2.8} {-r * 1.1}M{right + r * 1.6} {y - r * 2.2}q{-r * 1.6} 0 {-r * 2.8} {-r * 1.1}" fill="none" stroke="#172a45" stroke-width="1.8" stroke-linecap="round" opacity=".7" />{/if}
-  {#if mood === 'surprised' || mood === 'curious'}<path d="M{left - r * 1.4} {y - r * 2.4}q{r * 1.4} {-r * 1.2} {r * 2.8} 0M{right - r * 1.4} {y - r * (mood === 'curious' ? 1.9 : 2.4)}q{r * 1.4} {-r * (mood === 'curious' ? 0.6 : 1.2)} {r * 2.8} 0" fill="none" stroke="#172a45" stroke-width="1.8" stroke-linecap="round" opacity=".7" />{/if}
-{/snippet}
 {#snippet animalMouth(x: number, y: number, w: number)}
   {#if mood === 'surprised'}
     <ellipse class="story-mouth-closed" cx={x} cy={y} rx={w * 0.5} ry={w * 0.65} fill="#5a1f28" />

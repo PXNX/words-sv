@@ -117,7 +117,7 @@ export default async function streakProgress(req: ApiRequest, res: ApiResponse) 
 			merged.hangmanCompleted = merged.hangmanCompleted || Boolean(snapshot.hangmanCompleted);
 			merged.anagramCompleted = merged.anagramCompleted || Boolean(snapshot.anagramCompleted);
 			merged.pairsCompleted = merged.pairsCompleted || Boolean(snapshot.pairsCompleted);
-			merged.tabooCompleted = merged.tabooCompleted || Boolean(snapshot.tabooCompleted),
+			merged.tabooCompleted = merged.tabooCompleted || Boolean(snapshot.tabooCompleted);
 			merged.sentenceCompleted = merged.sentenceCompleted || Boolean(snapshot.sentenceCompleted);
 			// The later week wins ("2026-W46" > "2026-W45"), so a shield used offline stays used.
 			if (typeof snapshot.proShieldWeek === 'string' && /^\d{4}-W\d{2}$/u.test(snapshot.proShieldWeek) && snapshot.proShieldWeek > (merged.proShieldWeek ?? '')) merged.proShieldWeek = snapshot.proShieldWeek;

@@ -87,4 +87,10 @@ export default tseslint.config(
       '@typescript-eslint/no-explicit-any': 'warn',
     },
   },
+  {
+    // Test doubles stand in for pg rows and HTTP bodies whose shapes differ per test; typing every
+    // mock precisely would add noise without catching anything the assertions do not already.
+    files: ['tests/**/*.ts'],
+    rules: { '@typescript-eslint/no-explicit-any': 'off' },
+  },
 );
