@@ -13,6 +13,10 @@ translated.
 ## Unreleased
 
 ### Improved
+#### speaking
+- Shortcuts for the speaking prompts on a desktop: L hears the prompt, M starts or stops the mic, N moves on
+
+### Improved
 #### listen
 - Shortcuts in the listening lab on a desktop: Space plays, S slowly, N next, R shows the answer, Enter checks
 
