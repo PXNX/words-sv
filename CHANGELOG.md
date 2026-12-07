@@ -12,144 +12,6 @@ translated.
 
 ## Unreleased
 
-### Improved
-#### reading
-- Answer the questions from the keyboard on a desktop: 1–4 solve the next open question
-
-### Improved
-#### app
-- The cards on the store, profile and invite pages settle in one after another
-#### settings
-- The section with sharing and about links is called "Share and more", since the friends block lives on the profile page
-
-### Improved
-#### speaking
-- Shortcuts for the speaking prompts on a desktop: L hears the prompt, M starts or stops the mic, N moves on
-
-### Improved
-#### listen
-- Shortcuts in the listening lab on a desktop: Space plays, S slowly, N next, R shows the answer, Enter checks
-
-### Improved
-#### story
-- Play a story from the keyboard on a desktop: Enter continues, 1–3 answer a question
-
-### Improved
-#### conversation
-- The voice model is prepared when the partner first speaks, not when the page opens
-
-### Improved
-#### profile
-- A newly reached language level is celebrated with a short confetti and a badge
-
-### Improved
-#### script
-- Walk the letter cards with the arrow keys on a desktop and hear the focused letter with Enter
-
-### New
-#### store
-- A shop page gathers Pro, the streak shield, the Pro gift and the way to your character items
-
-### Improved
-#### pronunciation
-- Every label and status line speaks your interface language, not a hardcoded English
-
-### Improved
-#### script
-- Learn the script from the keyboard on a desktop: Enter starts the quiz, 1–4 answer
-
-### Improved
-#### placement
-
-- Answer the placement exam from the keyboard on a desktop (1–5 to choose, Enter to move on)
-
-### Improved
-#### mock
-- The result tells you how ready you are: ready, almost, or worth more practice
-
-### Improved
-#### conversation
-- Pick who you talk to from the cast instead of only drawing a random partner
-
-### Improved
-#### reading
-- The text shelf shows how far you got in each text, with a check when every question is solved
-
-### Improved
-#### store
-- Pro shows how many days are left, not just the end date
-#### profile
-- The invite page links to your shared profile and celebrates when the friend reward is reached
-
-### Improved
-#### dictionary
-- The word of the day prefers words that are due for review, and says when one is
-
-### Improved
-#### dictionary
-- The word of the day can go straight into your review queue
-
-### New
-#### profile
-- Share your profile with friends: publish it (opt-in) and send the /profile/<code> link – only name, character, languages and levels are shown, never your Telegram id
-
-### New
-#### profile
-- Signing in now asks you to accept the terms, the privacy note and the withdrawal information first
-- A Widerruf page: how to unlink your account, object to processing and get an accidental donation back
-
-### Improved
-#### grammar
-- Order sentence words from the keyboard on a desktop: a number picks a tile, Backspace takes it back
-
-### Improved
-#### alltag
-- Play the everyday drill from the keyboard on a desktop: 1–4 answer, Enter moves on
-
-### Improved
-#### circle
-- Walk the board with the arrow keys in definitions mode and open a cell with Enter
-
-### Improved
-#### pairs
-- Walk the card board with the arrow keys on a desktop, following the reading direction
-
-### Improved
-#### mock
-- Take the mock exam from the keyboard on a desktop: Enter starts a section, 1–5 answer
-
-### Improved
-#### dictionary
-- Walk the search results with the arrow keys and open one with Enter
-
-### Improved
-#### vocab
-- Play the quiz from the keyboard on a desktop: 1–4 pick an answer, Enter rates or continues
-
-### Improved
-#### story
-- Finishing a story for the first time is celebrated with a little confetti
-
-### Improved
-#### grammar
-- The answer choices of a grammar topic come in a fresh order, so the right one is not always first
-#### home
-- Lilith still purrs when you tap or hold her, even with reduced motion – only the automatic motion stops
-
-### New
-#### home
-- Word of the day: one word you have not learned yet or keep getting wrong, with its article, type and pronunciation – tap the card to flip it and check the meaning
-#### profile
-- Your language levels on your identity card – the level you reached in every language you practised – and a button to share the card
-- An invite page with your shared profile, invite link, friends count and the reward progress
-#### app
-- More room on tablets and desktops: every page's sheet grows with the screen, the home cards flow in two columns on wide screens, and tablets pair the day card with the word of the day
-- The mock exam intro shows your recent attempts and whether you are improving
-
-### Improved
-#### mock
-- The mock exam intro shows your recent attempts and whether you are improving
-
 ## 2026-12-07
 
 A profile page, timed mock exams and audio-to-audio conversations
@@ -160,9 +22,24 @@ A profile page, timed mock exams and audio-to-audio conversations
 
 #### profile
 - A dedicated profile page: your character with its look editor, your streak, friends and inviting, the Pro gift, and a way to your progress
+- Share your profile with friends: publish it (opt-in) and send the /profile/<code> link – only name, character, languages and levels are shown, never your Telegram id
+- Signing in now asks you to accept the terms, the privacy note and the withdrawal information first
+- A Widerruf page: how to unlink your account, object to processing and get an accidental donation back
+- Your language levels on your identity card – the level you reached in every language you practised – and a button to share the card
+- An invite page with your shared profile, invite link, friends count and the reward progress
 
 #### settings
 - The legal links (imprint, privacy, terms, credits) moved into Settings → About
+
+#### store
+- A shop page gathers Pro, the streak shield, the Pro gift and the way to your character items
+
+#### home
+- Word of the day: one word you have not learned yet or keep getting wrong, with its article, type and pronunciation – tap the card to flip it and check the meaning
+
+#### app
+- More room on tablets and desktops: every page's sheet grows with the screen, the home cards flow in two columns on wide screens, and tablets pair the day card with the word of the day
+- The mock exam intro shows your recent attempts and whether you are improving
 
 ### Improved
 #### changelog
@@ -170,6 +47,76 @@ A profile page, timed mock exams and audio-to-audio conversations
 
 #### rtl
 - Right-to-left fixes for alignment and spacing in grammar topics, the listening lab and shadowing
+
+#### reading
+- Answer the questions from the keyboard on a desktop: 1–4 solve the next open question
+- The text shelf shows how far you got in each text, with a check when every question is solved
+
+#### app
+- The cards on the store, profile and invite pages settle in one after another
+
+#### settings
+- The section with sharing and about links is called "Share and more", since the friends block lives on the profile page
+
+#### speaking
+- Shortcuts for the speaking prompts on a desktop: L hears the prompt, M starts or stops the mic, N moves on
+
+#### listen
+- Shortcuts in the listening lab on a desktop: Space plays, S slowly, N next, R shows the answer, Enter checks
+
+#### story
+- Play a story from the keyboard on a desktop: Enter continues, 1–3 answer a question
+- Finishing a story for the first time is celebrated with a little confetti
+
+#### conversation
+- The voice model is prepared when the partner first speaks, not when the page opens
+- Pick who you talk to from the cast instead of only drawing a random partner
+
+#### profile
+- A newly reached language level is celebrated with a short confetti and a badge
+- The invite page links to your shared profile and celebrates when the friend reward is reached
+
+#### script
+- Walk the letter cards with the arrow keys on a desktop and hear the focused letter with Enter
+- Learn the script from the keyboard on a desktop: Enter starts the quiz, 1–4 answer
+
+#### pronunciation
+- Every label and status line speaks your interface language, not a hardcoded English
+
+#### placement
+- Answer the placement exam from the keyboard on a desktop (1–5 to choose, Enter to move on)
+
+#### mock
+- The result tells you how ready you are: ready, almost, or worth more practice
+- Take the mock exam from the keyboard on a desktop: Enter starts a section, 1–5 answer
+- The mock exam intro shows your recent attempts and whether you are improving
+
+#### store
+- Pro shows how many days are left, not just the end date
+
+#### dictionary
+- The word of the day prefers words that are due for review, and says when one is
+- The word of the day can go straight into your review queue
+- Walk the search results with the arrow keys and open one with Enter
+
+#### grammar
+- Order sentence words from the keyboard on a desktop: a number picks a tile, Backspace takes it back
+- The answer choices of a grammar topic come in a fresh order, so the right one is not always first
+
+#### alltag
+- Play the everyday drill from the keyboard on a desktop: 1–4 answer, Enter moves on
+
+#### circle
+- Walk the board with the arrow keys in definitions mode and open a cell with Enter
+
+#### pairs
+- Walk the card board with the arrow keys on a desktop, following the reading direction
+
+#### vocab
+- Play the quiz from the keyboard on a desktop: 1–4 pick an answer, Enter rates or continues
+
+#### home
+- Lilith still purrs when you tap or hold her, even with reduced motion – only the automatic motion stops
 
 ## 2026-12-06
 
