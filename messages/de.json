@@ -1423,5 +1423,6 @@
   "listen_pause": "Pause",
   "listen_previous": "Vorherige Geschichte",
   "listen_back": "15 Sekunden zurück",
-  "listen_forward": "15 Sekunden vor"
+  "listen_forward": "15 Sekunden vor",
+  "quiz_keys": "1–{count} wählen · Enter weiter"
 }

@@ -1423,5 +1423,6 @@
   "listen_pause": "Pause",
   "listen_previous": "Previous story",
   "listen_back": "Back 15 seconds",
-  "listen_forward": "Forward 15 seconds"
+  "listen_forward": "Forward 15 seconds",
+  "quiz_keys": "1–{count} to choose · Enter to continue"
 }

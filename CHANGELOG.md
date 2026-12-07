@@ -13,6 +13,10 @@ translated.
 ## Unreleased
 
 ### Improved
+#### vocab
+- Play the quiz from the keyboard on a desktop: 1–4 pick an answer, Enter rates or continues
+
+### Improved
 #### story
 - Finishing a story for the first time is celebrated with a little confetti
 

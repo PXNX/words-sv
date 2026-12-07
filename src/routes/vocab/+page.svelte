@@ -25,6 +25,7 @@
   import { gradeFromAnswer, type Grade } from '#lib/review/scheduler.js';
   import type { ReviewProgress } from '#lib/vocab/spacedRepetition.js';
   import { checkTyped, isBuildable, pickPromptKind, scrambleLetters, type PromptKind } from '#lib/learn/modality.js';
+  import { isTypingTarget, quizKeyAction } from '#lib/learn/keyboard.js';
   import { pictureFor } from '#lib/learn/pictures.js';
   import { wordMetadata } from '#lib/data/vocabulary.js';
   import PhysicsTiles from '#lib/app/PhysicsTiles.svelte';
@@ -50,6 +51,7 @@
     buildPrompt: m.learning_build_prompt({}, { locale: settings.interfaceLocale }),
     check: m.learning_check({}, { locale: settings.interfaceLocale }),
     hint: m.learning_hint({}, { locale: settings.interfaceLocale }),
+    keys: (count: number) => m.quiz_keys({ count }, { locale: settings.interfaceLocale }),
     almost: m.learning_almost({}, { locale: settings.interfaceLocale }),
     answerWas: m.learning_answer_was({}, { locale: settings.interfaceLocale }),
     typePlaceholder: m.learning_type_placeholder({}, { locale: settings.interfaceLocale }),
@@ -292,11 +294,29 @@
     if (promptKind === 'listen' || promptKind === 'dictation') void speak();
   }
   function chooseAnswer(event: MouseEvent) {
-    if (answerStatus || !currentWord || sessionDone) return;
     const chosenWord = (event.currentTarget as HTMLButtonElement).value;
     if (!chosenWord) return;
+    chooseWord(chosenWord);
+  }
+  function chooseWord(chosenWord: string) {
+    if (answerStatus || !currentWord || sessionDone) return;
     selectedChoice = chosenWord;
     resolveAnswer(chosenWord === currentWord);
+  }
+  // On a desktop the quiz is playable without the pointer: 1-4 answer, Enter rates or continues.
+  function handleKeydown(event: KeyboardEvent) {
+    if (event.metaKey || event.ctrlKey || event.altKey || isTypingTarget(event.target)) return;
+    const action = quizKeyAction(event.key, { choices: choiceWords.length, answer: answerStatus });
+    if (!action) return;
+    event.preventDefault();
+    if (action.type === 'choose') {
+      const word = choiceWords[action.index];
+      if (word) chooseWord(word);
+    } else if (action.type === 'continue') {
+      continueLearning();
+    } else if (action.type === 'rate') {
+      rateAnswer(action.grade);
+    }
   }
   // Typed answers: capitals and the article do not matter, one slip in a longer word still counts.
   function checkTypedAnswer(event?: Event) {
@@ -469,6 +489,8 @@
   {#snippet gameSettings()}<GameSetting label={m.style_title({}, { locale: settings.interfaceLocale })}><span></span></GameSetting><LearningStylePicker /><AiModeSettings voice />{/snippet}
 </GameToolbar>
 
+<svelte:window onkeydown={handleKeydown} />
+
 <section
   class="quiz-stage flex-1 min-h-0 grid justify-items-center gap-4 p-[clamp(1rem,4vw,2rem)] overflow-x-hidden overflow-y-auto bg-[color:#ede4d5] dark:bg-[color:#213a5d] bg-[image:radial-gradient(circle_at_50%_15%,rgba(230,165,39,.18),transparent_34%),linear-gradient(rgba(23,42,69,.018)_1px,transparent_1px),linear-gradient(90deg,rgba(23,42,69,.018)_1px,transparent_1px)] bg-[length:auto,24px_24px,24px_24px]"
   aria-label={labels.title}
@@ -619,6 +641,7 @@
             ><span class="flex-1">{#if isDefinitionPrompt}{definitions[word]}{:else}<GenderedWord {word} language={settings.lang} withTransliteration />{/if}</span><span class="choice-mark">{#if answerStatus !== null && word === currentWord}<IconCheck class="text-[#fffdf7]" aria-label={labels.correct} />{:else if answerStatus === 'wrong' && word === selectedChoice}<IconClose class="text-[#c0392b] dark:text-[#ffc2b8]" aria-label={labels.tryAgain} />{/if}</span></button>
           {/each}
         </div>
+        <p class="quiz-keys" aria-hidden="true">{labels.keys(choiceWords.length)}</p>
       {:else}
         <p class="quiz-definition">{currentDefinition || labels.unavailable}</p>
       {/if}
@@ -645,6 +668,8 @@
 
 <style>
   .answer-slot { min-height:5.4rem;display:grid;align-content:start; }
+  .quiz-keys { margin:0;text-align:center;color:var(--text-soft);font-size:.75rem;font-weight:800;letter-spacing:.04em; }
+  @media (pointer: coarse) { .quiz-keys { display:none; } }
   .quiz-tiles :global(.answer-mark) { width:2.9rem;height:2.9rem; }
   /* One height for every kind of card, before and after the answer. */
   .quiz-card { width:min(100%,28rem);height:13.2rem;display:grid;align-content:center;justify-items:center;gap:.55rem;padding:.9rem clamp(1rem,5vw,1.6rem);overflow:hidden;text-align:center; }
