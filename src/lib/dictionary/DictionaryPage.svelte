@@ -193,8 +193,8 @@
         {@const browsing = byLevel(index.entries, browseLevel, browseShown)}
         <p class="dictionary-browse-note">{m.dictionary_browse_note({ shown: num(browsing.list.length), total: num(browsing.total) }, locale)}</p>
         <ul>
-          {#each browsing.list as entry (entry.word)}
-            <li><button type="button" class="dictionary-hit" onclick={() => show(entry)}>
+          {#each browsing.list as entry, at (entry.word)}
+            <li in:fly={{ y: 6, duration: ms(160), delay: ms(Math.min(at, 8) * 18), easing: cubicOut }}><button type="button" class="dictionary-hit" onclick={() => show(entry)}>
               <span class="dictionary-word" lang={settings.lang}>{headword(entry)}</span>
               <span class="dictionary-level">{entry.level.toUpperCase()}</span>
               <small lang={settings.lang}>{entry.definition}</small>
