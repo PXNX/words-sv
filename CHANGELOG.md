@@ -13,6 +13,10 @@ translated.
 ## Unreleased
 
 ### Improved
+#### conversation
+- The voice model is prepared when the partner first speaks, not when the page opens
+
+### Improved
 #### profile
 - A newly reached language level is celebrated with a short confetti and a badge
 

@@ -41,6 +41,17 @@ Things that cost time before. Check the list when a failure looks unrelated to y
 - The preview browser has its own `localStorage`. Pages that need a name redirect to `/` until
   `wordcircle-first-name-v1` is set.
 
+## The browser preview
+
+- `/conversation` can take the whole preview tab down (the target closes, even in a production
+  build): its module graph plus the model runtime is the heaviest page in the app and a
+  memory-limited headless browser may not survive it. That is an environment limit, not proof of
+  a render error - verify conversation changes with `bun run check`, the unit tests and a real
+  browser instead of concluding the page is broken.
+- The preview browser has its own `localStorage`; pages that redirect without a name need
+  `wordcircle-first-name-v1` (and often `wordcircle-root-onboarding-v1=complete`) set first.
+- The dev server is pinned to port 5317; the production preview (`bun run preview`) is on 4173.
+
 ## Git
 
 - Several sessions may share the checkout. Never `git add -A`, never stash/reset files you did not

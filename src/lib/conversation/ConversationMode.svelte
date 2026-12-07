@@ -555,9 +555,8 @@
       if ('speechSynthesis' in window) window.speechSynthesis.removeEventListener('voiceschanged', refreshVoices);
     };
   });
-  $effect(() => {
-    if (naturalVoiceUsable()) void prepareNatural(settings.lang);
-  });
+  // The voice model is prepared when the partner first speaks (speak() below), not on opening
+  // the page: merely looking at the setup screen must not download or allocate a voice.
 </script>
 
 <section class="talk" aria-label={labels.title}>
