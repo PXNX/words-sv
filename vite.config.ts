@@ -42,6 +42,11 @@ export default defineConfig({
   worker: { format: 'es' },
   server: {
     host: '0.0.0.0',
+    // A fixed dev port: several projects run on this machine, and drifting to a free port (or
+    // clashing with another Vite app on 5173) made previews land on the wrong app. strictPort
+    // fails loudly instead of silently moving somewhere else.
+    port: 5317,
+    strictPort: true,
     allowedHosts: true,
     // The API server runs next to the database; in dev it is reached through this proxy, so the
     // Telegram login flow (mock mode: TELEGRAM_MOCK on the server) works without Vercel.
