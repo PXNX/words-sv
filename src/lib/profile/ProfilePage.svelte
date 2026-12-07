@@ -9,7 +9,6 @@
   import { m } from '#lib/paraglide/messages.js';
   import { getTextDirection } from '#lib/paraglide/runtime.js';
   import { settings } from '#lib/state/settings.svelte.js';
-  import { slide } from 'svelte/transition';
   import AvatarEditor from './AvatarEditor.svelte';
   import ProfileIdentity from './ProfileIdentity.svelte';
   import StoryCharacter from '#lib/story/StoryCharacter.svelte';
@@ -26,7 +25,6 @@
   const locale = $derived({ locale: settings.interfaceLocale });
   const interfaceDirection = $derived(getTextDirection(settings.interfaceLocale));
 
-  let editingLook = $state(false);
   let telegram = $state<TelegramStatus | null>(null);
   let inviteCopied = $state(false);
 
@@ -52,7 +50,6 @@
   }
 
   onMount(() => {
-    if (new URLSearchParams(location.search).get('look') === '1') editingLook = true;
     void settings.refreshStreak();
     refreshTelegram();
   });
@@ -64,19 +61,17 @@
   <section class="panel-play profile-card" aria-labelledby="profile-me-heading">
     <h2 id="profile-me-heading" class="profile-kicker">{m.profile_title({}, locale)}</h2>
     <div class="profile-head">
-      <button type="button" class="profile-face" onclick={() => (editingLook = !editingLook)} aria-label={m.profile_edit({}, locale)} aria-expanded={editingLook}><StoryCharacter id="kumar" avatar={settings.avatar ?? defaultAvatar} mood="happy" /></button>
+      <span class="profile-face"><StoryCharacter id="kumar" avatar={settings.avatar ?? defaultAvatar} mood="happy" /></span>
       <div class="profile-me">
         <p class="profile-name">{settings.firstName || m.profile_name_empty({}, locale)}</p>
         <p class="profile-hint">{m.profile_hint({}, locale)}</p>
       </div>
     </div>
-    {#if !editingLook}<ProfileIdentity />{/if}
-    <button type="button" class="btn-play btn-play-sm {editingLook ? 'btn-play-soft' : 'btn-play-sun'} profile-edit-btn" onclick={() => (editingLook = !editingLook)} aria-expanded={editingLook}>{editingLook ? m.cosmetic_close({}, locale) : m.profile_edit({}, locale)}</button>
-    {#if editingLook}
-      <div class="profile-editor" transition:slide={{ duration: 260 }}>
-        <AvatarEditor value={settings.avatar ?? defaultAvatar} onchange={(next) => settings.setAvatar(next)} shop />
-      </div>
-    {/if}
+    <ProfileIdentity />
+    <!-- The look editor is part of the page: always open, nothing to close. -->
+    <div class="profile-editor">
+      <AvatarEditor value={settings.avatar ?? defaultAvatar} onchange={(next) => settings.setAvatar(next)} shop />
+    </div>
   </section>
 
   <section class="panel-play profile-card" aria-labelledby="profile-streak-heading">
@@ -117,7 +112,6 @@
   .profile-me { display:grid;gap:.15rem;min-width:0; }
   .profile-name { margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text);font-family:var(--font-display);font-size:1.45rem;line-height:1.1; }
   .profile-hint { margin:0;color:var(--text-soft);font-size:.8125rem;font-weight:700;line-height:1.4; }
-  .profile-edit-btn { justify-self:start; }
   .profile-editor { margin-top:.2rem; }
   .profile-progress { display:flex;align-items:center;justify-content:space-between;gap:.4rem;margin-top:.2rem;padding-top:.6rem;border-top:1.5px dashed color-mix(in srgb, currentColor 18%, transparent);color:var(--color-accent);font-size:.9rem;font-weight:900;text-decoration:none; }
   .profile-progress :global(svg) { width:1.1rem;height:1.1rem; transition: transform .2s ease; }
