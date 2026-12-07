@@ -84,7 +84,8 @@
     if (engine.voices?.length) parts.push(m.models_voices_count({ count: String(engine.voices.length) }, { locale }));
     // Kitten's model only has a WebAssembly build; the others take the GPU when the check passed.
     if (engine.runtime === 'model') parts.push(deviceAbilities().webgpu && id !== 'kitten' ? 'WebGPU' : 'WebAssembly');
-    if (engine.languages !== 'all') parts.push(engine.languages.map((code) => code.toUpperCase()).join(' · '));
+    // What it can speak: every language the app teaches, or the few it covers.
+    parts.push(engine.languages === 'all' ? m.models_all_languages({}, { locale }) : engine.languages.map((code) => code.toUpperCase()).join(' · '));
     return parts.join(' · ');
   }
   function voiceHint(id: VoiceEngineId): string {

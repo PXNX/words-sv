@@ -1513,5 +1513,6 @@
   "dictionary_more_words": "Mehr laden ({count})",
   "mock_length": "Länge",
   "mock_length_full": "Komplett",
-  "mock_length_quick": "Kurz"
+  "mock_length_quick": "Kurz",
+  "models_all_languages": "alle Sprachen"
 }

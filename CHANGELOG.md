@@ -13,6 +13,10 @@ translated.
 ## Unreleased
 
 ### Improved
+#### settings
+- Each voice engine now says what it can speak: "all languages" or the few it covers
+
+### Improved
 #### profile
 - The invite steps settle in one after another
 
