@@ -29,9 +29,9 @@ pub fn supported_lang(lang: &str) -> &'static str {
 
 fn legal(ctx: &TextContext) -> HashMap<&'static str, String> {
     HashMap::from([
-        ("terms", format!("{}/bedingungen", ctx.legal_base_url)),
-        ("privacy", format!("{}/datenschutz", ctx.legal_base_url)),
-        ("imprint", format!("{}/impressum", ctx.legal_base_url)),
+        ("terms", format!("{}/terms", ctx.legal_base_url)),
+        ("privacy", format!("{}/privacy", ctx.legal_base_url)),
+        ("imprint", format!("{}/imprint", ctx.legal_base_url)),
     ])
 }
 

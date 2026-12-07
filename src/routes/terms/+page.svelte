@@ -5,7 +5,7 @@
 
 <LegalPage title="Nutzungs- und Spendenbedingungen" kicker="Bedingungen">
   <h2>1. Geltungsbereich</h2>
-  <p>Diese Bedingungen gelten für die Web-App WordCircle (words-sv.vercel.app), den Telegram-Bot @word_circle_bot und dessen Mini-App. Anbieter ist {operator.name} (siehe <a href="/impressum">Impressum</a>).</p>
+  <p>Diese Bedingungen gelten für die Web-App WordCircle (words-sv.vercel.app), den Telegram-Bot @word_circle_bot und dessen Mini-App. Anbieter ist {operator.name} (siehe <a href="/imprint">Impressum</a>).</p>
 
   <h2>2. Nutzung</h2>
   <p>WordCircle ist kostenlos und ohne Konto nutzbar. Es gibt keine kostenpflichtigen Funktionen und keine Abonnements. Wir bemühen uns um einen stabilen Betrieb, schulden aber keine bestimmte Verfügbarkeit und dürfen Funktionen ändern oder einstellen. Dein Fortschritt liegt in deinem Browser; wenn du dessen Daten löschst, geht er verloren.</p>

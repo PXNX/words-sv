@@ -40,7 +40,7 @@ impl Config {
             .trim_end_matches('/')
             .to_string();
         let support_contact = env::var("SUPPORT_CONTACT")
-            .unwrap_or_else(|_| format!("{legal_base_url}/impressum"));
+            .unwrap_or_else(|_| format!("{legal_base_url}/imprint"));
         Self {
             token,
             container,

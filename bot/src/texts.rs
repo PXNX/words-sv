@@ -99,9 +99,9 @@ pub fn t(cfg: &Config, lang: &str, key: &str, args: TextArgs<'_>) -> String {
         _ => return key.to_string(),
     };
 
-    let terms = format!("{}/bedingungen", cfg.legal_base_url);
-    let privacy = format!("{}/datenschutz", cfg.legal_base_url);
-    let imprint = format!("{}/impressum", cfg.legal_base_url);
+    let terms = format!("{}/terms", cfg.legal_base_url);
+    let privacy = format!("{}/privacy", cfg.legal_base_url);
+    let imprint = format!("{}/imprint", cfg.legal_base_url);
 
     let mut out = template.to_string();
     out = out.replace("{terms}", &terms);

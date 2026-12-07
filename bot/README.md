@@ -9,7 +9,7 @@ Telegram bot [@word_circle_bot](https://t.me/word_circle_bot) for the WordCircle
 - Takes **voluntary Telegram Stars donations** (`/spenden`, `/donate`, or the deep link
   `https://t.me/word_circle_bot?start=donate`). A donation unlocks nothing
   and is **never refunded**; `/paysupport` explains this, as Telegram requires for Stars payments.
-- Links the legal pages that live in WordCircle: `/bedingungen`, `/datenschutz`, `/impressum`.
+- Links the legal pages that live in WordCircle: `/terms`, `/privacy`, `/imprint`.
 - Forwards the app's one-time `/start` links (`l_…` sign-in, `r_…` reminders, `i_…` invites) to
   WordCircle's `/api/telegram/start` and replies with the result. Needs `TELEGRAM_BRIDGE_SECRET`, the
   same value the app's server has.

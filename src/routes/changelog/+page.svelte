@@ -8,6 +8,6 @@
   // land on the settings, where it belongs.
   onMount(() => {
     changelogSheet.open = true;
-    void goto('/settings', { replaceState: true });
+    void goto('/settings', { replace: true });
   });
 </script>

@@ -12,6 +12,10 @@ translated.
 
 ## Unreleased
 
+### Improved
+#### legal
+- The legal pages now live at English URLs (`/privacy`, `/imprint`, `/terms`, `/withdrawal`); old links redirect
+
 ### New
 #### grammar
 - A German topic on the two-way prepositions (Akkusativ for direction, Dativ for place)

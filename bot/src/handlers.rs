@@ -174,7 +174,7 @@ impl AppState {
             "/datenschutz" | "/privacy" => {
                 self.send(chat_id, &texts::t(&self.cfg, lang, "legal_privacy", TextArgs::default()), None).await;
             }
-            "/impressum" => {
+            "/impressum" | "/imprint" => {
                 self.send(chat_id, &texts::t(&self.cfg, lang, "legal_imprint", TextArgs::default()), None).await;
             }
             "/version" => self.cmd_version(chat_id, lang).await,

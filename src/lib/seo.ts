@@ -206,25 +206,25 @@ export const pages: Record<string, PageMeta> = {
     kicker: 'Wiederholung',
     icon: 'replay-rounded'
   },
-  '/impressum': {
+  '/imprint': {
     title: 'Impressum',
     description: 'Anbieterkennzeichnung von WordCircle nach § 5 DDG.',
     kicker: 'Rechtliches',
     icon: 'gavel-rounded'
   },
-  '/datenschutz': {
+  '/privacy': {
     title: 'Datenschutz',
     description: 'Welche Daten WordCircle, der Telegram-Bot und die Mini-App verarbeiten und welche Rechte du hast.',
     kicker: 'Rechtliches',
     icon: 'shield-person-rounded'
   },
-  '/bedingungen': {
+  '/terms': {
     title: 'Nutzungs- und Spendenbedingungen',
     description: 'Bedingungen für WordCircle und freiwillige Spenden mit Telegram Stars – ohne Rückerstattung.',
     kicker: 'Rechtliches',
     icon: 'description-rounded'
   },
-  '/widerruf': {
+  '/withdrawal': {
     title: 'Widerruf und Kündigung',
     description: 'Wie du dein WordCircle-Konto trennst, einer Verarbeitung widersprichst und Spenden zurückholst.',
     kicker: 'Rechtliches',

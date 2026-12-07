@@ -404,7 +404,7 @@
         <IconChevronRight aria-hidden="true" class="rtl:rotate-180" />
       </button>
       <a class="settings-nav" href="https://github.com/PXNX/words-sv" target="_blank" rel="noreferrer"><IconGithub aria-hidden="true" /><span>GitHub · PXNX/words-sv</span><IconChevronRight aria-hidden="true" class="rtl:rotate-180" /></a>
-      <nav class="settings-legal" aria-label={labels.legalNav}><a href="/impressum">{labels.legalImprint}</a><a href="/datenschutz">{labels.legalPrivacy}</a><a href="/bedingungen">{labels.legalTerms}</a><a href="/widerruf">{labels.legalWithdrawal}</a><a href="/credits">{labels.legalCredits}</a></nav>
+      <nav class="settings-legal" aria-label={labels.legalNav}><a href="/imprint">{labels.legalImprint}</a><a href="/privacy">{labels.legalPrivacy}</a><a href="/terms">{labels.legalTerms}</a><a href="/withdrawal">{labels.legalWithdrawal}</a><a href="/credits">{labels.legalCredits}</a></nav>
     </SettingsSection>
   </div>
 </aside>
