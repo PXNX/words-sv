@@ -13,6 +13,10 @@ translated.
 ## Unreleased
 
 ### Improved
+#### mock
+- The level buttons behave like a real radio group: arrow keys move between them, one is in the tab order
+
+### Improved
 #### home
 - The channel chips behave like a real radio group: arrow keys move between them, and only the chosen one is in the tab order
 

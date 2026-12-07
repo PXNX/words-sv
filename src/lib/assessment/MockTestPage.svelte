@@ -37,6 +37,7 @@
   import { normalizeReviewProgress, VOCABULARY_REVIEW_STORAGE_PREFIX } from '#lib/vocab/spacedRepetition.js';
   import { vocabularyLevels } from '#lib/data/vocabulary.js';
   import { isTypingTarget, quizKeyAction } from '#lib/learn/keyboard.js';
+  import { radioStep } from '#lib/learn/choiceNav.js';
   import { formatDate } from '#lib/format/format.js';
 
   type Phase = 'loading' | 'intro' | 'section-intro' | 'questions' | 'writing' | 'speaking' | 'result' | 'unavailable';
@@ -110,6 +111,18 @@
     return scope.SpeechRecognition ?? scope.webkitSpeechRecognition ?? null;
   };
   const speechLocale = () => ({ de: 'de-DE', en: 'en-US', fr: 'fr-FR', it: 'it-IT', es: 'es-ES', pt: 'pt-PT', uk: 'uk-UA' } as Record<string, string>)[language] ?? language;
+
+  // The level buttons are a radio group: arrows move between them and follow the reading direction.
+  function onLevelKeydown(event: KeyboardEvent, entry: Level) {
+    const next = radioStep(levels.indexOf(entry), event.key, levels.length, document.documentElement.dir === 'rtl');
+    if (next === null) return;
+    event.preventDefault();
+    const target = levels[next];
+    if (!target) return;
+    level = target;
+    const row = (event.currentTarget as HTMLElement).closest('.mock-levels');
+    void Promise.resolve().then(() => row?.querySelectorAll<HTMLButtonElement>('[role="radio"]')[next]?.focus());
+  }
 
   function readHistory(): MockResult[] {
     try { return parseMockResults(localStorage.getItem(MOCK_RESULTS_KEY)); } catch { return []; }
@@ -388,7 +401,7 @@
       <p class="mock-timed-note">{m.mock_timed_note({}, locale)}</p>
       <div class="mock-levels" role="radiogroup" aria-label={m.mock_level_label({}, locale)}>
         {#each levels as entry (entry)}
-          <button type="button" role="radio" aria-checked={entry === level} class:active={entry === level} onclick={() => (level = entry)}>{entry.toUpperCase()}</button>
+          <button type="button" role="radio" aria-checked={entry === level} tabindex={entry === level ? 0 : -1} class:active={entry === level} onclick={() => (level = entry)} onkeydown={(event) => onLevelKeydown(event, entry)}>{entry.toUpperCase()}</button>
         {/each}
       </div>
       <p class="mock-best">{best ? m.mock_best({ percent: percent(best.total) }, locale) : ' '}</p>
