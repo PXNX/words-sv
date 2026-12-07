@@ -25,10 +25,10 @@
     </div>
   </header>
 
-  <div class="store-cards">
-    <ProCard />
-    <FreezeCard />
-    <GiftCard />
+  <div class="store-cards stagger-in">
+    <div style="--i:0"><ProCard /></div>
+    <div style="--i:1"><FreezeCard /></div>
+    <div style="--i:2"><GiftCard /></div>
   </div>
 
   <a class="store-more panel-play" href="/profile">
@@ -49,7 +49,7 @@
   .store-header h1 { margin:0;color:var(--text);font-family:var(--font-display);font-size:clamp(1.6rem,7vw,2.1rem);font-weight:400;line-height:1.05; }
   .store-header p { margin:.15rem 0 0;color:var(--text-soft);font-size:.9rem;font-weight:700;line-height:1.4; }
   .store-cards { display:grid;gap:.65rem; }
-  @media (min-width:760px) { .store-cards { grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem; } .store-cards > :global(:first-child) { grid-column:1 / -1; } }
+  @media (min-width:760px) { .store-cards { grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem; } .store-cards > :first-child { grid-column:1 / -1; } .store-cards > * { display:grid; } }
   .store-more { display:flex;align-items:center;gap:.7rem;padding:.75rem .85rem;color:inherit;text-decoration:none; transition: translate .2s var(--ease-spring), box-shadow .2s var(--ease-spring); }
   .store-more:hover { translate:0 -2px; box-shadow:4px 5px 0 var(--play-line); }
   .store-more-icon { display:grid;place-items:center;flex:none;width:2.3rem;height:2.3rem;border-radius:50%;background:color-mix(in oklch,var(--skill-words,var(--sun)) 26%,var(--paper));color:var(--ink); }

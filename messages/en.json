@@ -1488,5 +1488,6 @@
   "store_page_items_hint": "See and buy hats, tops and colours for your character.",
   "profile_level_up": "{language}: level {level} reached!",
   "story_keys": "1–{count} to choose",
-  "speaking_keys": "L listen · M speak · N next"
+  "speaking_keys": "L listen · M speak · N next",
+  "settings_section_more": "Share and more"
 }

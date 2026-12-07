@@ -13,6 +13,12 @@ translated.
 ## Unreleased
 
 ### Improved
+#### app
+- The cards on the store, profile and invite pages settle in one after another
+#### settings
+- The section with sharing and about links is called "Share and more", since the friends block lives on the profile page
+
+### Improved
 #### speaking
 - Shortcuts for the speaking prompts on a desktop: L hears the prompt, M starts or stops the mic, N moves on
 

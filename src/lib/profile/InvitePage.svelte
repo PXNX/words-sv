@@ -59,14 +59,14 @@
   });
 </script>
 
-<section class="invite-view" dir={interfaceDirection} lang={settings.interfaceLocale} aria-label={m.invite_title({}, locale)}>
+<section class="invite-view stagger-in" dir={interfaceDirection} lang={settings.interfaceLocale} aria-label={m.invite_title({}, locale)}>
   <header class="invite-hero">
     <span class="invite-lilith" aria-hidden="true"><StoryCharacter id="lilith" mood="happy" /><span class="invite-hearts"><b>♥</b><b>♥</b></span></span>
     <h1>{m.invite_title({}, locale)}</h1>
     <p>{m.invite_page_lead({}, locale)}</p>
   </header>
 
-  <section class="panel-play invite-card" aria-labelledby="invite-you">
+  <section class="panel-play invite-card" style="--i:0" aria-labelledby="invite-you">
     <h2 id="invite-you">{m.invite_preview({}, locale)}</h2>
     <ProfileIdentity caption={m.invite_preview_caption({}, locale)} />
     {#if publicProfileState.code}
@@ -74,7 +74,7 @@
     {/if}
   </section>
 
-  <section class="panel-play invite-card" aria-labelledby="invite-link-heading">
+  <section class="panel-play invite-card" style="--i:1" aria-labelledby="invite-link-heading">
     <h2 id="invite-link-heading">{m.invite_link_label({}, locale)}</h2>
     {#if telegram?.inviteUrl}
       <div class="invite-link-row">
@@ -100,7 +100,7 @@
     {/if}
   </section>
 
-  <section class="panel-play invite-card" aria-labelledby="invite-how">
+  <section class="panel-play invite-card" style="--i:2" aria-labelledby="invite-how">
     <h2 id="invite-how">{m.invite_how_title({}, locale)}</h2>
     <ol class="invite-steps">
       <li><span class="invite-step-icon" aria-hidden="true"><IconShare /></span><span><strong>{m.invite_how_share({}, locale)}</strong><small>{m.invite_how_share_text({}, locale)}</small></span></li>

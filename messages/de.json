@@ -1488,5 +1488,6 @@
   "store_page_items_hint": "Hüte, Oberteile und Farben für deine Figur ansehen und kaufen.",
   "profile_level_up": "{language}: Stufe {level} erreicht!",
   "story_keys": "1–{count} wählen",
-  "speaking_keys": "L hören · M sprechen · N weiter"
+  "speaking_keys": "L hören · M sprechen · N weiter",
+  "settings_section_more": "Teilen und mehr"
 }

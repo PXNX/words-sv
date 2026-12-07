@@ -76,10 +76,10 @@
   });
 </script>
 
-<section class="profile-view" dir={interfaceDirection} lang={settings.interfaceLocale} aria-label={m.profile_title({}, locale)}>
+<section class="profile-view stagger-in" dir={interfaceDirection} lang={settings.interfaceLocale} aria-label={m.profile_title({}, locale)}>
   <h1 class="profile-title">{m.profile_title({}, locale)}</h1>
 
-  <section class="panel-play profile-card" aria-labelledby="profile-me-heading">
+  <section class="panel-play profile-card" style="--i:0" aria-labelledby="profile-me-heading">
     <h2 id="profile-me-heading" class="profile-kicker">{m.profile_title({}, locale)}</h2>
     <div class="profile-head">
       <span class="profile-face"><StoryCharacter id="kumar" avatar={settings.avatar ?? defaultAvatar} mood="happy" /></span>
@@ -95,13 +95,13 @@
     </div>
   </section>
 
-  <section class="panel-play profile-card" aria-labelledby="profile-streak-heading">
+  <section class="panel-play profile-card" style="--i:1" aria-labelledby="profile-streak-heading">
     <h2 id="profile-streak-heading" class="profile-kicker">{m.streak({}, locale)}</h2>
     <StreakStrip />
     <a class="profile-progress" href="/progress">{m.stats_title({}, locale)}<IconChevronRight aria-hidden="true" class="rtl:rotate-180" /></a>
   </section>
 
-  <section class="panel-play profile-card" aria-labelledby="profile-friends-heading">
+  <section class="panel-play profile-card" style="--i:2" aria-labelledby="profile-friends-heading">
     <h2 id="profile-friends-heading" class="profile-kicker">{m.invite_title({}, locale)}</h2>
     {#if telegram?.inviteUrl}
       <div class="profile-invite">
@@ -117,7 +117,7 @@
     <div class="profile-gift"><GiftCard /></div>
   </section>
 
-  <section class="panel-play profile-card" aria-labelledby="profile-public-heading">
+  <section class="panel-play profile-card" style="--i:3" aria-labelledby="profile-public-heading">
     <h2 id="profile-public-heading" class="profile-kicker">{m.profile_public_title({}, locale)}</h2>
     {#if publicProfileState.code}
       <p class="profile-public-text">{m.profile_public_ready({}, locale)}</p>

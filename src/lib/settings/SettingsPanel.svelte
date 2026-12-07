@@ -185,7 +185,7 @@
     formats: m.settings_section_formats({}, { locale: settings.interfaceLocale }),
     reminders: m.settings_section_reminders({}, { locale: settings.interfaceLocale }),
     voices: m.settings_section_voices({}, { locale: settings.interfaceLocale }),
-    more: m.settings_section_friends({}, { locale: settings.interfaceLocale }),
+    more: m.settings_section_more({}, { locale: settings.interfaceLocale }),
     models: m.models_title({}, { locale: settings.interfaceLocale }),
     about: m.settings_section_about({}, { locale: settings.interfaceLocale })
   });

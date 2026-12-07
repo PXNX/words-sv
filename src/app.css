@@ -379,12 +379,15 @@ html.dark { --play-line: #0b1626; }
 
   @keyframes play-pop { 0% { scale: .6; opacity: 0; } 65% { scale: 1.06; opacity: 1; } 100% { scale: 1; } }
   .pop-in { animation: play-pop .38s var(--play-ease) both; }
+  /* A list of cards settling in one after another: set --i on each child for its place. */
+  @keyframes card-settle { from { opacity: 0; translate: 0 .7rem; scale: .97; } }
+  .stagger-in > * { animation: card-settle .45s var(--ease-spring) both; animation-delay: calc(var(--i, 0) * 55ms); }
 
   @media (prefers-reduced-motion: reduce) {
     .btn-play, .card-play { transition: none; }
     .btn-play:not(:disabled):active { scale: none; }
     .card-play { rotate: 0deg; }
-    .pop-in { animation: none; }
+    .pop-in, .stagger-in > * { animation: none; }
   }
 }
 
