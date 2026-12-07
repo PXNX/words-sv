@@ -23,6 +23,7 @@
   import { naturalSupported } from '#lib/story/naturalVoices.svelte.js';
   import BottomSheet from '#lib/app/BottomSheet.svelte';
   import { buildIndex, byLevel, nextHitIndex, randomEntry, search, splitCompound, type DictionaryEntry, type DictionaryIndex } from './dictionary.js';
+  import { radioStep } from '#lib/learn/choiceNav.js';
   import WordOfDay from './WordOfDay.svelte';
   import IconSearch from '~icons/material-symbols/search-rounded';
   import IconVolume from '~icons/material-symbols/volume-up-rounded';
@@ -96,6 +97,18 @@
       return;
     }
     if (event.key === 'Escape') active = -1;
+  }
+  // The level chips behave like a single-choice row: arrows move (and choose) between them.
+  function onLevelKeydown(event: KeyboardEvent, level: VocabularyLevel) {
+    const next = radioStep(vocabularyLevels.indexOf(level), event.key, vocabularyLevels.length, document.documentElement.dir === 'rtl');
+    if (next === null) return;
+    event.preventDefault();
+    const target = vocabularyLevels[next];
+    if (!target) return;
+    browseLevel = target;
+    browseShown = 60;
+    const row = (event.currentTarget as HTMLElement).closest('.dictionary-levels');
+    void Promise.resolve().then(() => row?.querySelectorAll<HTMLButtonElement>('.dictionary-level-chip')[next]?.focus());
   }
   function show(entry: DictionaryEntry) {
     chosen = entry;
@@ -186,7 +199,7 @@
       <h2>{m.dictionary_browse({}, locale)}</h2>
       <div class="dictionary-levels" role="group" aria-label={m.dictionary_browse({}, locale)}>
         {#each vocabularyLevels as entry (entry)}
-          <button type="button" class="dictionary-level-chip" class:active={browseLevel === entry} aria-pressed={browseLevel === entry} onclick={() => { browseLevel = browseLevel === entry ? null : entry; browseShown = 60; }}>{entry.toUpperCase()}</button>
+          <button type="button" class="dictionary-level-chip" class:active={browseLevel === entry} aria-pressed={browseLevel === entry} onclick={() => { browseLevel = browseLevel === entry ? null : entry; browseShown = 60; }} onkeydown={(event) => onLevelKeydown(event, entry)}>{entry.toUpperCase()}</button>
         {/each}
       </div>
       {#if browseLevel && index}

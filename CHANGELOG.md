@@ -12,6 +12,10 @@ translated.
 
 ## Unreleased
 
+### Improved
+#### dictionary
+- The level chips also move with the arrow keys
+
 ### New
 #### dictionary
 - Browse the dictionary by level when you are not searching, with a word list and "load more"
