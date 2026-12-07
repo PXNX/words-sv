@@ -36,6 +36,7 @@
   import { ledgerEntriesFor, readReviewLedger } from '#lib/review/ledger.js';
   import { normalizeReviewProgress, VOCABULARY_REVIEW_STORAGE_PREFIX } from '#lib/vocab/spacedRepetition.js';
   import { vocabularyLevels } from '#lib/data/vocabulary.js';
+  import { isTypingTarget, quizKeyAction } from '#lib/learn/keyboard.js';
   import { formatDate } from '#lib/format/format.js';
 
   type Phase = 'loading' | 'intro' | 'section-intro' | 'questions' | 'writing' | 'speaking' | 'result' | 'unavailable';
@@ -268,6 +269,16 @@
     else finish();
   }
 
+  // On a desktop: Enter starts a section, 1-5 answer, so the whole test works without the pointer.
+  function handleKeydown(event: KeyboardEvent) {
+    if (event.metaKey || event.ctrlKey || event.altKey || isTypingTarget(event.target)) return;
+    if (event.key === 'Enter' && phase === 'section-intro') { event.preventDefault(); beginSection(); return; }
+    if (phase !== 'questions' || !item) return;
+    const action = quizKeyAction(event.key, { choices: item.options.length, answer: null });
+    if (action?.type !== 'choose') return;
+    const option = item.options[action.index];
+    if (option) { event.preventDefault(); choose(option); }
+  }
   function handIn() {
     if (listening) stopListening();
     if (section) usedSeconds = { ...usedSeconds, [section]: Math.max(0, sectionLimit - remaining) };
@@ -352,6 +363,8 @@
   const prompt = $derived(!item ? '' : item.kind === 'comprehension' ? (item.word ?? '') : item.kind === 'meaning' ? m.placement_meaning({ word: item.word ?? '' }, locale) : item.kind === 'listening' ? m.placement_listening({}, locale) : item.kind === 'article' ? m.placement_article({}, locale) : m.placement_grammar({}, locale));
   const percent = (value: number) => `${num(Math.round(value * 100))} %`;
 </script>
+
+<svelte:window onkeydown={handleKeydown} />
 
 <section class="mock" dir={getTextDirection(settings.interfaceLocale)} lang={settings.interfaceLocale}>
   <header>
@@ -439,6 +452,7 @@
             <button type="button" class="btn-play btn-play-choice" class:eliminated={option === eliminated} disabled={option === eliminated} onclick={() => choose(option)}>{option}</button>
           {/each}
         </div>
+        <p class="mock-keys" aria-hidden="true">{m.quiz_keys({ count: item.options.length }, locale)}</p>
         <button type="button" class="mock-skip" onclick={() => choose(null)}>{m.placement_skip({}, locale)}</button>
       </div>
     {/key}
@@ -585,6 +599,9 @@
   .mock-options button { min-height:2.9rem;justify-content:center;text-align:center;text-transform:none;font-size:.95rem;line-height:1.35;white-space:normal; }
   .mock-options.long button { justify-content:flex-start;text-align:start;padding-block:.55rem; }
   .mock-skip { justify-self:center;padding:.3rem .5rem;border:0;background:none;color:#596477;font:inherit;font-size:.9rem;font-weight:800;text-decoration:underline;text-underline-offset:2px;cursor:pointer; }
+  .mock-keys { margin:0;text-align:center;color:#7b8494;font-size:.75rem;font-weight:800;letter-spacing:.04em; }
+  @media (pointer: coarse) { .mock-keys { display:none; } }
+  :global(html.dark) .mock-keys { color:rgba(255,253,247,.55); }
   .mock-help { display:grid;gap:.45rem;justify-items:start;text-align:start; }
   .mock-help-btn { padding:.25rem 0;border:0;background:none;color:#a45e38;font:inherit;font-size:.88rem;font-weight:800;text-decoration:underline;text-underline-offset:3px;cursor:pointer; }
   .mock-help-panel { margin:0;padding:.7rem .85rem;border-radius:.8rem;background:rgba(230,165,39,.1);color:#4a5568;font-size:.9rem;font-weight:700;line-height:1.5; }

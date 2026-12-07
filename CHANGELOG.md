@@ -13,6 +13,10 @@ translated.
 ## Unreleased
 
 ### Improved
+#### mock
+- Take the mock exam from the keyboard on a desktop: Enter starts a section, 1–5 answer
+
+### Improved
 #### dictionary
 - Walk the search results with the arrow keys and open one with Enter
 
