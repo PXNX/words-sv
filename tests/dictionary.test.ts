@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildIndex, fold, search, splitCompound } from '../src/lib/dictionary/dictionary';
+import { buildIndex, fold, search, splitCompound, nextHitIndex } from '../src/lib/dictionary/dictionary';
 import { loadLevel, vocabularyLevels } from '../src/lib/data/vocabulary';
 import { lookupReadingWord } from '../src/lib/story/readingWords';
 
@@ -44,5 +44,20 @@ describe('German compounds', () => {
     expect(splitCompound('Haus', known)).toBeNull();
     expect(splitCompound('Haustür', known)).toBeNull();
     expect(splitCompound('Hausaufgabe', known)).toBeNull();
+  });
+});
+
+describe('keyboard through the results', () => {
+  it('moves and wraps, starting from either end', () => {
+    expect(nextHitIndex(-1, 1, 3)).toBe(0);
+    expect(nextHitIndex(-1, -1, 3)).toBe(2);
+    expect(nextHitIndex(2, 1, 3)).toBe(0);
+    expect(nextHitIndex(0, -1, 3)).toBe(2);
+    expect(nextHitIndex(1, 1, 3)).toBe(2);
+  });
+
+  it('has nothing to highlight without results', () => {
+    expect(nextHitIndex(0, 1, 0)).toBe(-1);
+    expect(nextHitIndex(-1, -1, 0)).toBe(-1);
   });
 });

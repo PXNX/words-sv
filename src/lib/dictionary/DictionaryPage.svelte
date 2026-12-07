@@ -4,7 +4,7 @@
   cases, the parts of a German compound, its sound and a button to put it into review.
 -->
 <script lang="ts">
-  import { onMount } from 'svelte';
+  import { onMount, tick } from 'svelte';
   import { fly } from 'svelte/transition';
   import { cubicOut } from 'svelte/easing';
   import { prefersReducedMotion } from 'svelte/motion';
@@ -22,7 +22,7 @@
   import { playWordClip } from '#lib/audio/wordBank.svelte.js';
   import { naturalSupported } from '#lib/story/naturalVoices.svelte.js';
   import BottomSheet from '#lib/app/BottomSheet.svelte';
-  import { buildIndex, search, splitCompound, type DictionaryEntry, type DictionaryIndex } from './dictionary.js';
+  import { buildIndex, nextHitIndex, search, splitCompound, type DictionaryEntry, type DictionaryIndex } from './dictionary.js';
   import IconSearch from '~icons/material-symbols/search-rounded';
   import IconVolume from '~icons/material-symbols/volume-up-rounded';
   import IconRepeat from '~icons/material-symbols/repeat-rounded';
@@ -40,6 +40,8 @@
   let recent = $state<string[]>([]);
   let reviewing = $state(new Set<string>());
   let speaking = $state(false);
+  // The result the keyboard is on (Arrow keys), -1 while none is.
+  let active = $state(-1);
 
   async function load(language: Language) {
     index = null;
@@ -61,6 +63,8 @@
 
   const baseOf = (value: string) => lookupReadingWord(settings.lang, value)?.word ?? null;
   const hits = $derived(index && query.trim() ? search(index, query, baseOf) : []);
+  // A new query starts the highlight over.
+  $effect(() => { void query; active = -1; });
   const recentEntries = $derived(index ? recent.map((word) => index!.byWord.get(word)).filter((entry): entry is DictionaryEntry => Boolean(entry)) : []);
   const info = $derived<ReadingWordInfo | null>(chosen ? lookupReadingWord(settings.lang, chosen.spelling) : null);
   const reading = $derived(chosen ? transliterate(settings.lang, chosen.spelling) : '');
@@ -72,6 +76,22 @@
   });
   const caseNames = $derived({ nominative: m.case_nominative({}, locale), genitive: m.case_genitive({}, locale), dative: m.case_dative({}, locale), accusative: m.case_accusative({}, locale) });
 
+  // Up and down walk the results, Enter opens the highlighted one (or the first), Escape clears it.
+  async function onSearchKeydown(event: KeyboardEvent) {
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      active = nextHitIndex(active, event.key === 'ArrowDown' ? 1 : -1, hits.length);
+      await tick();
+      document.querySelector('.dictionary-hit.active')?.scrollIntoView({ block: 'nearest' });
+      return;
+    }
+    if (event.key === 'Enter') {
+      const entry = hits[active >= 0 ? active : 0]?.entry;
+      if (entry) { event.preventDefault(); show(entry); }
+      return;
+    }
+    if (event.key === 'Escape') active = -1;
+  }
   function show(entry: DictionaryEntry) {
     chosen = entry;
     open = true;
@@ -124,7 +144,7 @@
   <label class="dictionary-search panel-play">
     <IconSearch aria-hidden="true" />
     <!-- svelte-ignore a11y_autofocus -->
-    <input type="search" bind:value={query} placeholder={m.dictionary_search({}, locale)} aria-label={m.dictionary_search({}, locale)} lang={settings.lang} autocomplete="off" spellcheck="false" autofocus />
+    <input type="search" bind:value={query} onkeydown={onSearchKeydown} placeholder={m.dictionary_search({}, locale)} aria-label={m.dictionary_search({}, locale)} lang={settings.lang} autocomplete="off" spellcheck="false" autofocus />
   </label>
 
   <!-- The results area keeps a minimum height, so typing never makes the page jump. -->
@@ -134,7 +154,7 @@
         <ul>
           {#each hits as hit, position (hit.entry.word)}
             <li in:fly={{ y: 6, duration: ms(160), delay: ms(Math.min(position, 8) * 18), easing: cubicOut }}>
-              <button type="button" class="dictionary-hit" onclick={() => show(hit.entry)}>
+              <button type="button" class="dictionary-hit" class:active={position === active} onclick={() => show(hit.entry)} onpointerenter={() => (active = position)}>
                 <span class="dictionary-word" lang={settings.lang}>{headword(hit.entry)}</span>
                 <span class="dictionary-level">{hit.entry.level.toUpperCase()}</span>
                 <small lang={settings.lang}>{hit.match === 'form' ? m.dictionary_form({ form: query.trim() }, locale) : hit.entry.definition}</small>
@@ -199,6 +219,7 @@
   .dictionary-results { min-height:16rem; }
   .dictionary-results ul { display:grid;gap:.35rem;margin:0;padding:0;list-style:none; }
   .dictionary-hit { display:grid;grid-template-columns:1fr auto;gap:.15rem .6rem;width:100%;padding:.55rem .7rem;border:0;border-radius:.8rem;background:color-mix(in srgb,currentColor 5%,transparent);color:inherit;font:inherit;text-align:start;cursor:pointer;transition:background-color .15s,translate .15s; }
+  .dictionary-hit.active { background:color-mix(in srgb,currentColor 12%,transparent); outline:2px solid var(--sun); outline-offset:-2px; }
   .dictionary-hit:hover { background:color-mix(in srgb,#e6a527 16%,transparent);translate:2px 0; }
   .dictionary-word { font-size:.95rem;font-weight:900; }
   .dictionary-hit small { grid-column:1 / -1;overflow:hidden;font-size:.84rem;font-weight:700;opacity:.65;white-space:nowrap;text-overflow:ellipsis; }

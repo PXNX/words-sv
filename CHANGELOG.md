@@ -13,6 +13,10 @@ translated.
 ## Unreleased
 
 ### Improved
+#### dictionary
+- Walk the search results with the arrow keys and open one with Enter
+
+### Improved
 #### vocab
 - Play the quiz from the keyboard on a desktop: 1–4 pick an answer, Enter rates or continues
 

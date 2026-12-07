@@ -101,3 +101,13 @@ export function splitCompound(word: string, known: ReadonlySet<string>): string[
   // A word that is itself known is not shown as its own split.
   return parts && parts.length >= 2 ? parts : null;
 }
+
+/**
+ * The result to highlight after pressing ArrowDown/ArrowUp: it wraps around the list, and a list
+ * that is empty or was never entered (`-1`) starts at the first or last entry.
+ */
+export function nextHitIndex(current: number, delta: number, count: number): number {
+  if (count <= 0) return -1;
+  if (current < 0) return delta >= 0 ? 0 : count - 1;
+  return (current + delta + count) % count;
+}
