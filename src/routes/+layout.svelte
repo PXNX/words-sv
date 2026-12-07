@@ -25,7 +25,6 @@ import { watchNetwork } from '#lib/offline/network.svelte.js';
 import { groupGame, initGroupGame } from '#lib/games/groupGame.svelte.js';
 import { cloudSync, startCloudSync } from '#lib/sync/cloudSync.svelte.js';
 import { refreshStore } from '#lib/store/storeClient.svelte.js';
-import { probeWebGpu, setWebGpuUsable } from '#lib/voice/engines.js';
 import { watchBrowserVoices } from '#lib/voice/browserVoices.js';
 import { webgpu } from '#lib/app/webgpuCheck.svelte.js';
 import { checkAchievementRewards, checkLanguageRewards } from '#lib/profile/cosmetics.svelte.js';
@@ -34,7 +33,6 @@ import BackgroundJobsBadge from '#lib/audio/BackgroundJobsBadge.svelte';
 import { haptic } from '#lib/feedback/haptics.js';
 	import { pwaInstall } from '#lib/pwa/pwaInstall.svelte.js';
 	import { autoUpdateOnStart } from '#lib/pwa/pwaUpdate.js';
-	import { prepareNatural } from '#lib/story/naturalVoices.svelte.js';
 	import { pageTitle } from '#lib/seo.js';
 	import { loadTelegramWebApp, miniAppLaunch } from '#lib/settings/telegramMiniApp.js';
 	import { adoptMiniAppProfile } from '#lib/settings/telegramClient.js';
@@ -106,7 +104,7 @@ import { haptic } from '#lib/feedback/haptics.js';
 		const language = settings.lang;
 		if (language === previousLanguage) return;
 		previousLanguage = language;
-		if (settings.clipVoices) void prepareNatural(language);
+		if (settings.clipVoices) void import('#lib/story/naturalVoices.svelte.js').then(({ prepareNatural }) => prepareNatural(language));
 	});
 
 	// Ahead of the tap: the destinations linked on the page that just opened are fetched while the
@@ -159,8 +157,11 @@ onMount(() => {
     watchNetwork();
     // Whether WebGPU really has an adapter, so voice engines that need it fall back to Piper in time.
     // A finished WebGPU check (it runs before the first model) decides; otherwise a quick adapter probe.
-    if (webgpu.result) setWebGpuUsable(webgpu.result.status === 'ok');
-    else void probeWebGpu();
+    // Loaded on demand: the voice engine registry is big and most visits never speak.
+    void import('#lib/voice/engines.js').then(({ probeWebGpu, setWebGpuUsable }) => {
+      if (webgpu.result) setWebGpuUsable(webgpu.result.status === 'ok');
+      else void probeWebGpu();
+    });
     // Whether the browser can speak with its own voices at all: Telegram's Mini App webviews often
     // list none, and the `standard` engine then speaks with a rendered voice instead.
     const stopWatchingVoices = watchBrowserVoices((usable) => settings.setBrowserVoices(usable));

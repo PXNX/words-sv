@@ -12,6 +12,10 @@ translated.
 
 ## Unreleased
 
+### Improved
+#### app
+- The voice engine registry loads only when a voice is really used, cutting about 11 KB from the first visit
+
 ## 2026-12-07
 
 A profile page, timed mock exams and audio-to-audio conversations
