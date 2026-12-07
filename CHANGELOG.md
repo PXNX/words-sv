@@ -13,6 +13,10 @@ translated.
 ## Unreleased
 
 ### Improved
+#### sentence
+- Submit a text with Ctrl/⌘ + Enter from the writing field, with a hint next to the word count
+
+### Improved
 #### dictionary
 - On a desktop the dictionary spreads out and shows its hits in two columns
 - The word of the day steps aside while you search

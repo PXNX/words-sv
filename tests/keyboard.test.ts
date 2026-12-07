@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isTypingTarget, quizKeyAction } from '../src/lib/learn/keyboard';
+import { isSubmitKey, isTypingTarget, quizKeyAction } from '../src/lib/learn/keyboard';
 
 describe('quiz keyboard shortcuts', () => {
   it('picks an option by number while the answer is open', () => {
@@ -21,5 +21,15 @@ describe('quiz keyboard shortcuts', () => {
     expect(isTypingTarget({ tagName: 'INPUT', isContentEditable: false } as unknown as EventTarget)).toBe(true);
     expect(isTypingTarget({ tagName: 'DIV', isContentEditable: false } as unknown as EventTarget)).toBe(false);
     expect(isTypingTarget(null)).toBe(false);
+  });
+});
+
+describe('submit shortcut', () => {
+  it('is Ctrl or Cmd with Enter, nothing else', () => {
+    expect(isSubmitKey({ key: 'Enter', ctrlKey: true })).toBe(true);
+    expect(isSubmitKey({ key: 'Enter', metaKey: true })).toBe(true);
+    expect(isSubmitKey({ key: 'Enter' })).toBe(false);
+    expect(isSubmitKey({ key: 'Enter', shiftKey: true } as never)).toBe(false);
+    expect(isSubmitKey({ key: 'a', ctrlKey: true })).toBe(false);
   });
 });

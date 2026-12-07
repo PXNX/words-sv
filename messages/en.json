@@ -1495,5 +1495,6 @@
   "alltag_page_lead": "Prepositions, numbers, colours and animals.",
   "alltag_choose_meaning": "Choose the meaning.",
   "alltag_which_number": "Which number is this?",
-  "alltag_spell_number": "How is this number spelled?"
+  "alltag_spell_number": "How is this number spelled?",
+  "sentence_submit_hint": "Ctrl/⌘ + Enter to submit"
 }

@@ -35,3 +35,11 @@ export function isTypingTarget(target: EventTarget | null): boolean {
   if (!element) return false;
   return Boolean(element.isContentEditable) || ['INPUT', 'TEXTAREA', 'SELECT'].includes(element.tagName ?? '');
 }
+
+/**
+ * Ctrl/Cmd+Enter submits from a text field, where Enter itself must keep making a newline.
+ * Takes just the parts of the event it reads, so it is tested without a DOM.
+ */
+export function isSubmitKey(event: { key: string; ctrlKey?: boolean; metaKey?: boolean }): boolean {
+  return event.key === 'Enter' && (event.ctrlKey === true || event.metaKey === true);
+}

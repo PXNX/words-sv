@@ -1495,5 +1495,6 @@
   "alltag_page_lead": "Präpositionen, Zahlen, Farben und Tiere.",
   "alltag_choose_meaning": "Wähle die Bedeutung.",
   "alltag_which_number": "Welche Zahl ist das?",
-  "alltag_spell_number": "Wie schreibt man diese Zahl?"
+  "alltag_spell_number": "Wie schreibt man diese Zahl?",
+  "sentence_submit_hint": "Strg/⌘ + Enter zum Absenden"
 }

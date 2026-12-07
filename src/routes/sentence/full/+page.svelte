@@ -4,6 +4,7 @@
   import { onMount } from 'svelte';
   import { m } from '#lib/paraglide/messages.js';
   import { settings } from '#lib/state/settings.svelte.js';
+  import { isSubmitKey } from '#lib/learn/keyboard.js';
   import type { GradeResult } from '#lib/sentence/grading.js';
   import { fullPromptForToday } from '#lib/sentence/prompt.js';
   import { grader, runGrade } from '#lib/sentence/graderClient.svelte.js';
@@ -128,7 +129,7 @@
     bind:value={answer}
     rows={12}
     lang={settings.lang}
-  ></textarea>
+   onkeydown={(event) => { if (isSubmitKey(event)) { event.preventDefault(); void submit(); } }}></textarea>
 
   <div class="writing-toolbar">
     <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax={prompt.targetWords} aria-valuenow={wordCount} aria-label={labels.target(prompt.targetWords)}>
@@ -138,6 +139,7 @@
       <span class="target-hint">{labels.target(prompt.targetWords)}</span>
       <span>{labels.words(wordCount)}</span>
       <span>{labels.paragraphs(paragraphCount)}</span>
+      <span class="writing-keys">{m.sentence_submit_hint({}, { locale: settings.interfaceLocale })}</span>
     </div>
   </div>
 
@@ -183,6 +185,8 @@
   .progress-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #e6a527, #34824d); transition: width 0.2s ease; }
   .writing-meta { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: flex-end; color: #7b8494; font-family: 'DM Sans', sans-serif; font-size: .84rem; font-weight: 700; }
   .target-hint { margin-inline-end: auto; }
+  .writing-keys { display: none; }
+  @media (pointer: fine) { .writing-keys { display: inline; } }
   .writing-actions { display: flex; flex-wrap: wrap; gap: 0.45rem; }
   .writing-actions .btn-play :global(svg) { width: 1rem; height: 1rem; }
   :global(html.dark) .writing-header h1 { color: #fffdf7; }
