@@ -111,6 +111,10 @@ export interface MockResult {
   passed: boolean;
 }
 
+function shuffledOptions(options: readonly string[], random: () => number): string[] {
+  return shuffle(options, random);
+}
+
 function shuffle<T>(items: readonly T[], random: () => number): T[] {
   const copy = [...items];
   for (let index = copy.length - 1; index > 0; index -= 1) {
@@ -159,7 +163,7 @@ export function buildMockTest<Block = unknown>(language: string, level: Level, e
   const candidates = comprehensionTexts(texts);
   const text = candidates.length ? candidates[Math.floor(random() * candidates.length)]! : null;
   const comprehension: ExamItem[] = text
-    ? text.questions.filter((question) => question.options.length >= 3).slice(0, MOCK_SIZES.text).map((question, index) => ({ id: `text:${text.id}:${index}`, kind: 'comprehension', level, word: question.prompt, options: [...question.options], correct: question.answer }))
+    ? shuffle(text.questions.filter((question) => question.options.length >= 3), random).slice(0, MOCK_SIZES.text).map((question, index) => ({ id: `text:${text.id}:${index}`, kind: 'comprehension', level, word: question.prompt, options: shuffledOptions(question.options, random), correct: question.answer }))
     : [];
   return { level, text, items: { reading, text: comprehension, listening, language: language_ }, writing: tasks[Math.floor(random() * tasks.length)]!, speaking: spoken[Math.floor(random() * spoken.length)]! };
 }

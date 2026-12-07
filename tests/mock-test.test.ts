@@ -74,7 +74,9 @@ describe('mock test', () => {
     const test = buildMockTest('de', 'a1', a1 as Entries, seededRandom(10), texts);
     expect(test.text?.id).toBe('long');
     expect(test.items.text).toHaveLength(4);
-    expect(test.items.text[0]).toMatchObject({ kind: 'comprehension', word: 'Eins?', correct: 'richtig' });
+    // The questions are drawn in a fresh order every time.
+    expect(test.items.text.map((item) => item.word).sort()).toEqual(['Drei?', 'Eins?', 'Vier?', 'Zwei?']);
+    expect(test.items.text.every((item) => item.kind === 'comprehension' && item.correct === 'richtig')).toBe(true);
     expect(mockSections(test)).toEqual(['reading', 'text', 'listening', 'language', 'writing']);
     const right = test.items.text.map((item) => ({ item, chosen: item.correct }));
     expect(scoreMockTest(test, { text: right }, '', 'de').sections.text).toBe(1);
