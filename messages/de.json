@@ -1485,5 +1485,6 @@
   "store_page_title": "Shop",
   "store_page_lead": "Alles für deine Serie und deine Figur – bezahlt wird mit Telegram Stars.",
   "store_page_items": "Figuren-Teile",
-  "store_page_items_hint": "Hüte, Oberteile und Farben für deine Figur ansehen und kaufen."
+  "store_page_items_hint": "Hüte, Oberteile und Farben für deine Figur ansehen und kaufen.",
+  "profile_level_up": "{language}: Stufe {level} erreicht!"
 }

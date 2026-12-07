@@ -88,7 +88,7 @@
         <p class="profile-hint">{m.profile_hint({}, locale)}</p>
       </div>
     </div>
-    <ProfileIdentity />
+    <ProfileIdentity celebrate />
     <!-- The look editor is part of the page: always open, nothing to close. -->
     <div class="profile-editor">
       <AvatarEditor value={settings.avatar ?? defaultAvatar} onchange={(next) => settings.setAvatar(next)} shop />

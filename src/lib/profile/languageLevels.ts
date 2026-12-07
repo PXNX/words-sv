@@ -48,3 +48,19 @@ export function languageLevels(progress: Readonly<Record<string, LanguageVocabul
   const rank = (level: VocabularyLevel | null) => (level ? vocabularyLevels.indexOf(level) + 1 : 0);
   return levels.sort((left, right) => rank(right.level) - rank(left.level) || right.share - left.share || left.code.localeCompare(right.code));
 }
+
+/** A level's place on the A1…C2 ladder; no level is below all of them. */
+export function levelRank(level: string | null): number {
+  return level ? vocabularyLevels.indexOf(level as VocabularyLevel) : -1;
+}
+
+/**
+ * The entries whose level is higher than the one remembered for them (a language with no
+ * remembered entry only rises when it has a level), strongest first - so a first visit with
+ * existing progress does not celebrate everything.
+ */
+export function risenLevels(previous: Readonly<Record<string, string | null>>, current: readonly LanguageLevel[]): LanguageLevel[] {
+  return current
+    .filter((entry) => levelRank(entry.level) > levelRank(previous[entry.code] ?? null))
+    .sort((left, right) => levelRank(right.level) - levelRank(left.level) || left.code.localeCompare(right.code));
+}

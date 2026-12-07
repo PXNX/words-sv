@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { LEVEL_DONE, languageLevels, reachedLevel } from '../src/lib/profile/languageLevels';
+import { LEVEL_DONE, languageLevels, levelRank, reachedLevel, risenLevels, type LanguageLevel } from '../src/lib/profile/languageLevels';
 import type { LanguageVocabularyProgress } from '../src/lib/vocab/spacedRepetition';
 
 const mastery = (level: 'a1' | 'a2' | 'b1' | 'b2' | 'c1' | 'c2', mastered: number, total: number) => ({ level, masteredWords: mastered, totalWords: total, percentage: Math.round((mastered / total) * 100) });
@@ -25,5 +25,25 @@ describe('language levels', () => {
     expect(levels.map((entry) => entry.code)).toEqual(['de', 'en']);
     expect(levels[0]).toMatchObject({ level: 'a2', mastered: 14 });
     expect(levels[1]).toMatchObject({ level: 'a1', total: 10 });
+  });
+});
+
+describe('level ups', () => {
+  const entry = (code: 'de' | 'en', level: 'a1' | 'a2' | 'b1' | null): LanguageLevel => ({ code, label: code.toUpperCase(), level, mastered: 0, total: 0, share: 0 });
+
+  it('ranks levels on the CEFR ladder', () => {
+    expect(levelRank('a1')).toBeLessThan(levelRank('b1'));
+    expect(levelRank(null)).toBe(-1);
+  });
+
+  it('only reports levels that rose', () => {
+    expect(risenLevels({ de: 'a1', en: 'b1' }, [entry('de', 'a2'), entry('en', 'b1')]).map((e) => e.code)).toEqual(['de']);
+    expect(risenLevels({ de: 'a2' }, [entry('de', 'a1')])).toEqual([]);
+    expect(risenLevels({}, [entry('de', 'a1')]).map((e) => e.code)).toEqual(['de']);
+    expect(risenLevels({}, [entry('de', null)])).toEqual([]);
+  });
+
+  it('sorts the strongest rise first', () => {
+    expect(risenLevels({}, [entry('de', 'a1'), entry('en', 'b1')]).map((e) => e.code)).toEqual(['en', 'de']);
   });
 });

@@ -5,18 +5,50 @@
 <script lang="ts">
   import { m } from '#lib/paraglide/messages.js';
   import { settings } from '#lib/state/settings.svelte.js';
-  import { playableLanguages } from '#lib/data/vocabulary.js';
+  import { loadLevel, playableLanguages } from '#lib/data/vocabulary.js';
   import { readVocabularyProgressByLanguage } from '#lib/vocab/spacedRepetition.js';
-  import { languageLevels } from './languageLevels.js';
+  import { languageLevels, risenLevels, type LanguageLevel } from './languageLevels.js';
+  import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
   import StoryCharacter from '#lib/story/StoryCharacter.svelte';
   import IconShare from '~icons/material-symbols/share-rounded';
   import IconCheck from '~icons/material-symbols/check-rounded';
   import { defaultAvatar } from './avatar.js';
 
-  let { caption }: { caption?: string } = $props();
+  let { caption, celebrate = false }: { caption?: string; celebrate?: boolean } = $props();
 
   const locale = $derived({ locale: settings.interfaceLocale });
-  const levels = $derived(languageLevels(readVocabularyProgressByLanguage(playableLanguages.map((language) => language.code)), playableLanguages));
+  // The word pools load lazily: read them only once the learning language's level is in memory,
+  // then recompute (progress and pools change while the app runs).
+  let levels = $state<LanguageLevel[]>([]);
+  $effect(() => {
+    const language = settings.lang;
+    const level = settings.vocabularyLevel;
+    void loadLevel(language, level).then(() => {
+      if (language !== settings.lang) return;
+      levels = languageLevels(readVocabularyProgressByLanguage(playableLanguages.map((entry) => entry.code)), playableLanguages);
+    }).catch(() => undefined);
+  });
+
+  // A newly reached level is celebrated once: the levels seen so far are remembered per device.
+  const SEEN_KEY = 'wordcircle-levels-seen-v1';
+  let celebrated = $state<LanguageLevel | null>(null);
+  let celebrationTimer = 0;
+  $effect(() => {
+    if (!celebrate || typeof localStorage === 'undefined') return;
+    const current = Object.fromEntries(levels.map((entry) => [entry.code, entry.level]));
+    let previous: Record<string, string | null> | null;
+    try { previous = JSON.parse(localStorage.getItem(SEEN_KEY) ?? 'null') as Record<string, string | null> | null; } catch { previous = null; }
+    // The first visit only remembers where the learner stands.
+    if (previous) {
+      const risen = risenLevels(previous, levels)[0];
+      if (risen) {
+        celebrated = risen;
+        window.clearTimeout(celebrationTimer);
+        celebrationTimer = window.setTimeout(() => (celebrated = null), 4500);
+      }
+    }
+    try { localStorage.setItem(SEEN_KEY, JSON.stringify(current)); } catch { /* it just celebrates again next time */ }
+  });
 
   // One tap shares who you are and what you reached, as text - there is no public profile server.
   let shared = $state(false);
@@ -41,6 +73,13 @@
 </script>
 
 <div class="identity-card">
+  {#if celebrated}
+    <div class="identity-level-up" role="status">
+      <ConfettiBurst active={true} />
+      <span aria-hidden="true">🎉</span>
+      <strong>{m.profile_level_up({ language: celebrated.label, level: celebrated.level?.toUpperCase() ?? '' }, locale)}</strong>
+    </div>
+  {/if}
   <span class="identity-face" aria-hidden="true"><StoryCharacter id="kumar" avatar={settings.avatar ?? defaultAvatar} mood="happy" /></span>
   <div class="identity-text">
     <span class="identity-name-row">
@@ -66,7 +105,11 @@
 </div>
 
 <style>
-  .identity-card { display:flex;align-items:center;gap:.8rem;min-width:0; }
+  .identity-card { position:relative;display:flex;align-items:center;gap:.8rem;min-width:0; }
+  .identity-level-up { position:absolute;inset:auto 0 -2.2rem;z-index:2;display:flex;align-items:center;justify-content:center;gap:.3rem;padding:.3rem .6rem;border-radius:999px;background:var(--sun);color:var(--ink);font-size:.8125rem;font-weight:900;box-shadow:2px 2px 0 var(--ink); animation: identity-level-up-in .45s var(--ease-spring); }
+  @keyframes identity-level-up-in { 0% { opacity:0;transform:translateY(.6rem) scale(.8); } 60% { transform:translateY(0) scale(1.05); } 100% { opacity:1;transform:scale(1); } }
+  @media (prefers-reduced-motion: reduce) { .identity-level-up { animation:none; } }
+  :global(html.dark) .identity-level-up { background:#e6a527;color:#172a45;box-shadow:2px 2px 0 var(--ink-deep); }
   .identity-face { flex:none;width:4rem;height:4rem;overflow:hidden;border:2px solid var(--ink);border-radius:50% 46% 52% 48% / 48% 52% 46% 50%;background:var(--sun-soft);box-shadow:2px 2px 0 var(--ink); }
   .identity-face :global(.story-character) { width:100%;height:118%;margin-top:6%; }
   :global(html.dark) .identity-face { border-color:var(--ink-deep);background:#2b4a73;box-shadow:2px 2px 0 var(--ink-deep); }
