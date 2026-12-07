@@ -6,6 +6,7 @@
   import { settings } from '#lib/state/settings.svelte.js';
   import { shuffleChoices, topicsForLang, type GrammarTopic, type GrammarPractice } from './topics';
   import { logAnswer } from '#lib/progress/eventLog.js';
+  import { isTypingTarget, quizKeyAction } from '#lib/learn/keyboard.js';
   import IconCheck from '~icons/material-symbols/check-rounded';
   import IconClose from '~icons/material-symbols/close-rounded';
   import IconArrowBack from '~icons/material-symbols/arrow-back-rounded';
@@ -75,6 +76,27 @@
     }
   }
 
+  // On a desktop: a number picks a choice (in the shown order), Enter continues after the answer.
+  function handleKeydown(event: KeyboardEvent) {
+    if (event.metaKey || event.ctrlKey || event.altKey || isTypingTarget(event.target)) return;
+    if (selected && phase === 'done') {
+      if (event.key === 'Enter') { event.preventDefault(); openTopic(selected); }
+      return;
+    }
+    if (!current) return;
+    if (picked) {
+      if (event.key === 'Enter') { event.preventDefault(); next(); }
+      return;
+    }
+    const shown = choicesFor(current);
+    const action = quizKeyAction(event.key, { choices: shown.length, answer: null });
+    if (action?.type !== 'choose') return;
+    const choice = shown[action.index];
+    if (choice === undefined) return;
+    event.preventDefault();
+    choose(choice);
+  }
+
   function next() {
     if (!selected) return;
     if (practiceIndex + 1 >= selected.practice.length) {
@@ -97,6 +119,8 @@
     showExplanation = false;
   }
 </script>
+
+<svelte:window onkeydown={handleKeydown} />
 
 <section class="grammar-topics" aria-label={m.grammar_topics_title({}, { locale })}>
   <h1 class="sr-only">{m.grammar_topics_title({}, { locale })}</h1>
@@ -176,6 +200,7 @@
           </button>
         {/each}
       </div>
+      {#if !picked}<p class="topics-keys" aria-hidden="true">{m.quiz_keys({ count: choicesFor(current).length }, { locale })}</p>{/if}
 
       {#if showExplanation && picked}
         <div class="explanation pop-in" class:ok={picked === current.correct} class:bad={picked !== current.correct}>
@@ -226,6 +251,8 @@
   .progress-fill { height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--sun, #e6a527), var(--color-success, #3f8a5a)); transition: width .25s ease; }
   .practice-prompt { margin: 0; font-size: clamp(1.1rem, 3vw, 1.45rem); font-weight: 800; color: var(--ink, #172a45); }
   .choices { display: grid; gap: .5rem; }
+  .topics-keys { margin:-.15rem 0 0;text-align:center;color:var(--text-soft);font-size:.75rem;font-weight:800;letter-spacing:.04em; }
+  @media (pointer: coarse) { .topics-keys { display:none; } }
   .choice { display: flex; justify-content: space-between; align-items: center; gap: .5rem; padding: .8rem 1rem; border-radius: 12px; border: 2px solid rgba(23,42,69,.2); background: #fffdf7; color: var(--ink, #172a45); font-weight: 700; cursor: pointer; text-align: start; }
   .choice:hover:not(:disabled) { border-color: rgba(23,42,69,.45); transform: translateY(-1px); }
   .choice.correct { border-color: var(--color-success, #3f8a5a); background: color-mix(in oklch, var(--color-success, #3f8a5a) 14%, #fffdf7); }

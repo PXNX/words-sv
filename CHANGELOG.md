@@ -12,6 +12,10 @@ translated.
 
 ## Unreleased
 
+### Improved
+#### grammar
+- Practise a grammar topic from the keyboard on a desktop: 1–3 answer, Enter continues
+
 ### New
 #### grammar
 - Three more English topics: present perfect vs past simple, conditionals type 1 and 2, and comparatives
