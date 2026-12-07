@@ -16,6 +16,27 @@ export const MOCK_PASS = 0.6;
 /** A section under this share fails the test even when the average passes, as in the real exams. */
 export const MOCK_SECTION_MIN = 0.35;
 export const MOCK_RESULTS_KEY = 'wordcircle-mock-tests-v1';
+/** Seconds allowed per question, like the real exams' tight but doable pace. */
+export const MOCK_SECONDS_PER_ITEM: Record<Exclude<MockSection, 'writing' | 'speaking'>, number> = { reading: 35, text: 60, listening: 30, language: 40 };
+/** The writing and speaking parts get a fixed block, as in the exam. */
+export const MOCK_WRITING_SECONDS = 12 * 60;
+export const MOCK_SPEAKING_SECONDS = 3 * 60;
+/**
+ * How long a section may take: questions are counted, the reading text adds its own reading
+ * time, and writing/speaking get their fixed block.
+ */
+export function sectionSeconds(items: number, section: MockSection): number {
+  if (section === 'writing') return MOCK_WRITING_SECONDS;
+  if (section === 'speaking') return MOCK_SPEAKING_SECONDS;
+  const pace = MOCK_SECONDS_PER_ITEM[section];
+  const extra = section === 'text' ? 90 : 0;
+  return Math.max(60, items * pace + extra);
+}
+/** `m:ss` for the countdown, e.g. `4:05`. */
+export function formatClock(seconds: number): string {
+  const safe = Math.max(0, Math.floor(seconds));
+  return `${Math.floor(safe / 60)}:${String(safe % 60).padStart(2, '0')}`;
+}
 
 export interface WritingTask {
   id: string;

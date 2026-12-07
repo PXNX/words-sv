@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { appendMockResult, bestMockResult, buildMockTest, comprehensionTexts, eliminateWrongOption, mockMistakes, mockSections, MOCK_SIZES, parseMockResults, scoreMockTest, sectionGuide, weakMockSections, writingStarter } from '../src/lib/assessment/mockTest';
+import { appendMockResult, bestMockResult, buildMockTest, comprehensionTexts, eliminateWrongOption, formatClock, mockMistakes, mockSections, MOCK_SIZES, MOCK_SPEAKING_SECONDS, MOCK_WRITING_SECONDS, parseMockResults, scoreMockTest, sectionGuide, sectionSeconds, weakMockSections, writingStarter } from '../src/lib/assessment/mockTest';
 import { seededRandom } from '../src/lib/assessment/placement';
 import a1 from '../src/lib/data/de.a1.json';
 import b1 from '../src/lib/data/de.b1.json';
@@ -110,5 +110,23 @@ describe('mock test', () => {
     expect(mistakes.length).toBeGreaterThan(0);
     expect(mistakes.every((miss) => miss.chosen !== miss.item.correct)).toBe(true);
     expect(weakMockSections({ ...result, sections: { reading: 0.1, listening: 0.9 } })).toEqual(['reading']);
+  });
+});
+
+describe('exam timing', () => {
+  it('gives each section a realistic time budget', () => {
+    expect(sectionSeconds(10, 'reading')).toBe(350);
+    expect(sectionSeconds(5, 'text')).toBe(390);
+    expect(sectionSeconds(5, 'listening')).toBe(150);
+    expect(sectionSeconds(0, 'language')).toBe(60);
+    expect(sectionSeconds(0, 'writing')).toBe(MOCK_WRITING_SECONDS);
+    expect(sectionSeconds(0, 'speaking')).toBe(MOCK_SPEAKING_SECONDS);
+  });
+
+  it('formats the countdown', () => {
+    expect(formatClock(0)).toBe('0:00');
+    expect(formatClock(59)).toBe('0:59');
+    expect(formatClock(245)).toBe('4:05');
+    expect(formatClock(-3)).toBe('0:00');
   });
 });
