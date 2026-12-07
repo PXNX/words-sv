@@ -13,6 +13,10 @@ translated.
 ## Unreleased
 
 ### Improved
+#### scribble
+- The round length and speed choices work like a real radio group: arrow keys change them
+
+### Improved
 #### alltag
 - The drill's title, lead and prompts speak your interface language
 

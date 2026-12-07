@@ -20,7 +20,7 @@
   import LilithSketch from './LilithSketch.svelte';
   import ScribbleInvite from './ScribbleInvite.svelte';
   import GroupScribble from './GroupScribble.svelte';
-  import { answerOptions, checkGuess, DIFFICULTIES, drawableWords, pickDifficulty, pickWords, roundPoints, roundTiming, type Difficulty, type ScribbleSpeed, type ScribbleTime } from './scribble';
+  import { answerOptions, checkGuess, DIFFICULTIES, drawableWords, pickDifficulty, pickWords, radioStep, roundPoints, roundTiming, type Difficulty, type ScribbleSpeed, type ScribbleTime } from './scribble';
   import IconCheck from '~icons/material-symbols/check-rounded';
   import IconCross from '~icons/material-symbols/close-rounded';
   import IconTimer from '~icons/material-symbols/timer-rounded';
@@ -72,8 +72,10 @@
   // How long a round lasts and how fast Lilith draws: remembered on this device.
   const TIME_KEY = 'wordcircle-scribble-time';
   const SPEED_KEY = 'wordcircle-scribble-speed';
-  let timeChoice = $state<ScribbleTime>(readChoice(TIME_KEY, ['short', 'normal', 'long'], 'normal'));
-  let speedChoice = $state<ScribbleSpeed>(readChoice(SPEED_KEY, ['slow', 'normal', 'fast'], 'normal'));
+  const TIME_VALUES: readonly ScribbleTime[] = ['short', 'normal', 'long'];
+  const SPEED_VALUES: readonly ScribbleSpeed[] = ['slow', 'normal', 'fast'];
+  let timeChoice = $state<ScribbleTime>(readChoice(TIME_KEY, TIME_VALUES, 'normal'));
+  let speedChoice = $state<ScribbleSpeed>(readChoice(SPEED_KEY, SPEED_VALUES, 'normal'));
   function readChoice<T extends string>(key: string, allowed: readonly T[], fallback: T): T {
     try {
       const value = typeof localStorage === 'undefined' ? null : localStorage.getItem(key);
@@ -82,6 +84,19 @@
       return fallback;
     }
   }
+
+  // A choice row behaves like a native radio group: arrows move the choice and the focus.
+  function onChoiceKeydown<T extends string>(event: KeyboardEvent, values: readonly T[], value: T, apply: (next: T) => void) {
+    const next = radioStep(values.indexOf(value), event.key, values.length, document.documentElement.dir === 'rtl');
+    if (next === null) return;
+    event.preventDefault();
+    const target = values[next];
+    if (target === undefined) return;
+    apply(target);
+    const row = (event.currentTarget as HTMLElement).closest('[role="radiogroup"]');
+    void Promise.resolve().then(() => row?.querySelectorAll<HTMLButtonElement>('[role="radio"]')[next]?.focus());
+  }
+
   function remember(key: string, value: string) {
     try { localStorage.setItem(key, value); } catch { /* not remembered, still used for now */ }
   }
@@ -243,14 +258,14 @@
       </button>
       <div class="scribble-choice-row" role="radiogroup" aria-label={m.scribble_time_setting({}, locale)}>
         <span>{m.scribble_time_setting({}, locale)}</span>
-        {#each [['short', m.scribble_time_short({}, locale)], ['normal', m.scribble_time_normal({}, locale)], ['long', m.scribble_time_long({}, locale)]] as const as [value, label] (value)}
-          <button type="button" role="radio" aria-checked={timeChoice === value} onclick={() => { timeChoice = value; remember(TIME_KEY, value); }}>{label}</button>
+        {#each TIME_VALUES as value (value)}
+          <button type="button" role="radio" aria-checked={timeChoice === value} tabindex={timeChoice === value ? 0 : -1} onclick={() => { timeChoice = value; remember(TIME_KEY, value); }} onkeydown={(event) => onChoiceKeydown(event, TIME_VALUES, value, (next) => { timeChoice = next; remember(TIME_KEY, next); })}>{value === 'short' ? m.scribble_time_short({}, locale) : value === 'normal' ? m.scribble_time_normal({}, locale) : m.scribble_time_long({}, locale)}</button>
         {/each}
       </div>
       <div class="scribble-choice-row" role="radiogroup" aria-label={m.scribble_speed_setting({}, locale)}>
         <span>{m.scribble_speed_setting({}, locale)}</span>
-        {#each [['slow', m.scribble_speed_slow({}, locale)], ['normal', m.scribble_speed_normal({}, locale)], ['fast', m.scribble_speed_fast({}, locale)]] as const as [value, label] (value)}
-          <button type="button" role="radio" aria-checked={speedChoice === value} onclick={() => { speedChoice = value; remember(SPEED_KEY, value); }}>{label}</button>
+        {#each SPEED_VALUES as value (value)}
+          <button type="button" role="radio" aria-checked={speedChoice === value} tabindex={speedChoice === value ? 0 : -1} onclick={() => { speedChoice = value; remember(SPEED_KEY, value); }} onkeydown={(event) => onChoiceKeydown(event, SPEED_VALUES, value, (next) => { speedChoice = next; remember(SPEED_KEY, next); })}>{value === 'slow' ? m.scribble_speed_slow({}, locale) : value === 'normal' ? m.scribble_speed_normal({}, locale) : m.scribble_speed_fast({}, locale)}</button>
         {/each}
       </div>
       <label class="scribble-setting"><input type="checkbox" class="toggle toggle-sm toggle-primary" checked={spell} onchange={(event) => setSpell((event.currentTarget as HTMLInputElement).checked)} /><span><strong>{m.scribble_spell({}, locale)}</strong><small>{m.scribble_spell_hint({}, locale)}</small></span></label>
