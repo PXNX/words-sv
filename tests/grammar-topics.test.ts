@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { GRAMMAR_TOPICS, topicById, topicsForLang, topicLangs } from '../src/lib/grammar/topics';
+import { GRAMMAR_TOPICS, shuffleChoices, topicById, topicsForLang, topicLangs } from '../src/lib/grammar/topics';
 
 describe('grammar topics', () => {
   it('has topics for de and en', () => {
@@ -28,5 +28,18 @@ describe('grammar topics', () => {
         expect(p.explanation.en).toBeTruthy();
       }
     }
+  });
+});
+
+describe('practice choice order', () => {
+  it('keeps every choice exactly once', () => {
+    const shuffled = shuffleChoices(['Der', 'Die', 'Das'], () => 0.5);
+    expect([...shuffled].sort()).toEqual(['Das', 'Der', 'Die']);
+    expect(shuffleChoices([], () => 0.5)).toEqual([]);
+  });
+
+  it('can put the right answer anywhere', () => {
+    const firsts = new Set(Array.from({ length: 20 }, (_, index) => shuffleChoices(['Der', 'Die', 'Das'], () => (index % 10) / 10)[0]));
+    expect(firsts.size).toBeGreaterThan(1);
   });
 });

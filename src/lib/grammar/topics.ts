@@ -300,3 +300,16 @@ export function topicById(id: string): GrammarTopic | undefined {
 export function topicLangs(): TopicLang[] {
   return [...new Set(GRAMMAR_TOPICS.map((t) => t.lang))];
 }
+
+/**
+ * The choices of a practice in a fresh order, so the right answer is not always where it was
+ * written. `random` makes it deterministic in tests; the same seed keeps a shown question stable.
+ */
+export function shuffleChoices(choices: readonly string[], random: () => number = Math.random): string[] {
+  const order = [...choices];
+  for (let index = order.length - 1; index > 0; index -= 1) {
+    const swap = Math.floor(random() * (index + 1));
+    [order[index], order[swap]] = [order[swap]!, order[index]!];
+  }
+  return order;
+}

@@ -4,7 +4,7 @@
   import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
   import { m } from '#lib/paraglide/messages.js';
   import { settings } from '#lib/state/settings.svelte.js';
-  import { topicsForLang, type GrammarTopic, type GrammarPractice } from './topics';
+  import { shuffleChoices, topicsForLang, type GrammarTopic, type GrammarPractice } from './topics';
   import { logAnswer } from '#lib/progress/eventLog.js';
   import IconCheck from '~icons/material-symbols/check-rounded';
   import IconClose from '~icons/material-symbols/close-rounded';
@@ -24,6 +24,15 @@
   let showExplanation = $state(false);
 
   const current = $derived<GrammarPractice | null>(selected?.practice[practiceIndex] ?? null);
+  // A fresh choice order per question and visit (stable while it is on screen), so the right
+  // answer is not always the first one.
+  const sessionSeed = Math.floor(Math.random() * 2 ** 31);
+  function choicesFor(practice: GrammarPractice): string[] {
+    let seed = sessionSeed;
+    for (const character of practice.prompt[lang] ?? practice.prompt.de) seed = (Math.imul(seed, 31) + character.charCodeAt(0)) >>> 0;
+    const random = () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 2 ** 32; };
+    return shuffleChoices(practice.choices, random);
+  }
   const progress = $derived(selected ? `${Math.min(practiceIndex + 1, selected.practice.length)}/${selected.practice.length}` : '');
   const score = $derived(selected ? Math.round((correctCount / selected.practice.length) * 100) : 0);
 
@@ -148,7 +157,7 @@
       <p class="practice-prompt">{text(current.prompt)}</p>
 
       <div class="choices" role="group" aria-label={m.grammar_topics_choose({}, { locale })}>
-        {#each current.choices as choice}
+        {#each choicesFor(current) as choice (choice)}
           {@const isCorrect = choice === current.correct}
           {@const isPicked = choice === picked}
           <button
