@@ -13,6 +13,10 @@ translated.
 ## Unreleased
 
 ### Improved
+#### dictionary
+- A dice button opens a random dictionary word; the Widerruf page is linked from the settings' legal links
+
+### Improved
 #### repeat
 - The review groups settle in one after another
 

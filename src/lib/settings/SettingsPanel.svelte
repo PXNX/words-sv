@@ -85,6 +85,7 @@
     legalImprint: m.legal_imprint({}, { locale: settings.interfaceLocale }),
     legalPrivacy: m.legal_privacy({}, { locale: settings.interfaceLocale }),
     legalTerms: m.legal_terms({}, { locale: settings.interfaceLocale }),
+    legalWithdrawal: m.account_terms_withdrawal(),
     legalCredits: m.legal_credits({}, { locale: settings.interfaceLocale })
   });
   const interfaceDirection = $derived(getTextDirection(settings.interfaceLocale));
@@ -385,7 +386,7 @@
         <IconChevronRight aria-hidden="true" class="rtl:rotate-180" />
       </button>
       <a class="settings-nav" href="https://github.com/PXNX/words-sv" target="_blank" rel="noreferrer"><IconGithub aria-hidden="true" /><span>GitHub · PXNX/words-sv</span><IconChevronRight aria-hidden="true" class="rtl:rotate-180" /></a>
-      <nav class="settings-legal" aria-label={labels.legalNav}><a href="/impressum">{labels.legalImprint}</a><a href="/datenschutz">{labels.legalPrivacy}</a><a href="/bedingungen">{labels.legalTerms}</a><a href="/credits">{labels.legalCredits}</a></nav>
+      <nav class="settings-legal" aria-label={labels.legalNav}><a href="/impressum">{labels.legalImprint}</a><a href="/datenschutz">{labels.legalPrivacy}</a><a href="/bedingungen">{labels.legalTerms}</a><a href="/widerruf">{labels.legalWithdrawal}</a><a href="/credits">{labels.legalCredits}</a></nav>
     </SettingsSection>
   </div>
 </aside>

@@ -22,13 +22,14 @@
   import { playWordClip } from '#lib/audio/wordBank.svelte.js';
   import { naturalSupported } from '#lib/story/naturalVoices.svelte.js';
   import BottomSheet from '#lib/app/BottomSheet.svelte';
-  import { buildIndex, nextHitIndex, search, splitCompound, type DictionaryEntry, type DictionaryIndex } from './dictionary.js';
+  import { buildIndex, nextHitIndex, randomEntry, search, splitCompound, type DictionaryEntry, type DictionaryIndex } from './dictionary.js';
   import WordOfDay from './WordOfDay.svelte';
   import IconSearch from '~icons/material-symbols/search-rounded';
   import IconVolume from '~icons/material-symbols/volume-up-rounded';
   import IconRepeat from '~icons/material-symbols/repeat-rounded';
   import IconOpen from '~icons/material-symbols/open-in-new-rounded';
   import IconBook from '~icons/material-symbols/menu-book-rounded';
+  import IconDice from '~icons/material-symbols/casino-rounded';
 
   const RECENT_KEY = 'wordcircle-dictionary-recent-v1';
   const locale = $derived({ locale: settings.interfaceLocale });
@@ -146,6 +147,8 @@
     <IconSearch aria-hidden="true" />
     <!-- svelte-ignore a11y_autofocus -->
     <input type="search" bind:value={query} onkeydown={onSearchKeydown} placeholder={m.dictionary_search({}, locale)} aria-label={m.dictionary_search({}, locale)} lang={settings.lang} autocomplete="off" spellcheck="false" autofocus />
+    <!-- Stumble on a word: one tap opens a random entry. -->
+    <button type="button" class="dictionary-dice" onclick={() => { const entry = index ? randomEntry(index.entries) : null; if (entry) show(entry); }} aria-label={m.dictionary_random({}, locale)} title={m.dictionary_random({}, locale)}><IconDice aria-hidden="true" /></button>
   </label>
 
   <!-- The word of the day gives way while searching, so results start at the top. -->
@@ -222,6 +225,11 @@
   .dictionary-search { position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:.5rem;padding:.55rem .8rem; }
   .dictionary-search :global(svg) { flex:none;width:1.2rem;height:1.2rem;opacity:.6; }
   .dictionary-search input { flex:1;min-width:0;border:0;background:none;color:inherit;font:inherit;font-size:1rem;font-weight:800;outline:none; }
+  .dictionary-dice { display:grid;place-items:center;flex:none;width:1.9rem;height:1.9rem;padding:0;border:0;border-radius:50%;background:color-mix(in oklch,currentColor 8%,transparent);color:inherit;cursor:pointer;transition:rotate .25s var(--ease-spring), background-color .2s ease; }
+  .dictionary-dice:hover { rotate: -18deg; background:color-mix(in oklch,currentColor 14%,transparent); }
+  .dictionary-dice:active { rotate: 12deg; }
+  .dictionary-dice :global(svg) { width:1.15rem;height:1.15rem; }
+  @media (prefers-reduced-motion: reduce) { .dictionary-dice { transition:none; } .dictionary-dice:hover, .dictionary-dice:active { rotate:none; } }
   .dictionary-results { min-height:16rem; }
   .dictionary-results ul { display:grid;gap:.35rem;margin:0;padding:0;list-style:none; }
   .dictionary-hit { display:grid;grid-template-columns:1fr auto;gap:.15rem .6rem;width:100%;padding:.55rem .7rem;border:0;border-radius:.8rem;background:color-mix(in srgb,currentColor 5%,transparent);color:inherit;font:inherit;text-align:start;cursor:pointer;transition:background-color .15s,translate .15s; }

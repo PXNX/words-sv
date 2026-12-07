@@ -111,3 +111,9 @@ export function nextHitIndex(current: number, delta: number, count: number): num
   if (current < 0) return delta >= 0 ? 0 : count - 1;
   return (current + delta + count) % count;
 }
+
+/** A random entry from the dictionary, or null when it has none; `random` keeps it testable. */
+export function randomEntry(entries: readonly DictionaryEntry[], random: () => number = Math.random): DictionaryEntry | null {
+  if (!entries.length) return null;
+  return entries[Math.min(entries.length - 1, Math.floor(random() * entries.length))] ?? null;
+}

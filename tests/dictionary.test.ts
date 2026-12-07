@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildIndex, fold, search, splitCompound, nextHitIndex } from '../src/lib/dictionary/dictionary';
+import { buildIndex, fold, search, splitCompound, nextHitIndex, randomEntry } from '../src/lib/dictionary/dictionary';
 import { loadLevel, vocabularyLevels } from '../src/lib/data/vocabulary';
 import { lookupReadingWord } from '../src/lib/story/readingWords';
 
@@ -59,5 +59,14 @@ describe('keyboard through the results', () => {
   it('has nothing to highlight without results', () => {
     expect(nextHitIndex(0, 1, 0)).toBe(-1);
     expect(nextHitIndex(-1, -1, 0)).toBe(-1);
+  });
+});
+
+describe('a random dictionary word', () => {
+  it('picks by the random source and handles an empty dictionary', () => {
+    const index = buildIndex('de', [['a1', { Haus: { definition: 'Gebäude' }, Baum: { definition: 'Pflanze' }, Katze: { definition: 'Tier' } }]]);
+    expect(randomEntry(index.entries, () => 0)?.word).toBe(index.entries[0]?.word);
+    expect(randomEntry(index.entries, () => 0.99)?.word).toBe(index.entries.at(-1)?.word);
+    expect(randomEntry([], () => 0.5)).toBeNull();
   });
 });
