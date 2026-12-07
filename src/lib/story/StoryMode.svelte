@@ -981,7 +981,7 @@ const firstTry = $derived(interactiveIndices.filter((index) => !wrong[index]?.le
         <div class="story-options" lang={lang}>
           {#each orders[currentIndex] ?? [] as option (option)}
             {@const missed = wrong[currentIndex]?.includes(option)}
-            <button type="button" class="btn-play btn-play-choice" class:missed disabled={missed} onclick={() => choose(option)}><span>{say(current.options[option]![lang])}</span><span class="story-mark">{#if missed}<IconClose aria-hidden="true" />{/if}</span></button>
+            <button type="button" class="btn-play btn-play-choice" class:missed class:learn-wrong={missed} disabled={missed} onclick={() => choose(option)}><span>{say(current.options[option]![lang])}</span><span class="story-mark">{#if missed}<IconClose aria-hidden="true" />{/if}</span></button>
           {/each}
         </div>
         <p class="story-keys" aria-hidden="true">{m.story_keys({ count: current.options.length }, { locale: settings.interfaceLocale })}</p>

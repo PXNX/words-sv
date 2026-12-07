@@ -12,6 +12,10 @@ translated.
 
 ## Unreleased
 
+### Improved
+#### reading
+- A right answer settles and a wrong one shakes in reading and in stories, like the other quizzes
+
 ### New
 #### mock
 - A quick version of the mock exam (about half the questions), chosen on the intro, for a short daily practice

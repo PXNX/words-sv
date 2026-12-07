@@ -111,6 +111,7 @@ import { page } from '$app/state';
   let closeButton = $state<HTMLButtonElement | null>(null);
   let wordTrigger: HTMLButtonElement | null = null;
   let speaking = $state(false);
+  let lastAnswered = $state<number | null>(null);
   // Questions and options come in a fresh order each visit (kept while the page is open), so a
   // second read of the same text is not just memory. Progress stays keyed by the original index.
   const sessionSeed = Math.floor(Math.random() * 2 ** 31);
@@ -293,6 +294,8 @@ import { page } from '$app/state';
   function choose(option: string, index: number) {
     const item = current;
     if (!item || currentSolved[index]) return;
+    // Only the question just answered settles or shakes, not every solved one when you come back.
+    lastAnswered = index;
     const question = item.questions[index]!;
     const correct = isCorrectAnswer(question, option);
     logAnswer(item.language ?? settings.lang, 'reading', `READING:${item.id}:${index}`, correct, { level: item.level });
@@ -314,6 +317,7 @@ import { page } from '$app/state';
   }
 
   async function select(id: string) {
+    lastAnswered = null;
     currentId = id;
     await tick();
     paper?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -465,7 +469,7 @@ import { page } from '$app/state';
                   {#each shuffled(question.options, index + 1) as option (option)}
                     {@const missed = currentWrong[index]?.includes(option)}
                     {@const right = Boolean(currentSolved[index]) && isCorrectAnswer(question, option)}
-                    <button type="button" class="btn-play btn-play-choice" class:missed class:right disabled={missed || Boolean(currentSolved[index])} onclick={() => choose(option, index)}><span>{option}</span><span class="reading-mark">{#if right}<IconCheck aria-hidden="true" />{:else if missed}<IconClose aria-hidden="true" />{/if}</span></button>
+                    <button type="button" class="btn-play btn-play-choice" class:missed class:right class:learn-correct={lastAnswered === index && right} class:learn-wrong={lastAnswered === index && missed} disabled={missed || Boolean(currentSolved[index])} onclick={() => choose(option, index)}><span>{option}</span><span class="reading-mark">{#if right}<IconCheck aria-hidden="true" />{:else if missed}<IconClose aria-hidden="true" />{/if}</span></button>
                   {/each}
                 </div>
               </div>
