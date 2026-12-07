@@ -30,7 +30,7 @@
   import type { ReadingBlock } from '#lib/story/readingTexts.js';
   import { supportsExam, type ExamAnswer, type ExamEntry, type ExamItem } from './examItems.js';
   import { PLACEMENT_LEVELS, seededRandom } from './placement.js';
-  import { appendMockResult, bestMockResult, buildMockTest, eliminateWrongOption, formatClock, mockBand, mockMistakes, mockSections, mockTrend, recentMockResults, sectionGuide, sectionSeconds, weakMockSections, writingStarter, type MockMistake, type MockText, MOCK_PASS, MOCK_RESULTS_KEY, MOCK_SECTION_MIN, parseMockResults, scoreMockTest, type MockResult, type MockSection, type MockTest } from './mockTest.js';
+  import { appendMockResult, bestMockResult, buildMockTest, eliminateWrongOption, formatClock, mockBand, mockMistakes, mockSections, mockTrend, recentMockResults, sectionGuide, sectionSeconds, weakMockSections, writingStarter, type MockMistake, type MockText, MOCK_PASS, MOCK_RESULTS_KEY, MOCK_SECTION_MIN, parseMockResults, scoreMockTest, type MockResult, type MockSection, type MockTest, MOCK_LENGTH_SIZES, type MockLength } from './mockTest.js';
   import { weakSpotWeights } from '#lib/story/weakSpots.js';
   import { readMissedWords } from '#lib/story/missedWords.js';
   import { ledgerEntriesFor, readReviewLedger } from '#lib/review/ledger.js';
@@ -53,6 +53,8 @@
   let level = $state<Level>(settings.vocabularyLevel);
   let test = $state<MockTest<ReadingBlock> | null>(null);
   let starting = $state(false);
+  // A full sitting or the short daily version of the same test.
+  let length = $state<MockLength>('full');
   let sections = $state<MockSection[]>([]);
   let sectionIndex = $state(0);
   let itemIndex = $state(0);
@@ -186,7 +188,7 @@
     starting = true;
     const texts = await levelTexts();
     starting = false;
-    const built = buildMockTest(language, level, entries[level] ?? {}, seededRandom(Date.now()), texts, computeWeights());
+    const built = buildMockTest(language, level, entries[level] ?? {}, seededRandom(Date.now()), texts, computeWeights(), MOCK_LENGTH_SIZES[length]);
     test = built;
     sections = mockSections(built, { speaking: speakingSupported });
     sectionIndex = 0;
@@ -404,6 +406,10 @@
           <button type="button" role="radio" aria-checked={entry === level} tabindex={entry === level ? 0 : -1} class:active={entry === level} onclick={() => (level = entry)} onkeydown={(event) => onLevelKeydown(event, entry)}>{entry.toUpperCase()}</button>
         {/each}
       </div>
+      <div class="mock-levels mock-lengths" role="radiogroup" aria-label={m.mock_length({}, locale)}>
+        <button type="button" role="radio" aria-checked={length === 'full'} class:active={length === 'full'} onclick={() => (length = 'full')}>{m.mock_length_full({}, locale)}</button>
+        <button type="button" role="radio" aria-checked={length === 'quick'} class:active={length === 'quick'} onclick={() => (length = 'quick')}>{m.mock_length_quick({}, locale)}</button>
+      </div>
       <p class="mock-best">{best ? m.mock_best({ percent: percent(best.total) }, locale) : ' '}</p>
       {#if recent.length > 1}
         <div class="mock-history" aria-label={m.mock_history({}, locale)}>
@@ -583,6 +589,8 @@
   .mock h1 { margin:0;color:#172a45;font-family:'DM Serif Display',serif;font-size:clamp(1.7rem,8vw,2.3rem);font-weight:400;line-height:1.05; }
   .mock-panel > p { margin:0;color:#596477;font-size:.95rem;font-weight:700;line-height:1.45; }
   .mock-levels { display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem; }
+  .mock-lengths { font-size:.9rem; }
+  .mock-lengths button { min-height:2rem;padding:.25rem .8rem;font-size:.875rem; }
   .mock-levels button { min-width:3rem;padding:.45rem .7rem;border:1.5px solid rgba(23,42,69,.2);border-radius:999px;background:transparent;color:#172a45;font:inherit;font-size:.95rem;font-weight:900;cursor:pointer;transition:background .2s ease,color .2s ease,border-color .2s ease; }
   .mock-levels button.active { border-color:#172a45;background:#172a45;color:#fffdf7; }
   .mock-best { min-height:1.2em;font-size:.9rem !important; }

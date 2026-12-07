@@ -1510,5 +1510,8 @@
   "settings_tutorials_reset": "Erledigt – sie erscheinen beim nächsten Start",
   "dictionary_browse": "Durchstöbern",
   "dictionary_browse_note": "{shown} von {total} Wörtern",
-  "dictionary_more_words": "Mehr laden ({count})"
+  "dictionary_more_words": "Mehr laden ({count})",
+  "mock_length": "Länge",
+  "mock_length_full": "Komplett",
+  "mock_length_quick": "Kurz"
 }

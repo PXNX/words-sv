@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { appendMockResult, bestMockResult, buildMockTest, comprehensionTexts, eliminateWrongOption, formatClock, mockBand, mockMistakes, mockTrend, recentMockResults, mockSections, MOCK_SIZES, MOCK_SPEAKING_SECONDS, MOCK_WRITING_SECONDS, parseMockResults, scoreMockTest, sectionGuide, sectionSeconds, weakMockSections, writingStarter } from '../src/lib/assessment/mockTest';
+import { appendMockResult, bestMockResult, buildMockTest, comprehensionTexts, eliminateWrongOption, formatClock, mockBand, mockMistakes, mockTrend, recentMockResults, mockSections, MOCK_LENGTH_SIZES, MOCK_QUICK_SIZES, MOCK_SIZES, MOCK_SPEAKING_SECONDS, MOCK_WRITING_SECONDS, parseMockResults, scoreMockTest, sectionGuide, sectionSeconds, weakMockSections, writingStarter } from '../src/lib/assessment/mockTest';
 import { seededRandom } from '../src/lib/assessment/placement';
 import a1 from '../src/lib/data/de.a1.json';
 import b1 from '../src/lib/data/de.b1.json';
@@ -156,5 +156,18 @@ describe('result band', () => {
     expect(mockBand(0.6)).toBe('close');
     expect(mockBand(0.59)).toBe('practice');
     expect(mockBand(0)).toBe('practice');
+  });
+});
+
+describe('exam length', () => {
+  it('builds a shorter test with the quick sizes, and the full one by default', () => {
+    const entries = Object.fromEntries(Array.from({ length: 40 }, (_, index) => [`Wort${index}`, { definition: `Bedeutung ${index}`, type: 'noun' }]));
+    const random = seededRandom(7);
+    const quick = buildMockTest('de', 'a1', entries as Entries, random, [], undefined, MOCK_LENGTH_SIZES.quick);
+    expect(quick.items.reading).toHaveLength(MOCK_QUICK_SIZES.reading);
+    expect(quick.items.listening).toHaveLength(MOCK_QUICK_SIZES.listening);
+    const full = buildMockTest('de', 'a1', entries as Entries, seededRandom(7));
+    expect(full.items.reading).toHaveLength(MOCK_SIZES.reading);
+    expect(MOCK_LENGTH_SIZES.full).toBe(MOCK_SIZES);
   });
 });

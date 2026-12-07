@@ -12,6 +12,10 @@ translated.
 
 ## Unreleased
 
+### New
+#### mock
+- A quick version of the mock exam (about half the questions), chosen on the intro, for a short daily practice
+
 ### Improved
 #### shadowing
 - Shortcuts on a desktop: L or Space hears the sentence, M toggles the mic, N is the next sentence

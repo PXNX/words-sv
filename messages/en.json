@@ -1510,5 +1510,8 @@
   "settings_tutorials_reset": "Done – they will show on your next visit",
   "dictionary_browse": "Browse",
   "dictionary_browse_note": "{shown} of {total} words",
-  "dictionary_more_words": "Load more ({count})"
+  "dictionary_more_words": "Load more ({count})",
+  "mock_length": "Length",
+  "mock_length_full": "Full",
+  "mock_length_quick": "Quick"
 }

@@ -12,6 +12,11 @@ import { articleItem, grammarItem, listeningItem, meaningItem, scoreExamLevel, t
 export type MockSection = 'reading' | 'text' | 'listening' | 'language' | 'writing' | 'speaking';
 
 export const MOCK_SIZES = { reading: 10, text: 5, listening: 5, language: 6 } as const;
+/** A short version of the same test, for a daily practice instead of a full sitting. */
+export const MOCK_QUICK_SIZES = { reading: 5, text: 3, listening: 3, language: 3 } as const;
+export type MockLength = 'full' | 'quick';
+export type MockSizes = { reading: number; text: number; listening: number; language: number };
+export const MOCK_LENGTH_SIZES: Record<MockLength, MockSizes> = { full: MOCK_SIZES, quick: MOCK_QUICK_SIZES };
 export const MOCK_PASS = 0.6;
 /** A section under this share fails the test even when the average passes, as in the real exams. */
 export const MOCK_SECTION_MIN = 0.35;
@@ -130,7 +135,7 @@ export function comprehensionTexts<Block>(texts: readonly MockText<Block>[]): Mo
 }
 
 /** Builds the test for a level from its word entries (no word is asked twice) and, when given, one of the level's texts. */
-export function buildMockTest<Block = unknown>(language: string, level: Level, entries: Readonly<Record<string, ExamEntry>>, random: () => number, texts: readonly MockText<Block>[] = [], weights?: ReadonlyMap<string, number>): MockTest<Block> {
+export function buildMockTest<Block = unknown>(language: string, level: Level, entries: Readonly<Record<string, ExamEntry>>, random: () => number, texts: readonly MockText<Block>[] = [], weights?: ReadonlyMap<string, number>, sizes: MockSizes = MOCK_SIZES): MockTest<Block> {
   const base = Object.keys(entries).filter((word) => entries[word]!.definition);
   const words = weights
     ? [...base].sort((a, b) => ((weights.get(b) ?? 0) - (weights.get(a) ?? 0)) || (random() - 0.5))
@@ -148,12 +153,12 @@ export function buildMockTest<Block = unknown>(language: string, level: Level, e
     }
     return out;
   };
-  const reading = take(MOCK_SIZES.reading, (word) => meaningItem(word, entries, level, random));
-  const listening = take(MOCK_SIZES.listening, (word) => listeningItem(word, entries, level, random));
+  const reading = take(sizes.reading, (word) => meaningItem(word, entries, level, random));
+  const listening = take(sizes.listening, (word) => listeningItem(word, entries, level, random));
   const language_: ExamItem[] = [];
   if (language === 'de') {
     if (level === 'a1' || level === 'a2') language_.push(...take(2, (word) => articleItem(word, entries[word]!, level, random)));
-    for (let attempt = 0; language_.length < MOCK_SIZES.language && attempt < 20; attempt += 1) {
+    for (let attempt = 0; language_.length < sizes.language && attempt < 20; attempt += 1) {
       const item = grammarItem(level, entries, random);
       if (item && !language_.some((existing) => existing.id === item.id)) language_.push(item);
     }
@@ -163,7 +168,7 @@ export function buildMockTest<Block = unknown>(language: string, level: Level, e
   const candidates = comprehensionTexts(texts);
   const text = candidates.length ? candidates[Math.floor(random() * candidates.length)]! : null;
   const comprehension: ExamItem[] = text
-    ? shuffle(text.questions.filter((question) => question.options.length >= 3), random).slice(0, MOCK_SIZES.text).map((question, index) => ({ id: `text:${text.id}:${index}`, kind: 'comprehension', level, word: question.prompt, options: shuffledOptions(question.options, random), correct: question.answer }))
+    ? shuffle(text.questions.filter((question) => question.options.length >= 3), random).slice(0, sizes.text).map((question, index) => ({ id: `text:${text.id}:${index}`, kind: 'comprehension', level, word: question.prompt, options: shuffledOptions(question.options, random), correct: question.answer }))
     : [];
   return { level, text, items: { reading, text: comprehension, listening, language: language_ }, writing: tasks[Math.floor(random() * tasks.length)]!, speaking: spoken[Math.floor(random() * spoken.length)]! };
 }
