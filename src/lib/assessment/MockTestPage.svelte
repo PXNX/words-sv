@@ -30,12 +30,13 @@
   import type { ReadingBlock } from '#lib/story/readingTexts.js';
   import { supportsExam, type ExamAnswer, type ExamEntry, type ExamItem } from './examItems.js';
   import { PLACEMENT_LEVELS, seededRandom } from './placement.js';
-  import { appendMockResult, bestMockResult, buildMockTest, eliminateWrongOption, formatClock, mockMistakes, mockSections, sectionGuide, sectionSeconds, weakMockSections, writingStarter, type MockMistake, type MockText, MOCK_PASS, MOCK_RESULTS_KEY, MOCK_SECTION_MIN, parseMockResults, scoreMockTest, type MockResult, type MockSection, type MockTest } from './mockTest.js';
+  import { appendMockResult, bestMockResult, buildMockTest, eliminateWrongOption, formatClock, mockMistakes, mockSections, mockTrend, recentMockResults, sectionGuide, sectionSeconds, weakMockSections, writingStarter, type MockMistake, type MockText, MOCK_PASS, MOCK_RESULTS_KEY, MOCK_SECTION_MIN, parseMockResults, scoreMockTest, type MockResult, type MockSection, type MockTest } from './mockTest.js';
   import { weakSpotWeights } from '#lib/story/weakSpots.js';
   import { readMissedWords } from '#lib/story/missedWords.js';
   import { ledgerEntriesFor, readReviewLedger } from '#lib/review/ledger.js';
   import { normalizeReviewProgress, VOCABULARY_REVIEW_STORAGE_PREFIX } from '#lib/vocab/spacedRepetition.js';
   import { vocabularyLevels } from '#lib/data/vocabulary.js';
+  import { formatDate } from '#lib/format/format.js';
 
   type Phase = 'loading' | 'intro' | 'section-intro' | 'questions' | 'writing' | 'speaking' | 'result' | 'unavailable';
   type Recognition = { lang: string; continuous: boolean; interimResults: boolean; start: () => void; stop: () => void; abort: () => void; onresult: ((event: { resultIndex: number; results: ArrayLike<ArrayLike<{ transcript: string }> & { isFinal: boolean }> }) => void) | null; onerror: ((event: { error: string }) => void) | null; onend: (() => void) | null };
@@ -85,6 +86,9 @@
   const questions = $derived(section && section !== 'writing' && section !== 'speaking' && test ? test.items[section] : []);
   const item = $derived<ExamItem | undefined>(questions[itemIndex]);
   const best = $derived(bestMockResult(history, language, level));
+  const recent = $derived(recentMockResults(history, language));
+  const trend = $derived(mockTrend(history, language));
+  const dayLabel = (at: number) => formatDate(settings.formatContext, at, 'short');
   const words = $derived(text.trim() ? text.trim().split(/\s+/u).length : 0);
   const answered = $derived(Object.values(answers).reduce((sum, list) => sum + (list?.length ?? 0), 0));
   const totalQuestions = $derived(test ? test.items.reading.length + test.items.listening.length + test.items.language.length + test.items.text.length : 0);
@@ -375,6 +379,16 @@
         {/each}
       </div>
       <p class="mock-best">{best ? m.mock_best({ percent: percent(best.total) }, locale) : ' '}</p>
+      {#if recent.length > 1}
+        <div class="mock-history" aria-label={m.mock_history({}, locale)}>
+          <p class="mock-history-title">{m.mock_history({}, locale)}{#if trend !== null}<span class="mock-trend" class:down={trend < 0}>{trend > 0 ? '↑' : trend < 0 ? '↓' : '·'} {num(Math.abs(trend))}</span>{/if}</p>
+          <ol>
+            {#each recent as attempt, index (attempt.at)}
+              <li style={`--i:${index}`} class:passed={attempt.passed}><span class="mock-history-level">{attempt.level.toUpperCase()}</span><span class="mock-history-day">{dayLabel(attempt.at)}</span><b>{percent(attempt.total)}</b></li>
+            {/each}
+          </ol>
+        </div>
+      {/if}
       <button type="button" class="btn-play btn-play-ink mock-cta" onclick={start} disabled={starting}>{m.mock_start({ level: level.toUpperCase() }, locale)}</button>
     </div>
   {:else if phase === 'section-intro'}
@@ -543,6 +557,21 @@
   .mock-levels button { min-width:3rem;padding:.45rem .7rem;border:1.5px solid rgba(23,42,69,.2);border-radius:999px;background:transparent;color:#172a45;font:inherit;font-size:.95rem;font-weight:900;cursor:pointer;transition:background .2s ease,color .2s ease,border-color .2s ease; }
   .mock-levels button.active { border-color:#172a45;background:#172a45;color:#fffdf7; }
   .mock-best { min-height:1.2em;font-size:.9rem !important; }
+  .mock-history { display:grid;gap:.35rem;width:100%;text-align:start; }
+  .mock-history-title { display:flex;align-items:baseline;justify-content:space-between;gap:.5rem;margin:0;color:#596477;font-size:.84rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase; }
+  .mock-trend { color:#34824d;font-size:.84rem;font-weight:900;letter-spacing:0; }
+  .mock-trend.down { color:#b24a3b; }
+  .mock-history ol { display:grid;gap:.25rem;margin:0;padding:0;list-style:none; }
+  .mock-history li { display:grid;grid-template-columns:2.6rem 1fr auto;align-items:center;gap:.5rem;padding:.35rem .6rem;border-radius:.6rem;background:rgba(23,42,69,.05);font-size:.875rem;font-weight:800;color:#243449; animation:mock-history-in .35s cubic-bezier(.23,1,.32,1) both; animation-delay:calc(var(--i) * 60ms); }
+  .mock-history li.passed b { color:#2f7a4b; }
+  .mock-history-level { justify-self:start;padding:.02rem .4rem;border-radius:999px;background:rgba(230,165,39,.2);font-size:.75rem;font-weight:900; }
+  .mock-history-day { overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#596477; }
+  .mock-history b { font-variant-numeric:tabular-nums; }
+  @keyframes mock-history-in { from { opacity:0;transform:translateY(.3rem); } }
+  @media (prefers-reduced-motion: reduce) { .mock-history li { animation:none; } }
+  :global(html.dark) .mock-history li { background:rgba(255,253,247,.07); color:#fffdf7; }
+  :global(html.dark) .mock-history-title,:global(html.dark) .mock-history-day { color:rgba(255,253,247,.62); }
+  :global(html.dark) .mock-history li.passed b { color:#9edbb6; }
   .mock-cta { width:100%;min-height:2.8rem;justify-content:center; }
   .mock-section { margin:0;justify-self:center;padding:.15rem .6rem;border-radius:999px;background:rgba(230,165,39,.18);color:#a45e38;font-size:.875rem;font-weight:900;letter-spacing:.08em; }
   .mock-card { display:grid;gap:.7rem;width:100%; }

@@ -980,6 +980,7 @@
   "rubric_accuracy_clean": "Sentence starts, punctuation and spacing are right.",
   "rubric_coherence_detail": "{value} different linking words, {expected} at this level.",
   "rubric_connectors_used": "Linking words: {words}",
+  "mock_history": "Your recent attempts",
   "mock_time": "Time",
   "mock_time_up": "Time is up – the section has ended.",
   "mock_timed_note": "Each section is timed like the real exam: the clock runs at the top, and when time is up, the section ends.",

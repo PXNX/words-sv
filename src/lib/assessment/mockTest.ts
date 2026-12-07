@@ -324,3 +324,15 @@ export function appendMockResult(results: readonly MockResult[], result: MockRes
 export function bestMockResult(results: readonly MockResult[], lang: string, level: Level): MockResult | null {
   return results.filter((entry) => entry.lang === lang && entry.level === level).reduce<MockResult | null>((best, entry) => (!best || entry.total > best.total ? entry : best), null);
 }
+
+/** The last attempts for the language, newest first, for the intro's small history. */
+export function recentMockResults(results: readonly MockResult[], lang: string, count = 3): MockResult[] {
+  return results.filter((entry) => entry.lang === lang).sort((a, b) => b.at - a.at).slice(0, count);
+}
+
+/** How the newest attempt compares with the one before it, in share points (null without both). */
+export function mockTrend(results: readonly MockResult[], lang: string): number | null {
+  const [newest, previous] = recentMockResults(results, lang, 2);
+  if (!newest || !previous) return null;
+  return Math.round((newest.total - previous.total) * 100);
+}

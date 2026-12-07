@@ -12,6 +12,10 @@ translated.
 
 ## Unreleased
 
+### Improved
+#### mock
+- The mock exam intro shows your recent attempts and whether you are improving
+
 ## 2026-12-07
 
 A profile page, timed mock exams and audio-to-audio conversations

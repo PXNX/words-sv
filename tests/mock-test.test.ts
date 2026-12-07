@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { appendMockResult, bestMockResult, buildMockTest, comprehensionTexts, eliminateWrongOption, formatClock, mockMistakes, mockSections, MOCK_SIZES, MOCK_SPEAKING_SECONDS, MOCK_WRITING_SECONDS, parseMockResults, scoreMockTest, sectionGuide, sectionSeconds, weakMockSections, writingStarter } from '../src/lib/assessment/mockTest';
+import { appendMockResult, bestMockResult, buildMockTest, comprehensionTexts, eliminateWrongOption, formatClock, mockMistakes, mockTrend, recentMockResults, mockSections, MOCK_SIZES, MOCK_SPEAKING_SECONDS, MOCK_WRITING_SECONDS, parseMockResults, scoreMockTest, sectionGuide, sectionSeconds, weakMockSections, writingStarter } from '../src/lib/assessment/mockTest';
 import { seededRandom } from '../src/lib/assessment/placement';
 import a1 from '../src/lib/data/de.a1.json';
 import b1 from '../src/lib/data/de.b1.json';
@@ -130,5 +130,21 @@ describe('exam timing', () => {
     expect(formatClock(59)).toBe('0:59');
     expect(formatClock(245)).toBe('4:05');
     expect(formatClock(-3)).toBe('0:00');
+  });
+});
+
+describe('mock history', () => {
+  const result = (at: number, total: number, lang = 'de') => ({ at, lang, level: 'a1' as const, sections: {}, total, passed: total >= 0.6 });
+
+  it('lists the newest attempts first, by language', () => {
+    const results = [result(1, 0.4), result(3, 0.7), result(2, 0.5), result(4, 0.9, 'en')];
+    expect(recentMockResults(results, 'de').map((entry) => entry.at)).toEqual([3, 2, 1]);
+    expect(recentMockResults(results, 'de', 1).map((entry) => entry.at)).toEqual([3]);
+  });
+
+  it('compares the newest attempt with the previous one', () => {
+    expect(mockTrend([result(1, 0.4), result(2, 0.55)], 'de')).toBe(15);
+    expect(mockTrend([result(1, 0.4)], 'de')).toBeNull();
+    expect(mockTrend([], 'de')).toBeNull();
   });
 });
