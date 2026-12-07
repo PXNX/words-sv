@@ -73,7 +73,7 @@
   <section class="home-word panel-play" aria-labelledby="home-word-title">
     <header>
       <h2 id="home-word-title">{m.word_of_day_title({}, locale)}</h2>
-      {#if pick.missed}<span class="home-word-flag"><IconBolt aria-hidden="true" />{m.word_of_day_missed({}, locale)}</span>{:else}<span class="home-word-level">{level.toUpperCase()}</span>{/if}
+      {#if pick.missed}<span class="home-word-flag"><IconBolt aria-hidden="true" />{m.word_of_day_missed({}, locale)}</span>{:else if pick.due}<span class="home-word-flag due">{m.word_of_day_due({}, locale)}</span>{:else}<span class="home-word-level">{level.toUpperCase()}</span>{/if}
     </header>
     <button type="button" class="home-word-flip" class:flipped aria-pressed={flipped} onclick={() => (flipped = !flipped)}>
       <span class="home-word-face home-word-front">
@@ -100,6 +100,7 @@
   .home-word-level { padding:.02rem .4rem;border-radius:999px;background:color-mix(in oklch,var(--ink) 85%,transparent);color:var(--paper);font-size:.6875rem;font-weight:900;letter-spacing:.06em; }
   .home-word-flag { display:inline-flex;align-items:center;gap:.15rem;padding:.02rem .45rem;border-radius:999px;background:color-mix(in oklch,var(--sun) 45%,transparent);color:#7a4b00;font-size:.6875rem;font-weight:900; }
   .home-word-flag :global(svg) { width:.8rem;height:.8rem; }
+  .home-word-flag.due { background:color-mix(in oklch,var(--go) 25%,transparent); color:#1f5c3a; }
   .home-word-word { margin:0;color:var(--text);font-family:var(--font-display);font-size:clamp(1.4rem,5vw,1.8rem);font-weight:400;line-height:1.1;overflow-wrap:anywhere; }
   .home-word-article { color:var(--clay); }
   .home-word-type { margin:0;color:var(--text-soft);font-size:.75rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase; }

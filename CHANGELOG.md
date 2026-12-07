@@ -14,6 +14,10 @@ translated.
 
 ### Improved
 #### dictionary
+- The word of the day prefers words that are due for review, and says when one is
+
+### Improved
+#### dictionary
 - The word of the day can go straight into your review queue
 
 ### New

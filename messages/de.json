@@ -1445,5 +1445,6 @@
   "profile_public_open": "Profil ansehen",
   "profile_public_unpublish": "Nicht mehr teilen",
   "profile_public_needs_login": "Melde dich zuerst mit Telegram an, dann kann dein Profil online gehen.",
-  "profile_public_failed": "Das hat nicht geklappt. Versuch es noch einmal."
+  "profile_public_failed": "Das hat nicht geklappt. Versuch es noch einmal.",
+  "word_of_day_due": "Fällig"
 }

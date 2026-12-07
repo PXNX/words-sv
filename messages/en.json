@@ -1445,5 +1445,6 @@
   "profile_public_open": "View profile",
   "profile_public_unpublish": "Stop sharing",
   "profile_public_needs_login": "Sign in with Telegram first, then your profile can go online.",
-  "profile_public_failed": "That did not work. Try again."
+  "profile_public_failed": "That did not work. Try again.",
+  "word_of_day_due": "Due"
 }

@@ -10,11 +10,14 @@ describe('word of the day', () => {
     expect(dayHash('2026-12-07|de')).not.toBe(dayHash('2026-12-08|de'));
   });
 
-  it('prefers missed words, then unseen ones, and drops mastered words', () => {
-    const pool = wordOfDayPool(['Haus', 'Baum', 'Katze', 'Mond'], [undefined, state(3), state(20), state(1)], new Map([['Baum', 2]]), 20);
-    expect(pool.map((pick) => pick.word)).toEqual(['Baum', 'Haus', 'Mond']);
+  it('prefers missed words, then due ones, then unseen ones, and drops mastered words', () => {
+    const due = { ...state(3), dueAt: 5 };
+    const later = { ...state(2), dueAt: 1000 };
+    const pool = wordOfDayPool(['Haus', 'Baum', 'Katze', 'Mond', 'Stern'], [undefined, state(3), state(20), due, later], new Map([['Baum', 2]]), 20, 100);
+    expect(pool.map((pick) => pick.word)).toEqual(['Baum', 'Mond', 'Haus', 'Stern']);
     expect(pool[0]).toMatchObject({ word: 'Baum', missed: true });
-    expect(pool[1]).toMatchObject({ word: 'Haus', missed: false, repetitions: 0 });
+    expect(pool[1]).toMatchObject({ word: 'Mond', repetitions: 3 });
+    expect(pool[2]).toMatchObject({ word: 'Haus', missed: false, repetitions: 0 });
   });
 
   it('picks one word per day, the same for the same day', () => {
