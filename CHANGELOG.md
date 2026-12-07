@@ -13,6 +13,10 @@ translated.
 ## Unreleased
 
 ### Improved
+#### insights
+- On a desktop the panels sit in two columns instead of one long strip
+
+### Improved
 #### grammar
 - Practise a grammar topic from the keyboard on a desktop: 1–3 answer, Enter continues
 

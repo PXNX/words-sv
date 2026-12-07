@@ -193,6 +193,11 @@
 
 <style>
   .insights { flex:1;min-height:0;overflow-y:auto;display:grid;align-content:start;gap:1rem;padding:clamp(1rem,4vw,1.6rem) clamp(1rem,5vw,2rem) 1.6rem;color:var(--text);font-family:var(--font-body); }
+  /* A desktop has the width for two panels side by side; the heading and lead span both. */
+  @media (min-width:900px) {
+    .insights { grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;column-gap:1rem; }
+    .insights > header, .insights > .insights-lead { grid-column:1 / -1; }
+  }
   /* The layout's home button sits in the top corner; the heading starts beside it. */
   .insights header { padding-inline-start:2.4rem; }
   .insights h1 { margin:0;font-family:var(--font-display);font-size:clamp(1.6rem,7vw,2.2rem);font-weight:400;letter-spacing:-.03em;line-height:1; }
