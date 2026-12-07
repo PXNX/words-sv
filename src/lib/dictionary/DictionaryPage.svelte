@@ -148,7 +148,8 @@
     <input type="search" bind:value={query} onkeydown={onSearchKeydown} placeholder={m.dictionary_search({}, locale)} aria-label={m.dictionary_search({}, locale)} lang={settings.lang} autocomplete="off" spellcheck="false" autofocus />
   </label>
 
-  <WordOfDay />
+  <!-- The word of the day gives way while searching, so results start at the top. -->
+  {#if !query.trim()}<WordOfDay />{/if}
 
   <!-- The results area keeps a minimum height, so typing never makes the page jump. -->
   <section class="dictionary-results" aria-live="polite">
@@ -207,6 +208,8 @@
 
 <style>
   .dictionary { flex:1;min-height:0;overflow-y:auto;width:100%;max-width:40rem;margin-inline:auto;padding:clamp(3.2rem,10vw,3.8rem) clamp(1rem,5vw,2rem) 2rem;display:grid;align-content:start;gap:.9rem;font-family:'DM Sans',sans-serif; }
+  /* A desktop has the room: the dictionary spreads out and its hits read in two columns. */
+  @media (min-width:900px) { .dictionary { max-width:52rem; } .dictionary-results ul { grid-template-columns:repeat(2,minmax(0,1fr)); } }
   .dictionary-header { display:flex;align-items:center;gap:.8rem; }
   .dictionary-icon { display:grid;place-items:center;flex:none;width:3rem;height:3rem;border-radius:1rem;background:#fff4d9;color:#a45e38;animation:dictionary-flip 4s ease-in-out infinite; }
   .dictionary-icon :global(svg) { width:1.6rem;height:1.6rem; }

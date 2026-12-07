@@ -13,6 +13,11 @@ translated.
 ## Unreleased
 
 ### Improved
+#### dictionary
+- On a desktop the dictionary spreads out and shows its hits in two columns
+- The word of the day steps aside while you search
+
+### Improved
 #### scribble
 - The round length and speed choices work like a real radio group: arrow keys change them
 
