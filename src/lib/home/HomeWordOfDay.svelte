@@ -22,6 +22,8 @@
   let pick = $state<WordOfDayPick | null>(null);
   let definition = $state('');
   let level = $state('');
+  // The card asks first: the word on the front, its explanation on the back once flipped.
+  let flipped = $state(false);
 
   $effect(() => {
     const language = settings.lang;
@@ -38,6 +40,7 @@
       pick = next;
       definition = next ? wordDefinitions[language]?.[next.word] ?? '' : '';
       level = vocabularyLevel;
+      flipped = false;
     });
   });
 
@@ -62,9 +65,16 @@
       <h2 id="home-word-title">{m.word_of_day_title({}, locale)}</h2>
       {#if pick.missed}<span class="home-word-flag"><IconBolt aria-hidden="true" />{m.word_of_day_missed({}, locale)}</span>{:else}<span class="home-word-level">{level.toUpperCase()}</span>{/if}
     </header>
-    <p class="home-word-word" lang={settings.lang} dir="auto">{#if article}<span class="home-word-article">{article}</span> {/if}{pick.word}</p>
-    {#if type}<p class="home-word-type">{type}</p>{/if}
-    {#if definition}<p class="home-word-definition" lang={settings.lang} dir="auto">{definition}</p>{/if}
+    <button type="button" class="home-word-flip" class:flipped aria-pressed={flipped} onclick={() => (flipped = !flipped)}>
+      <span class="home-word-face home-word-front">
+        <span class="home-word-word" lang={settings.lang} dir="auto">{#if article}<span class="home-word-article">{article}</span> {/if}{pick.word}</span>
+        {#if type}<span class="home-word-type">{type}</span>{/if}
+        <span class="home-word-flip-hint">{m.word_of_day_flip({}, locale)}</span>
+      </span>
+      <span class="home-word-face home-word-back" aria-hidden={!flipped}>
+        <span class="home-word-definition" lang={settings.lang} dir="auto">{definition || m.word_of_day_no_explanation({}, locale)}</span>
+      </span>
+    </button>
     <div class="home-word-actions">
       <button type="button" class="home-word-listen" onclick={() => void listen()} aria-label={m.dictionary_listen({}, locale)}><IconVolume aria-hidden="true" /></button>
       <a class="home-word-link" href="/dictionary">{m.word_of_day_look_up({}, locale)}<IconChevronRight class="rtl:rotate-180" aria-hidden="true" /></a>
@@ -82,7 +92,16 @@
   .home-word-word { margin:0;color:var(--text);font-family:var(--font-display);font-size:clamp(1.4rem,5vw,1.8rem);font-weight:400;line-height:1.1;overflow-wrap:anywhere; }
   .home-word-article { color:var(--clay); }
   .home-word-type { margin:0;color:var(--text-soft);font-size:.75rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase; }
-  .home-word-definition { margin:0;color:var(--text);font-size:.875rem;font-weight:600;line-height:1.45; }
+  .home-word-definition { color:var(--text);font-size:.875rem;font-weight:600;line-height:1.45; }
+  /* A real 3D flip: the card turns over on its Y axis, the faces hide their backs. */
+  .home-word-flip { position:relative;display:grid;min-height:5.2rem;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:start;cursor:pointer;perspective:60rem; }
+  .home-word-face { grid-area:1 / 1;display:grid;align-content:start;gap:.15rem;backface-visibility:hidden;transition:transform .5s var(--ease-spring);transform-style:preserve-3d; }
+  .home-word-front { transform:rotateY(0deg); }
+  .home-word-back { align-content:center;transform:rotateY(180deg); }
+  .home-word-flip.flipped .home-word-front { transform:rotateY(-180deg); }
+  .home-word-flip.flipped .home-word-back { transform:rotateY(0deg); }
+  .home-word-flip-hint { color:var(--text-soft);font-size:.75rem;font-weight:800; }
+  .home-word-flip:focus-visible { outline:2px dashed var(--sun);outline-offset:3px;border-radius:.5rem; }
   .home-word-actions { display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-top:.1rem; }
   .home-word-listen { display:grid;place-items:center;width:2rem;height:2rem;border:2px solid var(--ink);border-radius:50%;background:var(--sun-soft);color:var(--ink);cursor:pointer; transition: transform .2s ease; }
   .home-word-listen:active { transform: scale(.94); }
@@ -93,5 +112,12 @@
   :global(html.dark) .home-word-level { background:var(--sun);color:var(--ink); }
   :global(html.dark) .home-word-flag { background:rgba(230,165,39,.2);color:#f0c06a; }
   :global(html.dark) .home-word-listen { border-color:var(--ink-deep);background:var(--surface);color:var(--sun); }
-  @media (prefers-reduced-motion: reduce) { .home-word-listen, .home-word-link :global(svg) { transition:none; } .home-word-link:hover :global(svg) { transform:none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .home-word-listen, .home-word-link :global(svg) { transition:none; }
+    .home-word-link:hover :global(svg) { transform:none; }
+    .home-word-face { transition:none;transform:none; }
+    .home-word-back { display:none; }
+    .home-word-flip.flipped .home-word-front { display:none; }
+    .home-word-flip.flipped .home-word-back { display:grid; }
+  }
 </style>

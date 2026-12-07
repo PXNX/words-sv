@@ -14,7 +14,7 @@ translated.
 
 ### New
 #### home
-- Word of the day: one word you have not learned yet or keep getting wrong, with its article, type, explanation and pronunciation
+- Word of the day: one word you have not learned yet or keep getting wrong, with its article, type and pronunciation – tap the card to flip it and check the meaning
 #### profile
 - Your language levels on your identity card – the level you reached in every language you practised
 - An invite page with your shared profile, invite link, friends count and the reward progress

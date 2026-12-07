@@ -1414,5 +1414,7 @@
   "home_today_accuracy": "{percent}% richtig",
   "word_of_day_title": "Wort des Tages",
   "word_of_day_missed": "Zu wiederholen",
-  "word_of_day_look_up": "Im Wörterbuch"
+  "word_of_day_look_up": "Im Wörterbuch",
+  "word_of_day_flip": "Tippen für die Bedeutung",
+  "word_of_day_no_explanation": "Dazu gibt es noch keine Erklärung im Wörterbuch."
 }

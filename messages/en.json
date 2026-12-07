@@ -1414,5 +1414,7 @@
   "home_today_accuracy": "{percent}% correct",
   "word_of_day_title": "Word of the day",
   "word_of_day_missed": "To review",
-  "word_of_day_look_up": "In the dictionary"
+  "word_of_day_look_up": "In the dictionary",
+  "word_of_day_flip": "Tap for the meaning",
+  "word_of_day_no_explanation": "No dictionary explanation for this word yet."
 }
