@@ -215,7 +215,8 @@ const transcribers: Record<Language, (word: string) => string> = {
 };
 
 export function transcribeToIpa(word: string, language: Language): string {
-	if (!word) return '';
+	const trimmed = word.trim();
+	if (!trimmed) return '';
 	const transcriber = transcribers[language] ?? ((value: string) => value);
-	return transcriber(word.toLocaleLowerCase());
+	return transcriber(trimmed.toLocaleLowerCase());
 }
