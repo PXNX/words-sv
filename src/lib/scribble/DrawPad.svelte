@@ -9,6 +9,7 @@
   import type { LiveLine } from './scribble';
   import IconUndo from '~icons/material-symbols/undo-rounded';
   import IconDelete from '~icons/material-symbols/delete-outline-rounded';
+  import { radioStep } from '#lib/learn/choiceNav.js';
 
   let { onchange, onlive }: { onchange?: (lines: number) => void; onlive?: (lines: LiveLine[]) => void } = $props();
 
@@ -21,6 +22,17 @@
   let canvas = $state<HTMLCanvasElement>();
   let lines = $state.raw<Line[]>([]);
   let color = $state(COLORS[0]!);
+  // Both rows are radio groups: arrows move the choice and the focus, one item is in the tab order.
+  function onRowKeydown<T>(event: KeyboardEvent, values: readonly T[], value: T, apply: (next: T) => void) {
+    const next = radioStep(values.indexOf(value), event.key, values.length, document.documentElement.dir === 'rtl');
+    if (next === null) return;
+    event.preventDefault();
+    const target = values[next];
+    if (target === undefined) return;
+    apply(target);
+    const row = (event.currentTarget as HTMLElement).closest('[role="radiogroup"]');
+    void Promise.resolve().then(() => row?.querySelectorAll<HTMLButtonElement>('[role="radio"]')[next]?.focus());
+  }
   let size = $state(SIZES[0]!);
   let current: Line | null = null;
 
@@ -100,12 +112,12 @@
   <div class="draw-tools">
     <div class="draw-colors" role="radiogroup" aria-label={m.scribble_color({}, locale)}>
       {#each COLORS as swatch (swatch)}
-        <button type="button" role="radio" aria-checked={color === swatch} aria-label={swatch} class="draw-swatch" style:--swatch={swatch} onclick={() => (color = swatch)}></button>
+        <button type="button" role="radio" aria-checked={color === swatch} tabindex={color === swatch ? 0 : -1} aria-label={swatch} class="draw-swatch" style:--swatch={swatch} onclick={() => (color = swatch)} onkeydown={(event) => onRowKeydown(event, COLORS, swatch, (next) => (color = next))}></button>
       {/each}
     </div>
     <div class="draw-sizes" role="radiogroup" aria-label={m.scribble_size({}, locale)}>
       {#each SIZES as pen (pen)}
-        <button type="button" role="radio" aria-checked={size === pen} aria-label={pen === SIZES[0] ? m.scribble_size_thin({}, locale) : m.scribble_size_thick({}, locale)} class="draw-size" onclick={() => (size = pen)}><i style:--pen="{pen / 1.6}px"></i></button>
+        <button type="button" role="radio" aria-checked={size === pen} tabindex={size === pen ? 0 : -1} aria-label={pen === SIZES[0] ? m.scribble_size_thin({}, locale) : m.scribble_size_thick({}, locale)} class="draw-size" onclick={() => (size = pen)} onkeydown={(event) => onRowKeydown(event, SIZES, pen, (next) => (size = next))}><i style:--pen="{pen / 1.6}px"></i></button>
       {/each}
     </div>
     <button type="button" class="draw-action" disabled={lines.length === 0} onclick={undo} aria-label={m.scribble_undo({}, locale)}><IconUndo aria-hidden="true" /></button>

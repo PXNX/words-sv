@@ -13,6 +13,10 @@ translated.
 ## Unreleased
 
 ### Improved
+#### scribble
+- The colour and pen size rows of the drawing pad work with the arrow keys, one item in the tab order
+
+### Improved
 #### mock
 - The level buttons behave like a real radio group: arrow keys move between them, one is in the tab order
 
