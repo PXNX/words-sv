@@ -13,6 +13,10 @@ translated.
 ## Unreleased
 
 ### Improved
+#### repeat
+- The review groups settle in one after another
+
+### Improved
 #### store
 - The shop cards lift under the pointer with a springy shadow, or a badge tilt, and settle on press
 

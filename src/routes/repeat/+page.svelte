@@ -94,10 +94,10 @@
       {/if}
     </div>
 
-    <ul class="repeat-groups m-0 mt-3 p-0 grid gap-[.45rem] list-none">
-      {#each groups as group (group.source)}
+    <ul class="repeat-groups m-0 mt-3 p-0 grid gap-[.45rem] list-none stagger-in">
+      {#each groups as group, groupIndex (group.source)}
         {@const groupEntries = entries.filter(({ entry }) => entry.source === group.source)}
-        <li>
+        <li style={`--i:${groupIndex}`}>
           <a class="card-play flex w-full items-center justify-between gap-3 px-[.8rem] py-[.65rem]" href={sourceHref(group.source)}>
             <span class="min-w-0">
               <strong class="block text-base-content text-[.95rem] font-extrabold">{sourceLabel(group.source)}</strong>
