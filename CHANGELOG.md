@@ -13,6 +13,10 @@ translated.
 ## Unreleased
 
 ### Improved
+#### settings
+- The voice and conversation model lists work with the arrow keys (Enter or Space picks), with one card in the tab order
+
+### Improved
 #### scribble
 - In a group round the time choices work like a radio group with the arrow keys, and 1–n picks a word on a desktop
 

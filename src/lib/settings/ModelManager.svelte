@@ -31,6 +31,7 @@
   import IconStar from '~icons/material-symbols/star-rounded';
   import IconWarning from '~icons/material-symbols/warning-rounded';
   import IconClose from '~icons/material-symbols/close-rounded';
+  import { radioStep } from '#lib/learn/choiceNav.js';
 
   // `voiceOptions`: the settings that belong to the chosen voice (Piper quality, test, dialects),
   // shown under the voice cards; `onvoicechange` lets the panel stop a voice test that is playing.
@@ -206,6 +207,17 @@
     const timer = window.setInterval(() => (memoryNow = pageMemoryMB()), 5000);
     return () => window.clearInterval(timer);
   });
+
+  // The model lists are radio groups: arrows walk them, Enter or Space picks (a pick may load a voice).
+  function onModelRowKeydown(event: KeyboardEvent) {
+    const row = (event.currentTarget as HTMLElement).closest('[role="radiogroup"]');
+    if (!row) return;
+    const radios = [...row.querySelectorAll<HTMLButtonElement>('[role="radio"]')];
+    const next = radioStep(radios.indexOf(event.currentTarget as HTMLButtonElement), event.key, radios.length, document.documentElement.dir === 'rtl');
+    if (next === null) return;
+    event.preventDefault();
+    radios[next]?.focus();
+  }
 </script>
 
 <section class={bare ? 'models' : 'mt-[1.35rem] px-[.8rem] pt-[.7rem] pb-[.85rem] panel-play models'} aria-labelledby={bare ? undefined : 'models-heading'}>
@@ -223,7 +235,7 @@
         {@const chosen = settings.voiceQuality === id}
         {@const group = voiceGroups[id]}
         <li class="model-card" class:chosen>
-          <button type="button" class="model-pick" role="radio" aria-checked={chosen} onclick={() => chooseVoice(id)}>
+          <button type="button" class="model-pick" role="radio" aria-checked={chosen} tabindex={chosen ? 0 : -1} onclick={() => chooseVoice(id)} onkeydown={onModelRowKeydown}>
             <span class="model-radio" aria-hidden="true"></span>
             <span class="model-text">
               <span class="model-name">{engineNames[id]()}{#if id === 'standard'}<span class="model-default">{m.models_default({}, { locale })}</span>{/if}</span>
@@ -262,7 +274,7 @@
     <ul class="model-list" role="radiogroup" aria-labelledby="models-conversation-heading">
       <!-- The default: conversation and writing feedback without a language model (scripted, rule-based). -->
       <li class="model-card" class:chosen={noLlm}>
-        <button type="button" class="model-pick" role="radio" aria-checked={noLlm} onclick={() => chooseNoLlm(true)}>
+        <button type="button" class="model-pick" role="radio" aria-checked={noLlm} tabindex={noLlm ? 0 : -1} onclick={() => chooseNoLlm(true)} onkeydown={onModelRowKeydown}>
           <span class="model-radio" aria-hidden="true"></span>
           <span class="model-text">
             <span class="model-name">{m.models_no_llm({}, { locale })}<span class="model-default">{m.models_default({}, { locale })}</span></span>
@@ -274,7 +286,7 @@
         {@const state = modelState(model)}
         {@const chosen = !noLlm && settings.chatModel === model.id}
         <li class="model-card" class:chosen>
-          <button type="button" class="model-pick" role="radio" aria-checked={chosen} onclick={() => pickModel(model)}>
+          <button type="button" class="model-pick" role="radio" aria-checked={chosen} tabindex={chosen ? 0 : -1} onclick={() => pickModel(model)} onkeydown={onModelRowKeydown}>
             <span class="model-radio" aria-hidden="true"></span>
             <span class="model-text">
               <span class="model-name">{model.label}{#if isRecommended(model, settings.lang)}<span class="model-best" title={m.models_best_for({ language: languageName }, { locale })}><IconStar aria-hidden="true" /> {m.models_best_for({ language: languageName }, { locale })}</span>{/if}</span>
