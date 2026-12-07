@@ -13,6 +13,10 @@ translated.
 ## Unreleased
 
 ### Improved
+#### mock
+- The result bars grow in one after another and the score badge pops in, with a reduced-motion fallback
+
+### Improved
 #### vocab
 - A right answer settles with a spring and a wrong one shakes, like the learning cards elsewhere
 

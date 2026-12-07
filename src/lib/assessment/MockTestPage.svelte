@@ -654,7 +654,17 @@
   .mock-scores li { display:grid;grid-template-columns:6.5rem 1fr 3.2rem;align-items:center;gap:.5rem;font-size:.9rem;font-weight:900;color:#243449; }
   .mock-scores b { text-align:end; }
   .mock-score-bar { height:.45rem;border-radius:999px;background:rgba(23,42,69,.12);overflow:hidden; }
-  .mock-score-bar i { display:block;height:100%;border-radius:inherit;background:#34824d; }
+  .mock-score-bar i { display:block;height:100%;border-radius:inherit;background:#34824d; transform-origin:left center; animation:mock-bar-grow .65s cubic-bezier(.34,1.4,.64,1) both; }
+  @keyframes mock-bar-grow { from { scale: 0 1; } }
+  :global([dir="rtl"]) .mock-score-bar i { transform-origin: right center; }
+  .mock-scores li:nth-child(2) .mock-score-bar i { animation-delay: .08s; }
+  .mock-scores li:nth-child(3) .mock-score-bar i { animation-delay: .16s; }
+  .mock-scores li:nth-child(4) .mock-score-bar i { animation-delay: .24s; }
+  .mock-scores li:nth-child(5) .mock-score-bar i { animation-delay: .32s; }
+  .mock-scores li:nth-child(6) .mock-score-bar i { animation-delay: .4s; }
+  .mock-badge { animation: mock-badge-in .5s cubic-bezier(.34,1.56,.64,1) both; }
+  @keyframes mock-badge-in { from { opacity:0; scale:.6; } }
+  @media (prefers-reduced-motion: reduce) { .mock-score-bar i, .mock-badge { animation:none; } }
   .mock-scores li.low .mock-score-bar i { background:#c0392b; }
   :global(html.dark) .mock h1,:global(html.dark) .mock-prompt,:global(html.dark) .mock-sentence,:global(html.dark) .mock-scores li { color:#fffdf7; }
   :global(html.dark) .mock-panel > p { color:rgba(255,253,247,.72); }
