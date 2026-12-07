@@ -14,6 +14,7 @@
   import { lastSeenVersion, markVersionSeen } from './changelogSeen.js';
   import { releases } from './releases.js';
   import { changelogSheet } from './changelogSheet.svelte.js';
+  import IconChevron from '~icons/material-symbols/expand-more-rounded';
 
   const locale = $derived({ locale: settings.interfaceLocale });
   const direction = $derived(getTextDirection(settings.interfaceLocale));
@@ -46,12 +47,15 @@
   <p class="changelog-version">{m.changelog_version({ version: __APP_VERSION__ }, locale)}</p>
   {#each releases as release, index (release.date)}
     <details class="panel-play changelog-release" open={index < 2 || unseen.has(release.date)}>
+      <!-- Folded, the entry still says what it was: the day on top, the summary under it. -->
       <summary>
-        <span class="changelog-number" dir="ltr">{release.date}</span>
-        {#if unseen.has(release.date)}<span class="changelog-badge">{m.changelog_unseen({}, locale)}</span>{/if}
-        <span class="changelog-date">{releaseDate(release)}</span>
+        <span class="changelog-when">
+          <time class="changelog-date" datetime={release.date}>{releaseDate(release)}</time>
+          {#if unseen.has(release.date)}<span class="changelog-badge">{m.changelog_unseen({}, locale)}</span>{/if}
+        </span>
+        {#if release.summary}<span class="changelog-title" dir="auto">{release.summary}</span>{/if}
+        <span class="changelog-chevron" aria-hidden="true"><IconChevron /></span>
       </summary>
-      <p class="changelog-highlight" dir="ltr" lang="en">{release.summary}</p>
       <div class="changelog-details" dir="ltr" lang="en">
         {#each CHANGE_TYPES as type}
           {@const groups = release.entries[type] ? groupByScope(release.entries[type]) : []}
@@ -71,12 +75,16 @@
 <style>
   .changelog-version { display:flex;flex-wrap:wrap;justify-content:space-between;gap:.2rem .6rem;margin:0;color:#596477;font-size:.8125rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase; }
   .changelog-release { padding:.65rem .8rem; scroll-margin-top:1rem; }
-  .changelog-release summary { display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;cursor:pointer;list-style:none; }
+  .changelog-release summary { display:grid;grid-template-columns:1fr auto;align-items:center;gap:.2rem .6rem;cursor:pointer;list-style:none; }
   .changelog-release summary::-webkit-details-marker { display:none; }
-  .changelog-number { font-size:.95rem;font-weight:900; }
+  .changelog-release summary:focus-visible { outline:2px solid #e6a527;outline-offset:3px;border-radius:.4rem; }
+  .changelog-when { display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;min-width:0; }
   .changelog-badge { padding:.05rem .4rem;border-radius:999px;background:#e6a527;color:#172a45;font-size:.6875rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase; }
-  .changelog-date { margin-inline-start:auto;font-size:.8125rem;font-weight:800;opacity:.6; }
-  .changelog-highlight { margin:.5rem 0 0;font-size:.9rem;font-weight:800;line-height:1.4; }
+  .changelog-date { color:#a45e38;font-size:.8125rem;font-weight:900;letter-spacing:.04em;text-transform:uppercase; }
+  .changelog-title { grid-column:1 / -1;color:#243449;font-size:.95rem;font-weight:800;line-height:1.35; }
+  .changelog-chevron { grid-row:1;grid-column:2;display:grid;place-items:center;color:#596477;transition:rotate .2s ease; }
+  .changelog-chevron :global(svg) { width:1.2rem;height:1.2rem; }
+  .changelog-release[open] .changelog-chevron { rotate:180deg; }
   .changelog-details h3 { margin:.65rem 0 .2rem;color:#a45e38;font-size:.6875rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase; }
   .changelog-details ul { margin:0;padding-inline-start:1.05rem;list-style:disc;font-size:.875rem;line-height:1.45; }
   .changelog-scope { margin:.45rem 0 .1rem;color:#5b6475;font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase; }
@@ -86,7 +94,8 @@
   :global(html.dark) .changelog-version { color:rgba(255,253,247,.68); }
   :global(html.dark) .changelog-details h3 { color:#e6a527; }
   :global(html.dark) .changelog-details h3.fixed { color:#7fc29b; }
-  @media (prefers-reduced-motion: no-preference) {
-    .changelog-release[open] .changelog-highlight { animation:drop-in .2s cubic-bezier(.23,1,.32,1); }
-  }
+  @media (prefers-reduced-motion: reduce) { .changelog-chevron { transition:none; } }
+  :global(html.dark) .changelog-date { color:#f0c06a; }
+  :global(html.dark) .changelog-title { color:rgba(255,253,247,.9); }
+  :global(html.dark) .changelog-chevron { color:rgba(255,253,247,.6); }
 </style>
