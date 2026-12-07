@@ -1425,5 +1425,9 @@
   "listen_back": "Back 15 seconds",
   "listen_forward": "Forward 15 seconds",
   "quiz_keys": "1–{count} to choose · Enter to continue",
-  "order_keys": "1–{count} to pick · Backspace to undo"
+  "order_keys": "1–{count} to pick · Backspace to undo",
+  "account_terms_before": "By signing in you accept our ",
+  "account_terms_privacy": "privacy policy",
+  "account_terms_and": " and the ",
+  "account_terms_withdrawal": "withdrawal policy"
 }

@@ -1425,5 +1425,9 @@
   "listen_back": "15 Sekunden zurück",
   "listen_forward": "15 Sekunden vor",
   "quiz_keys": "1–{count} wählen · Enter weiter",
-  "order_keys": "1–{count} wählen · Backspace zurück"
+  "order_keys": "1–{count} wählen · Backspace zurück",
+  "account_terms_before": "Mit der Anmeldung akzeptierst du unsere ",
+  "account_terms_privacy": "Datenschutzerklärung",
+  "account_terms_and": " und die ",
+  "account_terms_withdrawal": "Widerrufsbelehrung"
 }

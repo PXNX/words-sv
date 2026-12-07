@@ -12,6 +12,11 @@ translated.
 
 ## Unreleased
 
+### New
+#### profile
+- Signing in now asks you to accept the terms, the privacy note and the withdrawal information first
+- A Widerruf page: how to unlink your account, object to processing and get an accidental donation back
+
 ### Improved
 #### grammar
 - Order sentence words from the keyboard on a desktop: a number picks a tile, Backspace takes it back

@@ -14,10 +14,17 @@
   import { network } from '#lib/offline/network.svelte.js';
   import IconTelegram from '~icons/fa6-brands/telegram';
   import IconCloud from '~icons/material-symbols/cloud-done-rounded';
+  import { acceptTerms, termsAccepted } from '#lib/legal/consent.svelte.js';
 
   const locale = $derived({ locale: settings.interfaceLocale });
   const inMiniApp = typeof location !== 'undefined' && Boolean(miniAppLaunch());
   let phase = $state<'idle' | 'waiting' | 'timeout' | 'failed'>('idle');
+  // Signing up means accepting the terms, the privacy note and the withdrawal information first.
+  let agreed = $state(termsAccepted() !== null);
+  function agree() {
+    agreed = true;
+    acceptTerms();
+  }
   let controller: AbortController | null = null;
 
   async function signIn() {
@@ -57,7 +64,11 @@
   {:else}
     <!-- Shown (disabled) only while the status check is running, so the card keeps its height. A check
          that failed must not lock the button: signing in asks the server again and reports what went wrong. -->
-    <button type="button" class="btn-play btn-play-sm account-action" disabled={phase === 'waiting' || (cloudSync.linked === null && cloudSync.busy) || !network.online} onclick={signIn}><IconTelegram aria-hidden="true" />{m.sync_connect({}, locale)}</button>
+    <label class="account-terms">
+      <input type="checkbox" checked={agreed} onchange={(event) => (event.currentTarget.checked ? agree() : undefined)} />
+      <span>{m.account_terms_before()}<a href="/bedingungen">{m.legal_terms({}, locale)}</a>, <a href="/datenschutz">{m.account_terms_privacy()}</a> {m.account_terms_and()}<a href="/widerruf">{m.account_terms_withdrawal({}, locale)}</a>.</span>
+    </label>
+    <button type="button" class="btn-play btn-play-sm account-action" disabled={!agreed || phase === 'waiting' || (cloudSync.linked === null && cloudSync.busy) || !network.online} onclick={signIn}><IconTelegram aria-hidden="true" />{m.sync_connect({}, locale)}</button>
   {/if}
 </div>
 
@@ -70,6 +81,9 @@
   .account-text strong { font-size:.9rem;font-weight:900; }
   .account-text small { color:color-mix(in srgb, currentColor 62%, transparent);font-size:.84rem;font-weight:700;line-height:1.4; }
   .account-action { grid-column:1 / -1;justify-self:start;gap:.35rem;text-transform:none;letter-spacing:0; }
+  .account-terms { grid-column:1 / -1;display:flex;align-items:flex-start;gap:.45rem;color:color-mix(in srgb, currentColor 70%, transparent);font-size:.8125rem;font-weight:700;line-height:1.4;cursor:pointer; }
+  .account-terms input { flex:none;margin-top:.15rem;accent-color:#34824d; }
+  .account-terms a { color:inherit;font-weight:900;text-decoration:underline;text-underline-offset:2px; }
   .account-action :global(svg) { width:.85rem;height:.85rem; }
   .account-action.quiet { padding:0;border:0;background:none;color:inherit;font:inherit;font-size:.84rem;font-weight:800;text-decoration:underline;text-underline-offset:2px;cursor:pointer;opacity:.75; }
   :global(html.dark) .account-icon { background:#213a5d;color:#9cc8ec; }

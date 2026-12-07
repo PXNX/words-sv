@@ -18,7 +18,7 @@
     <p class="legal-updated">Stand: {operator.updated}</p>
   </article>
   <nav class="mt-4 flex justify-center gap-4 text-[.84rem] font-extrabold" aria-label="Rechtliches">
-    <a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a><a href="/bedingungen">Bedingungen</a>
+    <a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a><a href="/bedingungen">Bedingungen</a><a href="/widerruf">Widerruf</a>
   </nav>
 </section>
 

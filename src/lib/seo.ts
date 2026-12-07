@@ -224,6 +224,12 @@ export const pages: Record<string, PageMeta> = {
     kicker: 'Rechtliches',
     icon: 'description-rounded'
   },
+  '/widerruf': {
+    title: 'Widerruf und Kündigung',
+    description: 'Wie du dein WordCircle-Konto trennst, einer Verarbeitung widersprichst und Spenden zurückholst.',
+    kicker: 'Rechtliches',
+    icon: 'gavel-rounded'
+  },
   '/progress': {
     title: 'Dein Fortschritt',
     description: 'Deine tägliche Serie und dein Lernfortschritt auf einen Blick.',
