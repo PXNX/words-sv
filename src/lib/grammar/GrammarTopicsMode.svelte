@@ -13,7 +13,6 @@
   type Phase = 'list' | 'learn' | 'practice' | 'done';
 
   const locale = $derived(settings.interfaceLocale);
-  const learnLocale = $derived(settings.lang);
   const lang = $derived((settings.lang === 'en' ? 'en' : 'de') as 'de' | 'en');
   const topics = $derived(topicsForLang(lang));
 
@@ -26,7 +25,6 @@
 
   const current = $derived<GrammarPractice | null>(selected?.practice[practiceIndex] ?? null);
   const progress = $derived(selected ? `${Math.min(practiceIndex + 1, selected.practice.length)}/${selected.practice.length}` : '');
-  const done = $derived(phase === 'done');
   const score = $derived(selected ? Math.round((correctCount / selected.practice.length) * 100) : 0);
 
   function text(obj: { de: string; en: string }): string {

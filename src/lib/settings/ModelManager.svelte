@@ -22,7 +22,7 @@
   import DownloadProgress from '#lib/offline/DownloadProgress.svelte';
   import ModelStatus from '#lib/offline/ModelStatus.svelte';
   import { confirmDownload } from '#lib/offline/downloadConsent.svelte.js';
-  import { loadingPhase, modelProgressPhase } from '#lib/offline/progressPhase.js';
+  import { loadingPhase } from '#lib/offline/progressPhase.js';
   import { deleteGroup, formatBytes, groupBytes, groupStored, keepStoragePersistent, storageSummary, storedGroupIds, type StoredGroup } from '#lib/offline/storage.js';
   import IconDownload from '~icons/material-symbols/download-rounded';
   import IconDelete from '~icons/material-symbols/delete-rounded';

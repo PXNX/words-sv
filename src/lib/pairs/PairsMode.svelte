@@ -32,7 +32,6 @@
   const layout = $derived(keyboardLayoutFor(language));
   const definitions = $derived(wordDefinitions[language as Language] ?? {});
   const candidates = $derived(pairsCandidates(words, definitions, layout));
-  const allMatched = $derived(deck.length > 0 && matched.size === pairCount);
   const lilithMood = $derived<Mood>(won ? 'happy' : flipped.length === 1 ? 'curious' : 'happy');
   const lilithLine = $derived(won ? m.pairs_lilith_win({}, learn) : '');
 

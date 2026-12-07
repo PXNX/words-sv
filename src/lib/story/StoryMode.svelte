@@ -189,7 +189,6 @@
   let audioPreparation = 0;
   let effectUntil = 0;
   // Chrome drops utterances that are garbage-collected mid-speech, before their end event fires.
-  let liveUtterances: SpeechSynthesisUtterance[] = [];
   // Set once the learner leaves the story, so nothing still pending starts speaking or playing sounds.
   let left = false;
   // Without reading aloud, a line's speaker moves their mouth for about as long as the line would
@@ -698,7 +697,6 @@ const firstTry = $derived(interactiveIndices.filter((index) => !wrong[index]?.le
   // A spaced dash is split off as a short thinking break (see synthesizeNatural). System voices
   // still read sentence by sentence, each with its own melody and a short breath.
   async function speakSentences(text: string, speaker: Speaker, mood: Mood, token: number, noisy: boolean, place: Place) {
-    const baseRate = levelRates[settings.vocabularyLevel] ?? 1;
     if (naturalVoices) {
       const clip = await synthesizeNatural(pronounceable(text, lang).text, speaker, mood, voiceCast, lang, storyNaturalRate()).catch(() => null);
       if (token !== performing) return;
@@ -750,7 +748,6 @@ const firstTry = $derived(interactiveIndices.filter((index) => !wrong[index]?.le
       utterance.addEventListener('end', () => (askingAloud = false));
       utterance.addEventListener('end', done);
       utterance.addEventListener('error', done);
-      liveUtterances = [utterance];
       window.speechSynthesis.speak(utterance);
       // Some engines never fire `end`; the story must not hang on them.
       safety = window.setTimeout(done, 4000 + (sentence.length * 110) / baseRate);
@@ -776,7 +773,6 @@ const firstTry = $derived(interactiveIndices.filter((index) => !wrong[index]?.le
   }
   function cancelSpeech() {
     performing += 1;
-    liveUtterances = [];
     lipSync.stop();
     marks.clear();
     silenceCrackle();

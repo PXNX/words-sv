@@ -132,8 +132,8 @@
   }
 </script>
 
-<!-- Eyes and mouth shared by the newer animals: they follow the mood, blink and lip-sync like the rest -->
-{#snippet animalEyes(left: number, right: number, y: number, r: number)}
+<!-- Eyes and mouth shared by the newer animals: they follow the mood and blink like the rest -->
+{#snippet basicEyes(left: number, right: number, y: number, r: number)}
   {#if mood === 'happy'}
     <path class="story-eyes" d="M{left - r} {y + 1}q{r} {-r * 1.4} {r * 2} 0M{right - r} {y + 1}q{r} {-r * 1.4} {r * 2} 0" fill="none" stroke="#172a45" stroke-width="2.4" stroke-linecap="round" />
   {:else}

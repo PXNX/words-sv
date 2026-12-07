@@ -25,8 +25,8 @@
   import UpdateAppHint from '#lib/pwa/UpdateAppHint.svelte';
   import { playSoundEffect } from '#lib/feedback/sounds.js';
 import { haptic } from '#lib/feedback/haptics.js';
-  import { playableLanguages, type Language } from '#lib/data/vocabulary.js';
-  import { REPAIR_WORDS, modeDone, type StreakMode, type StreakRepair } from '#lib/streak/clientStreak.js';
+  import { type Language } from '#lib/data/vocabulary.js';
+  import { REPAIR_WORDS, modeDone, type StreakRepair } from '#lib/streak/clientStreak.js';
   import TodayBadge from '#lib/streak/TodayBadge.svelte';
   import StreakStrip from '#lib/streak/StreakStrip.svelte';
   import MissedStreakSheet from '#lib/streak/MissedStreakSheet.svelte';
