@@ -1,68 +1,94 @@
 # WordCircle
 
-A small, local-first language-learning app: crosswords, word games, stories, listening and speaking
-practice from A1 to C2 in German and English (with starter content in French, Italian, Spanish,
-Portuguese and Ukrainian). The web app is a static SvelteKit PWA; an API server next to the database
-handles streaks and Telegram group games, and a Telegram bot posts those games to groups.
+A local-first language-learning app that feels like a game table: word games, stories you read or
+listen to, speaking practice and exam preparation, for **German, English, French, Italian, Spanish,
+Portuguese and Ukrainian**, from A1 to C2.
+
+The web app is a static SvelteKit PWA - everything runs on the device, no account or cloud key is
+needed to practise. An optional API server next to a PostgreSQL database syncs streaks and serves
+the Telegram group games; a Telegram bot ([@word_circle_bot](https://t.me/word_circle_bot)) posts
+them into chats and opens the app as a Mini App.
+
+## What is inside
+
+- **Word games** - crossword-style word circles, Wordle, Hangman, Anagram, Pairs, Taboo, Scribble
+  (alone, with a friend or in a Telegram group).
+- **Stories, reading and listening** - illustrated stories with your own character in the cast,
+  reading texts with comprehension questions, and audio stories.
+- **Speaking and writing** - pronunciation, shadowing, speaking prompts, sentence building, full
+  texts scored with a level rubric.
+- **Conversation** - chat with Mia, Tom or Lilith using the on-device language model, with scripted
+  dialogues where no model can run. Text, voice, or audio-to-audio (hands-free, with barge-in).
+- **Exam prep** - a placement test and a timed mock exam per level (reading, text comprehension,
+  listening, grammar, writing, speaking) with a detailed result.
+- **Progress** - daily streak with embers and freezes, achievements, weekly recap, a profile page
+  with your character and the friends you invite.
 
 ## Getting started
 
 ```bash
 bun install --frozen-lockfile
-cp .env.example .env          # only needed for the API server, not for the web app
-bun run dev
+bun run dev        # http://localhost:5317
 ```
 
-The app opens at the URL Vite prints. Vocabulary, voices and models are downloaded on the device
-when a mode first needs them; no account or cloud key is required to practise.
+The dev server is pinned to **port 5317** (`strictPort`), so it never collides with another Vite app
+on this machine. Vocabulary, voices and models are downloaded on the device when a mode first needs
+them.
 
-The Telegram login can also be tried without a bot, token or database, with the API server in mock
-mode (an in-memory fake database) and the app in dev mode, both with Bun:
+The Telegram login can be tried without a bot, token or database: run the API server in mock mode
+(an in-memory fake database) and the app in dev mode.
 
 ```bash
-TELEGRAM_MOCK=1 bun server/main.ts   # the API server, with the fake Telegram database
-VITE_TELEGRAM_MOCK=1 bun run dev     # the app, which then calls that server instead of refusing
+TELEGRAM_MOCK=1 bun server/main.ts   # API server with the fake Telegram database
+VITE_TELEGRAM_MOCK=1 bun run dev     # the app calls that server instead of refusing
 ```
 
-## Where things live
+## Commands
 
-Code is grouped by feature under `src/lib/<feature>/`. Each route in `src/routes/<mode>/+page.svelte`
+| Command | What it does |
+| --- | --- |
+| `bun run dev` | Dev server on port 5317 |
+| `bun run build` | Production build (static) plus Open Graph images |
+| `bun run check` | Svelte and TypeScript check |
+| `bun run test` | Vitest unit tests |
+| `bun run lint` | ESLint |
+| `bun run fmt` / `fmt:check` | Format / verify formatting |
+| `bun run qa:content` | Vocabulary definition checks |
+| `bun run test:e2e` | Playwright end-to-end tests |
+
+`bun run ci` runs lint, checks and tests. On a memory-tight machine, run heavy commands one at a
+time under `bun --smol` and a `timeout`.
+
+## Project layout
+
+Code is grouped by feature under `src/lib/<feature>/`; each route in `src/routes/<mode>/+page.svelte`
 is a thin wrapper around its feature's main component.
 
-| Area | Folder | Entry points |
-| --- | --- | --- |
-| Word modes | `vocab/`, `circle/`, `wordle/`, `hangman/`, `grammar/`, `taboo/` | `PronunciationMode.svelte`, `CircleGame.svelte`, `WordleMode.svelte`, `HangmanMode.svelte` |
-| Stories and reading | `story/` | `StoryMode.svelte`, `ReadingMode.svelte`, `ListenMode.svelte` |
-| Conversation | `conversation/` | `ConversationMode.svelte`, `dialogues.ts`, `scripted.ts`, `localModel.svelte.ts` |
-| Scribble | `scribble/` | `ScribbleMode.svelte`, `GroupScribble.svelte` |
-| Speech engines | `voice/`, `story/naturalVoices.svelte.ts` | `voice/engines.ts`, one `*.worker.ts` per model |
-| Background work, audio | `audio/`, `offline/` | `backgroundJobs.svelte.ts`, `priorityQueue.ts`, `resumableDownload.ts` |
-| Settings, profile, progress | `settings/`, `profile/`, `progress/`, `streak/`, `review/` | `SettingsPanel.svelte`, `ExamCoach.svelte`, `activity.ts` |
-| App shell | `app/`, `routes/+layout.svelte` | `StartupLoader.svelte`, `TutorialDialog.svelte` |
-| Vocabulary data | `data/` | `vocabulary.ts`, `<language>.<level>.json`, `catalog.<language>.json` |
-| Assessment | `assessment/` | `PlacementTest.svelte`, `mockTest.ts`, `examItems.ts` |
-| API server | `server/`, `api/proxy.ts` | `server/main.ts`, endpoints for streaks, push, Telegram and group games |
-| Telegram bot | `bot/` | `bot/bot/main.py`, `bot/bot/group_games.py`, `bot/README.md` |
-| Tests | `tests/` | Vitest suites, `tests/vitest.server.config.ts` |
-| Data tooling | `scripts/` | CEFR alignment, catalog merge, content QA, brand images, releases |
+| Area | Where |
+| --- | --- |
+| Routes | `src/routes/` (home, games, stories, reading, listen, conversation, grammar, mock, profile, progress, settings, ...) |
+| Word modes | `src/lib/vocab/`, `circle/`, `wordle/`, `hangman/`, `grammar/`, `pairs/`, `taboo/`, `scribble/` |
+| Stories and audio | `src/lib/story/` (`StoryMode`, `ReadingMode`, `ListenMode`, cast, speech) |
+| Conversation and models | `src/lib/conversation/` |
+| Speech engines | `src/lib/voice/`, `src/lib/story/naturalVoices.svelte.ts` |
+| Assessment and exam prep | `src/lib/assessment/` |
+| Profile, progress, streak | `src/lib/profile/`, `progress/`, `streak/`, `review/` |
+| Settings and app shell | `src/lib/settings/`, `app/`, `src/routes/+layout.svelte` |
+| Vocabulary data | `src/lib/data/` (`vocabulary.ts`, `<language>.<level>.json`) |
+| API server | `server/`, `api/proxy.ts` |
+| Telegram bot | `bot/` (Rust, see `bot/README.md`) |
+| Tests | `tests/` (`tests/vitest.server.config.ts`) |
+| Scripts | `scripts/` (content QA, brand images, releases, budgets) |
 
-## Everyday commands
+## Privacy
 
-```bash
-bun run lint        # ESLint
-bun run fmt         # bun fmt; bun run fmt:check checks without writing
-bun run check       # svelte-check
-bun run test        # Vitest
-bun run build       # production build, including Open Graph images
-bun run qa:content  # checks vocabulary definitions
-bun run pictures    # picture-coverage report
-```
+Everything runs on the device. The only opt-in exceptions are Edge voices and OpenRouter with the
+learner's own key, used only when the learner turns them on. Progress is saved locally and, if the
+learner links Telegram, synced to the app's server.
 
-`bun run ci` runs lint, type checks and tests. Pure logic lives in `.ts` files with a test in
-`tests/`; reactive state lives in `.svelte.ts`. User-facing interface text lives in
-`messages/de.json` and `messages/en.json`, with per-language catalogs for the learning languages.
+## Docs
 
-## Deployment
-
-See [docs/deploy.md](docs/deploy.md). Vercel serves the static build from `vercel.json`; the API
-server and the bot run as long-lived containers with their own secrets.
+- For agents and contributors: [agents.md](agents.md) (rules) and [docs/agents/](docs/agents/) (reference).
+- General: [deployment](docs/deploy.md), [offline](docs/offline.md), [right-to-left](docs/rtl.md),
+  [voice engines](docs/voice-engines.md), [TTS research](docs/tts-research.md),
+  [experiments](docs/experiments.md).
