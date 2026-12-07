@@ -19,7 +19,8 @@
   import { naturalReady, naturalSupported, playNatural, prepareNatural, synthesizeNatural } from '#lib/story/naturalVoices.svelte.js';
   import StoryCharacter from '#lib/story/StoryCharacter.svelte';
   import StoryScene from '#lib/story/StoryScene.svelte';
-  import type { Mood } from '#lib/story/stories.js';
+  import type { CharacterId, Mood } from '#lib/story/stories.js';
+  import { characterNames } from '#lib/story/storyKit.js';
   import { unlockCosmetic } from '#lib/profile/cosmetics.svelte.js';
   import { haptic } from '#lib/feedback/haptics.js';
   import DownloadProgress from '#lib/offline/DownloadProgress.svelte';
@@ -28,7 +29,7 @@
   import { loadingPhase } from '#lib/offline/progressPhase.js';
   import { voiceEngines } from '#lib/voice/engines.js';
   import { chatMessages, cleanReply, LEVEL_WORD_SAMPLE, pickTargetWords, usedWords, type Turn } from './conversation.js';
-  import { pickPartner, type Partner } from './partners.js';
+  import { partnerFor, pickPartner, talkableCast, type Partner } from './partners.js';
   import { storiesFor } from '#lib/story/storyPacks.svelte.js';
   import { activeModelLabel, checkLocalModel, chosenModel, generateReply, interruptReply, loadLocalModel, localModel, modelGpuMB } from './localModel.svelte.js';
   import { cloud, setCloudMode } from './cloudModel.svelte.js';
@@ -104,6 +105,7 @@
     audioVoice: m.conversation_audio_voice({}, { locale }),
     audioDuplex: m.conversation_audio_duplex({}, { locale }),
     bargeIn: m.conversation_barge_in({}, { locale }),
+    choosePartner: m.conversation_choose_partner({}, { locale }),
     you: m.conversation_you({}, { locale }),
     noRecognition: m.conversation_no_recognition({}, { locale }),
     cloudRecognition: m.conversation_cloud_recognition({}, { locale }),
@@ -452,6 +454,11 @@
   function drawPartner() {
     partner = pickPartner(storiesFor(lang, level, settings.includeLowerVocabulary), lang, settings.firstName, partner?.id ?? null) ?? partner;
   }
+  // Everyone you could talk to, so the partner is a choice and not only a draw.
+  const castOptions = $derived(talkableCast(storiesFor(lang, level, settings.includeLowerVocabulary), lang));
+  function choosePartner(id: CharacterId) {
+    partner = partnerFor(id, storiesFor(lang, level, settings.includeLowerVocabulary), lang, settings.firstName) ?? partner;
+  }
 
   async function startRound() {
     roundToken += 1;
@@ -569,6 +576,13 @@
       {/if}
       <p class="talk-text">{labels.intro}</p>
       <span class="talk-level">Level {level.toUpperCase()}</span>
+      {#if castOptions.length}
+        <div class="talk-cast" role="group" aria-label={labels.choosePartner}>
+          {#each castOptions as id (id)}
+            <button type="button" class="talk-cast-chip" class:active={partner?.id === id} aria-pressed={partner?.id === id} onclick={() => choosePartner(id)}>{characterNames[id]?.[lang] ?? id}</button>
+          {/each}
+        </div>
+      {/if}
       <!-- How the conversation reaches the ear: typed, spoken, or the full audio loop. -->
       <div class="talk-audio-mode" role="group" aria-label={labels.audioMode}>
         {#each CONVERSATION_AUDIO_MODES as mode (mode)}
@@ -714,6 +728,13 @@
   .talk-story { margin:0;font-size:.95rem;font-style:italic;opacity:.75; }
   .talk-text { margin:0;font-size:.95rem;line-height:1.45; }
   .talk-level { padding:.2rem .65rem;border-radius:999px;background:#172a45;color:#fffdf7;font-size:.84rem;font-weight:900;letter-spacing:.1em; }
+  .talk-cast { display:flex;flex-wrap:wrap;justify-content:center;gap:.35rem;max-height:7.5rem;overflow-y:auto; }
+  .talk-cast-chip { padding:.25rem .6rem;border:1.5px solid rgba(23,42,69,.22);border-radius:999px;background:transparent;color:inherit;font:inherit;font-size:.84rem;font-weight:800;cursor:pointer;transition:background-color .2s ease,color .2s ease,transform .2s var(--ease-spring); }
+  .talk-cast-chip:hover { transform: translateY(-1px); }
+  .talk-cast-chip.active { background:#172a45;border-color:#172a45;color:#fffdf7; }
+  :global(html.dark) .talk-cast-chip { border-color:rgba(255,253,247,.28); }
+  :global(html.dark) .talk-cast-chip.active { background:#e6a527;border-color:#e6a527;color:#172a45; }
+  @media (prefers-reduced-motion: reduce) { .talk-cast-chip { transition:none; } .talk-cast-chip:hover { transform:none; } }
 
   .talk-audio-mode { display:inline-flex;flex-wrap:wrap;gap:.3rem;padding:.2rem;border:1.5px solid rgba(23,42,69,.2);border-radius:999px;background:#fffdf7; }
   .talk-audio-option { padding:.28rem .7rem;border:0;border-radius:999px;background:none;color:inherit;font:inherit;font-size:.8125rem;font-weight:900;cursor:pointer;transition:background-color .2s ease,color .2s ease; }

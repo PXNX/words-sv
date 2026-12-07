@@ -79,3 +79,29 @@ export function pickPartner(stories: readonly Story[], language: Language, learn
     memory: storyLines(story, language, learnerName)
   };
 }
+
+/** The talkable cast of a language, once each, in the order the stories bring them. */
+export function talkableCast(stories: readonly Story[], language: Language): CharacterId[] {
+	const seen: CharacterId[] = [];
+	for (const story of stories) {
+		for (const id of story.cast) {
+			if (canTalk(id, language) && !seen.includes(id)) seen.push(id);
+		}
+	}
+	return seen;
+}
+
+/** The partner for a chosen character: one of their stories at random, or null when they have none. */
+export function partnerFor(id: CharacterId, stories: readonly Story[], language: Language, learnerName: string, random: () => number = Math.random): Partner | null {
+	const options = stories.filter((story) => story.cast.includes(id) && canTalk(id, language));
+	if (!options.length) return null;
+	const story = withDetails(options[Math.floor(random() * options.length)]!, random);
+	return {
+		id,
+		name: characterNames[id]![language],
+		background: backgrounds[id]!,
+		scene: story.scene,
+		storyTitle: story.title[language],
+		memory: storyLines(story, language, learnerName)
+	};
+}

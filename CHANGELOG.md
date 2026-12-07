@@ -13,6 +13,10 @@ translated.
 ## Unreleased
 
 ### Improved
+#### conversation
+- Pick who you talk to from the cast instead of only drawing a random partner
+
+### Improved
 #### reading
 - The text shelf shows how far you got in each text, with a check when every question is solved
 

@@ -1450,5 +1450,6 @@
   "store_pro_days_left": "{days} days left",
   "invite_public_link": "View your shared profile",
   "invite_reward_earned": "Reward reached – your character gets the exclusive top!",
-  "reading_all_solved": "All questions solved"
+  "reading_all_solved": "All questions solved",
+  "conversation_choose_partner": "Who do you want to talk to?"
 }
