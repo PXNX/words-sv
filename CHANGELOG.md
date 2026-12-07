@@ -14,6 +14,10 @@ translated.
 
 ### Improved
 #### scribble
+- In a group round the time choices work like a radio group with the arrow keys, and 1–n picks a word on a desktop
+
+### Improved
+#### scribble
 - The colour and pen size rows of the drawing pad work with the arrow keys, one item in the tab order
 
 ### Improved

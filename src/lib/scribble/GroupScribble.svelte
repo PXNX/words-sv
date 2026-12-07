@@ -37,6 +37,7 @@
   import IconCheck from '~icons/material-symbols/check-rounded';
   import IconSpell from '~icons/material-symbols/spellcheck-rounded';
   import IconExit from '~icons/material-symbols/logout-rounded';
+  import { radioStep } from '#lib/learn/choiceNav.js';
 
   let { words, language }: { words: string[]; language: string } = $props();
 
@@ -305,7 +306,32 @@
       failed = m.scribble_live_offline({}, locale);
     }
   }
+
+  // The round time is a radio group, and the word choices answer by number on a desktop.
+  function onTimeKeydown(event: KeyboardEvent, option: number) {
+    const options = game?.roundTimes ?? [];
+    const next = radioStep(options.indexOf(option), event.key, options.length, document.documentElement.dir === 'rtl');
+    if (next === null) return;
+    event.preventDefault();
+    const target = options[next];
+    if (target === undefined) return;
+    seconds = target;
+    const row = (event.currentTarget as HTMLElement).closest('[role="radiogroup"]');
+    void Promise.resolve().then(() => row?.querySelectorAll<HTMLButtonElement>('[role="radio"]')[next]?.focus());
+  }
+  function onChoiceKeydown(event: KeyboardEvent) {
+    if (event.metaKey || event.ctrlKey || event.altKey) return;
+    const target = event.target as HTMLElement | null;
+    if (target?.closest('input, textarea, select, button, a, [contenteditable="true"]')) return;
+    if (!/^[1-9]$/u.test(event.key)) return;
+    const word = choices[Number(event.key) - 1];
+    if (!word || starting) return;
+    event.preventDefault();
+    void start(word);
+  }
 </script>
+
+<svelte:window onkeydown={onChoiceKeydown} />
 
 {#snippet wordSlots(pattern: Array<string | null>, letters: number)}
   <p class="live-slots" aria-label={m.scribble_live_letters({ count: num(letters) }, learn)}>
@@ -395,11 +421,12 @@
           {#each choices as choice (choice)}
             <button type="button" class="live-choice" disabled={starting} onclick={() => start(choice)}><span class="live-emoji" aria-hidden="true">{pictureFor(language, choice)}</span><span>{display(choice)}</span></button>
           {/each}
+          <p class="live-keys" aria-hidden="true">{m.scribble_keys({ count: choices.length }, locale)}</p>
         </div>
         <div class="live-times" role="radiogroup" aria-label={m.scribble_live_round_time({}, locale)}>
           <span><IconTimer aria-hidden="true" />{m.scribble_live_round_time({}, locale)}</span>
           {#each game.roundTimes as option (option)}
-            <button type="button" role="radio" aria-checked={(seconds ?? game.roundSeconds) === option} onclick={() => (seconds = option)}>{m.scribble_seconds({ seconds: num(option) }, locale)}</button>
+            <button type="button" role="radio" aria-checked={(seconds ?? game.roundSeconds) === option} tabindex={(seconds ?? game.roundSeconds) === option ? 0 : -1} onclick={() => (seconds = option)} onkeydown={(event) => onTimeKeydown(event, option)}>{m.scribble_seconds({ seconds: num(option) }, locale)}</button>
           {/each}
         </div>
         <label class="live-switch">
@@ -498,6 +525,8 @@
   .live-prompt { margin:0;text-align:center;font-size:1.08rem;font-weight:900; }
   .live-word { font-size:1.2rem; }
   .live-options { display:grid;grid-template-columns:repeat(auto-fit, minmax(7.5rem, 1fr));gap:.55rem;width:100%; }
+  .live-keys { margin:0;text-align:center;color:#7b8494;font-size:.75rem;font-weight:800;letter-spacing:.04em; }
+  @media (pointer: coarse) { .live-keys { display:none; } }
   .live-choice { display:grid;justify-items:center;gap:.25rem;padding:.8rem .5rem;border:2px solid currentColor;border-radius:1rem;background:none;color:inherit;font:inherit;font-weight:900;cursor:pointer;transition:transform .12s ease, background .12s ease; }
   .live-choice:hover:not(:disabled), .live-choice:focus-visible { background:#e6a527;color:#172a45;transform:translateY(-2px); }
   .live-choice:disabled { opacity:.55;cursor:default; }
