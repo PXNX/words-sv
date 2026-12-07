@@ -1486,5 +1486,6 @@
   "store_page_lead": "Everything for your streak and your character – paid with Telegram Stars.",
   "store_page_items": "Character items",
   "store_page_items_hint": "See and buy hats, tops and colours for your character.",
-  "profile_level_up": "{language}: level {level} reached!"
+  "profile_level_up": "{language}: level {level} reached!",
+  "story_keys": "1–{count} to choose"
 }

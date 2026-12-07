@@ -13,6 +13,10 @@ translated.
 ## Unreleased
 
 ### Improved
+#### story
+- Play a story from the keyboard on a desktop: Enter continues, 1–3 answer a question
+
+### Improved
 #### conversation
 - The voice model is prepared when the partner first speaks, not when the page opens
 

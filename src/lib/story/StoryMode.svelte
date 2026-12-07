@@ -496,6 +496,25 @@ const firstTry = $derived(interactiveIndices.filter((index) => !wrong[index]?.le
     presentBeat(beat, revealed - 1);
     if (revealed === story.beats.length && !isInteractive(beat) && !story.generated) markCompleted(story.id);
   }
+  // On a desktop: Enter continues (or starts the next story), a number answers the open question.
+  function handleStoryKeydown(event: KeyboardEvent) {
+    if (event.metaKey || event.ctrlKey || event.altKey) return;
+    const target = event.target instanceof Element ? event.target : null;
+    if (target?.closest('input, textarea, select, [contenteditable="true"], button, a, dialog')) return;
+    if (awaitingAnswer && current && isInteractive(current)) {
+      if (!/^[1-9]$/u.test(event.key)) return;
+      const option = (orders[currentIndex] ?? [])[Number(event.key) - 1];
+      if (option === undefined) return;
+      event.preventDefault();
+      choose(option);
+      return;
+    }
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    event.preventDefault();
+    if (finished) start(pickStory(story?.id));
+    else advance();
+  }
+
   function choose(option: number, index = currentIndex) {
     if (!story) return;
     const beat = story.beats[index]!;
@@ -866,12 +885,14 @@ const firstTry = $derived(interactiveIndices.filter((index) => !wrong[index]?.le
   {#if mark}{text.slice(0, mark.start)}<mark class="story-word">{text.slice(mark.start, mark.end)}</mark>{text.slice(mark.end)}{:else}{text}{/if}
 {/snippet}
 
+<svelte:window onkeydown={handleStoryKeydown} />
+
 {#if story && !audioReady}
     <StoryAudioLoader {story} title={story.title[lang]} level={story.level} label={audioLoadingLabel} lang={lang} progress={audioLoadingProgress} part={audioDone} total={audioTotal} voice={naturalNarratorVoice(lang)} eta={audioLoadingEta} jobKey={storyAudioJobKey(story, lang)} />
   {/if}
 
 {#if story && audioReady}
-  <section class="story-view" aria-label={labels.title}>
+<section class="story-view" aria-label={labels.title}>
     {#if speechSupported}<button type="button" class="btn-play btn-play-round story-auto-read" class:btn-play-ink={autoRead} onclick={toggleAutoRead} aria-pressed={autoRead} aria-label={labels.autoRead} title={labels.autoRead}>{#if autoRead}<IconVolume aria-hidden="true" />{:else}<IconVolumeOff aria-hidden="true" />{/if}</button>{/if}
     <header class="story-header" dir={interfaceDirection} lang={settings.interfaceLocale}>
       <p>{story.generated ? labels.forYou : labels.title} · {story.level.toUpperCase()}</p>
@@ -963,6 +984,7 @@ const firstTry = $derived(interactiveIndices.filter((index) => !wrong[index]?.le
             <button type="button" class="btn-play btn-play-choice" class:missed disabled={missed} onclick={() => choose(option)}><span>{say(current.options[option]![lang])}</span><span class="story-mark">{#if missed}<IconClose aria-hidden="true" />{/if}</span></button>
           {/each}
         </div>
+        <p class="story-keys" aria-hidden="true">{m.story_keys({ count: current.options.length }, { locale: settings.interfaceLocale })}</p>
       {:else if finished}
         <div class="story-finished" dir={interfaceDirection} lang={settings.interfaceLocale}>
           <ConfettiBurst active={celebrate} />
@@ -1085,6 +1107,8 @@ const firstTry = $derived(interactiveIndices.filter((index) => !wrong[index]?.le
   /* The cross has its place in every option, so a wrong pick never re-wraps the text. */
   .story-mark { flex:none;display:grid;place-items:center;width:1.1rem;height:1.1rem; }
     .story-continue { justify-self:center;min-width:min(100%,14rem); }
+  .story-keys { margin:0;text-align:center;color:var(--text-soft);font-size:.75rem;font-weight:800;letter-spacing:.04em; }
+  @media (pointer: coarse) { .story-keys { display:none; } }
   .story-finished { position:relative;display:grid;justify-items:center;gap:.35rem;padding:.8rem;border:1px solid rgba(52,130,77,.4);border-top:3px solid #34824d;border-radius:1rem;background:#fffdf7;text-align:center;font-family:'DM Sans',sans-serif; }
   .story-finished strong { color:#34824d;font-family:'DM Serif Display',serif;font-size:1.3rem;font-weight:400; }
   .story-finished span { color:#596477;font-size:.875rem;font-weight:700; }
