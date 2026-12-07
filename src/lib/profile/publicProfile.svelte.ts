@@ -14,7 +14,27 @@ import { defaultAvatar } from './avatar.js';
 
 export type SharedProfile = { name: string; avatar: Record<string, string>; levels: Array<{ code: string; level: string | null }>; streak: number; updatedAt?: string | null };
 
-export const publicProfileState = $state<{ code: string | null; busy: boolean; failed: boolean }>({ code: null, busy: false, failed: false });
+const CODE_KEY = 'wordcircle-public-profile-code-v1';
+
+function loadCode(): string | null {
+  try {
+    return typeof localStorage === 'undefined' ? null : localStorage.getItem(CODE_KEY);
+  } catch {
+    return null;
+  }
+}
+
+function rememberCode(code: string | null) {
+  try {
+    if (code) localStorage.setItem(CODE_KEY, code);
+    else localStorage.removeItem(CODE_KEY);
+  } catch {
+    // Blocked storage: the code lasts for this visit only.
+  }
+}
+
+// The share code survives a reload, so the profile page can still show and stop the shared profile.
+export const publicProfileState = $state<{ code: string | null; busy: boolean; failed: boolean }>({ code: loadCode(), busy: false, failed: false });
 
 /** The identity snapshot to publish, built the same way the profile page shows it. */
 export function profileSnapshot(): SharedProfile {
@@ -34,6 +54,7 @@ export async function publishProfile(): Promise<string | null> {
   try {
     const answer = await callApi('/api/profile/public', PublicProfilePublishSchema, { body: { deviceId: deviceId(), action: 'publish', profile: profileSnapshot() } });
     publicProfileState.code = answer.code ?? null;
+    rememberCode(publicProfileState.code);
     return publicProfileState.code;
   } catch (error) {
     publicProfileState.failed = true;
@@ -50,6 +71,7 @@ export async function unpublishProfile(): Promise<void> {
   try {
     await callApi('/api/profile/public', PublicProfilePublishSchema, { body: { deviceId: deviceId(), action: 'unpublish' } });
     publicProfileState.code = null;
+    rememberCode(null);
   } catch (error) {
     publicProfileState.failed = true;
     throw error;

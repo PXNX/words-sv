@@ -26,6 +26,7 @@ export type MockLink = {
 export type MockInvite = { telegram_user_id: number; inviter_device_id: string };
 export type MockGift = { code: string; sender_user_id: number; days: number; redeemed_by: number | null };
 export type MockSnapshot = { telegram_user_id: number; revision: number; snapshot: string };
+export type MockPublicProfile = { telegram_user_id: number; code: string; name: string; avatar: string; levels: string; streak: number };
 export type MockSentMessage = [chatId: number, text: string, buttonUrl: string];
 
 export type MockDatabase = {
@@ -35,18 +36,20 @@ export type MockDatabase = {
 	gifts: MockGift[];
 	pro: Record<number, Date>;
 	snapshots: Record<number, MockSnapshot>;
+	profiles: MockPublicProfile[];
 	// eslint-disable-next-line @typescript-eslint/no-explicit-any
 	execute: (sql: string, params?: any[]) => Promise<unknown[]>;
 };
 
 /** A tiny in-memory stand-in for the few statements the Telegram endpoints run. */
-export function mockDatabase({ devices = {}, links = [], invites = [], gifts = [], pro = {}, snapshots = {} }: {
+export function mockDatabase({ devices = {}, links = [], invites = [], gifts = [], pro = {}, snapshots = {}, profiles = [] }: {
 	devices?: Record<string, MockDevice>;
 	links?: MockLink[];
 	invites?: MockInvite[];
 	gifts?: MockGift[];
 	pro?: Record<number, Date>;
 	snapshots?: Record<number, MockSnapshot>;
+	profiles?: MockPublicProfile[];
 } = {}): MockDatabase {
 	const db: MockDatabase = {
 		devices,
@@ -55,6 +58,7 @@ export function mockDatabase({ devices = {}, links = [], invites = [], gifts = [
 		gifts,
 		pro,
 		snapshots,
+		profiles,
 		// eslint-disable-next-line @typescript-eslint/no-explicit-any -- a stand-in for the pg driver, which takes any parameter values
 		async execute(sql: string, params: any[] = []) {
 			if (/^(CREATE|ALTER)/.test(sql)) return [{}];
@@ -161,6 +165,20 @@ export function mockDatabase({ devices = {}, links = [], invites = [], gifts = [
 				if (snapshots[userId]) throw Object.assign(new Error('dup'), { code: '23505' });
 				snapshots[userId] = { telegram_user_id: userId, revision: 1, snapshot: params[1] as string };
 				return [{ affectedRows: 1 }];
+			}
+			if (sql.startsWith('SELECT code FROM wordcircle_public_profiles')) return [profiles.filter((entry) => entry.telegram_user_id === params[0]).map((entry) => ({ code: entry.code }))];
+			if (sql.startsWith('INSERT INTO wordcircle_public_profiles')) {
+				const [userId, code, name, avatar, levels, streak] = params;
+				const row = profiles.find((entry) => entry.telegram_user_id === userId);
+				if (row) Object.assign(row, { name, avatar, levels, streak });
+				else profiles.push({ telegram_user_id: userId, code, name, avatar, levels, streak });
+				return [{}];
+			}
+			if (sql.startsWith('SELECT name, avatar, levels, streak')) return [profiles.filter((entry) => entry.code === params[0]).map((entry) => ({ ...entry, updated_at: new Date().toISOString() }))];
+			if (sql.startsWith('DELETE FROM wordcircle_public_profiles')) {
+				const at = profiles.findIndex((entry) => entry.telegram_user_id === params[0]);
+				if (at >= 0) profiles.splice(at, 1);
+				return [{}];
 			}
 			if (sql.includes('wordcircle_push_subscriptions')) return [[]];
 			throw new Error(`unexpected statement: ${sql}`);
