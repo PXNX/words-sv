@@ -23,6 +23,7 @@
   import type { Mood } from '#lib/story/stories.js';
   import { saveCheckpoint } from './checkpoints.js';
   import { examResult, examRound, nextExamLevel, scoreExamLevel, supportsExam, type ExamAnswer, type ExamEntry, type ExamItem } from './examItems.js';
+  import { isTypingTarget, quizKeyAction } from '#lib/learn/keyboard.js';
   import { placementResult, placementRound, PLACEMENT_LEVELS, scoreLevel, seededRandom, testableLevels, type LevelScore, type PlacementAnswer, type PlacementItem } from './placement.js';
 
   type Phase = 'loading' | 'intro' | 'test' | 'result' | 'unavailable';
@@ -114,6 +115,8 @@
     window.setTimeout(advance, prefersReducedMotion.current ? 450 : 750);
   }
   function advance() {
+    // The reveal's own timeout may still follow an Enter that moved on first.
+    if (!reveal) return;
     reveal = null;
     if (itemIndex < examItems.length - 1) {
       itemIndex += 1;
@@ -176,7 +179,18 @@
   });
 </script>
 
-<svelte:window onkeydown={(event) => { if (phase !== 'test' || format !== 'recognition') return; if (event.key === 'ArrowRight') answer(true); else if (event.key === 'ArrowLeft') answer(false); }} />
+<svelte:window onkeydown={(event) => {
+    if (phase !== 'test' || event.metaKey || event.ctrlKey || event.altKey || isTypingTarget(event.target)) return;
+    if (format === 'recognition') { if (event.key === 'ArrowRight') answer(true); else if (event.key === 'ArrowLeft') answer(false); return; }
+    // The exam questions answer by number, like the other quizzes.
+    if (!examItem) return;
+    // Enter skips the pause after the answer.
+    if (reveal) { if (event.key === 'Enter') { event.preventDefault(); advance(); } return; }
+    const action = quizKeyAction(event.key, { choices: examItem.options.length, answer: null });
+    if (action?.type !== 'choose') return;
+    const option = examItem.options[action.index];
+    if (option) { event.preventDefault(); choose(option); }
+  }} />
 
 <section class="placement" dir={getTextDirection(settings.interfaceLocale)} lang={settings.interfaceLocale}>
   <header>
@@ -210,6 +224,7 @@
             <button type="button" class="btn-play btn-play-choice {optionState(option)}" onclick={() => choose(option)} disabled={Boolean(reveal)}>{option}</button>
           {/each}
         </div>
+        <p class="exam-keys" aria-hidden="true">{m.quiz_keys({ count: examItem.options.length }, locale)}</p>
         <button type="button" class="exam-skip" onclick={() => choose(null)} disabled={Boolean(reveal)}>{m.placement_skip({}, locale)}</button>
       </div>
     {/key}
@@ -273,6 +288,8 @@
   .exam-sentence { margin:0;padding:.7rem .8rem;border-radius:.8rem;background:rgba(230,165,39,.1);color:#172a45;font-size:1rem;font-weight:800;line-height:1.5; }
   .exam-gap { display:inline-block;min-width:2.6rem;padding:0 .3rem;border-bottom:2px solid #a45e38;color:#a45e38; }
   .exam-options { display:grid;grid-template-columns:1fr 1fr;gap:.5rem; }
+  .exam-keys { margin:0;text-align:center;color:#7b8494;font-size:.75rem;font-weight:800;letter-spacing:.04em; }
+  @media (pointer: coarse) { .exam-keys { display:none; } }
   .exam-options.long { grid-template-columns:1fr; }
   .exam-options button { min-height:2.9rem;justify-content:center;text-align:center;text-transform:none;font-size:.95rem;line-height:1.35;white-space:normal; }
   .exam-options.long button { justify-content:flex-start;text-align:start;padding-block:.55rem; }

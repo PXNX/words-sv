@@ -13,6 +13,11 @@ translated.
 ## Unreleased
 
 ### Improved
+#### placement
+
+- Answer the placement exam from the keyboard on a desktop (1–5 to choose, Enter to move on)
+
+### Improved
 #### mock
 - The result tells you how ready you are: ready, almost, or worth more practice
 
