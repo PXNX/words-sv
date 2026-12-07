@@ -6,6 +6,8 @@
   import { settings } from '#lib/state/settings.svelte.js';
   import { wordMetadata } from '#lib/data/vocabulary.js';
   import { isSentenceLanguage, orderExercisePool } from '#lib/grammar/sentenceBuilder.js';
+  import { labKeyAction } from './labKeys.js';
+  import { isTypingTarget } from '#lib/learn/keyboard.js';
   import { logAnswer } from '#lib/progress/eventLog.js';
   import { NOISE_ENVS, accentsForLang, envById, pickVoice, startNoise, type AccentProfile, type NoiseKind } from './listeningLab';
   import IconVolume from '~icons/material-symbols/volume-up-rounded';
@@ -113,7 +115,23 @@
     score = null;
     showAnswer = false;
   }
+
+  // On a desktop: Space plays, S slowly, N next, R shows the answer, Enter checks the typed text.
+  function handleKeydown(event: KeyboardEvent) {
+    if (event.metaKey || event.ctrlKey || event.altKey) return;
+    if (isTypingTarget(event.target) && event.key !== 'Enter') return;
+    const action = labKeyAction(event.key, { playing, hasText: Boolean(heard.trim()), revealed: showAnswer });
+    if (!action) return;
+    event.preventDefault();
+    if (action === 'play') void play();
+    else if (action === 'slow') void play(0.7);
+    else if (action === 'next') next();
+    else if (action === 'reveal') showAnswer = true;
+    else if (action === 'check') check();
+  }
 </script>
+
+<svelte:window onkeydown={handleKeydown} />
 
 <section class="lab panel-play" aria-label={m.listening_lab_title({}, { locale })}>
   <h1 class="sr-only">{m.listening_lab_title({}, { locale })}</h1>
@@ -165,7 +183,7 @@
       </div>
 
       <label class="answer-label" for="lab-heard">{m.listening_lab_type({}, { locale })}</label>
-      <textarea id="lab-heard" class="answer" bind:value={heard} rows="3" placeholder={m.listening_lab_placeholder({}, { locale })}></textarea>
+      <textarea id="lab-heard" class="answer" bind:value={heard} rows="3" placeholder={m.listening_lab_placeholder({}, { locale })} onkeydown={(event) => { if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); if (heard.trim()) check(); } }}></textarea>
       <div class="actions">
         <button class="btn-play btn-play-go" onclick={check} disabled={!heard.trim()}><IconCheck /> {m.listening_lab_check({}, { locale })}</button>
         <button class="btn-play" onclick={() => (showAnswer = true)}>{m.listening_lab_reveal({}, { locale })}</button>

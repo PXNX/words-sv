@@ -13,6 +13,10 @@ translated.
 ## Unreleased
 
 ### Improved
+#### listen
+- Shortcuts in the listening lab on a desktop: Space plays, S slowly, N next, R shows the answer, Enter checks
+
+### Improved
 #### story
 - Play a story from the keyboard on a desktop: Enter continues, 1–3 answer a question
 
