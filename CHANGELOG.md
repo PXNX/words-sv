@@ -12,6 +12,10 @@ translated.
 
 ## Unreleased
 
+### New
+#### grammar
+- Two more German topics: Konjunktiv II for wishes and polite requests, and the passive with werden + Partizip II
+
 ### Improved
 #### script
 - When your language has no script trainer yet, the page says so in a card with a way to the language settings

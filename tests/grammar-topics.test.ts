@@ -43,3 +43,15 @@ describe('practice choice order', () => {
     expect(firsts.size).toBeGreaterThan(1);
   });
 });
+
+describe('topic content', () => {
+  it('has a right answer among unique choices in every practice', () => {
+    for (const topic of GRAMMAR_TOPICS) {
+      expect(topic.practice.length, topic.id).toBeGreaterThan(0);
+      for (const practice of topic.practice) {
+        expect(practice.choices, topic.id).toContain(practice.correct);
+        expect(new Set(practice.choices).size, topic.id).toBe(practice.choices.length);
+      }
+    }
+  });
+});

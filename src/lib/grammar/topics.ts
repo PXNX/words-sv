@@ -347,6 +347,48 @@ export const GRAMMAR_TOPICS: GrammarTopic[] = [
       { prompt: { de: 'That was the ___ film of the year.', en: 'That was the ___ film of the year.' }, choices: ['good', 'better', 'best'], correct: 'best', explanation: { de: 'Superlativ von good ist best.', en: 'The superlative of good is best.' } },
       { prompt: { de: 'This task is ___ than the last one.', en: 'This task is ___ than the last one.' }, choices: ['difficult', 'more difficult', 'most difficult'], correct: 'more difficult', explanation: { de: 'Langes Adjektiv: more + Adjektiv.', en: 'Long adjective: more + adjective.' } }
     ]
+  },
+  {
+    id: 'de-konjunktiv-2',
+    lang: 'de',
+    level: 'B1',
+    title: { de: 'Konjunktiv II: Wünsche und Höflichkeit', en: 'Konjunktiv II: wishes and politeness' },
+    summary: { de: 'Für unwirkliche Wünsche und höfliche Bitten.', en: 'For unreal wishes and polite requests.' },
+    rule: {
+      de: 'Der Konjunktiv II drückt aus, was (noch) nicht Wirklichkeit ist: Wünsche, Träume, höfliche Bitten. Meist: würde + Infinitiv (Ich würde gern kommen). Die wichtigsten Formen sind wäre, hätte, könnte, müsste, wüsste (Wenn ich nur Zeit hätte!). Für die Vergangenheit: hätte/wäre + Partizip II (Ich hätte mehr lernen sollen).',
+      en: 'Konjunktiv II expresses what is not (yet) real: wishes, dreams, polite requests. Mostly würde + infinitive (Ich würde gern kommen). The most important forms are wäre, hätte, könnte, müsste, wüsste (Wenn ich nur Zeit hätte!). For the past: hätte/wäre + past participle (Ich hätte mehr lernen sollen).'
+    },
+    examples: [
+      { de: 'Wenn ich reich wäre, würde ich reisen.', en: 'If I were rich, I would travel.' },
+      { de: 'Könnten Sie das wiederholen?', en: 'Could you repeat that?', note: { de: 'höflicher als Können Sie …?', en: 'more polite than Können Sie …?' } },
+      { de: 'Ich hätte gern einen Kaffee.', en: 'I would like a coffee.' }
+    ],
+    practice: [
+      { prompt: { de: 'Wenn ich mehr Zeit ___, würde ich mehr lesen.', en: 'If I ___ more time, I would read more.' }, choices: ['hätte', 'habe', 'hat'], correct: 'hätte', explanation: { de: 'Unwirklicher Wunsch → Konjunktiv II: hätte.', en: 'Unreal wish → Konjunktiv II: hätte.' } },
+      { prompt: { de: '___ Sie mir bitte helfen?', en: '___ you help me, please?' }, choices: ['Könnten', 'Können', 'Konnten'], correct: 'Könnten', explanation: { de: 'Höfliche Bitte → Könnten.', en: 'Polite request → Könnten.' } },
+      { prompt: { de: 'Ich ___ gern ein Wasser.', en: 'I ___ like a water.' }, choices: ['hätte', 'habe', 'hatte'], correct: 'hätte', explanation: { de: 'Höflicher Wunsch → hätte.', en: 'Polite wish → hätte.' } }
+    ]
+  },
+  {
+    id: 'de-passiv',
+    lang: 'de',
+    level: 'B1',
+    title: { de: 'Passiv: werden + Partizip II', en: 'Passive: werden + past participle' },
+    summary: { de: 'Wenn die Handlung wichtiger ist als der Handelnde.', en: 'When the action matters more than who does it.' },
+    rule: {
+      de: 'Im Passiv steht die Handlung im Mittelpunkt: werden + Partizip II. Gegenwart: Das Haus wird gebaut. Vergangenheit: Das Haus wurde gebaut. Perfekt: Das Haus ist gebaut worden. Der Handelnde kann mit von + Dativ genannt werden: von Mia.',
+      en: 'In the passive the action is the focus: werden + past participle. Present: Das Haus wird gebaut. Past: Das Haus wurde gebaut. Perfect: Das Haus ist gebaut worden. Who did it can be added with von + dative: von Mia.'
+    },
+    examples: [
+      { de: 'Die Prüfung wird morgen geschrieben.', en: 'The exam is written tomorrow.' },
+      { de: 'Das Brot wurde frisch gebacken.', en: 'The bread was baked fresh.', note: { de: 'Vergangenheit: wurde', en: 'past: wurde' } },
+      { de: 'Das Buch wurde von Mia geschrieben.', en: 'The book was written by Mia.' }
+    ],
+    practice: [
+      { prompt: { de: 'Die Tür ___ jeden Abend abgeschlossen.', en: 'The door ___ locked every evening.' }, choices: ['wird', 'ist', 'hat'], correct: 'wird', explanation: { de: 'Gegenwart Passiv: wird + Partizip II.', en: 'Present passive: wird + past participle.' } },
+      { prompt: { de: 'Das Auto ___ letzte Woche repariert.', en: 'The car ___ repaired last week.' }, choices: ['wurde', 'wird', 'war'], correct: 'wurde', explanation: { de: 'Vergangenheit Passiv: wurde + Partizip II.', en: 'Past passive: wurde + past participle.' } },
+      { prompt: { de: 'Das Buch ___ von Mia geschrieben.', en: 'The book ___ written by Mia.' }, choices: ['wurde', 'wird', 'hat'], correct: 'wurde', explanation: { de: 'Es ist vorbei → wurde + Partizip II.', en: 'It is over → wurde + past participle.' } }
+    ]
   }
 ];
 
