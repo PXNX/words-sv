@@ -1,13 +1,13 @@
-// Cuts a release: bumps the semantic version (minor by default), moves the "Unreleased" entries
-// of CHANGELOG.md under the new version, updates package.json, commits, tags, pushes and creates
-// the GitHub release with that section as notes.
+// Ships a version: bumps the semantic version (minor by default), moves the "Unreleased" entries
+// of CHANGELOG.md into the UTC day of the release (the changelog is kept by day, not by version),
+// updates package.json, commits, tags, pushes and creates the GitHub release with those notes.
 //
 //   bun scripts/release.ts "One-line summary" [--major | --patch] [--dry-run]
 //
 // Run it on a clean, pushed `main`. The summary is the highlight shown in the app's changelog.
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
-import { commitEntries, entriesMarkdown, parseChangelog, type ChangeEntries, type ChangeEntry, type ChangeType } from '../src/lib/app/changelog.js';
+import { commitEntries, entriesMarkdown, isChangelogDay, parseChangelog, type ChangeEntries, type ChangeEntry, type ChangeType } from '../src/lib/app/changelog.js';
 import { bumpVersion, latestVersion, type AppVersion } from '../src/lib/app/version.js';
 
 /**
@@ -15,12 +15,13 @@ import { bumpVersion, latestVersion, type AppVersion } from '../src/lib/app/vers
  * tag (docs and chore commits never show up); throws when there is nothing to release.
  */
 export function cutChangelog(markdown: string, version: AppVersion, date: string, summary: string, commitSubjects: readonly string[] = []): { changelog: string; notes: string } {
+  if (!isChangelogDay(date)) throw new Error(`Not a UTC day: ${date}`);
   const start = markdown.search(/^## \[?unreleased\]?.*$/imu);
   if (start < 0) throw new Error('CHANGELOG.md has no "## Unreleased" section');
   const headingEnd = markdown.indexOf('\n', start) + 1;
-  const nextRelease = markdown.slice(headingEnd).search(/^## /mu);
-  const end = nextRelease < 0 ? markdown.length : headingEnd + nextRelease;
-  const manual = parseChangelog(`## v0.0.0 - 2000-01-01\n\n${markdown.slice(headingEnd, end)}`)[0]!.entries;
+  const nextDay = markdown.slice(headingEnd).search(/^## /mu);
+  const end = nextDay < 0 ? markdown.length : headingEnd + nextDay;
+  const manual = parseChangelog(`## 2000-01-01\n\n${markdown.slice(headingEnd, end)}`)[0]?.entries ?? {};
   const fromCommits = commitEntries(commitSubjects);
   const entries: ChangeEntries = {};
   for (const source of [manual, fromCommits]) {
@@ -33,8 +34,31 @@ export function cutChangelog(markdown: string, version: AppVersion, date: string
   }
   const body = entriesMarkdown(entries);
   if (!body) throw new Error('Nothing to release: no entries under "Unreleased" and no feat/fix commits');
-  const section = `## v${version} - ${date}\n\n${summary.trim()}\n\n${body}\n`;
-  const changelog = `${markdown.slice(0, start)}## Unreleased\n\n${section}\n${markdown.slice(end)}`.replace(/\n{3,}/gu, '\n\n');
+
+  // The day of the release: merge into its section when it already exists, else open one on top.
+  const dayStart = markdown.search(new RegExp(`^## ${date}\\s*$`, 'mu'));
+  let changelog: string;
+  if (dayStart >= 0) {
+    const dayEnd = markdown.slice(dayStart + 1).search(/^## /mu);
+    const dayStop = dayEnd < 0 ? markdown.length : dayStart + 1 + dayEnd;
+    const dayBlock = markdown.slice(dayStart, dayStop);
+    const versions = /^Versions: (.+)$/mu.exec(dayBlock)?.[1]?.split(/,\s*/u).map((entry) => entry.trim().replace(/\.$/u, '')).filter(Boolean) ?? [];
+    const existing = parseChangelog(dayBlock)[0]?.entries ?? {};
+    const merged: ChangeEntries = {};
+    for (const source of [existing, entries]) {
+      for (const [type, items] of Object.entries(source) as Array<[ChangeType, ChangeEntry[]]>) {
+        const list = (merged[type] ??= []);
+        for (const item of items) if (!list.some((e) => e.scope === item.scope && e.text === item.text)) list.push(item);
+      }
+    }
+    const daySummary = parseChangelog(dayBlock)[0]?.summary || summary.trim();
+    const block = `## ${date}\n\n${daySummary}\n\n${entriesMarkdown(merged)}\n\nVersions: ${[...versions, version].join(', ')}.\n\n`;
+    changelog = `${markdown.slice(0, start)}## Unreleased\n\n${markdown.slice(end, dayStart)}${block}${markdown.slice(dayStop)}`;
+  } else {
+    const block = `## ${date}\n\n${summary.trim()}\n\n${body}\n\nVersions: ${version}.\n\n`;
+    changelog = `${markdown.slice(0, start)}## Unreleased\n\n${block}${markdown.slice(end)}`;
+  }
+  changelog = changelog.replace(/\n{3,}/gu, '\n\n');
   parseChangelog(changelog);
   return { changelog, notes: `${summary.trim()}\n\n${body}\n` };
 }

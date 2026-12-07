@@ -37,7 +37,7 @@ const SAMPLE = `# Changelog
 ### New
 - Work in progress
 
-## v1.1.0 - 2026-11-12
+## 2026-11-12
 
 Formatting follows the learned language.
 
@@ -46,7 +46,7 @@ Formatting follows the learned language.
 ### Fixed
 - Weekday names
 
-## v1.0.0 - 2026-11-10
+## 2026-11-10
 
 Baseline.
 
@@ -55,38 +55,52 @@ Baseline.
 `;
 
 describe('changelog', () => {
-  it('lists tagged releases newest first and skips unreleased work', () => {
+  it('lists UTC days newest first and skips unreleased work', () => {
     const releases = parseChangelog(SAMPLE);
-    expect(releases.map((release) => release.version)).toEqual(['1.1.0', '1.0.0']);
-    expect(releases[0]).toEqual({ version: '1.1.0', date: '2026-11-12', summary: 'Formatting follows the learned language.', entries: { new: [{ scope: null, text: 'Format like setting' }], fixed: [{ scope: null, text: 'Weekday names' }] } });
+    expect(releases.map((release) => release.date)).toEqual(['2026-11-12', '2026-11-10']);
+    expect(releases[0]).toEqual({ date: '2026-11-12', summary: 'Formatting follows the learned language.', entries: { new: [{ scope: null, text: 'Format like setting' }], fixed: [{ scope: null, text: 'Weekday names' }] } });
   });
 
   it('rejects malformed entries', () => {
     expect(() => parseChangelog('## 2026.11 - 2026-11-12')).toThrow(ChangelogError);
-    expect(() => parseChangelog('## v1.1.0 - 2026-11-12\n### Stuff\n- x')).toThrow('unknown section');
-    expect(() => parseChangelog('## v1.1.0 - 2026-11-12\n- x')).toThrow('outside a section');
+    expect(() => parseChangelog('## 2026-02-30')).toThrow(ChangelogError);
+    expect(() => parseChangelog('## 2026-11-12\n### Stuff\n- x')).toThrow('unknown section');
+    expect(() => parseChangelog('## 2026-11-12\n- x')).toThrow('outside a section');
   });
 
-  it('finds unseen releases and names anchors', () => {
+  it('finds unseen days and names anchors', () => {
     const releases = parseChangelog(SAMPLE);
     expect(unseenReleases(releases, null)).toHaveLength(2);
-    expect(unseenReleases(releases, '1.0.0').map((release) => release.version)).toEqual(['1.1.0']);
-    expect(unseenReleases(releases, '1.1.0')).toEqual([]);
-    expect(releaseAnchor(appVersion('1.1.0'))).toBe('v1.1.0');
+    expect(unseenReleases(releases, '2026-11-10').map((release) => release.date)).toEqual(['2026-11-12']);
+    expect(unseenReleases(releases, '2026-11-12')).toEqual([]);
+    expect(releaseAnchor('2026-11-12')).toBe('2026-11-12');
   });
 
   it('keeps the real CHANGELOG.md valid', () => {
     const releases = parseChangelog(readFileSync(new URL('../CHANGELOG.md', import.meta.url), 'utf8'));
-    expect(releases.at(-1)?.version).toBe('1.0.0');
+    expect(releases.length).toBeGreaterThan(0);
+    expect(new Set(releases.map((release) => release.date)).size).toBe(releases.length);
   });
 
-  it('cuts a release from the unreleased entries', () => {
+  it('ships the unreleased entries into the day of the release', () => {
     const { changelog, notes } = cutChangelog(SAMPLE, appVersion('1.2.0'), '2026-11-20', 'Next one.');
     const releases = parseChangelog(changelog);
-    expect(releases[0]).toMatchObject({ version: '1.2.0', summary: 'Next one.', entries: { new: [{ scope: null, text: 'Work in progress' }] } });
-    expect(changelog).toMatch(/## Unreleased\n\n## v1\.2\.0 - 2026-11-20/u);
+    expect(releases[0]).toMatchObject({ date: '2026-11-20', summary: 'Next one.', entries: { new: [{ scope: null, text: 'Work in progress' }] } });
+    expect(changelog).toMatch(/## Unreleased\n\n## 2026-11-20\n/u);
+    expect(changelog).toContain('Versions: 1.2.0.');
     expect(notes).toContain('- Work in progress');
     expect(() => cutChangelog(changelog, appVersion('1.3.0'), '2026-11-21', 'Empty')).toThrow('Nothing to release');
+  });
+
+  it('merges a second release of the same day into the same day section', () => {
+    const first = cutChangelog(SAMPLE, appVersion('1.2.0'), '2026-11-20', 'First.').changelog;
+    const second = cutChangelog(`# C\n\n## Unreleased\n\n### Fixed\n- Later fix\n\n${first.slice(first.indexOf('## 2026-11-20'))}`, appVersion('1.2.1'), '2026-11-20', 'Second.');
+    const releases = parseChangelog(second.changelog);
+    const day = releases.filter((release) => release.date === '2026-11-20');
+    expect(day).toHaveLength(1);
+    expect(day[0]!.entries.new).toHaveLength(1);
+    expect(day[0]!.entries.fixed).toHaveLength(1);
+    expect(second.changelog).toContain('Versions: 1.2.0, 1.2.1.');
   });
 });
 
@@ -108,8 +122,8 @@ describe('release notes from commits', () => {
   });
 
   it('merges commit entries into the unreleased section as scope-grouped bullets', () => {
-    const { changelog } = cutChangelog('# C\n\n## Unreleased\n\n## v1.0.0 - 2026-11-10\n\nBase.\n\n### New\n- X\n', appVersion('1.1.0'), '2026-11-11', 'Next.', ['feat(a): add a', 'fix(b): fix b', 'chore(c): bump']);
-    expect(changelog).toContain('## v1.1.0 - 2026-11-11\n\nNext.\n\n### New\n#### a\n- Add a\n\n### Fixed\n#### b\n- Fix b\n');
+    const { changelog } = cutChangelog('# C\n\n## Unreleased\n\n## 2026-11-10\n\nBase.\n\n### New\n- X\n', appVersion('1.1.0'), '2026-11-11', 'Next.', ['feat(a): add a', 'fix(b): fix b', 'chore(c): bump']);
+    expect(changelog).toContain('## 2026-11-11\n\nNext.\n\n### New\n#### a\n- Add a\n\n### Fixed\n#### b\n- Fix b\n');
     expect(changelog).not.toContain('bump');
   });
 });
@@ -142,13 +156,13 @@ describe('grouping by scope', () => {
   });
 
   it('reads scope subheadings back and keeps them per release', () => {
-    const [newest, older] = parseChangelog('## v1.1.0 - 2026-11-12\n\nHi.\n\n### New\n- General\n\n#### bot\n- Scoped\n\n## v1.0.0 - 2026-11-10\n\nBase.\n\n### Fixed\n#### scribble\n- Older\n');
+    const [newest, older] = parseChangelog('## 2026-11-12\n\nHi.\n\n### New\n- General\n\n#### bot\n- Scoped\n\n## 2026-11-10\n\nBase.\n\n### Fixed\n#### scribble\n- Older\n');
     expect(newest!.entries).toEqual({ new: [{ scope: null, text: 'General' }, { scope: 'bot', text: 'Scoped' }] });
     expect(older!.entries).toEqual({ fixed: [{ scope: 'scribble', text: 'Older' }] });
   });
 
   it('rejects a scope before its type and deduplicates by scope and text', () => {
-    expect(() => parseChangelog('## v1.1.0 - 2026-11-12\n\n#### bot\n- Scoped\n')).toThrow('scope outside a section');
+    expect(() => parseChangelog('## 2026-11-12\n\n#### bot\n- Scoped\n')).toThrow('scope outside a section');
     expect(commitEntries(['feat(bot): same', 'feat(bot): same', 'feat(scribble): same'])).toEqual({
       new: [{ scope: 'bot', text: 'Same' }, { scope: 'scribble', text: 'Same' }]
     });

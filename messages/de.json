@@ -686,7 +686,7 @@
   "achievement_mastered_200": "200 Wörter gemeistert",
   "achievement_streak_30": "30 Tage in Folge",
   "cosmetic_hint_language": "Übe {count} Wörter auf {language}.",
-  "whats_new_title": "Neu in {version}",
+  "whats_new_title": "Neu am {date}",
   "whats_new_fixes": "Fehlerbehebungen: {count}",
   "whats_new_more": "Alle Neuerungen",
   "whats_new_go": "Los geht's! 🔥",

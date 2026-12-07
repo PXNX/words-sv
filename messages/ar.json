@@ -622,7 +622,7 @@
   "achievement_mastered_200": "200 كلمة متقنة",
   "achievement_streak_30": "30 يومًا متتاليًا",
   "cosmetic_hint_language": "تدرّب على {count} كلمة باللغة {language}.",
-  "whats_new_title": "الجديد في {version}",
+  "whats_new_title": "الجديد في {date}",
   "whats_new_fixes": "الإصلاحات: {count}",
   "whats_new_more": "كل الجديد",
   "whats_new_go": "هيا بنا! 🔥",
