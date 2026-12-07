@@ -99,13 +99,14 @@
   .memory h2 { margin:0;color:var(--color-accent);font-size:var(--text-xs);font-weight:900;letter-spacing:.12em;text-transform:uppercase; }
   .memory header strong { color:var(--text);font-family:var(--font-display);font-size:1.35rem;font-weight:400;line-height:1;font-variant-numeric:tabular-nums; }
   .memory-hint { margin:0;color:var(--text-soft);font-size:var(--text-xs);font-weight:600;line-height:1.45; }
-  .memory-grid { display:grid;grid-template-columns:repeat(auto-fill,minmax(.8rem,1fr));gap:3px; }
+  /* At least 20 px per cell with a 4 px gap: the centres sit 24 px apart, the smallest a touch target may be. */
+  .memory-grid { display:grid;grid-template-columns:repeat(auto-fill,minmax(1.25rem,1fr));gap:4px; }
   .tile { display:block;aspect-ratio:1;width:100%;min-width:0;padding:0;border:1.5px solid color-mix(in oklch,var(--text) 22%,transparent);border-radius:3px;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:scale var(--dur-quick) var(--ease-spring); }
   /* Stage by colour and by shape: learning is a dot, young a rounded square, mature a full square, a leech a diamond. */
-  .tile.learning { border-color:transparent;border-radius:50%;background:var(--sun);scale:.72; }
+  .tile.learning { border-color:transparent;border-radius:50%;background:var(--sun); }
   .tile.young { border-color:transparent;border-radius:35%;background:color-mix(in oklch,var(--go) 62%,var(--paper)); }
   .tile.mature { border-color:transparent;border-radius:2px;background:var(--go); }
-  .tile.leech { border-color:transparent;border-radius:2px;background:var(--no);rotate:45deg;scale:.72; }
+  .tile.leech { border-color:transparent;border-radius:2px;background:var(--no);rotate:45deg; }
   .tile.due { box-shadow:0 0 0 1.5px var(--sun); }
   .tile.selected { opacity:1 !important;scale:1.5;box-shadow:0 0 0 2px var(--text);z-index:1;position:relative; }
   .tile:focus-visible { outline:2px solid var(--sun);outline-offset:2px; }

@@ -12,6 +12,10 @@ translated.
 
 ## Unreleased
 
+### Fixed
+#### progress
+- The memory map's little cells are big enough to hit on a phone
+
 ### Improved
 #### settings
 - The voice and conversation model lists work with the arrow keys (Enter or Space picks), with one card in the tab order
