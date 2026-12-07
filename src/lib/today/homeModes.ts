@@ -11,7 +11,7 @@ export type HomeModeId =
   | 'circle' | 'definitions' | 'wordle' | 'hangman' | 'anagram' | 'pairs' | 'taboo' | 'scribble'
   | 'stories' | 'reading' | 'listen' | 'conversation'
   | 'sentence' | 'fullText'
-  | 'vocab' | 'pronunciation' | 'script' | 'alltag' | 'dictionary' | 'falseFriends'
+  | 'vocab' | 'pronunciation' | 'script' | 'alltag' | 'falseFriends'
   | 'grammarFill' | 'grammarDetermine' | 'grammarOrder' | 'grammarForms' | 'grammarTopics'
   | 'shadowing' | 'listeningLab' | 'speakingPrompts';
 
@@ -49,7 +49,6 @@ export const HOME_MODES: readonly HomeMode[] = [
   { id: 'speakingPrompts', href: '/speaking', group: 'vocabulary', channels: ['speak', 'hear'], streak: 'pronunciation' },
   { id: 'script', href: '/script', group: 'vocabulary', channels: ['read', 'words'], streak: null, languages: ['uk'] },
   { id: 'alltag', href: '/alltag', group: 'vocabulary', channels: ['words'], streak: 'alltag' },
-  { id: 'dictionary', href: '/dictionary', group: 'vocabulary', channels: ['words', 'read'], streak: null },
   { id: 'falseFriends', href: '/grammar?mode=falsefriends', group: 'vocabulary', channels: ['words'], streak: 'grammar' },
   { id: 'grammarFill', href: '/grammar?mode=fill', group: 'grammar', channels: ['grammar'], streak: 'grammar' },
   { id: 'grammarDetermine', href: '/grammar?mode=determine', group: 'grammar', channels: ['grammar', 'read'], streak: 'grammar' },

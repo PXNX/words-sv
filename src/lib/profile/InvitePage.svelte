@@ -11,8 +11,6 @@
   import { telegramDevice, type TelegramStatus } from '#lib/settings/telegramClient.js';
   import { checkInviteRewards } from './cosmetics.svelte.js';
   import { INVITE_REWARD_TARGET } from './cosmetics.js';
-  import ProfileIdentity from './ProfileIdentity.svelte';
-  import { publicProfileState } from './publicProfile.svelte.js';
   import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
   import StoryCharacter from '#lib/story/StoryCharacter.svelte';
   import IconShare from '~icons/material-symbols/share-rounded';
@@ -20,7 +18,6 @@
   import IconCheck from '~icons/material-symbols/check-rounded';
   import IconGroupAdd from '~icons/material-symbols/group-add-rounded';
   import IconStar from '~icons/material-symbols/star-rounded';
-  import IconChevronRight from '~icons/material-symbols/chevron-right-rounded';
 
   const locale = $derived({ locale: settings.interfaceLocale });
   const interfaceDirection = $derived(getTextDirection(settings.interfaceLocale));
@@ -65,14 +62,6 @@
     <h1>{m.invite_title({}, locale)}</h1>
     <p>{m.invite_page_lead({}, locale)}</p>
   </header>
-
-  <section class="panel-play invite-card" style="--i:0" aria-labelledby="invite-you">
-    <h2 id="invite-you">{m.invite_preview({}, locale)}</h2>
-    <ProfileIdentity caption={m.invite_preview_caption({}, locale)} />
-    {#if publicProfileState.code}
-      <a class="invite-public" href={`/profile/${publicProfileState.code}`}>{m.invite_public_link({}, locale)}<IconChevronRight aria-hidden="true" class="rtl:rotate-180" /></a>
-    {/if}
-  </section>
 
   <section class="panel-play invite-card" style="--i:1" aria-labelledby="invite-link-heading">
     <h2 id="invite-link-heading">{m.invite_link_label({}, locale)}</h2>
@@ -125,13 +114,10 @@
   @keyframes invite-heart { 0% { opacity:0;translate:0 .3rem;scale:.7; } 35% { opacity:1; } 100% { opacity:0;translate:0 -1rem;scale:1; } }
   @keyframes invite-breathe { 0%,100% { scale:1; } 50% { scale:1.02; } }
   .invite-card { position:relative;display:grid;gap:.6rem;padding:.9rem .95rem 1rem; }
-  .invite-public { display:flex;align-items:center;justify-content:space-between;gap:.4rem;padding-top:.5rem;border-top:1.5px dashed color-mix(in oklch,currentColor 18%,transparent);color:var(--color-accent);font-size:.875rem;font-weight:900;text-decoration:none; }
-  .invite-public :global(svg) { width:1.1rem;height:1.1rem; transition: transform .2s ease; }
-  .invite-public:hover :global(svg) { transform: translateX(3px); }
   .invite-reward { display:flex;align-items:center;justify-content:center;gap:.3rem;margin:.1rem 0 0;color:#34824d;font-size:.9rem;font-weight:900; animation: invite-reward-in .5s var(--ease-spring); }
   .invite-reward :global(svg) { width:1.1rem;height:1.1rem; }
   @keyframes invite-reward-in { 0% { opacity:0;transform:scale(.8); } 60% { transform:scale(1.06); } 100% { opacity:1;transform:scale(1); } }
-  @media (prefers-reduced-motion: reduce) { .invite-reward { animation:none; } .invite-public :global(svg) { transition:none; } }
+  @media (prefers-reduced-motion: reduce) { .invite-reward { animation:none; } }
   .invite-card h2 { margin:0;color:var(--color-accent);font-size:.8125rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase; }
   .invite-link-row { display:flex;flex-wrap:wrap;gap:.4rem; }
   .invite-link-row input { flex:1 1 12rem;min-width:0;padding:.45rem .6rem;border:1.5px solid color-mix(in oklch,currentColor 22%,transparent);border-radius:.6rem;background:color-mix(in oklch,var(--paper) 80%,transparent);color:var(--text);font:inherit;font-size:.84rem;font-weight:700; }

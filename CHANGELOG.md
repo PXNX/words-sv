@@ -13,6 +13,13 @@ translated.
 ## Unreleased
 
 ### Improved
+#### profile
+- Achievements now live on your profile, and the daily streak only on your progress page
+- The profile is no longer published from the app, and the invite page no longer previews how others see you
+#### home
+- The dictionary card left the home page: the bottom navigation opens it
+
+### Improved
 #### reading
 - A right answer settles and a wrong one shakes in reading and in stories, like the other quizzes
 

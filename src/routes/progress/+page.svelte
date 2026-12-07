@@ -11,10 +11,7 @@
   import { readReviewLedger, type ReviewLedger } from '#lib/review/ledger.js';
   import { activityFor, readActivity, type ActivityEvent } from '#lib/progress/activity.js';
   import { buildWeeklyRecap, weekStartTimestamp } from '#lib/progress/weeklyRecap.js';
-  import { buildAchievements, readEarnedAchievements, unlockedCount } from '#lib/progress/achievements.js';
-  import { readScribbleWins } from '#lib/scribble/scribbleWins.js';
   import { cloudSync } from '#lib/sync/cloudSync.svelte.js';
-  import { checkAchievementRewards } from '#lib/profile/cosmetics.svelte.js';
   import { dailyActivity, modeShares } from '#lib/progress/statsView.js';
   import type { ActivityKind } from '#lib/progress/activity.js';
   import SyncHint from '#lib/sync/SyncHint.svelte';
@@ -23,7 +20,6 @@
   import MemoryMap from '#lib/progress/MemoryMap.svelte';
   import ProgressStreak from '#lib/progress/ProgressStreak.svelte';
   import ProgressProfile from '#lib/progress/ProgressProfile.svelte';
-  import ProgressAchievements from '#lib/progress/ProgressAchievements.svelte';
 
   const interfaceDirection = $derived(getTextDirection(settings.interfaceLocale));
 
@@ -47,7 +43,6 @@
     wordsPracticed: m.stats_words_practiced({}, { locale: settings.interfaceLocale }),
     grammarPracticed: m.stats_grammar_practiced({}, { locale: settings.interfaceLocale }),
     repetitions: m.stats_repetitions({}, { locale: settings.interfaceLocale }),
-    masteredWords: m.stats_mastered_words({}, { locale: settings.interfaceLocale }),
     nothingYet: m.stats_nothing_yet({}, { locale: settings.interfaceLocale }),
     topWords: m.stats_top_words({}, { locale: settings.interfaceLocale }),
     trickyWords: m.stats_tricky_words({}, { locale: settings.interfaceLocale }),
@@ -87,15 +82,6 @@
   const ledger = $derived(Object.fromEntries(Object.entries(allLedger).filter(([key]) => key.startsWith(`${settings.lang}:`))) as ReviewLedger);
   let shareNote = $state('');
 
-  const masteredWords = $derived(vocabProgress[settings.lang]?.masteredWords ?? 0);
-  const achievements = $derived(buildAchievements({
-    activity,
-    bestStreak: settings.streak.bestStreak,
-    masteredWords,
-    scribbleWins: readScribbleWins(),
-    earned: readEarnedAchievements()
-  }));
-  const unlocked = $derived(unlockedCount(achievements));
   // The week as bars (minutes per day) and the modes played most this week.
   const week = $derived(dailyActivity(activity));
   const weekMax = $derived(Math.max(1, ...week.map((day) => day.minutes)));
@@ -121,8 +107,6 @@
     alltag: m.mode_alltag({}, { locale: settings.interfaceLocale }),
     tricky_cleared: ''
   });
-  // Finished badges hand out their character items.
-  $effect(() => checkAchievementRewards({ bestStreak: settings.streak.bestStreak, masteredWords }));
   const weekly = $derived(buildWeeklyRecap({
     ledger,
     activity,
@@ -245,7 +229,6 @@
     {#if practicedLanguages[0]!.trickyWords.length}<a class="btn-play btn-play-soft btn-play-sm mt-[.7rem]" href="/repeat">{m.coach_repeat({}, { locale: settings.interfaceLocale })}</a>{/if}
   </section>
 
-  <ProgressAchievements {achievements} {unlocked} />
   </div>
 
   </div>

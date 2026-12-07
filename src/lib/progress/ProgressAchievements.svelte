@@ -3,16 +3,33 @@
   own character wearing the item it brings, with a meter and the numbers behind it.
 -->
 <script lang="ts">
+  import { onMount } from 'svelte';
   import { num } from '#lib/format/num.svelte.js';
   import { m } from '#lib/paraglide/messages.js';
   import { settings } from '#lib/state/settings.svelte.js';
   import StoryCharacter from '#lib/story/StoryCharacter.svelte';
   import { defaultAvatar } from '#lib/profile/avatar.js';
-  import { cosmetics } from '#lib/profile/cosmetics.svelte.js';
-  import type { Achievement, AchievementId } from '#lib/progress/achievements.js';
+  import { checkAchievementRewards, cosmetics } from '#lib/profile/cosmetics.svelte.js';
+  import { buildAchievements, readEarnedAchievements, unlockedCount, type AchievementId } from '#lib/progress/achievements.js';
+  import { readActivity, type ActivityEvent } from '#lib/progress/activity.js';
+  import { readScribbleWins } from '#lib/scribble/scribbleWins.js';
+  import { readVocabularyProgressByLanguage } from '#lib/vocab/spacedRepetition.js';
   import IconCheck from '~icons/material-symbols/check-circle-rounded';
 
-  let { achievements, unlocked }: { achievements: Achievement[]; unlocked: number } = $props();
+  // The panel reads its own data, so it can stand on any page (it lives on the profile).
+  let activity = $state<ActivityEvent[]>([]);
+  onMount(() => { activity = readActivity(); });
+  const masteredWords = $derived(readVocabularyProgressByLanguage([settings.lang])[settings.lang]?.masteredWords ?? 0);
+  const achievements = $derived(buildAchievements({
+    activity,
+    bestStreak: settings.streak.bestStreak,
+    masteredWords,
+    scribbleWins: readScribbleWins(),
+    earned: readEarnedAchievements()
+  }));
+  const unlocked = $derived(unlockedCount(achievements));
+  // Finished badges hand out their character items.
+  $effect(() => checkAchievementRewards({ bestStreak: settings.streak.bestStreak, masteredWords }));
 
   const locale = $derived({ locale: settings.interfaceLocale });
   const labels = $derived({

@@ -39,7 +39,6 @@ import { haptic } from '#lib/feedback/haptics.js';
   import { readMissedWords } from '#lib/story/missedWords.js';
   import { dueReviewEntries } from '#lib/review/ledger.js';
   import IconChevronRight from '~icons/material-symbols/chevron-right-rounded';
-  import IconDictionary from '~icons/material-symbols/menu-book-rounded';
   import IconTranslate from '~icons/material-symbols/translate-rounded';
   import IconCrossword from '~icons/material-symbols/crossword-rounded';
   import IconSpellcheck from '~icons/material-symbols/spellcheck-rounded';
@@ -239,7 +238,6 @@ import { haptic } from '#lib/feedback/haptics.js';
     speakingPrompts: { icon: IconMic, title: labels.speakingPrompts, text: labels.homeSpeakingPrompts },
     script: { icon: IconTranslate, title: labels.modeScript, text: labels.homeScript },
     alltag: { icon: IconEmoji, title: labels.alltag, text: labels.homeAlltag },
-    dictionary: { icon: IconDictionary, title: m.dictionary_title({}, { locale: settings.interfaceLocale }), text: m.home_dictionary({}, { locale: settings.interfaceLocale }) },
     falseFriends: { icon: IconSwapHoriz, title: labels.grammarFalseFriends, text: labels.homeFalseFriends },
     grammarFill: { icon: IconEditNote, title: labels.grammarFill, text: labels.homeGrammar },
     grammarDetermine: { icon: IconFactCheck, title: labels.grammarDetermine, text: labels.homeDetermine },
