@@ -12,46 +12,6 @@ translated.
 
 ## Unreleased
 
-### Fixed
-#### progress
-- The memory map's little cells are big enough to hit on a phone
-
-### Improved
-#### settings
-- The voice and conversation model lists work with the arrow keys (Enter or Space picks), with one card in the tab order
-
-### Improved
-#### scribble
-- In a group round the time choices work like a radio group with the arrow keys, and 1–n picks a word on a desktop
-
-### Improved
-#### scribble
-- The colour and pen size rows of the drawing pad work with the arrow keys, one item in the tab order
-
-### Improved
-#### mock
-- The level buttons behave like a real radio group: arrow keys move between them, one is in the tab order
-
-### Improved
-#### home
-- The channel chips behave like a real radio group: arrow keys move between them, and only the chosen one is in the tab order
-
-### New
-#### settings
-- "Show the tutorials again" reopens the guided first round of every game on your next visit
-
-### Fixed
-#### settings
-- The sections rise in their real order again (the backup card no longer waits longer than the ones after it)
-
-### Improved
-#### insights
-- A flagged word opens in the dictionary, and the flags cascade in
-
-### Improved
-#### conversation
-- Keyboard on a desktop: Enter starts the conversation, Escape stops the partner's voice or the microphone
-
 ## 2026-12-07
 
 A profile page, timed mock exams and audio-to-audio conversations
@@ -71,6 +31,7 @@ A profile page, timed mock exams and audio-to-audio conversations
 #### settings
 - The legal links (imprint, privacy, terms, credits) moved into Settings → About
 - Backup and restore: your settings, streak, progress and reviews as one file you can keep and load back
+- "Show the tutorials again" reopens the guided first round of every game on your next visit
 
 #### store
 - A shop page gathers Pro, the streak shield, the Pro gift and the way to your character items
@@ -103,6 +64,7 @@ A profile page, timed mock exams and audio-to-audio conversations
 #### settings
 - The section with sharing and about links is called "Share and more", since the friends block lives on the profile page
 - The sections rise in one after another
+- The voice and conversation model lists work with the arrow keys (Enter or Space picks), with one card in the tab order
 
 #### speaking
 - Shortcuts for the speaking prompts on a desktop: L hears the prompt, M starts or stops the mic, N moves on
@@ -117,6 +79,7 @@ A profile page, timed mock exams and audio-to-audio conversations
 #### conversation
 - The voice model is prepared when the partner first speaks, not when the page opens
 - Pick who you talk to from the cast instead of only drawing a random partner
+- Keyboard on a desktop: Enter starts the conversation, Escape stops the partner's voice or the microphone
 
 #### profile
 - A newly reached language level is celebrated with a short confetti and a badge
@@ -139,6 +102,7 @@ A profile page, timed mock exams and audio-to-audio conversations
 - Take the mock exam from the keyboard on a desktop: Enter starts a section, 1–5 answer
 - The mock exam intro shows your recent attempts and whether you are improving
 - The result bars grow in one after another and the score badge pops in, with a reduced-motion fallback
+- The level buttons behave like a real radio group: arrow keys move between them, one is in the tab order
 
 #### store
 - Pro shows how many days are left, not just the end date
@@ -174,6 +138,7 @@ A profile page, timed mock exams and audio-to-audio conversations
 
 #### home
 - Lilith still purrs when you tap or hold her, even with reduced motion – only the automatic motion stops
+- The channel chips behave like a real radio group: arrow keys move between them, and only the chosen one is in the tab order
 
 #### repeat
 - The due words show their article and gender colour, like everywhere else
@@ -186,13 +151,23 @@ A profile page, timed mock exams and audio-to-audio conversations
 
 #### insights
 - On a desktop the panels sit in two columns instead of one long strip
+- A flagged word opens in the dictionary, and the flags cascade in
 
 #### scribble
 - Guess from the keyboard on a desktop: 1–4 pick an answer
 - The round length and speed choices work like a real radio group: arrow keys change them
+- In a group round the time choices work like a radio group with the arrow keys, and 1–n picks a word on a desktop
+- The colour and pen size rows of the drawing pad work with the arrow keys, one item in the tab order
 
 #### sentence
 - Submit a text with Ctrl/⌘ + Enter from the writing field, with a hint next to the word count
+
+### Fixed
+#### progress
+- The memory map's little cells are big enough to hit on a phone
+
+#### settings
+- The sections rise in their real order again (the backup card no longer waits longer than the ones after it)
 
 ## 2026-12-06
 
