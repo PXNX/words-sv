@@ -7,7 +7,7 @@
   import { wordMetadata } from '#lib/data/vocabulary.js';
   import { isSentenceLanguage, orderExercisePool } from '#lib/grammar/sentenceBuilder.js';
   import { logAnswer } from '#lib/progress/eventLog.js';
-  import { ACCENT_PROFILES, NOISE_ENVS, accentsForLang, envById, pickVoice, startNoise, type AccentProfile, type NoiseKind } from './listeningLab';
+  import { NOISE_ENVS, accentsForLang, envById, pickVoice, startNoise, type AccentProfile, type NoiseKind } from './listeningLab';
   import IconVolume from '~icons/material-symbols/volume-up-rounded';
   import IconSkipNext from '~icons/material-symbols/skip-next-rounded';
   import IconCheck from '~icons/material-symbols/check-rounded';

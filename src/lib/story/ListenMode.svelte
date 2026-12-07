@@ -66,7 +66,6 @@
   let total = $state(0);
   let error = $state('');
   let storyStarts = $state<SavedStoryStart[]>([]);
-  let storyCount = $state(0);
   let audioUrl = $state('');
   let currentId = $state('');
   let history = $state<SavedAudio[]>([]);
@@ -144,7 +143,7 @@
       ?? visibleHistory[0];
   }
 
-  function playSfx(sfx: any) {
+  function playSfx(sfx: SoundEffect | null | undefined) {
     if (!soundEnabled || !sfx) return;
     try { playSoundEffect(true, sfx); } catch {}
   }
@@ -382,7 +381,6 @@
     liveSession = session;
     sounds = session.sounds;
     storyStarts = [{ at: 0, title: session.story.title[settings.lang] }];
-    storyCount = 1;
     duration = session.duration;
     position = saved.position;
     lastSoundAt = position - 0.05;
@@ -390,18 +388,18 @@
     phase = 'ready';
     return true;
   }
-  function beatSounds(beat: any): { start: any; slot: any } {
+  function beatSounds(beat: StoryBeat): { start: SoundEffect | null; slot: SoundEffect | null } {
     if (beat.kind === 'narration' && beat.announcement) return { start: beat.sfx ?? 'gong', slot: beat.sfx ?? null };
     if (beat.kind === 'narration') return { start: beat.sfx ?? null, slot: beat.sfx ?? null };
     if (beat.kind !== 'line') return { start: null, slot: null };
-    const petSounds: any = { lilith: { slot: 'meow', start: 'purr' }, bello: { slot: 'bark', start: 'bark' }, bird: { slot: 'tweet', start: 'tweet' }, cow: { slot: 'moo', start: 'moo' }, horse: { slot: 'neigh', start: 'neigh' }, giraffe: { slot: 'hum', start: 'hum' }, elephant: { slot: 'trumpet', start: 'trumpet' }, snake: { slot: 'hiss', start: 'hiss' } };
+    const petSounds: Partial<Record<CharacterId, { slot: SoundEffect; start: SoundEffect }>> = { lilith: { slot: 'meow', start: 'purr' }, bello: { slot: 'bark', start: 'bark' }, bird: { slot: 'tweet', start: 'tweet' }, cow: { slot: 'moo', start: 'moo' }, horse: { slot: 'neigh', start: 'neigh' }, giraffe: { slot: 'hum', start: 'hum' }, elephant: { slot: 'trumpet', start: 'trumpet' }, snake: { slot: 'hiss', start: 'hiss' } };
     const pet = petSounds[beat.speaker];
     return { start: beat.sfx ?? pet?.start ?? null, slot: beat.sfx ?? pet?.slot ?? null };
   }
-  function beatSound(beat: any): SoundEffect | null {
+  function beatSound(beat: StoryBeat): SoundEffect | null {
     if (beat.kind !== 'narration' && beat.kind !== 'line') return null;
     const sounds = beatSounds(beat);
-    if (splitSounds(beat.text[settings.lang], settings.lang).some((part: any) => part.kind === 'sound')) return sounds.slot ?? sounds.start;
+    if (splitSounds(beat.text[settings.lang], settings.lang).some((part) => part.kind === 'sound')) return sounds.slot ?? sounds.start;
     return sounds.start ?? sounds.slot;
   }
   function beatGap(text: string) {
@@ -510,7 +508,6 @@
     position = 0;
     duration = 0;
     storyStarts = [];
-    storyCount = 0;
     eta = null;
     pendingSeek = null;
     if (current) {
@@ -583,8 +580,8 @@
       level: raw.level,
       duration: buffer.duration,
       position: 0,
-      storyCount: 1,
       stories: savedStarts,
+      storyCount: savedStarts.length,
       scene: story.scene,
       weather: story.weather,
       sounds: timedSounds
@@ -622,7 +619,6 @@
       liveSession = session;
       sounds = session.sounds;
       storyStarts = [{ at: 0, title: session.story.title[settings.lang] }];
-      storyCount = 1;
       duration = session.duration;
       position = 0;
       lastSoundAt = -1;
@@ -670,7 +666,6 @@
       if (token !== generation) return;
       currentId = saved.id;
       storyStarts = saved.stories;
-      storyCount = 1;
       sounds = saved.sounds ?? [];
       lastSoundAt = 0;
       audioUrl = URL.createObjectURL(blob);
@@ -835,7 +830,6 @@
     const startAt = session.position >= session.duration - 1 ? 0 : session.position;
     currentId = session.id;
     storyStarts = session.stories;
-    storyCount = session.storyCount;
     sounds = session.sounds ?? [];
     lastSoundAt = startAt;
     duration = session.duration;
