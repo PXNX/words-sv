@@ -174,3 +174,12 @@ describe('full changelog link', () => {
     expect(fullChangelogLink('PXNX/words-sv', '1.2.0', '1.3.0')).toBe('**Full Changelog**: https://github.com/PXNX/words-sv/compare/v1.2.0...v1.3.0');
   });
 });
+
+describe('changelog curation', () => {
+  it('keeps internal commits out when the unreleased section was written', () => {
+    const { changelog } = cutChangelog('# C\n\n## Unreleased\n\n### New\n- A visible feature\n\n## 2026-11-10\n\nBase.\n', appVersion('1.1.0'), '2026-11-11', 'Next.', ['fix(seo): internal route metadata', 'feat(home): visible thing']);
+    expect(changelog).toContain('- A visible feature');
+    expect(changelog).not.toContain('Internal route metadata');
+    expect(changelog).not.toContain('Visible thing');
+  });
+});
