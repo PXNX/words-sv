@@ -13,6 +13,10 @@ translated.
 ## Unreleased
 
 ### Improved
+#### circle
+- Walk the board with the arrow keys in definitions mode and open a cell with Enter
+
+### Improved
 #### pairs
 - Walk the card board with the arrow keys on a desktop, following the reading direction
 

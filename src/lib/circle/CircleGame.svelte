@@ -13,6 +13,7 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
     buildRound, cellKey, gridFromPlacements, isPlacement, placementCells, randomSeed, roundFromStoredGame, selectedPool,
     type Placement, type Round, type StoredGame
   } from './engine';
+  import { isGridKey, nextGridCell } from './gridNav';
   import WordleKeyboard from '#lib/wordle/WordleKeyboard.svelte';
   import { keyboardLayoutFor } from '#lib/wordle/keyboardLayouts.js';
   import StoryCharacter from '#lib/story/StoryCharacter.svelte';
@@ -293,6 +294,22 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
     idleHintReady = false;
     scheduleIdleHint(true);
   }
+
+  // A keyboard walks the board like a crossword: arrows go to the next cell in that direction,
+  // Enter or Space opens its definition in definitions mode (the cells are only focusable there).
+  function onCellKeydown(event: KeyboardEvent, row: number, col: number) {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      revealCellDefinition(row, col);
+      return;
+    }
+    if (!isGridKey(event.key)) return;
+    const next = nextGridCell({ row, col }, event.key, (r, c) => Boolean(inRange(r, c)), { minRow: grid.minRow, maxRow: grid.maxRow, minCol: grid.minCol, maxCol: grid.maxCol });
+    if (!next) return;
+    event.preventDefault();
+    const board = (event.currentTarget as HTMLElement).closest('[data-circle-grid]');
+    board?.querySelector<HTMLElement>(`[data-row="${next.row}"][data-col="${next.col}"]`)?.focus();
+  }
   function newRound(resetCount = false) {
     if (resetCount) roundNumber = 0;
     const nextRound = buildRound(withDefinitionsOnly(selectedPool(wordPools[settings.lang], settings.vocabularyLevel, settings.includeLowerVocabulary)), randomSeed(), recentBaseWords, settings.allowBackwardWords, hintableBaseWords, showDefinitions ? 3 : 0);
@@ -561,7 +578,7 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
   aria-label={labels.grid}
 >
   <div class="relative z-[1] min-w-0 min-h-0 overflow-auto grid place-items-center p-[clamp(.65rem,3vw,1.25rem)] rounded-[22px_14px_20px_15px/15px_20px_14px_22px] [overscroll-behavior:contain] [touch-action:pan-x_pan-y] border-2 border-[rgba(23,42,69,.16)] bg-[linear-gradient(90deg,rgba(255,253,247,.3),rgba(255,253,247,.08)_18%,rgba(255,253,247,.08)_82%,rgba(255,253,247,.3))] shadow-[inset_0_0_0_6px_rgba(255,253,247,.15)] outline-0 [scrollbar-color:rgba(23,42,69,.4)_transparent]">
-    <div class="relative grid w-max min-w-[calc(var(--cell-size)*3)] [--cell-size:clamp(1.85rem,8.2vw,2.4rem)]" style={`grid-template-columns: repeat(${grid.maxCol - grid.minCol + 1}, var(--cell-size));`}>
+    <div data-circle-grid class="relative grid w-max min-w-[calc(var(--cell-size)*3)] [--cell-size:clamp(1.85rem,8.2vw,2.4rem)]" style={`grid-template-columns: repeat(${grid.maxCol - grid.minCol + 1}, var(--cell-size));`}>
       {#each Array(grid.maxRow - grid.minRow + 1) as _, rowIndex}
         {#each Array(grid.maxCol - grid.minCol + 1) as _, colIndex}
           {@const row = grid.minRow + rowIndex}{@const col = grid.minCol + colIndex}{@const cell = inRange(row, col)}
@@ -596,7 +613,8 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
             role={showDefinitions ? 'button' : undefined}
             tabindex={showDefinitions ? 0 : undefined}
             onclick={showDefinitions ? () => revealCellDefinition(row, col) : undefined}
-            onkeydown={showDefinitions ? (event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); revealCellDefinition(row, col); } } : undefined}
+            data-row={row} data-col={col}
+            onkeydown={showDefinitions ? (event) => onCellKeydown(event, row, col) : undefined}
             aria-label={solved ? cell.letter : showDefinitions ? labels.showDefinition : labels.emptyCell}
           >{solved ? cell.letter : typing ? typingLetter : ''}</div>{:else}<div class="aspect-square"></div>{/if}
         {/each}
