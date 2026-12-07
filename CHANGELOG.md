@@ -12,6 +12,10 @@ translated.
 
 ## Unreleased
 
+### Fixed
+#### settings
+- The sections rise in their real order again (the backup card no longer waits longer than the ones after it)
+
 ### Improved
 #### insights
 - A flagged word opens in the dictionary, and the flags cascade in

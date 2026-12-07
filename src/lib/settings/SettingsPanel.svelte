@@ -357,12 +357,12 @@
         <SettingRow label={labels.telegramReminders} hint={telegramWaiting ? labels.telegramRemindersWaiting : labels.telegramRemindersHint} labelFor="setting-telegram">{#snippet icon()}<IconTelegram />{/snippet}<input id="setting-telegram" type="checkbox" class="toggle toggle-sm toggle-primary" checked={telegram?.reminders ?? false} disabled={telegramBusy || !telegram} onchange={(event) => toggleTelegram(event.currentTarget as HTMLInputElement)} /></SettingRow>
     </SettingsSection>
 
-    <SettingsSection id="backup" index={5} accent="#4b78c2" title={sectionTitles.backup}>
+    <SettingsSection id="backup" index={3} accent="#4b78c2" title={sectionTitles.backup}>
       {#snippet icon()}<IconBackup />{/snippet}
       <BackupSettings />
     </SettingsSection>
 
-    <SettingsSection id="voices" index={3} accent="#e6a527" title={sectionTitles.voices} summary={summaries.voices}>
+    <SettingsSection id="voices" index={4} accent="#e6a527" title={sectionTitles.voices} summary={summaries.voices}>
       {#snippet icon()}<IconVoices />{/snippet}
       <WebGpuStatus />
       <h3 class="settings-sub">{sectionTitles.models}</h3>
@@ -381,7 +381,7 @@
       </ModelManager>
     </SettingsSection>
 
-    <SettingsSection id="more" index={4} accent="#e86a9a" title={sectionTitles.more} summary={summaries.more}>
+    <SettingsSection id="more" index={5} accent="#e86a9a" title={sectionTitles.more} summary={summaries.more}>
       {#snippet icon()}<IconShare />{/snippet}
       <a class="settings-nav" href="/profile"><IconGroup aria-hidden="true" /><span>{m.profile_title({}, { locale: settings.interfaceLocale })}<small>{m.invite_title({}, { locale: settings.interfaceLocale })}</small></span><IconChevronRight aria-hidden="true" class="rtl:rotate-180" /></a>
       <a class="settings-nav" href="/store"><IconStore aria-hidden="true" /><span>{m.store_page_title({}, { locale: settings.interfaceLocale })}<small>{m.store_page_lead({}, { locale: settings.interfaceLocale })}</small></span><IconChevronRight aria-hidden="true" class="rtl:rotate-180" /></a>
