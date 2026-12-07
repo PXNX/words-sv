@@ -87,9 +87,8 @@ its feature's main component.
 
 ## Changelog and versions
 
-- `CHANGELOG.md` is kept by **UTC day**, not by SemVer: one `## YYYY-MM-DD` heading per day,
-  newest first, with the versions that shipped that day listed as a `Versions: …` line at the end
-  of the day. Add entries under `## Unreleased` while working.
+- `CHANGELOG.md` is kept by **UTC day**: one `## YYYY-MM-DD` heading per day, newest first. Add
+  entries under `## Unreleased` while working.
 - **Every user-facing change gets an entry**, in the same piece of work that makes it: a new
   feature, a visible UI/UX change, or a fix the learner can notice. Write it from the learner's
   point of view ("Fold the version history by day", not "refactor parseChangelog").
@@ -97,9 +96,9 @@ its feature's main component.
   internal or sensitive - backend/API/database/deployment specifics, server or host names,
   endpoints, credentials, security details. The changelog is bundled into the app (`releases.ts`)
   and shown to learners, so it must read like a product announcement, not an engineering log.
-- SemVer is only for git tags and `package.json` (`vMAJOR.MINOR.PATCH`). `bun scripts/release.ts
-  "One-line summary"` bumps the version, moves the unreleased entries into today's day section,
-  commits, tags, pushes and creates the GitHub release.
+- There are **no version numbers and no SemVer tags**: a change is identified by the UTC day it
+  shipped. `bun scripts/release.ts "One-line summary"` moves the unreleased entries into today's
+  day section, commits and pushes. Settings shows the build day, not a version.
 
 ## Committing
 

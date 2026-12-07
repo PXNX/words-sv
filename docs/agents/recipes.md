@@ -33,16 +33,16 @@ logAnswer(language, kind, `MODE:${itemId}`, correct, { level });
 `kind` is the activity kind (`vocab`, `grammar`, `reading`, `listen`, `speak`, `mock`, …) used by
 the progress page and the event log.
 
-## Ship a version
+## Ship the changelog
 
 ```bash
-bun scripts/release.ts "One-line summary"     # bumps package.json, cuts entries into today's day
+bun scripts/release.ts "One-line summary"     # cuts Unreleased into today's day, commits, pushes
 ```
 
-The script bumps the SemVer version, moves the `## Unreleased` changelog entries into the current
-UTC day section (the changelog is kept by day, see `agents.md`), commits, tags `vX.Y.Z`, pushes
-and creates the GitHub release. Only user-facing entries belong there: no docs, chores, refactors,
-backend internals or security details.
+There are no version numbers or SemVer tags: the script moves the `## Unreleased` entries into the
+current UTC day section (merging when the day already exists), commits and pushes. Only
+user-facing entries belong there: no docs, chores, refactors, backend internals or security
+details. Settings shows the build day.
 
 ## Add a changelog entry
 

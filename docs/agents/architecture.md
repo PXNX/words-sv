@@ -59,4 +59,4 @@ A separate Rust process (tokio + reqwest + teloxide) that long-polls Telegram, f
 | A page's metadata | `src/lib/seo.ts` and the route list in `vercel.json` |
 | Streak, sync, Telegram, games on the server | `server/` (+ `database-schema.sql`) |
 | The bot | `bot/` |
-| A release | `CHANGELOG.md`, `package.json`, `bun scripts/release.ts` |
+| A release | `CHANGELOG.md` (by UTC day), `bun scripts/release.ts` |

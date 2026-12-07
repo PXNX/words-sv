@@ -665,7 +665,7 @@
   "format_digits_native": "Eigene",
   "changelog_title": "Was ist neu",
   "changelog_settings": "Versionsverlauf",
-  "changelog_version": "Version {version}",
+  "changelog_version": "Stand {date}",
   "changelog_unseen": "Neu",
   "readiness_title": "Lernstand",
   "readiness_hint": "Geschätzt aus deinen Antworten der letzten 30 Tage. Die Spanne wird enger, je mehr du übst.",

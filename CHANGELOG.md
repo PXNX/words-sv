@@ -33,8 +33,6 @@ A profile page, timed mock exams and audio-to-audio conversations
 #### rtl
 - Right-to-left fixes for alignment and spacing in grammar topics, the listening lab and shadowing
 
-Versions: 2.28.0.
-
 ## 2026-12-06
 
 Polish for home and streak.
@@ -123,8 +121,6 @@ Polish for home and streak.
 #### home
 - Fixed conflicting hover and pulse animations on the home page and the streak strip
 
-Versions: 2.20.0, 2.21.0, 2.22.0, 2.23.0, 2.24.0, 2.25.0, 2.26.0, 2.27.0.
-
 ## 2026-12-05
 
 Quick practice card for tricky words on the home screen.
@@ -169,8 +165,6 @@ Quick practice card for tricky words on the home screen.
 #### home
 - Show due-review nudge reliably and include grammar due count
 
-Versions: 2.10.0, 2.11.0, 2.12.0, 2.13.0, 2.13.1, 2.14.0, 2.15.0, 2.16.0, 2.17.0, 2.18.0, 2.19.0.
-
 ## 2026-12-04
 
 Speaking prompts, deeper grammar topics, and adjustable listening noise
@@ -191,8 +185,6 @@ Speaking prompts, deeper grammar topics, and adjustable listening noise
 #### oral
 - Add speaking prompts mode with keyword feedback
 
-Versions: 2.7.0, 2.8.0, 2.9.0.
-
 ## 2026-12-03
 
 A new Anagram game and more joyful win celebrations.
@@ -206,8 +198,6 @@ A new Anagram game and more joyful win celebrations.
 - Bounce the winning row and burst confetti when a word is solved
 #### games
 - Burst confetti on Hangman, Circle and Taboo wins
-
-Versions: 2.6.0.
 
 ## 2026-11-23
 
@@ -228,8 +218,6 @@ A steadier Scribble lobby, more forgiving word order, a Telegram login you can t
 #### grammar
 - Accept more correct word orders, such as a dass/weil/because clause in front and the natural alternatives of hand-checked sentences; when an answer is rejected, show a correct sentence and a Continue button that always advances
 
-Versions: 2.5.0.
-
 ## 2026-11-16
 
 More English B1 vocabulary, game feedback in the learner's language, and themed error pages.
@@ -243,8 +231,6 @@ More English B1 vocabulary, game feedback in the learner's language, and themed 
 - Give error pages their own themed card: 404, 500 and other statuses get their own localized title and text, Lilith's reaction, and a way home or to retry
 #### scribble
 - Let either player leave a live Scribble game: the leaver drops out of the standings, their turn passes at once and an unfinished drawing is closed, so the other side never waits on an absent player; the last player leaving resets the table
-
-Versions: 2.4.0.
 
 ## 2026-11-15
 
@@ -281,8 +267,6 @@ Group games from the bot, a group page for Scribble, and fixes across the app.
 #### sync
 - Carry a live streak into a device that has not played today, count each answer once and keep streaks played offline
 
-Versions: 2.3.0.
-
 ## 2026-11-14
 
 Learn the Ukrainian script, navigate faster, and get more from OpenRouter.
@@ -310,8 +294,6 @@ Learn the Ukrainian script, navigate faster, and get more from OpenRouter.
 - Stop treating a dropped letter as a plainly typed umlaut
 #### offline
 - Stop reading a downloaded model loading into memory as downloading
-
-Versions: 2.2.0.
 
 ## 2026-11-13
 
@@ -348,8 +330,6 @@ Scribble drawing and Telegram groups, English definitions, and a wider layout.
 #### settings
 - Keep Sign in with Telegram clickable when the status check fails
 
-Versions: 2.1.0.
-
 ## 2026-11-12
 
 Loads about half as much up front, shows insights from the learner's own activity, and leads the home screen with the streak.
@@ -376,8 +356,6 @@ Loads about half as much up front, shows insights from the learner's own activit
 - Keep words' own reading direction inside right-to-left interfaces, and let the German dock label fit
 - Derive the flag button's state instead of copying it in an effect
 - Make text readable in the dark theme on the dictionary, changelog, progress and writing pages
-
-Versions: 2.0.0.
 
 ## 2026-11-11
 
@@ -413,8 +391,6 @@ Taboo, letter tiles and a home screen that asks words by ear, eye and hand.
 - Turn the extra word lists into real stories in every level and reply to whoever spoke last
 - Restore the Persian, Arabic and story loader texts that were saved as question marks
 - Build grammar sentences that fit their noun (people, things, everything else) and follow the interface language in the headings and task lines
-
-Versions: 1.7.0, 1.8.0.
 
 ## 2026-11-10
 
@@ -500,5 +476,3 @@ A store for Telegram Stars with WordCircle Pro, and speech models on the device.
 - Keep the game toolbar clear of Telegram's header
 - Remove VoxCPM, which never loaded in a stock browser runtime; its setting falls back to Piper and its 1.6 GB cache is freed
 - Serve Web Push from one serverless function so a deployment stays within the plan's function limit
-
-Versions: 1.0.0, 1.1.0, 1.2.0, 1.3.0, 1.4.0, 1.5.0, 1.6.0.

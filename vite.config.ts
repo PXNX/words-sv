@@ -5,15 +5,15 @@ import { sveltekit } from '@sveltejs/kit/vite';
 import tailwindcss from '@tailwindcss/vite';
 import Icons from 'unplugin-icons/vite';
 import { defineConfig } from 'vite';
-import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { levelSlicePlugin } from './scripts/level-slice.ts';
 
-const { version } = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')) as { version: string };
+// No version numbers: the app is identified by the UTC day of its changelog, so the build stamps
+// the day it was made and Settings shows that.
+const buildDay = new Date().toISOString().slice(0, 10);
 
 export default defineConfig({
-  // Shown in Settings; scripts/release.ts bumps it in package.json.
-  define: { __APP_VERSION__: JSON.stringify(version) },
+  define: { __APP_VERSION__: JSON.stringify(buildDay) },
   plugins: [
     // `<file>?level=a1` loads a corpus file with only that level's entries (src/lib/story/storyCorpus.ts).
     levelSlicePlugin(['src/lib/story/stories.ts', 'src/lib/story/germanStories.ts', 'src/lib/story/readingTexts.ts']),

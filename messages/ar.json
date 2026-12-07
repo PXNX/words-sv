@@ -596,7 +596,7 @@
   "format_digits_native": "عربية",
   "changelog_title": "ما الجديد",
   "changelog_settings": "سجل الإصدارات",
-  "changelog_version": "الإصدار {version}",
+  "changelog_version": "حتى {date}",
   "changelog_unseen": "جديد",
   "readiness_title": "تقدّم التعلّم",
   "readiness_hint": "تقدير مبني على إجاباتك في آخر 30 يومًا. يضيق النطاق كلما تدرّبت أكثر.",

@@ -596,7 +596,7 @@
   "format_digits_native": "فارسی",
   "changelog_title": "چه چیزهایی تازه است",
   "changelog_settings": "تاریخچهٔ نسخه‌ها",
-  "changelog_version": "نسخهٔ {version}",
+  "changelog_version": "تا {date}",
   "changelog_unseen": "تازه",
   "readiness_title": "پیشرفت یادگیری",
   "readiness_hint": "بر پایهٔ پاسخ‌هایت در ۳۰ روز گذشته تخمین زده می‌شود. هر چه بیشتر تمرین کنی، این بازه باریک‌تر می‌شود.",

@@ -44,7 +44,7 @@
 </script>
 
 <BottomSheet bind:open={changelogSheet.open} title={m.changelog_title({}, locale)}>
-  <p class="changelog-version">{m.changelog_version({ version: __APP_VERSION__ }, locale)}</p>
+  <p class="changelog-version">{m.changelog_version({ date: __APP_VERSION__ }, locale)}</p>
   {#each releases as release, index (release.date)}
     <details class="panel-play changelog-release" open={index < 2 || unseen.has(release.date)}>
       <!-- Folded, the entry still says what it was: the day on top, the summary under it. -->

@@ -665,7 +665,7 @@
   "format_digits_native": "Native",
   "changelog_title": "What's new",
   "changelog_settings": "Version history",
-  "changelog_version": "Version {version}",
+  "changelog_version": "As of {date}",
   "changelog_unseen": "New",
   "readiness_title": "Learning progress",
   "readiness_hint": "Estimated from your answers in the last 30 days. The range narrows the more you practise.",

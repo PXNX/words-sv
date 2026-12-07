@@ -198,7 +198,7 @@
       learning: `${optionLabel(languageOptions, settings.lang)} · ${settings.vocabularyLevel.toUpperCase()}`,
       app: `${settings.theme === 'dark' ? labels.dark : labels.light} · ${labels.notifications}: ${notificationsEnabled ? on : off}`,
       voices: webgpu.result ? (webgpu.result.status === 'ok' ? m.webgpu_short_ok({}, locale) : m.webgpu_short_failed({}, locale)) : m.webgpu_not_run({}, locale),
-      more: m.changelog_version({ version: __APP_VERSION__ }, locale)
+      more: m.changelog_version({ date: __APP_VERSION__ }, locale)
     };
   });
 
@@ -379,7 +379,7 @@
       <h3 class="settings-sub">{sectionTitles.about}</h3>
       <button type="button" class="settings-nav" onclick={openChangelog}>
         <IconUpdate aria-hidden="true" />
-        <span>{m.changelog_settings({}, { locale: settings.interfaceLocale })}{#if hasUnseenRelease}<i class="settings-dot" aria-label={m.changelog_unseen({}, { locale: settings.interfaceLocale })}></i>{/if}<small dir="ltr">{m.changelog_version({ version: __APP_VERSION__ }, { locale: settings.interfaceLocale })}</small></span>
+        <span>{m.changelog_settings({}, { locale: settings.interfaceLocale })}{#if hasUnseenRelease}<i class="settings-dot" aria-label={m.changelog_unseen({}, { locale: settings.interfaceLocale })}></i>{/if}<small dir="ltr">{m.changelog_version({ date: __APP_VERSION__ }, { locale: settings.interfaceLocale })}</small></span>
         <IconChevronRight aria-hidden="true" class="rtl:rotate-180" />
       </button>
       <a class="settings-nav" href="https://github.com/PXNX/words-sv" target="_blank" rel="noreferrer"><IconGithub aria-hidden="true" /><span>GitHub · PXNX/words-sv</span><IconChevronRight aria-hidden="true" class="rtl:rotate-180" /></a>

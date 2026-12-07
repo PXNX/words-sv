@@ -1,34 +1,7 @@
-import { describe, expect, expectTypeOf, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { appVersion, compareVersions, isAppVersion, bumpVersion, latestVersion, parseVersion, type AppVersion } from '../src/lib/app/version';
 import { ChangelogError, commitEntries, entriesMarkdown, groupByScope, parseChangelog, releaseAnchor, unseenReleases } from '../src/lib/app/changelog';
-import { cutChangelog, fullChangelogLink } from '../scripts/release';
-
-describe('versions', () => {
-  it('parses versions and release candidates', () => {
-    expect(parseVersion('1.0.0')).toEqual({ major: 1, minor: 0, patch: 0, rc: null });
-    expect(parseVersion('v1.2.0-rc.1')).toEqual({ major: 1, minor: 2, patch: 0, rc: 1 });
-    expect(parseVersion('1.02.0')).toBeNull();
-    expect(isAppVersion('1.1.0')).toBe(true);
-    expect(isAppVersion('v1.1.0')).toBe(false);
-    expectTypeOf(appVersion('v1.1.0')).toEqualTypeOf<AppVersion>();
-    expect(appVersion('v1.1.0')).toBe('1.1.0');
-  });
-
-  it('orders versions numerically, candidates before their release', () => {
-    const sorted = ['1.10.0', '1.0.0', '1.2.0', '2.0.0', '1.2.0-rc.1'].sort(compareVersions);
-    expect(sorted).toEqual(['1.0.0', '1.2.0-rc.1', '1.2.0', '1.10.0', '2.0.0']);
-  });
-
-  it('bumps semantic versions from the latest final tag', () => {
-    expect(latestVersion([])).toBe('1.0.0');
-    expect(latestVersion(['v1.0.0', 'v1.2.0', 'v1.10.1', 'v1.11.0-rc.1', 'nightly'])).toBe('1.10.1');
-    expect(bumpVersion('1.10.1', 'minor')).toBe('1.11.0');
-    expect(bumpVersion('1.10.1', 'patch')).toBe('1.10.2');
-    expect(bumpVersion('1.10.1', 'major')).toBe('2.0.0');
-    expect(bumpVersion('1.2.0-rc.2', 'patch')).toBe('1.2.1');
-  });
-});
+import { cutChangelog } from '../scripts/release';
 
 const SAMPLE = `# Changelog
 
@@ -82,25 +55,23 @@ describe('changelog', () => {
     expect(new Set(releases.map((release) => release.date)).size).toBe(releases.length);
   });
 
-  it('ships the unreleased entries into the day of the release', () => {
-    const { changelog, notes } = cutChangelog(SAMPLE, appVersion('1.2.0'), '2026-11-20', 'Next one.');
+  it('ships the unreleased entries into the day of the ship', () => {
+    const { changelog, notes } = cutChangelog(SAMPLE, '2026-11-20', 'Next one.');
     const releases = parseChangelog(changelog);
     expect(releases[0]).toMatchObject({ date: '2026-11-20', summary: 'Next one.', entries: { new: [{ scope: null, text: 'Work in progress' }] } });
     expect(changelog).toMatch(/## Unreleased\n\n## 2026-11-20\n/u);
-    expect(changelog).toContain('Versions: 1.2.0.');
     expect(notes).toContain('- Work in progress');
-    expect(() => cutChangelog(changelog, appVersion('1.3.0'), '2026-11-21', 'Empty')).toThrow('Nothing to release');
+    expect(() => cutChangelog(changelog, '2026-11-21', 'Empty')).toThrow('Nothing to ship');
   });
 
-  it('merges a second release of the same day into the same day section', () => {
-    const first = cutChangelog(SAMPLE, appVersion('1.2.0'), '2026-11-20', 'First.').changelog;
-    const second = cutChangelog(`# C\n\n## Unreleased\n\n### Fixed\n- Later fix\n\n${first.slice(first.indexOf('## 2026-11-20'))}`, appVersion('1.2.1'), '2026-11-20', 'Second.');
+  it('merges a second ship of the same day into the same day section', () => {
+    const first = cutChangelog(SAMPLE, '2026-11-20', 'First.').changelog;
+    const second = cutChangelog(`# C\n\n## Unreleased\n\n### Fixed\n- Later fix\n\n${first.slice(first.indexOf('## 2026-11-20'))}`, '2026-11-20', 'Second.');
     const releases = parseChangelog(second.changelog);
     const day = releases.filter((release) => release.date === '2026-11-20');
     expect(day).toHaveLength(1);
     expect(day[0]!.entries.new).toHaveLength(1);
     expect(day[0]!.entries.fixed).toHaveLength(1);
-    expect(second.changelog).toContain('Versions: 1.2.0, 1.2.1.');
   });
 });
 
@@ -122,7 +93,7 @@ describe('release notes from commits', () => {
   });
 
   it('merges commit entries into the unreleased section as scope-grouped bullets', () => {
-    const { changelog } = cutChangelog('# C\n\n## Unreleased\n\n## 2026-11-10\n\nBase.\n\n### New\n- X\n', appVersion('1.1.0'), '2026-11-11', 'Next.', ['feat(a): add a', 'fix(b): fix b', 'chore(c): bump']);
+    const { changelog } = cutChangelog('# C\n\n## Unreleased\n\n## 2026-11-10\n\nBase.\n\n### New\n- X\n', '2026-11-11', 'Next.', ['feat(a): add a', 'fix(b): fix b', 'chore(c): bump']);
     expect(changelog).toContain('## 2026-11-11\n\nNext.\n\n### New\n#### a\n- Add a\n\n### Fixed\n#### b\n- Fix b\n');
     expect(changelog).not.toContain('bump');
   });
@@ -169,15 +140,9 @@ describe('grouping by scope', () => {
   });
 });
 
-describe('full changelog link', () => {
-  it('compares the previous release with the new one', () => {
-    expect(fullChangelogLink('PXNX/words-sv', '1.2.0', '1.3.0')).toBe('**Full Changelog**: https://github.com/PXNX/words-sv/compare/v1.2.0...v1.3.0');
-  });
-});
-
 describe('changelog curation', () => {
   it('keeps internal commits out when the unreleased section was written', () => {
-    const { changelog } = cutChangelog('# C\n\n## Unreleased\n\n### New\n- A visible feature\n\n## 2026-11-10\n\nBase.\n', appVersion('1.1.0'), '2026-11-11', 'Next.', ['fix(seo): internal route metadata', 'feat(home): visible thing']);
+    const { changelog } = cutChangelog('# C\n\n## Unreleased\n\n### New\n- A visible feature\n\n## 2026-11-10\n\nBase.\n', '2026-11-11', 'Next.', ['fix(seo): internal route metadata', 'feat(home): visible thing']);
     expect(changelog).toContain('- A visible feature');
     expect(changelog).not.toContain('Internal route metadata');
     expect(changelog).not.toContain('Visible thing');
