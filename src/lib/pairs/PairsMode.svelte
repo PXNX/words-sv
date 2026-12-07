@@ -6,7 +6,8 @@
   import { settings } from '#lib/state/settings.svelte.js';
   import { wordDefinitions, type Language } from '#lib/data/vocabulary.js';
   import { keyboardLayoutFor } from '#lib/wordle/keyboardLayouts.js';
-  import { buildDeck, isMatch, moveInGrid, pairsCandidates, pickPairs, type GridKey, type PairsCard } from './pairs';
+  import { buildDeck, isMatch, pairsCandidates, pickPairs, type PairsCard } from './pairs';
+  import { moveInGrid, type GridKey } from '#lib/learn/gridNav.js';
   import Companion from '#lib/story/Companion.svelte';
   import type { Mood } from '#lib/story/stories.js';
   import { logAnswer } from '#lib/progress/eventLog.js';

@@ -12,6 +12,7 @@
   import { scriptFor, type ScriptLetter } from '#lib/script/script.js';
   import type { Language } from '#lib/data/vocabulary.js';
   import { isTypingTarget, quizKeyAction } from '#lib/learn/keyboard.js';
+  import { moveInGrid, type GridKey } from '#lib/learn/gridNav.js';
 
   let { language }: { language: Language } = $props();
 
@@ -60,6 +61,21 @@
   }
 
   // On a desktop: Enter starts the quiz (and the next one from the result), 1-4 answer.
+  // The letter cards are a grid: arrows walk it, Enter or Space speaks the focused card.
+  function onCardGridKeydown(event: KeyboardEvent) {
+    const key = event.key;
+    if (key !== 'ArrowLeft' && key !== 'ArrowRight' && key !== 'ArrowUp' && key !== 'ArrowDown') return;
+    const grid = (event.currentTarget as HTMLElement).closest('.script-grid');
+    if (!grid) return;
+    const cards = [...grid.querySelectorAll<HTMLButtonElement>('.script-card')];
+    const index = cards.indexOf(document.activeElement as HTMLButtonElement);
+    const columns = getComputedStyle(grid).gridTemplateColumns.split(' ').filter(Boolean).length;
+    const next = moveInGrid(index, key as GridKey, columns, cards.length, document.documentElement.dir === 'rtl');
+    if (next < 0) return;
+    event.preventDefault();
+    cards[next]?.focus();
+  }
+
   function handleKeydown(event: KeyboardEvent) {
     if (event.metaKey || event.ctrlKey || event.altKey || isTypingTarget(event.target)) return;
     if (stage !== 'quiz') {
@@ -121,6 +137,7 @@
             haptic('tap');
             speak(letter.name ?? letter.letter);
           }}
+          onkeydown={onCardGridKeydown}
         >
           <span class="script-letter" dir={info.direction}>{letter.letter}</span>
           <span class="script-latin">{letter.latin}</span>

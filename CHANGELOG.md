@@ -12,6 +12,10 @@ translated.
 
 ## Unreleased
 
+### Improved
+#### script
+- Walk the letter cards with the arrow keys on a desktop and hear the focused letter with Enter
+
 ### New
 #### store
 - A shop page gathers Pro, the streak shield, the Pro gift and the way to your character items

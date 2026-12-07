@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { buildDeck, isMatch, moveInGrid, pairsCandidates, pickPairs } from '../src/lib/pairs/pairs';
+import { buildDeck, isMatch, pairsCandidates, pickPairs } from '../src/lib/pairs/pairs';
+import { moveInGrid } from '../src/lib/learn/gridNav';
 import { keyboardLayoutFor } from '../src/lib/wordle/keyboardLayouts';
 
 const de = keyboardLayoutFor('de');
