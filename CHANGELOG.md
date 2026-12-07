@@ -12,6 +12,10 @@ translated.
 
 ## Unreleased
 
+### New
+#### grammar
+- A German topic on the two-way prepositions (Akkusativ for direction, Dativ for place)
+
 ## 2026-12-07
 
 A profile page, timed mock exams and audio-to-audio conversations

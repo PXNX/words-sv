@@ -389,6 +389,27 @@ export const GRAMMAR_TOPICS: GrammarTopic[] = [
       { prompt: { de: 'Das Auto ___ letzte Woche repariert.', en: 'The car ___ repaired last week.' }, choices: ['wurde', 'wird', 'war'], correct: 'wurde', explanation: { de: 'Vergangenheit Passiv: wurde + Partizip II.', en: 'Past passive: wurde + past participle.' } },
       { prompt: { de: 'Das Buch ___ von Mia geschrieben.', en: 'The book ___ written by Mia.' }, choices: ['wurde', 'wird', 'hat'], correct: 'wurde', explanation: { de: 'Es ist vorbei → wurde + Partizip II.', en: 'It is over → wurde + past participle.' } }
     ]
+  },
+  {
+    id: 'de-wechselpraepositionen',
+    lang: 'de',
+    level: 'A2',
+    title: { de: 'Wechselpräpositionen: wo oder wohin?', en: 'Two-way prepositions: where or where to?' },
+    summary: { de: 'Akkusativ für die Richtung, Dativ für den Ort.', en: 'Accusative for direction, dative for place.' },
+    rule: {
+      de: 'an, auf, in, über, unter, vor, hinter, neben und zwischen stehen mit zwei Fällen: Akkusativ, wenn etwas irgendwohin bewegt wird (Wohin? – Ich lege das Buch auf den Tisch). Dativ, wenn etwas irgendwo ist (Wo? – Das Buch liegt auf dem Tisch). Fragen helfen: Wohin? → Akkusativ, Wo? → Dativ.',
+      en: 'an, auf, in, über, unter, vor, hinter, neben and zwischen take two cases: accusative when something moves somewhere (Wohin? – Ich lege das Buch auf den Tisch). Dative when something is somewhere (Wo? – Das Buch liegt auf dem Tisch). The question helps: where to? → accusative, where? → dative.'
+    },
+    examples: [
+      { de: 'Ich gehe in die Schule.', en: 'I go into the school.', note: { de: 'Wohin? → Akkusativ', en: 'where to? → accusative' } },
+      { de: 'Ich bin in der Schule.', en: 'I am in the school.', note: { de: 'Wo? → Dativ', en: 'where? → dative' } }
+    ],
+    practice: [
+      { prompt: { de: 'Ich lege das Buch auf ___ Tisch.', en: 'I put the book on the table.' }, choices: ['den', 'dem', 'der'], correct: 'den', explanation: { de: 'Wohin? → Akkusativ, Tisch ist maskulin: den Tisch.', en: 'Where to? → accusative, Tisch is masculine: den Tisch.' } },
+      { prompt: { de: 'Das Buch liegt auf ___ Tisch.', en: 'The book is lying on the table.' }, choices: ['den', 'dem', 'der'], correct: 'dem', explanation: { de: 'Wo? → Dativ, maskulin: dem Tisch.', en: 'Where? → dative, masculine: dem Tisch.' } },
+      { prompt: { de: 'Die Katze springt in ___ Tasche.', en: 'The cat jumps into the bag.' }, choices: ['die', 'der', 'den'], correct: 'die', explanation: { de: 'Wohin? → Akkusativ, Tasche ist feminin: die Tasche.', en: 'Where to? → accusative, Tasche is feminine: die Tasche.' } },
+      { prompt: { de: 'Die Katze schläft in ___ Tasche.', en: 'The cat sleeps in the bag.' }, choices: ['die', 'der', 'den'], correct: 'der', explanation: { de: 'Wo? → Dativ, feminin: der Tasche.', en: 'Where? → dative, feminine: der Tasche.' } }
+    ]
   }
 ];
 
