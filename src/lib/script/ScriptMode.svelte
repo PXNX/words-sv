@@ -117,7 +117,10 @@
 
 <main class="script" dir={info?.direction ?? 'auto'} lang={language}>
   {#if !info}
-    <p class="script-empty">{m.script_unavailable({}, locale)}</p>
+    <div class="script-empty-card panel-play">
+      <p class="script-empty">{m.script_unavailable({}, locale)}</p>
+      <a class="btn-play btn-play-soft btn-play-sm" href="/settings">{m.settings({}, locale)}</a>
+    </div>
   {:else if stage === 'learn'}
     <header class="script-header">
       <div>
@@ -183,6 +186,7 @@
 
 <style>
   .script { flex:1;min-height:0;overflow-y:auto;width:100%;max-width:40rem;margin-inline:auto;padding:clamp(3.2rem,10vw,3.8rem) clamp(1rem,5vw,2rem) 2rem;display:grid;align-content:start;gap:.9rem;font-family:'DM Sans',sans-serif; }
+  .script-empty-card { display:grid;justify-items:start;gap:.7rem;padding:1rem; }
   .script-empty { margin:0;font-size:.95rem;font-weight:700;opacity:.7; }
   .script-keys { margin:.15rem 0 0;text-align:center;color:#7b8494;font-size:.75rem;font-weight:800;letter-spacing:.04em; }
   @media (pointer: coarse) { .script-keys { display:none; } }

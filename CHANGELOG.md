@@ -13,6 +13,10 @@ translated.
 ## Unreleased
 
 ### Improved
+#### script
+- When your language has no script trainer yet, the page says so in a card with a way to the language settings
+
+### Improved
 #### progress
 - The achievement badges cascade in one after another
 
