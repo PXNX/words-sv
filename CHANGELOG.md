@@ -13,6 +13,10 @@ translated.
 ## Unreleased
 
 ### Improved
+#### progress
+- The achievement badges cascade in one after another
+
+### Improved
 #### insights
 - On a desktop the panels sit in two columns instead of one long strip
 

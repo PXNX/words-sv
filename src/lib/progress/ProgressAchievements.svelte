@@ -55,7 +55,7 @@
     <h2 id="progress-achievements-heading" class="m-0 text-accent text-[.8125rem] font-extrabold tracking-[.12em] uppercase">{labels.achievementsTitle}</h2>
     <span class="text-base-content/55 text-[.8125rem] font-extrabold tabular-nums">{labels.achievementsUnlocked(unlocked, achievements.length)}</span>
   </div>
-  <ul class="achievement-grid">
+  <ul class="achievement-grid stagger-in">
     {#each achievements as achievement (achievement.id)}
       <li class="achievement" class:done={achievement.done} title={m.stats_reward_item({}, locale)}>
         <span class="achievement-look" aria-hidden="true"><StoryCharacter id="kumar" avatar={rewardLook(achievement.id)} mood={achievement.done ? 'happy' : 'curious'} /></span>
