@@ -7,6 +7,7 @@
   import { dueReviewEntries, groupReviewEntries, type ReviewSource } from '#lib/review/ledger.js';
   import IconChevronRight from '~icons/material-symbols/chevron-right-rounded';
   import IconReplay from '~icons/material-symbols/replay-rounded';
+  import GenderedWord from '#lib/learn/GenderedWord.svelte';
 
   type DueEntry = ReturnType<typeof dueReviewEntries>[number];
 
@@ -109,7 +110,7 @@
             {#each groupEntries.slice(0, 8) as { item } (item)}
               <li>
                 {#if group.source === 'vocab' || group.source === 'reading'}
-                  <a class="repeat-word" href={`/dictionary?word=${encodeURIComponent(itemLabel(item))}`}>{itemLabel(item)}</a>
+                  <a class="repeat-word" href={`/dictionary?word=${encodeURIComponent(itemLabel(item))}`}><GenderedWord word={itemLabel(item)} language={settings.lang} /></a>
                 {:else}
                   <span class="repeat-word">{itemLabel(item)}</span>
                 {/if}

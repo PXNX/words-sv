@@ -12,6 +12,10 @@ translated.
 
 ## Unreleased
 
+### Improved
+#### repeat
+- The due words show their article and gender colour, like everywhere else
+
 ### New
 #### grammar
 - Two more German topics: Konjunktiv II for wishes and polite requests, and the passive with werden + Partizip II
