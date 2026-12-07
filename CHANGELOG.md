@@ -13,6 +13,10 @@ translated.
 ## Unreleased
 
 ### Improved
+#### grammar
+- Order sentence words from the keyboard on a desktop: a number picks a tile, Backspace takes it back
+
+### Improved
 #### alltag
 - Play the everyday drill from the keyboard on a desktop: 1–4 answer, Enter moves on
 

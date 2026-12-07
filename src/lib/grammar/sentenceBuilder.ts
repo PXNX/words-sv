@@ -828,3 +828,17 @@ export function shuffleTiles(exercise: OrderExercise, shuffle: <T>(values: T[], 
   for (let attempt = 0; attempt < 8 && matchOrder(exercise, tiles); attempt += 1) tiles = shuffle(exercise.tokens, random);
   return tiles;
 }
+
+export type OrderKeyAction = { type: 'pick'; index: number } | { type: 'undo' } | null;
+
+/**
+ * What a key does while ordering a sentence's words: a number picks that tile (if it is still
+ * free), Backspace takes the last picked one back. Nothing happens once the order is checked.
+ */
+export function orderKeyAction(key: string, tiles: number, selected: readonly number[], checked = false): OrderKeyAction {
+  if (checked) return null;
+  if (key === 'Backspace') return selected.length ? { type: 'undo' } : null;
+  if (!/^[1-9]$/u.test(key)) return null;
+  const index = Number(key) - 1;
+  return index < tiles && !selected.includes(index) ? { type: 'pick', index } : null;
+}

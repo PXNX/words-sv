@@ -1424,5 +1424,6 @@
   "listen_previous": "Vorherige Geschichte",
   "listen_back": "15 Sekunden zurück",
   "listen_forward": "15 Sekunden vor",
-  "quiz_keys": "1–{count} wählen · Enter weiter"
+  "quiz_keys": "1–{count} wählen · Enter weiter",
+  "order_keys": "1–{count} wählen · Backspace zurück"
 }

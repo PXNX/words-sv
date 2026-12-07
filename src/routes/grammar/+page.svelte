@@ -5,6 +5,7 @@
   import { page } from '$app/state';
   import { playSuccessSound, playErrorSound } from '#lib/feedback/sounds.js';
   import { settings } from '#lib/state/settings.svelte.js';
+  import { isTypingTarget } from '#lib/learn/keyboard.js';
   import { wordPools, wordMetadata } from '#lib/data/vocabulary.js';
   import { m } from '#lib/paraglide/messages.js';
   import { recordMissedWord } from '#lib/story/missedWords.js';
@@ -23,7 +24,7 @@
   import { buildVerbPrompt, buildVerbPropertyPrompt, verbConjugations } from '#lib/grammar/verbs.js';
   import { buildFalseFriendPrompt, falseFriendsFor } from '#lib/grammar/falseFriends.js';
   import { buildTenseGapPrompt, tenseGapsFor } from '#lib/grammar/tenseGaps.js';
-  import { isSentenceLanguage, matchOrder, orderExercisePool, shuffleTiles } from '#lib/grammar/sentenceBuilder.js';
+  import { isSentenceLanguage, matchOrder, orderExercisePool, orderKeyAction, shuffleTiles } from '#lib/grammar/sentenceBuilder.js';
   import IconCheck from '~icons/material-symbols/check-rounded';
   import { gradeFromAnswer } from '#lib/review/scheduler.js';
   import { insertLearningRepeat } from '#lib/vocab/learning.js';
@@ -267,6 +268,15 @@
     }
   }
   function resetOrder() { selectedOrder = []; answerStatus = null; orderSolution = null; }
+  // On a desktop: a number picks a word tile, Backspace takes the last one back.
+  function handleOrderKeydown(event: KeyboardEvent) {
+    if (grammarMode !== 'order' || event.metaKey || event.ctrlKey || event.altKey || isTypingTarget(event.target)) return;
+    const action = orderKeyAction(event.key, orderWords.length, selectedOrder, answerStatus !== null);
+    if (!action) return;
+    event.preventDefault();
+    if (action.type === 'pick') chooseOrderWord(action.index);
+    else selectedOrder = selectedOrder.slice(0, -1);
+  }
   // The words picked so far, read as the start of a sentence, with the target's closing mark so a question shows as one.
   function orderPreview() {
     if (orderSolution) return orderSolution;
@@ -331,6 +341,8 @@
   });
 </script>
 
+<svelte:window onkeydown={handleOrderKeydown} />
+
 <section
   class="quiz-stage flex-1 min-h-0 grid justify-items-center gap-4 p-[clamp(1rem,4vw,2rem)] overflow-x-hidden overflow-y-auto bg-[color:#ede4d5] dark:bg-[color:#213a5d] bg-[image:radial-gradient(circle_at_50%_15%,rgba(230,165,39,.18),transparent_34%),linear-gradient(rgba(23,42,69,.018)_1px,transparent_1px),linear-gradient(90deg,rgba(23,42,69,.018)_1px,transparent_1px)] bg-[length:auto,24px_24px,24px_24px]"
   aria-label={labels.title}
@@ -354,6 +366,7 @@
         <p class="m-0 min-h-[2.6em] text-base-content font-['DM_Serif_Display'] text-[clamp(1.35rem,6vw,2.1rem)] leading-[1.3]" lang={settings.lang}>{orderPreview()}</p>
       </article>{/key}
       <div class="w-[min(100%,28rem)] flex flex-wrap justify-center gap-[.45rem]" lang={settings.lang}>{#each orderWords as word, index}<button type="button" class="btn-play btn-play-choice min-h-[2.55rem] px-[.75rem] text-[.9rem] {selectedOrder.includes(index) ? 'border-neutral/30 bg-neutral/20 text-base-content/35 shadow-none' : ''}" onclick={() => chooseOrderWord(index)} disabled={selectedOrder.includes(index) || answerStatus !== null}>{word}</button>{/each}</div>
+      <p class="mt-[.35rem] mb-0 text-center text-base-content/60 text-[.75rem] font-extrabold tracking-[.04em] pointer-coarse:hidden" aria-hidden="true">{m.order_keys({ count: orderWords.length }, { locale: settings.interfaceLocale })}</p>
       <!-- The feedback has its own slot, so the word tiles above stay where they are. -->
       <div class="grid justify-items-center content-start gap-[.5rem] min-h-[6.4rem]">
       {#if answerStatus === 'wrong'}

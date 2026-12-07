@@ -12,8 +12,7 @@ import {
   orderExercisePool,
   sentenceTokens,
   shuffleTiles,
-  type OrderExercise
-} from '../src/lib/grammar/sentenceBuilder';
+  type OrderExercise, orderKeyAction } from '../src/lib/grammar/sentenceBuilder';
 import { shuffled } from '../src/lib/grammar/learning';
 import { vocabularyLevels } from '../src/lib/data/vocabulary';
 
@@ -291,5 +290,21 @@ describe('curated sentences', () => {
     for (const level of ['b2', 'c1', 'c2'] as const) expect(counts[level], level).toBeGreaterThanOrEqual(15);
     const ids = levels.flatMap((level) => curatedExercises('de', level).map((exercise) => exercise.id));
     expect(new Set(ids).size).toBe(ids.length);
+  });
+});
+
+describe('ordering words from the keyboard', () => {
+  it('picks a free tile by number and takes it back with Backspace', () => {
+    expect(orderKeyAction('1', 5, [])).toEqual({ type: 'pick', index: 0 });
+    expect(orderKeyAction('3', 5, [0])).toEqual({ type: 'pick', index: 2 });
+    expect(orderKeyAction('1', 5, [0])).toBeNull();
+    expect(orderKeyAction('9', 5, [])).toBeNull();
+    expect(orderKeyAction('Backspace', 5, [0, 2])).toEqual({ type: 'undo' });
+    expect(orderKeyAction('Backspace', 5, [])).toBeNull();
+  });
+
+  it('does nothing once the order was checked', () => {
+    expect(orderKeyAction('1', 5, [], true)).toBeNull();
+    expect(orderKeyAction('Backspace', 5, [0], true)).toBeNull();
   });
 });
