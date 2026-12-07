@@ -574,7 +574,7 @@ import { page } from '$app/state';
   .reading-kicker { margin:0;color:#a45e38;font-family:'DM Sans',sans-serif;font-size:.8125rem;font-weight:900;letter-spacing:.16em;text-transform:uppercase; }
   .reading-header h1 { margin:0;color:#172a45;font-family:'DM Serif Display',serif;font-size:clamp(1.6rem,7vw,2.3rem);font-weight:400;letter-spacing:-.03em;line-height:1.02; }
   .reading-subtitle { max-width:34rem;color:#596477;font-family:'DM Sans',sans-serif;font-size:.9rem;font-weight:700;letter-spacing:0;line-height:1.45; }
-  .reading-hint { margin:.2rem 0 0;color:#7b8494;font-family:'DM Sans',sans-serif;font-size:.8125rem;font-weight:600;letter-spacing:0;line-height:1.4; }
+  .reading-hint { margin:.2rem 0 0;color:#5d6878;font-family:'DM Sans',sans-serif;font-size:.8125rem;font-weight:600;letter-spacing:0;line-height:1.4; }
   .reading-shelf { width:min(100%,44rem);margin:0 auto;border:1px solid rgba(23,42,69,.16);border-radius:.9rem;background:rgba(255,253,247,.82); }
   .reading-shelf summary { display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.5rem .72rem;cursor:pointer;color:#172a45;font-family:'DM Sans',sans-serif;font-size:.84rem;font-weight:900;letter-spacing:.03em;list-style:none; }
   .reading-shelf summary::-webkit-details-marker { display:none; }
@@ -589,7 +589,7 @@ import { page } from '$app/state';
   .reading-shelf-level { min-width:1.5rem;color:#a45e38;font-family:'DM Sans',sans-serif;font-size:.8125rem;font-weight:900;letter-spacing:.06em; }
   .reading-shelf-title { overflow:hidden;font-family:'DM Sans',sans-serif;font-size:.9rem;font-weight:800;text-overflow:ellipsis;white-space:nowrap; }
   .reading-shelf-kind { color:#596477;font-family:'DM Sans',sans-serif;font-size:.8125rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase; }
-  .reading-shelf-count { margin-inline-start:auto;color:#7b8494;font-size:.75rem;font-weight:900;font-variant-numeric:tabular-nums; }
+  .reading-shelf-count { margin-inline-start:auto;color:#5d6878;font-size:.75rem;font-weight:900;font-variant-numeric:tabular-nums; }
   .reading-shelf-done { margin-inline-start:auto;display:grid;place-items:center;width:1.1rem;height:1.1rem;border-radius:50%;background:#34824d;color:#fffdf7; }
   .reading-shelf-done :global(svg) { width:.75rem;height:.75rem; }
   .reading-paper { width:min(100%,44rem);margin:0 auto;padding:clamp(1.15rem,5.4vw,2.2rem) clamp(.95rem,5vw,2.2rem);border:1px solid rgba(23,42,69,.16);border-radius:1.1rem;background:#fffdf7;box-shadow:0 8px 22px rgba(23,42,69,.07);scroll-margin-top:.8rem; }
@@ -619,7 +619,7 @@ import { page } from '$app/state';
   .reading-questions li.solved .reading-question-badge { background:#cfe6d4;color:#34824d; }
   .reading-questions li p { margin:0;color:#172a45;font-family:'DM Sans',sans-serif;font-size:.9rem;font-weight:800;line-height:1.4; }
   .reading-options { display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.45rem; }
-  .reading-keys { margin:-.15rem 0 0;color:#7b8494;font-size:.75rem;font-weight:800;letter-spacing:.04em; }
+  .reading-keys { margin:-.15rem 0 0;color:#5d6878;font-size:.75rem;font-weight:800;letter-spacing:.04em; }
   @media (pointer: coarse) { .reading-keys { display:none; } }
   .reading-options button { flex:1 1 10rem; }
   /* a wrong pick turns red and stays readable (not greyed out like a disabled button) */

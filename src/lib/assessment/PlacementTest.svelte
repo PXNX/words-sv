@@ -288,7 +288,7 @@
   .exam-sentence { margin:0;padding:.7rem .8rem;border-radius:.8rem;background:rgba(230,165,39,.1);color:#172a45;font-size:1rem;font-weight:800;line-height:1.5; }
   .exam-gap { display:inline-block;min-width:2.6rem;padding:0 .3rem;border-bottom:2px solid #a45e38;color:#a45e38; }
   .exam-options { display:grid;grid-template-columns:1fr 1fr;gap:.5rem; }
-  .exam-keys { margin:0;text-align:center;color:#7b8494;font-size:.75rem;font-weight:800;letter-spacing:.04em; }
+  .exam-keys { margin:0;text-align:center;color:#5d6878;font-size:.75rem;font-weight:800;letter-spacing:.04em; }
   @media (pointer: coarse) { .exam-keys { display:none; } }
   .exam-options.long { grid-template-columns:1fr; }
   .exam-options button { min-height:2.9rem;justify-content:center;text-align:center;text-transform:none;font-size:.95rem;line-height:1.35;white-space:normal; }
@@ -310,4 +310,5 @@
   :global(html.dark) .placement-panel p,:global(html.dark) .placement-note { color:rgba(255,253,247,.72); }
   :global(html.dark) .placement-bar { background:rgba(255,253,247,.14); }
   :global(html.dark) .placement-kicker { color:#e6a527; }
+  :global(html.dark) .exam-keys { color:rgba(255,253,247,.72); }
 </style>

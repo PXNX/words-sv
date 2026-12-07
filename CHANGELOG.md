@@ -19,6 +19,7 @@ translated.
 ### Fixed
 #### dark mode
 - Kickers, speaker names, hints and status colors stay readable on the dark background
+- The muted hints are a shade darker in light mode, so they read better on the paper
 
 ### New
 #### grammar

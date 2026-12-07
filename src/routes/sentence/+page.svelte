@@ -116,7 +116,7 @@
   .writing-area { width: 100%; min-height: 7rem; padding: 0.8rem 0.9rem; border: 1px solid rgba(23, 42, 69, 0.2); border-radius: 0.9rem; background: #fffdf7; color: #243449; font-family: 'DM Sans', sans-serif; font-size: 1rem; line-height: 1.7; resize: vertical; }
   .writing-area:focus-visible { outline: 2px solid #e6a527; outline-offset: 2px; }
   .writing-keys { @media (pointer: coarse) { display: none; } }
-  .writing-meta { display: flex; justify-content: flex-end; color: #7b8494; font-family: 'DM Sans', sans-serif; font-size: .84rem; font-weight: 700; }
+  .writing-meta { display: flex; justify-content: flex-end; color: #5d6878; font-family: 'DM Sans', sans-serif; font-size: .84rem; font-weight: 700; }
   .writing-actions { display: flex; flex-wrap: wrap; gap: 0.45rem; }
   :global(html.dark) .writing-header h1 { color: #fffdf7; }
   :global(html.dark) .writing-intro { color: rgba(255, 253, 247, 0.68); }

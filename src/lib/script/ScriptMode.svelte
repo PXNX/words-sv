@@ -188,7 +188,7 @@
   .script { flex:1;min-height:0;overflow-y:auto;width:100%;max-width:40rem;margin-inline:auto;padding:clamp(3.2rem,10vw,3.8rem) clamp(1rem,5vw,2rem) 2rem;display:grid;align-content:start;gap:.9rem;font-family:'DM Sans',sans-serif; }
   .script-empty-card { display:grid;justify-items:start;gap:.7rem;padding:1rem; }
   .script-empty { margin:0;font-size:.95rem;font-weight:700;opacity:.7; }
-  .script-keys { margin:.15rem 0 0;text-align:center;color:#7b8494;font-size:.75rem;font-weight:800;letter-spacing:.04em; }
+  .script-keys { margin:.15rem 0 0;text-align:center;color:#5d6878;font-size:.75rem;font-weight:800;letter-spacing:.04em; }
   @media (pointer: coarse) { .script-keys { display:none; } }
   .script-header { display:flex;align-items:end;justify-content:space-between;gap:.8rem; }
   .script-kicker { margin:0;color:#a45e38;font-size:.8125rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase; }
@@ -216,4 +216,5 @@
   .script-chip { padding:.3rem .6rem;border-radius:999px;background:color-mix(in srgb,currentColor 6%,transparent);font-weight:900; }
   .script-chip small { margin-inline-start:.25rem;font-weight:700;opacity:.65; }
   @media (min-width:900px) { .script-grid { grid-template-columns:repeat(auto-fill,minmax(7rem,1fr)); } }
+  :global(html.dark) .script-keys { color:rgba(255,253,247,.72); }
 </style>

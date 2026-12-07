@@ -87,7 +87,7 @@
   .grade-score[data-verdict='ok'] .grade-number { color: #c9862b; }
   .grade-score[data-verdict='low'] .grade-number { color: #c9604e; }
   .grade-verdict { color: #596477; font-family: 'DM Sans', sans-serif; font-size: .9rem; font-weight: 900; letter-spacing: 0.04em; text-transform: uppercase; }
-  .grade-stats { margin: 0; color: #7b8494; font-family: 'DM Sans', sans-serif; font-size: .875rem; font-weight: 700; }
+  .grade-stats { margin: 0; color: #5d6878; font-family: 'DM Sans', sans-serif; font-size: .875rem; font-weight: 700; }
   .grade-source { color: #a45e38; }
   .grade-comment { margin: 0; padding: 0.5rem 0.65rem; border-radius: 0.55rem; background: rgba(247, 226, 176, 0.45); color: #243449; font-family: 'DM Sans', sans-serif; font-size: .95rem; font-weight: 600; line-height: 1.5; }
   .grade-factors { display: grid; gap: 0.3rem; margin: 0; padding: 0; list-style: none; }
@@ -108,4 +108,5 @@
   :global(html.dark) .grade-factor[data-key='paragraphGood'],
   :global(html.dark) .grade-factor[data-key='allGood'],
   :global(html.dark) .grade-factor[data-key='llmNoIssues'] { background: rgba(52, 130, 77, 0.28); color: #b6e3c4; }
+  :global(html.dark) .grade-stats { color:rgba(255,253,247,.72); }
 </style>

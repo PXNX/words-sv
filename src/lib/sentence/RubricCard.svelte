@@ -67,10 +67,11 @@
   .rubric-points i { width: 0.6rem; height: 0.6rem; border-radius: 999px; background: rgba(23, 42, 69, 0.14); }
   .rubric-points i.on { background: #e6a527; }
   .rubric-card[data-band='above'] .rubric-points i.on { background: #34824d; }
-  .rubric-detail { grid-column: 1 / -1; color: #7b8494; font-family: 'DM Sans', sans-serif; font-size: .875rem; font-weight: 700; line-height: 1.35; }
+  .rubric-detail { grid-column: 1 / -1; color: #5d6878; font-family: 'DM Sans', sans-serif; font-size: .875rem; font-weight: 700; line-height: 1.35; }
   .rubric-connectors { margin: 0; color: #596477; font-family: 'DM Sans', sans-serif; font-size: .875rem; font-weight: 700; }
   :global(html.dark) .rubric-card { border-color: rgba(255, 253, 247, 0.24); background: #152b47; }
   :global(html.dark) .rubric-band, :global(html.dark) .rubric-name { color: #fffdf7; }
   :global(html.dark) .rubric-points i { background: rgba(255, 253, 247, 0.18); }
   :global(html.dark) .rubric-detail, :global(html.dark) .rubric-connectors { color: rgba(255, 253, 247, 0.65); }
+  :global(html.dark) .rubric-detail { color:rgba(255,253,247,.72); }
 </style>

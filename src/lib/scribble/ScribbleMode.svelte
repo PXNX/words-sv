@@ -365,7 +365,7 @@
   .scribble-stage { display:grid;gap:.8rem;justify-items:stretch; }
   .scribble-prompt { margin:0;text-align:center;font-size:1.05rem;font-weight:800; }
   .scribble-options { display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:.55rem; }
-  .scribble-keys { grid-column:1 / -1;margin:0;text-align:center;color:#7b8494;font-size:.75rem;font-weight:800;letter-spacing:.04em; }
+  .scribble-keys { grid-column:1 / -1;margin:0;text-align:center;color:#5d6878;font-size:.75rem;font-weight:800;letter-spacing:.04em; }
   @media (pointer: coarse) { .scribble-keys { display:none; } }
   .scribble-options .right { background:#34824d;color:#fffdf7; }
   .scribble-options .wrong { background:#c4522e;color:#fffdf7; }
@@ -400,4 +400,5 @@
   .scribble-setting { display:flex;align-items:center;gap:.7rem;padding:.2rem .3rem;cursor:pointer; }
   .scribble-setting span { display:grid;gap:.1rem; }
   .scribble-setting small { font-size:.82rem;font-weight:700;opacity:.7; }
+  :global(html.dark) .scribble-keys { color:rgba(255,253,247,.72); }
 </style>

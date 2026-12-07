@@ -183,7 +183,7 @@
   .writing-toolbar { display: grid; gap: 0.3rem; }
   .progress { height: 0.4rem; border-radius: 999px; background: rgba(23, 42, 69, 0.12); overflow: hidden; }
   .progress-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #e6a527, #34824d); transition: width 0.2s ease; }
-  .writing-meta { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: flex-end; color: #7b8494; font-family: 'DM Sans', sans-serif; font-size: .84rem; font-weight: 700; }
+  .writing-meta { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: flex-end; color: #5d6878; font-family: 'DM Sans', sans-serif; font-size: .84rem; font-weight: 700; }
   .target-hint { margin-inline-end: auto; }
   .writing-keys { display: none; }
   @media (pointer: fine) { .writing-keys { display: inline; } }

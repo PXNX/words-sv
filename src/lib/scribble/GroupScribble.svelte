@@ -525,7 +525,7 @@
   .live-prompt { margin:0;text-align:center;font-size:1.08rem;font-weight:900; }
   .live-word { font-size:1.2rem; }
   .live-options { display:grid;grid-template-columns:repeat(auto-fit, minmax(7.5rem, 1fr));gap:.55rem;width:100%; }
-  .live-keys { margin:0;text-align:center;color:#7b8494;font-size:.75rem;font-weight:800;letter-spacing:.04em; }
+  .live-keys { margin:0;text-align:center;color:#5d6878;font-size:.75rem;font-weight:800;letter-spacing:.04em; }
   @media (pointer: coarse) { .live-keys { display:none; } }
   .live-choice { display:grid;justify-items:center;gap:.25rem;padding:.8rem .5rem;border:2px solid currentColor;border-radius:1rem;background:none;color:inherit;font:inherit;font-weight:900;cursor:pointer;transition:transform .12s ease, background .12s ease; }
   .live-choice:hover:not(:disabled), .live-choice:focus-visible { background:#e6a527;color:#172a45;transform:translateY(-2px); }
@@ -592,4 +592,5 @@
   @keyframes live-feed-in { from { opacity:0;translate:0 -.35rem; } }
   @keyframes live-shake { 25% { transform:translateX(-4px); } 75% { transform:translateX(4px); } }
   @media (prefers-reduced-motion: reduce) { .live-badge.pulse, .live-time.low, .live-guess input.shake, .live-slots .letter, .live-leave.confirm, .live-seats i, .live-feed li { animation:none; } .live-bubble { animation-name:none; } .live-bar i, .live-choice { transition:none; } }
+  :global(html.dark) .live-keys { color:rgba(255,253,247,.72); }
 </style>
