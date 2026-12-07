@@ -9,11 +9,13 @@
   import { loadLevel, wordDefinitions, wordMetadata, wordPools } from '#lib/data/vocabulary.js';
   import { MASTERY_THRESHOLD, readLevelStates } from '#lib/vocab/spacedRepetition.js';
   import { readMissedWords } from '#lib/story/missedWords.js';
+  import { markWordForRepeat } from '#lib/vocab/spacedRepetition.js';
   import { pickWordOfDay, wordOfDayPool, type WordOfDayPick } from './wordOfDay.js';
   import { playWordClip } from '#lib/audio/wordBank.svelte.js';
   import IconVolume from '~icons/material-symbols/volume-up-rounded';
   import IconBolt from '~icons/material-symbols/bolt-rounded';
   import IconChevronRight from '~icons/material-symbols/chevron-right-rounded';
+  import IconRepeat from '~icons/material-symbols/repeat-rounded';
 
   const locale = $derived({ locale: settings.interfaceLocale });
   // The streak's day key is the learner's local day, so the word turns over at midnight.
@@ -24,6 +26,13 @@
   let level = $state('');
   // The card asks first: the word on the front, its explanation on the back once flipped.
   let flipped = $state(false);
+  // The word can go straight into the review queue from here.
+  let added = $state(false);
+  function addToReview() {
+    if (!pick || added) return;
+    markWordForRepeat(settings.lang, pick.word);
+    added = true;
+  }
 
   $effect(() => {
     const language = settings.lang;
@@ -41,6 +50,7 @@
       definition = next ? wordDefinitions[language]?.[next.word] ?? '' : '';
       level = vocabularyLevel;
       flipped = false;
+      added = false;
     });
   });
 
@@ -77,6 +87,7 @@
     </button>
     <div class="home-word-actions">
       <button type="button" class="home-word-listen" onclick={() => void listen()} aria-label={m.dictionary_listen({}, locale)}><IconVolume aria-hidden="true" /></button>
+      <button type="button" class="home-word-repeat" class:added onclick={addToReview} disabled={added} aria-label={added ? m.dictionary_reviewing({}, locale) : m.dictionary_review({}, locale)} title={added ? m.dictionary_reviewing({}, locale) : m.dictionary_review({}, locale)}><IconRepeat aria-hidden="true" /></button>
       <a class="home-word-link" href="/dictionary">{m.word_of_day_look_up({}, locale)}<IconChevronRight class="rtl:rotate-180" aria-hidden="true" /></a>
     </div>
   </section>
@@ -102,7 +113,14 @@
   .home-word-flip.flipped .home-word-back { transform:rotateY(0deg); }
   .home-word-flip-hint { color:var(--text-soft);font-size:.75rem;font-weight:800; }
   .home-word-flip:focus-visible { outline:2px dashed var(--sun);outline-offset:3px;border-radius:.5rem; }
-  .home-word-actions { display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-top:.1rem; }
+  .home-word-actions { display:flex;align-items:center;gap:.5rem;margin-top:.1rem; }
+  .home-word-repeat { display:grid;place-items:center;width:2rem;height:2rem;border:2px solid var(--ink);border-radius:50%;background:var(--paper);color:var(--ink);cursor:pointer; transition: transform .2s var(--ease-spring), background-color .2s ease, color .2s ease; }
+  .home-word-repeat:hover:not(:disabled) { transform: rotate(-12deg) scale(1.06); }
+  .home-word-repeat:active:not(:disabled) { transform: scale(.94); }
+  .home-word-repeat.added { background:var(--go); border-color:var(--go); color:var(--paper); animation: home-word-added .4s var(--ease-spring); }
+  .home-word-repeat :global(svg) { width:1.1rem;height:1.1rem; }
+  .home-word-link { margin-inline-start:auto; }
+  @keyframes home-word-added { 0%{ transform:scale(.7) rotate(-20deg); } 60%{ transform:scale(1.12) rotate(6deg); } 100%{ transform:scale(1); } }
   .home-word-listen { display:grid;place-items:center;width:2rem;height:2rem;border:2px solid var(--ink);border-radius:50%;background:var(--sun-soft);color:var(--ink);cursor:pointer; transition: transform .2s ease; }
   .home-word-listen:active { transform: scale(.94); }
   .home-word-listen :global(svg) { width:1.1rem;height:1.1rem; }
@@ -113,8 +131,9 @@
   :global(html.dark) .home-word-flag { background:rgba(230,165,39,.2);color:#f0c06a; }
   :global(html.dark) .home-word-listen { border-color:var(--ink-deep);background:var(--surface);color:var(--sun); }
   @media (prefers-reduced-motion: reduce) {
-    .home-word-listen, .home-word-link :global(svg) { transition:none; }
-    .home-word-link:hover :global(svg) { transform:none; }
+    .home-word-listen, .home-word-link :global(svg), .home-word-repeat { transition:none; }
+    .home-word-link:hover :global(svg), .home-word-repeat:hover:not(:disabled) { transform:none; }
+    .home-word-repeat.added { animation:none; }
     .home-word-face { transition:none;transform:none; }
     .home-word-back { display:none; }
     .home-word-flip.flipped .home-word-front { display:none; }

@@ -12,6 +12,10 @@ translated.
 
 ## Unreleased
 
+### Improved
+#### dictionary
+- The word of the day can go straight into your review queue
+
 ### New
 #### profile
 - Share your profile with friends: publish it (opt-in) and send the /profile/<code> link – only name, character, languages and levels are shown, never your Telegram id
