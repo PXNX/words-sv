@@ -13,6 +13,10 @@ translated.
 ## Unreleased
 
 ### Improved
+#### store
+- The shop cards lift under the pointer with a springy shadow, or a badge tilt, and settle on press
+
+### Improved
 #### progress
 - The week's bars grow in one after another, with a reduced-motion fallback
 

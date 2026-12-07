@@ -74,6 +74,18 @@
 
 <style>
   .gift-card { display:grid;grid-template-columns:auto 1fr;align-items:center;gap:.4rem .7rem;padding:.7rem .75rem;border:1.5px solid #a45e38;border-radius:.8rem;background:linear-gradient(135deg,#fff0e4,#fffdf7 65%);color:#172a45;text-align:start; }
+  .gift-card { transition: translate .25s var(--ease-spring), box-shadow .25s var(--ease-spring); }
+  @media (hover:hover) {
+    .gift-card:hover { translate: 0 -2px; box-shadow: 4px 6px 0 color-mix(in oklch, #a45e38 28%, transparent); }
+    .gift-card:hover .gift-badge { rotate: -8deg; }
+  }
+  .gift-badge { transition: rotate .25s var(--ease-spring); }
+  .gift-card:active { translate: 1px 1px; box-shadow: 1px 1px 0 color-mix(in oklch, #a45e38 28%, transparent); }
+  @media (prefers-reduced-motion: reduce) {
+    .gift-card, .gift-badge { transition: none; }
+    .gift-card:hover, .gift-card:active { translate: none; box-shadow: none; }
+    .gift-card:hover .gift-badge { rotate: none; }
+  }
   :global(html.dark) .gift-card { background:linear-gradient(135deg,#523421,#213a5d 65%);color:#fffdf7; }
   .gift-badge { display:grid;place-items:center;width:2.3rem;height:2.3rem;border-radius:50%;background:#a45e38;color:#fffdf7; }
   .gift-badge :global(svg) { width:1.3rem;height:1.3rem; }

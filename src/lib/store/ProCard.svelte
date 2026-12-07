@@ -52,6 +52,14 @@
 
 <style>
   .pro-card { display:grid;grid-template-columns:auto 1fr;align-items:center;gap:.4rem .7rem;padding:.7rem .75rem;border:1.5px solid #e6a527;border-radius:.8rem;background:linear-gradient(135deg,#fff4d9,#fffdf7 65%);color:#172a45;text-align:start; }
+  .pro-card { transition: translate .25s var(--ease-spring), box-shadow .25s var(--ease-spring); }
+  @media (hover:hover) {
+    .pro-card:hover { translate: 0 -2px; box-shadow: 4px 6px 0 color-mix(in oklch, #e6a527 28%, transparent); }
+  }
+  .pro-card:active { translate: 1px 1px; box-shadow: 1px 1px 0 color-mix(in oklch, #e6a527 28%, transparent); }
+  @media (prefers-reduced-motion: reduce) {
+    .pro-card:hover, .pro-card:active { translate: none; box-shadow: none; }
+  }
   :global(html.dark) .pro-card { background:linear-gradient(135deg,#4a3a1a,#213a5d 65%);color:#fffdf7; }
   .pro-badge { display:grid;place-items:center;width:2.3rem;height:2.3rem;border-radius:50%;background:#e6a527;color:#172a45;animation:pro-badge 3s ease-in-out infinite; }
   .pro-badge :global(svg) { width:1.3rem;height:1.3rem; }

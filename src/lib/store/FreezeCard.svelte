@@ -50,6 +50,18 @@
 
 <style>
   .freeze-card { display:grid;grid-template-columns:auto 1fr;align-items:center;gap:.4rem .7rem;padding:.7rem .75rem;border:1.5px solid #34824d;border-radius:.8rem;background:linear-gradient(135deg,#e7f5e9,#fffdf7 65%);color:#172a45;text-align:start; }
+  .freeze-card { transition: translate .25s var(--ease-spring), box-shadow .25s var(--ease-spring); }
+  @media (hover:hover) {
+    .freeze-card:hover { translate: 0 -2px; box-shadow: 4px 6px 0 color-mix(in oklch, #34824d 28%, transparent); }
+    .freeze-card:hover .freeze-badge { rotate: -8deg; }
+  }
+  .freeze-badge { transition: rotate .25s var(--ease-spring); }
+  .freeze-card:active { translate: 1px 1px; box-shadow: 1px 1px 0 color-mix(in oklch, #34824d 28%, transparent); }
+  @media (prefers-reduced-motion: reduce) {
+    .freeze-card, .freeze-badge { transition: none; }
+    .freeze-card:hover, .freeze-card:active { translate: none; box-shadow: none; }
+    .freeze-card:hover .freeze-badge { rotate: none; }
+  }
   :global(html.dark) .freeze-card { background:linear-gradient(135deg,#1e3d2c,#213a5d 65%);color:#fffdf7; }
   .freeze-badge { display:grid;place-items:center;width:2.3rem;height:2.3rem;border-radius:50%;background:#34824d;color:#fffdf7; }
   .freeze-badge :global(svg) { width:1.3rem;height:1.3rem; }
