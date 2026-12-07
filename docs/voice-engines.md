@@ -89,6 +89,12 @@ non-commercial licence, so it cannot be reused. Stored `voxcpm` settings now use
 - **Chatterbox** (`onnx-community/chatterbox-ONNX`, MIT): transformers.js supports it, but there is
   no official browser demo, it needs about 1.4 GB, and voices are cloned from reference audio, of
   which it ships one; the multilingual build has no transformers.js config.
+- **MMS-TTS** (`facebook/mms-tts-*`, ONNX builds such as `Xenova/mms-tts-deu` and
+  `Xenova/mms-tts-eng`, VITS, ~83M): the one Transformers.js-compatible family with German *and*
+  English models besides the wired ones. Not wired in: its quality is not clearly above what is
+  already there (Supertonic 3 speaks every app language, Kokoro is English), the licence of the MMS
+  base models has to be checked before commercial use, and it has not been compared by ear with the
+  wired engines. Unblocked by: a licence review and a listening comparison.
 - **Fluid Speech Pro** (`FluidVoice-Labs/fluid-speech-pro`, CC BY 4.0, 0.63B, 25 European languages):
   speech-to-text, and the app has no feature that transcribes speech. The Transformers weights need
   Transformers 5.22 or newer (the app runs transformers.js 4.3.2); the ONNX build
