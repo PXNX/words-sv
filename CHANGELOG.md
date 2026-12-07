@@ -12,99 +12,6 @@ translated.
 
 ## Unreleased
 
-### Improved
-#### repeat
-- The due words show their article and gender colour, like everywhere else
-
-### New
-#### grammar
-- Two more German topics: Konjunktiv II for wishes and polite requests, and the passive with werden + Partizip II
-
-### Improved
-#### script
-- When your language has no script trainer yet, the page says so in a card with a way to the language settings
-
-### Improved
-#### progress
-- The achievement badges cascade in one after another
-
-### Improved
-#### insights
-- On a desktop the panels sit in two columns instead of one long strip
-
-### Improved
-#### grammar
-- Practise a grammar topic from the keyboard on a desktop: 1–3 answer, Enter continues
-
-### New
-#### grammar
-- Three more English topics: present perfect vs past simple, conditionals type 1 and 2, and comparatives
-
-### New
-#### settings
-- Backup and restore: your settings, streak, progress and reviews as one file you can keep and load back
-
-### Improved
-#### settings
-- The sections rise in one after another
-
-### Improved
-#### repeat
-- A due word opens in the dictionary with one tap, with its article and meaning
-
-### Improved
-#### dictionary
-- A dice button opens a random dictionary word; the Widerruf page is linked from the settings' legal links
-
-### Improved
-#### repeat
-- The review groups settle in one after another
-
-### Improved
-#### store
-- The shop cards lift under the pointer with a springy shadow, or a badge tilt, and settle on press
-
-### Improved
-#### progress
-- The week's bars grow in one after another, with a reduced-motion fallback
-
-### Improved
-#### mock
-- The result bars grow in one after another and the score badge pops in, with a reduced-motion fallback
-
-### Improved
-#### vocab
-- A right answer settles with a spring and a wrong one shakes, like the learning cards elsewhere
-
-### Improved
-#### store
-- The shop asks you to sign in once at the top instead of repeating the same prompt in every card
-
-### Improved
-#### pronunciation
-- Shortcuts on a desktop: L or Space hears the sample, M toggles the mic, N is the next word, D the meaning
-
-### Improved
-#### scribble
-- Guess from the keyboard on a desktop: 1–4 pick an answer
-
-### Improved
-#### sentence
-- Submit a text with Ctrl/⌘ + Enter from the writing field, with a hint next to the word count
-
-### Improved
-#### dictionary
-- On a desktop the dictionary spreads out and shows its hits in two columns
-- The word of the day steps aside while you search
-
-### Improved
-#### scribble
-- The round length and speed choices work like a real radio group: arrow keys change them
-
-### Improved
-#### alltag
-- The drill's title, lead and prompts speak your interface language
-
 ## 2026-12-07
 
 A profile page, timed mock exams and audio-to-audio conversations
@@ -123,6 +30,7 @@ A profile page, timed mock exams and audio-to-audio conversations
 
 #### settings
 - The legal links (imprint, privacy, terms, credits) moved into Settings → About
+- Backup and restore: your settings, streak, progress and reviews as one file you can keep and load back
 
 #### store
 - A shop page gathers Pro, the streak shield, the Pro gift and the way to your character items
@@ -133,6 +41,10 @@ A profile page, timed mock exams and audio-to-audio conversations
 #### app
 - More room on tablets and desktops: every page's sheet grows with the screen, the home cards flow in two columns on wide screens, and tablets pair the day card with the word of the day
 - The mock exam intro shows your recent attempts and whether you are improving
+
+#### grammar
+- Two more German topics: Konjunktiv II for wishes and polite requests, and the passive with werden + Partizip II
+- Three more English topics: present perfect vs past simple, conditionals type 1 and 2, and comparatives
 
 ### Improved
 #### changelog
@@ -150,6 +62,7 @@ A profile page, timed mock exams and audio-to-audio conversations
 
 #### settings
 - The section with sharing and about links is called "Share and more", since the friends block lives on the profile page
+- The sections rise in one after another
 
 #### speaking
 - Shortcuts for the speaking prompts on a desktop: L hears the prompt, M starts or stops the mic, N moves on
@@ -172,9 +85,11 @@ A profile page, timed mock exams and audio-to-audio conversations
 #### script
 - Walk the letter cards with the arrow keys on a desktop and hear the focused letter with Enter
 - Learn the script from the keyboard on a desktop: Enter starts the quiz, 1–4 answer
+- When your language has no script trainer yet, the page says so in a card with a way to the language settings
 
 #### pronunciation
 - Every label and status line speaks your interface language, not a hardcoded English
+- Shortcuts on a desktop: L or Space hears the sample, M toggles the mic, N is the next word, D the meaning
 
 #### placement
 - Answer the placement exam from the keyboard on a desktop (1–5 to choose, Enter to move on)
@@ -183,21 +98,29 @@ A profile page, timed mock exams and audio-to-audio conversations
 - The result tells you how ready you are: ready, almost, or worth more practice
 - Take the mock exam from the keyboard on a desktop: Enter starts a section, 1–5 answer
 - The mock exam intro shows your recent attempts and whether you are improving
+- The result bars grow in one after another and the score badge pops in, with a reduced-motion fallback
 
 #### store
 - Pro shows how many days are left, not just the end date
+- The shop cards lift under the pointer with a springy shadow, or a badge tilt, and settle on press
+- The shop asks you to sign in once at the top instead of repeating the same prompt in every card
 
 #### dictionary
 - The word of the day prefers words that are due for review, and says when one is
 - The word of the day can go straight into your review queue
 - Walk the search results with the arrow keys and open one with Enter
+- A dice button opens a random dictionary word; the Widerruf page is linked from the settings' legal links
+- On a desktop the dictionary spreads out and shows its hits in two columns
+- The word of the day steps aside while you search
 
 #### grammar
 - Order sentence words from the keyboard on a desktop: a number picks a tile, Backspace takes it back
 - The answer choices of a grammar topic come in a fresh order, so the right one is not always first
+- Practise a grammar topic from the keyboard on a desktop: 1–3 answer, Enter continues
 
 #### alltag
 - Play the everyday drill from the keyboard on a desktop: 1–4 answer, Enter moves on
+- The drill's title, lead and prompts speak your interface language
 
 #### circle
 - Walk the board with the arrow keys in definitions mode and open a cell with Enter
@@ -207,9 +130,29 @@ A profile page, timed mock exams and audio-to-audio conversations
 
 #### vocab
 - Play the quiz from the keyboard on a desktop: 1–4 pick an answer, Enter rates or continues
+- A right answer settles with a spring and a wrong one shakes, like the learning cards elsewhere
 
 #### home
 - Lilith still purrs when you tap or hold her, even with reduced motion – only the automatic motion stops
+
+#### repeat
+- The due words show their article and gender colour, like everywhere else
+- A due word opens in the dictionary with one tap, with its article and meaning
+- The review groups settle in one after another
+
+#### progress
+- The achievement badges cascade in one after another
+- The week's bars grow in one after another, with a reduced-motion fallback
+
+#### insights
+- On a desktop the panels sit in two columns instead of one long strip
+
+#### scribble
+- Guess from the keyboard on a desktop: 1–4 pick an answer
+- The round length and speed choices work like a real radio group: arrow keys change them
+
+#### sentence
+- Submit a text with Ctrl/⌘ + Enter from the writing field, with a hint next to the word count
 
 ## 2026-12-06
 
