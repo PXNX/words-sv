@@ -12,6 +12,12 @@ translated.
 
 ## Unreleased
 
+### Improved
+#### grammar
+- The answer choices of a grammar topic come in a fresh order, so the right one is not always first
+#### home
+- Lilith still purrs when you tap or hold her, even with reduced motion – only the automatic motion stops
+
 ### New
 #### home
 - Word of the day: one word you have not learned yet or keep getting wrong, with its article, type and pronunciation – tap the card to flip it and check the meaning

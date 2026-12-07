@@ -113,7 +113,9 @@
   @keyframes lilith-breathe { 0%,100% { scale:1; } 50% { scale:1.018 1.012; } }
 
   @media (prefers-reduced-motion:reduce) {
-    .home-title,.home-family-people :global(.story-character),.home-lilith,.home-lilith-pet.petting { animation:none; }
+    /* Ambient motion stops: no bob, breathing or hover wiggle. The purr after a tap or hold stays,
+       because the learner asked for it by touching Lilith. */
+    .home-title,.home-family-people :global(.story-character),.home-lilith { animation:none; }
     .home-me:hover{ transform:none; }
     .home-family-people:hover :global(.story-character){ transform:none; }
     .home-lilith-hearts span { animation:none;opacity:1; }
