@@ -13,6 +13,10 @@ translated.
 ## Unreleased
 
 ### Improved
+#### story
+- Finishing a story for the first time is celebrated with a little confetti
+
+### Improved
 #### grammar
 - The answer choices of a grammar topic come in a fresh order, so the right one is not always first
 #### home

@@ -17,6 +17,7 @@
   import type { SoundEffect } from '#lib/feedback/sounds.js';
   import StoryAudioLoader from './StoryAudioLoader.svelte';
   import StoryCharacter from './StoryCharacter.svelte';
+  import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
   import StoryScene from './StoryScene.svelte';
   import { generateStory, hasMissedWords } from './generated';
   import { clearMissedWord, recordMissedWord } from './missedWords';
@@ -166,6 +167,8 @@
   let orders = $state<number[][]>([]);
   let wrong = $state<Record<number, number[]>>({});
   let solved = $state<Record<number, true>>({});
+  // A first finish gets a small celebration; a replay does not.
+  let celebrate = $state(false);
   let transcript = $state<HTMLElement | null>(null);
   let speechSupported = $state(false);
   const lipSync = new LipSync();
@@ -321,6 +324,7 @@ const firstTry = $derived(interactiveIndices.filter((index) => !wrong[index]?.le
     if (interactiveIndices.length > 0 && firstTry === interactiveIndices.length) unlockCosmetic('story');
     const completed = readCompleted();
     if (!completed.includes(id)) {
+      celebrate = true;
       localStorage.setItem(COMPLETED_KEY, JSON.stringify([...completed, id]));
       recordActivity('story', { id });
       void settings.recordStreak('story_completed');
@@ -341,6 +345,7 @@ const firstTry = $derived(interactiveIndices.filter((index) => !wrong[index]?.le
     revealed = 1;
     wrong = {};
     solved = {};
+    celebrate = false;
     orders = playthrough.beats.map((beat) => (isInteractive(beat) ? shuffledOrder(beat.options.length) : []));
     reaction = null;
     audioDone = 0;
@@ -960,6 +965,7 @@ const firstTry = $derived(interactiveIndices.filter((index) => !wrong[index]?.le
         </div>
       {:else if finished}
         <div class="story-finished" dir={interfaceDirection} lang={settings.interfaceLocale}>
+          <ConfettiBurst active={celebrate} />
           <strong>{labels.finished}</strong>
           {#if interactiveIndices.length}<span>{m.story_score({ correct: num(firstTry), total: num(interactiveIndices.length) }, { locale: settings.interfaceLocale })}</span>{/if}
           <div>
@@ -1079,7 +1085,7 @@ const firstTry = $derived(interactiveIndices.filter((index) => !wrong[index]?.le
   /* The cross has its place in every option, so a wrong pick never re-wraps the text. */
   .story-mark { flex:none;display:grid;place-items:center;width:1.1rem;height:1.1rem; }
     .story-continue { justify-self:center;min-width:min(100%,14rem); }
-  .story-finished { display:grid;justify-items:center;gap:.35rem;padding:.8rem;border:1px solid rgba(52,130,77,.4);border-top:3px solid #34824d;border-radius:1rem;background:#fffdf7;text-align:center;font-family:'DM Sans',sans-serif; }
+  .story-finished { position:relative;display:grid;justify-items:center;gap:.35rem;padding:.8rem;border:1px solid rgba(52,130,77,.4);border-top:3px solid #34824d;border-radius:1rem;background:#fffdf7;text-align:center;font-family:'DM Sans',sans-serif; }
   .story-finished strong { color:#34824d;font-family:'DM Serif Display',serif;font-size:1.3rem;font-weight:400; }
   .story-finished span { color:#596477;font-size:.875rem;font-weight:700; }
   .story-finished div { display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin-top:.25rem; }
