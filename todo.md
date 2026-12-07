@@ -361,6 +361,12 @@ wired in" list instead (commit `bed3a0d`). What would unblock each:
   ~12 GB VRAM, needs a character card and a reference clip; no WebLLM/MLC build for the conversation
   models either, and a research base model that does not answer like an assistant. Unblocked by: a
   browser runtime, which would still need a new streaming audio-in/audio-out mode in the app.
+- [ ] `Qwen/Qwen4-35B-A3B` (chat, asked for on 2026-12-07): a mixture-of-experts model with
+  ~35B total parameters and 3B active per token - "A3B" is the compute per token, not the size
+  in memory. No MLC/WebLLM build exists (the app runs chat models through WebLLM), and even a
+  4-bit build is ~18-20 GB of weights, far beyond a phone (the largest wired-in model, Qwen 3.5
+  9B, needs ~6.4 GB). Unblocked by: an MLC build in the `mlc-ai` organization plus a
+  phone-sized (≤ ~3 GB) variant.
 - [ ] `FluidVoice-Labs/fluid-speech-pro` (ASR, not TTS): speech-to-text, and the app has no feature
   that transcribes speech. The Transformers weights need Transformers 5.22+ (the app runs
   transformers.js 4.3.2); the ONNX build targets onnx-asr / sherpa-onnx (Python and C++ runtimes),
