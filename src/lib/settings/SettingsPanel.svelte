@@ -10,7 +10,6 @@
   import { noteLinked } from '#lib/sync/cloudSync.svelte.js';
   import TelegramAccount from './TelegramAccount.svelte';
   import DonateButton from '#lib/store/DonateButton.svelte';
-  import GiftCard from '#lib/store/GiftCard.svelte';
   import WebGpuStatus from './WebGpuStatus.svelte';
   import SettingsSection from './ui/SettingsSection.svelte';
   import SettingRow from './ui/SettingRow.svelte';
@@ -19,10 +18,7 @@
   import IconSchool from '~icons/material-symbols/school-rounded';
   import IconTune from '~icons/material-symbols/tune-rounded';
   import IconVoices from '~icons/material-symbols/graphic-eq-rounded';
-  import IconGroup from '~icons/material-symbols/group-rounded';
   import IconUpdate from '~icons/material-symbols/update-rounded';
-  import { checkInviteRewards } from '#lib/profile/cosmetics.svelte.js';
-  import { INVITE_REWARD_TARGET } from '#lib/profile/cosmetics.js';
   import { naturalReady, naturalState, naturalSupported, playNatural, prepareNatural, synthesizeNatural } from '#lib/story/naturalVoices.svelte.js';
   import { onMount } from 'svelte';
   import SelectMenu from './SelectMenu.svelte';
@@ -39,6 +35,7 @@
   import IconGithub from '~icons/fa6-brands/github';
   import IconLanguage from '~icons/material-symbols/language-rounded';
   import IconShare from '~icons/material-symbols/share-rounded';
+  import IconGroup from '~icons/material-symbols/group-rounded';
   import IconTelegram from '~icons/fa6-brands/telegram';
   import IconLight from '~icons/material-symbols/light-mode-rounded';
   import IconVibrate from '~icons/material-symbols/vibration-rounded';
@@ -83,12 +80,6 @@
     telegramReminders: m.telegram_reminders({}, { locale: settings.interfaceLocale }),
     telegramRemindersHint: m.telegram_reminders_hint({}, { locale: settings.interfaceLocale }),
     telegramRemindersWaiting: m.telegram_reminders_waiting({}, { locale: settings.interfaceLocale }),
-    inviteTitle: m.invite_title({}, { locale: settings.interfaceLocale }),
-    inviteHint: (embers: number) => m.invite_hint({ embers }, { locale: settings.interfaceLocale }),
-    inviteShare: m.invite_share({}, { locale: settings.interfaceLocale }),
-    inviteCopied: m.invite_copied({}, { locale: settings.interfaceLocale }),
-    inviteCount: (count: number) => m.invite_count({ count }, { locale: settings.interfaceLocale }),
-    inviteShareText: m.invite_share_text({}, { locale: settings.interfaceLocale }),
     shareApp: m.share_app({}, { locale: settings.interfaceLocale }),
     legalNav: m.legal_nav({}, { locale: settings.interfaceLocale }),
     legalImprint: m.legal_imprint({}, { locale: settings.interfaceLocale }),
@@ -208,7 +199,7 @@
       learning: `${optionLabel(languageOptions, settings.lang)} · ${settings.vocabularyLevel.toUpperCase()}`,
       app: `${settings.theme === 'dark' ? labels.dark : labels.light} · ${labels.notifications}: ${notificationsEnabled ? on : off}`,
       voices: webgpu.result ? (webgpu.result.status === 'ok' ? m.webgpu_short_ok({}, locale) : m.webgpu_short_failed({}, locale)) : m.webgpu_not_run({}, locale),
-      more: `${telegram ? `${labels.inviteCount(telegram.invited)} · ` : ''}${m.changelog_version({ version: __APP_VERSION__ }, locale)}`
+      more: m.changelog_version({ version: __APP_VERSION__ }, locale)
     };
   });
 
@@ -247,11 +238,9 @@
   let telegramBusy = $state(false);
   // Between opening the bot and pressing Start there; coming back to the app checks again.
   let telegramWaiting = $state(false);
-  let inviteCopied = $state(false);
   function refreshTelegram() {
     void telegramDevice('status').then((status) => {
       telegram = status;
-      checkInviteRewards(status.invited);
       noteLinked(status.linked);
       if (status.reminders) telegramWaiting = false;
     }).catch(() => undefined);
@@ -271,18 +260,6 @@
       telegramBusy = false;
     }
   }
-  async function shareInvite() {
-    const url = telegram?.inviteUrl;
-    if (!url) return;
-    if (navigator.share) {
-      navigator.share({ text: labels.inviteShareText, url }).catch(() => {});
-      return;
-    }
-    await navigator.clipboard?.writeText(`${labels.inviteShareText} ${url}`).catch(() => undefined);
-    inviteCopied = true;
-    setTimeout(() => (inviteCopied = false), 2000);
-  }
-
   function shareApp() {
     const url = typeof location !== 'undefined' ? location.origin + '/' : 'https://words-sv.vercel.app/';
     const title = m.home_title({}, { locale: settings.interfaceLocale });
@@ -321,7 +298,7 @@
   <div class="settings-columns">
     <!-- The learner and their account first: who they are and whether their progress is saved -->
     <section class="settings-me-card panel-play" aria-label={labels.profileTitle}>
-      <a class="settings-me" href="/progress?look=1">
+      <a class="settings-me" href="/profile?look=1">
         <span class="settings-me-avatar" aria-hidden="true"><StoryCharacter id="kumar" avatar={settings.avatar ?? defaultAvatar} mood="happy" /></span>
         <span class="settings-me-text">
           <span class="settings-kicker">{labels.profileTitle}</span>
@@ -396,20 +373,8 @@
     </SettingsSection>
 
     <SettingsSection id="more" index={4} accent="#e86a9a" title={sectionTitles.more} summary={summaries.more}>
-      {#snippet icon()}<IconGroup />{/snippet}
-      {#if telegram?.inviteUrl}
-        <SettingRow label={labels.inviteTitle} hint={labels.inviteHint(telegram.inviteEmbers)} stacked>
-          <div class="settings-invite">
-            <span>🔥 {labels.inviteCount(telegram.invited)}</span>
-            <button type="button" class="btn-play btn-play-sm" onclick={shareInvite}><IconShare aria-hidden="true" />{inviteCopied ? labels.inviteCopied : labels.inviteShare}</button>
-          </div>
-          {#if telegram.invited < INVITE_REWARD_TARGET}
-            <div class="settings-invite-goal" style:--share={telegram.invited / INVITE_REWARD_TARGET}><span aria-hidden="true"></span><small>{m.invite_goal({ count: num(telegram.invited), target: num(INVITE_REWARD_TARGET) }, { locale: settings.interfaceLocale })}</small></div>
-          {/if}
-          <small class="settings-invite-pro">{m.invite_pro_hint({ days: num(7) }, { locale: settings.interfaceLocale })}</small>
-        </SettingRow>
-      {/if}
-      <div class="settings-gift"><GiftCard /></div>
+      {#snippet icon()}<IconShare />{/snippet}
+      <a class="settings-nav" href="/profile"><IconGroup aria-hidden="true" /><span>{m.profile_title({}, { locale: settings.interfaceLocale })}<small>{m.invite_title({}, { locale: settings.interfaceLocale })}</small></span><IconChevronRight aria-hidden="true" class="rtl:rotate-180" /></a>
       <button type="button" class="settings-nav" onclick={shareApp}><IconShare aria-hidden="true" /><span>{labels.shareApp}</span><IconChevronRight aria-hidden="true" class="rtl:rotate-180" /></button>
       {#if telegramHref}<a class="settings-nav" href={telegramHref} target="_blank" rel="noreferrer"><IconTelegram aria-hidden="true" /><span>{labels.telegramShare}</span><IconChevronRight aria-hidden="true" class="rtl:rotate-180" /></a>{/if}
       <h3 class="settings-sub">{sectionTitles.about}</h3>
@@ -470,14 +435,6 @@
   .settings-nav > span { display:grid;flex:1;gap:.1rem; }
   .settings-nav small { font-size:.8125rem;font-weight:700;opacity:.6; }
   .settings-dot { display:inline-block;width:.45rem;height:.45rem;margin-inline-start:.35rem;border-radius:50%;background:var(--color-primary,#e6a527);vertical-align:middle;animation:settings-pulse 1.6s ease-in-out infinite; }
-  .settings-invite { display:flex;align-items:center;justify-content:space-between;gap:.6rem;font-size:.9rem;font-weight:900; }
-  .settings-invite :global(svg) { width:.85rem;height:.85rem; }
-  .settings-invite-goal { display:grid;gap:.3rem; }
-  .settings-invite-goal span { height:.35rem;border-radius:999px;background:linear-gradient(90deg,#2aabee calc(var(--share) * 100%),color-mix(in srgb,currentColor 12%,transparent) 0); }
-  .settings-invite-goal small { font-size:.8125rem;font-weight:800;color:#2a6fa8; }
-  :global(html.dark) .settings-invite-goal small { color:#9cc8ec; }
-  .settings-invite-pro { display:block;font-size:.8125rem;font-weight:700;line-height:1.4;color:var(--text-soft); }
-  .settings-gift { margin:.7rem 0; }
   .settings-legal { display:flex;flex-wrap:wrap;gap:.3rem 1rem;padding-top:.55rem;border-top:1px solid color-mix(in srgb,currentColor 12%,transparent); }
   .settings-legal a { color:inherit;font-size:.8125rem;font-weight:700;opacity:.7;text-decoration:none; transition: opacity .2s ease; }
   .settings-legal a:hover { opacity:1;text-decoration:underline; }
