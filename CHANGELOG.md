@@ -12,61 +12,6 @@ translated.
 
 ## Unreleased
 
-### Improved
-#### settings
-- Each voice engine now says what it can speak: "all languages" or the few it covers
-
-### Improved
-#### profile
-- The invite steps settle in one after another
-
-### Improved
-#### mock
-- The Full/Quick choice is remembered for the next visit
-
-### Improved
-#### grammar
-- The topic cards settle in one after another
-
-### Improved
-#### profile
-- With no level yet, the profile offers the placement test instead of only saying so
-
-### Improved
-#### profile
-- The achievements fill the whole width on a tablet or desktop instead of one half column
-
-### Improved
-#### profile
-- Achievements now live on your profile, and the daily streak only on your progress page
-- The profile is no longer published from the app, and the invite page no longer previews how others see you
-#### home
-- The dictionary card left the home page: the bottom navigation opens it
-
-### Improved
-#### reading
-- A right answer settles and a wrong one shakes in reading and in stories, like the other quizzes
-
-### New
-#### mock
-- A quick version of the mock exam (about half the questions), chosen on the intro, for a short daily practice
-
-### Improved
-#### shadowing
-- Shortcuts on a desktop: L or Space hears the sentence, M toggles the mic, N is the next sentence
-
-### Improved
-#### dictionary
-- The level chips also move with the arrow keys
-
-### New
-#### dictionary
-- Browse the dictionary by level when you are not searching, with a word list and "load more"
-
-### Improved
-#### app
-- The voice engine registry loads only when a voice is really used, cutting about 11 KB from the first visit
-
 ## 2026-12-07
 
 A profile page, timed mock exams and audio-to-audio conversations
@@ -102,6 +47,12 @@ A profile page, timed mock exams and audio-to-audio conversations
 - Two more German topics: Konjunktiv II for wishes and polite requests, and the passive with werden + Partizip II
 - Three more English topics: present perfect vs past simple, conditionals type 1 and 2, and comparatives
 
+#### mock
+- A quick version of the mock exam (about half the questions), chosen on the intro, for a short daily practice
+
+#### dictionary
+- Browse the dictionary by level when you are not searching, with a word list and "load more"
+
 ### Improved
 #### changelog
 - The version history is kept by day, and a folded entry still shows its date and summary
@@ -112,14 +63,17 @@ A profile page, timed mock exams and audio-to-audio conversations
 #### reading
 - Answer the questions from the keyboard on a desktop: 1–4 solve the next open question
 - The text shelf shows how far you got in each text, with a check when every question is solved
+- A right answer settles and a wrong one shakes in reading and in stories, like the other quizzes
 
 #### app
 - The cards on the store, profile and invite pages settle in one after another
+- The voice engine registry loads only when a voice is really used, cutting about 11 KB from the first visit
 
 #### settings
 - The section with sharing and about links is called "Share and more", since the friends block lives on the profile page
 - The sections rise in one after another
 - The voice and conversation model lists work with the arrow keys (Enter or Space picks), with one card in the tab order
+- Each voice engine now says what it can speak: "all languages" or the few it covers
 
 #### speaking
 - Shortcuts for the speaking prompts on a desktop: L hears the prompt, M starts or stops the mic, N moves on
@@ -139,6 +93,11 @@ A profile page, timed mock exams and audio-to-audio conversations
 #### profile
 - A newly reached language level is celebrated with a short confetti and a badge
 - The invite page links to your shared profile and celebrates when the friend reward is reached
+- The invite steps settle in one after another
+- With no level yet, the profile offers the placement test instead of only saying so
+- The achievements fill the whole width on a tablet or desktop instead of one half column
+- Achievements now live on your profile, and the daily streak only on your progress page
+- The profile is no longer published from the app, and the invite page no longer previews how others see you
 
 #### script
 - Walk the letter cards with the arrow keys on a desktop and hear the focused letter with Enter
@@ -158,6 +117,7 @@ A profile page, timed mock exams and audio-to-audio conversations
 - The mock exam intro shows your recent attempts and whether you are improving
 - The result bars grow in one after another and the score badge pops in, with a reduced-motion fallback
 - The level buttons behave like a real radio group: arrow keys move between them, one is in the tab order
+- The Full/Quick choice is remembered for the next visit
 
 #### store
 - Pro shows how many days are left, not just the end date
@@ -171,11 +131,13 @@ A profile page, timed mock exams and audio-to-audio conversations
 - A dice button opens a random dictionary word; the Widerruf page is linked from the settings' legal links
 - On a desktop the dictionary spreads out and shows its hits in two columns
 - The word of the day steps aside while you search
+- The level chips also move with the arrow keys
 
 #### grammar
 - Order sentence words from the keyboard on a desktop: a number picks a tile, Backspace takes it back
 - The answer choices of a grammar topic come in a fresh order, so the right one is not always first
 - Practise a grammar topic from the keyboard on a desktop: 1–3 answer, Enter continues
+- The topic cards settle in one after another
 
 #### alltag
 - Play the everyday drill from the keyboard on a desktop: 1–4 answer, Enter moves on
@@ -194,6 +156,7 @@ A profile page, timed mock exams and audio-to-audio conversations
 #### home
 - Lilith still purrs when you tap or hold her, even with reduced motion – only the automatic motion stops
 - The channel chips behave like a real radio group: arrow keys move between them, and only the chosen one is in the tab order
+- The dictionary card left the home page: the bottom navigation opens it
 
 #### repeat
 - The due words show their article and gender colour, like everywhere else
@@ -216,6 +179,9 @@ A profile page, timed mock exams and audio-to-audio conversations
 
 #### sentence
 - Submit a text with Ctrl/⌘ + Enter from the writing field, with a hint next to the word count
+
+#### shadowing
+- Shortcuts on a desktop: L or Space hears the sentence, M toggles the mic, N is the next sentence
 
 ### Fixed
 #### progress
