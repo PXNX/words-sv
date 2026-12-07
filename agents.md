@@ -111,6 +111,9 @@ its feature's main component.
   `<mode>` is the game / system touched (e.g. `home`, `profile`, `settings`, `streak`).
 - Do not push after every commit. Commit feature by feature and leave the commits local; push
   only when the user asks for it (or when shipping a version).
+- Push in batches, not commit by commit: every push to `main` triggers Vercel and its CI, and
+  frequent pushes hit Vercel's rate limits and make deployments fail. Collect a few commits
+  (roughly 3-10) before one `git push`, and never retry a rate-limited deploy in a loop.
 - If work was interrupted, pick up exactly where it left off; do not summarize prior turns to the
   user.
 
