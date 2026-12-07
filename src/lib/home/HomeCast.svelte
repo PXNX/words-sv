@@ -62,7 +62,7 @@
 <header class="home-header">
   <PhysicsTiles letters={FLOATING_TILES} />
   <div class="home-hello">
-    <a class="home-me" href="/progress" aria-label={m.stats_title({}, locale)}><StoryCharacter id="kumar" avatar={settings.avatar ?? defaultAvatar} mood="happy" /></a>
+    <a class="home-me" href="/profile" aria-label={m.profile_title({}, locale)}><StoryCharacter id="kumar" avatar={settings.avatar ?? defaultAvatar} mood="happy" /></a>
     <div class="home-hello-text">
       <h1 class="home-title">{m.home_greeting({ name: settings.firstName }, locale)}</h1>
       <span class="home-cast-note">{m.home_cast({}, locale)}</span>
