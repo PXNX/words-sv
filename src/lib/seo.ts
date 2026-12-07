@@ -248,6 +248,12 @@ export const pages: Record<string, PageMeta> = {
     kicker: 'Profil',
     icon: 'account-circle-rounded'
   },
+  '/profile/[code]': {
+    title: 'Geteiltes Profil',
+    description: 'Ein Freund hat sein WordCircle-Profil geteilt: Figur, Sprachen und Stufen auf einen Blick.',
+    kicker: 'Profil',
+    icon: 'account-circle-rounded'
+  },
   '/invite': {
     title: 'Freunde einladen',
     description: 'Teile deinen Einladungslink: Freunde lernen mit dir, und du sammelst Glut und Belohnungen.',

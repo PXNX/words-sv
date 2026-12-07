@@ -1429,5 +1429,21 @@
   "account_terms_before": "Mit der Anmeldung akzeptierst du unsere ",
   "account_terms_privacy": "Datenschutzerklärung",
   "account_terms_and": " und die ",
-  "account_terms_withdrawal": "Widerrufsbelehrung"
+  "account_terms_withdrawal": "Widerrufsbelehrung",
+  "public_profile_join": "Auch WordCircle lernen",
+  "public_profile_missing": "Dieses Profil gibt es nicht",
+  "public_profile_missing_hint": "Der Link ist vielleicht abgelaufen – Profile werden gelöscht, wenn jemand sie nicht mehr teilen möchte.",
+  "public_profile_failed": "Gerade nicht erreichbar",
+  "public_profile_failed_hint": "Das Profil konnte nicht geladen werden. Versuch es gleich noch einmal.",
+  "public_profile_home": "Zu WordCircle",
+  "profile_public_title": "Profil teilen",
+  "profile_public_hint": "Freunde können dein Profil über einen Link öffnen – geteilt werden nur Name, Figur, Sprachen und Stufen.",
+  "profile_public_publish": "Profil veröffentlichen",
+  "profile_public_ready": "Dein Profil ist online:",
+  "profile_public_copy": "Link kopieren",
+  "profile_public_copied": "Kopiert ✓",
+  "profile_public_open": "Profil ansehen",
+  "profile_public_unpublish": "Nicht mehr teilen",
+  "profile_public_needs_login": "Melde dich zuerst mit Telegram an, dann kann dein Profil online gehen.",
+  "profile_public_failed": "Das hat nicht geklappt. Versuch es noch einmal."
 }

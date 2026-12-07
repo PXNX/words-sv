@@ -62,3 +62,25 @@ export type SyncReply = v.InferOutput<typeof SyncReplySchema>;
 
 /** A reply that came back but is not what the endpoint promises. */
 export const OkSchema = v.object({ ok: v.optional(v.boolean()) });
+
+/** One language on a shared profile: its code and the level reached (null when none yet). */
+export const PublicLevelSchema = v.object({ code: v.string(), level: v.nullable(v.string()) });
+
+/** What the server answers for a published profile: only what the learner chose to share. */
+export const PublicProfileSchema = v.object({
+  ok: v.literal(true),
+  profile: v.object({
+    name: v.string(),
+    avatar: v.record(v.string(), v.string()),
+    levels: v.array(PublicLevelSchema),
+    streak: v.number(),
+    updatedAt: v.nullable(v.string())
+  })
+});
+
+/** The publish/unpublish answer: the share code, null after unpublishing. */
+export const PublicProfilePublishSchema = v.object({
+  ok: v.literal(true),
+  linked: v.optional(v.boolean()),
+  code: v.optional(v.nullable(v.string()))
+});

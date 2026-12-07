@@ -14,6 +14,10 @@ translated.
 
 ### New
 #### profile
+- Share your profile with friends: publish it (opt-in) and send the /profile/<code> link – only name, character, languages and levels are shown, never your Telegram id
+
+### New
+#### profile
 - Signing in now asks you to accept the terms, the privacy note and the withdrawal information first
 - A Widerruf page: how to unlink your account, object to processing and get an accidental donation back
 

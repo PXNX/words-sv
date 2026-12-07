@@ -1429,5 +1429,21 @@
   "account_terms_before": "By signing in you accept our ",
   "account_terms_privacy": "privacy policy",
   "account_terms_and": " and the ",
-  "account_terms_withdrawal": "withdrawal policy"
+  "account_terms_withdrawal": "withdrawal policy",
+  "public_profile_join": "Learn with WordCircle too",
+  "public_profile_missing": "This profile does not exist",
+  "public_profile_missing_hint": "The link may have expired – profiles are deleted when their owner stops sharing them.",
+  "public_profile_failed": "Not reachable right now",
+  "public_profile_failed_hint": "The profile could not be loaded. Try again in a moment.",
+  "public_profile_home": "To WordCircle",
+  "profile_public_title": "Share your profile",
+  "profile_public_hint": "Friends can open your profile from a link – only your name, character, languages and levels are shared.",
+  "profile_public_publish": "Publish profile",
+  "profile_public_ready": "Your profile is online:",
+  "profile_public_copy": "Copy link",
+  "profile_public_copied": "Copied ✓",
+  "profile_public_open": "View profile",
+  "profile_public_unpublish": "Stop sharing",
+  "profile_public_needs_login": "Sign in with Telegram first, then your profile can go online.",
+  "profile_public_failed": "That did not work. Try again."
 }

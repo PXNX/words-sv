@@ -19,7 +19,9 @@
   import { checkInviteRewards } from './cosmetics.svelte.js';
   import { INVITE_REWARD_TARGET } from './cosmetics.js';
   import { noteLinked } from '#lib/sync/cloudSync.svelte.js';
+  import { publishProfile, publicProfileState, unpublishProfile } from './publicProfile.svelte.js';
   import IconShare from '~icons/material-symbols/share-rounded';
+  import IconLink from '~icons/material-symbols/link-rounded';
   import IconChevronRight from '~icons/material-symbols/chevron-right-rounded';
 
   const locale = $derived({ locale: settings.interfaceLocale });
@@ -27,6 +29,25 @@
 
   let telegram = $state<TelegramStatus | null>(null);
   let inviteCopied = $state(false);
+  // Publishing is opt-in: the card explains what would be shared and only sends it when asked.
+  let needsLogin = $state(false);
+  let profileCopied = $state(false);
+  const shareUrl = $derived(publicProfileState.code && typeof location !== 'undefined' ? `${location.origin}/profile/${publicProfileState.code}` : '');
+  async function publish() {
+    needsLogin = false;
+    const code = await publishProfile().catch(() => undefined);
+    if (code === null) needsLogin = true;
+  }
+  async function copyProfileLink() {
+    if (!shareUrl || !navigator.clipboard) return;
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      profileCopied = true;
+      setTimeout(() => (profileCopied = false), 2000);
+    } catch {
+      profileCopied = false;
+    }
+  }
 
   function refreshTelegram() {
     void telegramDevice('status').then((status) => {
@@ -95,6 +116,24 @@
     <a class="profile-progress" href="/invite">{m.invite_title({}, locale)}<IconChevronRight aria-hidden="true" class="rtl:rotate-180" /></a>
     <div class="profile-gift"><GiftCard /></div>
   </section>
+
+  <section class="panel-play profile-card" aria-labelledby="profile-public-heading">
+    <h2 id="profile-public-heading" class="profile-kicker">{m.profile_public_title({}, locale)}</h2>
+    {#if publicProfileState.code}
+      <p class="profile-public-text">{m.profile_public_ready({}, locale)}</p>
+      <div class="profile-public-link">
+        <input readonly value={shareUrl} aria-label={m.profile_public_ready({}, locale)} onfocus={(event) => event.currentTarget.select()} />
+        <button type="button" class="btn-play btn-play-sm" onclick={() => void copyProfileLink()}><IconLink aria-hidden="true" />{profileCopied ? m.profile_public_copied({}, locale) : m.profile_public_copy({}, locale)}</button>
+      </div>
+      <a class="profile-progress" href={`/profile/${publicProfileState.code}`}>{m.profile_public_open({}, locale)}<IconChevronRight aria-hidden="true" class="rtl:rotate-180" /></a>
+      <button type="button" class="btn-play btn-play-soft btn-play-sm profile-public-action" disabled={publicProfileState.busy} onclick={() => void unpublishProfile()}>{m.profile_public_unpublish({}, locale)}</button>
+    {:else}
+      <p class="profile-public-text">{m.profile_public_hint({}, locale)}</p>
+      <button type="button" class="btn-play btn-play-sun btn-play-sm profile-public-action" disabled={publicProfileState.busy} onclick={() => void publish()}><IconShare aria-hidden="true" />{m.profile_public_publish({}, locale)}</button>
+    {/if}
+    {#if needsLogin}<small class="profile-public-note">{m.profile_public_needs_login({}, locale)}</small>{/if}
+    {#if publicProfileState.failed}<small class="profile-public-note error">{m.profile_public_failed({}, locale)}</small>{/if}
+  </section>
 </section>
 
 <style>
@@ -113,6 +152,13 @@
   .profile-name { margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text);font-family:var(--font-display);font-size:1.45rem;line-height:1.1; }
   .profile-hint { margin:0;color:var(--text-soft);font-size:.8125rem;font-weight:700;line-height:1.4; }
   .profile-editor { margin-top:.2rem; }
+  .profile-public-text { margin:0;color:var(--text-soft);font-size:.9rem;font-weight:700;line-height:1.45; }
+  .profile-public-link { display:flex;flex-wrap:wrap;gap:.4rem; }
+  .profile-public-link input { flex:1 1 12rem;min-width:0;padding:.45rem .6rem;border:1.5px solid color-mix(in oklch,currentColor 22%,transparent);border-radius:.6rem;background:color-mix(in oklch,var(--paper) 80%,transparent);color:var(--text);font:inherit;font-size:.84rem;font-weight:700; }
+  .profile-public-action { justify-self:start; }
+  .profile-public-note { color:var(--text-soft);font-size:.8125rem;font-weight:800; }
+  .profile-public-note.error { color:#b23a3a; }
+  .profile-public-link :global(svg), .profile-public-action :global(svg) { width:.95rem;height:.95rem; }
   .profile-progress { display:flex;align-items:center;justify-content:space-between;gap:.4rem;margin-top:.2rem;padding-top:.6rem;border-top:1.5px dashed color-mix(in srgb, currentColor 18%, transparent);color:var(--color-accent);font-size:.9rem;font-weight:900;text-decoration:none; }
   .profile-progress :global(svg) { width:1.1rem;height:1.1rem; transition: transform .2s ease; }
   .profile-progress:hover :global(svg) { transform: translateX(3px); }
