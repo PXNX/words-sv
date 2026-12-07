@@ -1,17 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { backupJson, collectBackup, parseBackup, restoreBackup } from '../src/lib/state/backup';
+import { memoryStorage } from './support/storage';
 
-function memoryStorage(initial: Record<string, string> = {}) {
-  const data = new Map(Object.entries(initial));
-  return {
-    data,
-    get length() { return data.size; },
-    key: (index: number) => [...data.keys()][index] ?? null,
-    getItem: (key: string) => data.get(key) ?? null,
-    setItem: (key: string, value: string) => { data.set(key, value); },
-    removeItem: (key: string) => { data.delete(key); }
-  };
-}
 
 describe('backup and restore', () => {
   it('collects only the app entries', () => {

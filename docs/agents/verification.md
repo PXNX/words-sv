@@ -25,6 +25,16 @@ advisory Lighthouse pass. Never report a change as clean without having seen at 
 - Tests spawn one worker per file by default; `tests/vitest.server.config.ts` keeps `maxWorkers: 2`.
   Do not raise it.
 
+## Test environment
+
+Pure modules run in Vitest's node environment. The shared helpers in `tests/support/` cover what
+the app reads from the platform:
+
+- `storage.ts`: `memoryStorage(initial)` is a real `Storage`; `withStorage(initial, fn)` installs it
+  as `localStorage` for `fn` and restores the global afterwards (even on a throw); `atTime(iso, fn)`
+  fixes the clock. Use them for anything that reads localStorage or dates instead of ad-hoc mocks.
+- `api.ts`: `responseCapture()` is the stand-in for a serverless response, with the captured body.
+
 ## Checking UI changes
 
 For visual work, use the T3 browser preview (or any browser) against `http://localhost:5317`:
