@@ -53,6 +53,14 @@ Things that cost time before. Check the list when a failure looks unrelated to y
   `wordcircle-first-name-v1` (and often `wordcircle-root-onboarding-v1=complete`) set first.
 - The dev server is pinned to port 5317; the production preview (`bun run preview`) is on 4173.
 
+## Budgets
+
+- Every locale chunk carries the German fallback, so one new German message grows *all* of them.
+  The largest (`fa`) sits at ~59 of its 60 KB budget: a handful more messages may need a budget
+  decision (`scripts/bundle-budget.ts`) rather than a silent failure in CI.
+- The shell budget is the other tight one; heavy registries (voice engines, models) belong behind a
+  dynamic import in the root layout, not in a static one.
+
 ## Git
 
 - Several sessions may share the checkout. Never `git add -A`, never stash/reset files you did not
