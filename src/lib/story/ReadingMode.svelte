@@ -12,6 +12,7 @@ import { page } from '$app/state';
   import { readingCatalog } from './storyPacks.svelte';
   import { isCorrectAnswer, readingParagraphs } from './prose';
   import { shelfProgress } from './shelfProgress';
+  import { quizKeyAction } from '#lib/learn/keyboard.js';
   import {
     isReadingArticle,
     lookupReadingWord,
@@ -272,7 +273,21 @@ import { page } from '$app/state';
   }
 
   function handleKeydown(event: KeyboardEvent) {
-    if (event.key === 'Escape' && sheet) closeSheet();
+    if (event.key === 'Escape' && sheet) { closeSheet(); return; }
+    if (sheet || event.metaKey || event.ctrlKey || event.altKey) return;
+    if (event.target instanceof Element && event.target.closest('input, textarea, select, [contenteditable="true"], dialog')) return;
+    // On a desktop the next open question answers by number, like the other quizzes.
+    if (!current) return;
+    const open = current.questions.findIndex((_, index) => !currentSolved[index]);
+    const question = current.questions[open];
+    if (!question) return;
+    const action = quizKeyAction(event.key, { choices: question.options.length, answer: null });
+    if (action?.type !== 'choose') return;
+    const option = question.options[action.index];
+    if (option === undefined) return;
+    event.preventDefault();
+    choose(option, open);
+    void paper?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
 
   function choose(option: string, index: number) {
@@ -437,6 +452,7 @@ import { page } from '$app/state';
     {#if current.questions.length}
       <section class="reading-questions" aria-label={labels.questions}>
         <h2>{labels.questions}</h2>
+        <p class="reading-keys" aria-hidden="true">{m.reading_keys({ count: current.questions.find((_, index) => !currentSolved[index])?.options.length ?? current.questions[0]!.options.length }, { locale: settings.interfaceLocale })}</p>
         <ol>
           {#each shuffled(current.questions.map((question, index) => ({ question, index })), 0) as { question, index } (index)}
             <li class:solved={currentSolved[index]}>
@@ -599,6 +615,8 @@ import { page } from '$app/state';
   .reading-questions li.solved .reading-question-badge { background:#cfe6d4;color:#34824d; }
   .reading-questions li p { margin:0;color:#172a45;font-family:'DM Sans',sans-serif;font-size:.9rem;font-weight:800;line-height:1.4; }
   .reading-options { display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.45rem; }
+  .reading-keys { margin:-.15rem 0 0;color:#7b8494;font-size:.75rem;font-weight:800;letter-spacing:.04em; }
+  @media (pointer: coarse) { .reading-keys { display:none; } }
   .reading-options button { flex:1 1 10rem; }
   /* a wrong pick turns red and stays readable (not greyed out like a disabled button) */
   .reading-options button { justify-content:space-between;gap:.5rem;text-align:start; }

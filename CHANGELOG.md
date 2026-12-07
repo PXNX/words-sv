@@ -13,6 +13,10 @@ translated.
 ## Unreleased
 
 ### Improved
+#### reading
+- Answer the questions from the keyboard on a desktop: 1–4 solve the next open question
+
+### Improved
 #### app
 - The cards on the store, profile and invite pages settle in one after another
 #### settings
