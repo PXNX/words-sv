@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ownedItems, PRODUCTS, product, SHOP_ITEMS, stillUseful } from '../src/lib/store/catalog';
+import { ownedItems, proDaysLeft, PRODUCTS, product, SHOP_ITEMS, stillUseful } from '../src/lib/store/catalog';
 import { checkoutProblem, parseStorePayload, STORE_PRODUCTS, storePayload } from '../server/_lib/store.js';
 import { createPurchaseEndpoint } from '../server/telegram/purchase.js';
 import { createStoreEndpoint } from '../server/store/index.js';
@@ -125,5 +125,17 @@ describe('store endpoints', () => {
     const anonymous = responseCapture();
     await createStoreEndpoint({ databaseProvider: () => fakeDatabase(null), telegram })({ method: 'POST', body: { deviceId: 'device_0123456789abcdef', action: 'invoice', product: 'pro' } }, anonymous);
     expect(anonymous.result.body).toMatchObject({ linked: false });
+  });
+});
+
+describe('pro days left', () => {
+  const day = 24 * 60 * 60 * 1000;
+  it('rounds a part day up and stops at zero', () => {
+    expect(proDaysLeft(1000 + day, 1000)).toBe(1);
+    expect(proDaysLeft(1000 + day + 1, 1000)).toBe(2);
+    expect(proDaysLeft(1000 + 3.2 * day, 1000)).toBe(4);
+    expect(proDaysLeft(1000, 1000)).toBe(0);
+    expect(proDaysLeft(500, 1000)).toBe(0);
+    expect(proDaysLeft(null, 1000)).toBe(0);
   });
 });

@@ -10,7 +10,7 @@
   import { num } from '#lib/format/num.svelte.js';
   import { haptic } from '#lib/feedback/haptics.js';
   import { network } from '#lib/offline/network.svelte.js';
-  import { PRODUCTS } from './catalog.js';
+  import { proDaysLeft, PRODUCTS } from './catalog.js';
   import { cloudSync } from '#lib/sync/cloudSync.svelte.js';
   import { buy, proActive, storeState } from './storeClient.svelte.js';
   import StoreSignIn from './StoreSignIn.svelte';
@@ -36,7 +36,7 @@
   <div class="pro-text">
     <strong>{m.store_pro_title({}, locale)}</strong>
     <p>{m.store_pro_benefit({}, locale)}</p>
-    <small>{active ? m.store_pro_active({ date: formatDate(settings.formatContext, storeState.proUntil!, 'dayMonth') }, locale) : m.store_pro_terms({ stars: num(pro.stars) }, locale)}</small>
+    <small>{active ? `${m.store_pro_active({ date: formatDate(settings.formatContext, storeState.proUntil!, 'dayMonth') }, locale)} · ${m.store_pro_days_left({ days: num(proDaysLeft(storeState.proUntil)) }, locale)}` : m.store_pro_terms({ stars: num(pro.stars) }, locale)}</small>
   </div>
   {#if !active}
     {#if linked}

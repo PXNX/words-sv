@@ -61,3 +61,11 @@ export function withProduct<T extends Record<string, string>>(look: T, entry: Pr
   }
   return next as T;
 }
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+/** Whole days of Pro left, rounded up (a few hours left still says 1), 0 when it ran out. */
+export function proDaysLeft(proUntil: number | null | undefined, now = Date.now()): number {
+  if (!proUntil || proUntil <= now) return 0;
+  return Math.ceil((proUntil - now) / DAY_MS);
+}

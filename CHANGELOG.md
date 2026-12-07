@@ -13,6 +13,12 @@ translated.
 ## Unreleased
 
 ### Improved
+#### store
+- Pro shows how many days are left, not just the end date
+#### profile
+- The invite page links to your shared profile and celebrates when the friend reward is reached
+
+### Improved
 #### dictionary
 - The word of the day prefers words that are due for review, and says when one is
 

@@ -1446,5 +1446,8 @@
   "profile_public_unpublish": "Stop sharing",
   "profile_public_needs_login": "Sign in with Telegram first, then your profile can go online.",
   "profile_public_failed": "That did not work. Try again.",
-  "word_of_day_due": "Due"
+  "word_of_day_due": "Due",
+  "store_pro_days_left": "{days} days left",
+  "invite_public_link": "View your shared profile",
+  "invite_reward_earned": "Reward reached – your character gets the exclusive top!"
 }
