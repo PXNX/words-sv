@@ -35,6 +35,8 @@
   import IconLanguage from '~icons/material-symbols/language-rounded';
   import IconShare from '~icons/material-symbols/share-rounded';
   import IconStore from '~icons/material-symbols/storefront-rounded';
+  import IconBackup from '~icons/material-symbols/settings-backup-restore-rounded';
+  import BackupSettings from './BackupSettings.svelte';
   import IconGroup from '~icons/material-symbols/group-rounded';
   import IconTelegram from '~icons/fa6-brands/telegram';
   import IconLight from '~icons/material-symbols/light-mode-rounded';
@@ -187,6 +189,7 @@
     reminders: m.settings_section_reminders({}, { locale: settings.interfaceLocale }),
     voices: m.settings_section_voices({}, { locale: settings.interfaceLocale }),
     more: m.settings_section_more({}, { locale: settings.interfaceLocale }),
+    backup: m.settings_section_backup({}, { locale: settings.interfaceLocale }),
     models: m.models_title({}, { locale: settings.interfaceLocale }),
     about: m.settings_section_about({}, { locale: settings.interfaceLocale })
   });
@@ -352,6 +355,11 @@
       <SettingRow label={labels.notifications} hint={notificationMessage || labels.notificationsHint} labelFor="setting-notifications"><input id="setting-notifications" type="checkbox" class="toggle toggle-sm toggle-primary" checked={notificationsEnabled} disabled={notificationBusy} onchange={(event) => toggleNotifications((event.currentTarget as HTMLInputElement).checked)} /></SettingRow>
       <!-- Always shown; the switch waits (disabled) until the server answered. -->
         <SettingRow label={labels.telegramReminders} hint={telegramWaiting ? labels.telegramRemindersWaiting : labels.telegramRemindersHint} labelFor="setting-telegram">{#snippet icon()}<IconTelegram />{/snippet}<input id="setting-telegram" type="checkbox" class="toggle toggle-sm toggle-primary" checked={telegram?.reminders ?? false} disabled={telegramBusy || !telegram} onchange={(event) => toggleTelegram(event.currentTarget as HTMLInputElement)} /></SettingRow>
+    </SettingsSection>
+
+    <SettingsSection id="backup" index={5} accent="#4b78c2" title={sectionTitles.backup}>
+      {#snippet icon()}<IconBackup />{/snippet}
+      <BackupSettings />
     </SettingsSection>
 
     <SettingsSection id="voices" index={3} accent="#e6a527" title={sectionTitles.voices} summary={summaries.voices}>

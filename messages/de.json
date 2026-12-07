@@ -1499,5 +1499,11 @@
   "sentence_submit_hint": "Strg/⌘ + Enter zum Absenden",
   "scribble_keys": "1–{count} wählen",
   "pronunciation_keys": "L hören · M sprechen · N weiter",
-  "dictionary_random": "Zufälliges Wort"
+  "dictionary_random": "Zufälliges Wort",
+  "settings_section_backup": "Sicherung",
+  "backup_hint": "Einstellungen, Serie, Fortschritt und Wiederholungen als eine Datei sichern – und später wieder laden.",
+  "backup_export": "Sicherung herunterladen",
+  "backup_import": "Sicherung laden",
+  "backup_confirm": "Deine jetzigen Daten werden ersetzt. Fortfahren?",
+  "backup_invalid": "Das ist keine WordCircle-Sicherung."
 }

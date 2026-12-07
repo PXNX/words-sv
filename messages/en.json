@@ -1499,5 +1499,11 @@
   "sentence_submit_hint": "Ctrl/⌘ + Enter to submit",
   "scribble_keys": "1–{count} to choose",
   "pronunciation_keys": "L listen · M speak · N next",
-  "dictionary_random": "Random word"
+  "dictionary_random": "Random word",
+  "settings_section_backup": "Backup",
+  "backup_hint": "Save settings, streak, progress and reviews in one file – and load it back later.",
+  "backup_export": "Download backup",
+  "backup_import": "Load backup",
+  "backup_confirm": "Your current data will be replaced. Continue?",
+  "backup_invalid": "That is not a WordCircle backup."
 }

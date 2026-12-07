@@ -12,6 +12,10 @@ translated.
 
 ## Unreleased
 
+### New
+#### settings
+- Backup and restore: your settings, streak, progress and reviews as one file you can keep and load back
+
 ### Improved
 #### settings
 - The sections rise in one after another
