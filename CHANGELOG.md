@@ -19,6 +19,9 @@ translated.
 #### profile
 - Your name and your look are changed on the profile page; the profile card on the progress page links there
 
+#### settings
+- The shop link and the "show the tutorials again" entry are gone from the settings
+
 ### Fixed
 #### dark mode
 - Kickers, speaker names, hints and status colors stay readable on the dark background

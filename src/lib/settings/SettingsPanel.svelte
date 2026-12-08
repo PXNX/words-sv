@@ -34,10 +34,7 @@
   import IconGithub from '~icons/fa6-brands/github';
   import IconLanguage from '~icons/material-symbols/language-rounded';
   import IconShare from '~icons/material-symbols/share-rounded';
-  import IconStore from '~icons/material-symbols/storefront-rounded';
   import IconBackup from '~icons/material-symbols/settings-backup-restore-rounded';
-  import { resetTutorials } from '#lib/app/tutorials.js';
-  import IconSchoolAgain from '~icons/material-symbols/school-rounded';
   import BackupSettings from './BackupSettings.svelte';
   import IconGroup from '~icons/material-symbols/group-rounded';
   import IconTelegram from '~icons/fa6-brands/telegram';
@@ -281,13 +278,6 @@
 
   // A dot on the version row until the learner has opened the version history for the newest release.
   let hasUnseenRelease = $state(false);
-  // The guided rounds show once; this opens them again for anyone who wants a refresher.
-  let tutorialsReset = $state(false);
-  function showTutorialsAgain() {
-    resetTutorials();
-    tutorialsReset = true;
-    setTimeout(() => (tutorialsReset = false), 2500);
-  }
   function openChangelog() {
     hasUnseenRelease = false;
     changelogSheet.open = true;
@@ -393,8 +383,6 @@
     <SettingsSection id="more" index={5} accent="#e86a9a" title={sectionTitles.more} summary={summaries.more}>
       {#snippet icon()}<IconShare />{/snippet}
       <a class="settings-nav" href="/profile"><IconGroup aria-hidden="true" /><span>{m.profile_title({}, { locale: settings.interfaceLocale })}<small>{m.invite_title({}, { locale: settings.interfaceLocale })}</small></span><IconChevronRight aria-hidden="true" class="rtl:rotate-180" /></a>
-      <a class="settings-nav" href="/store"><IconStore aria-hidden="true" /><span>{m.store_page_title({}, { locale: settings.interfaceLocale })}<small>{m.store_page_lead({}, { locale: settings.interfaceLocale })}</small></span><IconChevronRight aria-hidden="true" class="rtl:rotate-180" /></a>
-      <button type="button" class="settings-nav" onclick={showTutorialsAgain}><IconSchoolAgain aria-hidden="true" /><span>{tutorialsReset ? m.settings_tutorials_reset({}, { locale: settings.interfaceLocale }) : m.settings_tutorials_again({}, { locale: settings.interfaceLocale })}</span><IconChevronRight aria-hidden="true" class="rtl:rotate-180" /></button>
       <button type="button" class="settings-nav" onclick={shareApp}><IconShare aria-hidden="true" /><span>{labels.shareApp}</span><IconChevronRight aria-hidden="true" class="rtl:rotate-180" /></button>
       {#if telegramHref}<a class="settings-nav" href={telegramHref} target="_blank" rel="noreferrer"><IconTelegram aria-hidden="true" /><span>{labels.telegramShare}</span><IconChevronRight aria-hidden="true" class="rtl:rotate-180" /></a>{/if}
       <h3 class="settings-sub">{sectionTitles.about}</h3>
