@@ -8,7 +8,7 @@
   import { onMount } from 'svelte';
   import { m } from '#lib/paraglide/messages.js';
   import { getTextDirection } from '#lib/paraglide/runtime.js';
-  import { settings } from '#lib/state/settings.svelte.js';
+  import { settings, FIRST_NAME_MAX_LENGTH } from '#lib/state/settings.svelte.js';
   import AvatarEditor from './AvatarEditor.svelte';
   import ProfileIdentity from './ProfileIdentity.svelte';
   import ProgressAchievements from '#lib/progress/ProgressAchievements.svelte';
@@ -21,12 +21,35 @@
   import { noteLinked } from '#lib/sync/cloudSync.svelte.js';
   import IconShare from '~icons/material-symbols/share-rounded';
   import IconChevronRight from '~icons/material-symbols/chevron-right-rounded';
+  import IconEdit from '~icons/material-symbols/edit-rounded';
+  import IconCheck from '~icons/material-symbols/check-circle-rounded';
+  import IconClose from '~icons/material-symbols/close-rounded';
 
   const locale = $derived({ locale: settings.interfaceLocale });
   const interfaceDirection = $derived(getTextDirection(settings.interfaceLocale));
 
   let telegram = $state<TelegramStatus | null>(null);
   let inviteCopied = $state(false);
+
+  // The name is changed here, on the profile page; the progress page only links to it.
+  let editingName = $state(false);
+  let nameDraft = $state('');
+  function startNameEdit() {
+    nameDraft = settings.firstName;
+    editingName = true;
+  }
+  function submitName(event: SubmitEvent) {
+    event.preventDefault();
+    const name = nameDraft.trim();
+    if (!name) return;
+    settings.setFirstName(name);
+    nameDraft = settings.firstName;
+    editingName = false;
+  }
+  function cancelNameEdit() {
+    editingName = false;
+    nameDraft = settings.firstName;
+  }
 
   function refreshTelegram() {
     void telegramDevice('status').then((status) => {
@@ -63,7 +86,19 @@
     <div class="profile-head">
       <span class="profile-face"><StoryCharacter id="kumar" avatar={settings.avatar ?? defaultAvatar} mood="happy" /></span>
       <div class="profile-me">
-        <p class="profile-name">{settings.firstName || m.profile_name_empty({}, locale)}</p>
+        {#if editingName}
+          <form class="profile-name-row" onsubmit={submitName}>
+            <!-- svelte-ignore a11y_autofocus -->
+            <input class="profile-name-input" bind:value={nameDraft} type="text" autocomplete="given-name" autocapitalize="words" maxlength={FIRST_NAME_MAX_LENGTH} aria-label={m.profile_name_edit({}, locale)} autofocus />
+            <button type="submit" class="profile-edit" aria-label={m.profile_name_save({}, locale)} title={m.profile_name_save({}, locale)}><IconCheck aria-hidden="true" /></button>
+            <button type="button" class="profile-edit" aria-label={m.profile_name_cancel({}, locale)} title={m.profile_name_cancel({}, locale)} onclick={cancelNameEdit}><IconClose aria-hidden="true" /></button>
+          </form>
+        {:else}
+          <div class="profile-name-row">
+            <p class="profile-name">{settings.firstName || m.profile_name_empty({}, locale)}</p>
+            <button type="button" class="profile-edit" aria-label={m.profile_name_edit({}, locale)} title={m.profile_name_edit({}, locale)} onclick={startNameEdit}><IconEdit aria-hidden="true" /></button>
+          </div>
+        {/if}
         <p class="profile-hint">{m.profile_hint({}, locale)}</p>
       </div>
     </div>
@@ -110,7 +145,13 @@
   .profile-face:focus-visible { outline:3px dashed var(--sun);outline-offset:3px; }
   :global(html.dark) .profile-face { background:#2b4a73; }
   .profile-me { display:grid;gap:.15rem;min-width:0; }
+  .profile-name-row { display:flex;align-items:center;gap:.35rem;min-width:0; }
   .profile-name { margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text);font-family:var(--font-display);font-size:1.45rem;line-height:1.1; }
+  .profile-name-input { min-width:0;flex:1;min-height:2rem;padding:.15rem .5rem;border:2px solid var(--play-line);border-radius:.55rem;background:#fffdf7;color:#172a45;font-size:.95rem;font-weight:800;outline:0; }
+  .profile-edit { display:grid;place-items:center;flex:none;width:1.7rem;height:1.7rem;padding:0;border:1.5px solid var(--play-line);border-radius:999px;background:transparent;color:var(--play-ink,#172a45);cursor:pointer; }
+  .profile-edit :global(svg) { width:1rem;height:1rem; }
+  .profile-edit:focus-visible,.profile-name-input:focus-visible { outline:2px solid #e6a527;outline-offset:2px; }
+  :global(html.dark) .profile-name-input { border-color:#0b1626;background:#2b4a70;color:#fffdf7; }
   .profile-hint { margin:0;color:var(--text-soft);font-size:.8125rem;font-weight:700;line-height:1.4; }
   .profile-editor { margin-top:.2rem; }
   .profile-progress { display:flex;align-items:center;justify-content:space-between;gap:.4rem;margin-top:.2rem;padding-top:.6rem;border-top:1.5px dashed color-mix(in srgb, currentColor 18%, transparent);color:var(--color-accent);font-size:.9rem;font-weight:900;text-decoration:none; }

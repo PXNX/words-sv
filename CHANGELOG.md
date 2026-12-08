@@ -16,6 +16,9 @@ translated.
 #### legal
 - The legal pages now live at English URLs (`/privacy`, `/imprint`, `/terms`, `/withdrawal`); old links redirect
 
+#### profile
+- Your name and your look are changed on the profile page; the profile card on the progress page links there
+
 ### Fixed
 #### dark mode
 - Kickers, speaker names, hints and status colors stay readable on the dark background
