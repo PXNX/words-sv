@@ -10,7 +10,6 @@
   import { getTextDirection } from '#lib/paraglide/runtime.js';
   import { settings, FIRST_NAME_MAX_LENGTH } from '#lib/state/settings.svelte.js';
   import AvatarEditor from './AvatarEditor.svelte';
-  import ProfileIdentity from './ProfileIdentity.svelte';
   import ProgressAchievements from '#lib/progress/ProgressAchievements.svelte';
   import { defaultAvatar } from './avatar.js';
   import GiftCard from '#lib/store/GiftCard.svelte';
@@ -97,10 +96,8 @@
             <button type="button" class="profile-edit" aria-label={m.profile_name_edit({}, locale)} title={m.profile_name_edit({}, locale)} onclick={startNameEdit}><IconEdit aria-hidden="true" /></button>
           </div>
         {/if}
-        <p class="profile-hint">{m.profile_hint({}, locale)}</p>
       </div>
     </div>
-    <ProfileIdentity celebrate />
     <!-- The look editor is part of the page: always open, nothing to close. -->
     <div class="profile-editor">
       <AvatarEditor value={settings.avatar ?? defaultAvatar} onchange={(next) => settings.setAvatar(next)} shop />
@@ -145,7 +142,6 @@
   .profile-edit :global(svg) { width:1rem;height:1rem; }
   .profile-edit:focus-visible,.profile-name-input:focus-visible { outline:2px solid #e6a527;outline-offset:2px; }
   :global(html.dark) .profile-name-input { border-color:#0b1626;background:#2b4a70;color:#fffdf7; }
-  .profile-hint { margin:0;color:var(--text-soft);font-size:.8125rem;font-weight:700;line-height:1.4; }
   .profile-editor { margin-top:.2rem; }
   .profile-progress { display:flex;align-items:center;justify-content:space-between;gap:.4rem;margin-top:.2rem;padding-top:.6rem;border-top:1.5px dashed color-mix(in srgb, currentColor 18%, transparent);color:var(--color-accent);font-size:.9rem;font-weight:900;text-decoration:none; }
   .profile-progress :global(svg) { width:1.1rem;height:1.1rem; transition: transform .2s ease; }
