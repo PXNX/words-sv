@@ -16,5 +16,8 @@
     "eslint.config.ts",
     "vite.config.ts",
     "tests"
+  ],
+  "exclude": [
+    "src/service-worker.ts"
   ]
 }
