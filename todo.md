@@ -360,7 +360,16 @@ wired in" list instead (commit `bed3a0d`). What would unblock each:
   frames over a Qwen3.5-4B backbone with a VibeVoice codec and MeanFlow head; PyTorch or MLX only,
   ~12 GB VRAM, needs a character card and a reference clip; no WebLLM/MLC build for the conversation
   models either, and a research base model that does not answer like an assistant. Unblocked by: a
-  browser runtime, which would still need a new streaming audio-in/audio-out mode in the app.
+  browser runtime for it (the app's Audio-to-audio mode already offers the hands-free loop).
+- [ ] A native audio-to-audio conversation model (asked for on 2026-12-08): one model that hears
+  and speaks directly, instead of the Audio-to-audio mode's loop (browser speech recognition →
+  text model → speech synthesis). None runs in the app's browser runtimes: WebLLM's model list has
+  only text and vision models, and transformers.js 4.3.2 has ASR and text-to-audio pipelines but no
+  speech-to-speech. The closest open export is `justinchuby/moshiko-full-duplex-onnx-catalogue`
+  (Kyutai Moshiko 7B, INT4 ONNX, ~4.3 GB, English only): a CUDA/Python runner with no browser
+  demo, far beyond a phone, and it would need a streaming audio pipeline around its stateful
+  graphs. Unblocked by: a browser-runnable speech-to-speech build of a multilingual, phone-sized
+  model.
 - [ ] `Qwen/Qwen4-35B-A3B` (chat, asked for on 2026-12-07): a mixture-of-experts model with
   ~35B total parameters and 3B active per token - "A3B" is the compute per token, not the size
   in memory. No MLC/WebLLM build exists (the app runs chat models through WebLLM), and even a
