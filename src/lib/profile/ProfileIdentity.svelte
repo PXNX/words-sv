@@ -9,10 +9,8 @@
   import { readVocabularyProgressByLanguage } from '#lib/vocab/spacedRepetition.js';
   import { languageLevels, risenLevels, type LanguageLevel } from './languageLevels.js';
   import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
-  import StoryCharacter from '#lib/story/StoryCharacter.svelte';
   import IconShare from '~icons/material-symbols/share-rounded';
   import IconCheck from '~icons/material-symbols/check-rounded';
-  import { defaultAvatar } from './avatar.js';
 
   let { caption, celebrate = false }: { caption?: string; celebrate?: boolean } = $props();
 
@@ -80,7 +78,6 @@
       <strong>{m.profile_level_up({ language: celebrated.label, level: celebrated.level?.toUpperCase() ?? '' }, locale)}</strong>
     </div>
   {/if}
-  <span class="identity-face" aria-hidden="true"><StoryCharacter id="kumar" avatar={settings.avatar ?? defaultAvatar} mood="happy" /></span>
   <div class="identity-text">
     <span class="identity-name-row">
       <strong class="identity-name">{settings.firstName || m.profile_name_empty({}, locale)}</strong>
@@ -111,9 +108,6 @@
   @keyframes identity-level-up-in { 0% { opacity:0;transform:translateY(.6rem) scale(.8); } 60% { transform:translateY(0) scale(1.05); } 100% { opacity:1;transform:scale(1); } }
   @media (prefers-reduced-motion: reduce) { .identity-level-up { animation:none; } }
   :global(html.dark) .identity-level-up { background:#e6a527;color:#172a45;box-shadow:2px 2px 0 var(--ink-deep); }
-  .identity-face { flex:none;width:4rem;height:4rem;overflow:hidden;border:2px solid var(--ink);border-radius:50% 46% 52% 48% / 48% 52% 46% 50%;background:var(--sun-soft);box-shadow:2px 2px 0 var(--ink); }
-  .identity-face :global(.story-character) { width:100%;height:118%;margin-top:6%; }
-  :global(html.dark) .identity-face { border-color:var(--ink-deep);background:#2b4a73;box-shadow:2px 2px 0 var(--ink-deep); }
   .identity-text { display:grid;gap:.25rem;min-width:0; }
   .identity-name-row { display:flex;align-items:center;gap:.35rem;min-width:0; }
   .identity-share { display:grid;place-items:center;flex:none;width:1.7rem;height:1.7rem;padding:0;border:1.5px solid color-mix(in oklch,currentColor 22%,transparent);border-radius:999px;background:transparent;color:var(--text-soft);cursor:pointer; transition: transform .2s var(--ease-spring), color .2s ease, border-color .2s ease; }

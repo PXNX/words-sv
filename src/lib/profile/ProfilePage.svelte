@@ -12,7 +12,6 @@
   import AvatarEditor from './AvatarEditor.svelte';
   import ProfileIdentity from './ProfileIdentity.svelte';
   import ProgressAchievements from '#lib/progress/ProgressAchievements.svelte';
-  import StoryCharacter from '#lib/story/StoryCharacter.svelte';
   import { defaultAvatar } from './avatar.js';
   import GiftCard from '#lib/store/GiftCard.svelte';
   import { telegramDevice, type TelegramStatus } from '#lib/settings/telegramClient.js';
@@ -84,7 +83,6 @@
   <section class="panel-play profile-card" style="--i:0" aria-labelledby="profile-me-heading">
     <h2 id="profile-me-heading" class="profile-kicker">{m.profile_title({}, locale)}</h2>
     <div class="profile-head">
-      <span class="profile-face"><StoryCharacter id="kumar" avatar={settings.avatar ?? defaultAvatar} mood="happy" /></span>
       <div class="profile-me">
         {#if editingName}
           <form class="profile-name-row" onsubmit={submitName}>
@@ -139,11 +137,6 @@
   @media (min-width:760px) { .profile-achievements { grid-column:1 / -1; } }
   .profile-kicker { margin:0;color:var(--color-accent);font-size:.8125rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase; }
   .profile-head { display:flex;align-items:center;gap:.8rem; }
-  .profile-face { flex:none;width:4.6rem;height:4.6rem;padding:0;overflow:hidden;border:2px solid var(--play-line);border-radius:50% 46% 52% 48% / 48% 52% 46% 50%;background:var(--sun-soft);box-shadow:var(--play-shadow);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:translate var(--dur-move) var(--ease-spring),box-shadow var(--dur-move) var(--ease-spring); }
-  .profile-face :global(.story-character) { width:100%;height:118%;margin-top:6%; }
-  .profile-face:active { translate:2px 2px;box-shadow:var(--play-shadow-press); }
-  .profile-face:focus-visible { outline:3px dashed var(--sun);outline-offset:3px; }
-  :global(html.dark) .profile-face { background:#2b4a73; }
   .profile-me { display:grid;gap:.15rem;min-width:0; }
   .profile-name-row { display:flex;align-items:center;gap:.35rem;min-width:0; }
   .profile-name { margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text);font-family:var(--font-display);font-size:1.45rem;line-height:1.1; }

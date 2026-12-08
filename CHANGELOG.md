@@ -18,6 +18,7 @@ translated.
 
 #### profile
 - Your name and your look are changed on the profile page; the profile card on the progress page links there
+- The profile page no longer shows the character twice as a round preview; the name and look editors are enough
 
 #### settings
 - The shop link and the "show the tutorials again" entry are gone from the settings
