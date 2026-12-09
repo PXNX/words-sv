@@ -50,8 +50,9 @@ describe('telemetry ingest', () => {
     expect(execute).not.toHaveBeenCalled();
   });
 
-  it('answers the error when the database fails', async () => {
+  it('answers a fixed code without the database error when the database fails', async () => {
     execute.mockRejectedValueOnce(new Error('down'));
-    expect(await call({ method: 'POST', body: { deviceId, events: [event()] } })).toEqual({ status: 503, body: { ok: false, error: 'down' } });
+    vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    expect(await call({ method: 'POST', body: { deviceId, events: [event()] } })).toEqual({ status: 503, body: { ok: false, error: 'telemetry_unavailable' } });
   });
 });
