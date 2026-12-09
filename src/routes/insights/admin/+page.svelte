@@ -2,6 +2,7 @@
   import { onMount } from 'svelte';
   import { settings } from '#lib/state/settings.svelte.js';
   import { num } from '#lib/format/num.svelte.js';
+  import { deviceId } from '#lib/streak/clientStreak.js';
 
   type ModeRow = { mode: string; seconds: number; rounds: number; correct: number; wrong: number; devices: number };
   type DayRow = { day: string; seconds: number; rounds: number; devices: number };
@@ -28,7 +29,8 @@
       const res = await fetch('/api/stats/summary', {
         method: 'POST',
         headers: { 'content-type': 'application/json', ...(key ? { authorization: `Bearer ${key}` } : {}) },
-        body: JSON.stringify({ days, key })
+        // The device id lets a signed-in admin account in without typing the key.
+        body: JSON.stringify({ days, deviceId: deviceId() })
       });
       const json = await res.json().catch(() => null);
       if (!res.ok || !json?.ok) {
@@ -36,7 +38,8 @@
         data = null;
       } else {
         data = json as Summary;
-        try { localStorage.setItem(KEY, key); } catch {}
+        // Only for this tab: the admin key must not stay in the browser's long-term storage.
+        try { sessionStorage.setItem(KEY, key); } catch {}
       }
     } catch (e) {
       error = e instanceof Error ? e.message : 'request_failed';
@@ -47,7 +50,8 @@
   }
 
   onMount(() => {
-    try { key = localStorage.getItem(KEY) ?? ''; } catch {}
+    try { localStorage.removeItem(KEY); key = sessionStorage.getItem(KEY) ?? ''; } catch {}
+    void load();
   });
 </script>
 

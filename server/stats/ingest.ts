@@ -3,7 +3,15 @@ import { getDatabase } from '../_lib/database.js';
 import type { ApiRequest, ApiResponse } from '../_lib/http.js';
 
 const validDeviceId = (value: unknown): value is string => typeof value === 'string' && /^[a-zA-Z0-9_-]{16,64}$/.test(value);
-const validDay = (value: unknown): value is string => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value);
+const DAY_MS = 24 * 60 * 60 * 1000;
+// A real calendar day within the client's 45-day window (one day of slack for time zones).
+const validDay = (value: unknown): value is string => {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const time = Date.parse(`${value}T00:00:00Z`);
+  if (!Number.isFinite(time) || new Date(time).toISOString().slice(0, 10) !== value) return false;
+  const now = Date.now();
+  return time >= now - 46 * DAY_MS && time <= now + DAY_MS;
+};
 const validMode = (value: unknown): value is string => typeof value === 'string' && /^[a-z_]{2,32}$/.test(value);
 const num = (value: unknown, max: number) => typeof value === 'number' && Number.isFinite(value) ? Math.max(0, Math.min(max, Math.round(value))) : 0;
 
@@ -37,21 +45,24 @@ export default async function statsIngest(req: ApiRequest, res: ApiResponse) {
     if (events.length === 0) return respond(res, 200, { ok: true, stored: 0 });
     if (process.env.TELEGRAM_MOCK) return respond(res, 200, { ok: true, stored: events.length, mock: true });
     const db = getDatabase();
+    // Events are absolute day totals from the device, so keeping the larger value makes a retried
+    // or repeated flush harmless instead of counting the same answers again.
     for (const e of events) {
       await db.execute(
         `INSERT INTO wordcircle_telemetry_daily (device_id, day, mode, seconds, rounds, correct, wrong, updated_at)
          VALUES (?, ?, ?, ?, ?, ?, ?, now())
          ON CONFLICT (device_id, day, mode) DO UPDATE SET
-           seconds = wordcircle_telemetry_daily.seconds + EXCLUDED.seconds,
-           rounds = wordcircle_telemetry_daily.rounds + EXCLUDED.rounds,
-           correct = wordcircle_telemetry_daily.correct + EXCLUDED.correct,
-           wrong = wordcircle_telemetry_daily.wrong + EXCLUDED.wrong,
+           seconds = GREATEST(wordcircle_telemetry_daily.seconds, EXCLUDED.seconds),
+           rounds = GREATEST(wordcircle_telemetry_daily.rounds, EXCLUDED.rounds),
+           correct = GREATEST(wordcircle_telemetry_daily.correct, EXCLUDED.correct),
+           wrong = GREATEST(wordcircle_telemetry_daily.wrong, EXCLUDED.wrong),
            updated_at = now()`,
         [body.deviceId, e.day, e.mode, e.seconds, e.rounds, e.correct, e.wrong]
       );
     }
     return respond(res, 200, { ok: true, stored: events.length });
   } catch (error) {
-    return respond(res, 503, { ok: false, error: error instanceof Error ? error.message : 'telemetry_unavailable' });
+    console.error('stats ingest failed', error);
+    return respond(res, 503, { ok: false, error: 'telemetry_unavailable' });
   }
 }

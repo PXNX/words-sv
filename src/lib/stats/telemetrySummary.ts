@@ -1,10 +1,7 @@
-import { readLocalTelemetry } from './telemetry.js';
+import { dayKey, readLocalTelemetry } from './telemetry.js';
 
 export type ModeTotals = { mode: string; seconds: number; rounds: number; correct: number; wrong: number };
 
-function dayKey(ts = Date.now()): string {
-	return new Date(ts).toISOString().slice(0, 10);
-}
 
 export function totalsByMode(days = 30): ModeTotals[] {
 	const cutoff = dayKey(Date.now() - days * 24 * 60 * 60 * 1000);
