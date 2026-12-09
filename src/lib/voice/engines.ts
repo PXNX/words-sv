@@ -15,7 +15,8 @@
  *   supertonic3 – Supertonic 3, the same worker: every language the app teaches, ten voices.
  *   kokoro     – Kokoro-82M (hexgrad), English, 28 American and British voices, voice/styleTts.worker.ts.
  *   kitten     – Kitten TTS nano (KittenML), English, eight voices, ~24 MB, the same worker.
- *   edge       – Microsoft's Edge neural voices over the network (the only engine that is not local).
+ *   edge       – Microsoft's neural voices over the network, with the learner's Azure Speech key
+ *                (the only engine that is not local).
  *
  * Not wired in: see "Not wired in" in docs/voice-engines.md.
  *

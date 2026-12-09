@@ -1,16 +1,15 @@
 <!--
-  "Voices and AI models": the technical settings that used to crowd the main settings page. The
-  story voices with their quality and a test sample, what the device can run, the downloads for the
-  conversation partner's language model (or a cloud model with the learner's own key) and the space
-  everything takes up. The main settings link here in one row.
+  "AI and voices": the AI page the settings link to. Its cards (in AiSettings.svelte) cover the
+  device check, story voices with their quality and a test sample, the chat partner's language
+  model (or a cloud model with the learner's own key) and the space everything takes up.
 -->
 <script lang="ts">
   import { m } from '#lib/paraglide/messages.js';
   import { getTextDirection } from '#lib/paraglide/runtime.js';
   import { settings } from '#lib/state/settings.svelte.js';
   import { onMount } from 'svelte';
-  import ModelManager from './ModelManager.svelte';
-  import WebGpuStatus from './WebGpuStatus.svelte';
+  import AiSettings from './AiSettings.svelte';
+  import EdgeVoiceSettings from './EdgeVoiceSettings.svelte';
   import SettingRow from './ui/SettingRow.svelte';
   import Segmented from './ui/Segmented.svelte';
   import { naturalReady, naturalState, naturalSupported, playNatural, prepareNatural, synthesizeNatural } from '#lib/story/naturalVoices.svelte.js';
@@ -97,24 +96,20 @@
     <p class="voices-lead">{m.ai_page_lead({}, locale)}</p>
   </header>
 
-  <div class="voices-columns">
-    <div class="panel-play voices-card">
-      <ModelManager onvoicechange={stopVoiceTest}>
-        {#snippet voiceOptions()}
-          {#if voicesSupported}
-            {#if piperVoices}
-              <SettingRow label={m.voice_model({}, locale)} hint={m.voice_model_hint({}, locale)}><Segmented value={settings.naturalModel} options={voiceModelOptions} label={m.voice_model({}, locale)} onchange={selectNaturalModel} /></SettingRow>
-            {/if}
-            <div class="voices-test">
-              <button type="button" class="btn-play btn-play-sm" disabled={piperVoices && voiceStatus === 'loading'} onclick={() => (voiceTesting ? stopVoiceTest() : testVoice())}><IconVolume aria-hidden="true" />{voiceTesting ? m.voice_testing({}, locale) : m.voice_test({}, locale)}</button>
-              {#if voiceTestFailed}<small aria-live="polite">{m.voice_test_failed({}, locale)}</small>{/if}
-            </div>
-          {/if}
-        {/snippet}
-      </ModelManager>
-    </div>
-    <div class="panel-play voices-card"><WebGpuStatus /></div>
-  </div>
+  <AiSettings onvoicechange={stopVoiceTest}>
+    {#snippet voiceOptions()}
+      {#if voicesSupported}
+        {#if piperVoices}
+          <SettingRow label={m.voice_model({}, locale)} hint={m.voice_model_hint({}, locale)}><Segmented value={settings.naturalModel} options={voiceModelOptions} label={m.voice_model({}, locale)} onchange={selectNaturalModel} /></SettingRow>
+        {/if}
+        <div class="voices-test">
+          <button type="button" class="btn-play btn-play-sm" disabled={(piperVoices && voiceStatus === 'loading') || (settings.voiceQuality === 'edge' && !settings.edgeKey.trim())} onclick={() => (voiceTesting ? stopVoiceTest() : testVoice())}><IconVolume aria-hidden="true" />{voiceTesting ? m.voice_testing({}, locale) : m.voice_test({}, locale)}</button>
+          {#if voiceTestFailed}<small aria-live="polite">{m.voice_test_failed({}, locale)}</small>{/if}
+        </div>
+        {#if settings.voiceQuality === 'edge'}<EdgeVoiceSettings />{/if}
+      {/if}
+    {/snippet}
+  </AiSettings>
 </section>
 
 <style>
@@ -125,9 +120,6 @@
   .voices-head { display:grid;gap:.35rem; }
   .voices-view h1 { margin:0;font-family:'DM Serif Display',serif;font-size:clamp(1.6rem,7vw,2.2rem);font-weight:400;letter-spacing:-.03em;line-height:1; }
   .voices-lead { margin:0;max-width:38rem;color:color-mix(in srgb,currentColor 68%,transparent);font-size:.95rem;font-weight:700;line-height:1.45; }
-  .voices-columns { display:grid;gap:.85rem;align-items:start; }
-  @media (min-width:900px) { .voices-columns { grid-template-columns:minmax(0,1.6fr) minmax(16rem,1fr); } }
-  .voices-card { padding:.8rem .9rem .9rem; }
   .voices-test { display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin-top:.55rem; }
   .voices-test :global(svg) { width:.85rem;height:.85rem; }
   .voices-test small { font-size:.8125rem;font-weight:700;opacity:.65; }

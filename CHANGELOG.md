@@ -45,7 +45,9 @@ translated.
 - Prices in Stars show Telegram's star and the amount, without a second emoji star
 
 #### ai
-- The AI page is written for everyone: how stories sound, your chat partner, an optional cloud AI, space on the device and a device check, with technical facts folded away
+- The AI page is a stack of cards - device check first, then stories' voices, your chat partner, an optional cloud AI and the space used - written for everyone
+- The device card runs a quick benchmark and says plainly whether the bigger chat models are likely to run
+- Edge voices now use your own Microsoft Azure Speech key and region instead of the free read-aloud endpoint, so they actually speak
 - Qwen4 35B is a suggested cloud model for OpenRouter, with a plain note that it is far too big for a phone or a browser
 
 #### privacy

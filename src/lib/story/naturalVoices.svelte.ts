@@ -4,7 +4,7 @@ import { accentShape, animals, moodShape, priority, profiles, sharedPitch, type 
 import { speechChunks } from './speech';
 import { settings, type NaturalModel } from '#lib/state/settings.svelte.js';
 import { loadRecordedVoice, useRecordedVoices } from '#lib/voice/recordedVoices.js';
-import { listEdgeVoices, speakEdge, type EdgeVoice } from '#lib/voice/edgeTts.js';
+import { edgeConfigured, listEdgeVoices, speakEdge, type EdgeVoice } from '#lib/voice/edgeTts.js';
 import { castEngineVoices, engineFootprint, engineFor, voiceEngines, type EngineVoice, type VoiceEngineId } from '#lib/voice/engines.js';
 import { prepareSupertonic, speakSupertonic } from '#lib/voice/supertonic.js';
 import { prepareStyleTts, speakStyleTts } from '#lib/voice/styleTts.js';
@@ -438,7 +438,7 @@ export function downloadVoiceEngine(engine: VoiceEngineId, language: Language): 
 }
 
 export function naturalReady(language: Language) {
-  if (settings.voiceQuality === 'edge') return naturalSupported();
+  if (settings.voiceQuality === 'edge') return naturalSupported() && edgeConfigured();
   return naturalState.status[language] === 'ready' && naturalState.model[language] === voicesKey(language);
 }
 

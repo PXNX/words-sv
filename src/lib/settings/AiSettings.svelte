@@ -1,12 +1,12 @@
 <!--
-  "Models & storage" in the settings: the one place to choose and download every model the app runs
-  on the device (the story and listening voices, passed in as the `voices` snippet with their
-  controls, and the conversation partner's language model), with what each takes (download, disk, memory) and what is in use right now
-  (GPU, page memory, writing speed), and to see and free the space everything takes up.
-  Downloads run as background jobs, so the learner can leave the settings while they continue.
+  "AI and voices" in the settings, as a stack of plain cards: the device check first, then the story
+  and listening voices (with the `voiceOptions` controls the page passes in), the conversation
+  partner's language model, the optional cloud model and what is stored on the device. Downloads run
+  as background jobs, so the learner can leave the settings while they continue.
 -->
 <script lang="ts">
   import CloudModelSettings from './CloudModelSettings.svelte';
+  import WebGpuStatus from './WebGpuStatus.svelte';
   import { prefersWithoutAi, setWithoutAi } from '#lib/conversation/aiChoice.svelte.js';
   import { onMount, type Snippet } from 'svelte';
   import { m } from '#lib/paraglide/messages.js';
@@ -212,8 +212,13 @@
   }
 </script>
 
-<section class="models">
-  <h3 id="models-voices-heading">{m.ai_voices_title({}, { locale })}</h3>
+<div class="ai-stack">
+<section class="panel-play ai-card ai-device">
+  <WebGpuStatus />
+</section>
+
+<section class="panel-play ai-card" aria-labelledby="models-voices-heading">
+  <h3 id="models-voices-heading" class="ai-heading">{m.ai_voices_title({}, { locale })}</h3>
   <p class="model-hint">{m.ai_voices_lead({}, { locale })}</p>
 
   {#if voicesSupported}
@@ -226,7 +231,7 @@
           <button type="button" class="model-pick" role="radio" aria-checked={chosen} tabindex={chosen ? 0 : -1} onclick={() => chooseVoice(id)} onkeydown={onModelRowKeydown}>
             <span class="model-radio" aria-hidden="true"></span>
             <span class="model-text">
-              <span class="model-name">{engineNames[id]()}{#if id === 'standard'}<span class="model-default">{m.models_default({}, { locale })}</span>{/if}</span>
+              <span class="model-name">{engineNames[id]()}{#if id === 'edge'}<span class="model-online">{m.ai_online({}, { locale })}</span>{#if !settings.edgeKey.trim()}<span class="model-needs-key">{m.edge_key_missing_short({}, { locale })}</span>{/if}{/if}{#if id === 'standard'}<span class="model-default">{m.models_default({}, { locale })}</span>{/if}</span>
               <span class="model-facts">{[group ? mb(voiceDownloadMB(id)) : m.models_no_download({}, { locale }), voiceMeta(id)].filter(Boolean).join(' · ')}</span>
               <span class="model-about">{voiceHint(id)}</span>
             </span>
@@ -255,7 +260,10 @@
     </ul>
     {@render voiceOptions?.()}
   {/if}
-  <h3 id="models-conversation-heading">{m.ai_chat_title({}, { locale })}</h3>
+</section>
+
+<section class="panel-play ai-card" aria-labelledby="models-conversation-heading">
+  <h3 id="models-conversation-heading" class="ai-heading">{m.ai_chat_title({}, { locale })}<span class="ai-badge">{m.ai_on_device({}, { locale })}</span></h3>
   <p class="model-hint">{m.ai_chat_lead({}, { locale })}</p>
   {#if localModel.status === 'unsupported' || (localModel.provider === 'cloud' && !localModel.device)}
     <p class="model-empty">{m.models_unsupported({}, { locale })}</p>
@@ -309,14 +317,16 @@
       {/each}
     </ul>
   {/if}
+</section>
 
-  <details class="model-cloud">
-    <summary>{m.ai_cloud_title({}, { locale })}</summary>
-    <p class="model-hint">{m.ai_cloud_lead({}, { locale })}</p>
-    <CloudModelSettings />
-  </details>
+<section class="panel-play ai-card" aria-labelledby="ai-cloud-heading">
+  <h3 id="ai-cloud-heading" class="ai-heading">{m.ai_cloud_title({}, { locale })}<span class="ai-badge cloud">{m.ai_cloud({}, { locale })}</span></h3>
+  <p class="model-hint">{m.ai_cloud_lead({}, { locale })}</p>
+  <CloudModelSettings />
+</section>
 
-  <h3>{m.ai_space_title({}, { locale })}</h3>
+<section class="panel-play ai-card" aria-labelledby="ai-space-heading">
+  <h3 id="ai-space-heading" class="ai-heading">{m.ai_space_title({}, { locale })}</h3>
   {#if storedGroupIds.some((group) => stored[group])}
     <ul class="model-stored">
       {#each storedGroupIds.filter((group) => stored[group]) as group (group)}
@@ -344,15 +354,20 @@
     {/if}
   </div>
 
-  <details class="model-tech">
-    <summary>{m.ai_details({}, { locale })}</summary>
-    <p class="model-hint">{m.models_parallel_hint({}, { locale })}</p>
-  </details>
+  <p class="model-hint">{m.models_parallel_hint({}, { locale })}</p>
 </section>
+</div>
 
 <style>
-  .models h3 { margin:.95rem 0 .35rem;font-size:.84rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;opacity:.65; }
-  .models h3:first-child { margin-top:0; }
+  .ai-stack { display:grid;gap:.85rem;align-items:start; }
+  @media (min-width:1100px) { .ai-stack { grid-template-columns:repeat(2,minmax(0,1fr)); } .ai-device { grid-column:1 / -1; } }
+  .ai-card { padding:.8rem .9rem .9rem; }
+  .ai-card h3.ai-heading { display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;margin:.2rem 0 .35rem;font-size:.84rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;opacity:.65; }
+  .ai-card h3.ai-heading:first-child { margin-top:0; }
+  .ai-badge { padding:.05rem .4rem;border-radius:999px;background:rgba(52,130,77,.15);color:#2f6f45;font-size:.8125rem;font-weight:900;letter-spacing:0;text-transform:none;opacity:1; }
+  .ai-badge.cloud { background:rgba(75,120,194,.16);color:#33557f; }
+  :global(html.dark) .ai-badge { background:rgba(52,130,77,.3);color:#b6e3c4; }
+  :global(html.dark) .ai-badge.cloud { background:rgba(120,165,230,.22);color:#cfe2ff; }
   .model-error { flex-basis:100%;font-size:.8125rem;font-weight:700;line-height:1.35;opacity:.75;overflow-wrap:anywhere; }
   /* One line of description per card; the chosen card shows all of it. */
   .model-about { font-size:.84rem;font-weight:600;line-height:1.4;opacity:.7;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;line-clamp:1;overflow:hidden; }
@@ -382,22 +397,20 @@
   .model-name { display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;font-size:.95rem;font-weight:900; }
   .model-label { font-size:.8125rem;font-weight:700;opacity:.6; }
   .model-default { display:inline-flex;align-items:center;margin-inline-start:.35rem;padding:.05rem .4rem;border-radius:999px;background:rgba(52,130,77,.15);color:#2f6f45;font-size:.8125rem;font-weight:900;vertical-align:middle; }
+  .model-online { display:inline-flex;align-items:center;margin-inline-start:.35rem;padding:.05rem .4rem;border-radius:999px;background:rgba(75,120,194,.16);color:#33557f;font-size:.8125rem;font-weight:900;vertical-align:middle; }
+  .model-needs-key { display:inline-flex;align-items:center;margin-inline-start:.35rem;padding:.05rem .4rem;border-radius:999px;background:rgba(181,68,66,.14);color:#9b3d3b;font-size:.8125rem;font-weight:900;vertical-align:middle; }
+  :global(html.dark) .model-needs-key { background:rgba(240,120,120,.2);color:#ffc9c9; }
+  :global(html.dark) .model-online { background:rgba(120,165,230,.22);color:#cfe2ff; }
   :global(html.dark) .model-default { background:rgba(52,130,77,.3);color:#b6e3c4; }
   .model-best { display:inline-flex;align-items:center;gap:.15rem;padding:.05rem .4rem;border-radius:999px;background:#fbe6b5;color:#7a4a12;font-size:.8125rem;font-weight:900; }
   .model-stored { display:grid;gap:.35rem;margin:0;padding:0;list-style:none; }
   .model-stored li { display:flex;align-items:center;gap:.6rem;font-size:.9rem;font-weight:800; }
   .model-stored li > span:first-child { flex:1; }
   .model-size { opacity:.6;font-variant-numeric:tabular-nums; }
-  .models .confirm { border-color:#b54442;color:#b54442; }
-  .model-cloud,.model-tech { margin-top:.9rem;border-top:1.5px dashed color-mix(in srgb,currentColor 18%,transparent);padding-top:.6rem; }
-  .model-cloud > summary,.model-tech > summary { font-size:.9rem;font-weight:900;cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:.5rem; }
-  .model-cloud > summary::-webkit-details-marker,.model-tech > summary::-webkit-details-marker { display:none; }
-  .model-cloud > summary::after,.model-tech > summary::after { content:'+';flex:none;font-size:1.1rem;font-weight:900;opacity:.6;transition:rotate .2s ease; }
-  .model-cloud[open] > summary::after,.model-tech[open] > summary::after { rotate:45deg; }
-  .model-cloud > .model-hint { margin-top:.35rem; }
+  .ai-card .confirm { border-color:#b54442;color:#b54442; }
   .model-empty { margin:0;font-size:.9rem;opacity:.65; }
   .model-summary { display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem;margin-top:.9rem;font-size:.875rem;font-weight:700;opacity:.85; }
-  .models :global(.btn-play svg) { width:.95rem;height:.95rem; }
+  .ai-card :global(.btn-play svg) { width:.95rem;height:.95rem; }
   :global(html.dark) .model-best { background:#e6a527;color:#172a45; }
   :global(html.dark) .model-ok { color:#86efac; }
   :global(html.dark) .model-warn { color:#fcd34d; }

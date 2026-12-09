@@ -65,6 +65,8 @@ const VIBRATION_KEY = 'wordcircle-vibration';
 const SOUND_KEY = 'wordcircle-sound';
 const LEARNING_STYLE_KEY = 'wordcircle-learning-style-v1';
 const VOICE_QUALITY_KEY = 'wordcircle-voice-quality-v1';
+const EDGE_SPEECH_KEY = 'wordcircle-edge-speech-key-v1';
+const EDGE_SPEECH_REGION_KEY = 'wordcircle-edge-speech-region-v1';
 const NATURAL_MODEL_KEY = 'wordcircle-natural-model-v1';
 const CHAT_MODEL_KEY = 'wordcircle-chat-model-v1';
 const DIALECTS_KEY = 'wordcircle-dialects-v1';
@@ -150,6 +152,9 @@ class SettingsStore {
     // How the learner likes to take things in (today/homeModes.ts); weights the daily mix and the word quiz.
     learningStyle = $state<LearningStyle>(readStored(LEARNING_STYLE_KEY, LEARNING_STYLES, 'mixed'));
     voiceQuality = $state<VoiceQuality>(readVoiceQuality());
+    // Microsoft's neural voices (the Edge engine) run through the learner's own Azure Speech key.
+    edgeKey = $state(typeof localStorage === 'undefined' ? '' : localStorage.getItem(EDGE_SPEECH_KEY) ?? '');
+    edgeRegion = $state((typeof localStorage === 'undefined' ? '' : localStorage.getItem(EDGE_SPEECH_REGION_KEY)) || 'westeurope');
     naturalModel = $state<NaturalModel>(readNaturalModel());
     // Whether the browser's own voices can speak at all (voice/browserVoices.ts reports it once at
     // startup); without them the `standard` engine hands over to a rendered one. Optimistic until
@@ -221,6 +226,13 @@ class SettingsStore {
   setVoiceQuality(next: VoiceQuality) {
     this.voiceQuality = next;
     localStorage.setItem(VOICE_QUALITY_KEY, next);
+  }
+  /** Saves the Microsoft speech key and region the Edge voices use (kept in this browser only). */
+  setEdgeSpeech(key: string, region: string) {
+    this.edgeKey = key.trim();
+    this.edgeRegion = region.trim().toLowerCase() || 'westeurope';
+    localStorage.setItem(EDGE_SPEECH_KEY, this.edgeKey);
+    localStorage.setItem(EDGE_SPEECH_REGION_KEY, this.edgeRegion);
   }
   setChatModel(next: ChatModelId) {
     this.chatModel = next;

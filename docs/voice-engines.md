@@ -17,7 +17,7 @@ stuck behind background rendering (word bank, listening stories).
 | `supertonic3` | Supertonic 3, the same worker | all (31 languages) | ~205 / ~210 MB | 5 female, 5 male |
 | `kokoro` | Kokoro-82M, `voice/styleTts.worker.ts` | en | ~330 / ~95 MB | 15 female, 13 male (American and British) |
 | `kitten` | Kitten TTS nano 0.1, the same worker | en | ~25 MB (WASM only) | 4 female, 4 male |
-| `edge` | Microsoft Edge TTS (network) | all | none | the service's |
+| `edge` | Microsoft Azure Speech (network, learner's own key and region) | all | none | the service's |
 
 The model engines all run on the transformers.js already in the app (4.3.2), on WebGPU where the
 browser hands out an adapter and on WebAssembly otherwise; none of them needs WebGPU, so none falls
