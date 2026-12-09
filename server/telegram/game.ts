@@ -2,7 +2,7 @@ import * as v from 'valibot';
 import { getDatabase } from '../_lib/database.js';
 import { isMethod, readJson, respond } from '../_lib/http.js';
 import { appUrl, bridgeAuthorized } from '../_lib/telegram.js';
-import { ensureGameTables, gameUrl, isGroupGame, newSessionId, SESSION_TTL_MS, type GroupGame } from '../_lib/games.js';
+import { ensureGameTables, gameUrl, isGroupGame, newSessionId, CARD_SESSION_TTL_MS, type GroupGame } from '../_lib/games.js';
 import type { Database } from '../_lib/database.js';
 import type { ApiRequest, ApiResponse } from '../_lib/http.js';
 
@@ -28,7 +28,7 @@ export function createGameSessionEndpoint({ databaseProvider = getDatabase, orig
 			const input = parsed.output;
 			const db = databaseProvider();
 			await ensureGameTables(db);
-			await db.execute('DELETE FROM wordcircle_game_sessions WHERE created_at < ?', [new Date(Date.now() - SESSION_TTL_MS)]);
+			await db.execute('DELETE FROM wordcircle_game_sessions WHERE created_at < ?', [new Date(Date.now() - CARD_SESSION_TTL_MS)]);
 			const session = newSessionId();
 			await db.execute('INSERT INTO wordcircle_game_sessions (id, telegram_user_id, first_name, game, chat_id, message_id, inline_message_id) VALUES (?, ?, ?, ?, ?, ?, ?)', [session, input.userId, input.firstName, input.game, input.chatId ?? null, input.messageId ?? null, input.inlineMessageId ?? null]);
 			return respond(res, 200, { ok: true, url: gameUrl(origin(), input.game, session) });

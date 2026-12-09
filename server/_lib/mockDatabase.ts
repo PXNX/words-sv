@@ -29,6 +29,9 @@ export type MockInvite = { telegram_user_id: number; inviter_device_id: string }
 export type MockGift = { code: string; sender_user_id: number; days: number; redeemed_by: number | null };
 export type MockSnapshot = { telegram_user_id: number; revision: number; snapshot: string };
 export type MockPublicProfile = { telegram_user_id: number; code: string; name: string; avatar: string; levels: string; streak: number };
+export type MockPlayerCard = { telegram_user_id: number; code: string; name: string; avatar: string; achievements: string; levels: string; streak: number };
+export type MockFriend = { user_id: number; friend_id: number; created_at: number };
+export type MockGameSession = { id: string; telegram_user_id: number; first_name: string; game: string; chat_id: number | null; inline_message_id: string | null; created_at: Date };
 export type MockSentMessage = [chatId: number, text: string, buttonUrl: string];
 
 export type MockDatabase = {
@@ -39,12 +42,15 @@ export type MockDatabase = {
 	pro: Record<number, Date>;
 	snapshots: Record<number, MockSnapshot>;
 	profiles: MockPublicProfile[];
+	cards: MockPlayerCard[];
+	friends: MockFriend[];
+	gameSessions: MockGameSession[];
 	// eslint-disable-next-line @typescript-eslint/no-explicit-any
 	execute: (sql: string, params?: any[]) => Promise<unknown[]>;
 };
 
 /** A tiny in-memory stand-in for the few statements the Telegram endpoints run. */
-export function mockDatabase({ devices = {}, links = [], invites = [], gifts = [], pro = {}, snapshots = {}, profiles = [] }: {
+export function mockDatabase({ devices = {}, links = [], invites = [], gifts = [], pro = {}, snapshots = {}, profiles = [], cards = [], friends = [], gameSessions = [] }: {
 	devices?: Record<string, MockDevice>;
 	links?: MockLink[];
 	invites?: MockInvite[];
@@ -52,6 +58,9 @@ export function mockDatabase({ devices = {}, links = [], invites = [], gifts = [
 	pro?: Record<number, Date>;
 	snapshots?: Record<number, MockSnapshot>;
 	profiles?: MockPublicProfile[];
+	cards?: MockPlayerCard[];
+	friends?: MockFriend[];
+	gameSessions?: MockGameSession[];
 } = {}): MockDatabase {
 	const db: MockDatabase = {
 		devices,
@@ -61,6 +70,9 @@ export function mockDatabase({ devices = {}, links = [], invites = [], gifts = [
 		pro,
 		snapshots,
 		profiles,
+		cards,
+		friends,
+		gameSessions,
 		// eslint-disable-next-line @typescript-eslint/no-explicit-any -- a stand-in for the pg driver, which takes any parameter values
 		async execute(sql: string, params: any[] = []) {
 			if (/^(CREATE|ALTER)/.test(sql)) return [{}];
@@ -187,6 +199,48 @@ export function mockDatabase({ devices = {}, links = [], invites = [], gifts = [
 				if (at >= 0) profiles.splice(at, 1);
 				return [{}];
 			}
+			// Player cards and friends (server/profile/players.ts), so the flow also runs locally.
+			if (sql.startsWith('SELECT telegram_user_id, game, chat_id, inline_message_id, created_at FROM wordcircle_game_sessions WHERE id')) return [gameSessions.filter((entry) => entry.id === params[0])];
+			if (sql.startsWith('SELECT user_id, first_name, avatar FROM wordcircle_scribble_players')) return [[]];
+			if (sql.startsWith('SELECT DISTINCT telegram_user_id AS user_id, first_name FROM wordcircle_game_sessions')) {
+				const rows = gameSessions.filter((entry) => (sql.includes('inline_message_id = ?') ? entry.inline_message_id === params[0] : entry.chat_id === params[0] && entry.game === params[1]));
+				return [rows.map((entry) => ({ user_id: entry.telegram_user_id, first_name: entry.first_name }))];
+			}
+			if (sql.startsWith('INSERT INTO wordcircle_player_cards (telegram_user_id, code, name, avatar, achievements')) {
+				const [id, code, name, avatar, achievements, levels, streak] = params as [number, string, string, string, string, string, number];
+				const card = cards.find((entry) => entry.telegram_user_id === id);
+				if (card) Object.assign(card, { name, avatar, achievements, levels, streak });
+				else cards.push({ telegram_user_id: id, code, name, avatar, achievements, levels, streak });
+				return [{}];
+			}
+			if (sql.startsWith('INSERT INTO wordcircle_player_cards (telegram_user_id, code, name, avatar)')) {
+				const [id, code, name, avatar] = params as [number, string, string, string];
+				if (!cards.some((entry) => entry.telegram_user_id === id)) cards.push({ telegram_user_id: id, code, name, avatar, achievements: '[]', levels: '[]', streak: 0 });
+				return [{}];
+			}
+			if (sql.startsWith('SELECT name, avatar, achievements, levels, streak FROM wordcircle_player_cards')) return [cards.filter((entry) => entry.telegram_user_id === params[0])];
+			if (sql.startsWith('SELECT 1 AS yes FROM wordcircle_friends')) return [friends.some((entry) => entry.user_id === params[0] && entry.friend_id === params[1]) ? [{ yes: 1 }] : []];
+			if (sql.startsWith('SELECT COUNT(*) AS n FROM wordcircle_friends')) return [[{ n: friends.filter((entry) => entry.user_id === params[0]).length }]];
+			if (sql.startsWith('INSERT INTO wordcircle_friends')) {
+				if (!friends.some((entry) => entry.user_id === params[0] && entry.friend_id === params[1])) friends.push({ user_id: params[0] as number, friend_id: params[1] as number, created_at: friends.length + 1 });
+				return [{}];
+			}
+			if (sql.startsWith('DELETE FROM wordcircle_friends WHERE user_id = ? AND friend_id IN')) {
+				const target = cards.find((entry) => entry.code === params[1])?.telegram_user_id;
+				friends.splice(0, friends.length, ...friends.filter((entry) => !(entry.user_id === params[0] && entry.friend_id === target)));
+				return [{}];
+			}
+			if (sql.startsWith('DELETE FROM wordcircle_friends WHERE user_id = ? AND friend_id = ?')) {
+				friends.splice(0, friends.length, ...friends.filter((entry) => !(entry.user_id === params[0] && entry.friend_id === params[1])));
+				return [{}];
+			}
+			if (sql.startsWith('SELECT c.code')) {
+				const mine = friends.filter((entry) => entry.user_id === params[0]).sort((left, right) => right.created_at - left.created_at);
+				return [mine.flatMap((entry) => {
+					const card = cards.find((candidate) => candidate.telegram_user_id === entry.friend_id);
+					return card ? [{ ...card, mutual: friends.some((back) => back.user_id === entry.friend_id && back.friend_id === entry.user_id) }] : [];
+				})];
+			}
 			if (sql.includes('wordcircle_push_subscriptions')) return [[]];
 			throw new Error(`unexpected statement: ${sql}`);
 		}
@@ -205,7 +259,10 @@ export function getMockDatabase(): MockDatabase {
 			{ device_id: 'dev-device-0000000000000000', invite_code: 'inviteDefault123', link_code: null, chat_id: 11111, telegram_user_id: 4242, reminders: 0, last_reminded_day: null }
 		],
 		invites: [],
-		snapshots: {}
+		snapshots: {},
+		// One friend with a card, so the friends list and a player card can be seen locally too.
+		cards: [{ telegram_user_id: 5252, code: 'mockfriend42', name: 'Lina', avatar: '{"hairStyle":"bun"}', achievements: '["streak_3"]', levels: '[{"code":"de","level":"a2"}]', streak: 5 }],
+		friends: [{ user_id: 4242, friend_id: 5252, created_at: 1 }]
 	});
 	return sharedMockDB;
 }

@@ -15,10 +15,9 @@
  *   POST { action: 'unfriend', deviceId, code }             -> { ok }
  */
 import * as v from 'valibot';
-import { getDatabase } from '../_lib/database.js';
 import { isMethod, readJson, respond } from '../_lib/http.js';
-import { ensureGameTables, playerId, SessionIdSchema, SESSION_TTL_MS } from '../_lib/games.js';
-import { ensureTelegramTables, newCode } from '../_lib/telegram.js';
+import { ensureGameTables, playerId, SessionIdSchema, CARD_SESSION_TTL_MS, SESSION_TTL_MS } from '../_lib/games.js';
+import { ensureTelegramTables, newCode, telegramDatabaseProvider } from '../_lib/telegram.js';
 import { tableKey } from '../_lib/scribbleGame.js';
 import type { Database, Row } from '../_lib/database.js';
 import type { ApiRequest, ApiResponse } from '../_lib/http.js';
@@ -111,14 +110,16 @@ const Request = v.variant('action', [
 
 const validDeviceId = (value: unknown): value is string => typeof value === 'string' && /^[a-zA-Z0-9_-]{16,64}$/.test(value);
 
-type Session = { userId: number; chatId: number | null; inlineMessageId: string | null; game: string };
+type Session = { userId: number; chatId: number | null; inlineMessageId: string | null; game: string; createdAt: number };
 
+/** The session row, however old: the caller decides how long it may still be used for what. */
 async function sessionOf(db: Database, session: string): Promise<Session | null> {
 	await ensureGameTables(db);
 	const [[row]] = await db.execute('SELECT telegram_user_id, game, chat_id, inline_message_id, created_at FROM wordcircle_game_sessions WHERE id = ? LIMIT 1', [session]);
-	if (!row || Date.now() - new Date(row.created_at).getTime() > SESSION_TTL_MS) return null;
-	return { userId: Number(row.telegram_user_id), chatId: row.chat_id ? Number(row.chat_id) : null, inlineMessageId: row.inline_message_id ? String(row.inline_message_id) : null, game: String(row.game) };
+	if (!row) return null;
+	return { userId: Number(row.telegram_user_id), chatId: row.chat_id ? Number(row.chat_id) : null, inlineMessageId: row.inline_message_id ? String(row.inline_message_id) : null, game: String(row.game), createdAt: new Date(row.created_at).getTime() };
 }
+const tooOld = (session: Session, ttl: number) => Date.now() - session.createdAt > ttl;
 
 async function userOfDevice(db: Database, deviceId: string): Promise<number | null> {
 	await ensureTelegramTables(db);
@@ -153,7 +154,7 @@ async function isFriend(db: Database, userId: number, friendId: number) {
 	return Boolean(row);
 }
 
-export function createPlayersEndpoint({ databaseProvider = getDatabase }: { databaseProvider?: () => Database } = {}) {
+export function createPlayersEndpoint({ databaseProvider = telegramDatabaseProvider }: { databaseProvider?: () => Database } = {}) {
 	return async function players(req: ApiRequest, res: ApiResponse) {
 		if (!isMethod(req, 'POST')) return respond(res, 405, { ok: false, error: 'method_not_allowed' });
 		try {
@@ -194,7 +195,7 @@ export function createPlayersEndpoint({ databaseProvider = getDatabase }: { data
 			}
 
 			const session = await sessionOf(db, body.session);
-			if (!session) return respond(res, 410, { ok: false, error: 'session_expired' });
+			if (!session || tooOld(session, body.action === 'view' ? CARD_SESSION_TTL_MS : SESSION_TTL_MS)) return respond(res, 410, { ok: false, error: 'session_expired' });
 			const mate = await tablemate(db, session, body.player);
 			if (!mate) return respond(res, 404, { ok: false, error: 'not_found' });
 

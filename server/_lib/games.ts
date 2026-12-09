@@ -32,6 +32,13 @@ export const MAX_SCORES: Record<GroupGame, number> = {
 /** A session is good for a day of rounds. */
 export const SESSION_TTL_MS = 24 * 60 * 60 * 1000;
 
+/**
+ * Sessions are kept much longer than they can be played with, because a group's scoreboard can
+ * still open a player's card days later: the card only needs the session to prove which table it
+ * belongs to, not to send a score. Cleanup waits this long before deleting the rows.
+ */
+export const CARD_SESSION_TTL_MS = 30 * 24 * 60 * 60 * 1000;
+
 export const SessionIdSchema = v.pipe(v.string(), v.regex(/^[0-9a-f]{32}$/u));
 
 export function newSessionId(): string {

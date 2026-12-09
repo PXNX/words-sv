@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { cleanCard, createPlayersEndpoint } from '../server/profile/players.js';
 import { playerId } from '../server/_lib/games.js';
 import { tableKey } from '../server/_lib/scribbleGame.js';
+import { mockDatabase } from '../server/_lib/mockDatabase.js';
 import { responseCapture } from './support/api';
 
 type Card = { telegram_user_id: number; code: string; name: string; avatar: string; achievements: string; levels: string; streak: number };
@@ -126,10 +127,40 @@ describe('player cards', () => {
     expect((await call({ action: 'view', session: 'c'.repeat(32), player: playerId(BEN) })).statusCode).toBe(410);
   });
 
+  it('keeps a card openable from an old table, but only a fresh session adds a friend', async () => {
+    const { db, call } = setup();
+    const old = new Date(Date.now() - 2 * 24 * 60 * 60 * 1000);
+    db.sessions.get('a'.repeat(32))!.created_at = old;
+
+    expect((await call({ action: 'view', session: 'a'.repeat(32), player: playerId(BEN) })).statusCode).toBe(200);
+    expect((await call({ action: 'add', session: 'a'.repeat(32), player: playerId(BEN) })).statusCode).toBe(410);
+
+    db.sessions.get('a'.repeat(32))!.created_at = new Date(Date.now() - 31 * 24 * 60 * 60 * 1000);
+    expect((await call({ action: 'view', session: 'a'.repeat(32), player: playerId(BEN) })).statusCode).toBe(410);
+  });
+
   it('keeps no list for a device without a Telegram account', async () => {
     const { call } = setup();
     expect((await call({ action: 'friends', deviceId: 'device-nobody-00000000' })).body).toEqual({ ok: true, linked: false, friends: [] });
     expect((await call({ action: 'card', deviceId: 'device-nobody-00000000', card: { name: 'X' } })).body).toEqual({ ok: true, linked: false });
     expect((await call({ action: 'view', session: 'a'.repeat(32) })).statusCode).toBe(400);
+  });
+
+  it('runs on the in-memory mock database used by the local server', async () => {
+    const db = mockDatabase({
+      links: [{ device_id: 'device-anna-0000000000', telegram_user_id: ANNA, chat_id: 111 }],
+      cards: [{ telegram_user_id: BEN, code: 'friendcode1', name: 'Ben', avatar: '{}', achievements: '[]', levels: '[]', streak: 3 }],
+      friends: [{ user_id: ANNA, friend_id: BEN, created_at: 1 }]
+    });
+    const endpoint = createPlayersEndpoint({ databaseProvider: () => db });
+    const call = async (body: Record<string, unknown>) => {
+      const res = responseCapture();
+      await endpoint({ method: 'POST', headers: {}, body }, res);
+      return res.result;
+    };
+
+    expect((await call({ action: 'friends', deviceId: 'device-anna-0000000000' })).body.friends).toEqual([expect.objectContaining({ code: 'friendcode1', name: 'Ben', mutual: false })]);
+    expect((await call({ action: 'card', deviceId: 'device-anna-0000000000', card: { name: 'Anna', streak: 4 } })).body).toEqual({ ok: true, linked: true });
+    expect(db.cards.find((entry) => entry.telegram_user_id === ANNA)).toMatchObject({ name: 'Anna', streak: 4 });
   });
 });
