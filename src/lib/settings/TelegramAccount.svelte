@@ -65,8 +65,9 @@
     <!-- Shown (disabled) only while the status check is running, so the card keeps its height. A check
          that failed must not lock the button: signing in asks the server again and reports what went wrong. -->
     <label class="account-terms">
-      <input type="checkbox" checked={agreed} onchange={(event) => (event.currentTarget.checked ? agree() : undefined)} />
-      <span>{m.account_terms_before()}<a href="/terms">{m.legal_terms({}, locale)}</a>, <a href="/privacy">{m.account_terms_privacy()}</a> {m.account_terms_and()}<a href="/withdrawal">{m.account_terms_withdrawal({}, locale)}</a>.</span>
+      <!-- Accepting is recorded once; afterwards the box stays ticked instead of showing an untick the button ignores. -->
+      <input type="checkbox" checked={agreed} disabled={agreed} onchange={(event) => (event.currentTarget.checked ? agree() : undefined)} />
+      <span>{m.account_terms_before({}, locale)}<a href="/terms">{m.legal_terms({}, locale)}</a>, <a href="/privacy">{m.account_terms_privacy({}, locale)}</a> {m.account_terms_and({}, locale)}<a href="/withdrawal">{m.account_terms_withdrawal({}, locale)}</a>.</span>
     </label>
     <button type="button" class="btn-play btn-play-sm account-action" disabled={!agreed || phase === 'waiting' || (cloudSync.linked === null && cloudSync.busy) || !network.online} onclick={signIn}><IconTelegram aria-hidden="true" />{m.sync_connect({}, locale)}</button>
   {/if}

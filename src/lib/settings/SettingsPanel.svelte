@@ -86,7 +86,7 @@
     legalImprint: m.legal_imprint({}, { locale: settings.interfaceLocale }),
     legalPrivacy: m.legal_privacy({}, { locale: settings.interfaceLocale }),
     legalTerms: m.legal_terms({}, { locale: settings.interfaceLocale }),
-    legalWithdrawal: m.account_terms_withdrawal(),
+    legalWithdrawal: m.account_terms_withdrawal({}, { locale: settings.interfaceLocale }),
     legalCredits: m.legal_credits({}, { locale: settings.interfaceLocale })
   });
   const interfaceDirection = $derived(getTextDirection(settings.interfaceLocale));
