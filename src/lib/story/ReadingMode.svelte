@@ -279,15 +279,18 @@ import { page } from '$app/state';
     if (event.target instanceof Element && event.target.closest('input, textarea, select, [contenteditable="true"], dialog')) return;
     // On a desktop the next open question answers by number, like the other quizzes.
     if (!current) return;
-    const open = current.questions.findIndex((_, index) => !currentSolved[index]);
-    const question = current.questions[open];
-    if (!question) return;
-    const action = quizKeyAction(event.key, { choices: question.options.length, answer: null });
+    // Same order as on screen: the questions and their options are shuffled the same way there.
+    const shown = shuffled(current.questions.map((question, index) => ({ question, index })), 0);
+    const next = shown.find(({ index }) => !currentSolved[index]);
+    if (!next) return;
+    const options = shuffled(next.question.options, next.index + 1);
+    const action = quizKeyAction(event.key, { choices: options.length, answer: null });
     if (action?.type !== 'choose') return;
-    const option = question.options[action.index];
-    if (option === undefined) return;
+    const option = options[action.index];
+    // An option already marked wrong is disabled on screen, so its key does nothing either.
+    if (option === undefined || currentWrong[next.index]?.includes(option)) return;
     event.preventDefault();
-    choose(option, open);
+    choose(option, next.index);
     void paper?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
 
