@@ -68,7 +68,7 @@
     {#if telegram?.inviteUrl}
       <div class="invite-link-row">
         <input readonly value={telegram.inviteUrl} aria-label={m.invite_link_label({}, locale)} onfocus={(event) => event.currentTarget.select()} />
-        <button type="button" class="btn-play btn-play-sm" onclick={() => void copy()}><IconCopy aria-hidden="true" />{copied ? m.invite_copied({}, locale) : m.invite_share({}, locale)}</button>
+        <button type="button" class="btn-play btn-play-sm" onclick={() => void copy()}><IconCopy aria-hidden="true" />{copied ? m.invite_copied({}, locale) : m.gift_copy({}, locale)}</button>
         <button type="button" class="btn-play btn-play-ink btn-play-sm" onclick={share}><IconShare aria-hidden="true" />{m.invite_share({}, locale)}</button>
       </div>
       <div class="invite-count-row">
