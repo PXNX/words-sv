@@ -157,6 +157,8 @@ onMount(() => {
     // Opened from a Telegram group game's Play button: rounds report to that group's scoreboard.
     initGroupGame(new URL(page.url.href));
     watchNetwork();
+    // Profile sharing is gone: take down a profile shared before, in the background.
+    void import('#lib/profile/publicProfile.svelte.js').then(({ withdrawSharedProfile }) => withdrawSharedProfile());
     // Whether WebGPU really has an adapter, so voice engines that need it fall back to Piper in time.
     // A finished WebGPU check (it runs before the first model) decides; otherwise a quick adapter probe.
     // Loaded on demand: the voice engine registry is big and most visits never speak.

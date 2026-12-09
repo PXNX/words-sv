@@ -236,12 +236,6 @@ export const pages: Record<string, PageMeta> = {
     kicker: 'Fortschritt',
     icon: 'local-fire-department-rounded'
   },
-  '/store': {
-    title: 'Shop',
-    description: 'WordCircle Pro, Streak-Schutz und Geschenke für Freunde – mit Telegram Stars kaufen.',
-    kicker: 'WordCircle',
-    icon: 'storefront-rounded'
-  },
   '/settings': {
     title: 'Einstellungen',
     description: 'Lernsprache, Oberflächensprache, Niveau und Darstellung anpassen.',
@@ -251,12 +245,6 @@ export const pages: Record<string, PageMeta> = {
   '/profile': {
     title: 'Dein Profil',
     description: 'Dein Profil: Figur und Aussehen, deine Serie und Freunde einladen.',
-    kicker: 'Profil',
-    icon: 'account-circle-rounded'
-  },
-  '/profile/[code]': {
-    title: 'Geteiltes Profil',
-    description: 'Ein Freund hat sein WordCircle-Profil geteilt: Figur, Sprachen und Stufen auf einen Blick.',
     kicker: 'Profil',
     icon: 'account-circle-rounded'
   },

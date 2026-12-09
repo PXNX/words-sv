@@ -16,19 +16,11 @@ test('every page route has SEO metadata and nothing is described that does not e
 });
 
 test('every non-root route is rewritten to its own generated HTML file on Vercel', () => {
-	for (const route of routes.filter((route) => route !== '/' && !route.includes('['))) {
+	for (const route of routes.filter((route) => route !== '/')) {
 		assert.ok(rewrite.test(route), `${route} is not rewritten`);
 		assert.ok(rewrite.test(`${route}/`), `${route}/ is not rewritten`);
 		assert.equal(`/${route.slice(1)}`.replace(rewrite, vercelConfig.routes[1].dest), `${route}/index.html`);
 	}
-});
-
-test('shared profile links reach the one generated profile page', () => {
-	const profile = vercelConfig.routes.find((route: { dest?: string }) => route.dest === '/profile/[code]/index.html');
-	const pattern = new RegExp(`^${profile.src}$`);
-	assert.ok(pattern.test('/profile/AbC123xyz') && pattern.test('/profile/AbC123xyz/'));
-	assert.ok(!rewrite.test('/profile/AbC123xyz'), 'the generic rewrite must not swallow profile codes');
-	assert.ok(routes.includes('/profile/[code]'));
 });
 
 test('titles, descriptions and image slugs resolve per route', () => {
