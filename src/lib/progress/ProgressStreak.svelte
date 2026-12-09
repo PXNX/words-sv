@@ -13,10 +13,14 @@
   import Companion from '#lib/story/Companion.svelte';
   import FreezeCard from '#lib/store/FreezeCard.svelte';
   import ProCard from '#lib/store/ProCard.svelte';
+  import StoreSignIn from '#lib/store/StoreSignIn.svelte';
+  import { cloudSync } from '#lib/sync/cloudSync.svelte.js';
+  import { storeState } from '#lib/store/storeClient.svelte.js';
   import { formatNumber } from '#lib/format/format.js';
   import type { Mood } from '#lib/story/stories.js';
 
   const locale = $derived({ locale: settings.interfaceLocale });
+  const linked = $derived(cloudSync.linked === true || storeState.linked === true);
   // Lilith turns loving at five days, happy once today is qualified, sad about a broken streak and
   // playfully shocked while the current one still waits for its session.
   const lilith = $derived(lilithMood(settings.streak));
@@ -109,7 +113,7 @@
     {/if}
   </div>
   <!-- Signed in with Telegram: WordCircle Pro, which keeps the streak through one missed day a week. -->
-  <div class="mt-[.7rem] grid gap-[.6rem]"><FreezeCard /><ProCard /></div>
+  <div class="mt-[.7rem] grid gap-[.6rem]"><FreezeCard showSignIn={false} /><ProCard showSignIn={false} />{#if !linked}<StoreSignIn />{/if}</div>
 
   <dl class="m-0 mt-[.8rem] pt-[.7rem] grid grid-cols-2 border-t border-base-content/[.14] dark:border-base-content/[.22]">
     <div class="grid gap-[.1rem] text-center"><dd class="m-0 order-1 font-['DM_Serif_Display',serif] text-[1.4rem] leading-none text-base-content">{settings.streak.bestStreak}</dd><dt class="order-2 text-base-content/60 text-[.8125rem] font-extrabold tracking-[.06em] uppercase">{labels.streakBest}</dt></div>

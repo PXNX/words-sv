@@ -260,6 +260,7 @@
   .coach-hero h2 { margin:.15rem 0 0;font-family:'DM Serif Display',serif;font-size:1.35rem;font-weight:400;line-height:1.05; }
   .coach-sub { margin:.25rem 0 0;font-size:.875rem;font-weight:800;opacity:.7; }
   .coach-mia { display:block;width:3.4rem;height:4.4rem;align-self:end; }
+  @media (max-width: 30rem) { .coach-hero-top { grid-template-columns:auto 1fr; } .coach-mia { display:none; } }
   .coach-forecast { margin:0;padding:.5rem .7rem;border-radius:.7rem;background:color-mix(in oklch,#34824d 12%,transparent);font-size:.875rem;font-weight:800;line-height:1.4; }
   .coach-test { justify-content:center;min-height:2.8rem;text-decoration:none; }
   .coach-test :global(svg) { width:1.1rem;height:1.1rem; }
