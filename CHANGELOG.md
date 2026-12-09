@@ -50,6 +50,7 @@ translated.
 - The AI page is a stack of cards - device check first, then stories' voices, your chat partner, an optional cloud AI and the space used - written for everyone
 - The device card runs a quick benchmark and says plainly whether the bigger chat models are likely to run
 - Edge voices now use your own Microsoft Azure Speech key and region instead of the free read-aloud endpoint, so they actually speak
+- A note on the voice list explains that a download brings the voice model, while every line is still generated on the device
 - Qwen4 35B is a suggested cloud model for OpenRouter, with a plain note that it is far too big for a phone or a browser
 
 #### privacy
@@ -83,6 +84,9 @@ translated.
 
 #### vocabulary
 - Switching the learning language really loads that language's words; the warm-up no longer stays on the first language
+
+#### audio
+- The voice download screens say they download the voice model, and that the audio is generated on the device afterwards
 
 #### stats
 - Usage totals are sent once per day and never shrink on the server

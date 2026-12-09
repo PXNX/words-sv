@@ -1034,6 +1034,7 @@
         <div class="listen-bar"><span style={`width:${download}%`}></span></div>
         <small>{num(downloadMegabytes)} / {num(downloadTotalMegabytes)} MB</small>
         <small aria-live="polite">{downloadRemaining !== null && downloadRemaining >= 1 ? m.voice_quality_remaining({ time: formatTime(downloadRemaining) }, { locale: settings.interfaceLocale }) : '\u00a0'}</small>
+        <small class="listen-next">{m.voice_download_next({}, { locale: settings.interfaceLocale })}</small>
       </div>
     {:else if phase === 'words'}
       <WordBankLoader

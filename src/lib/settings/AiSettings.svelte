@@ -220,6 +220,7 @@
 <section class="panel-play ai-card" aria-labelledby="models-voices-heading">
   <h3 id="models-voices-heading" class="ai-heading">{m.ai_voices_title({}, { locale })}</h3>
   <p class="model-hint">{m.ai_voices_lead({}, { locale })}</p>
+  <p class="model-hint model-download-note">{m.ai_voices_download_note({}, { locale })}</p>
 
   {#if voicesSupported}
     <ul class="model-list" role="radiogroup" aria-labelledby="models-voices-heading">
@@ -249,9 +250,9 @@
               {:else}
                 <span class="model-note" class:failed={state === 'failed'}>
                   {#if state === 'failed'}<IconWarning aria-hidden="true" /> {m.models_download_failed({}, { locale })}{@const error = voiceDownloads[id]?.error ?? naturalState.error[lang]}{#if error}<span class="model-error">{error}</span>{/if}
-                  {:else if chosen}{m.models_voice_fallback({}, { locale })}{:else}{m.models_not_downloaded({}, { locale })}{/if}
+                  {:else if chosen}{m.models_voice_fallback({}, { locale })}{:else}{m.models_voice_not_downloaded({}, { locale })}{/if}
                 </span>
-                <button type="button" class="btn-play btn-play-sm btn-play-go" onclick={() => downloadVoice(id)}><IconDownload aria-hidden="true" />{state === 'failed' ? m.models_retry({}, { locale }) : m.models_download_size({ size: mb(voiceDownloadMB(id)) }, { locale })}</button>
+                <button type="button" class="btn-play btn-play-sm btn-play-go" onclick={() => downloadVoice(id)}><IconDownload aria-hidden="true" />{state === 'failed' ? m.models_retry({}, { locale }) : m.models_voice_download({ size: mb(voiceDownloadMB(id)) }, { locale })}</button>
               {/if}
             </div>
           {/if}
@@ -373,6 +374,7 @@
   .model-about { font-size:.84rem;font-weight:600;line-height:1.4;opacity:.7;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;line-clamp:1;overflow:hidden; }
   .chosen .model-about { -webkit-line-clamp:unset;line-clamp:unset; }
   .model-hint { margin:0 0 .2rem;font-size:.875rem;font-weight:700;opacity:.65;line-height:1.35; }
+  .model-download-note { margin:.15rem 0 .35rem;padding:.35rem .55rem;border-radius:.55rem;background:color-mix(in srgb,currentColor 5%,transparent); }
   .model-facts { font-size:.875rem;font-weight:700;opacity:.7;font-variant-numeric:tabular-nums; }
   .model-ok { display:inline-flex;align-items:center;gap:.25rem;color:#34824d;opacity:1 !important;font-size:.875rem;font-weight:800; }
   .model-ok :global(svg),.model-warn :global(svg),.model-best :global(svg) { width:.9rem;height:.9rem;flex:none; }
