@@ -9,6 +9,7 @@
 import { onMount } from 'svelte';
 	import { startModeTimer, stopModeTimer } from '#lib/stats/telemetry.js';
 	import { markModeVisited } from '#lib/today/modeVisits.js';
+	import { HOME_MODES } from '#lib/today/homeModes.js';
 import { getTextDirection, locales, localizeHref, setLocale } from '#lib/paraglide/runtime.js';
 import { m } from '#lib/paraglide/messages.js';
 import { settings } from '#lib/state/settings.svelte.js';
@@ -68,11 +69,12 @@ import { haptic } from '#lib/feedback/haptics.js';
 	$effect(() => {
 		const mode = modeFromPath(routePath);
 		if (!mode) return;
-		const visitId = {
-			'/circle':'circle','/circle/definitions':'definitions','/wordle':'wordle','/hangman':'hangman','/anagram':'anagram','/pairs':'pairs','/taboo':'taboo','/scribble':'scribble',
-			'/stories':'stories','/reading':'reading','/listen':'listen','/conversation':'conversation','/sentence':'sentence','/sentence/full':'fullText','/vocab':'vocab','/pronunciation':'pronunciation',
-			'/script':'script','/alltag':'alltag','/dictionary':'dictionary','/grammar':'grammarFill','/grammar/topics':'grammarTopics','/shadowing':'shadowing','/listening-lab':'listeningLab','/speaking':'speakingPrompts'
-		}[routePath];
+		// The home card this page belongs to, matched by its link (grammar modes differ only by `?mode=`).
+		const query = page.url.searchParams.get('mode');
+		const visitId = HOME_MODES.find((entry) => {
+			const [path, search] = entry.href.split('?');
+			return path === routePath && (!search || new URLSearchParams(search).get('mode') === (query ?? 'fill'));
+		})?.id;
 		if (visitId) markModeVisited(visitId);
 		startModeTimer(mode);
 		return () => stopModeTimer(mode);

@@ -63,9 +63,10 @@ import { haptic } from '#lib/feedback/haptics.js';
   import IconExplore from '~icons/material-symbols/explore-rounded';
   import IconForum from '~icons/material-symbols/forum-rounded';
   import IconSchool from '~icons/material-symbols/school-rounded';
-  import { CHANNELS, HOME_GROUPS, dailyMix, modesForChannel, modesForLanguage, type Channel, type HomeGroup, type HomeMode, type HomeModeId } from '#lib/today/homeModes.js';
+  import { CHANNELS, HOME_GROUPS, HOME_MODES, dailyMix, modesForChannel, modesForLanguage, type Channel, type HomeGroup, type HomeMode, type HomeModeId } from '#lib/today/homeModes.js';
   import { readContinuations } from '#lib/today/continuations.js';
   import { todayTotals, formatDurationShort } from '#lib/stats/telemetrySummary.js';
+  import { dayKey } from '#lib/stats/telemetry.js';
   import { visitedModes } from '#lib/today/modeVisits.js';
   import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
   import IconTrophy from '~icons/fluent-emoji-flat/trophy';
@@ -86,7 +87,7 @@ import { haptic } from '#lib/feedback/haptics.js';
   let mixCelebrated = $state(false);
   $effect(() => {
     if (todayGoalPct < 100 || typeof localStorage === 'undefined') return;
-    const key = `wordcircle-goal-celebrated-${settings.streak.dateKey || new Date().toISOString().slice(0,10)}`;
+    const key = `wordcircle-goal-celebrated-${settings.streak.dateKey || dayKey()}`;
     if (localStorage.getItem(key)) return;
     localStorage.setItem(key, '1');
     goalCelebrated = true;
@@ -94,7 +95,7 @@ import { haptic } from '#lib/feedback/haptics.js';
   $effect(() => {
     if (typeof localStorage === 'undefined') return;
     if (mixDone < mix.length) return;
-    const key = `wordcircle-mix-celebrated-${settings.streak.dateKey || new Date().toISOString().slice(0,10)}`;
+    const key = `wordcircle-mix-celebrated-${settings.streak.dateKey || dayKey()}`;
     if (localStorage.getItem(key)) return;
     localStorage.setItem(key, '1');
     mixCelebrated = true;
@@ -110,12 +111,13 @@ import { haptic } from '#lib/feedback/haptics.js';
     localStorage.setItem(key, '1');
     celebratedMilestone = streakMilestone;
   });
-  const ROUND_MILESTONES = new Set([10, 25, 50]);
-  const roundMilestone = $derived(ROUND_MILESTONES.has(todayTime.rounds) ? todayTime.rounds : 0);
+  // The highest milestone reached today: the stats refresh in steps, so an exact match could be skipped.
+  const ROUND_MILESTONES = [50, 25, 10];
+  const roundMilestone = $derived(ROUND_MILESTONES.find((count) => todayTime.rounds >= count) ?? 0);
   let celebratedRoundMilestone = $state(0);
   $effect(() => {
     if (!roundMilestone || typeof localStorage === 'undefined') return;
-    const key = `wordcircle-round-milestone-${settings.streak.dateKey || new Date().toISOString().slice(0,10)}-${roundMilestone}`;
+    const key = `wordcircle-round-milestone-${settings.streak.dateKey || dayKey()}-${roundMilestone}`;
     if (localStorage.getItem(key)) return;
     localStorage.setItem(key, '1');
     celebratedRoundMilestone = roundMilestone;
@@ -422,19 +424,13 @@ import { haptic } from '#lib/feedback/haptics.js';
 
   function refreshTodayStats() {
     todayTime = todayTotals();
-    // Seed visits on first run so existing users don't see every card as "New".
+    // On the first run every mode that exists today counts as seen: "New" is for modes added
+    // later, not for everything a learner has not opened yet.
     const seen = visitedModes();
-    if (seen.size === 0 && typeof localStorage !== 'undefined') {
-      const seeded = new Set<string>();
-      for (const mode of modesForLanguage(settings.lang)) {
-        if (mode.streak && modeDone(settings.streak, mode.streak)) seeded.add(mode.id);
-      }
-      // If user has any progress, mark those as seen and mark home as initialized.
-      if (seeded.size > 0) {
-        localStorage.setItem('wordcircle-mode-visits-v1', JSON.stringify([...seeded, '__init__']));
-        seenModes = new Set(seeded);
-        return;
-      }
+    if (!seen.has('__init__')) {
+      for (const mode of HOME_MODES) seen.add(mode.id);
+      seen.add('__init__');
+      try { localStorage.setItem('wordcircle-mode-visits-v1', JSON.stringify([...seen])); } catch { /* shown as seen anyway */ }
     }
     seen.delete('__init__');
     seenModes = seen;
@@ -557,7 +553,7 @@ import { haptic } from '#lib/feedback/haptics.js';
           {@const CardIcon = card.icon}
           {@const done = mode.streak ? modeDone(settings.streak, mode.streak) : false}
           {@const due = dueFor(mode.id)}
-          {@const isNew = seenModes.size > 0 && !seenModes.has(mode.id)}
+          {@const isNew = seenModes.size > 0 && !done && !seenModes.has(mode.id)}
           <a class="card-play" class:streak-done={done} href={mode.href} style={`--skill:var(--skill-${mode.channels[0]})`}>
             {#if isNew}<span class="home-new-badge"><span>{m.home_new_mode({}, { locale: settings.interfaceLocale })}</span></span>{/if}
             <span class="home-icon" aria-hidden="true"><CardIcon /></span>
@@ -700,9 +696,8 @@ import { haptic } from '#lib/feedback/haptics.js';
   .home-due-badge { margin-top:.2rem;padding:.12rem .5rem;border:1.5px solid var(--clay);border-radius:999px;background:#fff2e8;color:#8e4322;font-size:.6875rem;font-weight:900;line-height:1.3;white-space:nowrap; animation: homeBadgePop .35s cubic-bezier(.2,1.4,.4,1) both, dueBadgePulse 2.2s ease-in-out .4s infinite; }
   @keyframes dueBadgePulse { 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.06); } }
   @media (prefers-reduced-motion:reduce){ .home-due-badge{ animation:none; } .home-due:hover{ transform:none; } }
-  .home-new-badge { position:absolute; top:.55rem; right:.55rem; padding:.12rem .45rem; border-radius:999px; background:#5fc26f; color:#fffdf7; font-size:.625rem; font-weight:900; letter-spacing:.04em; text-transform:uppercase; box-shadow:0 4px 10px rgba(47,143,91,.25); animation:new-badge-pop .35s cubic-bezier(.34,1.56,.64,1) both, new-badge-pulse 2.8s ease-in-out 1.2s infinite; }
+  .home-new-badge { position:absolute; top:.55rem; inset-inline-end:.55rem; padding:.12rem .45rem; border-radius:999px; background:#5fc26f; color:#fffdf7; font-size:.625rem; font-weight:900; letter-spacing:.04em; text-transform:uppercase; box-shadow:0 4px 10px rgba(47,143,91,.25); animation:new-badge-pop .35s cubic-bezier(.34,1.56,.64,1) both, new-badge-pulse 2.8s ease-in-out 1.2s infinite; }
   .home-new-badge > span { display:inline-block; }
-  :global([dir='rtl']) .home-new-badge { right:auto; left:.55rem; }
   @keyframes new-badge-pop { 0%{transform:scale(.5);opacity:0} 100%{transform:scale(1);opacity:1} }
   @keyframes new-badge-pulse { 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.08); } }
   @keyframes new-badge-wiggle { 0%,100%{ transform: rotate(0) scale(1); } 25%{ transform: rotate(-6deg) scale(1.1); } 75%{ transform: rotate(6deg) scale(1.1); } }
@@ -734,13 +729,6 @@ import { haptic } from '#lib/feedback/haptics.js';
     .home-games { gap:.9rem; }
   }
   @media (min-width:760px) { .home-games { grid-template-columns:repeat(3,minmax(0,1fr)); } }
-  /* Tablets: the day card and the word of the day sit side by side, the mix and the cards run full width. */
-  @media (min-width:760px) and (max-width:899px) {
-    .home-view { grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:start;column-gap:1rem; }
-    :global(.home-header),.home-chips,:global(.home-mix),.home-group { grid-column:1 / -1; }
-    .home-daily { grid-column:1; }
-    :global(.home-word) { grid-column:2; }
-  }
   @media (min-width:700px) and (min-height:560px) { .home-view { padding:clamp(1.4rem,3vw,2.2rem) clamp(1.5rem,4vw,3rem) 1.6rem; } .home-chips { margin-inline:0;padding-inline:0;flex-wrap:wrap;overflow:visible; } }
   /* Tablets and desktops with the width for it: cast, daily card and mix stay in a sticky column on
      the left while the exercise cards fill the width on the right. */
