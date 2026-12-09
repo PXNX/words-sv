@@ -324,6 +324,8 @@
     const target = event.target as HTMLElement | null;
     if (target?.closest('input, textarea, select, button, a, [contenteditable="true"]')) return;
     if (!/^[1-9]$/u.test(event.key)) return;
+    // Only while the "choose a word" card is on screen, not during the drawing itself.
+    if (game?.role !== 'draw' || round?.mine) return;
     const word = choices[Number(event.key) - 1];
     if (!word || starting) return;
     event.preventDefault();
