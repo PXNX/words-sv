@@ -16,14 +16,45 @@ translated.
 #### legal
 - The legal pages now live at English URLs (`/privacy`, `/imprint`, `/terms`, `/withdrawal`); old links redirect
 
+#### home
+- The day card leads with your next step; the five-minute goal and the second "review due" row are gone, the tricky words sit next to "Surprise me"
+- Only modes added after your first visit carry the "new" badge, and finished ones lose it
+
+#### progress
+- One Telegram sign-in under the freeze and Pro offers instead of one per card
+- The memory map has smaller tiles, its legend on top and a word card that stays in view while you tap through a long level
+- The exam coach gives its heading the full width on phones
+
 #### profile
 - Your name and your look are changed on the profile page; the profile card on the progress page links there
 - The profile page is just your name and your look now: the round previews, the hint, the duplicate name with its share button and the level badges are gone
+- The public profile page and the separate shop page are gone; a profile you shared earlier is unpublished on your next visit
 
 #### settings
 - The shop link and the "show the tutorials again" entry are gone from the settings
 
 ### Fixed
+#### repeat
+- Home, Repeat, the exam coach, the memory map and the due session now count the same due words
+- Words marked while reading open the word quiz; grammar items show in their spelling, and the count no longer appears twice
+
+#### dictionary
+- Links to a word (from Repeat or the word of the day) open that word, also from the dictionary itself
+- The word of the day is written in its spelling, and missed words come first
+
+#### games
+- Grammar topics and speaking prompts appear in the language you learn, with a gloss in yours
+- Listening lab, speaking, shadowing and the mock test score each attempt once and grade near misses fairly
+- Number keys answer what is shown in reading, the mock test and Scribble; timers and speech stop when you leave a game
+- Conversation keeps listening after it filtered its own echo, and its settings button is back
+
+#### settings
+- The accepted terms stay ticked, and the consent sentence follows the interface language
+- The second profile row is the invite shortcut it always was
+
+#### stats
+- Usage totals are sent once per day and never shrink on the server; the admin view only accepts its own key
+
 #### dark mode
 - Kickers, speaker names, hints and status colors stay readable on the dark background
 - The muted hints are a shade darker in light mode, so they read better on the paper
