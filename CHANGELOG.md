@@ -30,6 +30,9 @@ translated.
 - The profile page is just your name and your look now: the round previews, the hint, the duplicate name with its share button and the level badges are gone
 - The public profile page and the separate shop page are gone; a profile you shared earlier is unpublished on your next visit
 
+#### admin
+- The usage dashboard moved to `/admin` and opens only for devices linked to a Telegram account with the admin role; the shared key is gone
+
 #### settings
 - The shop link and the "show the tutorials again" entry are gone from the settings
 
@@ -53,7 +56,7 @@ translated.
 - The second profile row is the invite shortcut it always was
 
 #### stats
-- Usage totals are sent once per day and never shrink on the server; the admin view only accepts its own key
+- Usage totals are sent once per day and never shrink on the server
 
 #### dark mode
 - Kickers, speaker names, hints and status colors stay readable on the dark background

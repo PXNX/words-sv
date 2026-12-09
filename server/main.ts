@@ -29,7 +29,6 @@ import telegramPurchase from './telegram/purchase.js';
 import telegramStart from './telegram/start.js';
 import statsIngest from './stats/ingest.js';
 import statsSummary from './stats/summary.js';
-import statsAdmin from './stats/admin.js';
 import { scribbleTick } from './_lib/scribbleGame.js';
 import { telegramApi } from './_lib/games.js';
 
@@ -51,8 +50,7 @@ export const ROUTES: Record<string, Handler> = {
 	'telegram/purchase': telegramPurchase,
 	'telegram/start': telegramStart,
 	'stats/ingest': statsIngest,
-	'stats/summary': statsSummary,
-	'stats/admin': statsAdmin
+	'stats/summary': statsSummary
 };
 
 // Request bodies above this are refused; progress snapshots stay below 2 MB (progress/sync.ts).

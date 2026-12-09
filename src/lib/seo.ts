@@ -254,7 +254,7 @@ export const pages: Record<string, PageMeta> = {
     kicker: 'Freunde',
     icon: 'group-add-rounded'
   },
-  '/insights/admin': {
+  '/admin': {
     title: 'Statistik-Admin',
     description: 'Interne Auswertung der Nutzungsstatistik.',
     kicker: 'Intern',

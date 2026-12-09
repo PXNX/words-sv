@@ -193,7 +193,6 @@
     {/if}
   </section>
 
-  <p class="insights-note insights-admin-link"><a href="/insights/admin">Admin</a></p>
 </main>
 
 <style>
@@ -235,6 +234,4 @@
   .insights-flag-word:hover strong { color:var(--color-accent); }
   .insights-flags span { color:var(--text-soft);font-size:var(--text-xs);font-weight:600;overflow-wrap:anywhere; }
   .insights section > .btn-play { justify-self:start; }
-  .insights-admin-link { text-align:center; margin: .25rem 0 0; }
-  .insights-admin-link a { color: var(--text-soft); font-size: var(--text-xs); font-weight: 700; }
 </style>

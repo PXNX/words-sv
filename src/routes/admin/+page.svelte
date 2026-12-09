@@ -8,8 +8,6 @@
   type DayRow = { day: string; seconds: number; rounds: number; devices: number };
   type Summary = { ok: true; since: string; days: number; totals: { seconds: number; rounds: number; correct: number; wrong: number; devices: number }; byMode: ModeRow[]; byDay: DayRow[]; users?: { linked_users: number; admins: number }; streaks?: { devices: number; avg_streak: number; max_streak: number; embers: number }; progress?: { snapshots: number; avg_revision: number } };
 
-  const KEY = 'wordcircle-admin-stats-key';
-  let key = $state('');
   let days = $state(30);
   let loading = $state(false);
   let error = $state('');
@@ -28,18 +26,18 @@
     try {
       const res = await fetch('/api/stats/summary', {
         method: 'POST',
-        headers: { 'content-type': 'application/json', ...(key ? { authorization: `Bearer ${key}` } : {}) },
-        // The device id lets a signed-in admin account in without typing the key.
+        headers: { 'content-type': 'application/json' },
+        // Access follows the admin flag of the Telegram account linked to this device.
         body: JSON.stringify({ days, deviceId: deviceId() })
       });
       const json = await res.json().catch(() => null);
       if (!res.ok || !json?.ok) {
-        error = json?.error || `HTTP ${res.status}`;
+        error = res.status === 403
+          ? (settings.interfaceLocale === 'de' ? 'Kein Zugriff: Verknüpfe dieses Gerät mit einem Telegram-Konto, das Admin ist.' : 'No access: link this device to a Telegram account that is an admin.')
+          : json?.error || `HTTP ${res.status}`;
         data = null;
       } else {
         data = json as Summary;
-        // Only for this tab: the admin key must not stay in the browser's long-term storage.
-        try { sessionStorage.setItem(KEY, key); } catch {}
       }
     } catch (e) {
       error = e instanceof Error ? e.message : 'request_failed';
@@ -50,7 +48,8 @@
   }
 
   onMount(() => {
-    try { localStorage.removeItem(KEY); key = sessionStorage.getItem(KEY) ?? ''; } catch {}
+    // Drop the admin key that older versions kept in the browser.
+    try { localStorage.removeItem('wordcircle-admin-stats-key'); sessionStorage.removeItem('wordcircle-admin-stats-key'); } catch {}
     void load();
   });
 </script>
@@ -63,10 +62,6 @@
   </header>
 
   <section class="panel-play card">
-    <label class="field">
-      <span>{settings.interfaceLocale === 'de' ? 'Admin-Schlüssel' : 'Admin key'}</span>
-      <input type="password" bind:value={key} placeholder="ADMIN_STATS_SECRET" />
-    </label>
     <label class="field">
       <span>{settings.interfaceLocale === 'de' ? 'Tage' : 'Days'}</span>
       <input type="number" min="1" max="365" bind:value={days} />

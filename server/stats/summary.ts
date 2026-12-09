@@ -1,6 +1,6 @@
 import { isMethod, readJson, respond } from '../_lib/http.js';
 import { getDatabase } from '../_lib/database.js';
-import { adminSecretOk, isAdminDevice } from './adminAuth.js';
+import { isAdminDevice } from './adminAuth.js';
 import type { ApiRequest, ApiResponse } from '../_lib/http.js';
 
 const validDeviceId = (value: unknown): value is string => typeof value === 'string' && /^[a-zA-Z0-9_-]{16,64}$/.test(value);
@@ -10,7 +10,7 @@ export default async function statsSummary(req: ApiRequest, res: ApiResponse) {
 	try {
 		const body = (await readJson(req)) as Record<string, unknown>;
 		const deviceId = validDeviceId(body.deviceId) ? (body.deviceId as string) : null;
-		const allowed = adminSecretOk(req) || (deviceId ? await isAdminDevice(deviceId) : false);
+		const allowed = deviceId ? await isAdminDevice(deviceId) : false;
 		if (!allowed) return respond(res, 403, { ok: false, error: 'forbidden' });
 
 		const days = typeof body.days === 'number' && Number.isFinite(body.days) ? Math.max(1, Math.min(365, Math.round(body.days))) : 30;

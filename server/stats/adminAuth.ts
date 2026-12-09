@@ -1,20 +1,10 @@
-import { bridgeAuthorized, ensureTelegramTables, telegramDatabaseProvider } from '../_lib/telegram.js';
-import type { ApiRequest } from '../_lib/http.js';
+import { ensureTelegramTables, telegramDatabaseProvider } from '../_lib/telegram.js';
 
 /**
- * Admin access for the stats endpoints: a bearer token equal to ADMIN_STATS_SECRET (compared in
- * constant time, never accepted from the query string or body), or a device whose linked Telegram
- * account carries the admin flag. There is deliberately no fallback to the Telegram bridge secret,
- * which also authorizes rewards and must never be typed into a browser.
+ * Admin access for the stats endpoints: the Telegram account linked to the requesting device
+ * carries the admin flag (`wordcircle_telegram_links.is_admin`, set in the database). Any of
+ * that account's devices counts, so a new phone works once it is linked.
  */
-export function adminSecretOk(req: ApiRequest): boolean {
-	const headers = (req as { headers?: Record<string, string | string[] | undefined> }).headers;
-	const value = headers?.authorization;
-	const authorization = Array.isArray(value) ? value[0] : value;
-	return bridgeAuthorized(authorization, process.env.ADMIN_STATS_SECRET ?? '');
-}
-
-/** True when the Telegram account linked to this device is an admin, on any of its devices. */
 export async function isAdminDevice(deviceId: string): Promise<boolean> {
 	try {
 		const db = telegramDatabaseProvider();
