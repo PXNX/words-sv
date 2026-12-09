@@ -65,7 +65,7 @@ import { haptic } from '#lib/feedback/haptics.js';
   import IconSchool from '~icons/material-symbols/school-rounded';
   import { CHANNELS, HOME_GROUPS, HOME_MODES, dailyMix, modesForChannel, modesForLanguage, type Channel, type HomeGroup, type HomeMode, type HomeModeId } from '#lib/today/homeModes.js';
   import { readContinuations } from '#lib/today/continuations.js';
-  import { todayTotals, formatDurationShort } from '#lib/stats/telemetrySummary.js';
+  import { todayTotals } from '#lib/stats/telemetrySummary.js';
   import { dayKey } from '#lib/stats/telemetry.js';
   import { visitedModes } from '#lib/today/modeVisits.js';
   import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
@@ -80,18 +80,7 @@ import { haptic } from '#lib/feedback/haptics.js';
   let streakTimer: number | null = null;
   let todayTime = $state({ seconds: 0, rounds: 0, correct: 0, wrong: 0 });
   let seenModes = $state<Set<string>>(new Set());
-  const DAILY_GOAL_SECONDS = 5 * 60;
-  const todayGoalPct = $derived(Math.min(100, Math.round((todayTime.seconds / DAILY_GOAL_SECONDS) * 100)));
-  const todayAccuracy = $derived((todayTime.correct + todayTime.wrong) > 0 ? Math.round((todayTime.correct / (todayTime.correct + todayTime.wrong)) * 100) : null);
-  let goalCelebrated = $state(false);
   let mixCelebrated = $state(false);
-  $effect(() => {
-    if (todayGoalPct < 100 || typeof localStorage === 'undefined') return;
-    const key = `wordcircle-goal-celebrated-${settings.streak.dateKey || dayKey()}`;
-    if (localStorage.getItem(key)) return;
-    localStorage.setItem(key, '1');
-    goalCelebrated = true;
-  });
   $effect(() => {
     if (typeof localStorage === 'undefined') return;
     if (mixDone < mix.length) return;
@@ -471,43 +460,9 @@ import { haptic } from '#lib/feedback/haptics.js';
         <p class="home-milestone pop-in" role="status" aria-live="polite"><span class="home-milestone-badge" aria-hidden="true"><IconTrophy class="home-milestone-icon" /></span>{m.home_streak_milestone({ count: num(celebratedMilestone) }, { locale: settings.interfaceLocale })}</p>
       {/if}
       <StreakStrip />
-      <div class="home-goal" aria-live="polite">
-        <ConfettiBurst active={goalCelebrated} />
-        {#if celebratedRoundMilestone > 0}
-          <ConfettiBurst active={true} />
-          <p class="home-round-milestone pop-in" role="status" aria-live="polite">🎉 {m.home_round_milestone({ count: num(celebratedRoundMilestone) }, { locale: settings.interfaceLocale })}</p>
-        {/if}
-        <div class="home-goal-row">
-          <p class="home-today-stats">{todayTime.rounds > 0 || todayTime.seconds > 0 ? m.home_today_stats({ time: formatDurationShort(todayTime.seconds), rounds: num(todayTime.rounds) }, { locale: settings.interfaceLocale }) : m.home_today_stats_empty({}, { locale: settings.interfaceLocale })}</p>
-          <span class="home-goal-meta">
-            {#if todayAccuracy !== null}<span class="home-accuracy" class:good={todayAccuracy >= 80}>{m.home_today_accuracy({ percent: num(todayAccuracy) }, { locale: settings.interfaceLocale })}</span>{/if}
-            <span class="home-goal-label" class:done={todayGoalPct>=100}>{todayGoalPct >= 100 ? m.home_goal_done({}, { locale: settings.interfaceLocale }) : m.home_goal_progress({ minutes: num(Math.floor(todayTime.seconds / 60)), goal: num(5) }, { locale: settings.interfaceLocale })}</span>
-          </span>
-        </div>
-        <div class="home-goal-track" role="progressbar" aria-valuenow={todayGoalPct} aria-valuemin={0} aria-valuemax={100} aria-label={m.home_goal_progress({ minutes: num(Math.floor(todayTime.seconds / 60)), goal: num(5) }, { locale: settings.interfaceLocale })}>
-          <div class="home-goal-fill" class:done={todayGoalPct >= 100} style={`width:${todayGoalPct}%`}></div>
-        </div>
-      </div>
-      {#if repairOffer}
-        <div class="home-daily-row home-repair">
-          <p>{labels.streakRepairHint(repairOffer.streakCount, REPAIR_WORDS)}</p>
-          <a class="btn-play btn-play-ink btn-play-sm" href="/vocab?repair=1">{labels.streakRepairCta}</a>
-        </div>
-      {/if}
-      {#if (wordDue + grammarDue) > 0}
-        <a class="home-daily-row home-continue home-due" href={grammarDue > wordDue ? '/grammar' : '/vocab'}>
-          <span class="home-continue-label">{m.home_due_review({ count: num(wordDue + grammarDue) }, { locale: settings.interfaceLocale })}</span>
-          <IconChevronRight class="home-continue-arrow rtl:rotate-180" aria-hidden="true" />
-        </a>
-      {/if}
-      {#if missedPreview.length > 0}
-        <a class="home-daily-row home-tricky" href="/stories">
-          <span class="home-tricky-copy">
-            <span class="home-continue-label">{m.home_tricky_words({}, { locale: settings.interfaceLocale })}</span>
-            <span class="home-tricky-chips">{#each missedPreview as word (word)}<span class="home-tricky-chip">{word}</span>{/each}</span>
-          </span>
-          <IconChevronRight class="home-continue-arrow rtl:rotate-180" aria-hidden="true" />
-        </a>
+      {#if celebratedRoundMilestone > 0}
+        <ConfettiBurst active={true} />
+        <p class="home-round-milestone pop-in" role="status" aria-live="polite">🎉 {m.home_round_milestone({ count: num(celebratedRoundMilestone) }, { locale: settings.interfaceLocale })}</p>
       {/if}
       {#if todayPlan}
         <a class="home-daily-row home-today" class:needs-practice={todayTime.seconds === 0 && todayTime.rounds === 0} href={session.href}>
@@ -520,6 +475,12 @@ import { haptic } from '#lib/feedback/haptics.js';
           <span class="home-today-start">{labels.todayStart}<IconChevronRight aria-hidden="true" class="rtl:rotate-180" /></span>
         </a>
       {/if}
+      {#if repairOffer}
+        <div class="home-daily-row home-repair">
+          <p>{labels.streakRepairHint(repairOffer.streakCount, REPAIR_WORDS)}</p>
+          <a class="btn-play btn-play-ink btn-play-sm" href="/vocab?repair=1">{labels.streakRepairCta}</a>
+        </div>
+      {/if}
       {#each homeContinue as item (item.href)}
         <a class="home-daily-row home-continue" href={item.href}>
           <span class="home-continue-label">{item.label}</span>
@@ -527,6 +488,15 @@ import { haptic } from '#lib/feedback/haptics.js';
           <IconChevronRight class="home-continue-arrow rtl:rotate-180" aria-hidden="true" />
         </a>
       {/each}
+      {#if missedPreview.length > 0}
+        <a class="home-daily-row home-tricky" href="/stories">
+          <span class="home-tricky-copy">
+            <span class="home-continue-label">{m.home_tricky_words({}, { locale: settings.interfaceLocale })}</span>
+            <span class="home-tricky-chips">{#each missedPreview as word (word)}<span class="home-tricky-chip">{word}</span>{/each}</span>
+          </span>
+          <IconChevronRight class="home-continue-arrow rtl:rotate-180" aria-hidden="true" />
+        </a>
+      {/if}
       <button type="button" class="home-daily-row home-surprise" onclick={surpriseMe}>
         <span class="home-surprise-icon" aria-hidden="true"><IconShuffle /></span>
         <span class="home-surprise-copy">
@@ -578,7 +548,6 @@ import { haptic } from '#lib/feedback/haptics.js';
 
   /* overflow clips the row backgrounds to the rounded corners; min-height keeps the scrolling grid from squeezing the card */
   .home-daily { position:relative;z-index:1;display:grid;min-height:min-content;overflow:hidden; }
-  .home-today-stats { margin:0; color:var(--text-soft); font-size:var(--text-xs); font-weight:800; }
   .home-milestone, .home-round-milestone { margin:0; display:flex; align-items:center; gap:.5rem; padding:.7rem .9rem; background:linear-gradient(90deg,rgba(251,191,36,.22),rgba(94,196,131,.12)); color:#7a4b00; font-size:var(--text-sm); font-weight:900; border-bottom:1.5px solid rgba(217,119,6,.18); }
   :global(html.dark) .home-milestone, :global(html.dark) .home-round-milestone { color:#fcd34d; background:linear-gradient(90deg,rgba(251,191,36,.12),rgba(94,196,131,.08)); }
   .home-milestone :global(.home-milestone-icon) { width:1.3rem; height:1.3rem; flex:none; animation:milestone-bounce .7s cubic-bezier(.34,1.56,.64,1) both; }
@@ -586,29 +555,6 @@ import { haptic } from '#lib/feedback/haptics.js';
   @keyframes milestone-bounce { 0%{transform:scale(.4) rotate(-10deg);opacity:0} 60%{transform:scale(1.15) rotate(6deg)} 100%{transform:scale(1) rotate(0);opacity:1} }
   @keyframes homeMilestoneWiggle { 0%,100%{ transform: rotate(0) scale(1); } 25%{ transform: rotate(-8deg) scale(1.1); } 75%{ transform: rotate(8deg) scale(1.1); } }
   @media (prefers-reduced-motion:reduce) { .home-milestone :global(.home-milestone-icon) { animation:none; } .home-milestone:hover .home-milestone-badge{ animation:none; } }
-  .home-goal { padding:.55rem .85rem 0; display:grid; gap:.35rem; }
-  .home-goal-row { display:flex; align-items:baseline; justify-content:space-between; gap:.5rem; flex-wrap:wrap; }
-  .home-goal-meta { display:inline-flex; align-items:center; gap:.45rem; flex-wrap:wrap; justify-content:flex-end; }
-  .home-accuracy { padding:.12rem .45rem; border-radius:999px; background:rgba(19,92,64,.08); color:var(--text-soft); font-size:var(--text-xs); font-weight:900; animation: homeBadgePop .35s cubic-bezier(.2,1.4,.4,1); transition: background-color .2s ease, color .2s ease, transform .2s ease; }
-  .home-accuracy.good { background:rgba(94,196,131,.16); color:#1f7a4a; animation: homeBadgePop .35s cubic-bezier(.2,1.4,.4,1), homeGoodPulse 2.4s ease-in-out 1s infinite; }
-  .home-accuracy:not(.good):hover { transform: scale(1.08); }
-  @keyframes homeBadgePop { from { transform:scale(.75); opacity:0; } to { transform:scale(1); opacity:1; } }
-  @keyframes homeGoodPulse { 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.06); } }
-  @media (prefers-reduced-motion:reduce){ .home-accuracy{ animation:none; } .home-accuracy:hover{ transform:none; } }
-  :global(html.dark) .home-accuracy { background:rgba(124,202,164,.1); }
-  :global(html.dark) .home-accuracy.good { color:#9be3b8; }
-  .home-goal-label { color:var(--color-accent); font-size:var(--text-xs); font-weight:900; transition: transform .2s ease; }
-  .home-goal-label.done { animation: goalLabelBounce .6s cubic-bezier(.2,1.4,.4,1), goalDoneGlow 2.5s ease-in-out .7s infinite; }
-  .home-goal-label:hover:not(.done) { transform: scale(1.05); }
-  @keyframes goalLabelBounce { 0%,100%{ transform:translateY(0); } 40%{ transform:translateY(-2px) scale(1.05); } }
-  @keyframes goalDoneGlow { 0%,100%{ text-shadow: 0 0 0 rgba(240,195,106,0); } 50%{ text-shadow: 0 0 8px rgba(240,195,106,.6); } }
-  @media (prefers-reduced-motion:reduce){ .home-goal-label.done{ animation:none; } .home-goal-label:hover:not(.done){ transform:none; } }
-  .home-goal-track { height:.55rem; border-radius:999px; background:rgba(19,92,64,.1); overflow:hidden; border:1.5px solid rgba(19,92,64,.12); }
-  :global(html.dark) .home-goal-track { background:rgba(124,202,164,.1); border-color:rgba(124,202,164,.18); }
-  .home-goal-fill { height:100%; border-radius:999px; background:linear-gradient(90deg,#2f8f5b,#7ed9a3); transition:width .5s cubic-bezier(.34,1.2,.64,1); min-width:0; }
-  .home-goal-fill.done { background:linear-gradient(90deg,#2f8f5b,#f0c36a,#7ed9a3); background-size:200% 100%; animation:goal-shimmer 1.6s ease-in-out infinite; box-shadow:0 0 0 2px rgba(240,195,106,.18); }
-  @keyframes goal-shimmer { 0%,100% { background-position:0% 50%; } 50% { background-position:100% 50%; } }
-  @media (prefers-reduced-motion:reduce) { .home-goal-fill { transition:none; } .home-goal-fill.done { animation:none; } }
   .home-daily > :global(* + *) { border-top:1.5px dashed var(--line-soft); }
   .home-daily-row { color:inherit;text-decoration:none; }
   .home-daily-row:focus-visible { outline:3px dashed var(--sun);outline-offset:-3px; }
@@ -641,12 +587,7 @@ import { haptic } from '#lib/feedback/haptics.js';
   @keyframes home-nudge-rtl { 0%,100% { translate:0 0; } 50% { translate:-.2rem 0; } }
   .home-continue { display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:.55rem;padding:.65rem .9rem; transition: transform .2s ease, background .2s ease; }
   @media (hover:hover) { .home-continue:hover { background:color-mix(in oklch,var(--sun) 14%,transparent); translate: 2px 0; } :global([dir='rtl']) .home-continue:hover { translate: -2px 0; } .home-continue:hover .home-continue-label { color: var(--color-accent); } .home-continue:hover :global(.home-continue-arrow) { translate: 4px 0; } :global([dir='rtl']) .home-continue:hover :global(.home-continue-arrow) { translate: -4px 0; } .home-continue:hover .home-continue-detail { transform: scale(1.08); } .home-today:hover { background:color-mix(in oklch,var(--sun-soft) 80%,var(--sun)); } .home-today:hover .home-today-copy strong { transform: scale(1.03); } }
-  .home-due { transition: background .2s ease, transform .2s ease; }
-  .home-due .home-continue-label { color: #b45309; }
-  .home-due:hover { background: rgba(217,84,106,.06); transform: translateY(-2px); }
-  :global(html.dark) .home-due .home-continue-label { color: #fbbf24; }
-  :global(html.dark) .home-due:hover { background: rgba(240,138,128,.08); }
-  .home-tricky { gap:.6rem; transition: background .2s ease; }
+  .home-tricky { display:grid;grid-template-columns:1fr auto;align-items:center;gap:.6rem;padding:.65rem .9rem; transition: background .2s ease; }
   .home-tricky:hover { background: rgba(217,84,106,.05); }
   :global(html.dark) .home-tricky:hover { background: rgba(240,138,128,.08); }
   .home-tricky-copy { display:grid; gap:.3rem; min-width:0; }
@@ -657,7 +598,7 @@ import { haptic } from '#lib/feedback/haptics.js';
   :global(html.dark) .home-tricky-chip { background:rgba(240,138,128,.14); color:#f3b2aa; }
   .home-continue-label { overflow:hidden;color:var(--text);font-size:var(--text-xs);font-weight:800;line-height:1.3;text-overflow:ellipsis;white-space:nowrap; transition: color .2s ease; }
   .home-continue-detail { color:var(--text-soft);font-size:var(--text-xs);font-weight:900;font-variant-numeric:tabular-nums; transition: transform .2s ease; will-change: transform; }
-  .home-continue :global(.home-continue-arrow), .home-surprise :global(.home-continue-arrow) { width:1.1rem;height:1.1rem;color:var(--clay); transition: transform .2s ease; }
+  .home-continue :global(.home-continue-arrow), .home-tricky :global(.home-continue-arrow), .home-surprise :global(.home-continue-arrow) { width:1.1rem;height:1.1rem;color:var(--clay); transition: transform .2s ease; }
   .home-surprise { display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.7rem;padding:.65rem .9rem;border:0;background:transparent;width:100%;cursor:pointer;text-align:start;font:inherit;color:inherit; -webkit-tap-highlight-color:transparent; }
   .home-surprise-icon { display:grid;place-items:center;width:2.2rem;height:2.2rem;flex:none;border:2px solid var(--ink);border-radius:50% 46% 52% 48% / 48% 52% 46% 50%;background:color-mix(in oklch,var(--sun) 28%,var(--paper));color:var(--ink);transition:transform var(--dur-move) var(--ease-spring); will-change: transform; }
   .home-surprise-icon :global(svg) { width:1.2rem;height:1.2rem; }
@@ -695,7 +636,7 @@ import { haptic } from '#lib/feedback/haptics.js';
   .home-games .card-play :global(.today-check) { top:.6rem;inset-inline:auto .6rem; }
   .home-due-badge { margin-top:.2rem;padding:.12rem .5rem;border:1.5px solid var(--clay);border-radius:999px;background:#fff2e8;color:#8e4322;font-size:.6875rem;font-weight:900;line-height:1.3;white-space:nowrap; animation: homeBadgePop .35s cubic-bezier(.2,1.4,.4,1) both, dueBadgePulse 2.2s ease-in-out .4s infinite; }
   @keyframes dueBadgePulse { 0%,100%{ transform:scale(1); } 50%{ transform:scale(1.06); } }
-  @media (prefers-reduced-motion:reduce){ .home-due-badge{ animation:none; } .home-due:hover{ transform:none; } }
+  @media (prefers-reduced-motion:reduce){ .home-due-badge{ animation:none; } }
   .home-new-badge { position:absolute; top:.55rem; inset-inline-end:.55rem; padding:.12rem .45rem; border-radius:999px; background:#5fc26f; color:#fffdf7; font-size:.625rem; font-weight:900; letter-spacing:.04em; text-transform:uppercase; box-shadow:0 4px 10px rgba(47,143,91,.25); animation:new-badge-pop .35s cubic-bezier(.34,1.56,.64,1) both, new-badge-pulse 2.8s ease-in-out 1.2s infinite; }
   .home-new-badge > span { display:inline-block; }
   @keyframes new-badge-pop { 0%{transform:scale(.5);opacity:0} 100%{transform:scale(1);opacity:1} }
@@ -756,7 +697,7 @@ import { haptic } from '#lib/feedback/haptics.js';
   :global(html.dark) .home-today-copy strong { color:var(--paper); }
   :global(html.dark) .home-today-session { color:#d6dfeb; }
   :global(html.dark) .home-today-start { border-color:var(--sun);background:var(--sun);color:var(--ink); }
-  :global(html.dark) .home-continue :global(.home-continue-arrow) { color:var(--sun); }
+  :global(html.dark) .home-continue :global(.home-continue-arrow), :global(html.dark) .home-tricky :global(.home-continue-arrow) { color:var(--sun); }
   :global(html.dark) .home-chips button { border-color:var(--ink-deep); }
   :global(html.dark) .home-chips button.selected { background:var(--sun);color:var(--ink);box-shadow:2px 2px 0 var(--ink-deep); --chip-shadow:var(--ink-deep); }
   :global(html.dark) .home-icon { border-color:var(--ink-deep);background:color-mix(in oklch,var(--skill) 30%,var(--surface-2));color:var(--skill); }
