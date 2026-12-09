@@ -4,6 +4,7 @@
   petting state lives here rather than in the page.
 -->
 <script lang="ts">
+  import { onDestroy } from 'svelte';
   import { m } from '#lib/paraglide/messages.js';
   import { settings } from '#lib/state/settings.svelte.js';
   import StoryCharacter from '#lib/story/StoryCharacter.svelte';
@@ -28,6 +29,8 @@
   let heartsTimer = 0;
   let heldLong = $state(false);
   let holdTimer = 0;
+  // A press that leaves the page must not fire its haptic or hearts afterwards.
+  onDestroy(() => { window.clearTimeout(holdTimer); window.clearTimeout(heartsTimer); });
   function petLilith() {
     playSoundEffect(settings.sound, 'purr');
     petting = false;
