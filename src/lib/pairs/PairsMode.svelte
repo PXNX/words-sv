@@ -11,7 +11,7 @@
   import Companion from '#lib/story/Companion.svelte';
   import type { Mood } from '#lib/story/stories.js';
   import { logAnswer } from '#lib/progress/eventLog.js';
-  import { untrack } from 'svelte';
+  import { onDestroy, untrack } from 'svelte';
   import IconFire from '~icons/fluent-emoji-flat/fire';
 
   let { words, language, level }: { words: string[]; language: string; level: string } = $props();
@@ -36,8 +36,13 @@
   const lilithMood = $derived<Mood>(won ? 'happy' : flipped.length === 1 ? 'curious' : 'happy');
   const lilithLine = $derived(won ? m.pairs_lilith_win({}, learn) : '');
 
+  // The mismatch flip-back; a new round or leaving the page must not let it fire late.
+  let flipBack: ReturnType<typeof setTimeout> | undefined;
+  onDestroy(() => clearTimeout(flipBack));
+
   function start() {
     if (candidates.length < 2) return;
+    clearTimeout(flipBack);
     pairCount = Math.min(PAIR_COUNT, candidates.length);
     const pairs = pickPairs(candidates, pairCount, recent);
     recent = [...recent, ...pairs.map((p) => p.word)].slice(-24);
@@ -86,7 +91,7 @@
         locked = true;
         playErrorSound(settings.sound, 'vocab');
         haptic('error');
-        setTimeout(() => {
+        flipBack = setTimeout(() => {
           flipped = [];
           locked = false;
         }, 700);
