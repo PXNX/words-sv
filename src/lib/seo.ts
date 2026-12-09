@@ -207,27 +207,27 @@ export const pages: Record<string, PageMeta> = {
     icon: 'replay-rounded'
   },
   '/imprint': {
-    title: 'Impressum',
-    description: 'Anbieterkennzeichnung von WordCircle nach § 5 DDG.',
-    kicker: 'Rechtliches',
+    title: 'Legal notice',
+    description: 'Provider information for WordCircle under § 5 DDG.',
+    kicker: 'Legal',
     icon: 'gavel-rounded'
   },
   '/privacy': {
-    title: 'Datenschutz',
-    description: 'Welche Daten WordCircle, der Telegram-Bot und die Mini-App verarbeiten und welche Rechte du hast.',
-    kicker: 'Rechtliches',
+    title: 'Privacy policy',
+    description: 'What data WordCircle, the Telegram bot and the Mini App process, and your rights.',
+    kicker: 'Legal',
     icon: 'shield-person-rounded'
   },
   '/terms': {
-    title: 'Nutzungs- und Spendenbedingungen',
-    description: 'Bedingungen für WordCircle und freiwillige Spenden mit Telegram Stars – ohne Rückerstattung.',
-    kicker: 'Rechtliches',
+    title: 'Terms of use and purchase',
+    description: 'Terms for WordCircle and for Pro and other purchases with Telegram Stars.',
+    kicker: 'Legal',
     icon: 'description-rounded'
   },
   '/withdrawal': {
-    title: 'Widerruf und Kündigung',
-    description: 'Wie du dein WordCircle-Konto trennst, einer Verarbeitung widersprichst und Spenden zurückholst.',
-    kicker: 'Rechtliches',
+    title: 'Withdrawal and cancellation',
+    description: 'How to unlink your account, cancel Pro, object to processing and have a payment checked.',
+    kicker: 'Legal',
     icon: 'gavel-rounded'
   },
   '/progress': {

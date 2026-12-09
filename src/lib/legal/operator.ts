@@ -5,11 +5,11 @@ export const operator = {
 	name: '[Vor- und Nachname]',
 	street: '[Straße und Hausnummer]',
 	city: '[PLZ Ort]',
-	country: 'Deutschland',
+	country: 'Germany',
 	email: '[kontakt@beispiel.de]',
 	// A second direct and fast contact channel next to e-mail, as the CJEU requires for § 5 DDG.
 	telegram: 'https://t.me/word_circle_bot',
-	updated: '27. Oktober 2026'
+	updated: '9 December 2026'
 };
 
 export const isPlaceholder = (value: string) => value.startsWith('[');
