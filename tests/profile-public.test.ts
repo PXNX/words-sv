@@ -12,7 +12,7 @@ function fakeDatabase(linkedUser: number | null = 42) {
       if (sql.startsWith('SELECT code FROM wordcircle_public_profiles')) return [rows.has(params[0]) ? [{ code: rows.get(params[0])!.code }] : []];
       if (sql.startsWith('INSERT INTO wordcircle_public_profiles')) {
         rows.set(params[0], { code: rows.get(params[0])?.code ?? params[1], name: params[2], avatar: params[3], levels: params[4], streak: params[5] });
-        return [{}];
+        return [[{ code: rows.get(params[0])!.code }]];
       }
       if (sql.startsWith('SELECT name, avatar, levels, streak')) {
         const row = [...rows.values()].find((entry) => entry.code === params[0]);

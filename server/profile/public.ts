@@ -95,11 +95,12 @@ export function createPublicProfileEndpoint({ databaseProvider = telegramDatabas
 			if (!clean) return respond(res, 400, { ok: false, error: 'invalid_profile' });
 			const [[existing]] = await db.execute('SELECT code FROM wordcircle_public_profiles WHERE telegram_user_id = ? LIMIT 1', [userId]);
 			const code = existing?.code ? String(existing.code) : newCode(10);
-			await db.execute(
-				'INSERT INTO wordcircle_public_profiles (telegram_user_id, code, name, avatar, levels, streak) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT (telegram_user_id) DO UPDATE SET name = EXCLUDED.name, avatar = EXCLUDED.avatar, levels = EXCLUDED.levels, streak = EXCLUDED.streak, updated_at = now()',
+			// RETURNING the stored code: two quick first publishes would otherwise hand back a code that lost the race.
+			const [[saved]] = await db.execute(
+				'INSERT INTO wordcircle_public_profiles (telegram_user_id, code, name, avatar, levels, streak) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT (telegram_user_id) DO UPDATE SET name = EXCLUDED.name, avatar = EXCLUDED.avatar, levels = EXCLUDED.levels, streak = EXCLUDED.streak, updated_at = now() RETURNING code',
 				[userId, code, clean.name, clean.avatar, JSON.stringify(clean.levels), clean.streak]
 			);
-			return respond(res, 200, { ok: true, linked: true, code });
+			return respond(res, 200, { ok: true, linked: true, code: saved?.code ? String(saved.code) : code });
 		} catch (error) {
 			console.error('public profile failed', error);
 			return respond(res, 500, { ok: false, error: 'server_error' });
