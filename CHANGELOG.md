@@ -14,9 +14,13 @@ translated.
 
 ### Improved
 #### settings
-- Settings are grouped plainly into Learning, Reminders, Look and sound, Privacy and data, and About and support, all open at a glance; only the rarely needed date and number formats fold away
-- Voices and AI models moved to their own page, linked from "More options"
+- Settings are grouped plainly into Learning, Reminders, App behavior, Privacy and data, and About and support; nothing has to be unfolded any more
+- Voices and AI models keep their own page, now linked from App behavior together with the date and number formats
 - Invite friends, the Telegram channel and donating sit together under About and support
+- One switch turns streak reminders on: in Telegram when you are signed in there, otherwise as a notification on the device
+- Switching the learning language, the interface language or the level shows a small spinner while its words or texts load
+- The GitHub link is gone
+- The shop link and the "show the tutorials again" entry are gone
 
 #### legal
 - The legal pages now live at English URLs (`/privacy`, `/imprint`, `/terms`, `/withdrawal`); old links redirect
@@ -30,20 +34,21 @@ translated.
 - One Telegram sign-in under the freeze and Pro offers instead of one per card
 - The memory map has smaller tiles, its legend on top and a word card that stays in view while you tap through a long level
 - The exam coach gives its heading the full width on phones
+- The weekly recap can no longer be shared, and the one-time streak shield is no longer sold next to the streak
 
 #### profile
 - Your name and your look are changed on the profile page; the profile card on the progress page links there
 - The profile page is just your name and your look now: the round previews, the hint, the duplicate name with its share button and the level badges are gone
 - The public profile page and the separate shop page are gone; a profile you shared earlier is unpublished on your next visit
 
+#### store
+- Prices in Stars show Telegram's star and the amount, without a second emoji star
+
 #### privacy
 - The privacy policy describes the anonymous usage statistics, and a switch under "Share and more" turns them off; stored usage rows are deleted after 13 months
 
 #### admin
 - The usage dashboard moved to `/admin` and opens only for devices linked to a Telegram account with the admin role; the shared key is gone
-
-#### settings
-- The shop link and the "show the tutorials again" entry are gone from the settings
 
 ### Fixed
 #### repeat
@@ -63,6 +68,13 @@ translated.
 #### settings
 - The accepted terms stay ticked, and the consent sentence follows the interface language
 - The second profile row is the invite shortcut it always was
+
+#### friends
+- A player's card opens from a group scoreboard for 30 days after the game was started, not only for 24 hours
+- The local mock server answers the friends endpoint, with a demo friend to open
+
+#### vocabulary
+- Switching the learning language really loads that language's words; the warm-up no longer stays on the first language
 
 #### stats
 - Usage totals are sent once per day and never shrink on the server

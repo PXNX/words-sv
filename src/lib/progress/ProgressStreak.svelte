@@ -1,6 +1,6 @@
 <!--
   The streak panel of the progress page: the flame with today's ring and count, Lilith beside it,
-  the daily goal pips and goal choice, freezes, the repair offer, and the Pro/freeze/gift cards.
+  the daily goal pips and goal choice, freezes, the repair offer, and the Pro card.
   It owns the 30-second streak refresh, so the page around it stays stateless.
 -->
 <script lang="ts">
@@ -11,7 +11,6 @@
   import { REPAIR_WORDS, VOCABULARY_GOALS, lilithFace, lilithMood, type StreakRepair } from '#lib/streak/clientStreak.js';
   import IconFlame from '~icons/material-symbols/local-fire-department-rounded';
   import Companion from '#lib/story/Companion.svelte';
-  import FreezeCard from '#lib/store/FreezeCard.svelte';
   import ProCard from '#lib/store/ProCard.svelte';
   import StoreSignIn from '#lib/store/StoreSignIn.svelte';
   import { cloudSync } from '#lib/sync/cloudSync.svelte.js';
@@ -113,7 +112,7 @@
     {/if}
   </div>
   <!-- Signed in with Telegram: WordCircle Pro, which keeps the streak through one missed day a week. -->
-  <div class="mt-[.7rem] grid gap-[.6rem]"><FreezeCard showSignIn={false} /><ProCard showSignIn={false} />{#if !linked}<StoreSignIn />{/if}</div>
+  <div class="mt-[.7rem] grid gap-[.6rem]"><ProCard showSignIn={false} />{#if !linked}<StoreSignIn />{/if}</div>
 
   <dl class="m-0 mt-[.8rem] pt-[.7rem] grid grid-cols-2 border-t border-base-content/[.14] dark:border-base-content/[.22]">
     <div class="grid gap-[.1rem] text-center"><dd class="m-0 order-1 font-['DM_Serif_Display',serif] text-[1.4rem] leading-none text-base-content">{settings.streak.bestStreak}</dd><dt class="order-2 text-base-content/60 text-[.8125rem] font-extrabold tracking-[.06em] uppercase">{labels.streakBest}</dt></div>

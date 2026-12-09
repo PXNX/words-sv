@@ -52,8 +52,6 @@
     weekMinutes: m.week_minutes({}, { locale: settings.interfaceLocale }),
     weekBestStreak: m.week_best_streak({}, { locale: settings.interfaceLocale }),
     weekHardest: m.week_hardest({}, { locale: settings.interfaceLocale }),
-    weekShare: m.week_share({}, { locale: settings.interfaceLocale }),
-    weekShared: m.week_shared({}, { locale: settings.interfaceLocale }),
     weekEmpty: m.week_empty({}, { locale: settings.interfaceLocale }),
 
   });
@@ -80,7 +78,6 @@
   let allLedger = $state<ReviewLedger>({});
   const activity = $derived(activityFor(allActivity, settings.lang));
   const ledger = $derived(Object.fromEntries(Object.entries(allLedger).filter(([key]) => key.startsWith(`${settings.lang}:`))) as ReviewLedger);
-  let shareNote = $state('');
 
   // The week as bars (minutes per day) and the modes played most this week.
   const week = $derived(dailyActivity(activity));
@@ -113,20 +110,6 @@
     bestStreak: settings.streak.bestStreak,
     since: weekStartTimestamp()
   }));
-
-  async function shareWeek() {
-    const text = `${labels.weekTitle}: ${labels.weekWords} ${num(weekly.wordsMastered)} · ${labels.weekMinutes} ${num(weekly.minutes)} · ${labels.weekBestStreak} ${num(weekly.bestStreak)}`;
-    try {
-      if (typeof navigator !== 'undefined' && navigator.share) {
-        await navigator.share({ title: labels.weekTitle, text });
-        return;
-      }
-      await navigator.clipboard.writeText(text);
-      shareNote = labels.weekShared;
-    } catch {
-      shareNote = '';
-    }
-  }
 
   function spellingOf(language: Language, word: string) {
     return wordMetadata[language]?.[word.toLocaleUpperCase()]?.spelling ?? word.toLocaleLowerCase();
@@ -200,8 +183,6 @@
     {#if weekly.wordsMastered === 0 && weekly.minutes === 0}
       <p class="m-0 mt-[.5rem] text-base-content/55 text-[.84rem] font-bold">{labels.weekEmpty}</p>
     {/if}
-    <button type="button" class="btn-play btn-play-soft btn-play-sm mt-[.7rem]" onclick={shareWeek}>{labels.weekShare}</button>
-    <p class="m-0 mt-[.35rem] text-success text-[.8125rem] font-bold" aria-live="polite">{shareNote}</p>
   </section>
 
   <!-- Your words in the learning language: the tricky ones to repeat and the most practised -->
