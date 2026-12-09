@@ -52,6 +52,8 @@ function circleContinuation(input: ContinuationInput): Continuation | null {
 	const solved = strings(saved.solvedWords);
 	const round = Number(saved.roundNumber);
 	if (!words?.length || !solved || !Number.isSafeInteger(round) || round < 1 || solved.length >= words.length) return null;
+	// A round without a single solved word has nothing worth resuming.
+	if (new Set(solved).size === 0) return null;
 	const startedAt = Number(saved.startedAt);
 	return {
 		id: 'circle',
@@ -67,7 +69,7 @@ function wordleContinuation(input: ContinuationInput): Continuation | null {
 	if (typeof saved.target !== 'string' || typeof saved.guess !== 'string' || !Array.isArray(saved.entries)) return null;
 	const guesses = saved.entries.filter((entry) => entry && typeof entry === 'object' && typeof (entry as { word?: unknown }).word === 'string').length;
 	// Six guesses are allowed; a full set means the round is over and must not be restored.
-	if (guesses >= 6) return null;
+	if (guesses === 0 || guesses >= 6) return null;
 	return { id: 'wordle', href: '/wordle', detail: `${guesses}/6`, savedAt: 0 };
 }
 
@@ -76,13 +78,15 @@ function hangmanContinuation(input: ContinuationInput): Continuation | null {
 	if (!saved || saved.version !== 1 || saved.language !== input.language || saved.level !== input.level) return null;
 	if (typeof saved.target !== 'string' || !saved.target) return null;
 	const guessed = strings(saved.guessed);
-	if (!guessed || isHangmanWon(saved.target, guessed) || isHangmanLost(saved.target, guessed)) return null;
+	if (!guessed?.length || isHangmanWon(saved.target, guessed) || isHangmanLost(saved.target, guessed)) return null;
 	return { id: 'hangman', href: '/hangman', detail: `${guessed.length}`, savedAt: 0 };
 }
 
 function pronunciationContinuation(input: ContinuationInput): Continuation | null {
 	const saved = parse(input.read, PRONUNCIATION_KEY);
 	if (!saved || saved.fingerprint !== fingerprint(input) || typeof saved.word !== 'string' || !saved.word) return null;
+	// Opening the mode alone picks a word; only an attempt makes it a round to resume.
+	if (typeof saved.heard !== 'string' || !saved.heard) return null;
 	return { id: 'pronunciation', href: '/pronunciation', detail: saved.word, savedAt: 0 };
 }
 

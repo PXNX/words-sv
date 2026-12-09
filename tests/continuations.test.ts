@@ -43,11 +43,21 @@ describe('readContinuations', () => {
 
 	test('pronunciation and listening only continue for the same language and level', () => {
 		const saved = {
-			'wordcircle-pronunciation-progress-v1': JSON.stringify({ fingerprint, word: 'HAUS', heard: '', matched: false }),
+			'wordcircle-pronunciation-progress-v1': JSON.stringify({ fingerprint, word: 'HAUS', heard: 'haus', matched: false }),
 			'wordcircle-listen-progress-v1': JSON.stringify({ fingerprint, storyId: 'markt', position: 12 })
 		};
 		expect(readContinuations(input(saved)).map((entry) => [entry.id, entry.detail])).toEqual([['pronunciation', 'HAUS'], ['listen', 'markt']]);
 		expect(readContinuations({ ...input(saved), language: 'en' })).toEqual([]);
+	});
+
+	test('rounds without any progress are not offered', () => {
+		const saved = {
+			'wordcircle-active-round-v1': JSON.stringify({ version: 1, language: 'de', roundNumber: 1, words: ['HAUS', 'BUCH'], letters: [], placements: [], solvedWords: [] }),
+			[WORDLE_STATE_KEY]: writeWordleState({ language: 'de', level: 'a1', target: 'HAUS', entries: [], guess: '' }),
+			[HANGMAN_STATE_KEY]: writeHangmanState({ language: 'de', level: 'a1', target: 'HAUS', guessed: [] }),
+			'wordcircle-pronunciation-progress-v1': JSON.stringify({ fingerprint, word: 'HAUS', heard: '', matched: false })
+		};
+		expect(readContinuations(input(saved))).toEqual([]);
 	});
 
 	test('broken or foreign data is ignored', () => {
