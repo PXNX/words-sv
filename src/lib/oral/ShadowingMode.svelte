@@ -48,7 +48,7 @@
   onMount(() => {
     const w = window as unknown as { SpeechRecognition?: RecognitionCtor; webkitSpeechRecognition?: RecognitionCtor };
     recognitionCtor = w.SpeechRecognition ?? w.webkitSpeechRecognition ?? null;
-    return () => { recognition?.abort(); };
+    return () => { recognition?.abort(); window.speechSynthesis?.cancel(); };
   });
 
   function speak() {
@@ -102,9 +102,24 @@
     try { rec.start(); listening = true; haptic('tap'); } catch { listening = false; }
   }
 
+  function wordOverlap(said: string, sentence: string): number {
+    const words = (value: string) => value.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, ' ').split(/\s+/).filter(Boolean);
+    const remaining = new Map<string, number>();
+    for (const word of words(sentence)) remaining.set(word, (remaining.get(word) ?? 0) + 1);
+    const total = [...remaining.values()].reduce((sum, count) => sum + count, 0);
+    let hit = 0;
+    for (const word of words(said)) {
+      const left = remaining.get(word) ?? 0;
+      if (left > 0) { remaining.set(word, left - 1); hit += 1; }
+    }
+    return Math.round((hit / Math.max(total, 1)) * 100);
+  }
+
   function evaluate(text: string) {
     const result = evaluateAttempt([text], target, lang);
-    const s = result.matched ? 100 : (result.heard ? 45 : 0);
+    // A full match is 100; otherwise the share of the sentence's words that were heard (each word
+    // counted once), capped below "good", so a nearly right attempt gets "close" instead of "retry".
+    const s = result.matched ? 100 : result.heard ? Math.min(84, wordOverlap(text, target)) : 0;
     score = s;
     verdict = s >= 85 ? 'good' : s >= 60 ? 'close' : 'retry';
     logAnswer(lang, 'speak', `SHADOW:${target.slice(0, 40)}`, s >= 60);
