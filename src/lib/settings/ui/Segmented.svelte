@@ -6,12 +6,14 @@
   import type { Snippet } from 'svelte';
   import { haptic } from '#lib/feedback/haptics.js';
 
-  let { value, options, label, onchange, optionIcon }: {
+  let { value, options, label, onchange, optionIcon, busy = false }: {
     value: T;
     options: ReadonlyArray<{ value: T; label: string }>;
     label: string;
     onchange: (value: T) => void;
     optionIcon?: Snippet<[T]>;
+    /** A choice is being applied; the bar waits with a spinner on the chosen option. */
+    busy?: boolean;
   } = $props();
 
   const index = $derived(Math.max(0, options.findIndex((option) => option.value === value)));
@@ -30,11 +32,11 @@
   }
 </script>
 
-<div class="segmented" role="radiogroup" aria-label={label} style:--count={options.length} style:--index={index} tabindex="-1" {onkeydown}>
+<div class="segmented" role="radiogroup" aria-label={label} aria-busy={busy} style:--count={options.length} style:--index={index} tabindex="-1" {onkeydown}>
   <span class="segmented-pill" aria-hidden="true"></span>
   {#each options as option (option.value)}
     <button type="button" role="radio" aria-checked={option.value === value} tabindex={option.value === value ? 0 : -1} class:chosen={option.value === value} onclick={() => choose(option.value)}>
-      {#if optionIcon}{@render optionIcon(option.value)}{/if}{option.label}
+      {#if busy && option.value === value}<span class="segmented-spinner" aria-hidden="true"></span>{/if}{#if optionIcon}{@render optionIcon(option.value)}{/if}{option.label}
     </button>
   {/each}
 </div>
@@ -51,5 +53,7 @@
   :global(html.dark) .segmented button.chosen { color:#172a45; }
   .segmented button:focus-visible { outline:2px dashed #e6a527;outline-offset:2px; }
   .segmented button :global(svg) { width:.8rem;height:.8rem; }
+  .segmented-spinner { flex:none;width:.8rem;height:.8rem;border:2px solid color-mix(in srgb,currentColor 30%,transparent);border-top-color:currentColor;border-radius:50%;animation:segmented-spin .7s linear infinite; }
+  @keyframes segmented-spin { to { rotate:360deg; } }
   @media (prefers-reduced-motion:reduce) { .segmented-pill { transition:none; } }
 </style>

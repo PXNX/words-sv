@@ -374,8 +374,11 @@ wired in" list instead (commit `bed3a0d`). What would unblock each:
   ~35B total parameters and 3B active per token - "A3B" is the compute per token, not the size
   in memory. No MLC/WebLLM build exists (the app runs chat models through WebLLM), and even a
   4-bit build is ~18-20 GB of weights, far beyond a phone (the largest wired-in model, Qwen 3.5
-  9B, needs ~6.4 GB). Unblocked by: an MLC build in the `mlc-ai` organization plus a
-  phone-sized (≤ ~3 GB) variant.
+  9B, needs ~6.4 GB). The GSQ-RCO GGUF builds (`ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF`) need
+  llama.cpp with Qwen4 support: 11.9-15.1 GB on the GPU plus a 21.8-41 GB n-gram table on disk,
+  and their MTP layer only speeds up speculative decoding there - none of it runs in a browser.
+  The AI page offers it as an OpenRouter cloud model instead. Unblocked for on-device by: an
+  MLC build in the `mlc-ai` organization plus a phone-sized (≤ ~3 GB) variant.
 - [ ] `FluidVoice-Labs/fluid-speech-pro` (ASR, not TTS): speech-to-text, and the app has no feature
   that transcribes speech. The Transformers weights need Transformers 5.22+ (the app runs
   transformers.js 4.3.2); the ONNX build targets onnx-asr / sherpa-onnx (Python and C++ runtimes),

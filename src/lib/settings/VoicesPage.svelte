@@ -92,11 +92,14 @@
 
 <section class="voices-view" dir={interfaceDirection} lang={settings.interfaceLocale} aria-labelledby="voices-title">
   <a class="voices-back" href="/settings"><IconChevronLeft aria-hidden="true" class="rtl:rotate-180" />{m.settings({}, locale)}</a>
-  <h1 id="voices-title">{m.settings_voices_link({}, locale)}</h1>
+  <header class="voices-head">
+    <h1 id="voices-title">{m.settings_voices_link({}, locale)}</h1>
+    <p class="voices-lead">{m.ai_page_lead({}, locale)}</p>
+  </header>
 
   <div class="voices-columns">
     <div class="panel-play voices-card">
-      <ModelManager bare onvoicechange={stopVoiceTest}>
+      <ModelManager onvoicechange={stopVoiceTest}>
         {#snippet voiceOptions()}
           {#if voicesSupported}
             {#if piperVoices}
@@ -119,7 +122,9 @@
   .voices-back { display:inline-flex;align-items:center;gap:.15rem;justify-self:start;color:#a45e38;font-size:.875rem;font-weight:900;text-decoration:none; }
   :global(html.dark) .voices-back { color:#e6a527; }
   .voices-back :global(svg) { width:1.1rem;height:1.1rem; }
+  .voices-head { display:grid;gap:.35rem; }
   .voices-view h1 { margin:0;font-family:'DM Serif Display',serif;font-size:clamp(1.6rem,7vw,2.2rem);font-weight:400;letter-spacing:-.03em;line-height:1; }
+  .voices-lead { margin:0;max-width:38rem;color:color-mix(in srgb,currentColor 68%,transparent);font-size:.95rem;font-weight:700;line-height:1.45; }
   .voices-columns { display:grid;gap:.85rem;align-items:start; }
   @media (min-width:900px) { .voices-columns { grid-template-columns:minmax(0,1.6fr) minmax(16rem,1fr); } }
   .voices-card { padding:.8rem .9rem .9rem; }

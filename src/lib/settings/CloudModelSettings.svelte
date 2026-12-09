@@ -7,7 +7,7 @@
   import { settings } from '#lib/state/settings.svelte.js';
   import { checkLocalModel, localModel } from '#lib/conversation/localModel.svelte.js';
   import { cloud, cloudModelFor, clearCloud, setCloudKey, setCloudMode, setCloudModel, type CloudMode } from '#lib/conversation/cloudModel.svelte.js';
-  import { DEFAULT_CLOUD_MODEL, OPENROUTER_KEYS_URL, OPENROUTER_MODELS_URL } from '#lib/conversation/openRouter.js';
+  import { DEFAULT_CLOUD_MODEL, OPENROUTER_KEYS_URL, OPENROUTER_MODELS_URL, QWEN4_CLOUD_MODEL } from '#lib/conversation/openRouter.js';
   import { network } from '#lib/offline/network.svelte.js';
   import Segmented from './ui/Segmented.svelte';
 
@@ -18,6 +18,10 @@
   let keyDraft = $state(cloud.apiKey);
   // Follows the learning language when it changes in another part of the settings; typing overrides it until saved.
   let modelDraft = $derived(cloud.models[settings.lang] ?? '');
+  const suggestions = $derived([
+    { id: DEFAULT_CLOUD_MODEL, label: m.cloud_suggestion_free({}, locale) },
+    { id: QWEN4_CLOUD_MODEL, label: m.cloud_suggestion_qwen4({}, locale) }
+  ]);
 
   const modes = $derived<ReadonlyArray<{ value: CloudMode; label: string }>>([
     { value: 'off', label: m.cloud_mode_off({}, locale) },
@@ -29,6 +33,7 @@
   function chooseMode(mode: CloudMode) { setCloudMode(mode); changed(); }
   function saveKey() { setCloudKey(keyDraft); changed(); }
   function saveModel() { setCloudModel(settings.lang, modelDraft); changed(); }
+  function suggest(id: string) { modelDraft = id; saveModel(); }
   function forget() { clearCloud(); keyDraft = ''; changed(); }
 </script>
 
@@ -49,6 +54,13 @@
       <span>{m.cloud_model({ language: languageName }, locale)} · <a href={OPENROUTER_MODELS_URL} target="_blank" rel="noreferrer">{m.cloud_models_link({}, locale)}</a></span>
       <input class="input input-bordered" type="text" autocomplete="off" spellcheck="false" placeholder={cloud.models['*'] || DEFAULT_CLOUD_MODEL} bind:value={modelDraft} onchange={saveModel} />
     </label>
+    <div class="cloud-suggestions" role="group" aria-label={m.cloud_suggestions({}, locale)}>
+      <span>{m.cloud_suggestions({}, locale)}</span>
+      {#each suggestions as suggestion (suggestion.id)}
+        <button type="button" class="cloud-chip" class:active={modelDraft === suggestion.id} aria-pressed={modelDraft === suggestion.id} onclick={() => suggest(suggestion.id)}>{suggestion.label}</button>
+      {/each}
+    </div>
+    {#if modelDraft === QWEN4_CLOUD_MODEL}<p class="cloud-note">{m.cloud_qwen4_note({}, locale)}</p>{/if}
     <p class="cloud-status" aria-live="polite">
       {#if !cloud.apiKey}{m.cloud_status_no_key({}, locale)}
       {:else if localModel.provider === 'cloud'}{m.cloud_status_active({ model: cloudModelFor(settings.lang) }, locale)}{#if !network.online} · {m.offline_needs_network({}, locale)}{/if}
@@ -69,6 +81,11 @@
   label a { color:#a45e38; }
   .cloud-row { display:flex;gap:.4rem; }
   .cloud-row input { flex:1;min-width:0; }
+  .cloud-suggestions { display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;font-size:.84rem;font-weight:800; }
+  .cloud-suggestions > span { opacity:.65; }
+  .cloud-chip { padding:.2rem .55rem;border:1.5px solid color-mix(in srgb,currentColor 30%,transparent);border-radius:999px;background:none;color:inherit;font:inherit;font-size:.84rem;font-weight:800;cursor:pointer; }
+  .cloud-chip.active { border-color:#34824d;background:color-mix(in srgb,#34824d 14%,transparent); }
+  .cloud-chip:focus-visible { outline:2px dashed #e6a527;outline-offset:2px; }
   input { font-size:.95rem; }
   .cloud-status { margin:0;min-height:1.2em;color:#34824d;font-size:.9rem;font-weight:800; }
   :global(html.dark) .cloud-note { color:rgba(255,253,247,.68); }

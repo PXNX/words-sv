@@ -38,22 +38,26 @@
   }
 </script>
 
-<h3 class="webgpu-title">{m.hardware_title({}, locale)}</h3>
+<h3 class="webgpu-title">{m.ai_device_title({}, locale)}</h3>
+<p class="webgpu-lead">{m.ai_device_lead({}, locale)}</p>
 <div class="webgpu" class:ok={result?.status === 'ok'} class:failed={result && result.status !== 'ok'} aria-live="polite">
   <p class="webgpu-status">
     <span class="webgpu-icon" aria-hidden="true">{#if result?.status === 'ok'}<IconOk />{:else if result}<IconFailed />{/if}</span>
     <span>{result ? explain[result.status]() : m.webgpu_not_run({}, locale)}</span>
   </p>
-  <dl class="webgpu-facts">
-    {#if result && result.status !== 'no-api'}
-      {#if device?.gpu || result.gpu}<div transition:fade={{ duration: 150 }}><dt>{m.webgpu_gpu({}, locale)}</dt><dd dir="ltr">{device?.gpu || result.gpu}</dd></div>{/if}
-      <div transition:fade={{ duration: 150 }}><dt>{m.webgpu_f16({}, locale)}</dt><dd>{(device?.f16 ?? result.f16) ? m.webgpu_yes({}, locale) : m.webgpu_no({}, locale)}</dd></div>
-      {#if result.maxBufferMB}<div transition:fade={{ duration: 150 }}><dt>{m.webgpu_buffer({}, locale)}</dt><dd>{num(result.maxBufferMB)} MB</dd></div>{/if}
-    {/if}
-    {#if ramGB}<div><dt>{m.hardware_ram({}, locale)}</dt><dd>{num(ramGB)}{ramGB >= 8 ? '+' : ''} GB</dd></div>{/if}
-    {#if cores}<div><dt>{m.hardware_cores({}, locale)}</dt><dd>{num(cores)}</dd></div>{/if}
-    {#if pageMB !== null}<div><dt>{m.hardware_page({}, locale)}</dt><dd>{num(pageMB)} MB</dd></div>{/if}
-  </dl>
+  <details class="webgpu-details">
+    <summary>{m.ai_details({}, locale)}</summary>
+    <dl class="webgpu-facts">
+      {#if result && result.status !== 'no-api'}
+        {#if device?.gpu || result.gpu}<div transition:fade={{ duration: 150 }}><dt>{m.webgpu_gpu({}, locale)}</dt><dd dir="ltr">{device?.gpu || result.gpu}</dd></div>{/if}
+        <div transition:fade={{ duration: 150 }}><dt>{m.webgpu_f16({}, locale)}</dt><dd>{(device?.f16 ?? result.f16) ? m.webgpu_yes({}, locale) : m.webgpu_no({}, locale)}</dd></div>
+        {#if result.maxBufferMB}<div transition:fade={{ duration: 150 }}><dt>{m.webgpu_buffer({}, locale)}</dt><dd>{num(result.maxBufferMB)} MB</dd></div>{/if}
+      {/if}
+      {#if ramGB}<div><dt>{m.hardware_ram({}, locale)}</dt><dd>{num(ramGB)}{ramGB >= 8 ? '+' : ''} GB</dd></div>{/if}
+      {#if cores}<div><dt>{m.hardware_cores({}, locale)}</dt><dd>{num(cores)}</dd></div>{/if}
+      {#if pageMB !== null}<div><dt>{m.hardware_page({}, locale)}</dt><dd>{num(pageMB)} MB</dd></div>{/if}
+    </dl>
+  </details>
   <div class="webgpu-foot">
     {#if result}<small>{m.webgpu_checked({ time: formatMoment(settings.formatContext, result.at) }, locale)}</small>{/if}
     <button type="button" class="btn-play btn-play-sm btn-play-soft" disabled={webgpu.running} onclick={() => void recheck()}>
@@ -66,6 +70,9 @@
   /* Matches the section sub-headings (settings-sub), first in its section so without the divider. */
   .webgpu-title { margin:0 0 .4rem;color:#a45e38;font-size:.8125rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase; }
   :global(html.dark) .webgpu-title { color:#e6a527; }
+  .webgpu-lead { margin:0 0 .5rem;font-size:.9rem;font-weight:700;line-height:1.45;opacity:.7; }
+  .webgpu-details > summary { font-size:.84rem;font-weight:900;opacity:.7;cursor:pointer; }
+  .webgpu-details[open] > summary { margin-bottom:.35rem; }
   .webgpu { display:grid;gap:.55rem;padding:.65rem .7rem;border-radius:.9rem;background:color-mix(in srgb,currentColor 5%,transparent);transition:background-color .3s; }
   .webgpu.ok { background:rgba(52,130,77,.1); }
   .webgpu.failed { background:rgba(181,118,42,.12); }

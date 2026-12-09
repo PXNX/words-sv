@@ -97,14 +97,17 @@
   let levelRequest = 0;
   async function warmLevelPacks() {
     const request = ++levelRequest;
+    const started = Date.now();
     levelBusy = true;
     try {
       await ensureStoryPacks(settings.lang, settings.vocabularyLevel, settings.includeLowerVocabulary);
     } catch {
       /* offline: the story pages load the level when they open */
-    } finally {
-      if (request === levelRequest) levelBusy = false;
     }
+    // A loaded level resolves at once; a short moment keeps the change visible instead of blinking.
+    const left = 400 - (Date.now() - started);
+    if (left > 0) await new Promise((resolve) => setTimeout(resolve, left));
+    if (request === levelRequest) levelBusy = false;
   }
   function selectVocabularyLevel(level: VocabularyLevel) {
     if (level === settings.vocabularyLevel) return;
@@ -248,8 +251,8 @@
         <SettingRow label={m.interface_language({}, locale)} hint={m.interface_language_hint({}, locale)} stacked>{#snippet icon()}<IconLanguage />{/snippet}<SelectMenu class="w-full" value={settings.interfaceLocale} options={interfaceOptions} label={m.interface_language({}, locale)} busy={interfaceBusy} onchange={selectInterfaceLocale} /></SettingRow>
       </div>
       <SettingRow label={m.vocabulary({}, locale)} stacked>
-        <Segmented value={settings.vocabularyLevel} options={levelOptions} label={m.vocabulary({}, locale)} onchange={selectVocabularyLevel} />
-        {#if levelBusy}<span class="settings-spinner" role="status" aria-label={m.loading({}, locale)}></span>{/if}
+        <Segmented value={settings.vocabularyLevel} options={levelOptions} label={m.vocabulary({}, locale)} busy={levelBusy} onchange={selectVocabularyLevel} />
+        {#if levelBusy}<span class="sr-only" role="status">{m.loading({}, locale)}</span>{/if}
         <a class="settings-link" href="/placement">{m.placement_link({}, locale)}<IconChevronRight aria-hidden="true" class="rtl:rotate-180" /></a>
       </SettingRow>
       {#if settings.vocabularyLevel !== 'a1'}
@@ -341,8 +344,6 @@
   .settings-link { display:inline-flex;align-items:center;justify-content:flex-end;gap:.2rem;align-self:flex-end;color:#a45e38;font-size:.84rem;font-weight:900;text-decoration:none; }
   :global(html.dark) .settings-link { color:#e6a527; }
   .settings-link :global(svg) { width:.9rem;height:.9rem; }
-  .settings-spinner { flex:none;width:1rem;height:1rem;border:2px solid color-mix(in srgb,currentColor 22%,transparent);border-top-color:currentColor;border-radius:50%;animation:settings-spin .7s linear infinite; }
-  @keyframes settings-spin { to { rotate:360deg; } }
   .settings-nav { display:flex;align-items:center;gap:.6rem;width:100%;padding:.65rem 0;border:0;border-top:1px solid color-mix(in srgb,currentColor 12%,transparent);background:none;color:inherit;font:inherit;font-size:.9rem;font-weight:800;text-align:start;text-decoration:none;cursor:pointer;transition:padding .2s cubic-bezier(.34,1.56,.64,1); }
   .settings-nav:first-child { border-top:0; }
   .settings-nav:hover { padding-inline-start:.25rem; }

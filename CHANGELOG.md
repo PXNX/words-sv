@@ -18,7 +18,7 @@ translated.
 - Voices and AI models keep their own page, now linked from App behavior together with the date and number formats
 - Invite friends, the Telegram channel and donating sit together under About and support
 - One switch turns streak reminders on: in Telegram when you are signed in there, otherwise as a notification on the device
-- Switching the learning language, the interface language or the level shows a small spinner while its words or texts load
+- Switching the learning language, the interface language or the level shows a small spinner in the control while its words or texts load
 - The GitHub link is gone
 - The shop link and the "show the tutorials again" entry are gone
 
@@ -43,6 +43,10 @@ translated.
 
 #### store
 - Prices in Stars show Telegram's star and the amount, without a second emoji star
+
+#### ai
+- The AI page is written for everyone: how stories sound, your chat partner, an optional cloud AI, space on the device and a device check, with technical facts folded away
+- Qwen4 35B is a suggested cloud model for OpenRouter, with a plain note that it is far too big for a phone or a browser
 
 #### privacy
 - The privacy policy describes the anonymous usage statistics, and a switch under "Share and more" turns them off; stored usage rows are deleted after 13 months

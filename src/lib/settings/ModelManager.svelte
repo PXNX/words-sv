@@ -14,7 +14,7 @@
   import { runJob } from '#lib/audio/backgroundJobs.svelte.js';
   import { forgetWordAudio } from '#lib/audio/wordBank.svelte.js';
   import { activeEngine, downloadVoiceEngine, naturalReady, naturalState, naturalSupported, piperMegabytes, prepareNatural, unloadNaturalVoices, voiceDownloads } from '#lib/story/naturalVoices.svelte.js';
-  import { cancelModelDownload, checkLocalModel, chooseModel, deleteModel, downloadModelFiles, localModel, modelGpuMB, pageMemoryMB, unloadLocalModel } from '#lib/conversation/localModel.svelte.js';
+  import { cancelModelDownload, checkLocalModel, chooseModel, deleteModel, downloadModelFiles, localModel, modelGpuMB, unloadLocalModel } from '#lib/conversation/localModel.svelte.js';
   import { chatModels, isRecommended, likelyFits, type ChatModel } from '#lib/conversation/models.js';
   import { unloadSupertonic } from '#lib/voice/supertonic.js';
   import { unloadStyleTts } from '#lib/voice/styleTts.js';
@@ -35,8 +35,7 @@
 
   // `voiceOptions`: the settings that belong to the chosen voice (Piper quality, test, dialects),
   // shown under the voice cards; `onvoicechange` lets the panel stop a voice test that is playing.
-  // `bare`: inside a settings section that already has the card and the title.
-  let { voiceOptions, onvoicechange, bare = false }: { voiceOptions?: Snippet; onvoicechange?: () => void; bare?: boolean } = $props();
+  let { voiceOptions, onvoicechange }: { voiceOptions?: Snippet; onvoicechange?: () => void } = $props();
 
   const locale = $derived(settings.interfaceLocale);
   const engineNames: Record<VoiceEngineId, () => string> = {
@@ -75,15 +74,12 @@
   const voiceChoices = $derived(voiceEngineIds.filter((id) => id === settings.voiceQuality || (speaksLanguage(id, lang) && (!voiceEngines[id].webgpu || deviceAbilities().webgpu))));
   // Sizes for this device: an engine that runs on WebAssembly without WebGPU downloads its WASM build.
   const voiceDownloadMB = (id: VoiceEngineId) => engineFootprint(id)?.megabytes ?? (voiceGroups[id] === 'piper' ? piperMegabytes(lang) : 0);
-  const voiceMemoryMB = (id: VoiceEngineId) => engineFootprint(id)?.memoryMB ?? Math.round(voiceDownloadMB(id) * 1.3);
-  // One line per engine like the chat models': size class, voices, and where it runs.
+  // One line per engine like the chat models': size class, voices, and the languages it speaks.
   function voiceMeta(id: VoiceEngineId): string {
     const engine = voiceEngines[id];
     const parts: string[] = [];
     if (engine.tier) parts.push(sizeNames[engine.tier]);
     if (engine.voices?.length) parts.push(m.models_voices_count({ count: String(engine.voices.length) }, { locale }));
-    // Kitten's model only has a WebAssembly build; the others take the GPU when the check passed.
-    if (engine.runtime === 'model') parts.push(deviceAbilities().webgpu && id !== 'kitten' ? 'WebGPU' : 'WebAssembly');
     // What it can speak: every language the app teaches, or the few it covers.
     parts.push(engine.languages === 'all' ? m.models_all_languages({}, { locale }) : engine.languages.map((code) => code.toUpperCase()).join(' · '));
     return parts.join(' · ');
@@ -167,7 +163,6 @@
     await deleteModel(model.id);
     await refresh();
   }
-  let memoryNow = $state<number | null>(null);
 
   // --- stored data ------------------------------------------------------------------------------
   let sizes = $state<Partial<Record<StoredGroup, number>>>({});
@@ -180,7 +175,6 @@
     stored = Object.fromEntries(entries.map(([group, has]) => [group, has]));
     sizes = Object.fromEntries(entries.map(([group, , bytes]) => [group, bytes]));
     summary = await storageSummary();
-    memoryNow = pageMemoryMB();
   }
 
   async function remove(group: StoredGroup) {
@@ -204,9 +198,6 @@
   onMount(() => {
     void checkLocalModel(true);
     void refresh();
-    // The page's memory changes while models load and talk; keep the figure current.
-    const timer = window.setInterval(() => (memoryNow = pageMemoryMB()), 5000);
-    return () => window.clearInterval(timer);
   });
 
   // The model lists are radio groups: arrows walk them, Enter or Space picks (a pick may load a voice).
@@ -221,15 +212,11 @@
   }
 </script>
 
-<section class={bare ? 'models' : 'mt-[1.35rem] px-[.8rem] pt-[.7rem] pb-[.85rem] panel-play models'} aria-labelledby={bare ? undefined : 'models-heading'}>
-  {#if !bare}<h2 id="models-heading">{m.models_title({}, { locale })}</h2>{/if}
-  <p class="model-hint">{m.models_hint({}, { locale })}</p>
-
-  <h3>{m.models_downloads({}, { locale })}</h3>
-  <p class="model-hint">{m.models_parallel_hint({}, { locale })}</p>
+<section class="models">
+  <h3 id="models-voices-heading">{m.ai_voices_title({}, { locale })}</h3>
+  <p class="model-hint">{m.ai_voices_lead({}, { locale })}</p>
 
   {#if voicesSupported}
-    <h4 id="models-voices-heading">{m.voice_quality({}, { locale })}</h4>
     <ul class="model-list" role="radiogroup" aria-labelledby="models-voices-heading">
       {#each voiceChoices as id (id)}
         {@const state = voiceState(id)}
@@ -240,7 +227,7 @@
             <span class="model-radio" aria-hidden="true"></span>
             <span class="model-text">
               <span class="model-name">{engineNames[id]()}{#if id === 'standard'}<span class="model-default">{m.models_default({}, { locale })}</span>{/if}</span>
-              <span class="model-facts">{[group ? `${mb(voiceDownloadMB(id))} · ${m.models_memory({ memory: mb(voiceMemoryMB(id)) }, { locale })}` : m.models_no_download({}, { locale }), voiceMeta(id)].filter(Boolean).join(' · ')}</span>
+              <span class="model-facts">{[group ? mb(voiceDownloadMB(id)) : m.models_no_download({}, { locale }), voiceMeta(id)].filter(Boolean).join(' · ')}</span>
               <span class="model-about">{voiceHint(id)}</span>
             </span>
           </button>
@@ -268,7 +255,8 @@
     </ul>
     {@render voiceOptions?.()}
   {/if}
-  <h4 id="models-conversation-heading">{m.models_conversation({}, { locale })}</h4>
+  <h3 id="models-conversation-heading">{m.ai_chat_title({}, { locale })}</h3>
+  <p class="model-hint">{m.ai_chat_lead({}, { locale })}</p>
   {#if localModel.status === 'unsupported' || (localModel.provider === 'cloud' && !localModel.device)}
     <p class="model-empty">{m.models_unsupported({}, { locale })}</p>
   {:else}
@@ -290,8 +278,8 @@
           <button type="button" class="model-pick" role="radio" aria-checked={chosen} tabindex={chosen ? 0 : -1} onclick={() => pickModel(model)} onkeydown={onModelRowKeydown}>
             <span class="model-radio" aria-hidden="true"></span>
             <span class="model-text">
-              <span class="model-name">{model.label}{#if isRecommended(model, settings.lang)}<span class="model-best" title={m.models_best_for({ language: languageName }, { locale })}><IconStar aria-hidden="true" /> {m.models_best_for({ language: languageName }, { locale })}</span>{/if}</span>
-              <span class="model-facts">{mb(model.downloadMB)} · {m.models_memory({ memory: mb(modelGpuMB(model)) }, { locale })} · {sizeNames[model.size]}</span>
+              <span class="model-name">{sizeNames[model.size]}<span class="model-label">{model.label}</span>{#if isRecommended(model, settings.lang)}<span class="model-best" title={m.models_best_for({ language: languageName }, { locale })}><IconStar aria-hidden="true" /> {m.models_best_for({ language: languageName }, { locale })}</span>{/if}</span>
+              <span class="model-facts">{mb(model.downloadMB)}</span>
               {#if !fits(model)}<span class="model-warn"><IconWarning aria-hidden="true" /> {m.models_may_not_fit({}, { locale })}</span>{/if}
             </span>
           </button>
@@ -320,14 +308,15 @@
         </li>
       {/each}
     </ul>
-    {#if localModel.lastStats}
-      <p class="model-device">{m.models_last_reply({ decode: String(Math.round(localModel.lastStats.decodeTokensPerSecond)), prefill: String(Math.round(localModel.lastStats.prefillTokensPerSecond)), tokens: String(localModel.lastStats.completionTokens) }, { locale })}</p>
-    {/if}
   {/if}
 
-  <CloudModelSettings />
+  <details class="model-cloud">
+    <summary>{m.ai_cloud_title({}, { locale })}</summary>
+    <p class="model-hint">{m.ai_cloud_lead({}, { locale })}</p>
+    <CloudModelSettings />
+  </details>
 
-  <h3>{m.models_stored({}, { locale })}</h3>
+  <h3>{m.ai_space_title({}, { locale })}</h3>
   {#if storedGroupIds.some((group) => stored[group])}
     <ul class="model-stored">
       {#each storedGroupIds.filter((group) => stored[group]) as group (group)}
@@ -347,7 +336,6 @@
   <div class="model-summary">
     <span>
       {#if summary.quota}{m.models_usage({ used: formatBytes(summary.usage, settings.formatContext), quota: formatBytes(summary.quota, settings.formatContext) }, { locale })}{/if}
-      {#if memoryNow !== null} · {m.models_page_memory({ memory: `${memoryNow} MB` }, { locale })}{/if}
     </span>
     {#if summary.persisted}
       <span class="model-ok"><IconShield aria-hidden="true" /> {m.models_persisted({}, { locale })}</span>
@@ -355,12 +343,16 @@
       <button type="button" class="btn-play btn-play-sm btn-play-soft" onclick={keep}><IconShield aria-hidden="true" />{m.models_persist({}, { locale })}</button>
     {/if}
   </div>
+
+  <details class="model-tech">
+    <summary>{m.ai_details({}, { locale })}</summary>
+    <p class="model-hint">{m.models_parallel_hint({}, { locale })}</p>
+  </details>
 </section>
 
 <style>
-  .models h2 { margin:0 0 .3rem;font-family:'DM Serif Display',serif;font-size:1.15rem;font-weight:400; }
   .models h3 { margin:.95rem 0 .35rem;font-size:.84rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;opacity:.65; }
-  .models h4 { margin:.8rem 0 .35rem;font-size:.9rem;font-weight:900; }
+  .models h3:first-child { margin-top:0; }
   .model-error { flex-basis:100%;font-size:.8125rem;font-weight:700;line-height:1.35;opacity:.75;overflow-wrap:anywhere; }
   /* One line of description per card; the chosen card shows all of it. */
   .model-about { font-size:.84rem;font-weight:600;line-height:1.4;opacity:.7;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;line-clamp:1;overflow:hidden; }
@@ -368,9 +360,8 @@
   .model-hint { margin:0 0 .2rem;font-size:.875rem;font-weight:700;opacity:.65;line-height:1.35; }
   .model-facts { font-size:.875rem;font-weight:700;opacity:.7;font-variant-numeric:tabular-nums; }
   .model-ok { display:inline-flex;align-items:center;gap:.25rem;color:#34824d;opacity:1 !important;font-size:.875rem;font-weight:800; }
-  .model-ok :global(svg),.model-warn :global(svg),.model-best :global(svg),.model-device :global(svg) { width:.9rem;height:.9rem;flex:none; }
+  .model-ok :global(svg),.model-warn :global(svg),.model-best :global(svg) { width:.9rem;height:.9rem;flex:none; }
   .model-warn { display:inline-flex;align-items:center;gap:.25rem;color:#b5762a;font-size:.875rem;font-weight:800; }
-  .model-device { display:flex;align-items:center;gap:.3rem;margin:0 0 .45rem;font-size:.875rem;font-weight:700;opacity:.7; }
   .model-list { display:grid;gap:.4rem;margin:0;padding:0;list-style:none; }
   /* A card is two parts: the choice (a radio with name, facts and what it is) and, for anything that
      downloads, a foot with its state on one side and the one action that fits it on the other. */
@@ -389,6 +380,7 @@
   .model-note :global(svg) { width:.9rem;height:.9rem;flex:none; }
   .model-state { display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .6rem; }
   .model-name { display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;font-size:.95rem;font-weight:900; }
+  .model-label { font-size:.8125rem;font-weight:700;opacity:.6; }
   .model-default { display:inline-flex;align-items:center;margin-inline-start:.35rem;padding:.05rem .4rem;border-radius:999px;background:rgba(52,130,77,.15);color:#2f6f45;font-size:.8125rem;font-weight:900;vertical-align:middle; }
   :global(html.dark) .model-default { background:rgba(52,130,77,.3);color:#b6e3c4; }
   .model-best { display:inline-flex;align-items:center;gap:.15rem;padding:.05rem .4rem;border-radius:999px;background:#fbe6b5;color:#7a4a12;font-size:.8125rem;font-weight:900; }
@@ -397,6 +389,12 @@
   .model-stored li > span:first-child { flex:1; }
   .model-size { opacity:.6;font-variant-numeric:tabular-nums; }
   .models .confirm { border-color:#b54442;color:#b54442; }
+  .model-cloud,.model-tech { margin-top:.9rem;border-top:1.5px dashed color-mix(in srgb,currentColor 18%,transparent);padding-top:.6rem; }
+  .model-cloud > summary,.model-tech > summary { font-size:.9rem;font-weight:900;cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:.5rem; }
+  .model-cloud > summary::-webkit-details-marker,.model-tech > summary::-webkit-details-marker { display:none; }
+  .model-cloud > summary::after,.model-tech > summary::after { content:'+';flex:none;font-size:1.1rem;font-weight:900;opacity:.6;transition:rotate .2s ease; }
+  .model-cloud[open] > summary::after,.model-tech[open] > summary::after { rotate:45deg; }
+  .model-cloud > .model-hint { margin-top:.35rem; }
   .model-empty { margin:0;font-size:.9rem;opacity:.65; }
   .model-summary { display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem;margin-top:.9rem;font-size:.875rem;font-weight:700;opacity:.85; }
   .models :global(.btn-play svg) { width:.95rem;height:.95rem; }
