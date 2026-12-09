@@ -15,7 +15,8 @@
   import { cancelWordBank, hasWordAudio, playWordClip, prepareWordBank, wordBankState, wordBankStateKey } from '#lib/audio/wordBank.svelte.js';
   import { VOCABULARY_REVIEW_STORAGE_PREFIX, markWordForRepeat, updateReviewProgress } from '#lib/vocab/spacedRepetition.js';
   import { REPAIR_WORDS } from '#lib/streak/clientStreak.js';
-  import { dueReviewEntries, recordReview } from '#lib/review/ledger.js';
+  import { recordReview } from '#lib/review/ledger.js';
+  import { DUE_SESSION_SIZE, dueLevelWords } from '#lib/review/dueWords.js';
   import { page } from '$app/state';
   import IconCheck from '~icons/material-symbols/check-rounded';
   import IconClose from '~icons/material-symbols/close-rounded';
@@ -243,7 +244,7 @@
     cancelSpeech();
     reviewProgress = loadProgress();
     const due = dueMode
-      ? dueReviewEntries(settings.lang).map(({ item }) => item).filter((item) => definitionWords.includes(item)).slice(0, 4)
+      ? dueLevelWords(settings.lang, settings.vocabularyLevel).filter((item) => definitionWords.includes(item)).slice(0, DUE_SESSION_SIZE)
       : [];
     const remaining = definitionWords.filter((word) => !due.includes(word));
     section = due.length

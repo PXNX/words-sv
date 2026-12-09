@@ -47,29 +47,6 @@ export function prioritizeLearningWords(words: string[], progressByWord: Record<
   });
 }
 
-/**
- * Words from the current pool that are worth a review now: marked as hard or whose interval has
- * elapsed. Unseen words are not counted, because a review never runs out of fresh material.
- */
-export function readDueVocabulary(language: Language, level: VocabularyLevel, now: number = Date.now()): number {
-  const words = wordPools[language]?.[level] ?? [];
-  const progressByWord = readLevelProgress(language, level);
-  let due = 0;
-  if (words.length > 0) {
-    for (const word of words) {
-      const progress = normalizeReviewProgress(progressByWord[word]);
-      if ((progress.lapses ?? 0) > 0 || (progress.dueAt > 0 && progress.dueAt <= now)) due += 1;
-    }
-    return due;
-  }
-  // Pool not loaded yet: count due entries directly from stored progress.
-  for (const progress of Object.values(progressByWord)) {
-    const p = normalizeReviewProgress(progress);
-    if ((p.lapses ?? 0) > 0 || (p.dueAt > 0 && p.dueAt <= now)) due += 1;
-  }
-  return due;
-}
-
 export type LevelMastery = {
   level: VocabularyLevel;
   masteredWords: number;

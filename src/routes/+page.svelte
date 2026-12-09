@@ -35,7 +35,7 @@ import { haptic } from '#lib/feedback/haptics.js';
   import { featureStats } from '#lib/progress/events.js';
   import { labelKeys, type FeatureKey } from '#lib/grammar/taxonomy.js';
   import { buildTodayPlan, estimatedMinutes, todaySession, type TodayPlan, type TodayReading } from '#lib/today/todayPlan.js';
-  import { readDueVocabulary } from '#lib/vocab/spacedRepetition.js';
+  import { dueLevelWords } from '#lib/review/dueWords.js';
   import { readMissedWords } from '#lib/story/missedWords.js';
   import { dueReviewEntries } from '#lib/review/ledger.js';
   import IconChevronRight from '~icons/material-symbols/chevron-right-rounded';
@@ -296,7 +296,7 @@ import { haptic } from '#lib/feedback/haptics.js';
   function refreshToday() {
     if (typeof localStorage === 'undefined') return;
     repairOffer = settings.repairCandidate();
-    wordDue = readDueVocabulary(settings.lang, settings.vocabularyLevel);
+    wordDue = dueLevelWords(settings.lang, settings.vocabularyLevel).length;
     grammarDue = dueReviewEntries(settings.lang).filter(({ entry }) => entry.source === 'grammar').length;
     const reading = readingToday();
     readingDue = reading ? reading.total - reading.answered : 0;

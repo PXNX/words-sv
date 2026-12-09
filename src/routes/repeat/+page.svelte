@@ -3,8 +3,9 @@
   import { m } from '#lib/paraglide/messages.js';
   import { getTextDirection } from '#lib/paraglide/runtime.js';
   import { settings } from '#lib/state/settings.svelte.js';
-  import { wordPools } from '#lib/data/vocabulary.js';
+  import { spokenWord } from '#lib/data/vocabulary.js';
   import { dueReviewEntries, groupReviewEntries, type ReviewSource } from '#lib/review/ledger.js';
+  import { DUE_SESSION_SIZE, dueLevelWords } from '#lib/review/dueWords.js';
   import IconChevronRight from '~icons/material-symbols/chevron-right-rounded';
   import IconReplay from '~icons/material-symbols/replay-rounded';
   import GenderedWord from '#lib/learn/GenderedWord.svelte';
@@ -31,8 +32,8 @@
   let entries = $state<DueEntry[]>([]);
   let ready = $state(false);
 
-  const levelWords = $derived(new Set(wordPools[settings.lang][settings.vocabularyLevel]));
-  const wordEntries = $derived(entries.filter(({ item }) => levelWords.has(item)));
+  // The mixed session asks up to DUE_SESSION_SIZE of the level's due words at a time.
+  let sessionWords = $state(0);
   const groups = $derived(groupReviewEntries(entries));
 
   function sourceLabel(source: ReviewSource): string {
@@ -46,7 +47,6 @@
   // Every group opens the mode that owns those items; vocabulary and reading both continue in the
   // word quiz, which is the one session that can show a definition for every word.
   function sourceHref(source: ReviewSource): string {
-    if (source === 'reading') return '/reading';
     if (source === 'grammar') return '/grammar';
     if (source === 'pronunciation') return '/pronunciation';
     if (source === 'story') return '/stories';
@@ -59,6 +59,7 @@
   }
   function refresh() {
     entries = dueReviewEntries(settings.lang);
+    sessionWords = Math.min(DUE_SESSION_SIZE, dueLevelWords(settings.lang, settings.vocabularyLevel).length);
     ready = true;
   }
 
@@ -84,12 +85,9 @@
     </div>
   {:else}
     <div class="panel-play mt-[1.2rem] px-4 pt-[.9rem] pb-4">
-      <div class="flex items-center justify-between gap-3">
-        <strong class="text-base-content font-['DM_Serif_Display',serif] text-[1.9rem] font-normal leading-none">{entries.length}</strong>
-        <span class="text-base-content/60 text-[.84rem] font-extrabold">{labels.due(entries.length)}</span>
-      </div>
-      {#if wordEntries.length > 0}
-        <a class="btn-play btn-play-ink mt-[.8rem] w-full justify-center" href="/vocab?due=1"><IconReplay class="w-[1rem] h-[1rem]" aria-hidden="true" />{labels.mixed(wordEntries.length)}</a>
+      <p class="m-0 text-base-content font-['DM_Serif_Display',serif] text-[1.6rem] font-normal leading-tight">{labels.due(entries.length)}</p>
+      {#if sessionWords > 0}
+        <a class="btn-play btn-play-ink mt-[.8rem] w-full justify-center" href="/vocab?due=1"><IconReplay class="w-[1rem] h-[1rem]" aria-hidden="true" />{labels.mixed(sessionWords)}</a>
       {:else}
         <p class="m-0 mt-[.8rem] text-base-content/60 text-[.84rem] font-bold leading-[1.4]">{labels.noWords}</p>
       {/if}
@@ -112,7 +110,7 @@
                 {#if group.source === 'vocab' || group.source === 'reading'}
                   <a class="repeat-word" href={`/dictionary?word=${encodeURIComponent(itemLabel(item))}`}><GenderedWord word={itemLabel(item)} language={settings.lang} /></a>
                 {:else}
-                  <span class="repeat-word">{itemLabel(item)}</span>
+                  <span class="repeat-word">{spokenWord(settings.lang, itemLabel(item))}</span>
                 {/if}
               </li>
             {/each}

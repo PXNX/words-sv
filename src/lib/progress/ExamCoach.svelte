@@ -12,8 +12,8 @@
   import { checkpointDue, checkpointTrend, nextCheckpointAt, readCheckpoints, type CheckpointResult } from '#lib/assessment/checkpoints.js';
   import { SKILLS, LEVELS, type Skill } from '#lib/domain/types.js';
   import { labelKeys, type FeatureKey } from '#lib/grammar/taxonomy.js';
-  import { dueReviewCount } from '#lib/review/ledger.js';
-  import { readDueVocabulary, readLevelStates } from '#lib/vocab/spacedRepetition.js';
+  import { dueLevelWords } from '#lib/review/dueWords.js';
+  import { readLevelStates } from '#lib/vocab/spacedRepetition.js';
   import StoryCharacter from '#lib/story/StoryCharacter.svelte';
   import { readEvents } from './eventLog.js';
   import { featureStats, type LearningEvent } from './events.js';
@@ -39,7 +39,7 @@
   let dueWords = $state(0);
   onMount(() => {
     checkpoints = readCheckpoints();
-    dueWords = readDueVocabulary(settings.lang, settings.vocabularyLevel) + dueReviewCount(settings.lang);
+    dueWords = dueLevelWords(settings.lang, settings.vocabularyLevel).length;
     void readEvents(Date.now() - 31 * DAY_MS).then((loaded) => (events = loaded.filter((event) => event.lang === settings.lang)));
   });
 
@@ -158,7 +158,7 @@
     <h2 id="coach-focus-title" class="coach-heading">{m.coach_focus({}, locale)}</h2>
     <ul>
       {#if dueWords > 0}
-        <li><a class="card-play coach-step" href="/repeat"><span><strong>{m.coach_focus_due({ count: number(dueWords) }, locale)}</strong><small>{m.coach_focus_due_hint({}, locale)}</small></span><IconArrow aria-hidden="true" class="rtl:rotate-180" /></a></li>
+        <li><a class="card-play coach-step" href="/vocab?due=1"><span><strong>{m.coach_focus_due({ count: number(dueWords) }, locale)}</strong><small>{m.coach_focus_due_hint({}, locale)}</small></span><IconArrow aria-hidden="true" class="rtl:rotate-180" /></a></li>
       {/if}
       {#if weakestSkill}
         <li><a class="card-play coach-step" href={PRACTICE[weakestSkill]}><span><strong>{m.coach_focus_skill({ skill: skillName[weakestSkill] }, locale)}</strong><small>{m.coach_focus_skill_hint({ range: rangeLabel(overview.skills[weakestSkill]) }, locale)}</small></span><IconArrow aria-hidden="true" class="rtl:rotate-180" /></a></li>
