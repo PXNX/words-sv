@@ -17,7 +17,6 @@
   import SyncHint from '#lib/sync/SyncHint.svelte';
   import { formatWeekday } from '#lib/format/format.js';
   import ExamCoach from '#lib/progress/ExamCoach.svelte';
-  import MemoryMap from '#lib/progress/MemoryMap.svelte';
   import ProgressStreak from '#lib/progress/ProgressStreak.svelte';
   import ProgressProfile from '#lib/progress/ProgressProfile.svelte';
 
@@ -138,8 +137,6 @@
 
   <ExamCoach />
 
-  <MemoryMap ledger={allLedger} />
-  <a class="btn-play btn-play-soft btn-play-sm mt-[.9rem]" href="/insights">{m.insights_link({}, { locale: settings.interfaceLocale })}</a>
   </div>
 
   <div class="progress-col">

@@ -1151,6 +1151,7 @@
   "memory_due_now": "jetzt fällig",
   "memory_due_on": "wieder am {date}",
   "memory_practise": "{count} fällige Wörter üben",
+  "memory_open": "Gedächtniskarte ansehen",
   "insights_kicker": "Nur auf diesem Gerät",
   "insights_title": "Einblicke",
   "insights_lead": "Was dein eigenes Üben zeigt. Alles hier wird auf deinem Gerät berechnet und bleibt dort.",

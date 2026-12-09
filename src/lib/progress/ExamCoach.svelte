@@ -237,6 +237,7 @@
       {/each}
     </ol>
   {/if}
+  <a class="btn-play btn-play-soft btn-play-sm coach-insights" href="/insights">{m.memory_open({}, locale)}<IconArrow aria-hidden="true" class="rtl:rotate-180" /></a>
 </section>
 
 <style>
@@ -322,6 +323,8 @@
   .coach-trend li.down { background:color-mix(in oklch,#c0392b 14%,transparent); }
   .coach-trend strong { font-size:.95rem;font-weight:900; }
   .coach-trend small { font-size:.8125rem;font-weight:700;opacity:.65; }
+  .coach-insights { justify-self:start;margin-top:.7rem;text-decoration:none; }
+  .coach-insights :global(svg) { width:1rem;height:1rem; }
   @media (prefers-reduced-motion:reduce) { .coach-ring .value,.coach-skill { transition:none; } }
   :global(html.dark) .coach-hero { background:radial-gradient(circle at 15% 0%,rgba(230,165,39,.18),transparent 55%),#213a5d; }
 </style>

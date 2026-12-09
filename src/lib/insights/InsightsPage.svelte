@@ -2,7 +2,8 @@
   Insights: what the learner's own event log says about their practice. Activity over the last
   eight weeks, how often a day of practice was followed by another, how the modes compare, what
   pictures and animated explanations did for recall (experiments.ts), and the content they
-  flagged as wrong. Everything is computed here, on the device, from data that never leaves it.
+  flagged as wrong. The memory map of the current level lives here too. Everything is computed
+  here, on the device, from data that never leaves it.
 -->
 <script lang="ts">
   import { onMount } from 'svelte';
@@ -17,6 +18,7 @@
   import { variant } from '#lib/experiments/experiments.svelte.js';
   import { flagsAsText, readFlags, removeFlag, writeFlags, type ContentFlag } from '#lib/content/flags.js';
   import { dailyActivity, modeAccuracy, returnRates } from './insights.js';
+  import MemoryMap from '#lib/progress/MemoryMap.svelte';
   import { readLocalTelemetry } from '#lib/stats/telemetry.js';
   import IconCopy from '~icons/material-symbols/content-copy-rounded';
   import IconClose from '~icons/material-symbols/close-rounded';
@@ -113,6 +115,8 @@
       <div><dt>{m.insights_within_week({}, locale)}</dt><dd>{percent(rates.withinWeek)}</dd></div>
     </dl>
   </section>
+
+  <MemoryMap />
 
   <section class="panel-play" aria-labelledby="insights-modes">
     <h2 id="insights-modes">{m.insights_modes({}, locale)}</h2>

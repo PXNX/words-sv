@@ -1151,6 +1151,7 @@
   "memory_due_now": "due now",
   "memory_due_on": "next on {date}",
   "memory_practise": "Practise {count} due words",
+  "memory_open": "Open the memory map",
   "insights_kicker": "Only on this device",
   "insights_title": "Insights",
   "insights_lead": "What your own practice says. Everything here is worked out on your device and stays there.",

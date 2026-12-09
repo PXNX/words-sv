@@ -1,5 +1,5 @@
 <!--
-  The memory map on the progress page (progress/memoryMap.ts): the whole level as small tiles that
+  The memory map on the insights page (progress/memoryMap.ts): the whole level as small tiles that
   fill with colour as words settle in memory and fade again when a review is overdue. Tapping a
   tile names the word, shows its picture and stage, reads it aloud and offers to practise what is
   due. Each stage also has its own shape, so the map does not depend on telling colours apart.
@@ -94,7 +94,7 @@
 </section>
 
 <style>
-  .memory { margin-top:1.2rem;padding:.9rem 1rem 1rem;display:grid;gap:.6rem;font-family:var(--font-body); }
+  .memory { padding:.9rem 1rem 1rem;display:grid;gap:.6rem;font-family:var(--font-body); }
   .memory header { display:flex;align-items:baseline;justify-content:space-between;gap:.6rem; }
   .memory h2 { margin:0;color:var(--color-accent);font-size:var(--text-xs);font-weight:900;letter-spacing:.12em;text-transform:uppercase; }
   .memory header strong { color:var(--text);font-family:var(--font-display);font-size:1.35rem;font-weight:400;line-height:1;font-variant-numeric:tabular-nums; }

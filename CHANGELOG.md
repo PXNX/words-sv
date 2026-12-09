@@ -34,6 +34,7 @@ translated.
 - One Telegram sign-in under the freeze and Pro offers instead of one per card
 - The memory map has smaller tiles, its legend on top and a word card that stays in view while you tap through a long level
 - The exam coach gives its heading the full width on phones
+- The memory map now lives on the Insights page, linked from the Levels and tests card
 - The weekly recap can no longer be shared, and the one-time streak shield is no longer sold next to the streak
 
 #### profile
