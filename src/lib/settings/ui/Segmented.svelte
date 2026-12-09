@@ -36,7 +36,7 @@
   <span class="segmented-pill" aria-hidden="true"></span>
   {#each options as option (option.value)}
     <button type="button" role="radio" aria-checked={option.value === value} tabindex={option.value === value ? 0 : -1} class:chosen={option.value === value} class:pending={pending === option.value} onclick={() => choose(option.value)}>
-      {#if pending === option.value}<span class="segmented-spinner" aria-hidden="true"></span>{/if}{#if optionIcon}{@render optionIcon(option.value)}{/if}{option.label}
+      {#if pending === option.value}<span class="segmented-spinner" aria-hidden="true"><svg viewBox="0 0 16 16"><circle class="segmented-spinner-track" cx="8" cy="8" r="6.3" /><circle class="segmented-spinner-arc" cx="8" cy="8" r="6.3" /></svg></span>{/if}{#if optionIcon}{@render optionIcon(option.value)}{/if}{option.label}
     </button>
   {/each}
 </div>
@@ -53,11 +53,15 @@
   :global(html.dark) .segmented button.chosen { color:#172a45; }
   .segmented button:focus-visible { outline:2px dashed #e6a527;outline-offset:2px; }
   .segmented button :global(svg) { width:.8rem;height:.8rem; }
-  .segmented-spinner { flex:none;width:.8rem;height:.8rem;border:2px solid color-mix(in srgb,currentColor 30%,transparent);border-top-color:currentColor;border-radius:50%;animation:segmented-spin .7s linear infinite; }
-  @keyframes segmented-spin { to { rotate:360deg; } }
-  /* A turning gold ring around the option that is loading, so the wait is visible at a glance. */
-  .segmented button.pending { position:relative; }
-  .segmented button.pending::after { content:'';position:absolute;inset:-2px;border-radius:999px;padding:2px;background:conic-gradient(from 0deg,transparent 0 62%,#e6a527 82%,transparent);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:segmented-ring .9s linear infinite;pointer-events:none; }
-  @keyframes segmented-ring { to { rotate:360deg; } }
-  @media (prefers-reduced-motion:reduce) { .segmented-pill { transition:none; } }
+  .segmented-spinner { flex:none;display:grid;place-items:center;width:.9rem;height:.9rem; }
+  .segmented-spinner svg { width:100%;height:100%;overflow:visible; }
+  .segmented-spinner circle { fill:none;stroke-width:2.1;stroke-linecap:round; }
+  .segmented-spinner-track { stroke:color-mix(in srgb,#e6a527 24%,transparent); }
+  .segmented-spinner-arc { stroke:#e6a527;stroke-dasharray:9 31;transform-origin:50% 50%;animation:segmented-spin .95s cubic-bezier(.5,.12,.5,.88) infinite; }
+  @keyframes segmented-spin { 0% { rotate:0deg;stroke-dasharray:9 31; } 50% { stroke-dasharray:19 21; } 100% { rotate:360deg;stroke-dasharray:9 31; } }
+  /* A soft gold glow pulses around the option that is loading, so the wait is visible at a glance. */
+  .segmented button.pending { position:relative;color:color-mix(in srgb,currentColor 82%,transparent); }
+  .segmented button.pending::after { content:'';position:absolute;inset:-1px;border-radius:999px;pointer-events:none;box-shadow:0 0 0 2px color-mix(in srgb,#e6a527 40%,transparent),0 0 .6rem color-mix(in srgb,#e6a527 35%,transparent);animation:segmented-glow 1.6s ease-in-out infinite; }
+  @keyframes segmented-glow { 0%,100% { opacity:.3; } 50% { opacity:1; } }
+  @media (prefers-reduced-motion:reduce) { .segmented-pill { transition:none; } .segmented-spinner-arc,.segmented button.pending::after { animation:none; } .segmented button.pending::after { opacity:.7; } }
 </style>
