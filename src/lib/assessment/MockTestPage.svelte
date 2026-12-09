@@ -198,6 +198,7 @@
     test = built;
     sections = mockSections(built, { speaking: speakingSupported });
     sectionIndex = 0;
+    timeUp = false;
     itemIndex = 0;
     answers = {};
     text = '';
@@ -298,7 +299,8 @@
     const action = quizKeyAction(event.key, { choices: item.options.length, answer: null });
     if (action?.type !== 'choose') return;
     const option = item.options[action.index];
-    if (option) { event.preventDefault(); choose(option); }
+    // The option the hint took away is disabled on screen, so its key does nothing either.
+    if (option && option !== eliminated) { event.preventDefault(); choose(option); }
   }
   function handIn() {
     if (listening) stopListening();
@@ -340,7 +342,8 @@
     listening = false;
     spoken = `${spoken} ${hearing}`.trim();
     hearing = '';
-    recognition?.stop();
+    // Detach first: `stop()` would deliver the pending speech as a final result again.
+    if (recognition) { recognition.onresult = null; recognition.onend = null; recognition.stop(); }
     recognition = null;
   }
   // Skipping the spoken part leaves it out of the result instead of counting it as zero.
@@ -488,7 +491,7 @@
       <div class="mock-help">
         <button type="button" class="mock-help-btn" onclick={() => (showStarter = !showStarter)}>{showStarter ? m.mock_starter_hide({}, locale) : m.mock_starter({}, locale)}</button>
         {#if showStarter}
-          <p class="mock-help-panel" in:fly={{ y: 8, duration: ms(180) }}>{writingStarter(level, settings.interfaceLocale)}</p>
+          <p class="mock-help-panel" in:fly={{ y: 8, duration: ms(180) }}>{writingStarter(level, language)}</p>
         {/if}
       </div>
       <textarea class="mock-text" bind:value={text} rows={10} lang={language} placeholder={m.full_text_placeholder({}, locale)}></textarea>
@@ -503,7 +506,7 @@
       <div class="mock-help">
         <button type="button" class="mock-help-btn" onclick={() => (showStarter = !showStarter)}>{showStarter ? m.mock_starter_hide({}, locale) : m.mock_starter({}, locale)}</button>
         {#if showStarter}
-          <p class="mock-help-panel" in:fly={{ y: 8, duration: ms(180) }}>{writingStarter(level, settings.interfaceLocale)}</p>
+          <p class="mock-help-panel" in:fly={{ y: 8, duration: ms(180) }}>{writingStarter(level, language)}</p>
         {/if}
       </div>
       <button type="button" class="btn-play btn-play-round mock-mic {listening ? 'btn-play-ink listening' : 'btn-play-soft'}" onclick={() => (listening ? stopListening() : startListening())} aria-pressed={listening} aria-label={listening ? m.mock_speaking_stop({}, locale) : m.mock_speaking_start({}, locale)}>
