@@ -32,13 +32,22 @@
   let recognitionCtor: RecognitionCtor | null = null;
 
   const current = $derived(pool[index % Math.max(pool.length, 1)] ?? null);
-  const promptText = $derived(current ? (locale === 'de' ? current.prompt.de : current.prompt.en) : '');
-  const hintText = $derived(current ? (locale === 'de' ? current.hint.de : current.hint.en) : '');
+  // The prompt is read out in the learned language, so it is shown in that language too; the
+  // interface-language version is only a gloss underneath.
+  const promptLang = $derived<'de' | 'en'>(current?.lang === 'en' ? 'en' : 'de');
+  const promptText = $derived(current ? current.prompt[promptLang] : '');
+  const promptGloss = $derived(current && locale !== promptLang ? current.prompt[promptLang === 'de' ? 'en' : 'de'] : '');
+  const hintText = $derived(current ? current.hint[promptLang] : '');
 
   onMount(() => {
     const w = window as unknown as { SpeechRecognition?: RecognitionCtor; webkitSpeechRecognition?: RecognitionCtor };
     recognitionCtor = w.SpeechRecognition ?? w.webkitSpeechRecognition ?? null;
-    return () => recognition?.abort();
+    return () => {
+      const active = recognition;
+      recognition = null;
+      active?.abort();
+      window.speechSynthesis?.cancel();
+    };
   });
 
   function speakPrompt() {
@@ -49,37 +58,52 @@
     window.speechSynthesis.speak(u);
   }
 
-  function stopListening() { recognition?.stop(); recognition?.abort(); recognition = null; listening = false; }
+  // `stop()` lets the pending speech arrive as a final result and then fires `onend`, which scores it.
+  function stopListening() { recognition?.stop(); listening = false; }
 
   function startListening() {
     if (!recognitionCtor || !current) return;
-    stopListening(); heard = ''; interim = ''; matched = [];
+    const previous = recognition;
+    recognition = null;
+    previous?.abort(); heard = ''; interim = ''; matched = [];
     const rec = new recognitionCtor();
     recognition = rec;
     rec.lang = speechLocale; rec.continuous = true; rec.interimResults = true; rec.maxAlternatives = 2;
+    // With `continuous`, every event carries all results of the session so far, so the transcript
+    // is rebuilt from them rather than appended to (which repeated earlier phrases).
     rec.onresult = (event) => {
       let final = ''; let live = '';
       for (let i = 0; i < event.results.length; i++) {
         const r = event.results[i]!; const t = r[0]?.transcript ?? '';
         if (r.isFinal) final += ' ' + t; else live += t;
       }
-      if (live) interim = live;
-      if (final.trim()) { heard = (heard + ' ' + final).trim(); interim = ''; evaluate(heard); }
+      heard = final.trim();
+      interim = live;
     };
     rec.onerror = () => { listening = false; };
-    rec.onend = () => { listening = false; if (interim && !heard) { heard = interim.trim(); interim = ''; evaluate(heard); } };
+    // One verdict per attempt, once the learner stopped talking.
+    rec.onend = () => {
+      listening = false;
+      // An aborted attempt (next prompt, new attempt, leaving the page) is not scored.
+      if (recognition !== rec) return;
+      recognition = null;
+      if (!heard && interim) heard = interim.trim();
+      interim = '';
+      evaluate(heard);
+    };
     try { rec.start(); listening = true; haptic('tap'); } catch { listening = false; }
   }
 
   function evaluate(text: string) {
-    if (!current) return;
-    const lower = text.toLowerCase();
-    matched = current.keywords.filter((k) => lower.includes(k.toLowerCase()));
+    if (!current || !text.trim()) return;
+    // Whole words only: "ich" must not match inside "nicht".
+    const words = new Set(text.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, ' ').split(/\s+/).filter(Boolean));
+    matched = current.keywords.filter((k) => words.has(k.toLowerCase()));
     if (matched.length > 0) { playSuccessSound(settings.sound, 'pronunciation'); haptic('success'); void settings.recordStreak('pronunciation_practised'); }
     logAnswer(lang, 'speak', `PROMPT:${current.id}`, matched.length > 0);
   }
 
-  function next() { stopListening(); index = (index + 1) % Math.max(pool.length, 1); heard = ''; interim = ''; matched = []; }
+  function next() { recognition?.abort(); recognition = null; listening = false; index = (index + 1) % Math.max(pool.length, 1); heard = ''; interim = ''; matched = []; }
 
   // On a desktop: L hears the prompt, M starts or stops the mic, N moves on.
   function handleKeydown(event: KeyboardEvent) {
@@ -107,7 +131,8 @@
   {:else}
     <div class="card pop-in">
       <p class="prompt-label">{m.speaking_prompts_prompt({}, { locale })}</p>
-      <p class="prompt">{promptText}</p>
+      <p class="prompt" lang={promptLang}>{promptText}</p>
+      {#if promptGloss}<p class="gloss">{promptGloss}</p>{/if}
       <p class="hint">{m.speaking_prompts_hint({}, { locale })}: {hintText}</p>
       <div class="actions">
         <button class="btn-play" onclick={speakPrompt}><IconVolume /> {m.shadowing_listen({}, { locale })}</button>
@@ -144,6 +169,7 @@
   .speaking { width: min(100%, 46rem); margin: 0 auto; padding: clamp(1rem,3vw,1.5rem); display: grid; gap: .75rem; }
   .kicker { margin: 0; font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--clay, #8e4322); }
   .title { margin: 0; font-family: 'DM Serif Display', serif; font-size: clamp(1.5rem,4vw,2.2rem); color: var(--ink, #172a45); }
+  .gloss { margin: -.35rem 0 0; font-size: .84rem; font-weight: 700; color: var(--text-soft); }
   .lead, .prompt-label, .hint, .heard-label { margin: 0; color: color-mix(in oklch, var(--ink,#172a45) 72%, white); }
   .card { display: grid; gap: .85rem; padding: 1rem; border: 2px solid rgba(23,42,69,.12); border-radius: 16px; background: color-mix(in oklch, #fffdf7 92%, var(--sun, #e6a527)); }
   .prompt { margin: 0; font-size: clamp(1.2rem,3.5vw,1.7rem); font-weight: 800; color: var(--ink,#172a45); }
