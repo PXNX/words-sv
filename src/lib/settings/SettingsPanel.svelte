@@ -91,32 +91,30 @@
       interfaceBusy = false;
     }
   }
-  // Switching level starts loading that level's stories and reading texts; the small spinner by the
-  // picker runs until they are there (the story pages reuse what was loaded here).
-  let levelBusy = $state(false);
+  // A level change loads that level's stories and reading texts first: the target shows a spinner
+  // and a turning ring, and the setting only moves once they are there (or the load gave up).
+  let pendingLevel = $state<VocabularyLevel | null>(null);
   let levelRequest = 0;
-  async function warmLevelPacks() {
+  async function selectVocabularyLevel(level: VocabularyLevel) {
+    if (level === settings.vocabularyLevel && pendingLevel === null) return;
     const request = ++levelRequest;
+    pendingLevel = level;
     const started = Date.now();
-    levelBusy = true;
     try {
-      await ensureStoryPacks(settings.lang, settings.vocabularyLevel, settings.includeLowerVocabulary);
+      await ensureStoryPacks(settings.lang, level, settings.includeLowerVocabulary);
     } catch {
       /* offline: the story pages load the level when they open */
     }
-    // A loaded level resolves at once; a short moment keeps the change visible instead of blinking.
-    const left = 400 - (Date.now() - started);
+    // A level already in memory resolves at once; keep the state visible for a moment.
+    const left = 350 - (Date.now() - started);
     if (left > 0) await new Promise((resolve) => setTimeout(resolve, left));
-    if (request === levelRequest) levelBusy = false;
-  }
-  function selectVocabularyLevel(level: VocabularyLevel) {
-    if (level === settings.vocabularyLevel) return;
+    if (request !== levelRequest) return;
     settings.setVocabularyLevel(level);
-    void warmLevelPacks();
+    pendingLevel = null;
   }
   function toggleIncludeLower(next: boolean) {
     settings.setIncludeLowerVocabulary(next);
-    void warmLevelPacks();
+    void ensureStoryPacks(settings.lang, settings.vocabularyLevel, next).catch(() => undefined);
   }
 
   // One switch for streak reminders: sent in Telegram when this device is linked to a Telegram
@@ -251,8 +249,8 @@
         <SettingRow label={m.interface_language({}, locale)} hint={m.interface_language_hint({}, locale)} stacked>{#snippet icon()}<IconLanguage />{/snippet}<SelectMenu class="w-full" value={settings.interfaceLocale} options={interfaceOptions} label={m.interface_language({}, locale)} busy={interfaceBusy} onchange={selectInterfaceLocale} /></SettingRow>
       </div>
       <SettingRow label={m.vocabulary({}, locale)} stacked>
-        <Segmented value={settings.vocabularyLevel} options={levelOptions} label={m.vocabulary({}, locale)} busy={levelBusy} onchange={selectVocabularyLevel} />
-        {#if levelBusy}<span class="sr-only" role="status">{m.loading({}, locale)}</span>{/if}
+        <Segmented value={settings.vocabularyLevel} options={levelOptions} label={m.vocabulary({}, locale)} pending={pendingLevel} onchange={selectVocabularyLevel} />
+        {#if pendingLevel}<span class="sr-only" role="status">{m.loading({}, locale)}</span>{/if}
         <a class="settings-link" href="/placement">{m.placement_link({}, locale)}<IconChevronRight aria-hidden="true" class="rtl:rotate-180" /></a>
       </SettingRow>
       {#if settings.vocabularyLevel !== 'a1'}

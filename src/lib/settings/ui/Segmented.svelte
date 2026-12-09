@@ -6,14 +6,14 @@
   import type { Snippet } from 'svelte';
   import { haptic } from '#lib/feedback/haptics.js';
 
-  let { value, options, label, onchange, optionIcon, busy = false }: {
+  let { value, options, label, onchange, optionIcon, pending = null }: {
     value: T;
     options: ReadonlyArray<{ value: T; label: string }>;
     label: string;
     onchange: (value: T) => void;
     optionIcon?: Snippet<[T]>;
-    /** A choice is being applied; the bar waits with a spinner on the chosen option. */
-    busy?: boolean;
+    /** The choice being loaded: its option shows a spinner and a turning ring until it applies. */
+    pending?: T | null;
   } = $props();
 
   const index = $derived(Math.max(0, options.findIndex((option) => option.value === value)));
@@ -32,11 +32,11 @@
   }
 </script>
 
-<div class="segmented" role="radiogroup" aria-label={label} aria-busy={busy} style:--count={options.length} style:--index={index} tabindex="-1" {onkeydown}>
+<div class="segmented" role="radiogroup" aria-label={label} aria-busy={pending !== null} style:--count={options.length} style:--index={index} tabindex="-1" {onkeydown}>
   <span class="segmented-pill" aria-hidden="true"></span>
   {#each options as option (option.value)}
-    <button type="button" role="radio" aria-checked={option.value === value} tabindex={option.value === value ? 0 : -1} class:chosen={option.value === value} onclick={() => choose(option.value)}>
-      {#if busy && option.value === value}<span class="segmented-spinner" aria-hidden="true"></span>{/if}{#if optionIcon}{@render optionIcon(option.value)}{/if}{option.label}
+    <button type="button" role="radio" aria-checked={option.value === value} tabindex={option.value === value ? 0 : -1} class:chosen={option.value === value} class:pending={pending === option.value} onclick={() => choose(option.value)}>
+      {#if pending === option.value}<span class="segmented-spinner" aria-hidden="true"></span>{/if}{#if optionIcon}{@render optionIcon(option.value)}{/if}{option.label}
     </button>
   {/each}
 </div>
@@ -55,5 +55,9 @@
   .segmented button :global(svg) { width:.8rem;height:.8rem; }
   .segmented-spinner { flex:none;width:.8rem;height:.8rem;border:2px solid color-mix(in srgb,currentColor 30%,transparent);border-top-color:currentColor;border-radius:50%;animation:segmented-spin .7s linear infinite; }
   @keyframes segmented-spin { to { rotate:360deg; } }
+  /* A turning gold ring around the option that is loading, so the wait is visible at a glance. */
+  .segmented button.pending { position:relative; }
+  .segmented button.pending::after { content:'';position:absolute;inset:-2px;border-radius:999px;padding:2px;background:conic-gradient(from 0deg,transparent 0 62%,#e6a527 82%,transparent);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:segmented-ring .9s linear infinite;pointer-events:none; }
+  @keyframes segmented-ring { to { rotate:360deg; } }
   @media (prefers-reduced-motion:reduce) { .segmented-pill { transition:none; } }
 </style>

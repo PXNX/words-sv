@@ -18,7 +18,7 @@ translated.
 - Voices and AI models keep their own page, now linked from App behavior together with the date and number formats
 - Invite friends, the Telegram channel and donating sit together under About and support
 - One switch turns streak reminders on: in Telegram when you are signed in there, otherwise as a notification on the device
-- Switching the learning language, the interface language or the level shows a small spinner in the control while its words or texts load
+- Switching the level shows a spinner and a turning ring on the level you picked, then switches once its stories and texts are there; the language pickers spin too
 - The GitHub link is gone
 - The shop link and the "show the tutorials again" entry are gone
 
