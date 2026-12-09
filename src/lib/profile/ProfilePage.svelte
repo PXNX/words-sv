@@ -117,7 +117,7 @@
       {/if}
       <small class="profile-invite-pro">{m.invite_pro_hint({ days: num(7) }, locale)}</small>
     {/if}
-    <a class="profile-progress" href="/invite">{m.invite_title({}, locale)}<IconChevronRight aria-hidden="true" class="rtl:rotate-180" /></a>
+    <a class="profile-progress" href="/invite">{m.invite_how_title({}, locale)}<IconChevronRight aria-hidden="true" class="rtl:rotate-180" /></a>
     <div class="profile-gift"><GiftCard /></div>
   </section>
 
