@@ -38,6 +38,8 @@
   import BackupSettings from './BackupSettings.svelte';
   import IconGroup from '~icons/material-symbols/group-rounded';
   import IconTelegram from '~icons/fa6-brands/telegram';
+  import IconStats from '~icons/material-symbols/query-stats-rounded';
+  import { setTelemetryEnabled, telemetryEnabled } from '#lib/stats/telemetry.js';
   import IconLight from '~icons/material-symbols/light-mode-rounded';
   import IconVibrate from '~icons/material-symbols/vibration-rounded';
   import IconVolume from '~icons/material-symbols/volume-up-rounded';
@@ -49,6 +51,8 @@
 
   const labels = $derived({
     settingsHint: m.settings_hint({}, { locale: settings.interfaceLocale }),
+    usageStats: m.settings_usage_stats({}, { locale: settings.interfaceLocale }),
+    usageStatsHint: m.settings_usage_stats_hint({}, { locale: settings.interfaceLocale }),
     contentGroup: m.content_group({}, { locale: settings.interfaceLocale }),
     behaviorGroup: m.behavior_group({}, { locale: settings.interfaceLocale }),
     learningLanguage: m.onboarding_learning_language({}, { locale: settings.interfaceLocale }),
@@ -278,6 +282,11 @@
 
   // A dot on the version row until the learner has opened the version history for the newest release.
   let hasUnseenRelease = $state(false);
+  let usageStats = $state(true);
+  function toggleUsageStats(enabled: boolean) {
+    usageStats = enabled;
+    setTelemetryEnabled(enabled);
+  }
   function openChangelog() {
     hasUnseenRelease = false;
     changelogSheet.open = true;
@@ -286,6 +295,7 @@
     hasUnseenRelease = unseenReleases(releases, lastSeenVersion()).length > 0;
     void pushEnabled().then((enabled) => (notificationsEnabled = enabled));
     voicesSupported = naturalSupported();
+    usageStats = telemetryEnabled();
     refreshTelegram();
   });
 </script>
@@ -385,6 +395,7 @@
       <a class="settings-nav" href="/profile#profile-friends-heading"><IconGroup aria-hidden="true" /><span>{m.invite_title({}, { locale: settings.interfaceLocale })}</span><IconChevronRight aria-hidden="true" class="rtl:rotate-180" /></a>
       <button type="button" class="settings-nav" onclick={shareApp}><IconShare aria-hidden="true" /><span>{labels.shareApp}</span><IconChevronRight aria-hidden="true" class="rtl:rotate-180" /></button>
       {#if telegramHref}<a class="settings-nav" href={telegramHref} target="_blank" rel="noreferrer"><IconTelegram aria-hidden="true" /><span>{labels.telegramShare}</span><IconChevronRight aria-hidden="true" class="rtl:rotate-180" /></a>{/if}
+      <SettingRow label={labels.usageStats} hint={labels.usageStatsHint} labelFor="setting-usage-stats">{#snippet icon()}<IconStats />{/snippet}<input id="setting-usage-stats" type="checkbox" class="toggle toggle-sm toggle-primary" checked={usageStats} onchange={(event) => toggleUsageStats((event.currentTarget as HTMLInputElement).checked)} /></SettingRow>
       <h3 class="settings-sub">{sectionTitles.about}</h3>
       <button type="button" class="settings-nav" onclick={openChangelog}>
         <IconUpdate aria-hidden="true" />

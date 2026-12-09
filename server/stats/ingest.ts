@@ -12,6 +12,9 @@ const validDay = (value: unknown): value is string => {
   const now = Date.now();
   return time >= now - 46 * DAY_MS && time <= now + DAY_MS;
 };
+// Usage rows are deleted after 13 months (the privacy page promises it); pruned at most once a day.
+const RETENTION_DAYS = 400;
+let lastPruneAt = 0;
 const validMode = (value: unknown): value is string => typeof value === 'string' && /^[a-z_]{2,32}$/.test(value);
 const num = (value: unknown, max: number) => typeof value === 'number' && Number.isFinite(value) ? Math.max(0, Math.min(max, Math.round(value))) : 0;
 
@@ -59,6 +62,11 @@ export default async function statsIngest(req: ApiRequest, res: ApiResponse) {
            updated_at = now()`,
         [body.deviceId, e.day, e.mode, e.seconds, e.rounds, e.correct, e.wrong]
       );
+    }
+    if (Date.now() - lastPruneAt > DAY_MS) {
+      lastPruneAt = Date.now();
+      const cutoff = new Date(Date.now() - RETENTION_DAYS * DAY_MS).toISOString().slice(0, 10);
+      await db.execute('DELETE FROM wordcircle_telemetry_daily WHERE day < ?', [cutoff]);
     }
     return respond(res, 200, { ok: true, stored: events.length });
   } catch (error) {

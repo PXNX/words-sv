@@ -6,7 +6,23 @@
 import { deviceId } from '#lib/streak/clientStreak.js';
 
 const KEY = 'wordcircle-telemetry-v1';
+const OFF_KEY = 'wordcircle-telemetry-off';
 const FLUSH_MS = 60_000;
+
+/** Usage statistics are on unless the learner objected in the settings (Art. 21 GDPR). */
+export function telemetryEnabled(): boolean {
+  if (typeof localStorage === 'undefined') return false;
+  try { return localStorage.getItem(OFF_KEY) !== '1'; } catch { return true; }
+}
+
+/** Turning statistics off also drops what was collected locally and not sent yet. */
+export function setTelemetryEnabled(enabled: boolean) {
+  if (typeof localStorage === 'undefined') return;
+  try {
+    if (enabled) localStorage.removeItem(OFF_KEY);
+    else { localStorage.setItem(OFF_KEY, '1'); localStorage.removeItem(KEY); }
+  } catch { /* storage blocked */ }
+}
 
 // `changedAt` marks buckets that grew since the last successful flush. Buckets are sent as absolute
 // day totals and the server keeps the larger value, so a retry or a lost response never counts twice.
@@ -38,7 +54,7 @@ function write(store: Store) {
 }
 
 function upsert(mode: string, patch: Partial<Pick<Bucket, 'seconds' | 'rounds' | 'correct' | 'wrong'>>) {
-  if (typeof localStorage === 'undefined') return;
+  if (!telemetryEnabled()) return;
   const store = read();
   const day = dayKey();
   let b = store.buckets.find((x) => x.day === day && x.mode === mode);
@@ -69,7 +85,7 @@ export function readLocalTelemetry(): Bucket[] {
 
 let flushing = false;
 async function maybeFlush(force = false) {
-  if (flushing) return;
+  if (flushing || !telemetryEnabled()) return;
   const store = read();
   if (!force && Date.now() - store.lastFlushAt < FLUSH_MS) return;
   const sentAt = Date.now();

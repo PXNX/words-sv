@@ -39,9 +39,12 @@ describe('telemetry ingest', () => {
   it('writes the events, clamped and rounded', async () => {
     const answer = await call({ method: 'POST', body: { deviceId, events: [event(), event({ mode: 'pairs', seconds: -5, rounds: 1e9, correct: 1.6 })] } });
     expect(answer).toEqual({ status: 200, body: { ok: true, stored: 2 } });
-    expect(execute).toHaveBeenCalledTimes(2);
-    expect(execute.mock.calls[0]![1]).toEqual([deviceId, '2026-12-07', 'vocab', 61, 2, 1, 1]);
-    expect(execute.mock.calls[1]![1]).toEqual([deviceId, '2026-12-07', 'pairs', 0, 100000, 2, 1]);
+    const inserts = execute.mock.calls.filter(([sql]) => sql.includes('INSERT'));
+    expect(inserts).toHaveLength(2);
+    expect(inserts[0]![1]).toEqual([deviceId, '2026-12-07', 'vocab', 61, 2, 1, 1]);
+    expect(inserts[1]![1]).toEqual([deviceId, '2026-12-07', 'pairs', 0, 100000, 2, 1]);
+    // Rows older than the 13-month retention are pruned, at most once a day.
+    expect(execute.mock.calls.filter(([sql]) => sql.startsWith('DELETE'))).toHaveLength(1);
   });
 
   it('keeps the mock server database-free', async () => {

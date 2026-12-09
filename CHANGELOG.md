@@ -30,6 +30,9 @@ translated.
 - The profile page is just your name and your look now: the round previews, the hint, the duplicate name with its share button and the level badges are gone
 - The public profile page and the separate shop page are gone; a profile you shared earlier is unpublished on your next visit
 
+#### privacy
+- The privacy policy describes the anonymous usage statistics, and a switch under "Share and more" turns them off; stored usage rows are deleted after 13 months
+
 #### admin
 - The usage dashboard moved to `/admin` and opens only for devices linked to a Telegram account with the admin role; the shared key is gone
 

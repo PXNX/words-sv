@@ -1489,5 +1489,7 @@
   "mock_length_full": "Full",
   "mock_length_quick": "Quick",
   "models_all_languages": "all languages",
-  "store_web_hint": "Purchases use Telegram Stars. Sign in with Telegram — your character and purchases stay with your account."
+  "store_web_hint": "Purchases use Telegram Stars. Sign in with Telegram — your character and purchases stay with your account.",
+  "settings_usage_stats": "Share usage statistics",
+  "settings_usage_stats_hint": "Anonymous minutes and answer counts per mode, so we see which modes help. No words or texts."
 }
