@@ -79,6 +79,8 @@
   // On a desktop: a number picks a choice (in the shown order), Enter continues after the answer.
   function handleKeydown(event: KeyboardEvent) {
     if (event.metaKey || event.ctrlKey || event.altKey || isTypingTarget(event.target)) return;
+    // A focused button or link handles its own Enter (e.g. "Back").
+    if (event.key === 'Enter' && event.target instanceof Element && event.target.closest('button, a')) return;
     if (selected && phase === 'done') {
       if (event.key === 'Enter') { event.preventDefault(); openTopic(selected); }
       return;
@@ -178,7 +180,9 @@
       </div>
       <div class="progress-track" aria-hidden="true"><div class="progress-fill" style="width: {(practiceIndex / selected.practice.length) * 100}%"></div></div>
 
-      <p class="practice-prompt">{text(current.prompt)}</p>
+      <!-- The sentence to complete is always in the language being learned; the other side is only a gloss. -->
+      <p class="practice-prompt" lang={selected.lang}>{current.prompt[selected.lang]}</p>
+      {#if locale !== selected.lang}<p class="practice-gloss">{current.prompt[selected.lang === 'de' ? 'en' : 'de']}</p>{/if}
 
       <div class="choices" role="group" aria-label={m.grammar_topics_choose({}, { locale })}>
         {#each choicesFor(current) as choice (choice)}
@@ -244,11 +248,12 @@
   .example-row { display: flex; justify-content: space-between; gap: .75rem; align-items: start; padding: .65rem .75rem; border-radius: 10px; background: color-mix(in oklch, var(--sun, #e6a527) 8%, #fffdf7); border: 1px solid rgba(23,42,69,.1); }
   .example-de { margin: 0; font-weight: 800; color: var(--ink, #172a45); }
   .example-en { margin: 0; font-size: .84rem; }
-  .example-note { font-size: .72rem; font-weight: 800; color: var(--clay, #8e4322); white-space: nowrap; }
+  .example-note { font-size: .72rem; font-weight: 800; color: var(--clay, #8e4322); min-width: 0; overflow-wrap: anywhere; text-align: end; }
   .practice-head { display: flex; justify-content: space-between; gap: .5rem; align-items: baseline; }
   .practice-progress { font-weight: 800; font-size: .82rem; }
   .progress-track { height: .45rem; border-radius: 999px; background: rgba(23,42,69,.1); overflow: hidden; }
   .progress-fill { height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--sun, #e6a527), var(--color-success, #3f8a5a)); transition: width .25s ease; }
+  .practice-gloss { margin: -.5rem 0 0; font-size: .84rem; font-weight: 700; color: var(--text-soft); }
   .practice-prompt { margin: 0; font-size: clamp(1.1rem, 3vw, 1.45rem); font-weight: 800; color: var(--ink, #172a45); }
   .choices { display: grid; gap: .5rem; }
   .topics-keys { margin:-.15rem 0 0;text-align:center;color:var(--text-soft);font-size:.75rem;font-weight:800;letter-spacing:.04em; }
