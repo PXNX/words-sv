@@ -235,3 +235,22 @@ CREATE INDEX IF NOT EXISTS wordcircle_telemetry_daily_day_idx ON wordcircle_tele
 -- Account role for admin dashboard access.
 ALTER TABLE wordcircle_telegram_links ADD COLUMN IF NOT EXISTS is_admin BOOLEAN NOT NULL DEFAULT false;
 ALTER TABLE wordcircle_telegram_links ADD COLUMN IF NOT EXISTS email VARCHAR(320) NULL;
+
+-- Player cards (what tablemates and friends see) and friends.
+CREATE TABLE IF NOT EXISTS wordcircle_player_cards (
+  telegram_user_id BIGINT NOT NULL PRIMARY KEY,
+  code VARCHAR(16) NOT NULL UNIQUE,
+  name VARCHAR(64) NOT NULL DEFAULT '',
+  avatar TEXT NOT NULL DEFAULT '{}',
+  achievements TEXT NOT NULL DEFAULT '[]',
+  levels TEXT NOT NULL DEFAULT '[]',
+  streak INTEGER NOT NULL DEFAULT 0,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE TABLE IF NOT EXISTS wordcircle_friends (
+  user_id BIGINT NOT NULL,
+  friend_id BIGINT NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  PRIMARY KEY (user_id, friend_id)
+);
+CREATE INDEX IF NOT EXISTS wordcircle_friends_friend_idx ON wordcircle_friends (friend_id);

@@ -3,6 +3,7 @@
 // remembered for the tab, since the app's navigation drops the query.
 import * as v from 'valibot';
 import { callApi } from '#lib/api/client.js';
+import { publishMyCard } from '#lib/profile/players.js';
 import { sessionFromUrl, type GroupGame, type GroupGameSession } from './groupGameRules.js';
 
 const KEY = 'wordcircle-group-game-v1';
@@ -10,7 +11,7 @@ const KEY = 'wordcircle-group-game-v1';
 export const LeaderboardSchema = v.object({
   ok: v.literal(true),
   newBest: v.boolean(),
-  leaderboard: v.array(v.object({ position: v.number(), name: v.string(), score: v.number(), me: v.boolean() }))
+  leaderboard: v.array(v.object({ position: v.number(), name: v.string(), score: v.number(), me: v.boolean(), player: v.optional(v.number(), 0) }))
 });
 export type GroupScoreResult = v.InferOutput<typeof LeaderboardSchema> & { score: number };
 
@@ -45,6 +46,7 @@ export async function reportGroupScore(game: GroupGame, score: number): Promise<
   try {
     const result = await callApi('/api/games/score', LeaderboardSchema, { body: { session: session.session, game, score } });
     groupGame.last = { ...result, score };
+    void publishMyCard({ session: session.session });
   } catch {
     /* the round still counts for the learner; only the group board missed it */
   }

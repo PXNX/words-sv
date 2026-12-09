@@ -1509,5 +1509,17 @@
   "settings_section_support": "About and support",
   "settings_section_options": "More options",
   "settings_voices_link": "Voices and AI models",
-  "settings_voices_hint": "Pick the story voices, download them for offline use and free up space."
+  "settings_voices_hint": "Pick the story voices, download them for offline use and free up space.",
+  "player_card_title": "Player",
+  "player_streak": "{count}-day streak",
+  "player_achievements_none": "No achievements yet",
+  "player_add_friend": "Add friend",
+  "player_remove_friend": "Remove friend",
+  "player_is_friend": "Your friend",
+  "player_mutual": "You added each other",
+  "player_unavailable": "This card can't be opened right now.",
+  "player_open": "Open {name}'s card",
+  "friends_title": "Friends",
+  "friends_empty": "Tap a face in Scribble or on a group game's scoreboard to add someone you play with.",
+  "friends_sign_in": "Sign in with Telegram to keep a list of friends."
 }

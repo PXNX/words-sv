@@ -1,7 +1,7 @@
 import * as v from 'valibot';
 import { getDatabase } from '../_lib/database.js';
 import { isMethod, readJson, respond } from '../_lib/http.js';
-import { ensureGameTables, SessionIdSchema, SESSION_TTL_MS, telegramApi } from '../_lib/games.js';
+import { ensureGameTables, playerId, SessionIdSchema, SESSION_TTL_MS, telegramApi } from '../_lib/games.js';
 import { activePlayers, bareWord, claimTurn, cleanAvatar, cleanLines, currentRound, guess, joinPlayer, leavePlayer, MATCH_ROUNDS, MIN_PLAYERS, recentChampion, recentGuesses, revealPattern, ROUND_SECONDS, ROUND_TIMES, roundSeconds, saveLines, settleTable, startRound, tableKey, TURN_SECONDS, validRoundSeconds, winsOf, type Table, type Telegram } from '../_lib/scribbleGame.js';
 import type { Database, Row } from '../_lib/database.js';
 import type { ApiRequest, ApiResponse } from '../_lib/http.js';
@@ -21,9 +21,6 @@ const Request = v.variant('action', [
 ]);
 
 type Player = { userId: number; name: string; chatId: number; table: Table };
-
-/** A player's id on the page: stable, ties bubbles to faces, and is not their Telegram id. */
-const playerId = (userId: unknown) => Number((BigInt(Math.trunc(Number(userId) || 0)) * 2654435761n) % 4294967296n);
 
 async function player(db: Database, session: string): Promise<Player | 'unknown' | 'expired' | 'no_chat'> {
 	const [[row]] = await db.execute('SELECT telegram_user_id, first_name, game, chat_id, message_id, inline_message_id, created_at FROM wordcircle_game_sessions WHERE id = ? LIMIT 1', [session]);

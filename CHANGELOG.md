@@ -72,6 +72,10 @@ translated.
 - The muted hints are a shade darker in light mode, so they read better on the paper
 
 ### New
+#### friends
+- Tap a face at a Scribble table or a name on a group game's scoreboard to see that player's card: character, streak, level and finished achievements
+- Add the people you play with as friends; they appear on your profile, where you can open their card or remove them
+
 #### invite
 - Invite links open a page that shows who invites you, with their character and name, and the welcome gift: friends who join get 3 days of Pro
 

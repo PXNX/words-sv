@@ -11,6 +11,7 @@
   import { defaultAvatar } from '#lib/profile/avatar.js';
   import { checkAchievementRewards, cosmetics } from '#lib/profile/cosmetics.svelte.js';
   import { buildAchievements, readEarnedAchievements, unlockedCount, type AchievementId } from '#lib/progress/achievements.js';
+  import { achievementLabel } from '#lib/progress/achievementLabels.js';
   import { readActivity, type ActivityEvent } from '#lib/progress/activity.js';
   import { readScribbleWins } from '#lib/scribble/scribbleWins.js';
   import { readVocabularyProgressByLanguage } from '#lib/vocab/spacedRepetition.js';
@@ -37,29 +38,7 @@
     achievementsUnlocked: (done: number, total: number) => m.achievements_unlocked({ done: num(done), total: num(total) }, locale),
     achievementsNone: m.achievements_none({}, locale)
   });
-  // Achievement names live here, so the pure model only deals with ids and numbers.
-  const achievementLabels = $derived<Record<AchievementId, string>>({
-    first_step: m.achievement_first_step({}, locale),
-    vocab_100: m.achievement_vocab_100({}, locale),
-    story_5: m.achievement_story_5({}, locale),
-    reading_5: m.achievement_reading_5({}, locale),
-    grammar_50: m.achievement_grammar_50({}, locale),
-    perfect_10: m.achievement_perfect_10({}, locale),
-    streak_3: m.achievement_streak_3({}, locale),
-    streak_7: m.achievement_streak_7({}, locale),
-    mastered_50: m.achievement_mastered_50({}, locale),
-    all_rounder: m.achievement_all_rounder({}, locale),
-    streak_14: m.achievement_streak_14({}, locale),
-    vocab_500: m.achievement_vocab_500({}, locale),
-    perfect_30: m.achievement_perfect_30({}, locale),
-    reading_15: m.achievement_reading_15({}, locale),
-    story_15: m.achievement_story_15({}, locale),
-    grammar_200: m.achievement_grammar_200({}, locale),
-    mastered_200: m.achievement_mastered_200({}, locale),
-    streak_30: m.achievement_streak_30({}, locale),
-    scribble_champion: m.achievement_scribble_champion({}, locale),
-    scribble_legend: m.achievement_scribble_legend({}, locale)
-  });
+  const achievementLabels = $derived(Object.fromEntries(achievements.map((achievement) => [achievement.id, achievementLabel(achievement.id, locale) ?? achievement.id])) as Record<AchievementId, string>);
   // Each badge shows the learner's own character wearing the piece it brings.
   function rewardLook(id: AchievementId) {
     const item = cosmetics[`achievement_${id}`];

@@ -19,6 +19,7 @@ import gamesScore from './games/score.js';
 import gamesScribble from './games/scribble.js';
 import progressSync from './progress/sync.js';
 import profilePublic from './profile/public.js';
+import profilePlayers from './profile/players.js';
 import push from './push/index.js';
 import store from './store/index.js';
 import streakProgress from './streak/progress.js';
@@ -42,6 +43,7 @@ export const ROUTES: Record<string, Handler> = {
 	'games/scribble': gamesScribble,
 	'progress/sync': progressSync,
 	'profile/public': profilePublic,
+	'profile/players': profilePlayers,
 	push,
 	store,
 	'streak/progress': streakProgress,

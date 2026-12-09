@@ -26,6 +26,8 @@
   import { spokenWord, type Language } from '#lib/data/vocabulary.js';
   import { parseAvatar, seededAvatar } from '#lib/profile/avatar.js';
   import StoryCharacter from '#lib/story/StoryCharacter.svelte';
+  import TablemateCard from '#lib/profile/TablemateCard.svelte';
+  import { publishMyCard } from '#lib/profile/players.js';
   import DrawPad from './DrawPad.svelte';
   import LiveCanvas from './LiveCanvas.svelte';
   import { pickWords, type LiveLine } from './scribble';
@@ -205,11 +207,16 @@
     inflight = pollOnce().finally(() => (inflight = null));
     return inflight;
   }
+  let cardSent = false;
+  // Tapping someone else's face opens their card, with "Add friend".
+  let cardOf = $state<number | null>(null);
   async function pollOnce() {
     if (!session || leaving) return;
     try {
       const next = await callApi('/api/games/scribble', StateSchema, { body: { action: 'state', session, since: version, locale: settings.interfaceLocale, ...avatarUpdate() } });
       failed = '';
+      // The learner's card, so the others at the table can open it (once per page).
+      if (!cardSent) { cardSent = true; void publishMyCard({ session }); }
       if (next.round?.id !== roundId) {
         roundId = next.round?.id ?? 0;
         version = -1;
@@ -396,10 +403,17 @@
             {#if bubble}
               {#key bubble.key}<span class="live-bubble {bubble.result}" aria-live="polite">{bubbleText(bubble)}</span>{/key}
             {/if}
-            <span class="live-face">
+            <svelte:element
+              this={player.me || !player.id ? 'span' : 'button'}
+              class="live-face"
+              role={player.me || !player.id ? undefined : 'button'}
+              type={player.me || !player.id ? undefined : 'button'}
+              aria-label={player.me || !player.id ? undefined : m.player_open({ name: player.name || '–' }, locale)}
+              onclick={player.me || !player.id ? undefined : () => (cardOf = player.id)}
+            >
               <StoryCharacter id="kumar" avatar={faceOf(player)} still label={player.name} />
               {#if player.drawing}<span class="live-face-badge" aria-hidden="true"><IconBrush /></span>{:else if index === 0 && player.points > 0}<span class="live-face-badge gold" aria-hidden="true"><IconMedal /></span>{/if}
-            </span>
+            </svelte:element>
             <span class="live-name">{player.name || '–'}</span>
             <b class="live-points">{num(player.points)}</b>
           </li>
@@ -486,6 +500,7 @@
 
   {/if}
 </div>
+{#if session}<TablemateCard {session} bind:player={cardOf} />{/if}
 
 <style>
   .group-scribble { display:grid;gap:.85rem; }
@@ -558,7 +573,10 @@
   .live-players { display:flex;gap:.55rem;margin:0;padding:2.4rem .1rem .2rem;list-style:none;overflow-x:auto;scrollbar-width:none; }
   .live-players::-webkit-scrollbar { display:none; }
   .live-players li { position:relative;display:grid;justify-items:center;gap:.1rem;flex:0 0 4.2rem;min-width:0;font-variant-numeric:tabular-nums; }
-  .live-face { position:relative;display:block;width:3.2rem;height:3.2rem;border:2px solid currentColor;border-radius:50%;background:#f7e2b0;overflow:hidden; }
+  .live-face { position:relative;display:block;width:3.2rem;height:3.2rem;padding:0;border:2px solid currentColor;border-radius:50%;background:#f7e2b0;color:inherit;font:inherit;overflow:hidden; }
+  button.live-face { cursor:pointer;transition:transform .2s cubic-bezier(.34,1.56,.64,1); }
+  button.live-face:hover { transform:translateY(-2px) rotate(-3deg); }
+  button.live-face:active { transform:scale(.94); }
   .live-face :global(.story-character) { position:absolute;left:-30%;top:-4%;width:160%;height:auto; }
   .live-players li.me .live-face { border-color:#2a6fa8;box-shadow:0 0 0 3px color-mix(in srgb, #2a6fa8 35%, transparent); }
   .live-players li.drawing .live-face { border-color:#e6a527;box-shadow:0 0 0 3px color-mix(in srgb, #e6a527 45%, transparent); }

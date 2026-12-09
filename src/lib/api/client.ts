@@ -2,7 +2,7 @@
 // status and validates the reply against its schema.
 import * as v from 'valibot';
 
-export type ApiPath = '/api/telegram/device' | '/api/telegram/invite' | `/api/telegram/invite?code=${string}` | '/api/push' | '/api/streak/progress' | '/api/progress/sync' | '/api/games/score' | '/api/store' | '/api/donate' | '/api/games/scribble' | '/api/profile/public';
+export type ApiPath = '/api/telegram/device' | '/api/telegram/invite' | `/api/telegram/invite?code=${string}` | '/api/push' | '/api/streak/progress' | '/api/progress/sync' | '/api/games/score' | '/api/store' | '/api/donate' | '/api/games/scribble' | '/api/profile/public' | '/api/profile/players';
 
 /** Why a call failed: the server's own `error` code where it sent one, else a generic reason. */
 export class ApiError extends Error {

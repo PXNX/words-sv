@@ -78,9 +78,12 @@ export async function telegramApi<T>(method: string, params: Record<string, unkn
 }
 
 export type HighScore = { position: number; score: number; user: { id: number; first_name?: string } };
-export type LeaderboardRow = { position: number; name: string; score: number; me: boolean };
+export type LeaderboardRow = { position: number; name: string; score: number; me: boolean; player: number };
 
 /** Telegram's high scores around the player, as the page shows them. */
+/** A player's id on the game pages: stable, ties bubbles to faces, and is not their Telegram id. */
+export const playerId = (userId: unknown) => Number((BigInt(Math.trunc(Number(userId) || 0)) * 2654435761n) % 4294967296n);
+
 export function leaderboardRows(scores: readonly HighScore[], userId: number): LeaderboardRow[] {
-	return scores.map((entry) => ({ position: entry.position, name: entry.user.first_name ?? '', score: entry.score, me: entry.user.id === userId }));
+	return scores.map((entry) => ({ position: entry.position, name: entry.user.first_name ?? '', score: entry.score, me: entry.user.id === userId, player: playerId(entry.user.id) }));
 }

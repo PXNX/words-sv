@@ -13,6 +13,7 @@
   import ProgressAchievements from '#lib/progress/ProgressAchievements.svelte';
   import { defaultAvatar } from './avatar.js';
   import GiftCard from '#lib/store/GiftCard.svelte';
+  import FriendsList from './FriendsList.svelte';
   import { publishInviteCard, telegramDevice, type TelegramStatus } from '#lib/settings/telegramClient.js';
   import { checkInviteRewards } from './cosmetics.svelte.js';
   import { INVITE_REWARD_TARGET } from './cosmetics.js';
@@ -121,6 +122,8 @@
     <a class="profile-progress" href="/invite">{m.invite_how_title({}, locale)}<IconChevronRight aria-hidden="true" class="rtl:rotate-180" /></a>
     <div class="profile-gift"><GiftCard /></div>
   </section>
+
+  <FriendsList linked={telegram ? telegram.linked : null} />
 
   <div class="profile-achievements"><ProgressAchievements /></div>
 

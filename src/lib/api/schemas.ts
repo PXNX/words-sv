@@ -78,3 +78,19 @@ export const PublicProfilePublishSchema = v.object({
   linked: v.optional(v.boolean()),
   code: v.optional(v.nullable(v.string()))
 });
+
+/** What another player shows: name, look, streak, levels and finished achievements. */
+export const PlayerCardSchema = v.object({
+  name: v.string(),
+  avatar: v.record(v.string(), v.string()),
+  achievements: v.array(v.string()),
+  levels: v.array(v.object({ code: v.string(), level: v.nullable(v.string()) })),
+  streak: count
+});
+export const PlayerViewSchema = v.object({ ok: v.literal(true), card: PlayerCardSchema, friend: v.boolean() });
+export const FriendToggleSchema = v.object({ ok: v.literal(true), friend: v.boolean() });
+export const FriendsSchema = v.object({
+  ok: v.literal(true),
+  linked: v.optional(v.boolean(), true),
+  friends: v.optional(v.array(v.object({ ...PlayerCardSchema.entries, code: v.string(), mutual: v.boolean() })), [])
+});

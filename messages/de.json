@@ -1509,5 +1509,17 @@
   "settings_section_support": "Über WordCircle und Unterstützung",
   "settings_section_options": "Weitere Optionen",
   "settings_voices_link": "Stimmen und KI-Modelle",
-  "settings_voices_hint": "Stimmen für Geschichten wählen, für offline herunterladen und Speicher freigeben."
+  "settings_voices_hint": "Stimmen für Geschichten wählen, für offline herunterladen und Speicher freigeben.",
+  "player_card_title": "Mitspieler",
+  "player_streak": "{count} Tage Serie",
+  "player_achievements_none": "Noch keine Erfolge",
+  "player_add_friend": "Als Freund hinzufügen",
+  "player_remove_friend": "Freund entfernen",
+  "player_is_friend": "Dein Freund",
+  "player_mutual": "Ihr habt euch gegenseitig hinzugefügt",
+  "player_unavailable": "Diese Karte lässt sich gerade nicht öffnen.",
+  "player_open": "Karte von {name} öffnen",
+  "friends_title": "Freunde",
+  "friends_empty": "Tippe in Scribble oder auf der Bestenliste eines Gruppenspiels auf ein Gesicht, um Mitspieler hinzuzufügen.",
+  "friends_sign_in": "Melde dich mit Telegram an, um eine Freundesliste zu führen."
 }

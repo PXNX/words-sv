@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { gameUrl, leaderboardRows, MAX_SCORES, validScore } from '../server/_lib/games.js';
+import { gameUrl, leaderboardRows, MAX_SCORES, playerId, validScore } from '../server/_lib/games.js';
 import { createGameSessionEndpoint } from '../server/telegram/game.js';
 import { createGameScoreEndpoint } from '../server/games/score.js';
 import { responseCapture } from './support/api';
@@ -34,8 +34,8 @@ describe('group game scoring rules', () => {
   it('builds the page link and the leaderboard rows', () => {
     expect(gameUrl('https://words-sv.vercel.app/', 'wordle', 'abc')).toBe('https://words-sv.vercel.app/wordle?game=wordle&game_session=abc');
     expect(leaderboardRows([{ position: 1, score: 600, user: { id: 7, first_name: 'Anna' } }, { position: 2, score: 300, user: { id: 9 } }], 9)).toEqual([
-      { position: 1, name: 'Anna', score: 600, me: false },
-      { position: 2, name: '', score: 300, me: true }
+      { position: 1, name: 'Anna', score: 600, me: false, player: playerId(7) },
+      { position: 2, name: '', score: 300, me: true, player: playerId(9) }
     ]);
   });
 });
