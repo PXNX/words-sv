@@ -1,11 +1,12 @@
 /*
  * Keeps this device's progress and the linked Telegram account's in step (server/progress/sync.ts).
  * At startup it pulls the account's snapshot and merges it in (progressMerge.ts); when that brings
- * anything new, the page reloads once so every mode reads the merged progress. Afterwards it pushes
+ * anything new, the page reloads once (quietReload.ts) so every mode reads the merged progress. Afterwards it pushes
  * whenever the progress changed: every minute while open and when the app goes to the background.
  * The first push after linking is what carries the progress made offline over to the account.
  * Unlinked devices only ask once per start whether they are linked, and nothing else is sent.
  */
+import { quietReload } from '#lib/app/quietReload.js';
 import { deviceId } from '#lib/streak/clientStreak.js';
 import * as v from 'valibot';
 import { ApiError, callApi } from '#lib/api/client.js';
@@ -100,8 +101,8 @@ function reloadOnce() {
   // At most once a minute, so a sync that keeps changing something can never loop the page.
   const last = Number(sessionStorage.getItem(RELOAD_KEY)) || 0;
   if (Date.now() - last < 60_000) return;
-  sessionStorage.setItem(RELOAD_KEY, String(Date.now()));
-  location.reload();
+  // Not under the learner's finger: right at the start, or else once the app is in the background.
+  quietReload(async () => sessionStorage.setItem(RELOAD_KEY, String(Date.now())));
 }
 
 /**

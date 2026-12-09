@@ -179,6 +179,8 @@ onMount(() => {
     // Linked to Telegram: merge with the account's progress, then keep saving it there.
     startCloudSync();
     hydrated = true;
+    // app.html's boot screen; CSS hides it once the app renders, this covers browsers without :has().
+    document.getElementById('boot')?.remove();
     // Fetch the learner's vocabulary in the background so game modes that need it don't
     // block on the first render. Other languages stay out of the bundle entirely.
     void warmLanguage(settings.lang).then(refreshHintableBaseWords);

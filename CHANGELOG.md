@@ -60,6 +60,9 @@ translated.
 - The usage dashboard moved to `/admin` and opens only for devices linked to a Telegram account with the admin role; the shared key is gone
 
 ### Fixed
+#### app
+- Opening or reloading the app shows the loading circle on the right background at once instead of a blank page
+- After an update or newer progress from another device, the page no longer reloads while you are using it; the reload waits until the app is in the background
 #### repeat
 - Home, Repeat, the exam coach, the memory map and the due session now count the same due words
 - Words marked while reading open the word quiz; grammar items show in their spelling, and the count no longer appears twice

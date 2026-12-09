@@ -1,3 +1,5 @@
+import { quietReload } from '#lib/app/quietReload.js';
+
 const AUTO_UPDATE_GUARD_KEY = 'wordcircle-auto-update-at';
 const AUTO_UPDATE_GUARD_MS = 30_000;
 const INSTALL_TIMEOUT_MS = 15_000;
@@ -104,7 +106,10 @@ export async function autoUpdateOnStart() {
 	await registration.update().catch(() => undefined);
 	await waitForInstalled(registration);
 	if (!registration.waiting) return;
-	window.sessionStorage.setItem(AUTO_UPDATE_GUARD_KEY, String(Date.now()));
-	await activateWaiting(registration);
-	location.reload();
+	// A reload in the middle of a game would lose it: once the learner is busy, the new version
+	// takes over when the app goes to the background.
+	quietReload(async () => {
+		window.sessionStorage.setItem(AUTO_UPDATE_GUARD_KEY, String(Date.now()));
+		await activateWaiting(registration);
+	});
 }
