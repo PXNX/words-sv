@@ -6,7 +6,7 @@
 -->
 <script lang="ts">
   import { num } from '#lib/format/num.svelte.js';
-  import { onMount } from 'svelte';
+  import { onDestroy, onMount } from 'svelte';
   import { fly, scale } from 'svelte/transition';
   import { backOut } from 'svelte/easing';
   import { prefersReducedMotion } from 'svelte/motion';
@@ -37,6 +37,10 @@
   let examLevel = $state<Level>('a1');
   // The answer just given, shown for a moment (right in green, a wrong pick in red) before moving on.
   let reveal = $state<{ chosen: string | null } | null>(null);
+  // The reveal moves on by itself; an Enter that moves on first must cancel it, or the old timer
+  // would skip the next question's reveal.
+  let revealTimer: number | undefined;
+  onDestroy(() => window.clearTimeout(revealTimer));
   let phase = $state<Phase>('loading');
   let testable = $state<Level[]>([]);
   let levelIndex = $state(0);
@@ -112,10 +116,10 @@
     haptic(correct ? 'success' : 'tap');
     mood = correct ? 'happy' : chosen === null ? 'curious' : 'sad';
     reveal = { chosen };
-    window.setTimeout(advance, prefersReducedMotion.current ? 450 : 750);
+    revealTimer = window.setTimeout(advance, prefersReducedMotion.current ? 450 : 750);
   }
   function advance() {
-    // The reveal's own timeout may still follow an Enter that moved on first.
+    window.clearTimeout(revealTimer);
     if (!reveal) return;
     reveal = null;
     if (itemIndex < examItems.length - 1) {
