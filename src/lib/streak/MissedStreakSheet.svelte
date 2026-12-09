@@ -9,7 +9,9 @@
   import BottomSheet from '#lib/app/BottomSheet.svelte';
   import ProCard from '#lib/store/ProCard.svelte';
   import FreezeCard from '#lib/store/FreezeCard.svelte';
-  import { proActive } from '#lib/store/storeClient.svelte.js';
+  import StoreSignIn from '#lib/store/StoreSignIn.svelte';
+  import { proActive, storeState } from '#lib/store/storeClient.svelte.js';
+  import { cloudSync } from '#lib/sync/cloudSync.svelte.js';
   import { REPAIR_WORDS, type StreakRepair } from './clientStreak.js';
 
   let { repair }: { repair: StreakRepair | null } = $props();
@@ -17,6 +19,8 @@
   const SEEN_KEY = 'streak-missed-sheet';
   const locale = $derived({ locale: settings.interfaceLocale });
   let open = $state(false);
+  // One sign-in prompt below both offers instead of one in each card.
+  const linked = $derived(cloudSync.linked === true || storeState.linked === true);
 
   function seen(dateKey: string): boolean {
     try { return localStorage.getItem(SEEN_KEY) === dateKey; } catch { return true; }
@@ -33,9 +37,10 @@
     <p class="missed-text">{m.streak_repair_hint({ count: repair.streakCount, need: REPAIR_WORDS }, locale)}</p>
     <a class="btn-play btn-play-ink missed-repair" href="/vocab?repair=1" onclick={() => (open = false)}>{m.streak_repair_cta({}, locale)}</a>
     <div class="missed-offers">
-      <FreezeCard />
-      <ProCard />
+      <FreezeCard showSignIn={false} />
+      <ProCard showSignIn={false} />
     </div>
+    {#if !linked}<StoreSignIn />{/if}
   </BottomSheet>
 {/if}
 
