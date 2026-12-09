@@ -116,7 +116,7 @@
       {#if step === 'hello'}
         <label class="welcome-locale">
           <span class="sr-only">{m.interface_language({}, locale)}</span>
-          <SelectMenu class="w-[9.6rem]" value={settings.interfaceLocale} options={interfaceOptions} label={m.interface_language({}, locale)} onchange={(value) => { if (interfaceLocales.some((entry) => entry.code === value)) settings.setInterfaceLocale(value as typeof settings.interfaceLocale); }} />
+          <SelectMenu class="w-[9.6rem]" value={settings.interfaceLocale} options={interfaceOptions} label={m.interface_language({}, locale)} onchange={(value) => { if (interfaceLocales.some((entry) => entry.code === value)) void settings.setInterfaceLocale(value as typeof settings.interfaceLocale); }} />
         </label>
         <span class="welcome-rings" aria-hidden="true"><i></i><b></b></span>
         <div class="welcome-parade">

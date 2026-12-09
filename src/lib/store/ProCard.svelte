@@ -14,8 +14,8 @@
   import { cloudSync } from '#lib/sync/cloudSync.svelte.js';
   import { buy, proActive, storeState } from './storeClient.svelte.js';
   import StoreSignIn from './StoreSignIn.svelte';
+  import StarsIcon from './StarsIcon.svelte';
   import IconPro from '~icons/material-symbols/workspace-premium-rounded';
-  import IconStar from '~icons/material-symbols/star-rounded';
 
   const locale = $derived({ locale: settings.interfaceLocale });
   const pro = PRODUCTS.find((product) => product.kind === 'pro')!;
@@ -42,7 +42,7 @@
   </div>
   {#if !active}
     {#if linked}
-      <button type="button" class="btn-play btn-play-ink btn-play-sm pro-buy" disabled={storeState.buying !== null || !network.online} onclick={purchase}><IconStar aria-hidden="true" />{m.store_buy({ stars: num(pro.stars) }, locale)}</button>
+      <button type="button" class="btn-play btn-play-ink btn-play-sm pro-buy" disabled={storeState.buying !== null || !network.online} onclick={purchase} aria-label={m.store_buy_label({ stars: num(pro.stars) }, locale)}><StarsIcon />{m.store_buy({ stars: num(pro.stars) }, locale)}</button>
     {:else if showSignIn}
       <div class="pro-signin"><StoreSignIn /></div>
     {/if}

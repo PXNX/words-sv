@@ -200,7 +200,7 @@
       {#each sets as entry (entry.id)}
         {@const mine = owns(entry)}
         {@const picked = trying?.id === entry.id || (mine && entry.unlocks.every((id) => { const item = SHOP_ITEMS.find((shopItem) => shopItem.id === id)!; return value[item.part] === item.choice; }))}
-        <button type="button" role="radio" class="avatar-tile avatar-set" class:picked class:locked={!mine} aria-checked={picked} aria-label={mine ? productName(entry) : `${productName(entry)}: ${m.store_buy({ stars: num(entry.stars) }, locale)}`} onclick={() => tryProduct(entry)}>
+        <button type="button" role="radio" class="avatar-tile avatar-set" class:picked class:locked={!mine} aria-checked={picked} aria-label={mine ? productName(entry) : `${productName(entry)}: ${m.store_buy_label({ stars: num(entry.stars) }, locale)}`} onclick={() => tryProduct(entry)}>
           <StoryCharacter id="kumar" avatar={withProduct(value, entry)} still />
           <span class="avatar-set-name">{productName(entry)}</span>
           {#if !mine}<img class="avatar-star" src="/telegram-star.svg" alt="" />{/if}
@@ -214,7 +214,7 @@
         {@const locked = isLocked(part, choice, cosmeticState.unlocked)}
         {@const sale = locked && forSale(part, choice)}
         {#if colourParts.includes(part)}
-          <button type="button" role="radio" class="avatar-swatch" class:picked class:locked class:sale aria-checked={picked} aria-label={locked ? `${partLabels[part]} ${index + 1}: ${sale ? m.store_buy({ stars: num(findProduct(rewardFor(part, choice)!)!.stars) }, locale) : lockedLabel}` : `${partLabels[part]} ${index + 1}`} style:--swatch={choice} onclick={() => choose(choice)}>{#if sale}<img class="avatar-star" src="/telegram-star.svg" alt="" />{:else if locked}<IconLock class="avatar-lock" aria-hidden="true" />{/if}</button>
+          <button type="button" role="radio" class="avatar-swatch" class:picked class:locked class:sale aria-checked={picked} aria-label={locked ? `${partLabels[part]} ${index + 1}: ${sale ? m.store_buy_label({ stars: num(findProduct(rewardFor(part, choice)!)!.stars) }, locale) : lockedLabel}` : `${partLabels[part]} ${index + 1}`} style:--swatch={choice} onclick={() => choose(choice)}>{#if sale}<img class="avatar-star" src="/telegram-star.svg" alt="" />{:else if locked}<IconLock class="avatar-lock" aria-hidden="true" />{/if}</button>
         {:else}
           <button type="button" role="radio" class="avatar-tile" class:picked class:locked class:zoom={!bodyParts.includes(part)} aria-checked={picked} aria-label={locked ? `${partLabels[part]} ${index + 1}: ${lockedLabel}` : `${partLabels[part]} ${index + 1}`} onclick={() => choose(choice)}>
             <StoryCharacter id="kumar" avatar={{ ...value, [part]: choice }} still />

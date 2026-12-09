@@ -2,14 +2,13 @@
   import { m } from '#lib/paraglide/messages.js';
   import { getTextDirection } from '#lib/paraglide/runtime.js';
   import { settings, interfaceLocales } from '#lib/state/settings.svelte.js';
-  import { playableLanguages, vocabularyLevels, isLanguage, type VocabularyLevel } from '#lib/data/vocabulary.js';
+  import { playableLanguages, vocabularyLevels, isLanguage, warmLanguage, type VocabularyLevel } from '#lib/data/vocabulary.js';
   import { disablePush, enablePush, pushEnabled, pushSupported } from './pushClient';
   import { openTelegramLink, telegramDevice, type TelegramStatus } from './telegramClient';
-  import { noteLinked } from '#lib/sync/cloudSync.svelte.js';
+  import { cloudSync, noteLinked } from '#lib/sync/cloudSync.svelte.js';
   import TelegramAccount from './TelegramAccount.svelte';
   import DonateButton from '#lib/store/DonateButton.svelte';
   import SettingsGroup from './ui/SettingsGroup.svelte';
-  import SettingsSection from './ui/SettingsSection.svelte';
   import SettingRow from './ui/SettingRow.svelte';
   import Segmented from './ui/Segmented.svelte';
   import SelectMenu from './SelectMenu.svelte';
@@ -23,19 +22,18 @@
   import { nativeDigitsFor, offersCalendarChoice, type FormatCalendar, type FormatDigits, type FormatSource } from '#lib/format/format.js';
   import { setTelemetryEnabled, telemetryEnabled } from '#lib/stats/telemetry.js';
   import StoryCharacter from '#lib/story/StoryCharacter.svelte';
+  import { ensureStoryPacks } from '#lib/story/storyPacks.svelte.js';
   import { defaultAvatar } from '#lib/profile/avatar.js';
   import IconSchool from '~icons/material-symbols/school-rounded';
   import IconBell from '~icons/material-symbols/notifications-rounded';
   import IconPalette from '~icons/material-symbols/palette-rounded';
   import IconPrivacy from '~icons/material-symbols/shield-person-rounded';
   import IconInfo from '~icons/material-symbols/info-rounded';
-  import IconTune from '~icons/material-symbols/tune-rounded';
   import IconVoices from '~icons/material-symbols/graphic-eq-rounded';
   import IconUpdate from '~icons/material-symbols/update-rounded';
   import IconChevronRight from '~icons/material-symbols/chevron-right-rounded';
   import IconDark from '~icons/material-symbols/dark-mode-rounded';
   import IconLight from '~icons/material-symbols/light-mode-rounded';
-  import IconGithub from '~icons/fa6-brands/github';
   import IconLanguage from '~icons/material-symbols/language-rounded';
   import IconShare from '~icons/material-symbols/share-rounded';
   import IconGroup from '~icons/material-symbols/group-add-rounded';
@@ -69,45 +67,74 @@
     settings.interfaceLocale === 'fa' ? 'https://t.me/yasamanabedin' : settings.interfaceLocale === 'de' || settings.interfaceLocale === 'en' ? 'https://t.me/deutschstunde1' : null
   );
 
-  function selectLanguage(value: string) {
-    if (isLanguage(value)) settings.setLang(value);
-  }
-  function selectInterfaceLocale(value: string) {
-    if (interfaceLocales.some((option) => option.code === value)) settings.setInterfaceLocale(value as typeof settings.interfaceLocale);
-  }
-  function selectVocabularyLevel(level: VocabularyLevel) {
-    settings.setVocabularyLevel(level);
-  }
-
-  let notificationsEnabled = $state(false);
-  let notificationMessage = $state('');
-  let notificationBusy = $state(false);
-  async function toggleNotifications(next: boolean) {
-    notificationBusy = true;
-    notificationMessage = '';
+  // Both language switches load a chunk before they can apply; the trigger shows a small spinner.
+  let languageBusy = $state(false);
+  let interfaceBusy = $state(false);
+  async function selectLanguage(value: string) {
+    if (!isLanguage(value) || value === settings.lang) return;
+    languageBusy = true;
+    settings.setLang(value);
     try {
-      if (next) {
-        if (!pushSupported()) throw new Error('unsupported');
-        await enablePush();
-        notificationsEnabled = true;
-        notificationMessage = m.notifications_enabled({}, locale);
-      } else {
-        await disablePush();
-        notificationsEnabled = false;
-      }
-    } catch (error) {
-      notificationsEnabled = !next;
-      notificationMessage = error instanceof Error && error.message === 'permission_denied' ? m.notifications_denied({}, locale) : m.notifications_unavailable({}, locale);
+      await warmLanguage(value);
+    } catch {
+      /* offline: the words load when a mode needs them */
     } finally {
-      notificationBusy = false;
+      languageBusy = false;
     }
   }
+  async function selectInterfaceLocale(value: string) {
+    if (!interfaceLocales.some((option) => option.code === value) || value === settings.interfaceLocale) return;
+    interfaceBusy = true;
+    try {
+      await settings.setInterfaceLocale(value as typeof settings.interfaceLocale);
+    } finally {
+      interfaceBusy = false;
+    }
+  }
+  // Switching level starts loading that level's stories and reading texts; the small spinner by the
+  // picker runs until they are there (the story pages reuse what was loaded here).
+  let levelBusy = $state(false);
+  let levelRequest = 0;
+  async function warmLevelPacks() {
+    const request = ++levelRequest;
+    levelBusy = true;
+    try {
+      await ensureStoryPacks(settings.lang, settings.vocabularyLevel, settings.includeLowerVocabulary);
+    } catch {
+      /* offline: the story pages load the level when they open */
+    } finally {
+      if (request === levelRequest) levelBusy = false;
+    }
+  }
+  function selectVocabularyLevel(level: VocabularyLevel) {
+    if (level === settings.vocabularyLevel) return;
+    settings.setVocabularyLevel(level);
+    void warmLevelPacks();
+  }
+  function toggleIncludeLower(next: boolean) {
+    settings.setIncludeLowerVocabulary(next);
+    void warmLevelPacks();
+  }
 
-  // Telegram reminders only work once the server answered (not under `vite dev`); the switch waits.
+  // One switch for streak reminders: sent in Telegram when this device is linked to a Telegram
+  // account, otherwise as a notification on this device.
+  let notificationsEnabled = $state(false);
+  let notificationMessage = $state('');
+  let remindersBusy = $state(false);
   let telegram = $state<TelegramStatus | null>(null);
-  let telegramBusy = $state(false);
   // Between opening the bot and pressing Start there; coming back to the app checks again.
   let telegramWaiting = $state(false);
+  const telegramLinked = $derived(telegram?.linked === true);
+  const remindersOn = $derived((telegram?.reminders ?? false) || notificationsEnabled);
+  const remindersHint = $derived(
+    notificationMessage ||
+      (telegramWaiting
+        ? m.telegram_reminders_waiting({}, locale)
+        : (telegram?.reminders ?? false) || (!notificationsEnabled && telegramLinked)
+          ? m.reminders_via_telegram({}, locale)
+          : m.reminders_via_push({}, locale))
+  );
+
   function refreshTelegram() {
     void telegramDevice('status').then((status) => {
       telegram = status;
@@ -115,21 +142,49 @@
       if (status.reminders) telegramWaiting = false;
     }).catch(() => undefined);
   }
-  async function toggleTelegram(toggle: HTMLInputElement) {
+  async function toggleReminders(toggle: HTMLInputElement) {
+    if (remindersBusy) return;
     const next = toggle.checked;
-    telegramBusy = true;
+    remindersBusy = true;
+    notificationMessage = '';
     try {
-      const status = await telegramDevice(next ? 'connect' : 'disconnect');
-      telegram = status;
-      noteLinked(status.linked);
-      telegramWaiting = next && !status.reminders;
-      if (telegramWaiting && status.connectUrl) openTelegramLink(status.connectUrl);
-    } catch {
-      toggle.checked = !next;
+      if (!next) {
+        if (notificationsEnabled) await disablePush();
+        notificationsEnabled = false;
+        if (telegram?.reminders) telegram = await telegramDevice('disconnect');
+        telegramWaiting = false;
+      } else if (telegramLinked) {
+        const status = await telegramDevice('connect');
+        telegram = status;
+        noteLinked(status.linked);
+        telegramWaiting = !status.reminders;
+        if (status.reminders) {
+          // One channel only, so a reminder never arrives twice.
+          if (notificationsEnabled) await disablePush();
+          notificationsEnabled = false;
+          notificationMessage = m.notifications_enabled({}, locale);
+        } else if (status.connectUrl) {
+          openTelegramLink(status.connectUrl);
+        }
+      } else {
+        if (!pushSupported()) throw new Error('unsupported');
+        await enablePush();
+        notificationsEnabled = true;
+        if (telegram?.reminders) telegram = await telegramDevice('disconnect');
+        notificationMessage = m.notifications_enabled({}, locale);
+      }
+    } catch (error) {
+      notificationMessage = error instanceof Error && error.message === 'permission_denied' ? m.notifications_denied({}, locale) : m.notifications_unavailable({}, locale);
     } finally {
-      telegramBusy = false;
+      remindersBusy = false;
+      // The switch follows what is really on, also when the bot was only opened.
+      toggle.checked = (telegram?.reminders ?? false) || notificationsEnabled;
     }
   }
+  // Signing in changes where reminders can go; the card notices it.
+  $effect(() => {
+    if (cloudSync.linked) refreshTelegram();
+  });
 
   let usageStats = $state(true);
   function toggleUsageStats(enabled: boolean) {
@@ -154,8 +209,6 @@
     hasUnseenRelease = false;
     changelogSheet.open = true;
   }
-
-  const optionsSummary = $derived(`${m.settings_section_formats({}, locale)} · ${m.settings_voices_link({}, locale)}`);
 
   onMount(() => {
     hasUnseenRelease = unseenReleases(releases, lastSeenVersion()).length > 0;
@@ -191,26 +244,26 @@
     <SettingsGroup id="learning" index={1} accent="#34824d" title={m.settings_section_learning({}, locale)}>
       {#snippet icon()}<IconSchool />{/snippet}
       <div class="settings-language-pair">
-        <SettingRow label={m.onboarding_learning_language({}, locale)} hint={m.learning_language_hint({}, locale)} stacked>{#snippet icon()}<IconSchool />{/snippet}<SelectMenu class="w-full" value={settings.lang} options={languageOptions} label={m.onboarding_learning_language({}, locale)} onchange={selectLanguage} /></SettingRow>
-        <SettingRow label={m.interface_language({}, locale)} hint={m.interface_language_hint({}, locale)} stacked>{#snippet icon()}<IconLanguage />{/snippet}<SelectMenu class="w-full" value={settings.interfaceLocale} options={interfaceOptions} label={m.interface_language({}, locale)} onchange={selectInterfaceLocale} /></SettingRow>
+        <SettingRow label={m.onboarding_learning_language({}, locale)} hint={m.learning_language_hint({}, locale)} stacked>{#snippet icon()}<IconSchool />{/snippet}<SelectMenu class="w-full" value={settings.lang} options={languageOptions} label={m.onboarding_learning_language({}, locale)} busy={languageBusy} onchange={selectLanguage} /></SettingRow>
+        <SettingRow label={m.interface_language({}, locale)} hint={m.interface_language_hint({}, locale)} stacked>{#snippet icon()}<IconLanguage />{/snippet}<SelectMenu class="w-full" value={settings.interfaceLocale} options={interfaceOptions} label={m.interface_language({}, locale)} busy={interfaceBusy} onchange={selectInterfaceLocale} /></SettingRow>
       </div>
       <SettingRow label={m.vocabulary({}, locale)} stacked>
         <Segmented value={settings.vocabularyLevel} options={levelOptions} label={m.vocabulary({}, locale)} onchange={selectVocabularyLevel} />
+        {#if levelBusy}<span class="settings-spinner" role="status" aria-label={m.loading({}, locale)}></span>{/if}
         <a class="settings-link" href="/placement">{m.placement_link({}, locale)}<IconChevronRight aria-hidden="true" class="rtl:rotate-180" /></a>
       </SettingRow>
       {#if settings.vocabularyLevel !== 'a1'}
-        <SettingRow label={m.include_lower({}, locale)} labelFor="setting-include-lower"><input id="setting-include-lower" type="checkbox" class="toggle toggle-sm toggle-primary" checked={settings.includeLowerVocabulary} onchange={(event) => settings.setIncludeLowerVocabulary((event.currentTarget as HTMLInputElement).checked)} /></SettingRow>
+        <SettingRow label={m.include_lower({}, locale)} labelFor="setting-include-lower"><input id="setting-include-lower" type="checkbox" class="toggle toggle-sm toggle-primary" checked={settings.includeLowerVocabulary} onchange={(event) => toggleIncludeLower((event.currentTarget as HTMLInputElement).checked)} /></SettingRow>
       {/if}
       <SettingRow label={m.style_title({}, locale)} stacked><LearningStylePicker /></SettingRow>
     </SettingsGroup>
 
     <SettingsGroup id="reminders" index={2} accent="#d9546a" title={m.settings_section_reminders({}, locale)}>
       {#snippet icon()}<IconBell />{/snippet}
-      <SettingRow label={m.notifications({}, locale)} hint={notificationMessage || m.streak_reminder_hint({}, locale)} labelFor="setting-notifications">{#snippet icon()}<IconBell />{/snippet}<input id="setting-notifications" type="checkbox" class="toggle toggle-sm toggle-primary" checked={notificationsEnabled} disabled={notificationBusy} onchange={(event) => toggleNotifications((event.currentTarget as HTMLInputElement).checked)} /></SettingRow>
-      <SettingRow label={m.telegram_reminders({}, locale)} hint={telegramWaiting ? m.telegram_reminders_waiting({}, locale) : m.telegram_reminders_hint({}, locale)} labelFor="setting-telegram">{#snippet icon()}<IconTelegram />{/snippet}<input id="setting-telegram" type="checkbox" class="toggle toggle-sm toggle-primary" checked={telegram?.reminders ?? false} disabled={telegramBusy || !telegram} onchange={(event) => toggleTelegram(event.currentTarget as HTMLInputElement)} /></SettingRow>
+      <SettingRow label={m.notifications({}, locale)} hint={remindersHint} labelFor="setting-reminders">{#snippet icon()}<IconBell />{/snippet}<input id="setting-reminders" type="checkbox" class="toggle toggle-sm toggle-primary" checked={remindersOn} disabled={remindersBusy} onchange={(event) => void toggleReminders(event.currentTarget as HTMLInputElement)} /></SettingRow>
     </SettingsGroup>
 
-    <SettingsGroup id="look" index={3} accent="#4b78c2" title={m.settings_section_look({}, locale)}>
+    <SettingsGroup id="behavior" index={3} accent="#4b78c2" title={m.settings_section_look({}, locale)}>
       {#snippet icon()}<IconPalette />{/snippet}
       <SettingRow label={m.appearance({}, locale)}>
         <Segmented value={settings.theme} options={themeOptions} label={m.appearance({}, locale)} onchange={(value) => settings.setTheme(value)}>
@@ -219,6 +272,15 @@
       </SettingRow>
       <SettingRow label={m.sound({}, locale)} labelFor="setting-sound">{#snippet icon()}{#if settings.sound}<IconVolume />{:else}<IconVolumeOff />{/if}{/snippet}<input id="setting-sound" type="checkbox" class="toggle toggle-sm toggle-primary" checked={settings.sound} onchange={(event) => settings.setSound((event.currentTarget as HTMLInputElement).checked)} /></SettingRow>
       <SettingRow label={m.vibration({}, locale)} labelFor="setting-vibration">{#snippet icon()}<IconVibrate />{/snippet}<input id="setting-vibration" type="checkbox" class="toggle toggle-sm toggle-primary" checked={settings.vibration} onchange={(event) => settings.setVibration((event.currentTarget as HTMLInputElement).checked)} /></SettingRow>
+      <h3 class="settings-sub">{m.settings_section_formats({}, locale)}</h3>
+      <SettingRow label={m.format_as({}, locale)} hint={m.format_hint({}, locale)}><SelectMenu class="w-[9.6rem]" value={settings.formatSource} options={formatSourceOptions} label={m.format_as({}, locale)} onchange={(value) => settings.setFormatSource(value as FormatSource)} /></SettingRow>
+      {#if settings.formatSource === 'interface' && offersCalendarChoice(settings.interfaceLocale)}
+        <SettingRow label={m.format_calendar({}, locale)}><SelectMenu class="w-[9.6rem]" value={settings.interfaceCalendar} options={calendarOptions} label={m.format_calendar({}, locale)} onchange={(value) => settings.setInterfaceCalendar(value as FormatCalendar)} /></SettingRow>
+      {/if}
+      {#if settings.formatSource === 'interface' && nativeDigitsFor(settings.interfaceLocale)}
+        <SettingRow label={m.format_digits({}, locale)}><SelectMenu class="w-[9.6rem]" value={settings.interfaceDigits} options={digitOptions} label={m.format_digits({}, locale)} onchange={(value) => settings.setInterfaceDigits(value as FormatDigits)} /></SettingRow>
+      {/if}
+      <a class="settings-nav" href="/settings/voices"><IconVoices aria-hidden="true" /><span>{m.settings_voices_link({}, locale)}<small>{m.settings_voices_hint({}, locale)}</small></span><IconChevronRight aria-hidden="true" class="rtl:rotate-180" /></a>
     </SettingsGroup>
 
     <SettingsGroup id="privacy" index={4} accent="#7a5cc2" title={m.settings_section_privacy({}, locale)}>
@@ -229,20 +291,7 @@
       <a class="settings-nav" href="/privacy"><IconPrivacy aria-hidden="true" /><span>{m.legal_privacy({}, locale)}</span><IconChevronRight aria-hidden="true" class="rtl:rotate-180" /></a>
     </SettingsGroup>
 
-    <SettingsSection id="options" index={5} accent="#e6a527" title={m.settings_section_options({}, locale)} summary={optionsSummary}>
-      {#snippet icon()}<IconTune />{/snippet}
-      <a class="settings-nav" href="/settings/voices"><IconVoices aria-hidden="true" /><span>{m.settings_voices_link({}, locale)}<small>{m.settings_voices_hint({}, locale)}</small></span><IconChevronRight aria-hidden="true" class="rtl:rotate-180" /></a>
-      <h3 class="settings-sub">{m.settings_section_formats({}, locale)}</h3>
-      <SettingRow label={m.format_as({}, locale)} hint={m.format_hint({}, locale)}><SelectMenu class="w-[9.6rem]" value={settings.formatSource} options={formatSourceOptions} label={m.format_as({}, locale)} onchange={(value) => settings.setFormatSource(value as FormatSource)} /></SettingRow>
-      {#if settings.formatSource === 'interface' && offersCalendarChoice(settings.interfaceLocale)}
-        <SettingRow label={m.format_calendar({}, locale)}><SelectMenu class="w-[9.6rem]" value={settings.interfaceCalendar} options={calendarOptions} label={m.format_calendar({}, locale)} onchange={(value) => settings.setInterfaceCalendar(value as FormatCalendar)} /></SettingRow>
-      {/if}
-      {#if settings.formatSource === 'interface' && nativeDigitsFor(settings.interfaceLocale)}
-        <SettingRow label={m.format_digits({}, locale)}><SelectMenu class="w-[9.6rem]" value={settings.interfaceDigits} options={digitOptions} label={m.format_digits({}, locale)} onchange={(value) => settings.setInterfaceDigits(value as FormatDigits)} /></SettingRow>
-      {/if}
-    </SettingsSection>
-
-    <SettingsGroup id="about" index={6} accent="#e86a9a" title={m.settings_section_support({}, locale)}>
+    <SettingsGroup id="about" index={5} accent="#e86a9a" title={m.settings_section_support({}, locale)}>
       {#snippet icon()}<IconInfo />{/snippet}
       <a class="settings-nav" href="/invite"><IconGroup aria-hidden="true" /><span>{m.invite_title({}, locale)}</span><IconChevronRight aria-hidden="true" class="rtl:rotate-180" /></a>
       <button type="button" class="settings-nav" onclick={shareApp}><IconShare aria-hidden="true" /><span>{m.share_app({}, locale)}</span><IconChevronRight aria-hidden="true" class="rtl:rotate-180" /></button>
@@ -252,7 +301,6 @@
         <span>{m.changelog_settings({}, locale)}{#if hasUnseenRelease}<i class="settings-dot" aria-label={m.changelog_unseen({}, locale)}></i>{/if}<small dir="ltr">{m.changelog_version({ date: __APP_VERSION__ }, locale)}</small></span>
         <IconChevronRight aria-hidden="true" class="rtl:rotate-180" />
       </button>
-      <a class="settings-nav" href="https://github.com/PXNX/words-sv" target="_blank" rel="noreferrer"><IconGithub aria-hidden="true" /><span>GitHub · PXNX/words-sv</span><IconChevronRight aria-hidden="true" class="rtl:rotate-180" /></a>
       <div class="settings-donate"><DonateButton /></div>
       <nav class="settings-legal" aria-label={m.legal_nav({}, locale)}><a href="/imprint">{m.legal_imprint({}, locale)}</a><a href="/privacy">{m.legal_privacy({}, locale)}</a><a href="/terms">{m.legal_terms({}, locale)}</a><a href="/withdrawal">{m.account_terms_withdrawal({}, locale)}</a><a href="/credits">{m.legal_credits({}, locale)}</a></nav>
     </SettingsGroup>
@@ -293,6 +341,8 @@
   .settings-link { display:inline-flex;align-items:center;justify-content:flex-end;gap:.2rem;align-self:flex-end;color:#a45e38;font-size:.84rem;font-weight:900;text-decoration:none; }
   :global(html.dark) .settings-link { color:#e6a527; }
   .settings-link :global(svg) { width:.9rem;height:.9rem; }
+  .settings-spinner { flex:none;width:1rem;height:1rem;border:2px solid color-mix(in srgb,currentColor 22%,transparent);border-top-color:currentColor;border-radius:50%;animation:settings-spin .7s linear infinite; }
+  @keyframes settings-spin { to { rotate:360deg; } }
   .settings-nav { display:flex;align-items:center;gap:.6rem;width:100%;padding:.65rem 0;border:0;border-top:1px solid color-mix(in srgb,currentColor 12%,transparent);background:none;color:inherit;font:inherit;font-size:.9rem;font-weight:800;text-align:start;text-decoration:none;cursor:pointer;transition:padding .2s cubic-bezier(.34,1.56,.64,1); }
   .settings-nav:first-child { border-top:0; }
   .settings-nav:hover { padding-inline-start:.25rem; }

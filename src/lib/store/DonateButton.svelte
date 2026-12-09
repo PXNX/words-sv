@@ -13,8 +13,8 @@
   import { callApi } from '#lib/api/client.js';
   import { deviceId } from '#lib/streak/clientStreak.js';
   import { openTelegramLink } from '#lib/settings/telegramClient.js';
+  import StarsIcon from './StarsIcon.svelte';
   import IconHeart from '~icons/material-symbols/favorite-rounded';
-  import IconStar from '~icons/material-symbols/star-rounded';
 
   const DONATE_MIN = 500;
   const DONATE_MAX = 10_000;
@@ -61,8 +61,8 @@
     <form class="donate-form" onsubmit={(event) => { event.preventDefault(); void donate(); }}>
       <label for="donate-amount">{m.donate_amount_label({ min: num(DONATE_MIN) }, locale)}</label>
       <div class="donate-row">
-        <span class="donate-field"><IconStar aria-hidden="true" /><input id="donate-amount" type="number" inputmode="numeric" min={DONATE_MIN} max={DONATE_MAX} step="1" bind:value={amount} aria-invalid={!valid} /></span>
-        <button type="submit" class="btn-play btn-play-sm" disabled={!valid || busy || !network.online}>{m.donate_submit({ stars: num(valid ? amount : DONATE_MIN) }, locale)}</button>
+        <span class="donate-field"><StarsIcon /><input id="donate-amount" type="number" inputmode="numeric" min={DONATE_MIN} max={DONATE_MAX} step="1" bind:value={amount} aria-invalid={!valid} /></span>
+        <button type="submit" class="btn-play btn-play-sm" disabled={!valid || busy || !network.online} aria-label={m.donate_submit({ stars: num(valid ? amount : DONATE_MIN) }, locale)}><StarsIcon />{num(valid ? amount : DONATE_MIN)}</button>
       </div>
       {#if !valid}<small class="donate-error">{m.donate_range({ min: num(DONATE_MIN), max: num(DONATE_MAX) }, locale)}</small>{/if}
       <small>{m.donate_hint({}, locale)}</small>
@@ -80,7 +80,6 @@
   .donate-form label { font-size:.84rem;font-weight:800; }
   .donate-row { display:flex;flex-wrap:wrap;align-items:center;gap:.45rem; }
   .donate-field { display:inline-flex;align-items:center;gap:.25rem;padding:.25rem .5rem;border:2px solid currentColor;border-radius:.7rem; }
-  .donate-field :global(svg) { width:1rem;height:1rem;color:#e6a527; }
   .donate-field input { width:5.5rem;border:0;background:none;color:inherit;font:inherit;font-weight:800; }
   .donate-field input:focus { outline:none; }
   .donate-field:focus-within { outline:2px solid #e6a527;outline-offset:2px; }

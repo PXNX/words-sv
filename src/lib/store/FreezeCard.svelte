@@ -12,8 +12,8 @@
   import { PRODUCTS } from './catalog.js';
   import { buy, storeState } from './storeClient.svelte.js';
   import StoreSignIn from './StoreSignIn.svelte';
+  import StarsIcon from './StarsIcon.svelte';
   import IconShield from '~icons/material-symbols/shield-rounded';
-  import IconStar from '~icons/material-symbols/star-rounded';
 
   const locale = $derived({ locale: settings.interfaceLocale });
   const freeze = PRODUCTS.find((entry) => entry.kind === 'freeze')!;
@@ -41,7 +41,7 @@
     <small>{m.store_freeze_owned({ count: settings.streak.freezes + settings.streak.paidFreezes }, locale)}</small>
   </div>
   {#if linked}
-    <button type="button" class="btn-play btn-play-ink btn-play-sm freeze-buy" disabled={storeState.buying !== null || !network.online} onclick={purchase}><IconStar aria-hidden="true" />{m.store_buy({ stars: num(freeze.stars) }, locale)}</button>
+    <button type="button" class="btn-play btn-play-ink btn-play-sm freeze-buy" disabled={storeState.buying !== null || !network.online} onclick={purchase} aria-label={m.store_buy_label({ stars: num(freeze.stars) }, locale)}><StarsIcon />{m.store_buy({ stars: num(freeze.stars) }, locale)}</button>
   {:else if showSignIn}
     <div class="freeze-signin"><StoreSignIn /></div>
   {/if}

@@ -35,7 +35,7 @@ export function isVocabularyLevel(value: unknown): value is VocabularyLevel {
 const levelFiles = import.meta.glob('./??.??.json') as Record<string, () => Promise<{ default: Record<string, VocabularyEntry> }>>;
 
 const cache = new Map<string, Record<string, VocabularyEntry>>();
-let warmPromise: Promise<void> | null = null;
+const warmPromises = new Map<Language, Promise<void>>();
 
 export async function loadLevel(language: Language, level: VocabularyLevel): Promise<Record<string, VocabularyEntry>> {
   const key = `${language}.${level}`;
@@ -50,11 +50,18 @@ export async function loadLevel(language: Language, level: VocabularyLevel): Pro
 /** Warms the cache for one language so its pools, definitions and metadata are available
  * synchronously. Called at app startup for the learner's current language. */
 export async function warmLanguage(language: Language): Promise<void> {
-  if (warmPromise) return warmPromise;
-  warmPromise = (async () => {
-    await Promise.all(vocabularyLevels.map((level) => loadLevel(language, level)));
-  })();
-  await warmPromise;
+  let request = warmPromises.get(language);
+  if (!request) {
+    request = Promise.all(vocabularyLevels.map((level) => loadLevel(language, level)))
+      .then(() => undefined)
+      .catch((error: unknown) => {
+        // A failed fetch is not remembered: the next try loads the language again.
+        warmPromises.delete(language);
+        throw error;
+      });
+    warmPromises.set(language, request);
+  }
+  await request;
 }
 
 function entriesFor(language: Language, level: VocabularyLevel): Record<string, VocabularyEntry> {

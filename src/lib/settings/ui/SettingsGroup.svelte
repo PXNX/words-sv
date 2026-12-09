@@ -1,6 +1,6 @@
 <!--
   One plain settings group: a card with an icon and a title, always open. The everyday settings use
-  it, so nothing has to be unfolded to be found; only the rarely needed options fold (SettingsSection).
+  it, so nothing has to be unfolded to be found.
 -->
 <script lang="ts">
   import type { Snippet } from 'svelte';

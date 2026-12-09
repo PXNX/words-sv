@@ -13,8 +13,8 @@
   import { PRODUCTS } from './catalog.js';
   import { buy, storeState } from './storeClient.svelte.js';
   import StoreSignIn from './StoreSignIn.svelte';
+  import StarsIcon from './StarsIcon.svelte';
   import IconGift from '~icons/material-symbols/redeem-rounded';
-  import IconStar from '~icons/material-symbols/star-rounded';
   import IconSend from '~icons/material-symbols/send-rounded';
 
   const locale = $derived({ locale: settings.interfaceLocale });
@@ -65,7 +65,7 @@
       {#each storeState.gifts.slice(1) as older (older.code)}<a class="gift-older" href={older.url}>{m.gift_older({}, locale)}</a>{/each}
     </div>
   {:else if linked}
-    <button type="button" class="btn-play btn-play-ink btn-play-sm gift-buy" disabled={storeState.buying !== null || !network.online} onclick={purchase}><IconStar aria-hidden="true" />{m.store_buy({ stars: num(gift.stars) }, locale)}</button>
+    <button type="button" class="btn-play btn-play-ink btn-play-sm gift-buy" disabled={storeState.buying !== null || !network.online} onclick={purchase} aria-label={m.store_buy_label({ stars: num(gift.stars) }, locale)}><StarsIcon />{m.store_buy({ stars: num(gift.stars) }, locale)}</button>
   {:else if showSignIn}
     <div class="gift-signin"><StoreSignIn /></div>
   {/if}

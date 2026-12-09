@@ -184,7 +184,7 @@ class SettingsStore {
     constructor() {
       // Fetch the learner's vocabulary in the background so game modes that need it don't
       // block on the first render. Other languages stay out of the initial bundle entirely.
-      void warmLanguage(this.lang).then(refreshHintableBaseWords);
+      void warmLanguage(this.lang).then(refreshHintableBaseWords, () => undefined);
       this.castLearner();
     }
 
@@ -192,7 +192,7 @@ class SettingsStore {
     return typeof localStorage !== 'undefined' && Boolean(localStorage.getItem(INTERFACE_LOCALE_KEY));
   }
   applyPreferredInterfaceLocale() {
-    this.setInterfaceLocale(preferredInterfaceLocale());
+    void this.setInterfaceLocale(preferredInterfaceLocale());
   }
   setTheme(next: Theme) {
     this.theme = next;
@@ -245,13 +245,16 @@ class SettingsStore {
   }
   // The switch waits for the language's messages (their own chunk, cached for offline use by the
   // service worker); if they cannot be fetched the interface stays in the language it has.
-  setInterfaceLocale(next: InterfaceLocale) {
+  async setInterfaceLocale(next: InterfaceLocale): Promise<void> {
     const request = ++interfaceLocaleRequest;
-    void loadLocaleMessages(next).then(() => {
-      if (request !== interfaceLocaleRequest) return;
-      this.interfaceLocale = next;
-      localStorage.setItem(INTERFACE_LOCALE_KEY, next);
-    }, () => undefined);
+    try {
+      await loadLocaleMessages(next);
+    } catch {
+      return;
+    }
+    if (request !== interfaceLocaleRequest) return;
+    this.interfaceLocale = next;
+    localStorage.setItem(INTERFACE_LOCALE_KEY, next);
   }
   setLang(next: Language) {
     this.lang = next;
@@ -262,7 +265,7 @@ class SettingsStore {
     void loadLocaleMessages(next).catch(() => undefined);
     // Fetch the new language's vocabulary in the background; game modes that need it
     // pick it up from the cache as soon as it arrives.
-    void warmLanguage(next).then(refreshHintableBaseWords);
+    void warmLanguage(next).then(refreshHintableBaseWords, () => undefined);
   }
   setVocabularyLevel(next: VocabularyLevel) {
     this.vocabularyLevel = next;

@@ -10,6 +10,7 @@
     label,
     onchange,
     align = 'end',
+    busy = false,
     class: className = ''
   }: {
     value: string;
@@ -17,6 +18,8 @@
     label: string;
     onchange?: (value: string) => void;
     align?: 'start' | 'end';
+    /** A choice is being applied (e.g. its language is loading); the trigger waits with a spinner. */
+    busy?: boolean;
     class?: string;
   } = $props();
 
@@ -63,10 +66,12 @@
     aria-label={label}
     aria-haspopup="listbox"
     aria-expanded={open}
+    aria-busy={busy}
+    disabled={busy}
     onclick={() => (open = !open)}
   >
     <span class="truncate">{selected?.label ?? ''}</span>
-    <IconChevronDown aria-hidden="true" />
+    {#if busy}<span class="select-spinner" aria-hidden="true"></span>{:else}<IconChevronDown aria-hidden="true" />{/if}
   </button>
   {#if open}
     <ul class={`dropdown-content menu menu-sm select-menu absolute z-50 mt-[.25rem] ${align === 'end' ? 'end-0' : 'start-0'}`} role="listbox" aria-label={label}>
@@ -118,6 +123,9 @@
   .select-trigger[aria-expanded='true'] :global(svg) {
     transform: rotate(180deg);
   }
+  .select-trigger:disabled { cursor: progress;opacity:.75; }
+  .select-spinner { flex:none;width:.9rem;height:.9rem;border:2px solid rgba(23,42,69,.22);border-top-color:currentColor;border-radius:50%;animation:select-spin .7s linear infinite; }
+  @keyframes select-spin { to { rotate:360deg; } }
   .select-menu {
     min-width: 100%;
     max-height: min(16rem, 50vh);

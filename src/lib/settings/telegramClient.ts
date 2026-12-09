@@ -94,7 +94,7 @@ export function adoptMiniAppProfile(launch: MiniAppLaunch) {
 	if (!settings.firstName && launch.user.first_name) settings.setFirstName(launch.user.first_name);
 	const language = launch.user.language_code?.toLowerCase().split('-')[0];
 	const locale = interfaceLocales.find((entry) => entry.code === language);
-	if (locale && !settings.hasStoredInterfaceLocale()) settings.setInterfaceLocale(locale.code);
+	if (locale && !settings.hasStoredInterfaceLocale()) void settings.setInterfaceLocale(locale.code);
 	// Linked now: the progress made so far moves to the Telegram account (sync/cloudSync.svelte.ts).
 	void telegramDevice('miniapp', launch.initData).then((status) => noteLinked(status.linked), () => undefined);
 }
