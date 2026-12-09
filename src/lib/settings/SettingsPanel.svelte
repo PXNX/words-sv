@@ -382,7 +382,7 @@
 
     <SettingsSection id="more" index={5} accent="#e86a9a" title={sectionTitles.more} summary={summaries.more}>
       {#snippet icon()}<IconShare />{/snippet}
-      <a class="settings-nav" href="/profile"><IconGroup aria-hidden="true" /><span>{m.profile_title({}, { locale: settings.interfaceLocale })}<small>{m.invite_title({}, { locale: settings.interfaceLocale })}</small></span><IconChevronRight aria-hidden="true" class="rtl:rotate-180" /></a>
+      <a class="settings-nav" href="/profile#profile-friends-heading"><IconGroup aria-hidden="true" /><span>{m.invite_title({}, { locale: settings.interfaceLocale })}</span><IconChevronRight aria-hidden="true" class="rtl:rotate-180" /></a>
       <button type="button" class="settings-nav" onclick={shareApp}><IconShare aria-hidden="true" /><span>{labels.shareApp}</span><IconChevronRight aria-hidden="true" class="rtl:rotate-180" /></button>
       {#if telegramHref}<a class="settings-nav" href={telegramHref} target="_blank" rel="noreferrer"><IconTelegram aria-hidden="true" /><span>{labels.telegramShare}</span><IconChevronRight aria-hidden="true" class="rtl:rotate-180" /></a>{/if}
       <h3 class="settings-sub">{sectionTitles.about}</h3>
