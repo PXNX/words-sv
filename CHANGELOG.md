@@ -13,6 +13,11 @@ translated.
 ## Unreleased
 
 ### Improved
+#### settings
+- Settings are grouped plainly into Learning, Reminders, Look and sound, Privacy and data, and About and support, all open at a glance; only the rarely needed date and number formats fold away
+- Voices and AI models moved to their own page, linked from "More options"
+- Invite friends, the Telegram channel and donating sit together under About and support
+
 #### legal
 - The legal pages now live at English URLs (`/privacy`, `/imprint`, `/terms`, `/withdrawal`); old links redirect
 - The legal pages are written in English, and the terms cover Pro and the other Stars purchases instead of donations only; the payment screen states the waiver of the right of withdrawal

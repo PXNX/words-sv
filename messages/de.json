@@ -1503,5 +1503,11 @@
   "join_browse": "Erst mal umschauen",
   "join_unknown": "Dieser Einladungslink gilt nicht mehr, aber du kannst sofort loslernen.",
   "join_new_only": "Das Geschenk gilt für alle, die neu bei WordCircle sind.",
-  "invite_friend_gift": "Deine Freunde bekommen {days} Tage WordCircle Pro als Willkommensgeschenk."
+  "invite_friend_gift": "Deine Freunde bekommen {days} Tage WordCircle Pro als Willkommensgeschenk.",
+  "settings_section_look": "Aussehen und Ton",
+  "settings_section_privacy": "Datenschutz und Daten",
+  "settings_section_support": "Über WordCircle und Unterstützung",
+  "settings_section_options": "Weitere Optionen",
+  "settings_voices_link": "Stimmen und KI-Modelle",
+  "settings_voices_hint": "Stimmen für Geschichten wählen, für offline herunterladen und Speicher freigeben."
 }

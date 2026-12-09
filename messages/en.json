@@ -1503,5 +1503,11 @@
   "join_browse": "Look around first",
   "join_unknown": "This invite link no longer works, but you can start learning right away.",
   "join_new_only": "The gift is for players new to WordCircle.",
-  "invite_friend_gift": "Your friends get {days} days of WordCircle Pro as a welcome gift."
+  "invite_friend_gift": "Your friends get {days} days of WordCircle Pro as a welcome gift.",
+  "settings_section_look": "Look and sound",
+  "settings_section_privacy": "Privacy and data",
+  "settings_section_support": "About and support",
+  "settings_section_options": "More options",
+  "settings_voices_link": "Voices and AI models",
+  "settings_voices_hint": "Pick the story voices, download them for offline use and free up space."
 }

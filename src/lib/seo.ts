@@ -242,6 +242,12 @@ export const pages: Record<string, PageMeta> = {
     kicker: 'WordCircle',
     icon: 'settings-rounded'
   },
+  '/settings/voices': {
+    title: 'Stimmen und KI-Modelle',
+    description: 'Vorlesestimmen testen und die KI-Modelle für Stimmen und Spracherkennung verwalten.',
+    kicker: 'Einstellungen',
+    icon: 'graphic-eq-rounded'
+  },
   '/profile': {
     title: 'Dein Profil',
     description: 'Dein Profil: Figur und Aussehen, deine Serie und Freunde einladen.',
