@@ -25,6 +25,7 @@ import streakProgress from './streak/progress.js';
 import streakStatus from './streak/status.js';
 import telegramDevice from './telegram/device.js';
 import telegramGame from './telegram/game.js';
+import telegramInvite from './telegram/invite.js';
 import telegramPurchase from './telegram/purchase.js';
 import telegramStart from './telegram/start.js';
 import statsIngest from './stats/ingest.js';
@@ -47,6 +48,7 @@ export const ROUTES: Record<string, Handler> = {
 	'streak/status': streakStatus,
 	'telegram/device': telegramDevice,
 	'telegram/game': telegramGame,
+	'telegram/invite': telegramInvite,
 	'telegram/purchase': telegramPurchase,
 	'telegram/start': telegramStart,
 	'stats/ingest': statsIngest,

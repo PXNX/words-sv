@@ -22,6 +22,8 @@ export type MockLink = {
 	telegram_user_id?: number | null;
 	reminders?: number;
 	last_reminded_day?: string | null;
+	invite_name?: string | null;
+	invite_avatar?: string | null;
 };
 export type MockInvite = { telegram_user_id: number; inviter_device_id: string };
 export type MockGift = { code: string; sender_user_id: number; days: number; redeemed_by: number | null };
@@ -122,6 +124,11 @@ export function mockDatabase({ devices = {}, links = [], invites = [], gifts = [
 			if (sql.startsWith('UPDATE wordcircle_telegram_links SET telegram_user_id = NULL')) {
 				const link = links.find((entry) => entry.device_id === params[0]);
 				if (link) Object.assign(link, { telegram_user_id: null, chat_id: null, reminders: 0, link_code: null });
+				return [{ affectedRows: link ? 1 : 0 }];
+			}
+			if (sql.startsWith('UPDATE wordcircle_telegram_links SET invite_name')) {
+				const link = links.find((entry) => entry.device_id === params[2]);
+				if (link) Object.assign(link, { invite_name: params[0] as string | null, invite_avatar: params[1] as string | null });
 				return [{ affectedRows: link ? 1 : 0 }];
 			}
 			if (sql.includes('FROM wordcircle_telegram_links WHERE invite_code')) return [links.filter((entry) => entry.invite_code === params[0])];

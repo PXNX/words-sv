@@ -13,7 +13,7 @@
   import ProgressAchievements from '#lib/progress/ProgressAchievements.svelte';
   import { defaultAvatar } from './avatar.js';
   import GiftCard from '#lib/store/GiftCard.svelte';
-  import { telegramDevice, type TelegramStatus } from '#lib/settings/telegramClient.js';
+  import { publishInviteCard, telegramDevice, type TelegramStatus } from '#lib/settings/telegramClient.js';
   import { checkInviteRewards } from './cosmetics.svelte.js';
   import { INVITE_REWARD_TARGET } from './cosmetics.js';
   import { noteLinked } from '#lib/sync/cloudSync.svelte.js';
@@ -60,6 +60,7 @@
   async function shareInvite() {
     const url = telegram?.inviteUrl;
     if (!url) return;
+    publishInviteCard();
     const text = m.invite_share_text({}, locale);
     if (navigator.share) {
       navigator.share({ text, url }).catch(() => {});

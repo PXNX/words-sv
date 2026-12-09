@@ -1491,5 +1491,17 @@
   "models_all_languages": "alle Sprachen",
   "store_web_hint": "Käufe laufen über Telegram Stars. Melde dich mit Telegram an – deine Figur und deine Käufe bleiben erhalten.",
   "settings_usage_stats": "Nutzungsstatistik teilen",
-  "settings_usage_stats_hint": "Anonyme Minuten und Antwortzahlen pro Modus, damit wir sehen, welche Modi helfen. Keine Wörter oder Texte."
+  "settings_usage_stats_hint": "Anonyme Minuten und Antwortzahlen pro Modus, damit wir sehen, welche Modi helfen. Keine Wörter oder Texte.",
+  "join_title": "{name} lädt dich zu WordCircle ein",
+  "join_title_friend": "Ein Freund lädt dich zu WordCircle ein",
+  "join_lead": "Gemeinsam Wörter lernen, ein paar Minuten am Tag: Spiele, Geschichten und eine Serie, bei der ihr euch gegenseitig antreibt.",
+  "join_gift_title": "Dein Willkommensgeschenk",
+  "join_gift_pro": "{days} Tage WordCircle Pro, geschenkt",
+  "join_gift_how": "Nimm in Telegram an: Das Geschenk landet auf deinem Telegram-Konto, und {name} bekommt Glut dafür, dass du dabei bist.",
+  "join_gift_how_friend": "Nimm in Telegram an: Das Geschenk landet auf deinem Telegram-Konto, und dein Freund bekommt Glut dafür, dass du dabei bist.",
+  "join_accept": "In Telegram annehmen",
+  "join_browse": "Erst mal umschauen",
+  "join_unknown": "Dieser Einladungslink gilt nicht mehr, aber du kannst sofort loslernen.",
+  "join_new_only": "Das Geschenk gilt für alle, die neu bei WordCircle sind.",
+  "invite_friend_gift": "Deine Freunde bekommen {days} Tage WordCircle Pro als Willkommensgeschenk."
 }

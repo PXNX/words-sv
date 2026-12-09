@@ -4,6 +4,7 @@ import { addEmbers, bridgeAuthorized, parseStartPayload, verifyInitData, sendTel
 import { getMockDatabase, mockDatabase, type MockDatabase, type MockSentMessage } from '../server/_lib/mockDatabase.js';
 import { createStartEndpoint } from '../server/telegram/start.js';
 import { createDeviceEndpoint } from '../server/telegram/device.js';
+import { cleanInviteCard, createInviteEndpoint } from '../server/telegram/invite.js';
 import { createRemindersEndpoint } from '../server/cron/reminders.js';
 import { responseCapture } from './support/api';
 
@@ -89,6 +90,8 @@ describe('telegram start bridge', () => {
 		});
 		const sent: MockSentMessage[] = [];
 		for (const userId of [21, 22, 23, 24, 25]) expect((await start(db, { payload: 'i_inviteCodeA1', userId, chatId: userId }, sent)).body.result).toBe('invited');
+		// Every friend gets a few days of Pro to start with.
+		for (const userId of [21, 22, 23, 24, 25]) expect(db.pro[userId]!.getTime()).toBeGreaterThan(Date.now());
 		// 5 + 5 × 2 = 15 embers: two freezes forged, the last ember stays.
 		expect(db.devices['device-a']).toMatchObject({ embers: 1, freezes: 2, invite_freezes: 2 });
 		// Five thanks plus the fifth friend's Pro reward.
@@ -189,5 +192,30 @@ describe('telegram mock mode', () => {
 		} finally {
 			if (token) process.env.TELEGRAM_BOT_TOKEN = token;
 		}
+	});
+});
+
+describe('telegram invite card', () => {
+	const deviceId = 'device-a-0000000000000';
+	async function call(db: MockDatabase, req: Record<string, unknown>) {
+		const res = responseCapture();
+		await createInviteEndpoint({ databaseProvider: () => db })({ headers: {}, ...req } as never, res);
+		return res.result;
+	}
+
+	it('shows who invites once they shared their link, and what the friend gets', async () => {
+		const db = mockDatabase({ links: [{ device_id: deviceId, invite_code: 'inviteCodeA1' }] });
+		expect((await call(db, { method: 'GET', query: { code: 'inviteCodeA1' } })).body).toMatchObject({ ok: true, name: null, avatar: null, proDays: 3 });
+		expect((await call(db, { method: 'POST', body: { deviceId, name: '  Ana  ', avatar: { hairStyle: 'bob', skin: '#f1c7a5' } } })).statusCode).toBe(200);
+		const card = await call(db, { method: 'GET', query: { code: 'inviteCodeA1' } });
+		expect(card.body).toMatchObject({ name: 'Ana', avatar: { hairStyle: 'bob', skin: '#f1c7a5' } });
+		expect(String(card.body.startUrl)).toMatch(/\?start=i_inviteCodeA1$/);
+		expect((await call(db, { method: 'GET', query: { code: 'unknownCode1' } })).statusCode).toBe(404);
+		expect((await call(db, { method: 'GET', query: { code: '<bad>' } })).statusCode).toBe(400);
+	});
+
+	it('keeps only a short name and short string choices', () => {
+		expect(cleanInviteCard('x'.repeat(80), { hairStyle: 'bob', bad: { nested: true }, 'no key': 'x' })).toEqual({ name: 'x'.repeat(40), avatar: '{"hairStyle":"bob"}' });
+		expect(cleanInviteCard('', [])).toEqual({ name: null, avatar: null });
 	});
 });

@@ -1,6 +1,6 @@
 import { isMethod, readJson, respond } from '../_lib/http.js';
 import { dateKeyFor, isSupportedTimeZone, normalizeReminderLocale } from '../_lib/streak.js';
-import { INVITE_EMBERS, MOCK_TELEGRAM_USER_ID, ensureTelegramTables, newCode, startLink, telegramDatabaseProvider, verifyInitData } from '../_lib/telegram.js';
+import { INVITE_EMBERS, MOCK_TELEGRAM_USER_ID, appUrl, ensureTelegramTables, newCode, startLink, telegramDatabaseProvider, verifyInitData } from '../_lib/telegram.js';
 import type { Database } from '../_lib/database.js';
 import type { ApiRequest, ApiResponse } from '../_lib/http.js';
 
@@ -64,7 +64,8 @@ export function createDeviceEndpoint({ databaseProvider = telegramDatabaseProvid
 				// Linked to a Telegram account: progress is saved there (server/progress/sync.ts).
 				linked: Boolean(link?.telegram_user_id),
 				connectUrl,
-				inviteUrl: link ? startLink(`i_${link.invite_code}`) : null,
+				// The invite page shows who invites and what the friend gets, then hands over to the bot.
+				inviteUrl: link ? `${appUrl()}join?c=${encodeURIComponent(String(link.invite_code))}` : null,
 				invited: Number(invites?.count ?? 0),
 				inviteEmbers: INVITE_EMBERS
 			});

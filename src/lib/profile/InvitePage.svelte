@@ -8,7 +8,7 @@
   import { m } from '#lib/paraglide/messages.js';
   import { getTextDirection } from '#lib/paraglide/runtime.js';
   import { settings } from '#lib/state/settings.svelte.js';
-  import { telegramDevice, type TelegramStatus } from '#lib/settings/telegramClient.js';
+  import { publishInviteCard, telegramDevice, type TelegramStatus } from '#lib/settings/telegramClient.js';
   import { checkInviteRewards } from './cosmetics.svelte.js';
   import { INVITE_REWARD_TARGET } from './cosmetics.js';
   import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
@@ -29,6 +29,7 @@
   async function share() {
     const url = telegram?.inviteUrl;
     if (!url) return;
+    publishInviteCard();
     const text = m.invite_share_text({}, locale);
     if (navigator.share) {
       navigator.share({ text, url }).catch(() => {});
@@ -39,6 +40,7 @@
 
   async function copy(url = telegram?.inviteUrl) {
     if (!url || !navigator.clipboard) return;
+    publishInviteCard();
     try {
       await navigator.clipboard.writeText(url);
       copied = true;
@@ -67,7 +69,7 @@
     <h2 id="invite-link-heading">{m.invite_link_label({}, locale)}</h2>
     {#if telegram?.inviteUrl}
       <div class="invite-link-row">
-        <input readonly value={telegram.inviteUrl} aria-label={m.invite_link_label({}, locale)} onfocus={(event) => event.currentTarget.select()} />
+        <input readonly value={telegram.inviteUrl} aria-label={m.invite_link_label({}, locale)} onfocus={(event) => { publishInviteCard(); event.currentTarget.select(); }} />
         <button type="button" class="btn-play btn-play-sm" onclick={() => void copy()}><IconCopy aria-hidden="true" />{copied ? m.invite_copied({}, locale) : m.gift_copy({}, locale)}</button>
         <button type="button" class="btn-play btn-play-ink btn-play-sm" onclick={share}><IconShare aria-hidden="true" />{m.invite_share({}, locale)}</button>
       </div>
@@ -83,7 +85,7 @@
         <ConfettiBurst active={true} />
         <p class="invite-reward" role="status"><IconStar aria-hidden="true" />{m.invite_reward_earned({}, locale)}</p>
       {/if}
-      <p class="invite-pro">{m.invite_pro_hint({ days: num(7) }, locale)}</p>
+      <p class="invite-pro">{m.invite_friend_gift({ days: num(3) }, locale)} {m.invite_pro_hint({ days: num(7) }, locale)}</p>
     {:else}
       <p class="invite-waiting">{m.invite_login({}, locale)}</p>
     {/if}

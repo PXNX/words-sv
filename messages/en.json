@@ -1491,5 +1491,17 @@
   "models_all_languages": "all languages",
   "store_web_hint": "Purchases use Telegram Stars. Sign in with Telegram — your character and purchases stay with your account.",
   "settings_usage_stats": "Share usage statistics",
-  "settings_usage_stats_hint": "Anonymous minutes and answer counts per mode, so we see which modes help. No words or texts."
+  "settings_usage_stats_hint": "Anonymous minutes and answer counts per mode, so we see which modes help. No words or texts.",
+  "join_title": "{name} invites you to WordCircle",
+  "join_title_friend": "A friend invites you to WordCircle",
+  "join_lead": "Learn words together, a few minutes a day: games, stories and a streak you keep up with each other.",
+  "join_gift_title": "Your welcome gift",
+  "join_gift_pro": "{days} days of WordCircle Pro, free",
+  "join_gift_how": "Accept in Telegram: the gift goes to your Telegram account, and {name} gets embers for bringing you.",
+  "join_gift_how_friend": "Accept in Telegram: the gift goes to your Telegram account, and your friend gets embers for bringing you.",
+  "join_accept": "Accept in Telegram",
+  "join_browse": "Look around first",
+  "join_unknown": "This invite link no longer works, but you can start learning right away.",
+  "join_new_only": "The gift is for players new to WordCircle.",
+  "invite_friend_gift": "Your friends get {days} days of WordCircle Pro as a welcome gift."
 }

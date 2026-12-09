@@ -1,6 +1,7 @@
 import { deviceId, timeZone } from '#lib/streak/clientStreak.js';
 import { callApi } from '#lib/api/client.js';
-import { TelegramStatusSchema } from '#lib/api/schemas.js';
+import { InviteCardSchema, OkSchema, TelegramStatusSchema } from '#lib/api/schemas.js';
+import type * as v from 'valibot';
 import { reminderLocale } from '#lib/pwa/pwaReminders.js';
 import { interfaceLocales, settings } from '#lib/state/settings.svelte.js';
 import type { MiniAppLaunch } from '#lib/settings/telegramMiniApp.js';
@@ -29,6 +30,25 @@ export async function telegramDevice(action: TelegramAction, initData?: string):
 	} catch {
 		throw new Error('telegram_unavailable');
 	}
+}
+
+export type InviteCard = v.InferOutput<typeof InviteCardSchema>;
+
+/** The card a friend sees on `/join?c=…`; null when the code is unknown or the server is away. */
+export async function fetchInviteCard(code: string): Promise<InviteCard | null> {
+	if (import.meta.env?.DEV && !import.meta.env?.VITE_TELEGRAM_MOCK) return null;
+	return callApi(`/api/telegram/invite?code=${encodeURIComponent(code)}`, InviteCardSchema).catch(() => null);
+}
+
+let publishedCard = '';
+/** Puts the learner's name and look on their invite card; sent when they copy or share the link. */
+export function publishInviteCard() {
+	if (import.meta.env?.DEV && !import.meta.env?.VITE_TELEGRAM_MOCK) return;
+	const card = { name: settings.firstName.trim() || null, avatar: settings.avatar };
+	const key = JSON.stringify(card);
+	if (key === publishedCard) return;
+	publishedCard = key;
+	void callApi('/api/telegram/invite', OkSchema, { body: { deviceId: deviceId(), ...card } }).catch(() => { publishedCard = ''; });
 }
 
 const SIGN_IN_POLL_MS = 2500;

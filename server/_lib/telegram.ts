@@ -158,6 +158,8 @@ export const INVITE_REWARD_TARGET = 10;
 // Every fifth friend also earns the inviter a week of Pro, on top of the embers and cosmetics.
 export const INVITE_PRO_EVERY = 5;
 export const INVITE_PRO_DAYS = 7;
+/** Days of Pro a friend gets for joining through an invite link. */
+export const INVITEE_PRO_DAYS = 3;
 const INVITE_MILESTONE: Record<string, (count: number) => { title: string; body: string }> = {
 	en: (count) => ({ title: `${count} friends joined through you!`, body: 'Your character has earned an exclusive Telegram-blue top. Open WordCircle to put it on.' }),
 	de: (count) => ({ title: `${count} Freunde sind über dich dabei!`, body: 'Deine Figur hat ein exklusives Oberteil in Telegram-Blau verdient. Öffne WordCircle und zieh es an.' })
@@ -198,6 +200,13 @@ const TABLES = [
 // Freezes forged from invite embers on the server; /api/streak/progress adds them on top of the
 // device's own count once, since the device otherwise wins with its lower, locally used-up count.
 const INVITE_FREEZES_COLUMN = 'ALTER TABLE wordcircle_streak_devices ADD COLUMN IF NOT EXISTS invite_freezes SMALLINT NOT NULL DEFAULT 0';
+// What the invite page shows of the inviter (their name and look), stored once they share the link;
+// and the admin role, which opens the usage dashboard for every device linked to that account.
+const LINK_COLUMNS = [
+	'ALTER TABLE wordcircle_telegram_links ADD COLUMN IF NOT EXISTS invite_name VARCHAR(40) NULL',
+	'ALTER TABLE wordcircle_telegram_links ADD COLUMN IF NOT EXISTS invite_avatar TEXT NULL',
+	'ALTER TABLE wordcircle_telegram_links ADD COLUMN IF NOT EXISTS is_admin BOOLEAN NOT NULL DEFAULT false'
+];
 
 let tablesReady: Promise<void> | undefined;
 /** Creates the Telegram tables on first use, like the reward columns in /api/streak/progress. */
@@ -205,6 +214,7 @@ export function ensureTelegramTables(db: { execute: (sql: string, params?: unkno
 	tablesReady ??= (async () => {
 		for (const statement of TABLES) await db.execute(statement);
 		await db.execute(INVITE_FREEZES_COLUMN);
+		for (const statement of LINK_COLUMNS) await db.execute(statement);
 	})().catch((error: unknown) => { tablesReady = undefined; throw error; });
 	return tablesReady;
 }

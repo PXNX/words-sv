@@ -254,6 +254,12 @@ export const pages: Record<string, PageMeta> = {
     kicker: 'Freunde',
     icon: 'group-add-rounded'
   },
+  '/join': {
+    title: 'Einladung zu WordCircle',
+    description: 'Ein Freund lädt dich zu WordCircle ein: gemeinsam Wörter lernen, mit einem Willkommensgeschenk.',
+    kicker: 'Einladung',
+    icon: 'featured-seasonal-and-gifts-rounded'
+  },
   '/admin': {
     title: 'Statistik-Admin',
     description: 'Interne Auswertung der Nutzungsstatistik.',

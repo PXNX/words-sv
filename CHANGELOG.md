@@ -66,6 +66,9 @@ translated.
 - The muted hints are a shade darker in light mode, so they read better on the paper
 
 ### New
+#### invite
+- Invite links open a page that shows who invites you, with their character and name, and the welcome gift: friends who join get 3 days of Pro
+
 #### grammar
 - A German topic on the two-way prepositions (Akkusativ for direction, Dativ for place)
 

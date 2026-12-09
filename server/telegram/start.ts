@@ -1,6 +1,6 @@
 import { isMethod, readJson, respond } from '../_lib/http.js';
 import { FREEZE_EVERY, normalizeReminderLocale } from '../_lib/streak.js';
-import { INVITE_EMBERS, INVITE_PRO_DAYS, INVITE_PRO_EVERY, INVITE_REWARD_TARGET, addEmbers, inviteMilestone, appUrl, bridgeAuthorized, ensureTelegramTables, htmlMessage, invitePro, inviteThanks, parseStartPayload, sendTelegram, telegramDatabaseProvider } from '../_lib/telegram.js';
+import { INVITEE_PRO_DAYS, INVITE_EMBERS, INVITE_PRO_DAYS, INVITE_PRO_EVERY, INVITE_REWARD_TARGET, addEmbers, inviteMilestone, appUrl, bridgeAuthorized, ensureTelegramTables, htmlMessage, invitePro, inviteThanks, parseStartPayload, sendTelegram, telegramDatabaseProvider } from '../_lib/telegram.js';
 import { ensureStoreTables } from '../_lib/store.js';
 import type { Database } from '../_lib/database.js';
 import type { ApiRequest, ApiResponse } from '../_lib/http.js';
@@ -66,6 +66,9 @@ async function creditInvite(db: Database, code: string, userId: number, telegram
 		if ((error as { code?: string } | null)?.code === '23505') return 'known';
 		throw error;
 	}
+	// The friend's welcome gift: a few days of Pro on their Telegram account.
+	const welcomeUntil = new Date(Date.now() + INVITEE_PRO_DAYS * 24 * 60 * 60 * 1000);
+	await db.execute('INSERT INTO wordcircle_pro (telegram_user_id, pro_until) VALUES (?, ?) ON CONFLICT (telegram_user_id) DO UPDATE SET pro_until = GREATEST(wordcircle_pro.pro_until, EXCLUDED.pro_until)', [userId, welcomeUntil]);
 	// Compare-and-set, so two friends joining at once both count.
 	for (let attempt = 0; attempt < 5; attempt += 1) {
 		const [[device]] = await db.execute('SELECT embers, freezes, qualified_days, locale FROM wordcircle_streak_devices WHERE device_id = ? LIMIT 1', [inviter.device_id]);

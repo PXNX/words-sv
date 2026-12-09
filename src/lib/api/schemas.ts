@@ -15,6 +15,15 @@ export const TelegramStatusSchema = v.object({
   inviteEmbers: count
 });
 
+/** Who invites (name and look, once they shared their link) and what the friend gets. */
+export const InviteCardSchema = v.object({
+  ok: v.literal(true),
+  name: v.nullable(v.string()),
+  avatar: v.nullable(v.record(v.string(), v.string())),
+  startUrl: v.string(),
+  proDays: count
+});
+
 export const PushKeySchema = v.object({ publicKey: v.pipe(v.string(), v.minLength(1)) });
 
 /** The server's view of today's streak; fields it leaves out keep the device's values. */
