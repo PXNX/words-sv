@@ -51,6 +51,8 @@
     return () => {
       window.speechSynthesis?.removeEventListener?.('voiceschanged', loadVoices);
       stopPlayback();
+      void audioCtx?.close().catch(() => {});
+      audioCtx = null;
     };
   });
 
@@ -89,19 +91,28 @@
   }
 
   function check() {
-    if (!target) return;
+    // One verdict per sentence: a second Enter or click must not log or count the streak again.
+    if (!target || verdict !== 'idle') return;
     const a = normalize(heard);
     const b = normalize(target);
     if (!a) return;
-    // simple word overlap score
-    const aw = a.split(' ').filter(Boolean);
-    const bw = b.split(' ').filter(Boolean);
-    const setB = new Set(bw);
-    const hit = aw.filter((w) => setB.has(w)).length;
-    const s = Math.round((hit / Math.max(bw.length, 1)) * 100);
+    // Word overlap where every word of the sentence can be matched once, so repeating one word
+    // cannot reach (or pass) 100%.
+    const remaining = new Map<string, number>();
+    for (const word of b.split(' ').filter(Boolean)) remaining.set(word, (remaining.get(word) ?? 0) + 1);
+    const total = [...remaining.values()].reduce((sum, count) => sum + count, 0);
+    let hit = 0;
+    for (const word of a.split(' ').filter(Boolean)) {
+      const left = remaining.get(word) ?? 0;
+      if (left > 0) { remaining.set(word, left - 1); hit += 1; }
+    }
+    const s = Math.min(100, Math.round((hit / Math.max(total, 1)) * 100));
+    // Typing after the answer was shown is fine for practice, but it earns no credit.
+    const revealedFirst = showAnswer;
     score = s;
     verdict = s >= 85 ? 'good' : s >= 55 ? 'close' : 'bad';
     showAnswer = true;
+    if (revealedFirst) return;
     logAnswer(lang, 'listen', `LAB:${target.slice(0, 40)}`, s >= 55);
     if (s >= 55) { playSuccessSound(settings.sound, 'pronunciation'); haptic('success'); void settings.recordStreak('listen_completed'); }
     else { playErrorSound(settings.sound, 'vocab'); haptic('error'); }
@@ -119,7 +130,8 @@
   // On a desktop: Space plays, S slowly, N next, R shows the answer, Enter checks the typed text.
   function handleKeydown(event: KeyboardEvent) {
     if (event.metaKey || event.ctrlKey || event.altKey) return;
-    if (isTypingTarget(event.target) && event.key !== 'Enter') return;
+    // The answer box handles its own Enter; letting it through here would check twice.
+    if (isTypingTarget(event.target)) return;
     const action = labKeyAction(event.key, { playing, hasText: Boolean(heard.trim()), revealed: showAnswer });
     if (!action) return;
     event.preventDefault();
