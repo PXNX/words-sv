@@ -4,7 +4,8 @@
   cases, the parts of a German compound, its sound and a button to put it into review.
 -->
 <script lang="ts">
-  import { onMount, tick } from 'svelte';
+  import { onMount, tick, untrack } from 'svelte';
+  import { page } from '$app/state';
   import { fly } from 'svelte/transition';
   import { cubicOut } from 'svelte/easing';
   import { prefersReducedMotion } from 'svelte/motion';
@@ -54,13 +55,17 @@
     const levels = await Promise.all(vocabularyLevels.map(async (level) => [level, await loadLevel(language, level)] as const));
     if (settings.lang === language) index = buildIndex(language, levels);
   }
+  $effect(() => { void load(settings.lang); });
+  // Opened from a word elsewhere (`/dictionary?word=…` from Repeat, the reading sheet or the word
+  // of the day): straight to that word, also when the link is followed from this page.
+  const wantedWord = $derived(page.url.searchParams.get('word')?.toLocaleUpperCase() ?? '');
+  let shownWanted = '';
   $effect(() => {
-    void load(settings.lang).then(() => {
-      // Opened from a word elsewhere (the reading sheet): straight to that word.
-      const wanted = new URLSearchParams(location.search).get('word')?.toLocaleUpperCase();
-      const entry = wanted ? index?.byWord.get(wanted) : undefined;
-      if (entry) show(entry);
-    });
+    const wanted = wantedWord;
+    const entry = wanted && index ? index.byWord.get(wanted) : undefined;
+    if (!entry || shownWanted === `${settings.lang}:${wanted}`) return;
+    shownWanted = `${settings.lang}:${wanted}`;
+    untrack(() => show(entry));
   });
   onMount(() => {
     try { recent = JSON.parse(localStorage.getItem(`${RECENT_KEY}:${settings.lang}`) ?? '[]'); } catch { recent = []; }
@@ -288,7 +293,7 @@
   .dictionary-hit small { grid-column:1 / -1;overflow:hidden;font-size:.84rem;font-weight:700;opacity:.65;white-space:nowrap;text-overflow:ellipsis; }
   .dictionary-level { align-self:center;padding:.05rem .4rem;border-radius:999px;background:#172a45;color:#fffdf7;font-size:.8125rem;font-weight:900;letter-spacing:.06em; }
   :global(html.dark) .dictionary-level { background:#e6a527;color:#172a45; }
-  .dictionary-results h2 { margin:0 0 .45rem;font-size:.8125rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase;opacity:.6; }
+  .dictionary-results h2 { margin:.9rem 0 .45rem;font-size:.8125rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase;opacity:.6; }
   .dictionary-recent { display:flex;flex-wrap:wrap;gap:.35rem; }
   .dictionary-recent button { padding:.3rem .65rem;border:1.5px solid color-mix(in srgb,currentColor 22%,transparent);border-radius:999px;background:none;color:inherit;font:inherit;font-size:.875rem;font-weight:800;cursor:pointer; }
   .dictionary-empty { margin:0;font-size:.9rem;font-weight:800;opacity:.65; }

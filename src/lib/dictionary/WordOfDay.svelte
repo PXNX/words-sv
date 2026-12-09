@@ -77,7 +77,7 @@
     </header>
     <button type="button" class="home-word-flip" class:flipped aria-pressed={flipped} onclick={() => (flipped = !flipped)}>
       <span class="home-word-face home-word-front">
-        <span class="home-word-word" lang={settings.lang} dir="auto">{#if article}<span class="home-word-article">{article}</span> {/if}{pick.word}</span>
+        <span class="home-word-word" lang={settings.lang} dir="auto">{#if article}<span class="home-word-article">{article}</span> {/if}{meta?.spelling ?? pick.word}</span>
         {#if type}<span class="home-word-type">{type}</span>{/if}
         <span class="home-word-flip-hint">{m.word_of_day_flip({}, locale)}</span>
       </span>
@@ -88,7 +88,7 @@
     <div class="home-word-actions">
       <button type="button" class="home-word-listen" onclick={() => void listen()} aria-label={m.dictionary_listen({}, locale)}><IconVolume aria-hidden="true" /></button>
       <button type="button" class="home-word-repeat" class:added onclick={addToReview} disabled={added} aria-label={added ? m.dictionary_reviewing({}, locale) : m.dictionary_review({}, locale)} title={added ? m.dictionary_reviewing({}, locale) : m.dictionary_review({}, locale)}><IconRepeat aria-hidden="true" /></button>
-      <a class="home-word-link" href="/dictionary">{m.word_of_day_look_up({}, locale)}<IconChevronRight class="rtl:rotate-180" aria-hidden="true" /></a>
+      <a class="home-word-link" href={`/dictionary?word=${encodeURIComponent(pick.word)}`}>{m.word_of_day_look_up({}, locale)}<IconChevronRight class="rtl:rotate-180" aria-hidden="true" /></a>
     </div>
   </section>
 {/if}
