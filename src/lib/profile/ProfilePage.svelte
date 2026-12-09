@@ -14,6 +14,7 @@
   import { defaultAvatar } from './avatar.js';
   import GiftCard from '#lib/store/GiftCard.svelte';
   import FriendsList from './FriendsList.svelte';
+  import { myFriendCode } from './players.js';
   import { publishInviteCard, telegramDevice, type TelegramStatus } from '#lib/settings/telegramClient.js';
   import { checkInviteRewards } from './cosmetics.svelte.js';
   import { INVITE_REWARD_TARGET } from './cosmetics.js';
@@ -21,6 +22,7 @@
   import { proActive } from '#lib/store/storeClient.svelte.js';
   import ProBadge from './ProBadge.svelte';
   import IconShare from '~icons/material-symbols/share-rounded';
+  import IconFriends from '~icons/material-symbols/handshake-rounded';
   import IconEdit from '~icons/material-symbols/edit-rounded';
   import IconCheck from '~icons/material-symbols/check-circle-rounded';
   import IconClose from '~icons/material-symbols/close-rounded';
@@ -31,6 +33,8 @@
 
   let telegram = $state<TelegramStatus | null>(null);
   let inviteCopied = $state(false);
+  let friendCode = $state<string | null>(null);
+  let friendCopied = $state(false);
 
   // The name is changed here, on the profile page; the progress page only links to it.
   let editingName = $state(false);
@@ -60,23 +64,35 @@
     }).catch(() => undefined);
   }
 
+  async function shareLink(url: string, text: string): Promise<boolean> {
+    if (navigator.share) {
+      navigator.share({ text, url }).catch(() => {});
+      return false;
+    }
+    await navigator.clipboard?.writeText(`${text} ${url}`).catch(() => undefined);
+    return true;
+  }
+
   async function shareInvite() {
     const url = telegram?.inviteUrl;
     if (!url) return;
     publishInviteCard();
-    const text = m.invite_share_text({}, locale);
-    if (navigator.share) {
-      navigator.share({ text, url }).catch(() => {});
-      return;
-    }
-    await navigator.clipboard?.writeText(`${text} ${url}`).catch(() => undefined);
+    if (!(await shareLink(url, m.invite_share_text({}, locale)))) return;
     inviteCopied = true;
     setTimeout(() => (inviteCopied = false), 2000);
+  }
+
+  async function shareFriendLink() {
+    if (!friendCode) return;
+    if (!(await shareLink(`${location.origin}/join?f=${encodeURIComponent(friendCode)}`, m.friend_share_text({}, locale)))) return;
+    friendCopied = true;
+    setTimeout(() => (friendCopied = false), 2000);
   }
 
   onMount(() => {
     void settings.refreshStreak();
     refreshTelegram();
+    void myFriendCode().then((code) => { friendCode = code; }).catch(() => undefined);
   });
 </script>
 
@@ -121,6 +137,11 @@
       {/if}
       <small class="profile-invite-pro">{m.invite_pro_hint({ days: num(7) }, locale)}</small>
     {/if}
+    {#if friendCode}
+      <div class="profile-invite profile-invite-friend">
+        <button type="button" class="btn-play btn-play-sm" onclick={shareFriendLink}><IconFriends aria-hidden="true" />{friendCopied ? m.invite_copied({}, locale) : m.friend_share({}, locale)}</button>
+      </div>
+    {/if}
     <div class="profile-gift"><GiftCard /></div>
   </section>
 
@@ -155,6 +176,7 @@
   :global(html.dark) .profile-name-input { border-color:#0b1626;background:#2b4a70;color:#fffdf7; }
   .profile-editor { margin-top:.2rem; }
   .profile-invite { display:flex;align-items:center;justify-content:space-between;gap:.6rem;font-size:.9rem;font-weight:900; }
+  .profile-invite-friend { justify-content:flex-start; }
   .profile-invite :global(svg) { width:.85rem;height:.85rem; }
   .profile-invite-goal { display:grid;gap:.3rem; }
   .profile-invite-goal span { height:.35rem;border-radius:999px;background:linear-gradient(90deg,#2aabee calc(var(--share) * 100%),color-mix(in srgb,currentColor 12%,transparent) 0); }

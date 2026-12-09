@@ -38,6 +38,13 @@ function fakeDatabase() {
         if (!cards.has(id)) cards.set(id, { telegram_user_id: id, code, name, avatar, achievements: '[]', levels: '[]', streak: 0 });
         return [{}];
       }
+      if (text.startsWith('INSERT INTO wordcircle_player_cards (telegram_user_id, code)')) {
+        const [id, code] = params as [number, string];
+        if (!cards.has(id)) cards.set(id, { telegram_user_id: id, code, name: '', avatar: '{}', achievements: '[]', levels: '[]', streak: 0 });
+        return [{}];
+      }
+      if (text.startsWith('SELECT code FROM wordcircle_player_cards')) return [[...cards.values()].filter((card) => card.telegram_user_id === params[0]).map((card) => ({ code: card.code }))];
+      if (text.startsWith('SELECT telegram_user_id, name, avatar FROM wordcircle_player_cards')) return [[...cards.values()].filter((card) => card.code === params[0])];
       if (text.startsWith('SELECT name, avatar, achievements')) return [cards.has(Number(params[0])) ? [cards.get(Number(params[0]))] : []];
       if (text.startsWith('SELECT 1 AS yes FROM wordcircle_friends')) return [friends.some((row) => row.user_id === params[0] && row.friend_id === params[1]) ? [{ yes: 1 }] : []];
       if (text.startsWith('SELECT COUNT(*) AS n FROM wordcircle_friends')) return [[{ n: friends.filter((row) => row.user_id === params[0]).length }]];
@@ -146,6 +153,36 @@ describe('player cards', () => {
     expect((await call({ action: 'view', session: 'a'.repeat(32) })).statusCode).toBe(400);
   });
 
+  it('shares a friend link that makes both sides friends', async () => {
+    const { db, call } = setup();
+    db.links.set('device-ben-00000000000', BEN);
+    await call({ action: 'card', deviceId: 'device-anna-0000000000', card: { name: 'Anna', avatar: { hairStyle: 'bun' } } });
+    const mine = await call({ action: 'code', deviceId: 'device-anna-0000000000' });
+    expect(mine.body).toEqual({ ok: true, linked: true, code: expect.any(String) });
+    const code = mine.body.code as string;
+    expect(db.cards.get(ANNA)?.code).toBe(code);
+
+    expect((await call({ action: 'friendView', code, deviceId: 'device-ben-00000000000' })).body).toEqual({ ok: true, name: 'Anna', avatar: { hairStyle: 'bun' }, linked: true, self: false, friend: false });
+    expect((await call({ action: 'friendAdd', code, deviceId: 'device-ben-00000000000' })).body).toEqual({ ok: true, name: 'Anna', linked: true, self: false, friend: true });
+    expect(db.friends).toEqual(expect.arrayContaining([
+      expect.objectContaining({ user_id: BEN, friend_id: ANNA }),
+      expect.objectContaining({ user_id: ANNA, friend_id: BEN })
+    ]));
+    expect((await call({ action: 'friendView', code, deviceId: 'device-ben-00000000000' })).body.friend).toBe(true);
+    expect((await call({ action: 'friendView', code: 'unknowncode1', deviceId: 'device-ben-00000000000' })).statusCode).toBe(404);
+  });
+
+  it('does not friend yourself, and needs a Telegram account to add', async () => {
+    const { call } = setup();
+    const code = (await call({ action: 'code', deviceId: 'device-anna-0000000000' })).body.code as string;
+    expect((await call({ action: 'friendView', code, deviceId: 'device-anna-0000000000' })).body).toMatchObject({ self: true, friend: false, linked: true });
+    expect((await call({ action: 'friendAdd', code, deviceId: 'device-anna-0000000000' })).body).toMatchObject({ self: true, friend: false });
+
+    expect((await call({ action: 'code', deviceId: 'device-nobody-00000000' })).body).toEqual({ ok: true, linked: false, code: null });
+    expect((await call({ action: 'friendView', code, deviceId: 'device-nobody-00000000' })).body).toMatchObject({ linked: false, friend: false, self: false });
+    expect((await call({ action: 'friendAdd', code, deviceId: 'device-nobody-00000000' })).body).toMatchObject({ linked: false, friend: false });
+  });
+
   it('runs on the in-memory mock database used by the local server', async () => {
     const db = mockDatabase({
       links: [{ device_id: 'device-anna-0000000000', telegram_user_id: ANNA, chat_id: 111 }],
@@ -162,5 +199,8 @@ describe('player cards', () => {
     expect((await call({ action: 'friends', deviceId: 'device-anna-0000000000' })).body.friends).toEqual([expect.objectContaining({ code: 'friendcode1', name: 'Ben', mutual: false })]);
     expect((await call({ action: 'card', deviceId: 'device-anna-0000000000', card: { name: 'Anna', streak: 4 } })).body).toEqual({ ok: true, linked: true });
     expect(db.cards.find((entry) => entry.telegram_user_id === ANNA)).toMatchObject({ name: 'Anna', streak: 4 });
+    const mine = await call({ action: 'code', deviceId: 'device-anna-0000000000' });
+    expect(mine.body.code).toBe(db.cards.find((entry) => entry.telegram_user_id === ANNA)?.code);
+    expect((await call({ action: 'friendView', code: 'friendcode1', deviceId: 'device-anna-0000000000' })).body).toMatchObject({ name: 'Ben', friend: true, self: false, linked: true });
   });
 });

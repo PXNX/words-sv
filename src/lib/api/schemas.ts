@@ -94,3 +94,16 @@ export const FriendsSchema = v.object({
   linked: v.optional(v.boolean(), true),
   friends: v.optional(v.array(v.object({ ...PlayerCardSchema.entries, code: v.string(), mutual: v.boolean() })), [])
 });
+
+/** The learner's own friend-link code; null when the device has no Telegram account yet. */
+export const FriendCodeSchema = v.object({ ok: v.literal(true), linked: v.boolean(), code: v.nullable(v.string()) });
+/** What a friend link shows: who it belongs to and whether the visitor can add them. */
+export const FriendViewSchema = v.object({
+  ok: v.literal(true),
+  name: v.string(),
+  avatar: v.record(v.string(), v.string()),
+  linked: v.boolean(),
+  self: v.boolean(),
+  friend: v.boolean()
+});
+export const FriendAddSchema = v.object({ ok: v.literal(true), name: v.string(), linked: v.boolean(), self: v.boolean(), friend: v.boolean() });

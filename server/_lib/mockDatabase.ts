@@ -218,6 +218,13 @@ export function mockDatabase({ devices = {}, links = [], invites = [], gifts = [
 				if (!cards.some((entry) => entry.telegram_user_id === id)) cards.push({ telegram_user_id: id, code, name, avatar, achievements: '[]', levels: '[]', streak: 0 });
 				return [{}];
 			}
+			if (sql.startsWith('INSERT INTO wordcircle_player_cards (telegram_user_id, code)')) {
+				const [id, code] = params as [number, string];
+				if (!cards.some((entry) => entry.telegram_user_id === id)) cards.push({ telegram_user_id: id, code, name: '', avatar: '{}', achievements: '[]', levels: '[]', streak: 0 });
+				return [{}];
+			}
+			if (sql.startsWith('SELECT code FROM wordcircle_player_cards')) return [cards.filter((entry) => entry.telegram_user_id === params[0]).map((entry) => ({ code: entry.code }))];
+			if (sql.startsWith('SELECT telegram_user_id, name, avatar FROM wordcircle_player_cards')) return [cards.filter((entry) => entry.code === params[0])];
 			if (sql.startsWith('SELECT name, avatar, achievements, levels, streak FROM wordcircle_player_cards')) return [cards.filter((entry) => entry.telegram_user_id === params[0])];
 			if (sql.startsWith('SELECT 1 AS yes FROM wordcircle_friends')) return [friends.some((entry) => entry.user_id === params[0] && entry.friend_id === params[1]) ? [{ yes: 1 }] : []];
 			if (sql.startsWith('SELECT COUNT(*) AS n FROM wordcircle_friends')) return [[{ n: friends.filter((entry) => entry.user_id === params[0]).length }]];

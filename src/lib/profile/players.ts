@@ -5,7 +5,7 @@
  */
 import * as v from 'valibot';
 import { callApi } from '#lib/api/client.js';
-import { FriendToggleSchema, FriendsSchema, OkSchema, PlayerViewSchema, type PlayerCardSchema } from '#lib/api/schemas.js';
+import { FriendAddSchema, FriendCodeSchema, FriendsSchema, FriendToggleSchema, FriendViewSchema, OkSchema, PlayerViewSchema, type PlayerCardSchema } from '#lib/api/schemas.js';
 import { settings } from '#lib/state/settings.svelte.js';
 import { deviceId } from '#lib/streak/clientStreak.js';
 import { readEarnedAchievements } from '#lib/progress/achievements.js';
@@ -51,3 +51,21 @@ export function listFriends() {
 export function removeFriend(code: string) {
   return callApi('/api/profile/players', OkSchema, { body: { action: 'unfriend', deviceId: deviceId(), code } });
 }
+
+/** The code in the learner's own friend link; null until the device is signed in to Telegram. */
+export async function myFriendCode(): Promise<string | null> {
+  const reply = await callApi('/api/profile/players', FriendCodeSchema, { body: { action: 'code', deviceId: deviceId() } });
+  return reply.code;
+}
+
+/** Who a friend link belongs to, and whether this device may add them. */
+export function viewFriendInvite(code: string) {
+  return callApi('/api/profile/players', FriendViewSchema, { body: { action: 'friendView', code, deviceId: deviceId() } });
+}
+
+/** Adds the friend link's owner and is added back, so both sides see the friendship. */
+export function addFriendByCode(code: string) {
+  return callApi('/api/profile/players', FriendAddSchema, { body: { action: 'friendAdd', code, deviceId: deviceId() } });
+}
+
+export type FriendInvite = v.InferOutput<typeof FriendViewSchema>;

@@ -1,7 +1,8 @@
 <!--
-  What a friend sees when they open someone's invite link (`/join?c=…`): who invites them (their
-  character and name, once the inviter shared the link), the welcome gift, and the way into the bot,
-  where the invite is counted and the gift lands on their Telegram account.
+  What a friend sees when they open someone's link: an invite (`/join?c=…`) shows who invites
+  them, the welcome gift and the way into the bot, where the invite is counted and the gift lands
+  on their Telegram account; a friend link (`/join?f=…`) shows whose it is and adds the two as
+  friends right away.
 -->
 <script lang="ts">
   import { page } from '$app/state';
@@ -10,19 +11,27 @@
   import { settings } from '#lib/state/settings.svelte.js';
   import { num } from '#lib/format/num.svelte.js';
   import { fetchInviteCard, openTelegramLink, type InviteCard } from '#lib/settings/telegramClient.js';
+  import { addFriendByCode, viewFriendInvite, type FriendInvite } from './players.js';
   import { parseAvatar, defaultAvatar } from './avatar.js';
   import StoryCharacter from '#lib/story/StoryCharacter.svelte';
   import IconTelegram from '~icons/fa6-brands/telegram';
   import IconGift from '~icons/material-symbols/featured-seasonal-and-gifts-rounded';
+  import IconFriends from '~icons/material-symbols/handshake-rounded';
 
   const locale = $derived({ locale: settings.interfaceLocale });
   const interfaceDirection = $derived(getTextDirection(settings.interfaceLocale));
   const code = $derived(page.url.searchParams.get('c') ?? '');
+  const friendCode = $derived(page.url.searchParams.get('f') ?? '');
 
   let card = $state<InviteCard | null>(null);
   let status = $state<'loading' | 'ready' | 'unknown'>('loading');
+  let friendCard = $state<FriendInvite | null>(null);
+  let friendStatus = $state<'loading' | 'ready' | 'unknown'>('loading');
+  let added = $state(false);
+  let addBusy = $state(false);
 
   $effect(() => {
+    if (friendCode) return;
     const wanted = code;
     if (!/^[a-zA-Z0-9_-]{8,24}$/.test(wanted)) {
       status = 'unknown';
@@ -36,20 +45,86 @@
     });
   });
 
+  $effect(() => {
+    const wanted = friendCode;
+    if (!wanted) return;
+    if (!/^[a-zA-Z0-9_-]{6,24}$/.test(wanted)) {
+      friendStatus = 'unknown';
+      return;
+    }
+    friendStatus = 'loading';
+    void viewFriendInvite(wanted).then((answer) => {
+      if (wanted !== friendCode) return;
+      friendCard = answer;
+      friendStatus = 'ready';
+    }).catch(() => {
+      if (wanted === friendCode) friendStatus = 'unknown';
+    });
+  });
+
   const avatar = $derived((card?.avatar && parseAvatar(JSON.stringify(card.avatar))) || defaultAvatar);
   const name = $derived(card?.name?.trim() || '');
   const title = $derived(name ? m.join_title({ name }, locale) : m.join_title_friend({}, locale));
   const how = $derived(name ? m.join_gift_how({ name }, locale) : m.join_gift_how_friend({}, locale));
+  const friendAvatar = $derived((friendCard?.avatar && parseAvatar(JSON.stringify(friendCard.avatar))) || defaultAvatar);
+  const friendName = $derived(friendCard?.name?.trim() || '');
 
   function accept(event: MouseEvent) {
     if (!card) return;
     event.preventDefault();
     openTelegramLink(card.startUrl);
   }
+
+  async function addFriend() {
+    if (!friendCode || addBusy) return;
+    addBusy = true;
+    try {
+      const reply = await addFriendByCode(friendCode);
+      if (friendCard) friendCard = { ...friendCard, linked: reply.linked, self: reply.self, friend: reply.friend };
+      if (reply.friend) added = true;
+    } catch {
+      /* stays open, the button can be tried again */
+    } finally {
+      addBusy = false;
+    }
+  }
 </script>
 
-<section class="join-view stagger-in" dir={interfaceDirection} lang={settings.interfaceLocale} aria-busy={status === 'loading'}>
-  {#if status === 'unknown'}
+<section class="join-view stagger-in" dir={interfaceDirection} lang={settings.interfaceLocale} aria-busy={friendCode ? friendStatus === 'loading' : status === 'loading'}>
+  {#if friendCode}
+    {#if friendStatus === 'unknown'}
+      <header class="join-hero">
+        <span class="join-avatar" aria-hidden="true"><StoryCharacter id="lilith" mood="happy" /></span>
+        <h1>{m.join_title_friend({}, locale)}</h1>
+        <p>{m.join_unknown({}, locale)}</p>
+      </header>
+      <a class="btn-play join-cta" href="/">{m.join_browse({}, locale)}</a>
+    {:else}
+      <header class="join-hero">
+        <span class="join-avatar" class:join-avatar-waiting={friendStatus === 'loading'} aria-hidden="true"><StoryCharacter id="kumar" avatar={friendAvatar} mood="happy" /><span class="join-hearts"><b>♥</b><b>♥</b></span></span>
+        <h1>{friendStatus === 'loading' || !friendName ? m.join_title_friend({}, locale) : m.join_friend_title({ name: friendName }, locale)}</h1>
+        <p>{m.join_friend_lead({}, locale)}</p>
+      </header>
+
+      <div class="join-actions" style="--i:1">
+        {#if added}
+          <strong class="join-friend-note">{m.join_friend_added({}, locale)}</strong>
+          <a class="btn-play join-cta" href="/profile">{m.join_friend_profile({}, locale)}</a>
+        {:else if friendStatus === 'ready' && friendCard}
+          {#if friendCard.self}
+            <small class="join-friend-note">{m.join_friend_self({}, locale)}</small>
+          {:else if friendCard.friend}
+            <small class="join-friend-note">{m.join_friend_already({}, locale)}</small>
+          {:else if friendCard.linked}
+            <button type="button" class="btn-play btn-play-ink join-cta" disabled={addBusy} onclick={addFriend}><IconFriends aria-hidden="true" />{m.player_add_friend({}, locale)}</button>
+          {:else}
+            <small class="join-friend-note">{m.join_friend_sign_in({}, locale)}</small>
+          {/if}
+        {/if}
+        <a class="join-browse" href="/">{m.join_browse({}, locale)}</a>
+      </div>
+    {/if}
+  {:else if status === 'unknown'}
     <header class="join-hero">
       <span class="join-avatar" aria-hidden="true"><StoryCharacter id="lilith" mood="happy" /></span>
       <h1>{m.join_title_friend({}, locale)}</h1>
@@ -107,6 +182,7 @@
   .join-cta :global(svg) { width:1.1rem;height:1.1rem; }
   .join-cta[aria-disabled='true'] { opacity:.6;pointer-events:none; }
   .join-actions small { color:var(--text-soft);font-size:.8125rem;font-weight:700;line-height:1.4; }
+  .join-friend-note { color:var(--text);font-size:.95rem;font-weight:900;line-height:1.4; }
   .join-browse { margin-top:.3rem;color:var(--text-soft);font-size:.875rem;font-weight:800; }
   @media (prefers-reduced-motion: reduce) { .join-avatar, .join-hearts b { animation:none; } .join-hearts b { opacity:1; } }
 </style>

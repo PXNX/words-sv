@@ -8,11 +8,14 @@
  * On the game pages players are known by their page id (a hash, see `playerId`), never by Telegram id;
  * outside them, friends are known by the card's random code.
  *
- *   POST { action: 'card', session | deviceId, card }       -> { ok }
+ *   POST { action: 'card', session | deviceId, card }       -> { ok, linked }
  *   POST { action: 'view', session, player }                -> { ok, card, friend }
  *   POST { action: 'add' | 'remove', session, player }      -> { ok, friend }
  *   POST { action: 'friends', deviceId }                    -> { ok, linked, friends: [card + code, mutual] }
  *   POST { action: 'unfriend', deviceId, code }             -> { ok }
+ *   POST { action: 'code', deviceId }                       -> { ok, linked, code } (own link code)
+ *   POST { action: 'friendView', code, deviceId }           -> { ok, name, avatar, linked, self, friend }
+ *   POST { action: 'friendAdd', code, deviceId }            -> { ok, name, linked, self, friend }
  */
 import * as v from 'valibot';
 import { isMethod, readJson, respond } from '../_lib/http.js';
@@ -100,12 +103,16 @@ function cardView(row: Row | undefined, fallback: { name?: unknown; avatar?: unk
 }
 
 const Card = v.record(v.string(), v.unknown());
+const LinkCode = v.pipe(v.string(), v.regex(/^[\w-]{6,24}$/));
 const Request = v.variant('action', [
 	v.object({ action: v.literal('card'), session: v.optional(SessionIdSchema), deviceId: v.optional(v.string()), card: Card }),
 	v.object({ action: v.literal('view'), session: SessionIdSchema, player: v.number() }),
 	v.object({ action: v.picklist(['add', 'remove']), session: SessionIdSchema, player: v.number() }),
 	v.object({ action: v.literal('friends'), deviceId: v.string() }),
-	v.object({ action: v.literal('unfriend'), deviceId: v.string(), code: v.pipe(v.string(), v.regex(/^[\w-]{6,16}$/)) })
+	v.object({ action: v.literal('unfriend'), deviceId: v.string(), code: v.pipe(v.string(), v.regex(/^[\w-]{6,16}$/)) }),
+	v.object({ action: v.literal('code'), deviceId: v.string() }),
+	v.object({ action: v.literal('friendView'), code: LinkCode, deviceId: v.optional(v.string()) }),
+	v.object({ action: v.literal('friendAdd'), code: LinkCode, deviceId: v.string() })
 ]);
 
 const validDeviceId = (value: unknown): value is string => typeof value === 'string' && /^[a-zA-Z0-9_-]{16,64}$/.test(value);
@@ -192,6 +199,37 @@ export function createPlayersEndpoint({ databaseProvider = telegramDatabaseProvi
 					[userId, FRIENDS_MAX]
 				);
 				return respond(res, 200, { ok: true, linked: true, friends: (rows as Row[]).map((row) => ({ code: String(row.code), mutual: Boolean(row.mutual), ...cardView(row) })) });
+			}
+
+			if (body.action === 'code') {
+				if (!validDeviceId(body.deviceId)) return respond(res, 400, { ok: false, error: 'invalid_request' });
+				const userId = await userOfDevice(db, body.deviceId);
+				if (!userId) return respond(res, 200, { ok: true, linked: false, code: null });
+				// A card (and with it a stable link code) exists from the first time a link is shared.
+				await db.execute('INSERT INTO wordcircle_player_cards (telegram_user_id, code) VALUES (?, ?) ON CONFLICT (telegram_user_id) DO NOTHING', [userId, newCode(9)]);
+				const [[row]] = await db.execute('SELECT code FROM wordcircle_player_cards WHERE telegram_user_id = ? LIMIT 1', [userId]);
+				return respond(res, 200, { ok: true, linked: true, code: row?.code ? String(row.code) : null });
+			}
+
+			if (body.action === 'friendView' || body.action === 'friendAdd') {
+				if (body.action === 'friendAdd' && !validDeviceId(body.deviceId)) return respond(res, 400, { ok: false, error: 'invalid_request' });
+				const [[card]] = await db.execute('SELECT telegram_user_id, name, avatar FROM wordcircle_player_cards WHERE code = ? LIMIT 1', [body.code]);
+				if (!card) return respond(res, 404, { ok: false, error: 'not_found' });
+				const owner = Number(card.telegram_user_id);
+				const name = String(card.name ?? '');
+				const viewer = validDeviceId(body.deviceId) ? await userOfDevice(db, body.deviceId) : null;
+				const self = viewer !== null && viewer === owner;
+				if (body.action === 'friendView') {
+					return respond(res, 200, { ok: true, name, avatar: parse<Record<string, string>>(card.avatar, {}), linked: viewer !== null, self, friend: viewer !== null && !self ? await isFriend(db, viewer, owner) : false });
+				}
+				if (viewer === null) return respond(res, 200, { ok: true, name, linked: false, self: false, friend: false });
+				if (self) return respond(res, 200, { ok: true, name, linked: true, self: true, friend: false });
+				const [[count]] = await db.execute('SELECT COUNT(*) AS n FROM wordcircle_friends WHERE user_id = ?', [viewer]);
+				if (Number(count?.n ?? 0) >= FRIENDS_MAX) return respond(res, 409, { ok: false, error: 'too_many_friends' });
+				// The link is the owner's own invitation, so both sides are friends right away.
+				await db.execute('INSERT INTO wordcircle_friends (user_id, friend_id) VALUES (?, ?) ON CONFLICT (user_id, friend_id) DO NOTHING', [viewer, owner]);
+				await db.execute('INSERT INTO wordcircle_friends (user_id, friend_id) VALUES (?, ?) ON CONFLICT (user_id, friend_id) DO NOTHING', [owner, viewer]);
+				return respond(res, 200, { ok: true, name, linked: true, self: false, friend: true });
 			}
 
 			const session = await sessionOf(db, body.session);
