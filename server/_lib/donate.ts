@@ -1,5 +1,5 @@
 // Voluntary donations in Telegram Stars from the app: any amount from DONATE_MIN to DONATE_MAX. The
-// payload is the bot's `donation:<amount>:<user>` (bot/bot/donations.py), with user 0 when the device
+// payload is the bot's `donation:<amount>:<user>` (bot/src/donations.rs), with user 0 when the device
 // is not signed in, so anyone who opens the link may pay it. The bot checks and records the payment.
 export const DONATE_MIN = 500;
 export const DONATE_MAX = 10_000;

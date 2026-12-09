@@ -1,6 +1,6 @@
 /*
  * Scribble: one player draws a word, the others guess it. Pure rules, shared by the app's modes and
- * mirrored by the bot (bot/bot/scribble.py) for guesses in a Telegram group:
+ * mirrored by the bot (bot/src/games.rs) for guesses in a Telegram group:
  * - which words can be drawn (concrete words that have a picture, src/lib/learn/pictures.ts),
  * - the word choices and answer options,
  * - when a guess counts (case, accents, articles and a typo in a long word do not matter),

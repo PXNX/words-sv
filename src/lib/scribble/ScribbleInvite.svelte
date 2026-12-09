@@ -1,7 +1,7 @@
 <!--
   The small "Invite" button at the top of Scribble: a share menu to play with others.
   - Telegram group: Telegram's group picker adds @word_circle_bot to the chosen group and starts it
-    with `scribble`, so the bot posts the Scribble game there (bot/bot/handlers.py).
+    with `scribble`, so the bot posts the Scribble game there (bot/src/handlers.rs).
   - Send on Telegram: Telegram's share sheet with a link to Scribble, for any chat.
   - Elsewhere: the device's own share sheet, or copying the link where there is none.
 -->

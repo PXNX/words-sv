@@ -20,7 +20,7 @@ translated.
 
 #### legal
 - The legal pages now live at English URLs (`/privacy`, `/imprint`, `/terms`, `/withdrawal`); old links redirect
-- The legal pages are written in English, and the terms cover Pro and the other Stars purchases instead of donations only; the payment screen states the waiver of the right of withdrawal
+- The legal pages are written in English, and the terms cover Pro, the other Stars purchases and donations; the payment screen states the waiver of the right of withdrawal
 
 #### home
 - The day card leads with your next step; the five-minute goal and the second "review due" row are gone, the tricky words sit next to "Surprise me"

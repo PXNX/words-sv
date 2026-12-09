@@ -1,7 +1,7 @@
 <!--
   A small "Donate" link: opens a field for the amount of Telegram Stars (at least DONATE_MIN) and
   then the Stars invoice, in the Mini App right there, elsewhere in Telegram. A donation unlocks
-  nothing; the bot thanks the donor and records it (bot/bot/donations.py).
+  nothing; the bot thanks the donor and records it (bot/src/donations.rs).
 -->
 <script lang="ts">
   import * as v from 'valibot';

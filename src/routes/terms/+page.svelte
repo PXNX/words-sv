@@ -15,6 +15,7 @@
     <li><strong>WordCircle Pro</strong> is a subscription that renews every 30 days. While it runs, one missed day a week does not break your streak. You can cancel it at any time in Telegram; it then ends at the close of the current period.</li>
     <li><strong>Streak freezes, looks for your character and Pro gifts</strong> are one-off purchases. A Pro gift is a link that gives one friend Pro once.</li>
     <li>Purchases are made through the Telegram bot and paid in Telegram Stars. You buy Stars from Telegram or your device's app store; their terms and prices apply to that purchase.</li>
+    <li><strong>Donations</strong> are voluntary gifts (§ 516 BGB) to support the app. They unlock nothing and are not refunded, except after a duplicate payment or one caused by a technical fault.</li>
     <li>What you buy is linked to your Telegram account and becomes available as soon as the payment is confirmed.</li>
   </ul>
 
