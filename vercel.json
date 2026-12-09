@@ -7,7 +7,8 @@
   "outputDirectory": "build",
   "routes": [
     { "handle": "filesystem" },
-    { "src": "/(circle(?:/definitions)?|wordle|hangman|anagram|pairs|scribble|taboo|vocab|sentence(?:/full)?|pronunciation|shadowing|speaking|conversation|alltag|grammar(?:/topics)?|stories|reading|listen|listening-lab|profile(?:/[^/]+)?|invite|progress|repeat|stats|settings|script|changelog|placement|mock|dictionary|insights(?:/admin)?|credits|store|privacy|imprint|terms|withdrawal)/?", "dest": "/$1/index.html" },
+    { "src": "/(circle(?:/definitions)?|wordle|hangman|anagram|pairs|scribble|taboo|vocab|sentence(?:/full)?|pronunciation|shadowing|speaking|conversation|alltag|grammar(?:/topics)?|stories|reading|listen|listening-lab|profile|invite|progress|repeat|stats|settings|script|changelog|placement|mock|dictionary|insights(?:/admin)?|credits|store|privacy|imprint|terms|withdrawal)/?", "dest": "/$1/index.html" },
+    { "src": "/profile/[^/]+/?", "dest": "/profile/[code]/index.html" },
     { "src": "/datenschutz/?", "status": 308, "headers": { "Location": "/privacy" } },
     { "src": "/impressum/?", "status": 308, "headers": { "Location": "/imprint" } },
     { "src": "/bedingungen/?", "status": 308, "headers": { "Location": "/terms" } },
