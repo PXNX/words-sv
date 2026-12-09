@@ -145,7 +145,8 @@
   .profile-editor { margin-top:.2rem; }
   .profile-progress { display:flex;align-items:center;justify-content:space-between;gap:.4rem;margin-top:.2rem;padding-top:.6rem;border-top:1.5px dashed color-mix(in srgb, currentColor 18%, transparent);color:var(--color-accent);font-size:.9rem;font-weight:900;text-decoration:none; }
   .profile-progress :global(svg) { width:1.1rem;height:1.1rem; transition: transform .2s ease; }
-  .profile-progress:hover :global(svg) { transform: translateX(3px); }
+  .profile-progress:hover :global(svg) { translate: 3px 0; }
+  :global([dir='rtl']) .profile-progress:hover :global(svg) { translate: -3px 0; }
   .profile-invite { display:flex;align-items:center;justify-content:space-between;gap:.6rem;font-size:.9rem;font-weight:900; }
   .profile-invite :global(svg) { width:.85rem;height:.85rem; }
   .profile-invite-goal { display:grid;gap:.3rem; }
