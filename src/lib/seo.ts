@@ -254,12 +254,6 @@ export const pages: Record<string, PageMeta> = {
     kicker: 'Profil',
     icon: 'account-circle-rounded'
   },
-  '/invite': {
-    title: 'Freunde einladen',
-    description: 'Teile deinen Einladungslink: Freunde lernen mit dir, und du sammelst Glut und Belohnungen.',
-    kicker: 'Freunde',
-    icon: 'group-add-rounded'
-  },
   '/join': {
     title: 'Einladung zu WordCircle',
     description: 'Ein Freund lädt dich zu WordCircle ein: gemeinsam Wörter lernen, mit einem Willkommensgeschenk.',

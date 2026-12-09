@@ -21,7 +21,6 @@
   import { proActive } from '#lib/store/storeClient.svelte.js';
   import ProBadge from './ProBadge.svelte';
   import IconShare from '~icons/material-symbols/share-rounded';
-  import IconChevronRight from '~icons/material-symbols/chevron-right-rounded';
   import IconEdit from '~icons/material-symbols/edit-rounded';
   import IconCheck from '~icons/material-symbols/check-circle-rounded';
   import IconClose from '~icons/material-symbols/close-rounded';
@@ -122,7 +121,6 @@
       {/if}
       <small class="profile-invite-pro">{m.invite_pro_hint({ days: num(7) }, locale)}</small>
     {/if}
-    <a class="profile-progress" href="/invite">{m.invite_how_title({}, locale)}<IconChevronRight aria-hidden="true" class="rtl:rotate-180" /></a>
     <div class="profile-gift"><GiftCard /></div>
   </section>
 
@@ -156,10 +154,6 @@
   .profile-edit:focus-visible,.profile-name-input:focus-visible { outline:2px solid #e6a527;outline-offset:2px; }
   :global(html.dark) .profile-name-input { border-color:#0b1626;background:#2b4a70;color:#fffdf7; }
   .profile-editor { margin-top:.2rem; }
-  .profile-progress { display:flex;align-items:center;justify-content:space-between;gap:.4rem;margin-top:.2rem;padding-top:.6rem;border-top:1.5px dashed color-mix(in srgb, currentColor 18%, transparent);color:var(--color-accent);font-size:.9rem;font-weight:900;text-decoration:none; }
-  .profile-progress :global(svg) { width:1.1rem;height:1.1rem; transition: transform .2s ease; }
-  .profile-progress:hover :global(svg) { translate: 3px 0; }
-  :global([dir='rtl']) .profile-progress:hover :global(svg) { translate: -3px 0; }
   .profile-invite { display:flex;align-items:center;justify-content:space-between;gap:.6rem;font-size:.9rem;font-weight:900; }
   .profile-invite :global(svg) { width:.85rem;height:.85rem; }
   .profile-invite-goal { display:grid;gap:.3rem; }
@@ -168,5 +162,4 @@
   :global(html.dark) .profile-invite-goal small { color:#9cc8ec; }
   .profile-invite-pro { font-size:.8125rem;font-weight:700;line-height:1.4;color:var(--text-soft); }
   .profile-gift { margin-top:.2rem; }
-  @media (prefers-reduced-motion:reduce) { .profile-progress :global(svg) { transition:none; } .profile-progress:hover :global(svg) { transform:none; } }
 </style>

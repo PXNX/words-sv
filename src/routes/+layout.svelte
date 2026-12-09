@@ -81,7 +81,7 @@ import { haptic } from '#lib/feedback/haptics.js';
 	});
 
 	const isHome = $derived(routePath === '/');
-	const isListPage = $derived(routePath === '/settings' || routePath === '/progress' || routePath === '/repeat' || routePath === '/dictionary' || routePath === '/insights' || routePath === '/profile' || routePath === '/invite');
+	const isListPage = $derived(routePath === '/settings' || routePath === '/progress' || routePath === '/repeat' || routePath === '/dictionary' || routePath === '/insights' || routePath === '/profile');
 	// The hub pages share the dock; inside a mode the corner's home button leads back instead.
 	const isHub = $derived(isHome || (isListPage && routePath !== '/insights'));
 	// A game opened from Telegram's Play button stays that game: no way out into the rest of the app.

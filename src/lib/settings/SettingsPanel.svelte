@@ -36,7 +36,6 @@
   import IconLight from '~icons/material-symbols/light-mode-rounded';
   import IconLanguage from '~icons/material-symbols/language-rounded';
   import IconShare from '~icons/material-symbols/share-rounded';
-  import IconGroup from '~icons/material-symbols/group-add-rounded';
   import IconTelegram from '~icons/fa6-brands/telegram';
   import IconStats from '~icons/material-symbols/query-stats-rounded';
   import IconVibrate from '~icons/material-symbols/vibration-rounded';
@@ -294,7 +293,6 @@
 
     <SettingsGroup id="about" index={5} accent="#e86a9a" title={m.settings_section_support({}, locale)}>
       {#snippet icon()}<IconInfo />{/snippet}
-      <a class="settings-nav" href="/invite"><IconGroup aria-hidden="true" /><span>{m.invite_title({}, locale)}</span><IconChevronRight aria-hidden="true" class="rtl:rotate-180" /></a>
       <button type="button" class="settings-nav" onclick={shareApp}><IconShare aria-hidden="true" /><span>{m.share_app({}, locale)}</span><IconChevronRight aria-hidden="true" class="rtl:rotate-180" /></button>
       {#if telegramHref}<a class="settings-nav" href={telegramHref} target="_blank" rel="noreferrer"><IconTelegram aria-hidden="true" /><span>{m.telegram_share({}, locale)}</span><IconChevronRight aria-hidden="true" class="rtl:rotate-180" /></a>{/if}
       <button type="button" class="settings-nav" onclick={openChangelog}>

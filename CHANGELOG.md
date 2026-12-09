@@ -16,9 +16,9 @@ translated.
 #### settings
 - Settings are grouped plainly into Learning, Reminders, App behavior, Privacy and data, and About and support; nothing has to be unfolded any more
 - Voices and AI models keep their own page, now linked from App behavior together with the date and number formats
-- Invite friends, the Telegram channel and donating sit together under About and support
+- The Telegram channel and donating sit together under About and support
 - One switch turns streak reminders on: in Telegram when you are signed in there, otherwise as a notification on the device
-- Switching the level shows a spinner and a turning ring on the level you picked, then switches once its stories and texts are there; the language pickers spin too
+- Switching the level shows a smooth comet spinner and a soft glowing ring on the level you picked, then switches once its stories and texts are there; the language pickers spin too
 - The GitHub link is gone
 - The shop link and the "show the tutorials again" entry are gone
 
@@ -41,6 +41,7 @@ translated.
 - The profile page is just your name and your look now: the round previews, the hint, the duplicate name with its share button and the level badges are gone
 - A Pro member's profile card is gold-trimmed with a shining Pro badge, on the profile and on the progress page
 - The public profile page and the separate shop page are gone; a profile you shared earlier is unpublished on your next visit
+- The invite page is gone; your invite link, your friends count and the reward progress stay on the profile page
 
 #### store
 - Prices in Stars show Telegram's star and the amount, without a second emoji star
@@ -79,7 +80,6 @@ translated.
 
 #### settings
 - The accepted terms stay ticked, and the consent sentence follows the interface language
-- The second profile row is the invite shortcut it always was
 
 #### friends
 - A player's card opens from a group scoreboard for 30 days after the game was started, not only for 24 hours
