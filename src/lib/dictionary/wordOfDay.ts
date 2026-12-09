@@ -45,8 +45,14 @@ export function wordOfDayPool(words: readonly string[], states: ReadonlyArray<Re
     .map(({ rank: _rank, ...pick }) => pick);
 }
 
-/** The pick for a day: the same word for the same day and language, a new one on the next day. */
+/**
+ * The pick for a day: the same word for the same day and language, a new one on the next day. It
+ * comes from the best tier of the (sorted) pool, so missed words really are preferred over the rest.
+ */
 export function pickWordOfDay(pool: readonly WordOfDayPick[], dateKey: string, salt = ''): WordOfDayPick | null {
   if (!pool.length) return null;
-  return pool[dayHash(`${dateKey}|${salt}`) % pool.length] ?? null;
+  const tier = (pick: WordOfDayPick) => pick.missed ? 3 : pick.due && pick.repetitions > 0 ? 2 : pick.repetitions === 0 ? 1 : 0;
+  const best = tier(pool[0]!);
+  const candidates = pool.filter((pick) => tier(pick) === best);
+  return candidates[dayHash(`${dateKey}|${salt}`) % candidates.length] ?? null;
 }

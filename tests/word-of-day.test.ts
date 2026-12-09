@@ -28,4 +28,10 @@ describe('word of the day', () => {
     expect(pool.some((pick) => pick.word === first!.word)).toBe(true);
     expect(pickWordOfDay([], '2026-12-07')).toBeNull();
   });
+
+  it('picks from the best tier, so a missed word wins over unpractised ones', () => {
+    const words = ['Haus', 'Baum', 'Katze', 'Mond', 'Stern', 'Tisch'];
+    const pool = wordOfDayPool(words, words.map(() => undefined), new Map([['Mond', 1]]), 20);
+    for (const day of ['2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04']) expect(pickWordOfDay(pool, day, 'de')?.word).toBe('Mond');
+  });
 });
