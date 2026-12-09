@@ -2,12 +2,17 @@
   import { m } from '#lib/paraglide/messages.js';
   import { settings } from '#lib/state/settings.svelte.js';
   import ConversationMode from '#lib/conversation/ConversationMode.svelte';
+  import GameToolbar from '#lib/app/GameToolbar.svelte';
+  import AiModeSettings from '#lib/app/AiModeSettings.svelte';
 
   const locale = $derived({ locale: settings.interfaceLocale });
 </script>
 
 <!-- The conversation pulls in the model runtime: a failure there should say so, not leave a blank page. -->
 <svelte:boundary>
+  <GameToolbar>
+    {#snippet gameSettings()}<AiModeSettings voice llm="conversation" />{/snippet}
+  </GameToolbar>
   <ConversationMode />
   {#snippet failed(error)}
     <div class="boundary-fallback">

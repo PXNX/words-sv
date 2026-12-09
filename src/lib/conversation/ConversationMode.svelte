@@ -274,6 +274,8 @@
   const bargeIn = $derived(audioMode === 'duplex');
   // What the partner is saying right now, to tell the learner's voice from the speaker's echo.
   let speakingText = '';
+  // Letters and digits only, so "Hallo, wie geht's?" and the transcript "hallo wie gehts" compare equal.
+  const echoKey = (text: string) => text.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
 
   function startListening() {
     if (!recognitionCtor || phase === 'thinking') return;
@@ -296,7 +298,8 @@
       if (!interrupting) liveHeard = text;
       if (result?.isFinal && text) {
         // The partner's own voice through the speakers is not the learner speaking.
-        if (interrupting && speakingText.toLowerCase().includes(text.toLowerCase())) return;
+        const heardKey = echoKey(text);
+        if (interrupting && heardKey && echoKey(speakingText).includes(heardKey)) return;
         finalText = text;
         if (interrupting) { stopAudio(); phase = 'listening'; }
       }
@@ -309,8 +312,12 @@
       if (recognition !== instance) return;
       recognition = null;
       liveHeard = '';
-      // Without words the interrupt was only noise: the reply keeps going.
-      if (interrupting && !finalText) return;
+      // Without words the interrupt was only noise (or the echo): the reply keeps going, and the
+      // learner can still cut in for the rest of it.
+      if (interrupting && !finalText) {
+        if (phase === 'speaking' && recognitionSupported) startListening();
+        return;
+      }
       phase = 'waiting';
       if (finalText) void submit(finalText);
     };
