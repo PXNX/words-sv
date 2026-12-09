@@ -18,6 +18,8 @@
   import { checkInviteRewards } from './cosmetics.svelte.js';
   import { INVITE_REWARD_TARGET } from './cosmetics.js';
   import { noteLinked } from '#lib/sync/cloudSync.svelte.js';
+  import { proActive } from '#lib/store/storeClient.svelte.js';
+  import ProBadge from './ProBadge.svelte';
   import IconShare from '~icons/material-symbols/share-rounded';
   import IconChevronRight from '~icons/material-symbols/chevron-right-rounded';
   import IconEdit from '~icons/material-symbols/edit-rounded';
@@ -26,6 +28,7 @@
 
   const locale = $derived({ locale: settings.interfaceLocale });
   const interfaceDirection = $derived(getTextDirection(settings.interfaceLocale));
+  const isPro = $derived(proActive());
 
   let telegram = $state<TelegramStatus | null>(null);
   let inviteCopied = $state(false);
@@ -81,8 +84,8 @@
 <section class="profile-view stagger-in" dir={interfaceDirection} lang={settings.interfaceLocale} aria-label={m.profile_title({}, locale)}>
   <h1 class="profile-title">{m.profile_title({}, locale)}</h1>
 
-  <section class="panel-play profile-card" style="--i:0" aria-labelledby="profile-me-heading">
-    <h2 id="profile-me-heading" class="profile-kicker">{m.profile_title({}, locale)}</h2>
+  <section class="panel-play profile-card" class:pro={isPro} style="--i:0" aria-labelledby="profile-me-heading">
+    <h2 id="profile-me-heading" class="profile-kicker">{m.profile_title({}, locale)}{#if isPro} <ProBadge />{/if}</h2>
     <div class="profile-head">
       <div class="profile-me">
         {#if editingName}
@@ -133,7 +136,13 @@
   .profile-view { flex:1 1 auto;min-height:0;display:grid;grid-auto-rows:max-content;align-content:start;gap:1rem;padding:clamp(2.9rem,10vw,3.6rem) clamp(1rem,5vw,2rem) clamp(1.2rem,5vw,2rem);overflow-x:hidden;overflow-y:auto;font-family:var(--font-body); }
   .profile-title { margin:0;text-align:center;color:var(--text);font-family:var(--font-display);font-size:clamp(1.6rem,7vw,2.2rem);font-weight:400;letter-spacing:-.03em;line-height:1; }
   @media (min-width:760px) { .profile-view { grid-template-columns:repeat(2,minmax(0,1fr));align-items:start; } .profile-title { grid-column:1 / -1; } .profile-card:last-child { grid-column:1 / -1; } }
-  .profile-card { display:grid;gap:.6rem;padding:.9rem .95rem 1rem; }
+  .profile-card { position:relative;display:grid;gap:.6rem;padding:.9rem .95rem 1rem; }
+  /* Pro members get a warmer, gold-trimmed card; it is only a look, nothing moves. */
+  .profile-card.pro { border-color:#e6a527;background:linear-gradient(160deg,#fff8e6,#fffdf7 60%);box-shadow:0 0 0 1.5px rgba(230,165,39,.35); }
+  .profile-card.pro::after { content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at 100% 0,rgba(230,165,39,.22),transparent 45%); }
+  .profile-card.pro .profile-kicker { display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;color:#a45e38; }
+  :global(html.dark) .profile-card.pro { background:linear-gradient(160deg,#4a3a1a,#213a5d 60%); }
+  :global(html.dark) .profile-card.pro .profile-kicker { color:#f0c46a; }
   .profile-achievements { display:grid; }
   @media (min-width:760px) { .profile-achievements { grid-column:1 / -1; } }
   .profile-kicker { margin:0;color:var(--color-accent);font-size:.8125rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase; }

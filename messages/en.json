@@ -954,6 +954,8 @@
   "store_pro_title": "WordCircle Pro",
   "store_pro_benefit": "One missed day a week does not break your streak – before any of your freezes is used.",
   "store_pro_terms": "{stars} Stars every 30 days · cancel any time in Telegram",
+  "store_pro_buy": "{stars} / {days} days",
+  "store_pro_buy_label": "Buy WordCircle Pro: {stars} Stars for {days} days",
   "store_pro_active": "Pro is active until {date}",
   "store_sets": "Sets",
   "store_buy": "{stars}",

@@ -10,7 +10,7 @@
   import { num } from '#lib/format/num.svelte.js';
   import { haptic } from '#lib/feedback/haptics.js';
   import { network } from '#lib/offline/network.svelte.js';
-  import { proDaysLeft, PRODUCTS } from './catalog.js';
+  import { PRO_PERIOD_DAYS, proDaysLeft, PRODUCTS } from './catalog.js';
   import { cloudSync } from '#lib/sync/cloudSync.svelte.js';
   import { buy, proActive, storeState } from './storeClient.svelte.js';
   import StoreSignIn from './StoreSignIn.svelte';
@@ -42,7 +42,7 @@
   </div>
   {#if !active}
     {#if linked}
-      <button type="button" class="btn-play btn-play-ink btn-play-sm pro-buy" disabled={storeState.buying !== null || !network.online} onclick={purchase} aria-label={m.store_buy_label({ stars: num(pro.stars) }, locale)}><StarsIcon />{m.store_buy({ stars: num(pro.stars) }, locale)}</button>
+      <button type="button" class="btn-play btn-play-ink btn-play-sm pro-buy" disabled={storeState.buying !== null || !network.online} onclick={purchase} aria-label={m.store_pro_buy_label({ stars: num(pro.stars), days: num(PRO_PERIOD_DAYS) }, locale)}><StarsIcon />{m.store_pro_buy({ stars: num(pro.stars), days: num(PRO_PERIOD_DAYS) }, locale)}</button>
     {:else if showSignIn}
       <div class="pro-signin"><StoreSignIn /></div>
     {/if}

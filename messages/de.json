@@ -954,6 +954,8 @@
   "store_pro_title": "WordCircle Pro",
   "store_pro_benefit": "Ein verpasster Tag pro Woche unterbricht deine Serie nicht – noch bevor ein Schutz verbraucht wird.",
   "store_pro_terms": "{stars} Sterne alle 30 Tage · jederzeit in Telegram kündbar",
+  "store_pro_buy": "{stars} / {days} Tage",
+  "store_pro_buy_label": "WordCircle Pro kaufen: {stars} Sterne für {days} Tage",
   "store_pro_active": "Pro läuft bis {date}",
   "store_sets": "Sets",
   "store_buy": "{stars}",

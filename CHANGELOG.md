@@ -39,10 +39,12 @@ translated.
 #### profile
 - Your name and your look are changed on the profile page; the profile card on the progress page links there
 - The profile page is just your name and your look now: the round previews, the hint, the duplicate name with its share button and the level badges are gone
+- A Pro member's profile card is gold-trimmed with a shining Pro badge, on the profile and on the progress page
 - The public profile page and the separate shop page are gone; a profile you shared earlier is unpublished on your next visit
 
 #### store
 - Prices in Stars show Telegram's star and the amount, without a second emoji star
+- The Pro button shows the price and the period together: 75 Stars / 30 days
 
 #### ai
 - The AI page is a stack of cards - device check first, then stories' voices, your chat partner, an optional cloud AI and the space used - written for everyone
