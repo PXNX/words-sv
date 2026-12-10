@@ -34,7 +34,7 @@
 <nav class="app-dock" aria-label={m.dock_nav({}, locale)}>
   {#each tabs as tab (tab.href)}
     {@const Icon = tab.icon}
-    <a href={tab.href} class:current={path === tab.href} aria-current={path === tab.href ? 'page' : undefined}>
+    <a href={path === tab.href ? undefined : tab.href} class:current={path === tab.href} aria-current={path === tab.href ? 'page' : undefined}>
       <span class="dock-icon"><Icon aria-hidden="true" />{#if tab.href === '/repeat' && due > 0}<b class="dock-badge">{due > 99 ? '99+' : num(due)}</b>{/if}</span>
       <span class="dock-label">{tab.label}</span>
     </a>

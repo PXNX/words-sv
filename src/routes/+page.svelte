@@ -207,6 +207,8 @@ import { haptic } from '#lib/feedback/haptics.js';
     pickingLook = false;
   }
   // Every card's icon, title and one-line description; what the mode trains comes from homeModes.ts.
+  // An unfinished story shows up on its card instead of a second link to the same page.
+  let storyContinue = $state<{ title: string; revealed: number; total: number } | null>(null);
   const modeCards = $derived<Record<HomeModeId, { icon: Component; title: string; text: string }>>({
     circle: { icon: IconCrossword, title: labels.modeCrossword, text: labels.homeCircle },
     definitions: { icon: IconFactCheck, title: labels.modeDefinitions, text: labels.homeDefinitions },
@@ -216,7 +218,7 @@ import { haptic } from '#lib/feedback/haptics.js';
     pairs: { icon: IconGridView, title: labels.modePairs, text: labels.homePairs },
     scribble: { icon: IconBrush, title: m.mode_scribble({}, { locale: settings.interfaceLocale }), text: m.home_scribble({}, { locale: settings.interfaceLocale }) },
     taboo: { icon: IconTaboo, title: labels.modeTaboo, text: labels.homeTaboo },
-    stories: { icon: IconStory, title: labels.story, text: labels.homeStory },
+    stories: { icon: IconStory, title: labels.story, text: storyContinue ? `${labels.homeContinueStory(storyContinue.title)} · ${num(storyContinue.revealed)}/${num(storyContinue.total)}` : labels.homeStory },
     reading: { icon: IconMenuBook, title: labels.reading, text: labels.homeReading },
     listen: { icon: IconHeadphones, title: labels.listen, text: labels.homeListen },
     listeningLab: { icon: IconHeadphones, title: labels.listeningLab, text: labels.homeListeningLab },
@@ -332,10 +334,7 @@ import { haptic } from '#lib/feedback/haptics.js';
         detail: `${num(reading.answered)}/${num(reading.total)}`
       });
     }
-    const story = storyToday();
-    if (story) {
-      next.push({ href: '/stories', label: labels.homeContinueStory(story.title), detail: `${num(story.revealed)}/${num(story.total)}` });
-    }
+    storyContinue = storyToday();
     homeContinue = next;
   }
   function storyToday(): { title: string; revealed: number; total: number } | null {
@@ -489,7 +488,7 @@ import { haptic } from '#lib/feedback/haptics.js';
         </a>
       {/each}
       {#if missedPreview.length > 0}
-        <a class="home-daily-row home-tricky" href="/stories">
+        <a class="home-daily-row home-tricky" href="/repeat">
           <span class="home-tricky-copy">
             <span class="home-continue-label">{m.home_tricky_words({}, { locale: settings.interfaceLocale })}</span>
             <span class="home-tricky-chips">{#each missedPreview as word (word)}<span class="home-tricky-chip">{word}</span>{/each}</span>

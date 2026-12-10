@@ -67,7 +67,7 @@
     <label class="account-terms">
       <!-- Accepting is recorded once; afterwards the box stays ticked instead of showing an untick the button ignores. -->
       <input type="checkbox" checked={agreed} disabled={agreed} onchange={(event) => (event.currentTarget.checked ? agree() : undefined)} />
-      <span>{m.account_terms_before({}, locale)}<a href="/terms">{m.legal_terms({}, locale)}</a>, <a href="/privacy">{m.account_terms_privacy({}, locale)}</a> {m.account_terms_and({}, locale)}<a href="/withdrawal">{m.account_terms_withdrawal({}, locale)}</a>.</span>
+      <span>{m.account_terms_before({}, locale)}{m.legal_terms({}, locale)}, {m.account_terms_privacy({}, locale)} {m.account_terms_and({}, locale)}{m.account_terms_withdrawal({}, locale)}.</span>
     </label>
     <button type="button" class="btn-play btn-play-sm account-action" disabled={!agreed || phase === 'waiting' || (cloudSync.linked === null && cloudSync.busy) || !network.online} onclick={signIn}><IconTelegram aria-hidden="true" />{m.sync_connect({}, locale)}</button>
   {/if}
@@ -84,7 +84,6 @@
   .account-action { grid-column:1 / -1;justify-self:start;gap:.35rem;text-transform:none;letter-spacing:0; }
   .account-terms { grid-column:1 / -1;display:flex;align-items:flex-start;gap:.45rem;color:color-mix(in srgb, currentColor 70%, transparent);font-size:.8125rem;font-weight:700;line-height:1.4;cursor:pointer; }
   .account-terms input { flex:none;margin-top:.15rem;accent-color:#34824d; }
-  .account-terms a { color:inherit;font-weight:900;text-decoration:underline;text-underline-offset:2px; }
   .account-action :global(svg) { width:.85rem;height:.85rem; }
   .account-action.quiet { padding:0;border:0;background:none;color:inherit;font:inherit;font-size:.84rem;font-weight:800;text-decoration:underline;text-underline-offset:2px;cursor:pointer;opacity:.75; }
   :global(html.dark) .account-icon { background:#213a5d;color:#9cc8ec; }

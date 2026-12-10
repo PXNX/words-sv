@@ -15,7 +15,7 @@
   <p>Mandatory statutory rights are unaffected, for example after a duplicate payment or one triggered by a technical fault. To have a payment checked, write to <a href={`mailto:${operator.email}`}>{operator.email}</a> with the date, amount and, if you have it, the payment reference, or use <code>/paysupport</code> in the bot. We review every case and refund justified amounts in Telegram Stars.</p>
 
   <h2>4. Objecting to data processing</h2>
-  <p>You can object at any time to processing based on our legitimate interest, for example the anonymous usage statistics, which you turn off in the settings. How to withdraw a consent (for notifications, for example) is described in the <a href="/privacy">privacy policy</a>.</p>
+  <p>You can object at any time to processing based on our legitimate interest, for example the anonymous usage statistics, which you turn off in the settings. How to withdraw a consent (for notifications, for example) is described in the privacy policy.</p>
 
   <h2>5. Contact</h2>
   <address>{operator.name}<br />{operator.street}<br />{operator.city}<br />{operator.country}<br />Email: <a href={`mailto:${operator.email}`}>{operator.email}</a></address>

@@ -35,11 +35,11 @@
     {#each mix as entry (entry.step)}
       {@const StepIcon = mixIcons[entry.step]}
       <li>
-        <a class="home-mix-step" class:done={entry.done} href={entry.mode.href} style={`--skill:var(--skill-${entry.mode.channels[0]})`}>
+        <div class="home-mix-step" class:done={entry.done} style={`--skill:var(--skill-${entry.mode.channels[0]})`}>
           <span class="home-mix-icon" aria-hidden="true">{#if entry.done}<IconCheck />{:else}<StepIcon />{/if}</span>
           <small>{mixLabels[entry.step]}</small>
           <strong>{modeCards[entry.mode.id].title}</strong>
-        </a>
+        </div>
       </li>
     {/each}
   </ol>
@@ -56,12 +56,8 @@
   @keyframes mixCountPop { 0%{ transform:scale(.85) rotate(-3deg); } 40%{ transform:scale(1.2) rotate(2deg); } 70%{ transform:scale(0.98) rotate(-1deg); } 100%{ transform:scale(1) rotate(0deg); } }
   @media (prefers-reduced-motion:reduce){ .home-mix-count.complete{ animation:none; } .home-mix-count:hover{ transform:none; } }
   .home-mix ol { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin:0;padding:0;list-style:none; }
-  .home-mix-step { position:relative;display:grid;justify-items:center;gap:.15rem;height:100%;padding:.7rem .35rem .6rem;border:2px solid var(--ink);border-radius:16px 11px 15px 12px / 12px 15px 11px 16px;background:color-mix(in oklch,var(--skill) 14%,var(--surface));box-shadow:3px 3px 0 var(--ink);color:var(--text);text-align:center;text-decoration:none;-webkit-tap-highlight-color:transparent;transition:translate var(--dur-move) var(--ease-spring),box-shadow var(--dur-move) var(--ease-spring),transform .2s ease, background-color .3s ease; will-change: transform, box-shadow; }
-  .home-mix-step:hover { transform: translateY(-2px); box-shadow: 4px 5px 0 var(--ink); }
-  .home-mix-step:hover .home-mix-icon { transform: rotate(-8deg) scale(1.1); }
-  .home-mix-step:active { translate:2px 2px;box-shadow:1px 1px 0 var(--ink); transform: scale(0.97); }
-  .home-mix-step:focus-visible { outline:3px dashed var(--sun);outline-offset:3px; }
-  .home-mix-icon { display:grid;place-items:center;width:2.3rem;height:2.3rem;border:2px solid var(--ink);border-radius:50%;background:var(--skill);color:var(--paper); transition: transform .2s ease, background-color .3s ease; will-change: transform; }
+  .home-mix-step { position:relative;display:grid;justify-items:center;gap:.15rem;height:100%;padding:.7rem .35rem .6rem;border:2px solid var(--ink);border-radius:16px 11px 15px 12px / 12px 15px 11px 16px;background:color-mix(in oklch,var(--skill) 14%,var(--surface));box-shadow:3px 3px 0 var(--ink);color:var(--text);text-align:center;transition:background-color .3s ease; }
+  .home-mix-icon { display:grid;place-items:center;width:2.3rem;height:2.3rem;border:2px solid var(--ink);border-radius:50%;background:var(--skill);color:var(--paper); transition: background-color .3s ease; }
   .home-mix-icon :global(svg) { width:1.25rem;height:1.25rem; }
   .home-mix-step small { color:var(--text-soft);font-size:.6875rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase; }
   .home-mix-step strong { font-size:var(--text-xs);font-weight:800;line-height:1.2;overflow-wrap:anywhere; }
@@ -75,8 +71,6 @@
   .home-mix li + li::before { content:'';position:absolute;top:1.85rem;inset-inline-start:-.5rem;width:.5rem;border-top:2px dotted var(--ink); }
 
   @media (prefers-reduced-motion:reduce) {
-    .home-mix-step:hover,.home-mix-step:active{ transform:none; }
-    .home-mix-step:hover .home-mix-icon{ transform:none; }
     .home-mix-step.done .home-mix-icon { animation:none; }
     .home-mix-step.done .home-mix-icon::after { animation:none; }
   }

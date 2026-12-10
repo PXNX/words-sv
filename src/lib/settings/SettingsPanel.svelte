@@ -288,7 +288,6 @@
       <SettingRow label={m.settings_usage_stats({}, locale)} hint={m.settings_usage_stats_hint({}, locale)} labelFor="setting-usage-stats">{#snippet icon()}<IconStats />{/snippet}<input id="setting-usage-stats" type="checkbox" class="toggle toggle-sm toggle-primary" checked={usageStats} onchange={(event) => toggleUsageStats((event.currentTarget as HTMLInputElement).checked)} /></SettingRow>
       <h3 class="settings-sub">{m.settings_section_backup({}, locale)}</h3>
       <BackupSettings />
-      <a class="settings-nav" href="/privacy"><IconPrivacy aria-hidden="true" /><span>{m.legal_privacy({}, locale)}</span><IconChevronRight aria-hidden="true" class="rtl:rotate-180" /></a>
     </SettingsGroup>
 
     <SettingsGroup id="about" index={5} accent="#e86a9a" title={m.settings_section_support({}, locale)}>

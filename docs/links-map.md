@@ -511,3 +511,7 @@ Incoming links, summed over every page (a page linking to itself is listed as `s
 | `/speaking` | 1 | `/` (1) |
 | `/taboo` | 1 | `/` (1) |
 | `/wordle` | 1 | `/` (1) |
+
+## Update
+
+Later on the same day the app was changed to link each destination once per page: the dock no longer links the tab you are on, the home mix and the streak strip are displays instead of links, the unfinished story shows on its mode card instead of a second row, and the repeated links on the settings and legal pages are gone. The counts above are the snapshot from before that change, so the repeated-link table no longer matches the app.
