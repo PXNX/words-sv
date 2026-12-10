@@ -62,7 +62,7 @@ translated.
 - The usage dashboard moved to `/admin` and opens only for devices linked to a Telegram account with the admin role; the shared key is gone
 
 #### app
-- A page links each destination once: the dock no longer links the tab you are on, and the repeated links on home, settings and the legal pages are gone; links that open different content (like a ready-made review round) stay separate
+- A page links each destination once: the repeated links on home, settings and the legal pages are gone; links that open different content (like a ready-made review round) stay separate
 
 ### Fixed
 #### app
