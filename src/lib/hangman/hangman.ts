@@ -15,9 +15,10 @@ export function layoutLetters(layout: KeyboardLayout): Set<string> {
  * Words that can be played: four to eight letters, and only letters the keyboard can type, so a
  * word like "CAFÉ" on the German keyboard (which has no É) never becomes an unwinnable round.
  */
-export function hangmanCandidates(words: string[], layout: KeyboardLayout): string[] {
+/** Words that can be played: between `minimum` and eight letters, every letter typeable on the layout. */
+export function hangmanCandidates(words: string[], layout: KeyboardLayout, minimum = 4): string[] {
   const letters = layoutLetters(layout);
-  return [...new Set(words.map(normalizePlayableWord).filter((word) => isLetterWord(word, 4, 8) && Array.from(word).every((letter) => letters.has(letter))))];
+  return [...new Set(words.map(normalizePlayableWord).filter((word) => isLetterWord(word, minimum, 8) && Array.from(word).every((letter) => letters.has(letter))))];
 }
 
 export function wrongLetters(target: string, guessed: readonly string[]): string[] {

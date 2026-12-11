@@ -35,7 +35,7 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
   const layout = $derived(keyboardLayoutFor(language));
   // The word slots, the revealed word and its definition follow the learning language's direction.
   const direction = $derived(scriptDirection(language as Language));
-  const candidates = $derived(hangmanCandidates(words, layout));
+  const candidates = $derived(hangmanCandidates(words, layout, language === 'zh' ? 2 : 4));
   const letters = $derived(Array.from(target));
   const guessedSet = $derived(new Set(guessed));
   const wrongGuesses = $derived(wrongLetters(target, guessed).length);
