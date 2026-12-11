@@ -132,5 +132,10 @@ its feature's main component.
   `bun run dev`, and stop it (`pkill -f "vite dev"`) when done - do not leave it running.
 - For visual checks use the T3 browser preview: open a tab, snapshot (text mode on models without
   image input), evaluate what you need, then close the tab and stop the dev server.
+- Every change that touches how a page looks gets a visual check before you report it done: load
+  the route at desktop and phone width, confirm there is no horizontal overflow, no error page and
+  no new console errors, and look at the states you changed (empty, filled, won, dark mode). When no
+  browser is attached, say so and fall back to SSR/DOM checks and component tests - never claim a
+  visual check you did not do.
 - This host has limited RAM (12 Gi shared by many services): run heavy commands (`check`, `test`,
   `build`) with `bun --smol` where possible, one at a time, and bound them with `timeout`.
