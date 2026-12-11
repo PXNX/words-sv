@@ -1,0 +1,114 @@
+{
+  "爸爸": {
+    "definition": "有孩子的男人。",
+    "type": "noun"
+  },
+  "房子": {
+    "definition": "人住的地方。",
+    "type": "noun"
+  },
+  "飞机": {
+    "definition": "在天上飞的交通工具。",
+    "type": "noun"
+  },
+  "哥哥": {
+    "definition": "比自己大的兄弟。",
+    "type": "noun"
+  },
+  "火车": {
+    "definition": "在铁路上开的车。",
+    "type": "noun"
+  },
+  "姐姐": {
+    "definition": "比自己大的姐妹。",
+    "type": "noun"
+  },
+  "今天": {
+    "definition": "现在的这一天。",
+    "type": "noun"
+  },
+  "老师": {
+    "definition": "在学校教人的人。",
+    "type": "noun"
+  },
+  "妈妈": {
+    "definition": "有孩子的女人。",
+    "type": "noun"
+  },
+  "米饭": {
+    "definition": "用米做的主食。",
+    "type": "noun"
+  },
+  "面包": {
+    "definition": "用面粉做的食物。",
+    "type": "noun"
+  },
+  "明天": {
+    "definition": "今天之后的一天。",
+    "type": "noun"
+  },
+  "你好": {
+    "definition": "见面时说的话。",
+    "type": "interjection"
+  },
+  "牛奶": {
+    "definition": "白色的饮料，来自牛。",
+    "type": "noun"
+  },
+  "朋友": {
+    "definition": "关系好的人。",
+    "type": "noun"
+  },
+  "苹果": {
+    "definition": "圆圆的水果，常常是红色或绿色的。",
+    "type": "noun"
+  },
+  "汽车": {
+    "definition": "在公路上开的车。",
+    "type": "noun"
+  },
+  "太阳": {
+    "definition": "白天照亮天空的星球。",
+    "type": "noun"
+  },
+  "天气": {
+    "definition": "外面冷热和晴雨的情况。",
+    "type": "noun"
+  },
+  "晚上": {
+    "definition": "天黑的时候。",
+    "type": "noun"
+  },
+  "喜欢": {
+    "definition": "觉得某样东西很好。",
+    "type": "verb"
+  },
+  "下雨": {
+    "definition": "水从云里落下来。",
+    "type": "verb"
+  },
+  "谢谢": {
+    "definition": "得到帮助后说的话。",
+    "type": "interjection"
+  },
+  "学生": {
+    "definition": "在学校学习的人。",
+    "type": "noun"
+  },
+  "学校": {
+    "definition": "孩子学习的地方。",
+    "type": "noun"
+  },
+  "月亮": {
+    "definition": "晚上在天空发亮的东西。",
+    "type": "noun"
+  },
+  "再见": {
+    "definition": "离开时说的话。",
+    "type": "interjection"
+  },
+  "早上": {
+    "definition": "一天开始的时候。",
+    "type": "noun"
+  }
+}

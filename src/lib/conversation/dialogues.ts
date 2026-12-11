@@ -1262,7 +1262,15 @@ const uk: DialogueContent = {
   ]
 };
 
-export const dialogues: Record<Language, DialogueContent> = { de, en, fr, it, es, pt, uk };
+// The languages with written dialogues. The newer learning languages have none yet, so the
+// scripted conversation falls back to English for them (see `dialogueContent`).
+export type DialogueLanguage = Extract<Language, 'de' | 'en' | 'fr' | 'it' | 'es' | 'pt' | 'uk'>;
+export const dialogues: Record<DialogueLanguage, DialogueContent> = { de, en, fr, it, es, pt, uk };
+
+/** The scripted dialogue content for a learner's language, in English when it is not written yet. */
+export function dialogueContent(language: Language): DialogueContent {
+  return language in dialogues ? dialogues[language as DialogueLanguage] : dialogues.en;
+}
 
 /** Topics each partner likes to talk about (see partners.ts); the others get any topic. */
 export const partnerTopics: Record<string, readonly TopicId[]> = {

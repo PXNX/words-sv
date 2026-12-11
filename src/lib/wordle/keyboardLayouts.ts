@@ -7,7 +7,33 @@ export const keyboardLayouts: Record<string, KeyboardLayout> = {
   it: { rows: ['QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM'], extras: ['À', 'È', 'É', 'Ì', 'Ò', 'Ù'] },
   es: { rows: ['QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM'], extras: ['Á', 'É', 'Í', 'Ó', 'Ú', 'Ü', 'Ñ'] },
   pt: { rows: ['QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM'], extras: ['Á', 'À', 'Â', 'Ã', 'É', 'Ê', 'Í', 'Ó', 'Ô', 'Õ', 'Ú', 'Ç'] },
-  uk: { rows: ['ЙЦУКЕНГШЩЗХ', 'ФІВАПРОЛДЖЄ', 'ЯЧСМИТЬБЮ'], extras: ['Ґ', 'Ї'] }
+  uk: { rows: ['ЙЦУКЕНГШЩЗХ', 'ФІВАПРОЛДЖЄ', 'ЯЧСМИТЬБЮ'], extras: ['Ґ', 'Ї'] },
+  ru: { rows: ['ЙЦУКЕНГШЩЗХЪ', 'ФЫВАПРОЛДЖЭ', 'ЯЧСМИТЬБЮ'], extras: ['Ё'] },
+  el: { rows: ['ΣΕΡΤΥΘΙΟΠ', 'ΑΣΔΦΓΗΞΚΛ', 'ΖΧΨΩΒΝΜ'], extras: ['Ά', 'Έ', 'Ή', 'Ί', 'Ό', 'Ύ', 'Ώ', 'Ϊ', 'Ϋ'] },
+  // ذ sits on the digit row of the physical Arabic keyboard, so it is an extra here.
+  ar: { rows: ['ضصثقفغعهخحجد', 'شسيبلاتنمكط', 'ئءؤرىةوزظ'], extras: ['ذ', 'أ', 'إ', 'آ', 'ٱ'] },
+  fa: { rows: ['ضصثقفغعهخحجچ', 'شسیبلاتنمکگ', 'ظطزرذدپوژ'], extras: ['آ', 'ء', 'ؤ', 'ئ', 'ة', 'ى', 'ي', 'ك'] },
+  // Kana have no case, so each row pairs a hiragana row with the katakana row that sounds the same.
+  ja: {
+    rows: [
+      'あいうえおアイウエオ',
+      'かきくけこカキクケコ',
+      'さしすせそサシスセソ',
+      'たちつてとタチツテト',
+      'なにぬねのナニヌネノ',
+      'はひふへほハヒフヘホ',
+      'まみむめもマミムメモ',
+      'やゆよヤユヨ',
+      'らりるれろラリルレロ',
+      'わをんワヲン'
+    ],
+    extras: ['ー', 'っ', 'ッ', 'ゃ', 'ゅ', 'ょ', 'ャ', 'ュ', 'ョ']
+  },
+  // Chinese words are typed as pinyin, so the keys are Latin letters plus the tone-marked vowels.
+  zh: {
+    rows: ['QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM'],
+    extras: ['Ā', 'Á', 'Ǎ', 'À', 'Ē', 'É', 'Ě', 'È', 'Ī', 'Í', 'Ǐ', 'Ì', 'Ō', 'Ó', 'Ǒ', 'Ò', 'Ū', 'Ú', 'Ǔ', 'Ù', 'Ü']
+  }
 };
 
 export function keyboardLayoutFor(language: string): KeyboardLayout {

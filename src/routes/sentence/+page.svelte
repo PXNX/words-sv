@@ -3,6 +3,7 @@
   import { logAnswer } from '#lib/progress/eventLog.js';
   import { m } from '#lib/paraglide/messages.js';
   import { settings } from '#lib/state/settings.svelte.js';
+  import { scriptDirection } from '#lib/script/script.js';
   import { isSubmitKey } from '#lib/learn/keyboard.js';
   import type { GradeResult } from '#lib/sentence/grading.js';
   import { shortPromptForToday } from '#lib/sentence/prompt.js';
@@ -81,6 +82,7 @@
     bind:value={answer}
     rows={4}
     lang={settings.lang}
+    dir={scriptDirection(settings.lang)}
    onkeydown={(event) => { if (isSubmitKey(event)) { event.preventDefault(); void submit(); } }}></textarea>
 
   <div class="writing-meta">

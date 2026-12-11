@@ -189,7 +189,7 @@
     return wordMetadata[lang][word]?.spelling ?? word;
   }
   function speechLocale() {
-    return ({ de: 'de-DE', en: 'en-US', fr: 'fr-FR', it: 'it-IT', es: 'es-ES', pt: 'pt-PT', uk: 'uk-UA' } as Record<string, string>)[lang] ?? lang;
+    return ({ de: 'de-DE', en: 'en-US', fr: 'fr-FR', it: 'it-IT', es: 'es-ES', pt: 'pt-PT', uk: 'uk-UA', ru: 'ru-RU', el: 'el-GR', ar: 'ar-SA', fa: 'fa-IR', ja: 'ja-JP', zh: 'zh-CN' } as Record<string, string>)[lang] ?? lang;
   }
   // Only voices rendered on the device: the Edge setting uses Microsoft's service (see voice/engines.ts).
   function naturalVoiceUsable() {
@@ -658,7 +658,7 @@
       </div>
       <ul>
         {#each targetWords as word (word)}
-          <li><button type="button" class="talk-word" class:used={used.includes(word)} onclick={() => speakWord(word)} lang={lang}>{#if used.includes(word)}<IconStar aria-hidden="true" />{/if}{spellingOf(word)}</button></li>
+          <li><button type="button" class="talk-word" class:used={used.includes(word)} onclick={() => speakWord(word)} lang={lang} dir="auto">{#if used.includes(word)}<IconStar aria-hidden="true" />{/if}{spellingOf(word)}</button></li>
         {/each}
       </ul>
     </section>
@@ -685,7 +685,7 @@
           {#if partner}<span class="talk-face" aria-hidden="true"><StoryCharacter id={partner.id} mood="curious" still /></span>{/if}
           <div class="talk-bubble talk-error-bubble">
             <span class="talk-who">{partner?.name}</span>
-            <p class="talk-error-text" lang={lang}>{errorNote}</p>
+            <p class="talk-error-text" lang={lang} dir="auto">{errorNote}</p>
             <div class="talk-error-actions">
               <button type="button" class="talk-error-btn" onclick={() => void retryReply()}>{labels.retry}</button>
               {#if localModel.provider === 'cloud' && localModel.device}<button type="button" class="talk-error-btn" onclick={() => void useDeviceModel()}>{labels.useDevice}</button>{/if}
@@ -707,7 +707,7 @@
         {#if choicesShown}
           <ul class="talk-choices" aria-label={labels.choices}>
             {#each choices as choice (choice)}
-              <li><button type="button" class="talk-choice" lang={lang} disabled={phase === 'speaking'} onclick={() => void submit(choice)}>{choice}</button></li>
+              <li><button type="button" class="talk-choice" lang={lang} dir="auto" disabled={phase === 'speaking'} onclick={() => void submit(choice)}>{choice}</button></li>
             {/each}
           </ul>
         {:else}
@@ -717,7 +717,7 @@
       {#if recognitionSupported && !recognitionLocal}<p class="talk-hint">{labels.cloudRecognition}</p>{/if}
       {#if typing}
         <form class="talk-type" onsubmit={(event) => { event.preventDefault(); void submit(typed); }}>
-          <input type="text" bind:value={typed} placeholder={labels.typePlaceholder} lang={lang} autocomplete="off" disabled={phase === 'thinking'} />
+          <input type="text" bind:value={typed} placeholder={labels.typePlaceholder} lang={lang} dir="auto" autocomplete="off" disabled={phase === 'thinking'} />
           <button type="submit" class="btn-play btn-play-round btn-play-go" disabled={!typed.trim() || phase === 'thinking'} aria-label={labels.send}><IconSend aria-hidden="true" /></button>
         </form>
       {/if}

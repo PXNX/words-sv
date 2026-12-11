@@ -27,13 +27,18 @@ export type HomeMode = {
   languages?: readonly string[];
 };
 
+// The letter games need words the on-screen keyboard can spell. Chinese is written in characters
+// while its keys are pinyin, so no Chinese word can ever be typed or picked apart: those games stay
+// off for it (each would otherwise just show its empty state or fall back to a German word).
+const LETTER_GAME_LANGUAGES = ['de', 'en', 'fr', 'it', 'es', 'pt', 'uk', 'ru', 'el', 'ar', 'fa', 'ja'] as const;
+
 export const HOME_MODES: readonly HomeMode[] = [
-  { id: 'circle', href: '/circle', group: 'games', channels: ['play', 'words'], streak: 'circle' },
-  { id: 'definitions', href: '/circle/definitions', group: 'games', channels: ['play', 'read', 'words'], streak: 'definitions' },
-  { id: 'wordle', href: '/wordle', group: 'games', channels: ['play', 'write'], streak: 'wordle' },
-  { id: 'hangman', href: '/hangman', group: 'games', channels: ['play', 'words'], streak: 'hangman' },
-  { id: 'anagram', href: '/anagram', group: 'games', channels: ['play', 'words'], streak: 'anagram' },
-  { id: 'pairs', href: '/pairs', group: 'games', channels: ['play', 'words'], streak: 'pairs' },
+  { id: 'circle', href: '/circle', group: 'games', channels: ['play', 'words'], streak: 'circle', languages: LETTER_GAME_LANGUAGES },
+  { id: 'definitions', href: '/circle/definitions', group: 'games', channels: ['play', 'read', 'words'], streak: 'definitions', languages: LETTER_GAME_LANGUAGES },
+  { id: 'wordle', href: '/wordle', group: 'games', channels: ['play', 'write'], streak: 'wordle', languages: LETTER_GAME_LANGUAGES },
+  { id: 'hangman', href: '/hangman', group: 'games', channels: ['play', 'words'], streak: 'hangman', languages: LETTER_GAME_LANGUAGES },
+  { id: 'anagram', href: '/anagram', group: 'games', channels: ['play', 'words'], streak: 'anagram', languages: LETTER_GAME_LANGUAGES },
+  { id: 'pairs', href: '/pairs', group: 'games', channels: ['play', 'words'], streak: 'pairs', languages: LETTER_GAME_LANGUAGES },
   { id: 'taboo', href: '/taboo', group: 'games', channels: ['play', 'write', 'speak'], streak: 'taboo' },
   { id: 'scribble', href: '/scribble', group: 'games', channels: ['play', 'words'], streak: null, languages: ['de', 'en'] },
   { id: 'stories', href: '/stories', group: 'stories', channels: ['read', 'hear'], streak: 'story' },
@@ -47,7 +52,7 @@ export const HOME_MODES: readonly HomeMode[] = [
   { id: 'pronunciation', href: '/pronunciation', group: 'vocabulary', channels: ['speak', 'hear'], streak: 'pronunciation' },
   { id: 'shadowing', href: '/shadowing', group: 'vocabulary', channels: ['speak', 'hear'], streak: 'pronunciation' },
   { id: 'speakingPrompts', href: '/speaking', group: 'vocabulary', channels: ['speak', 'hear'], streak: 'pronunciation' },
-  { id: 'script', href: '/script', group: 'vocabulary', channels: ['read', 'words'], streak: null, languages: ['uk'] },
+  { id: 'script', href: '/script', group: 'vocabulary', channels: ['read', 'words'], streak: null, languages: ['uk', 'ru', 'el', 'ar', 'fa', 'ja', 'zh'] },
   { id: 'alltag', href: '/alltag', group: 'vocabulary', channels: ['words'], streak: 'alltag' },
   { id: 'falseFriends', href: '/grammar?mode=falsefriends', group: 'vocabulary', channels: ['words'], streak: 'grammar' },
   { id: 'grammarFill', href: '/grammar?mode=fill', group: 'grammar', channels: ['grammar'], streak: 'grammar' },

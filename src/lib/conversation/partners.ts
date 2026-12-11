@@ -4,7 +4,7 @@
  * and a few lines of the story they come from, which the on-device model gets as shared memory.
  */
 import type { Language } from '#lib/data/vocabulary.js';
-import type { CharacterId, SceneId, Story } from '#lib/story/stories.js';
+import { textIn, type CharacterId, type SceneId, type Story } from '#lib/story/stories.js';
 import { characterNames, fillName, withDetails } from '#lib/story/storyKit.js';
 
 // Written for the model (in English, whatever the learner's language); kept short for its 4k context.
@@ -55,7 +55,7 @@ function storyLines(story: Story, language: Language, learnerName: string, limit
     if (lines.length >= limit) break;
     if (beat.kind !== 'narration' && beat.kind !== 'line') continue;
     // Placeholders a playthrough fills in (the time, …) are left out rather than read as code.
-    const text = fillName(beat.text[language] ?? '', learnerName).replace(/\s*\{[^}]+\}\.?/g, '').trim();
+    const text = fillName(textIn(beat.text, language), learnerName).replace(/\s*\{[^}]+\}\.?/g, '').trim();
     if (/\p{L}/u.test(text)) lines.push(text);
   }
   return lines;
@@ -72,10 +72,10 @@ export function pickPartner(stories: readonly Story[], language: Language, learn
   const story = withDetails(raw, random);
   return {
     id,
-    name: characterNames[id]![language],
+    name: textIn(characterNames[id]!, language),
     background: backgrounds[id]!,
     scene: story.scene,
-    storyTitle: story.title[language],
+    storyTitle: textIn(story.title, language),
     memory: storyLines(story, language, learnerName)
   };
 }
@@ -98,10 +98,10 @@ export function partnerFor(id: CharacterId, stories: readonly Story[], language:
 	const story = withDetails(options[Math.floor(random() * options.length)]!, random);
 	return {
 		id,
-		name: characterNames[id]![language],
+		name: textIn(characterNames[id]!, language),
 		background: backgrounds[id]!,
 		scene: story.scene,
-		storyTitle: story.title[language],
+		storyTitle: textIn(story.title, language),
 		memory: storyLines(story, language, learnerName)
 	};
 }

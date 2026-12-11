@@ -8,6 +8,7 @@ import { page } from '$app/state';
   import { m } from '#lib/paraglide/messages.js';
   import { getTextDirection } from '#lib/paraglide/runtime.js';
   import { settings } from '#lib/state/settings.svelte.js';
+  import { scriptDirection } from '#lib/script/script.js';
   import { playErrorSound, playSuccessSound } from '#lib/feedback/sounds.js';
   import { readingCatalog } from './storyPacks.svelte';
   import { isCorrectAnswer, readingParagraphs } from './prose';
@@ -23,7 +24,7 @@ import { page } from '$app/state';
     type ReadingWordInfo
   } from './readingWords';
   import { characterNames } from './storyKit';
-  import type { CharacterId } from './stories';
+  import { textIn, type CharacterId } from './stories';
   import StoryCharacter from './StoryCharacter.svelte';
   import { clearMissedWord, readMissedWords, recordMissedWord } from './missedWords';
   import { recordActivity } from '#lib/progress/activity.js';
@@ -196,7 +197,7 @@ import { page } from '$app/state';
 
   async function openCharacter(id: CharacterId, trigger: HTMLButtonElement) {
     const language = current?.language ?? settings.lang;
-    sheet = { kind: 'character', id, name: characterNames[id][language] };
+    sheet = { kind: 'character', id, name: textIn(characterNames[id], language) };
     highlighted = null;
     await focusSheet(trigger);
   }
@@ -242,7 +243,7 @@ import { page } from '$app/state';
   }
 
   function speechLocale() {
-    return ({ de: 'de-DE', en: 'en-US', fr: 'fr-FR', it: 'it-IT', es: 'es-ES', pt: 'pt-PT', uk: 'uk-UA' } as Record<string, string>)[settings.lang] ?? settings.lang;
+    return ({ de: 'de-DE', en: 'en-US', fr: 'fr-FR', it: 'it-IT', es: 'es-ES', pt: 'pt-PT', uk: 'uk-UA', ru: 'ru-RU', el: 'el-GR', ar: 'ar-SA', fa: 'fa-IR', ja: 'ja-JP', zh: 'zh-CN' } as Record<string, string>)[settings.lang] ?? settings.lang;
   }
 
   // Reads the tapped word aloud in the word sheet: the natural clip when the learner chose the
@@ -414,8 +415,8 @@ import { page } from '$app/state';
   {#if current}
     <header class="reading-header">
       <p class="reading-kicker">{labels.kicker} · {current.level.toUpperCase()}</p>
-      <h1 lang={current.language}>{current.title}</h1>
-      <p class="reading-subtitle" lang={current.language}>{current.subtitle}</p>
+      <h1 lang={current.language} dir={scriptDirection(current.language)}>{current.title}</h1>
+      <p class="reading-subtitle" lang={current.language} dir={scriptDirection(current.language)}>{current.subtitle}</p>
       <p class="reading-hint">{labels.tapHint}</p>
     </header>
 
@@ -430,7 +431,7 @@ import { page } from '$app/state';
           <li>
             <button type="button" class:active={item.id === current.id} onclick={() => select(item.id)}>
               <span class="reading-shelf-level">{item.level.toUpperCase()}</span>
-              <span class="reading-shelf-title" lang={item.language}>{item.title}</span>
+              <span class="reading-shelf-title" lang={item.language} dir={scriptDirection(item.language)}>{item.title}</span>
               <span class="reading-shelf-kind">{item.kind === 'text' ? labels.textKind : labels.storyKind}</span>
               {#if shelf.done}
                 <span class="reading-shelf-done" aria-label={labels.allSolved}><IconCheck /></span>
@@ -443,7 +444,7 @@ import { page } from '$app/state';
       </ul>
     </details>
 
-    <article class="reading-paper" bind:this={paper} lang={current.language}>
+    <article class="reading-paper" bind:this={paper} lang={current.language} dir={scriptDirection(current.language)}>
       {#each paragraphs as paragraph, index (index)}
         <p class="reading-paragraph">{@render readingWords(paragraph, index)}</p>
       {/each}
@@ -521,7 +522,7 @@ import { page } from '$app/state';
             <h2 id="word-sheet-title" lang={current?.language}>{sheet.name}</h2>
           {:else}
             <p>{typeLabel(sheet.info.type)}{#if genderLabel(sheet.info.gender)} · {genderLabel(sheet.info.gender)}{/if}{#if sheet.info.type === 'noun'} · {sheet.info.number === 'plural' ? labels.plural : labels.singular}{/if}</p>
-            <h2 id="word-sheet-title" lang={settings.lang}>{sheet.info.display}</h2>
+            <h2 id="word-sheet-title" lang={settings.lang} dir={scriptDirection(settings.lang)}>{sheet.info.display}</h2>
           {/if}
         </div>
         <button type="button" class="word-sheet-close" bind:this={closeButton} aria-label={labels.close} onclick={closeSheet}><IconClose aria-hidden="true" /></button>
@@ -548,7 +549,7 @@ import { page } from '$app/state';
                     {caseLabel(entry.grammarCase)}
                     {#if sheet.info.currentCase === entry.grammarCase}<small>{labels.currentCase}</small>{/if}
                   </dt>
-                  <dd lang={settings.lang}>{entry.article} {entry.form}</dd>
+                  <dd lang={settings.lang} dir={scriptDirection(settings.lang)}>{entry.article} {entry.form}</dd>
                 </div>
               {/each}
             </dl>

@@ -11,7 +11,13 @@ export const LEARNING_FORMAT_TAGS = {
   it: 'it-IT',
   es: 'es-ES',
   pt: 'pt-PT',
-  uk: 'uk-UA'
+  uk: 'uk-UA',
+  ru: 'ru-RU',
+  el: 'el-GR',
+  ar: 'ar-SA',
+  fa: 'fa-IR',
+  ja: 'ja-JP',
+  zh: 'zh-CN'
 } as const satisfies Record<LangCode, string>;
 
 export type FormatSource = 'learning' | 'interface';

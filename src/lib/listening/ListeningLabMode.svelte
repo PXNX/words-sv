@@ -20,7 +20,7 @@
   const metadata = $derived(wordMetadata[lang]);
   const pool = $derived(isSentenceLanguage(lang) ? orderExercisePool(lang, level, { metadata }) : []);
   const accents = $derived(accentsForLang(lang));
-  const speechLocale = $derived(({ de: 'de-DE', en: 'en-US', fr: 'fr-FR', it: 'it-IT', es: 'es-ES', pt: 'pt-PT', uk: 'uk-UA' } as Record<string, string>)[lang] ?? lang);
+  const speechLocale = $derived(({ de: 'de-DE', en: 'en-US', fr: 'fr-FR', it: 'it-IT', es: 'es-ES', pt: 'pt-PT', uk: 'uk-UA', ru: 'ru-RU', el: 'el-GR', ar: 'ar-SA', fa: 'fa-IR', ja: 'ja-JP', zh: 'zh-CN' } as Record<string, string>)[lang] ?? lang);
 
   let index = $state(0);
   let envId = $state<NoiseKind>('cafe');

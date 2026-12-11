@@ -37,7 +37,7 @@ export function storiesFor(language: Language, level: VocabularyLevel, includeLo
   const pool = stories.items();
   const chosen = selectStories(pool, language, level, includeLower);
   // While the level is still on its way, any loaded story of the language is better than none.
-  return chosen.length ? chosen : pool.filter((story) => !story.languages || story.languages.includes(language));
+  return chosen.length ? chosen : pool.filter((story) => (!story.languages || story.languages.includes(language)) && Boolean(story.title[language]));
 }
 
 /** All texts available at the current level: the written texts first, then the stories as prose. */

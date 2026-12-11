@@ -32,7 +32,13 @@
     it: 'Buongiorno! Oggi andiamo insieme al mercato a comprare il pane fresco.',
     es: '¡Buenos días! Hoy vamos juntos al mercado a comprar pan fresco.',
     pt: 'Bom dia! Hoje vamos juntos ao mercado comprar pão fresco.',
-    uk: 'Доброго ранку! Сьогодні ми разом підемо на ринок по свіжий хліб.'
+    uk: 'Доброго ранку! Сьогодні ми разом підемо на ринок по свіжий хліб.',
+    ru: 'Доброе утро! Сегодня мы вместе пойдём на рынок за свежим хлебом.',
+    el: 'Καλημέρα! Σήμερα πάμε μαζί στην αγορά να αγοράσουμε φρέσκο ψωμί.',
+    ar: 'صباح الخير! اليوم نذهب معًا إلى السوق لنشتري خبزًا طازجًا.',
+    fa: 'صبح بخیر! امروز با هم به بازار می‌رویم تا نان تازه بخریم.',
+    ja: 'おはようございます！今日は一緒に市場へ行って、焼きたてのパンを買いましょう。',
+    zh: '早上好！今天我们一起去市场买新鲜的面包。'
   };
   let voiceTesting = $state(false);
   let voiceTestFailed = $state(false);

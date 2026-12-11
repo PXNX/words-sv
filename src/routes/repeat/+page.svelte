@@ -4,6 +4,7 @@
   import { getTextDirection } from '#lib/paraglide/runtime.js';
   import { settings } from '#lib/state/settings.svelte.js';
   import { spokenWord } from '#lib/data/vocabulary.js';
+  import { scriptDirection } from '#lib/script/script.js';
   import { dueReviewEntries, groupReviewEntries, type ReviewSource } from '#lib/review/ledger.js';
   import { DUE_SESSION_SIZE, dueLevelWords } from '#lib/review/dueWords.js';
   import IconChevronRight from '~icons/material-symbols/chevron-right-rounded';
@@ -110,7 +111,7 @@
                 {#if group.source === 'vocab' || group.source === 'reading'}
                   <a class="repeat-word" href={`/dictionary?word=${encodeURIComponent(itemLabel(item))}`}><GenderedWord word={itemLabel(item)} language={settings.lang} /></a>
                 {:else}
-                  <span class="repeat-word">{spokenWord(settings.lang, itemLabel(item))}</span>
+                  <span class="repeat-word" lang={settings.lang} dir={scriptDirection(settings.lang)}>{spokenWord(settings.lang, itemLabel(item))}</span>
                 {/if}
               </li>
             {/each}

@@ -9,6 +9,7 @@
   import { m } from '#lib/paraglide/messages.js';
   import { settings } from '#lib/state/settings.svelte.js';
   import { wordPools, wordDefinitions } from '#lib/data/vocabulary.js';
+  import { scriptDirection } from '#lib/script/script.js';
   import { readReviewLedger, type ReviewLedger } from '#lib/review/ledger.js';
   import type { ItemStage } from '#lib/review/scheduler.js';
   import { formatDate } from '#lib/format/format.js';
@@ -79,7 +80,7 @@
         {#if picture}<span class="memory-picture" aria-hidden="true">{picture}</span>{/if}
         <div class="memory-detail-text">
           <p class="memory-word"><GenderedWord word={selected.word} language={settings.lang} /></p>
-          {#if wordDefinitions[settings.lang][selected.word]}<p class="memory-definition" lang={settings.lang}>{wordDefinitions[settings.lang][selected.word]}</p>{/if}
+          {#if wordDefinitions[settings.lang][selected.word]}<p class="memory-definition" lang={settings.lang} dir={scriptDirection(settings.lang)}>{wordDefinitions[settings.lang][selected.word]}</p>{/if}
           <p class="memory-meta"><i class="tile {selected.stage}" aria-hidden="true"></i>{stageNames[selected.stage]} · {dueText(selected)}</p>
         </div>
         <button type="button" class="btn-play btn-play-round btn-play-soft" onclick={() => speak(selected!.word)} aria-label={m.learning_listen({}, locale)}><IconVolume aria-hidden="true" /></button>

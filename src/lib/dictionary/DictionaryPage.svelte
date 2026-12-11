@@ -15,7 +15,7 @@
   import { num } from '#lib/format/num.svelte.js';
   import { haptic } from '#lib/feedback/haptics.js';
   import { loadLevel, vocabularyLevels, type Language, type VocabularyLevel } from '#lib/data/vocabulary.js';
-  import { transliterate } from '#lib/script/script.js';
+  import { transliterate, scriptDirection } from '#lib/script/script.js';
   import { lookupReadingWord, type ReadingWordInfo } from '#lib/story/readingWords.js';
   import { markWordForRepeat } from '#lib/vocab/spacedRepetition.js';
   import { dueReviewEntries } from '#lib/review/ledger.js';
@@ -35,6 +35,8 @@
 
   const RECENT_KEY = 'wordcircle-dictionary-recent-v1';
   const locale = $derived({ locale: settings.interfaceLocale });
+  // Headwords and meanings are learning-language text; the page itself follows the interface.
+  const direction = $derived(scriptDirection(settings.lang));
   const ms = (duration: number) => (prefersReducedMotion.current ? 0 : duration);
 
   let index = $state<DictionaryIndex | null>(null);
@@ -167,7 +169,7 @@
   <label class="dictionary-search panel-play">
     <IconSearch aria-hidden="true" />
     <!-- svelte-ignore a11y_autofocus -->
-    <input type="search" bind:value={query} onkeydown={onSearchKeydown} placeholder={m.dictionary_search({}, locale)} aria-label={m.dictionary_search({}, locale)} lang={settings.lang} autocomplete="off" spellcheck="false" autofocus />
+    <input type="search" bind:value={query} onkeydown={onSearchKeydown} placeholder={m.dictionary_search({}, locale)} aria-label={m.dictionary_search({}, locale)} lang={settings.lang} dir={direction} autocomplete="off" spellcheck="false" autofocus />
     <!-- Stumble on a word: one tap opens a random entry. -->
     <button type="button" class="dictionary-dice" onclick={() => { const entry = index ? randomEntry(index.entries) : null; if (entry) show(entry); }} aria-label={m.dictionary_random({}, locale)} title={m.dictionary_random({}, locale)}><IconDice aria-hidden="true" /></button>
   </label>
@@ -183,9 +185,9 @@
           {#each hits as hit, position (hit.entry.word)}
             <li in:fly={{ y: 6, duration: ms(160), delay: ms(Math.min(position, 8) * 18), easing: cubicOut }}>
               <button type="button" class="dictionary-hit" class:active={position === active} onclick={() => show(hit.entry)} onpointerenter={() => (active = position)}>
-                <span class="dictionary-word" lang={settings.lang}>{headword(hit.entry)}</span>
+                <span class="dictionary-word" lang={settings.lang} dir={direction}>{headword(hit.entry)}</span>
                 <span class="dictionary-level">{hit.entry.level.toUpperCase()}</span>
-                <small lang={settings.lang}>{hit.match === 'form' ? m.dictionary_form({ form: query.trim() }, locale) : hit.entry.definition}</small>
+                <small lang={settings.lang} dir={direction}>{hit.match === 'form' ? m.dictionary_form({ form: query.trim() }, locale) : hit.entry.definition}</small>
               </button>
             </li>
           {/each}
@@ -197,7 +199,7 @@
       {#if recentEntries.length}
         <h2>{m.dictionary_recent({}, locale)}</h2>
         <div class="dictionary-recent">
-          {#each recentEntries as entry (entry.word)}<button type="button" onclick={() => show(entry)} lang={settings.lang}>{entry.spelling}</button>{/each}
+          {#each recentEntries as entry (entry.word)}<button type="button" onclick={() => show(entry)} lang={settings.lang} dir={direction}>{entry.spelling}</button>{/each}
         </div>
       {/if}
       <!-- Without a query the whole dictionary can be browsed, one level at a time. -->
@@ -213,9 +215,9 @@
         <ul>
           {#each browsing.list as entry, at (entry.word)}
             <li in:fly={{ y: 6, duration: ms(160), delay: ms(Math.min(at, 8) * 18), easing: cubicOut }}><button type="button" class="dictionary-hit" onclick={() => show(entry)}>
-              <span class="dictionary-word" lang={settings.lang}>{headword(entry)}</span>
+              <span class="dictionary-word" lang={settings.lang} dir={direction}>{headword(entry)}</span>
               <span class="dictionary-level">{entry.level.toUpperCase()}</span>
-              <small lang={settings.lang}>{entry.definition}</small>
+              <small lang={settings.lang} dir={direction}>{entry.definition}</small>
             </button></li>
           {/each}
         </ul>
@@ -229,9 +231,9 @@
 
 <BottomSheet bind:open title={chosen ? headword(chosen) : ''}>
   {#if chosen}
-    <div class="dictionary-detail" lang={settings.lang}>
+    <div class="dictionary-detail" lang={settings.lang} dir={direction}>
       <p class="dictionary-meta"><span class="dictionary-level">{chosen.level.toUpperCase()}</span>{#if chosen.type}<span>{chosen.type}</span>{/if}</p>
-      {#if reading}<p class="dictionary-transliteration" lang={settings.lang}>{reading}</p>{/if}
+      {#if reading}<p class="dictionary-transliteration" lang={settings.lang} dir={direction}>{reading}</p>{/if}
       {#if chosen.definition}<p class="dictionary-definition">{chosen.definition}</p>{/if}
       {#if info?.plural && info.plural !== chosen.spelling}<p class="dictionary-line"><strong lang={settings.interfaceLocale}>{m.dictionary_plural({}, locale)}</strong> die {info.plural}</p>{/if}
       {#if info?.cases.length}

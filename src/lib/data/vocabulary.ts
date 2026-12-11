@@ -1,4 +1,4 @@
-export type Language = 'de' | 'en' | 'fr' | 'it' | 'es' | 'pt' | 'uk';
+export type Language = 'de' | 'en' | 'fr' | 'it' | 'es' | 'pt' | 'uk' | 'ru' | 'fa' | 'ar' | 'ja' | 'zh' | 'el';
 export type VocabularyLevel = 'a1' | 'a2' | 'b1' | 'b2' | 'c1' | 'c2';
 export type VocabularyGender = 'masculine' | 'feminine' | 'neuter';
 export type VocabularyMetadata = { spelling: string; type: string; gender?: VocabularyGender | undefined; article?: string | undefined };
@@ -13,7 +13,13 @@ export const playableLanguages: ReadonlyArray<{ code: Language; label: string }>
   { code: 'it', label: 'Italiano' },
   { code: 'es', label: 'Español' },
   { code: 'pt', label: 'Português' },
-  { code: 'uk', label: 'Українська' }
+  { code: 'uk', label: 'Українська' },
+  { code: 'ru', label: 'Русский' },
+  { code: 'el', label: 'Ελληνικά' },
+  { code: 'ar', label: 'العربية' },
+  { code: 'fa', label: 'فارسی' },
+  { code: 'ja', label: '日本語' },
+  { code: 'zh', label: '中文' }
 ];
 
 export function isLanguage(value: unknown): value is Language {

@@ -1,4 +1,10 @@
 import { describe, expect, it } from 'vitest';
+import ar from '../src/lib/data/ar.a1.json';
+import el from '../src/lib/data/el.a1.json';
+import fa from '../src/lib/data/fa.a1.json';
+import ja from '../src/lib/data/ja.a1.json';
+import ru from '../src/lib/data/ru.a1.json';
+import zh from '../src/lib/data/zh.a1.json';
 import { addedLanguagePacks, existingArticles } from '../src/lib/data/languagePacks';
 import { vocabularyLevels } from '../src/lib/data/vocabulary';
 
@@ -48,6 +54,19 @@ describe('added language packs', () => {
         expect(words.has(word), `${language}:${word}`).toBe(true);
         expect(article.trim().length, `${language}:${word}`).toBeGreaterThan(0);
       }
+    }
+  });
+
+  // The merge script only knows the languages wired into the app so far. For the newer starter
+  // languages, the level file and the pack are the only copies of the same words, so they must match.
+  it('keeps the newer starter level files in sync with their packs', () => {
+    const starterLevels: Record<string, Record<string, unknown>> = { ar, el, fa, ja, ru, zh };
+    for (const [language, entries] of Object.entries(starterLevels)) {
+      const pack = (addedLanguagePacks as unknown as Record<string, { words: Record<string, readonly string[]> }>)[language];
+      expect(pack, language).toBeTruthy();
+      const fromPack = [...(pack!.words.a1 ?? [])].sort();
+      const fromFile = Object.keys(entries).map((word) => word.toLocaleUpperCase('de')).sort();
+      expect(fromPack, language).toEqual(fromFile);
     }
   });
 

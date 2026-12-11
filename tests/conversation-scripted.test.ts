@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { dialogues } from '../src/lib/conversation/dialogues.js';
+import { dialogues, type DialogueLanguage } from '../src/lib/conversation/dialogues.js';
 import { checkAnswer, choicesOpen, fill, replyChoices, respond, startScript, wordChoices, yesOrNo, type ScriptSetup, type ScriptState } from '../src/lib/conversation/scripted.js';
-import type { Language } from '../src/lib/data/vocabulary.js';
 
 const first = () => 0;
 
@@ -169,7 +168,7 @@ describe('scripted conversation', () => {
   });
 
   it('plays through every topic of every language with the suggestions alone', () => {
-    for (const language of Object.keys(dialogues) as Language[]) {
+    for (const language of Object.keys(dialogues) as DialogueLanguage[]) {
       for (const topic of dialogues[language].topics) {
         const base = startScript(setup({ language, partnerId: 'none', words: [{ word: 'test' }] }), first).state;
         const plan = [...topic.steps.map((step) => ({ kind: 'topic' as const, step })), { kind: 'word' as const, word: { word: 'test' } }];
@@ -181,7 +180,7 @@ describe('scripted conversation', () => {
   });
 
   it('accepts every suggestion of every question as a fitting answer', () => {
-    for (const language of Object.keys(dialogues) as Language[]) {
+    for (const language of Object.keys(dialogues) as DialogueLanguage[]) {
       const { lexicon, topics } = dialogues[language];
       const steps = topics.flatMap((topic) => topic.steps).flatMap((step) => [step, step.yes, step.no].filter((entry) => entry !== undefined));
       for (const step of steps) {

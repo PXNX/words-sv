@@ -29,6 +29,7 @@
   import { isTypingTarget, quizKeyAction } from '#lib/learn/keyboard.js';
   import { pictureFor } from '#lib/learn/pictures.js';
   import { wordMetadata } from '#lib/data/vocabulary.js';
+  import { scriptDirection } from '#lib/script/script.js';
   import PhysicsTiles from '#lib/app/PhysicsTiles.svelte';
   import IconHint from '~icons/material-symbols/lightbulb-rounded';
   import IconBackspace from '~icons/material-symbols/backspace-rounded';
@@ -158,6 +159,8 @@
   const dueMode = $derived(page.url.searchParams.get('due') === '1');
   const currentWord = $derived(queue[position] ?? '');
   const currentDefinition = $derived(definitions[currentWord] ?? '');
+  // The word and its definition are shown in the learning language, so they follow its direction.
+  const direction = $derived(scriptDirection(settings.lang));
   const currentDisplayWord = $derived(displayWord(currentWord));
   const definitionWords = $derived(words.map((word) => word.trim().toUpperCase()).filter((word) => Boolean(definitions[word])));
   const isDefinitionPrompt = $derived(promptKind === 'meaning');
@@ -170,7 +173,7 @@
     : promptKind === 'type' ? labels.typePrompt : promptKind === 'dictation' ? labels.dictationPrompt : labels.buildPrompt);
 
   function random() { return Math.random(); }
-  function speechLocale() { return ({ de: 'de-DE', en: 'en-US', fr: 'fr-FR', it: 'it-IT', es: 'es-ES', pt: 'pt-PT', uk: 'uk-UA' } as Record<string, string>)[settings.lang] ?? settings.lang; }
+  function speechLocale() { return ({ de: 'de-DE', en: 'en-US', fr: 'fr-FR', it: 'it-IT', es: 'es-ES', pt: 'pt-PT', uk: 'uk-UA', ru: 'ru-RU', el: 'el-GR', ar: 'ar-SA', fa: 'fa-IR', ja: 'ja-JP', zh: 'zh-CN' } as Record<string, string>)[settings.lang] ?? settings.lang; }
   // Pools are uppercased for matching; the shared helper restores the dictionary spelling and the
   // article, so German nouns read "Abfahrt" rather than "ABFAHRT".
   function displayWord(word: string) { return spokenWord(settings.lang, word); }
@@ -544,7 +547,7 @@
       {#if tricky.length}
         <p class="m-0 text-base-content/70 text-[.875rem] font-extrabold">{labels.recapTricky}</p>
         <ul class="flex flex-wrap justify-center gap-[.35rem] m-0 p-0 list-none">
-          {#each tricky as word (word)}<li class="px-[.55rem] py-[.25rem] border border-accent/35 rounded-full bg-[#f7e2b0] text-[#172a45] text-[.875rem] font-extrabold">{displayWord(word)}</li>{/each}
+          {#each tricky as word (word)}<li class="px-[.55rem] py-[.25rem] border border-accent/35 rounded-full bg-[#f7e2b0] text-[#172a45] text-[.875rem] font-extrabold" lang={settings.lang} dir={direction}>{displayWord(word)}</li>{/each}
         </ul>
         <button type="button" class="btn-play btn-play-ink" onclick={startTricky}>{labels.recapPractise(tricky.length)}</button>
       {:else}
@@ -569,7 +572,7 @@
           <button class="btn-play btn-play-soft btn-play-round" onclick={speak} disabled={!canHear} aria-label={labels.listen} title={labels.listen}><IconVolume aria-hidden="true" /></button>
         </div>
         <!-- The definition's lines are kept from the start on a meaning card, so the word above never moves. -->
-        <p class="quiz-definition {isDefinitionPrompt ? 'invisible' : 'learn-fade-in'}" aria-hidden={isDefinitionPrompt}>{currentDefinition}</p>
+        <p class="quiz-definition {isDefinitionPrompt ? 'invisible' : 'learn-fade-in'}" aria-hidden={isDefinitionPrompt} lang={settings.lang} dir={direction}>{currentDefinition}</p>
       {:else if promptKind === 'picture'}
         <span class="quiz-picture pop-in" role="img" aria-label={labels.picturePrompt}>{currentPicture}</span>
       {:else if heardFirst}
@@ -578,7 +581,7 @@
       {:else}
         <!-- Type or build: the meaning (and the picture, when there is one) is the cue. -->
         {#if currentPicture}<span class="quiz-picture small pop-in" aria-hidden="true">{currentPicture}</span>{/if}
-        <p class="quiz-definition cue">{currentDefinition}</p>
+        <p class="quiz-definition cue" lang={settings.lang} dir={direction}>{currentDefinition}</p>
       {/if}
       <p class="quiz-status" aria-live="polite">{speechStatus}</p>
       <span class="quiz-flag"><FlagButton item={`${settings.lang}:${currentWord}`} kind="word" text={`${currentDisplayWord}: ${currentDefinition}`} /></span>
@@ -599,6 +602,7 @@
             placeholder={labels.typePlaceholder}
             aria-label={promptLabel}
             lang={settings.lang}
+            dir={direction}
             autocomplete="off"
             autocapitalize="off"
             autocorrect="off"
@@ -614,14 +618,14 @@
             {:else}<span class="answer-mark answer-mark-wrong" role="img" aria-label={labels.tryAgain}><IconClose aria-hidden="true" /></span>{/if}
           </span>
         </form>
-        <p class="quiz-solution" class:invisible={answerStatus !== 'wrong'} aria-hidden={answerStatus !== 'wrong'}>{labels.answerWas} <strong>{currentSpelling}</strong></p>
+        <p class="quiz-solution" class:invisible={answerStatus !== 'wrong'} aria-hidden={answerStatus !== 'wrong'}>{labels.answerWas} <strong lang={settings.lang} dir={direction}>{currentSpelling}</strong></p>
       {:else if promptKind === 'build'}
         <div class="quiz-slots" class:learn-wrong={buildWrong} class:right={answerStatus === 'correct'} class:wrong={answerStatus === 'wrong'} aria-live="polite" aria-label={builtWord}>
           {#each tiles as _, slot (slot)}
             <span class:filled={slot < placed.length}>{slot < placed.length ? tiles[placed[slot]!] : ''}</span>
           {/each}
         </div>
-        <p class="quiz-solution" class:invisible={answerStatus !== 'wrong'} aria-hidden={answerStatus !== 'wrong'}>{labels.answerWas} <strong>{currentSpelling}</strong></p>
+        <p class="quiz-solution" class:invisible={answerStatus !== 'wrong'} aria-hidden={answerStatus !== 'wrong'}>{labels.answerWas} <strong lang={settings.lang} dir={direction}>{currentSpelling}</strong></p>
         <!-- The tiles stay where they are after the answer; the last one turns into the verdict. -->
         <div class="quiz-tiles">
           {#each tiles as letter, index (index)}
@@ -640,12 +644,12 @@
               onclick={chooseAnswer}
               disabled={answerStatus !== null}
               class="btn-play btn-play-choice justify-between gap-[.65rem] text-left touch-manipulation disabled:opacity-100 {isDefinitionPrompt ? 'two-lines' : ''} {optionStateClasses(word)}"
-            ><span class="flex-1">{#if isDefinitionPrompt}{definitions[word]}{:else}<GenderedWord {word} language={settings.lang} withTransliteration />{/if}</span><span class="choice-mark">{#if answerStatus !== null && word === currentWord}<IconCheck class="text-[#fffdf7]" aria-label={labels.correct} />{:else if answerStatus === 'wrong' && word === selectedChoice}<IconClose class="text-[#c0392b] dark:text-[#ffc2b8]" aria-label={labels.tryAgain} />{/if}</span></button>
+            ><span class="flex-1" lang={settings.lang} dir={direction}>{#if isDefinitionPrompt}{definitions[word]}{:else}<GenderedWord {word} language={settings.lang} withTransliteration />{/if}</span><span class="choice-mark">{#if answerStatus !== null && word === currentWord}<IconCheck class="text-[#fffdf7]" aria-label={labels.correct} />{:else if answerStatus === 'wrong' && word === selectedChoice}<IconClose class="text-[#c0392b] dark:text-[#ffc2b8]" aria-label={labels.tryAgain} />{/if}</span></button>
           {/each}
         </div>
         <p class="quiz-keys" aria-hidden="true">{labels.keys(choiceWords.length)}</p>
       {:else}
-        <p class="quiz-definition">{currentDefinition || labels.unavailable}</p>
+        <p class="quiz-definition" lang={settings.lang} dir={direction}>{currentDefinition || labels.unavailable}</p>
       {/if}
       <!-- One fixed slot for the answer buttons, so nothing jumps when they appear. -->
       <div class="answer-slot">

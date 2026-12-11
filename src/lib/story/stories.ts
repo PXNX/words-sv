@@ -3,7 +3,20 @@ import type { SoundEffect } from '#lib/feedback/sounds.js';
 import { german, germanStories } from './germanStories';
 import { selectStories } from './levelSelect';
 
-export type Text = Record<Language, string>;
+// The languages the story corpus is written in. German-only stories repeat their German in every
+// slot (see `german`), so every story has German and the other six where it was translated.
+export const storyLanguages = ['de', 'en', 'fr', 'it', 'es', 'pt', 'uk'] as const;
+export type StoryLanguage = (typeof storyLanguages)[number];
+
+// A text in the languages a story is offered in (see Story.languages). The newer learning languages
+// have no story content yet, so those keys stay optional; read them through `textIn`, which falls
+// back instead of handing `undefined` to the page.
+export type Text = Record<StoryLanguage, string> & Partial<Record<Language, string>>;
+
+/** The text in `language`, or the German original for learners of a language stories are not written in. */
+export function textIn(text: Text, language: Language): string {
+  return text[language] ?? text.de;
+}
 export type CharacterId = 'crow' | 'seagull' | 'ludwig' | 'deer' | 'fox' | 'mia' | 'leo' | 'oma' | 'tom' | 'kim' | 'paul' | 'bello' | 'lilith' | 'hans' | 'albert' | 'sabine' | 'enzo' | 'jana' | 'becker' | 'bird' | 'cow' | 'horse' | 'giraffe' | 'elephant' | 'snake' | 'ali' | 'robert' | 'fritz' | 'tobias' | 'selma' | 'kumar' | 'simon' | 'banker' | 'wirt';
 export type Mood = 'neutral' | 'happy' | 'sad' | 'surprised' | 'curious' | 'angry' | 'worried' | 'laughing' | 'sleepy';
 export type SceneId = 'frankfurt' | 'cologne' | 'munich' | 'hamburg' | 'berlin' | 'cliffs' | 'mainau' | 'lindau' | 'castle' | 'alps' | 'forest' | 'cafe' | 'park' | 'station' | 'home' | 'office' | 'flat' | 'square' | 'attic' | 'beergarden' | 'farm' | 'zoo' | 'butcher' | 'bakery' | 'boutique' | 'perfumery' | 'workshop' | 'beach' | 'airport' | 'library'

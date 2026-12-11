@@ -1,5 +1,5 @@
 import type { Language, VocabularyLevel } from '#lib/data/vocabulary.js';
-import type { CharacterId, SceneId, Story } from './stories';
+import { textIn, type CharacterId, type SceneId, type Story } from './stories';
 import type { ReadingBlock, ReadingText } from './readingTexts';
 import { characterNames } from './storyKit';
 import { questionView, storyProse, type ReadingQuestionView } from './prose';
@@ -48,8 +48,8 @@ export function readingCatalog(readingTexts: readonly ReadingText[], levelStorie
         level: story.level,
         scene: story.scene,
         cast: story.cast,
-        title: story.title[language],
-        subtitle: story.cast.map((member) => characterNames[member][language]).join(' · '),
+        title: textIn(story.title, language),
+        subtitle: story.cast.map((member) => textIn(characterNames[member], language)).join(' · '),
         language,
         blocks: prose.blocks,
         questions: prose.questions,

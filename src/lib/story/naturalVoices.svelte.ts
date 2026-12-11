@@ -100,7 +100,14 @@ const voices: Record<NaturalModel, Record<Language, LanguageVoices>> = {
       narrator: { model: TETIANA },
       female: ukrainianFemale,
       male: ukrainianMale
-    }
+    },
+    // No Piper voice exists for these yet: the edge voices (see edgeLocales below) read them.
+    ru: { female: [], male: [] },
+    el: { female: [], male: [] },
+    ar: { female: [], male: [] },
+    fa: { female: [], male: [] },
+    ja: { female: [], male: [] },
+    zh: { female: [], male: [] }
   },
   standard: {
     de: {
@@ -134,7 +141,14 @@ const voices: Record<NaturalModel, Record<Language, LanguageVoices>> = {
       narrator: { model: UKRAINIAN, speaker: 0 },
       female: ukrainianFemale,
       male: ukrainianMale
-    }
+    },
+    // No Piper voice exists for these yet: the edge voices (see edgeLocales below) read them.
+    ru: { female: [], male: [] },
+    el: { female: [], male: [] },
+    ar: { female: [], male: [] },
+    fa: { female: [], male: [] },
+    ja: { female: [], male: [] },
+    zh: { female: [], male: [] }
   }
 };
 // Download sizes in MB, plus about 30 MB of runtime (speech engine and phonemizer) shared by all languages.
@@ -594,7 +608,10 @@ async function synthesizeChunk(text: string, speaker: Speaker, mood: Mood, cast:
 
 // Edge voices: the locale each language prefers, then its regional variants (de-AT, de-CH), which
 // give the cast more distinct people.
-const edgeLocales: Record<Language, string> = { de: 'de-DE', en: 'en-GB', fr: 'fr-FR', it: 'it-IT', es: 'es-ES', pt: 'pt-BR', uk: 'uk-UA' };
+const edgeLocales: Record<Language, string> = {
+  de: 'de-DE', en: 'en-GB', fr: 'fr-FR', it: 'it-IT', es: 'es-ES', pt: 'pt-BR', uk: 'uk-UA',
+  ru: 'ru-RU', el: 'el-GR', ar: 'ar-SA', fa: 'fa-IR', ja: 'ja-JP', zh: 'zh-CN'
+};
 type EdgeCasting = Map<Speaker, { voice: EdgeVoice; shared: boolean }>;
 let edgeCached: { key: string; casting: EdgeCasting } | null = null;
 

@@ -10,7 +10,7 @@ import type { EventMode } from '#lib/progress/events.js';
 import { publishReminderState } from '#lib/pwa/pwaReminders.js';
 import { reminderExtras } from '#lib/reminders/reminderSnapshot.js';
 import type { Locale } from '#lib/paraglide/runtime.js';
-import { loadLocaleMessages } from '#lib/i18n/messages.js';
+import { loadLocaleMessages, learnLocale } from '#lib/i18n/messages.js';
 import { parseAvatar, type Avatar } from '#lib/profile/avatar.js';
 import { setKumarStandIn } from '#lib/story/standIn.js';
 import { resolveFormatContext, type FormatCalendar, type FormatContext, type FormatDigits, type FormatSource } from '#lib/format/format.js';
@@ -274,7 +274,7 @@ class SettingsStore {
     this.chatModel = readChatModel(next);
     this.normalizeVocabulary();
     // Game feedback is announced in the language being learnt, so bring its messages along too.
-    void loadLocaleMessages(next).catch(() => undefined);
+    void loadLocaleMessages(learnLocale(next)).catch(() => undefined);
     // Fetch the new language's vocabulary in the background; game modes that need it
     // pick it up from the cache as soon as it arrives.
     void warmLanguage(next).then(refreshHintableBaseWords, () => undefined);

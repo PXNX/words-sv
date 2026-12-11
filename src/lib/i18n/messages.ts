@@ -4,7 +4,8 @@
 // in use (plus the German base where a translation is incomplete), a switch fetches the next one.
 // The service worker precaches every locale chunk with the rest of the build, so switching also
 // works offline.
-import { getLocale, type Locale } from '../paraglide/runtime.js';
+import { baseLocale, getLocale, locales, type Locale } from '../paraglide/runtime.js';
+import type { Language } from '../data/vocabulary.js';
 import { createLazyMessages, type Catalog } from './lazyMessages.js';
 
 const modules = import.meta.glob<Catalog>(['../paraglide/messages/*.js', '!../paraglide/messages/_index.js']);
@@ -18,3 +19,9 @@ export const m = messages.m as unknown as typeof import('../paraglide/messages/_
 /** Resolves once the locale's messages are there; a locale must be loaded before it is shown. */
 export const loadLocaleMessages = (locale: Locale): Promise<void> => messages.load(locale);
 export const hasLocaleMessages = (locale: Locale): boolean => messages.isLoaded(locale);
+
+/** The message locale for a learning language: its own when the app speaks it, the base locale
+ * otherwise (game feedback is announced in the language being learnt, not in the interface one). */
+export function learnLocale(language: Language): Locale {
+  return (locales as readonly string[]).includes(language) ? (language as Locale) : baseLocale;
+}

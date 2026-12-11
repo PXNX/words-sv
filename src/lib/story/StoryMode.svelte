@@ -10,8 +10,9 @@
   import { getTextDirection } from '#lib/paraglide/runtime.js';
   import { settings } from '#lib/state/settings.svelte.js';
   import type { Language } from '#lib/data/vocabulary.js';
+  import { scriptDirection } from '#lib/script/script.js';
   import { playBing, playErrorSound, playSoundEffect, playSuccessSound, soundEffectSeconds, startCrackle, stopSoundEffects } from '#lib/feedback/sounds.js';
-  import type { CharacterId, HeldItem, Lights, Mood, Story, StoryBeat } from './stories';
+  import { textIn, type CharacterId, type HeldItem, type Lights, type Mood, type Story, type StoryBeat } from './stories';
   import { characterNames, fillName, moodFor, withDetails, withWeather } from './storyKit';
   import { storiesFor } from './storyPacks.svelte';
   import type { SoundEffect } from '#lib/feedback/sounds.js';
@@ -112,7 +113,7 @@
     progressTimer = window.setTimeout(writeProgress, 250);
   }
   const startlingSounds: SoundEffect[] = ['glass', 'brakes', 'doorbell', 'knock'];
-  const speechLocales: Record<string, string> = { de: 'de-DE', en: 'en-GB', fr: 'fr-FR', it: 'it-IT', es: 'es-ES', pt: 'pt-BR', uk: 'uk-UA' };
+  const speechLocales: Record<string, string> = { de: 'de-DE', en: 'en-GB', fr: 'fr-FR', it: 'it-IT', es: 'es-ES', pt: 'pt-BR', uk: 'uk-UA', ru: 'ru-RU', el: 'el-GR', ar: 'ar-SA', fa: 'fa-IR', ja: 'ja-JP', zh: 'zh-CN' };
   // Reading pace grows a little with the learner's level: unhurried for beginners, close to natural
   // speed at the top.
   const levelRates: Record<string, number> = { a1: 0.9, a2: 0.95, b1: 1.03, b2: 1.07, c1: 1.11, c2: 1.15 };
@@ -209,6 +210,8 @@
   let reduceMotion = $state(false);
 
   const lang = $derived(settings.lang);
+  // The story text is in the learning language: it keeps its own direction inside the interface.
+  const learningDirection = $derived(scriptDirection(lang));
   // Piper voices need a download first; Edge voices are ready at once.
   const naturalVoices = $derived(settings.clipVoices && naturalReady(settings.lang));
   const name = $derived(settings.firstName);
@@ -395,7 +398,7 @@ const firstTry = $derived(interactiveIndices.filter((index) => !wrong[index]?.le
   function beatSound(beat: StoryBeat): SoundEffect | null {
     if (left || (beat.kind !== 'narration' && beat.kind !== 'line')) return null;
     const sounds = beatSounds(beat);
-    return splitSounds(beat.text[lang], lang).some((part) => part.kind === 'sound') ? sounds.slot : sounds.start;
+    return splitSounds(textIn(beat.text, lang), lang).some((part) => part.kind === 'sound') ? sounds.slot : sounds.start;
   }
   // With auto-read the beat is read aloud (sounds included); without it, its sound plays and a
   // practice word in the line is still pronounced by whoever says it, after the sound has ended.
@@ -411,7 +414,7 @@ const firstTry = $derived(interactiveIndices.filter((index) => !wrong[index]?.le
       return;
     }
     if (sound) playCue(sound);
-    if (beat.kind === 'line') mime(index, beat.text[lang]);
+    if (beat.kind === 'line') mime(index, textIn(beat.text, lang));
   }
   function mime(index: number, text: string) {
     miming = index;
@@ -422,10 +425,10 @@ const firstTry = $derived(interactiveIndices.filter((index) => !wrong[index]?.le
   // The first reading leaves the text alone, so the learner listens before reading along.
   function readBeat(beat: StoryBeat, index: number, replay = false) {
     const sounds = beatSounds(beat);
-    if (beat.kind === 'narration' && beat.announcement) void announce(say(beat.text[lang]), index, replay);
-    else if (beat.kind === 'narration') void perform(say(beat.text[lang]), 'narrator', index, 'neutral', sounds.start, sounds.slot, false, replay);
-    else if (beat.kind === 'line') void perform(say(beat.text[lang]), beat.speaker, index, moodFor(beat), sounds.start, sounds.slot, beat.noisy, replay);
-    else if (beat.kind === 'question') void perform(say(beat.prompt[lang]), beat.asker ?? 'narrator', index, 'curious', null, null, false, replay);
+    if (beat.kind === 'narration' && beat.announcement) void announce(say(textIn(beat.text, lang)), index, replay);
+    else if (beat.kind === 'narration') void perform(say(textIn(beat.text, lang)), 'narrator', index, 'neutral', sounds.start, sounds.slot, false, replay);
+    else if (beat.kind === 'line') void perform(say(textIn(beat.text, lang)), beat.speaker, index, moodFor(beat), sounds.start, sounds.slot, beat.noisy, replay);
+    else if (beat.kind === 'question') void perform(say(textIn(beat.prompt, lang)), beat.asker ?? 'narrator', index, 'curious', null, null, false, replay);
   }
   function toggleAutoRead() {
     autoRead = !autoRead;
@@ -642,7 +645,7 @@ const firstTry = $derived(interactiveIndices.filter((index) => !wrong[index]?.le
   }
   async function prepareBeatAudio(beat: StoryBeat, cast: Speaker[], language: Language, token: number | null) {
     if (beat.kind === 'narration' && beat.announcement) {
-      const text = say(beat.text[language]);
+      const text = say(textIn(beat.text, language));
       const quote = text.match(/^(.*?)[„“"«»]([^„“”"«»]+)[“”"«»]\s*$/su);
       if (!quote) {
         await prepareNaturalRead(text, 'narrator', 'neutral', cast, language, token);
@@ -655,13 +658,13 @@ const firstTry = $derived(interactiveIndices.filter((index) => !wrong[index]?.le
       return;
     }
     if (beat.kind === 'narration') {
-      await prepareNaturalRead(say(beat.text[language]), 'narrator', 'neutral', cast, language, token);
+      await prepareNaturalRead(say(textIn(beat.text, language)), 'narrator', 'neutral', cast, language, token);
     } else if (beat.kind === 'line') {
-      await prepareNaturalRead(say(beat.text[language]), beat.speaker, moodFor(beat), cast, language, token);
+      await prepareNaturalRead(say(textIn(beat.text, language)), beat.speaker, moodFor(beat), cast, language, token);
       if (stale(token)) return;
       if (beat.word) await prepareNaturalText(beat.word, beat.speaker, moodFor(beat), cast, language, token);
     } else if (beat.kind === 'question') {
-      await prepareNaturalText(say(beat.prompt[language]), beat.asker ?? 'narrator', 'curious', cast, language, token);
+      await prepareNaturalText(say(textIn(beat.prompt, language)), beat.asker ?? 'narrator', 'curious', cast, language, token);
     }
   }
   // A background job per playthrough (its texts, details filled in), so leaving the story does not
@@ -674,7 +677,7 @@ const firstTry = $derived(interactiveIndices.filter((index) => !wrong[index]?.le
   async function prepareStoryAudio(next: Story, cast: Speaker[], language: Language, token: number, from = 0) {
     if (!audioGenerationStart) audioGenerationStart = performance.now();
     const counted = audioDone;
-    await runJob(storyAudioJobKey(next, language), next.title[language], '/stories', async (control) => {
+    await runJob(storyAudioJobKey(next, language), textIn(next.title, language), '/stories', async (control) => {
       for (const [index, beat] of next.beats.entries()) {
         if (index < from) continue;
         if (control.cancelled() || !naturalReady(language) || !settings.clipVoices) return;
@@ -888,7 +891,7 @@ const firstTry = $derived(interactiveIndices.filter((index) => !wrong[index]?.le
 <svelte:window onkeydown={handleStoryKeydown} />
 
 {#if story && !audioReady}
-    <StoryAudioLoader {story} title={story.title[lang]} level={story.level} label={audioLoadingLabel} lang={lang} progress={audioLoadingProgress} part={audioDone} total={audioTotal} voice={naturalNarratorVoice(lang)} eta={audioLoadingEta} jobKey={storyAudioJobKey(story, lang)} />
+    <StoryAudioLoader {story} title={textIn(story.title, lang)} level={story.level} label={audioLoadingLabel} lang={lang} progress={audioLoadingProgress} part={audioDone} total={audioTotal} voice={naturalNarratorVoice(lang)} eta={audioLoadingEta} jobKey={storyAudioJobKey(story, lang)} />
   {/if}
 
 {#if story && audioReady}
@@ -896,7 +899,7 @@ const firstTry = $derived(interactiveIndices.filter((index) => !wrong[index]?.le
     {#if speechSupported}<button type="button" class="btn-play btn-play-round story-auto-read" class:btn-play-ink={autoRead} onclick={toggleAutoRead} aria-pressed={autoRead} aria-label={labels.autoRead} title={labels.autoRead}>{#if autoRead}<IconVolume aria-hidden="true" />{:else}<IconVolumeOff aria-hidden="true" />{/if}</button>{/if}
     <header class="story-header" dir={interfaceDirection} lang={settings.interfaceLocale}>
       <p>{story.generated ? labels.forYou : labels.title} · {story.level.toUpperCase()}</p>
-      <h1 lang={lang}>{story.title[lang]}</h1>
+      <h1 lang={lang} dir={learningDirection}>{textIn(story.title, lang)}</h1>
     </header>
 
     <div class="story-stage">
@@ -910,13 +913,13 @@ const firstTry = $derived(interactiveIndices.filter((index) => !wrong[index]?.le
         {#each onStage as member (member)}
           <figure class:active={speaker === member} class:speaking={lipSync.speaker === member} class:dimmed={speaker !== null && speaker !== member} class:pet={smallAnimals.includes(member)} animate:flip={{ duration: reduceMotion ? 0 : 350 }} in:fly={{ x: -140, duration: reduceMotion ? 0 : 520 }} out:fly={{ x: 320, duration: reduceMotion ? 0 : 480 }}>
             <span class="story-beam" aria-hidden="true"></span>
-            <StoryCharacter id={member} mood={castMood(member)} holding={staging.holding[member] ?? null} talking={!lipSync.speaker && miming === currentIndex && current?.kind === 'line' && current.speaker === member} mouth={lipSync.speaker === member ? lipSync.open : null} label={characterNames[member][lang]} purring={member === 'lilith' && purring} />
+            <StoryCharacter id={member} mood={castMood(member)} holding={staging.holding[member] ?? null} talking={!lipSync.speaker && miming === currentIndex && current?.kind === 'line' && current.speaker === member} mouth={lipSync.speaker === member ? lipSync.open : null} label={textIn(characterNames[member], lang)} purring={member === 'lilith' && purring} />
             {#if member === 'lilith'}<button type="button" class="story-pet" onclick={petLilith} aria-label={labels.petLilith}></button>{/if}
             {#if member === 'lilith' && heartsShown}
               {#key hearts}<span class="story-hearts" aria-hidden="true">{#each [0, 1, 2] as heart (heart)}<svg viewBox="0 0 24 22" style:--heart={heart}><path d="M12 21C5.2 15.4 1 11.6 1 7.1A5.6 5.6 0 0 1 12 5.2 5.6 5.6 0 0 1 23 7.1c0 4.5-4.2 8.3-11 13.9Z" /></svg>{/each}</span>{/key}
             {/if}
             {#if member === 'bello' && ballThrown}<span class="story-ball" style:--ball={story.ball} aria-hidden="true"><span></span></span>{/if}
-            <figcaption>{characterNames[member][lang]}</figcaption>
+            <figcaption>{textIn(characterNames[member], lang)}</figcaption>
           </figure>
         {/each}
       </div>
@@ -930,24 +933,24 @@ const firstTry = $derived(interactiveIndices.filter((index) => !wrong[index]?.le
       {/if}
     </div>
 
-    <ol class="story-transcript" bind:this={transcript} lang={lang} aria-live="polite">
+    <ol class="story-transcript" bind:this={transcript} lang={lang} dir={learningDirection} aria-live="polite">
       {#each story.beats.slice(0, revealed) as beat, index (index)}
         {#if beat.kind === 'narration'}
           <li class="story-narration" class:story-announcement={beat.announcement}>
             {#if beat.announcement}<IconAnnouncement class="story-announcement-icon" aria-hidden="true" />{/if}
-            <p>{@render marked(say(beat.text[lang]), index)}</p>
+            <p>{@render marked(say(textIn(beat.text, lang)), index)}</p>
             {#if speechSupported}<button type="button" class="btn-play btn-play-round btn-play-sm story-listen" onclick={() => readBeat(beat, index, true)} aria-label={labels.listen}><IconVolume aria-hidden="true" /></button>{/if}
           </li>
         {:else if beat.kind === 'line'}
           <li class="story-line" class:current={index === currentIndex} class:speaking={lipSync.beat === index}>
             <span class="story-avatar" aria-hidden="true"><StoryCharacter id={beat.speaker} mood={moodFor(beat)} still /></span>
             <div class="story-bubble">
-              <b>{characterNames[beat.speaker][lang]}</b>
+              <b>{textIn(characterNames[beat.speaker], lang)}</b>
               {#if beat.noisy && index === currentIndex}
                 <!-- While the plane roars, some words are lost; they come back once the story moves on -->
-                <p>{#each drownedWords(say(beat.text[lang])) as part, at (at)}{#if part.lost}<span class="story-drowned">{part.text}</span>{:else}{part.text}{/if}{/each}</p>
+                <p>{#each drownedWords(say(textIn(beat.text, lang))) as part, at (at)}{#if part.lost}<span class="story-drowned">{part.text}</span>{:else}{part.text}{/if}{/each}</p>
               {:else}
-                <p>{@render marked(say(beat.text[lang]), index)}</p>
+                <p>{@render marked(say(textIn(beat.text, lang)), index)}</p>
               {/if}
             </div>
             {#if speechSupported}<button type="button" class="btn-play btn-play-round btn-play-sm story-listen" onclick={() => readBeat(beat, index, true)} aria-label={labels.listen}><IconVolume aria-hidden="true" /></button>{/if}
@@ -957,15 +960,15 @@ const firstTry = $derived(interactiveIndices.filter((index) => !wrong[index]?.le
           <li class="story-question solved">
             <span class="story-question-badge" aria-hidden="true"><IconQuestion /></span>
             <div>
-              <p>{say(beat.prompt[lang])}</p>
-              <span class="story-answer"><IconCheck aria-hidden="true" />{say(beat.options[0]![lang])}</span>
+              <p>{say(textIn(beat.prompt, lang))}</p>
+              <span class="story-answer"><IconCheck aria-hidden="true" />{say(textIn(beat.options[0]!, lang))}</span>
             </div>
           </li>
         {:else if beat.kind === 'reply' && solved[index]}
           <li class="story-line story-line--you">
             <div class="story-bubble">
               <b>{name}</b>
-              <p>{say(beat.options[0]![lang])}</p>
+              <p>{say(textIn(beat.options[0]!, lang))}</p>
             </div>
           </li>
         {/if}
@@ -975,13 +978,13 @@ const firstTry = $derived(interactiveIndices.filter((index) => !wrong[index]?.le
     <footer class="story-footer">
       {#if awaitingAnswer && isInteractive(current)}
         <p class="story-prompt" class:story-prompt--question={current.kind === 'question'}>
-          {#if current.kind === 'question'}<span class="story-question-badge" aria-hidden="true"><IconQuestion /></span><span class="story-prompt-text" lang={lang}>{@render marked(say(current.prompt[lang]), currentIndex)}</span>{:else}<span dir={interfaceDirection} lang={settings.interfaceLocale}>{labels.reply}</span>{/if}
+          {#if current.kind === 'question'}<span class="story-question-badge" aria-hidden="true"><IconQuestion /></span><span class="story-prompt-text" lang={lang} dir={learningDirection}>{@render marked(say(textIn(current.prompt, lang)), currentIndex)}</span>{:else}<span dir={interfaceDirection} lang={settings.interfaceLocale}>{labels.reply}</span>{/if}
           {#if wrong[currentIndex]?.length}<span class="story-try-again" dir={interfaceDirection} lang={settings.interfaceLocale}>{labels.tryAgain}</span>{/if}
         </p>
-        <div class="story-options" lang={lang}>
+        <div class="story-options" lang={lang} dir={learningDirection}>
           {#each orders[currentIndex] ?? [] as option (option)}
             {@const missed = wrong[currentIndex]?.includes(option)}
-            <button type="button" class="btn-play btn-play-choice" class:missed class:learn-wrong={missed} disabled={missed} onclick={() => choose(option)}><span>{say(current.options[option]![lang])}</span><span class="story-mark">{#if missed}<IconClose aria-hidden="true" />{/if}</span></button>
+            <button type="button" class="btn-play btn-play-choice" class:missed class:learn-wrong={missed} disabled={missed} onclick={() => choose(option)}><span>{say(textIn(current.options[option]!, lang))}</span><span class="story-mark">{#if missed}<IconClose aria-hidden="true" />{/if}</span></button>
           {/each}
         </div>
         <p class="story-keys" aria-hidden="true">{m.story_keys({ count: current.options.length }, { locale: settings.interfaceLocale })}</p>

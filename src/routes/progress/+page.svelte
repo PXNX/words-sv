@@ -4,6 +4,7 @@
   import { m } from '#lib/paraglide/messages.js';
   import { getTextDirection } from '#lib/paraglide/runtime.js';
   import { settings } from '#lib/state/settings.svelte.js';
+  import { scriptDirection } from '#lib/script/script.js';
   import { playableLanguages, wordMetadata, type Language } from '#lib/data/vocabulary.js';
   import { readVocabularyProgressByLanguage } from '#lib/vocab/spacedRepetition.js';
   import { readGrammarProgressByLanguage } from '#lib/grammar/learning.js';
@@ -195,7 +196,7 @@
           {#if list.words.length > 0}
             <ol class="m-0 mt-[.3rem] p-0 list-none grid gap-[.2rem]">
               {#each list.words as entry (entry.word)}
-                <li class="flex items-center justify-between gap-2 text-base-content text-[.875rem] font-bold"><span class="truncate" lang={settings.lang}>{spellingOf(settings.lang, entry.word)}</span><span class="text-base-content/50 tabular-nums">{num(entry.count)}×</span></li>
+                <li class="flex items-center justify-between gap-2 text-base-content text-[.875rem] font-bold"><span class="truncate" lang={settings.lang} dir={scriptDirection(settings.lang)}>{spellingOf(settings.lang, entry.word)}</span><span class="text-base-content/50 tabular-nums">{num(entry.count)}×</span></li>
               {/each}
             </ol>
           {:else}

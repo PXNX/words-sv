@@ -52,11 +52,13 @@ export function gpuNeedMB(model: ChatModel, f16: boolean): number {
 }
 
 // Per language and size: the model that writes that language best. Gemma 4 is the most natural in
-// the Western European languages and English; Qwen 3.5 is stronger in Ukrainian.
+// the Western European languages and English; Qwen 3.5 is stronger in Ukrainian and the other
+// non-Latin scripts (Cyrillic, Greek, Arabic, Persian, Japanese, Chinese).
 const western = { small: 'qwen3.5-2b', medium: 'gemma4-e2b', large: 'qwen3.5-9b' } as const;
+const multilingual = { small: 'qwen3.5-2b', medium: 'qwen3.5-4b', large: 'qwen3.5-9b' } as const;
 const best: Record<Language, Record<ChatModelSize, ChatModelId>> = {
   de: western, fr: western, it: western, es: western, pt: western, en: western,
-  uk: { small: 'qwen3.5-2b', medium: 'qwen3.5-4b', large: 'qwen3.5-9b' }
+  uk: multilingual, ru: multilingual, el: multilingual, ar: multilingual, fa: multilingual, ja: multilingual, zh: multilingual
 };
 
 export function recommendedFor(language: Language, size: ChatModelSize): ChatModel {

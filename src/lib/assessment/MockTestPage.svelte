@@ -13,6 +13,7 @@
   import { m } from '#lib/paraglide/messages.js';
   import { getTextDirection } from '#lib/paraglide/runtime.js';
   import { settings } from '#lib/state/settings.svelte.js';
+  import { scriptDirection } from '#lib/script/script.js';
   import { loadLevel, warmLanguage, wordPools } from '#lib/data/vocabulary.js';
   import { haptic } from '#lib/feedback/haptics.js';
   import { logAnswer } from '#lib/progress/eventLog.js';
@@ -118,7 +119,7 @@
     const scope = window as unknown as { SpeechRecognition?: RecognitionCtor; webkitSpeechRecognition?: RecognitionCtor };
     return scope.SpeechRecognition ?? scope.webkitSpeechRecognition ?? null;
   };
-  const speechLocale = () => ({ de: 'de-DE', en: 'en-US', fr: 'fr-FR', it: 'it-IT', es: 'es-ES', pt: 'pt-PT', uk: 'uk-UA' } as Record<string, string>)[language] ?? language;
+  const speechLocale = () => ({ de: 'de-DE', en: 'en-US', fr: 'fr-FR', it: 'it-IT', es: 'es-ES', pt: 'pt-PT', uk: 'uk-UA', ru: 'ru-RU', el: 'el-GR', ar: 'ar-SA', fa: 'fa-IR', ja: 'ja-JP', zh: 'zh-CN' } as Record<string, string>)[language] ?? language;
 
   // The level buttons are a radio group: arrows move between them and follow the reading direction.
   function onLevelKeydown(event: KeyboardEvent, entry: Level) {
@@ -445,7 +446,7 @@
     <p class="mock-section">{sectionName(section)} · {m.placement_question({ current: num(itemIndex + 1), total: num(questions.length) }, locale)}</p>
     {#if section === 'text' && test?.text}
       <!-- The text stays above the questions for the whole part, in its own scroll box. -->
-      <article class="mock-text-box" lang={language} dir="ltr" aria-label={test.text.title}>
+      <article class="mock-text-box" lang={language} dir={scriptDirection(language)} aria-label={test.text.title}>
         <h2>{test.text.title}</h2>
         {#each test.text.blocks as block, index (index)}
           {#if block.kind === 'heading'}<h3>{block.text}</h3>{:else if block.kind === 'quote'}<p class="quote">„{block.text}“</p>{:else}<p>{block.text}</p>{/if}
@@ -475,7 +476,7 @@
             </div>
           {/if}
         </div>
-        <div class="mock-options" class:long={item.kind === 'meaning' || item.kind === 'listening' || item.kind === 'comprehension'} lang={language} dir="ltr">
+        <div class="mock-options" class:long={item.kind === 'meaning' || item.kind === 'listening' || item.kind === 'comprehension'} lang={language} dir={scriptDirection(language)}>
           {#each item.options as option (option)}
             <button type="button" class="btn-play btn-play-choice" class:eliminated={option === eliminated} disabled={option === eliminated} onclick={() => choose(option)}>{option}</button>
           {/each}
@@ -494,7 +495,7 @@
           <p class="mock-help-panel" in:fly={{ y: 8, duration: ms(180) }}>{writingStarter(level, language)}</p>
         {/if}
       </div>
-      <textarea class="mock-text" bind:value={text} rows={10} lang={language} placeholder={m.full_text_placeholder({}, locale)}></textarea>
+      <textarea class="mock-text" bind:value={text} rows={10} lang={language} dir={scriptDirection(language)} placeholder={m.full_text_placeholder({}, locale)}></textarea>
       <p class="mock-words">{m.sentence_words({ count: num(words) }, locale)}</p>
       <button type="button" class="btn-play btn-play-ink mock-cta" onclick={handIn}>{sections.includes('speaking') ? m.mock_next({}, locale) : m.mock_finish({}, locale)}</button>
     </div>
@@ -512,7 +513,7 @@
       <button type="button" class="btn-play btn-play-round mock-mic {listening ? 'btn-play-ink listening' : 'btn-play-soft'}" onclick={() => (listening ? stopListening() : startListening())} aria-pressed={listening} aria-label={listening ? m.mock_speaking_stop({}, locale) : m.mock_speaking_start({}, locale)}>
         {#if listening}<IconStop aria-hidden="true" />{:else}<IconMic aria-hidden="true" />{/if}
       </button>
-      <p class="mock-transcript" lang={language} aria-live="polite">{spoken}{#if hearing} <span>{hearing}</span>{/if}{#if !spoken && !hearing}<span>{m.mock_speaking_empty({}, locale)}</span>{/if}</p>
+      <p class="mock-transcript" lang={language} dir={scriptDirection(language)} aria-live="polite">{spoken}{#if hearing} <span>{hearing}</span>{/if}{#if !spoken && !hearing}<span>{m.mock_speaking_empty({}, locale)}</span>{/if}</p>
       <p class="mock-words">{m.sentence_words({ count: num(spokenWords) }, locale)}</p>
       <button type="button" class="btn-play btn-play-ink mock-cta" onclick={finish} disabled={!spoken && !hearing}>{m.mock_finish({}, locale)}</button>
       <button type="button" class="mock-skip" onclick={skipSpeaking}>{m.mock_speaking_skip({}, locale)}</button>

@@ -20,7 +20,7 @@
   const locale = $derived(settings.interfaceLocale);
   const lang = $derived(settings.lang);
   const pool = $derived(promptsForLang(lang));
-  const speechLocale = $derived(({ de: 'de-DE', en: 'en-US', fr: 'fr-FR', it: 'it-IT', es: 'es-ES', pt: 'pt-PT', uk: 'uk-UA' } as Record<string, string>)[lang] ?? lang);
+  const speechLocale = $derived(({ de: 'de-DE', en: 'en-US', fr: 'fr-FR', it: 'it-IT', es: 'es-ES', pt: 'pt-PT', uk: 'uk-UA', ru: 'ru-RU', el: 'el-GR', ar: 'ar-SA', fa: 'fa-IR', ja: 'ja-JP', zh: 'zh-CN' } as Record<string, string>)[lang] ?? lang);
   const supported = $derived(typeof window !== 'undefined' && ('SpeechRecognition' in window || 'webkitSpeechRecognition' in window));
 
   let index = $state(0);

@@ -1,0 +1,127 @@
+{
+  "أب": {
+    "definition": "الرجل الذي له أطفال.",
+    "type": "noun",
+    "genus": "masculine"
+  },
+  "أخ": {
+    "definition": "ابن نفس الأبوين.",
+    "type": "noun",
+    "genus": "masculine"
+  },
+  "أخت": {
+    "definition": "بنت نفس الأبوين.",
+    "type": "noun",
+    "genus": "feminine"
+  },
+  "أم": {
+    "definition": "المرأة التي لها أطفال.",
+    "type": "noun",
+    "genus": "feminine"
+  },
+  "باب": {
+    "definition": "ما نفتحه للدخول.",
+    "type": "noun",
+    "genus": "masculine"
+  },
+  "بحر": {
+    "definition": "ماء مالح كبير.",
+    "type": "noun",
+    "genus": "masculine"
+  },
+  "بنت": {
+    "definition": "طفلة أنثى.",
+    "type": "noun",
+    "genus": "feminine"
+  },
+  "بيت": {
+    "definition": "مكان نعيش فيه.",
+    "type": "noun",
+    "genus": "masculine"
+  },
+  "سمك": {
+    "definition": "حيوان يعيش في الماء.",
+    "type": "noun",
+    "genus": "masculine"
+  },
+  "سنة": {
+    "definition": "اثنا عشر شهرا.",
+    "type": "noun",
+    "genus": "feminine"
+  },
+  "شمس": {
+    "definition": "نجم يضيء النهار.",
+    "type": "noun",
+    "genus": "feminine"
+  },
+  "عين": {
+    "definition": "عضو نرى به.",
+    "type": "noun",
+    "genus": "feminine"
+  },
+  "قط": {
+    "definition": "حيوان أليف صغير.",
+    "type": "noun",
+    "genus": "masculine"
+  },
+  "قلب": {
+    "definition": "عضو يضخ الدم.",
+    "type": "noun",
+    "genus": "masculine"
+  },
+  "قلم": {
+    "definition": "أداة نكتب بها.",
+    "type": "noun",
+    "genus": "masculine"
+  },
+  "قمر": {
+    "definition": "جسم يضيء الليل.",
+    "type": "noun",
+    "genus": "masculine"
+  },
+  "كتاب": {
+    "definition": "صفحات نقرأ فيها.",
+    "type": "noun",
+    "genus": "masculine"
+  },
+  "كلب": {
+    "definition": "حيوان أليف ينبح.",
+    "type": "noun",
+    "genus": "masculine"
+  },
+  "ليل": {
+    "definition": "وقت الظلام.",
+    "type": "noun",
+    "genus": "masculine"
+  },
+  "ماء": {
+    "definition": "سائل شفاف نشربه.",
+    "type": "noun",
+    "genus": "masculine"
+  },
+  "مدينة": {
+    "definition": "مكان كبير فيه بيوت كثيرة.",
+    "type": "noun",
+    "genus": "feminine"
+  },
+  "نار": {
+    "definition": "لهب حار يحرق.",
+    "type": "noun",
+    "genus": "feminine"
+  },
+  "ولد": {
+    "definition": "طفل ذكر.",
+    "type": "noun",
+    "genus": "masculine"
+  },
+  "يد": {
+    "definition": "عضو نعمل به.",
+    "type": "noun",
+    "genus": "feminine"
+  },
+  "يوم": {
+    "definition": "وقت من الصباح إلى المساء.",
+    "type": "noun",
+    "genus": "masculine"
+  }
+}

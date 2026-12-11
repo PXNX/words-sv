@@ -8,6 +8,7 @@
   import { backOut } from 'svelte/easing';
   import { prefersReducedMotion } from 'svelte/motion';
   import { m } from '#lib/paraglide/messages.js';
+  import { learnLocale } from '#lib/i18n/messages.js';
   import { getTextDirection } from '#lib/paraglide/runtime.js';
   import { settings } from '#lib/state/settings.svelte.js';
   import { num } from '#lib/format/num.svelte.js';
@@ -18,7 +19,7 @@
 
   const locale = $derived({ locale: settings.interfaceLocale });
   // The group score is game feedback, so it reads in the language being learnt.
-  const learn = $derived({ locale: settings.lang });
+  const learn = $derived({ locale: learnLocale(settings.lang) });
   const result = $derived(groupGame.last);
   const ms = (duration: number) => (prefersReducedMotion.current ? 0 : duration);
   // Tapping someone else on the board opens their card.

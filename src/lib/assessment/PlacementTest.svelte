@@ -13,6 +13,7 @@
   import { m } from '#lib/paraglide/messages.js';
   import { getTextDirection } from '#lib/paraglide/runtime.js';
   import { settings } from '#lib/state/settings.svelte.js';
+  import { scriptDirection } from '#lib/script/script.js';
   import { loadLevel, warmLanguage, wordMetadata, wordPools } from '#lib/data/vocabulary.js';
   import { haptic } from '#lib/feedback/haptics.js';
   import { logAnswer } from '#lib/progress/eventLog.js';
@@ -223,7 +224,7 @@
         {:else if examItem.kind === 'grammar'}
           <p class="exam-sentence" lang={language} dir="ltr">{examItem.before}<span class="exam-gap">{reveal ? examItem.correct : '___'}</span>{examItem.after ? ` ${examItem.after}`.replace(/^ ([.,!?])/u, '$1') : ''}</p>
         {/if}
-        <div class="exam-options" class:long={examItem.kind === 'meaning' || examItem.kind === 'listening'} lang={language} dir="ltr">
+        <div class="exam-options" class:long={examItem.kind === 'meaning' || examItem.kind === 'listening'} lang={language} dir={scriptDirection(language)}>
           {#each examItem.options as option (option)}
             <button type="button" class="btn-play btn-play-choice {optionState(option)}" onclick={() => choose(option)} disabled={Boolean(reveal)}>{option}</button>
           {/each}
@@ -235,7 +236,7 @@
   {:else if phase === 'test' && item}
     <p class="placement-level">{level.toUpperCase()}</p>
     {#key `${levelIndex}-${itemIndex}`}
-      <p class="placement-word" lang={language} dir="ltr" in:scale={{ start: 0.8, duration: ms(260), easing: backOut }}>{item.text}</p>
+      <p class="placement-word" lang={language} dir={scriptDirection(language)} in:scale={{ start: 0.8, duration: ms(260), easing: backOut }}>{item.text}</p>
     {/key}
     <div class="placement-answers">
       <button type="button" class="btn-play btn-play-soft" onclick={() => answer(false)}>{m.placement_unknown({}, locale)}</button>

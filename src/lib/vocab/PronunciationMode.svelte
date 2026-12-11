@@ -6,6 +6,7 @@
   import { onMount, untrack } from 'svelte';
   import { settings } from '#lib/state/settings.svelte.js';
   import { wordDefinitions, wordMetadata } from '#lib/data/vocabulary.js';
+  import { scriptDirection } from '#lib/script/script.js';
   import { transcribeToIpa } from '#lib/vocab/ipa.js';
   import { evaluateAttempt, ipaDiff, type CorrectionSegment } from '#lib/vocab/speechMatch.js';
   import { wiktionaryUrl } from '#lib/vocab/wiktionary.js';
@@ -96,7 +97,7 @@
   const waveState = $derived(matchState === 'correct' ? 'correct' : matchState === 'incorrect' ? 'incorrect' : speaking ? 'speaking' : listening ? 'listening' : 'idle');
 
   function speechLocale() {
-    return ({ de: 'de-DE', en: 'en-US', fr: 'fr-FR', it: 'it-IT', es: 'es-ES', pt: 'pt-PT', uk: 'uk-UA' } as Record<string, string>)[settings.lang] ?? settings.lang;
+    return ({ de: 'de-DE', en: 'en-US', fr: 'fr-FR', it: 'it-IT', es: 'es-ES', pt: 'pt-PT', uk: 'uk-UA', ru: 'ru-RU', el: 'el-GR', ar: 'ar-SA', fa: 'fa-IR', ja: 'ja-JP', zh: 'zh-CN' } as Record<string, string>)[settings.lang] ?? settings.lang;
   }
   function getRecognitionCtor(): SpeechRecognitionCtor | null {
     const globalWindow = window as unknown as { SpeechRecognition?: SpeechRecognitionCtor; webkitSpeechRecognition?: SpeechRecognitionCtor };
@@ -429,13 +430,13 @@
     <article class="w-[min(100%,26rem)] grid justify-items-center gap-5 p-[clamp(1.4rem,7vw,2.2rem)] rounded-2xl border border-neutral bg-neutral-content shadow-[0_12px_30px_rgba(23,42,69,.12)]">
       <div class="grid justify-items-center gap-1 text-center">
         <div class="flex items-center gap-[.5rem]">
-          <p class="m-0 text-base-content font-['DM_Serif_Display'] text-[clamp(2rem,10vw,3.3rem)] tracking-[.05em] leading-tight">{spelling}</p>
+          <p class="m-0 text-base-content font-['DM_Serif_Display'] text-[clamp(2rem,10vw,3.3rem)] tracking-[.05em] leading-tight" lang={settings.lang} dir={scriptDirection(settings.lang)}>{spelling}</p>
           <button type="button" class="btn-play btn-play-soft btn-play-round btn-play-sm flex-none" onclick={() => (showDefinition = !showDefinition)} aria-expanded={showDefinition} aria-label={showDefinition ? m.pronunciation_hide_meaning({}, { locale: settings.interfaceLocale }) : m.pronunciation_show_meaning({}, { locale: settings.interfaceLocale })}><IconHelp aria-hidden="true" /></button>
         </div>
         {#if matchState === 'incorrect' && correction}
           <p class="m-0 text-[1rem] font-mono tracking-[.03em]" lang={settings.lang} title={m.pronunciation_legend({}, { locale: settings.interfaceLocale })} aria-label={m.pronunciation_correct_ipa({ ipa }, { locale: settings.interfaceLocale })}>/{#each correction as segment, index (index)}<span class={segment.status === 'match' ? 'text-accent/80' : segment.status === 'sub' ? 'px-[.05em] rounded-sm bg-error/15 text-error font-bold underline decoration-2 underline-offset-[3px]' : segment.status === 'extra' ? 'text-error/60 text-[.6em] align-super' : 'px-[.05em] rounded-sm bg-error/15 text-error/60 line-through'}>{segment.status === 'extra' ? `+${segment.char}` : segment.char}</span>{/each}/</p>
         {:else if ipa}<p class="m-0 text-accent/80 text-[.95rem] font-mono tracking-[.02em]" lang={settings.lang} aria-label={m.pronunciation_ipa({ ipa }, { locale: settings.interfaceLocale })}>/{ipa}/</p>{/if}
-        {#if showDefinition}<p class="m-0 mt-[.4rem] max-w-[22rem] text-base-content/70 text-[.9rem] font-bold leading-[1.4]">{definition ?? m.pronunciation_no_definition({}, { locale: settings.interfaceLocale })} <a class="text-accent font-extrabold underline underline-offset-2" href={wiktionaryUrl(settings.lang, spelling)} target="_blank" rel="noreferrer">Wiktionary</a></p>{/if}
+        {#if showDefinition}<p class="m-0 mt-[.4rem] max-w-[22rem] text-base-content/70 text-[.9rem] font-bold leading-[1.4]" lang={settings.lang} dir={scriptDirection(settings.lang)}>{definition ?? m.pronunciation_no_definition({}, { locale: settings.interfaceLocale })} <a class="text-accent font-extrabold underline underline-offset-2" href={wiktionaryUrl(settings.lang, spelling)} target="_blank" rel="noreferrer">Wiktionary</a></p>{/if}
       </div>
 
       <div class="flex items-center gap-[.6rem]">

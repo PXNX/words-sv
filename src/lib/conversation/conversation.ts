@@ -15,7 +15,8 @@ export const TARGET_WORD_COUNT = 5;
 export const HISTORY_TURNS = 12;
 
 const languageNames: Record<Language, string> = {
-  de: 'German', en: 'English', fr: 'French', it: 'Italian', es: 'Spanish', pt: 'Portuguese', uk: 'Ukrainian'
+  de: 'German', en: 'English', fr: 'French', it: 'Italian', es: 'Spanish', pt: 'Portuguese', uk: 'Ukrainian',
+  ru: 'Russian', el: 'Greek', ar: 'Arabic', fa: 'Persian', ja: 'Japanese', zh: 'Chinese'
 };
 
 const levelStyle: Record<VocabularyLevel, string> = {

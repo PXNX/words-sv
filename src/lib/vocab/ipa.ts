@@ -204,7 +204,9 @@ function ukrainianIpa(word: string): string {
 	return applyRules(word, multiCharRules, singleCharMap);
 }
 
-const transcribers: Record<Language, (word: string) => string> = {
+// Only the languages with a hand-written transcriber; the rest fall back to the plain word
+// (see transcribeToIpa), which still matches exact spellings.
+const transcribers: Partial<Record<Language, (word: string) => string>> = {
 	de: germanIpa,
 	en: englishIpa,
 	fr: frenchIpa,

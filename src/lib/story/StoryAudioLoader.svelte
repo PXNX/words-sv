@@ -7,7 +7,7 @@
   import { m } from '#lib/paraglide/messages.js';
   import { settings } from '#lib/state/settings.svelte.js';
   import { characterNames } from './storyKit';
-  import type { Story } from './stories';
+  import { textIn, type Story } from './stories';
   import type { VocabularyLevel } from '#lib/data/vocabulary.js';
   import StoryScene from './StoryScene.svelte';
   import BackgroundOffer from '#lib/audio/BackgroundOffer.svelte';
@@ -28,7 +28,7 @@
   } = $props();
   const questions = $derived(story.beats.filter((beat) => beat.kind === 'question' || beat.kind === 'reply').length);
   const castNames = $derived.by(() => {
-    const names = story.cast.map((member) => characterNames[member][lang]);
+    const names = story.cast.map((member) => textIn(characterNames[member], lang));
     try {
       return new Intl.ListFormat(settings.interfaceLocale, { style: 'long', type: 'conjunction' }).format(names);
     } catch {

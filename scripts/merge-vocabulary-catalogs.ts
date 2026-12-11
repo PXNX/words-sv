@@ -5,7 +5,7 @@ import vm from 'node:vm';
 const root = process.cwd();
 const dataDir = resolve(root, 'src/lib/data');
 const levels = ['a1', 'a2', 'b1', 'b2', 'c1', 'c2'];
-const languages = ['de', 'en', 'fr', 'it', 'es', 'pt', 'uk'];
+const languages = ['de', 'en', 'fr', 'it', 'es', 'pt', 'uk', 'ru', 'el', 'ar', 'fa', 'ja', 'zh'];
 
 const readJson = <T>(file: string): T => JSON.parse(fs.readFileSync(join(dataDir, file), 'utf8')) as T;
 const writeJson = (file: string, value: unknown): void =>
@@ -97,7 +97,7 @@ const added = loadAddedPacks();
 const sources: Record<string, LanguagePack> = {
   de: buildSourceFromLevelFiles('de'),
   en: buildSourceFromLevelFiles('en'),
-  ...Object.fromEntries(['fr', 'it', 'es', 'pt', 'uk'].map((language) => [language, added[language]]))
+  ...Object.fromEntries(languages.filter((language) => language !== 'de' && language !== 'en').map((language) => [language, added[language]]))
 };
 
 for (const language of languages) {

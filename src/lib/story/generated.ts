@@ -68,7 +68,7 @@ type Templates = {
 
 const GUEST_LEVEL: VocabularyLevel = 'b2';
 
-const templates: Record<Language, Templates> = {
+const templates: Partial<Record<Language, Templates>> = {
   de: {
     titles: ['Wörterabend mit Lilith', 'Lilith lernt mit', 'Ein Abend voller Wörter'],
     openings: [
@@ -478,6 +478,8 @@ export function hasMissedWords(language: Language) {
 export function generateStory(language: Language, level: VocabularyLevel, includeLower: boolean): Story | null {
   if (typeof localStorage === 'undefined') return null;
   const text = templates[language];
+  // Only the languages with written templates can generate stories; the rest have none yet.
+  if (!text) return null;
   const { words, missed, weights, articleChance } = focusWords(language, level, includeLower);
   if (words.length === 0) return null;
   const opening = pick(text.openings);

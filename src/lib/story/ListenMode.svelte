@@ -6,10 +6,11 @@
   import { m } from '#lib/paraglide/messages.js';
   import { getTextDirection } from '#lib/paraglide/runtime.js';
   import { settings } from '#lib/state/settings.svelte.js';
-  import type { CharacterId, Mood, SceneId, Story, StoryBeat } from './stories';
+  import { textIn, type CharacterId, type Mood, type SceneId, type Story, type StoryBeat } from './stories';
   import { characterNames, fillName, moodFor, withDetails, withWeather } from './storyKit';
   import { storiesFor } from './storyPacks.svelte';
   import type { Language, VocabularyLevel } from '#lib/data/vocabulary.js';
+  import { scriptDirection } from '#lib/script/script.js';
   import { intonationOf, pronounceable, splitSounds, wordsOf } from './speech';
   import { naturalMegabytes, naturalNarratorVoice, naturalReady, naturalState, naturalSupported, prepareNatural, synthesizeNatural, combineNatural, type NaturalClip } from './naturalVoices.svelte';
   import { cancelWordBank, prepareWordBank, wordBankState, wordBankStateKey } from '#lib/audio/wordBank.svelte.js';
@@ -43,7 +44,7 @@
   const QUESTION_COUNT = 5;
   const levelRates: Record<string, number> = { a1: 0.9, a2: 0.95, b1: 1.03, b2: 1.07, c1: 1.11, c2: 1.15 };
   const naturalLevelPace: Record<string, number> = { a1: 0.9, a2: 0.95, b1: 1, b2: 1, c1: 1, c2: 1 };
-  const speechLocales: Record<string, string> = { de: 'de-DE', en: 'en-GB', fr: 'fr-FR', it: 'it-IT', es: 'es-ES', pt: 'pt-BR', uk: 'uk-UA' };
+  const speechLocales: Record<string, string> = { de: 'de-DE', en: 'en-GB', fr: 'fr-FR', it: 'it-IT', es: 'es-ES', pt: 'pt-BR', uk: 'uk-UA', ru: 'ru-RU', el: 'el-GR', ar: 'ar-SA', fa: 'fa-IR', ja: 'ja-JP', zh: 'zh-CN' };
   const dialectAttention: Record<string, string> = { de: 'Vorsicht', en: 'Careful', fr: 'Attention', it: 'Attenzione', es: 'Cuidado', pt: 'Cuidado', uk: 'Обережно' };
   const dialectNotes: Record<string, Record<Dialect, string>> = {
     de: { bavarian: '{name} spricht Bayerisch.', berlin: '{name} spricht Berlinerisch.', alpine: '{name} spricht mit Alpenakzent.', northern: '{name} spricht Norddeutsch.', hessian: '{name} spricht Hessisch.', italian: '{name} spricht mit italienischem Akzent.' },
@@ -304,7 +305,7 @@
   function wordCount(story: Story) {
     const text = story.beats
       .filter((beat) => beat.kind === 'narration' || beat.kind === 'line')
-      .map((beat) => beat.text[settings.lang])
+      .map((beat) => textIn(beat.text, settings.lang))
       .join(' ');
     return text.split(/\s+/).filter(Boolean).length;
   }
@@ -385,7 +386,7 @@
     if (!session || saved.position >= session.duration - 1) return false;
     liveSession = session;
     sounds = session.sounds;
-    storyStarts = [{ at: 0, title: session.story.title[settings.lang] }];
+    storyStarts = [{ at: 0, title: textIn(session.story.title, settings.lang) }];
     duration = session.duration;
     position = saved.position;
     lastSoundAt = position - 0.05;
@@ -404,7 +405,7 @@
   function beatSound(beat: StoryBeat): SoundEffect | null {
     if (beat.kind !== 'narration' && beat.kind !== 'line') return null;
     const sounds = beatSounds(beat);
-    if (splitSounds(beat.text[settings.lang], settings.lang).some((part) => part.kind === 'sound')) return sounds.slot ?? sounds.start;
+    if (splitSounds(textIn(beat.text, settings.lang), settings.lang).some((part) => part.kind === 'sound')) return sounds.slot ?? sounds.start;
     return sounds.start ?? sounds.slot;
   }
   function beatGap(text: string) {
@@ -423,7 +424,7 @@
     for (const speaker of speakers) {
       const dialect = profiles[speaker].dialect;
       if (!dialect) continue;
-      const name = characterNames[speaker as CharacterId][settings.lang];
+      const name = textIn(characterNames[speaker as CharacterId], settings.lang);
       const note = `${attention}, ${templates[dialect]!.replace('{name}', name)}`;
       if (!notes.includes(note)) notes.push(note);
     }
@@ -431,7 +432,7 @@
   }
   function segmentsForStory(story: Story, withSoundLead = true): Segment[] {
     const segments: Segment[] = [];
-    const title = `${say(story.title[settings.lang])}.`;
+    const title = `${say(textIn(story.title, settings.lang))}.`;
     const dialect = dialectIntroduction(story);
     segments.push({
       text: `${title} ${labels.level} ${story.level.toUpperCase()}.${dialect ? ` ${dialect}` : ''}`,
@@ -444,7 +445,7 @@
     });
     for (const beat of story.beats) {
       if (beat.kind !== 'narration' && beat.kind !== 'line') continue;
-      const text = say(beat.text[settings.lang]);
+      const text = say(textIn(beat.text, settings.lang));
       const sound = beatSound(beat);
       segments.push({
         text,
@@ -464,10 +465,10 @@
     const questions = story.beats.filter((beat): beat is Extract<StoryBeat, { kind: 'question' }> => beat.kind === 'question').slice(0, QUESTION_COUNT);
     const segments: Segment[] = [];
     for (const question of questions) {
-      const prompt = say(question.prompt[settings.lang]).trim();
+      const prompt = say(textIn(question.prompt, settings.lang)).trim();
       const speaker = question.asker ?? 'narrator';
       if (prompt) segments.push({ text: prompt, speaker, mood: 'curious', gap: 1.8, story: 0, sound: null, soundLead: 0 });
-      const options = question.options.map((option) => say(option[settings.lang]).trim()).filter(Boolean);
+      const options = question.options.map((option) => say(textIn(option, settings.lang)).trim()).filter(Boolean);
       const correct = options.length ? [options[0]] : [];
       if (correct.length) segments.push({ text: correct.join(' … '), speaker, mood: 'neutral', gap: 2.4, story: 0, sound: null, soundLead: 0 });
     }
@@ -574,7 +575,7 @@
     if (control.cancelled()) return null;
     const blob = await wavBlob(buffer);
     const now = Date.now();
-    const savedStarts: SavedStoryStart[] = [{ at: 0, title: story.title[language] }];
+    const savedStarts: SavedStoryStart[] = [{ at: 0, title: textIn(story.title, language) }];
     const saved: SavedAudio = {
       id: newSessionId(),
       createdAt: now,
@@ -623,7 +624,7 @@
       if (!session) { phase = 'error'; error = 'No stories are available for this level yet.'; return; }
       liveSession = session;
       sounds = session.sounds;
-      storyStarts = [{ at: 0, title: session.story.title[settings.lang] }];
+      storyStarts = [{ at: 0, title: textIn(session.story.title, settings.lang) }];
       duration = session.duration;
       position = 0;
       lastSoundAt = -1;
@@ -646,7 +647,7 @@
     done = 0;
     total = 0;
     const shaped = withWeather(withDetails(raw));
-    generatingTitle = shaped.title[settings.lang];
+    generatingTitle = textIn(shaped.title, settings.lang);
     generatingScene = shaped.scene;
     generatingWeather = shaped.weather;
     try {
@@ -725,7 +726,7 @@
     phase = 'generating';
     const alreadySaved = allStories.length - missing.length;
     const startedAt = performance.now();
-    const shownTitles = new Map(missing.map((raw) => [raw.title[settings.lang], withWeather(withDetails(raw))]));
+    const shownTitles = new Map(missing.map((raw) => [textIn(raw.title, settings.lang), withWeather(withDetails(raw))]));
     let shownStep = -1;
     // Progress of the whole level: `step` is the story being rendered, `done`/`total` its segments.
     const onProgress = (update: JobProgress) => {
@@ -733,7 +734,7 @@
       const step = update.step ?? 0;
       const shown = update.detail ? shownTitles.get(update.detail) : undefined;
       if (shown) {
-        generatingTitle = shown.title[settings.lang];
+        generatingTitle = textIn(shown.title, settings.lang);
         generatingScene = shown.scene;
         generatingWeather = shown.weather;
       }
@@ -756,7 +757,7 @@
       await runJob(batchKey, labels.listen, '/listen', async (control) => {
         for (const [index, raw] of missing.entries()) {
           if (control.cancelled()) return;
-          const title = raw.title[settings.lang];
+          const title = textIn(raw.title, settings.lang);
           control.progress({ done: 0, total: 0, step: index, steps: missing.length, detail: title });
           const generated = await generateNaturalStory(raw, control, (partDone, partTotal) => control.progress({ done: partDone, total: partTotal, step: index, steps: missing.length, detail: title }));
           if (!generated) return;
@@ -857,7 +858,7 @@
     return `${session.language}|${session.level}|${sessionTitle(session)}`;
   }
   function storyKey(story: Story) {
-    return `${settings.lang}|${story.level}|${story.title[settings.lang]}`;
+    return `${settings.lang}|${story.level}|${textIn(story.title, settings.lang)}`;
   }
   function sessionScene(session: SavedAudio): SceneId | undefined {
     if (session.scene) return session.scene;
@@ -1023,7 +1024,7 @@
 <section class="listen-view" aria-label={labels.listen}>
   <header class="listen-header" dir={interfaceDirection} lang={settings.interfaceLocale}>
     <p>{labels.listen} · {settings.vocabularyLevel.toUpperCase()}</p>
-    <h1 lang={settings.lang}>{phase === 'ready' ? currentStory : labels.listen}</h1>
+    <h1 lang={settings.lang} dir={scriptDirection(settings.lang)}>{phase === 'ready' ? currentStory : labels.listen}</h1>
   </header>
 
   <div class="listen-card" class:alone={phase !== 'ready'}>
@@ -1054,7 +1055,7 @@
         {/if}
         <div class="listen-generating-content">
           <span class="listen-walk" aria-hidden="true"><span class="listen-walker"><StoryCharacter id="lilith" mood="happy" /></span></span>
-          <p class="listen-current" lang={settings.lang}>{generatingTitle || labels.audio}</p>
+          <p class="listen-current" lang={settings.lang} dir={scriptDirection(settings.lang)}>{generatingTitle || labels.audio}</p>
           <p class="listen-audio-dot">{m.listen_audio_batch({ current: num(batchIndex), total: num(batchTotal), percent: num(Math.round(progress * 100)) }, { locale: settings.interfaceLocale })}</p>
           <div class="listen-bar"><span style={`width:${progress * 100}%`}></span></div>
           <div class="listen-eta">
@@ -1080,7 +1081,7 @@
         <div class="listen-player listen-recap">
           <span class="listen-pulse" aria-hidden="true"><IconHeadphones /></span>
           <p class="listen-recap-title">{labels.recapTitle}</p>
-          <p lang={settings.lang}>{currentStory}</p>
+          <p lang={settings.lang} dir={scriptDirection(settings.lang)}>{currentStory}</p>
           <div class="listen-recap-actions">
             <button type="button" class="btn-play btn-play-ink btn-play-sm" onclick={replaySession}>{labels.recapReplay}</button>
             <button type="button" class="btn-play btn-play-soft btn-play-sm" onclick={startSession}>{labels.newAudio}</button>
@@ -1096,7 +1097,7 @@
               <span class="listen-wave">{#each [0, 1, 2, 3, 4] as bar (bar)}<span style={`--bar:${bar}`}></span>{/each}</span>
             </span>
             <div class="listen-now">
-              <p lang={settings.lang}>{currentStory}</p>
+              <p lang={settings.lang} dir={scriptDirection(settings.lang)}>{currentStory}</p>
             </div>
           </div>
           <input class="listen-seek" type="range" min="0" max={duration} step="0.1" value={position} oninput={seek} aria-label={labels.listen} />

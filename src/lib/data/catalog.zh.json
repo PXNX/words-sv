@@ -1,0 +1,170 @@
+{
+  "爸爸": {
+    "levels": [
+      "a1"
+    ],
+    "definition": "有孩子的男人。"
+  },
+  "房子": {
+    "levels": [
+      "a1"
+    ],
+    "definition": "人住的地方。"
+  },
+  "飞机": {
+    "levels": [
+      "a1"
+    ],
+    "definition": "在天上飞的交通工具。"
+  },
+  "哥哥": {
+    "levels": [
+      "a1"
+    ],
+    "definition": "比自己大的兄弟。"
+  },
+  "火车": {
+    "levels": [
+      "a1"
+    ],
+    "definition": "在铁路上开的车。"
+  },
+  "姐姐": {
+    "levels": [
+      "a1"
+    ],
+    "definition": "比自己大的姐妹。"
+  },
+  "今天": {
+    "levels": [
+      "a1"
+    ],
+    "definition": "现在的这一天。"
+  },
+  "老师": {
+    "levels": [
+      "a1"
+    ],
+    "definition": "在学校教人的人。"
+  },
+  "妈妈": {
+    "levels": [
+      "a1"
+    ],
+    "definition": "有孩子的女人。"
+  },
+  "米饭": {
+    "levels": [
+      "a1"
+    ],
+    "definition": "用米做的主食。"
+  },
+  "面包": {
+    "levels": [
+      "a1"
+    ],
+    "definition": "用面粉做的食物。"
+  },
+  "明天": {
+    "levels": [
+      "a1"
+    ],
+    "definition": "今天之后的一天。"
+  },
+  "你好": {
+    "levels": [
+      "a1"
+    ],
+    "definition": "见面时说的话。"
+  },
+  "牛奶": {
+    "levels": [
+      "a1"
+    ],
+    "definition": "白色的饮料，来自牛。"
+  },
+  "朋友": {
+    "levels": [
+      "a1"
+    ],
+    "definition": "关系好的人。"
+  },
+  "苹果": {
+    "levels": [
+      "a1"
+    ],
+    "definition": "圆圆的水果，常常是红色或绿色的。"
+  },
+  "汽车": {
+    "levels": [
+      "a1"
+    ],
+    "definition": "在公路上开的车。"
+  },
+  "太阳": {
+    "levels": [
+      "a1"
+    ],
+    "definition": "白天照亮天空的星球。"
+  },
+  "天气": {
+    "levels": [
+      "a1"
+    ],
+    "definition": "外面冷热和晴雨的情况。"
+  },
+  "晚上": {
+    "levels": [
+      "a1"
+    ],
+    "definition": "天黑的时候。"
+  },
+  "喜欢": {
+    "levels": [
+      "a1"
+    ],
+    "definition": "觉得某样东西很好。"
+  },
+  "下雨": {
+    "levels": [
+      "a1"
+    ],
+    "definition": "水从云里落下来。"
+  },
+  "谢谢": {
+    "levels": [
+      "a1"
+    ],
+    "definition": "得到帮助后说的话。"
+  },
+  "学生": {
+    "levels": [
+      "a1"
+    ],
+    "definition": "在学校学习的人。"
+  },
+  "学校": {
+    "levels": [
+      "a1"
+    ],
+    "definition": "孩子学习的地方。"
+  },
+  "月亮": {
+    "levels": [
+      "a1"
+    ],
+    "definition": "晚上在天空发亮的东西。"
+  },
+  "再见": {
+    "levels": [
+      "a1"
+    ],
+    "definition": "离开时说的话。"
+  },
+  "早上": {
+    "levels": [
+      "a1"
+    ],
+    "definition": "一天开始的时候。"
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "あめ": {
+    "definition": "そらからふる、みず。",
+    "type": "noun"
+  },
+  "いえ": {
+    "definition": "ひとが、すむ、たてもの。",
+    "type": "noun"
+  },
+  "いぬ": {
+    "definition": "わんわんなく、どうぶつ。",
+    "type": "noun"
+  },
+  "うみ": {
+    "definition": "しおの、おおきなみず。",
+    "type": "noun"
+  },
+  "おかね": {
+    "definition": "ものをかう、ための、もの。",
+    "type": "noun"
+  },
+  "かわ": {
+    "definition": "みずがながれる、ながいところ。",
+    "type": "noun"
+  },
+  "くに": {
+    "definition": "ひとの、おおきな、あつまり。",
+    "type": "noun"
+  },
+  "くるま": {
+    "definition": "みちをはしる、のりもの。",
+    "type": "noun"
+  },
+  "こども": {
+    "definition": "わかい、ひと。",
+    "type": "noun"
+  },
+  "ごはん": {
+    "definition": "たべるもの。おこめのりょうり。",
+    "type": "noun"
+  },
+  "さかな": {
+    "definition": "みずのなかをおよぐ、いきもの。",
+    "type": "noun"
+  },
+  "せんせい": {
+    "definition": "べんきょうを、おしえる、ひと。",
+    "type": "noun"
+  },
+  "そら": {
+    "definition": "わたしたちの、うえの、ひろいところ。",
+    "type": "noun"
+  },
+  "たべる": {
+    "definition": "くちで、たべものを、いれる。",
+    "type": "verb"
+  },
+  "たまご": {
+    "definition": "とりが、うむ、まるいもの。",
+    "type": "noun"
+  },
+  "つき": {
+    "definition": "よるに、そらでひかる、まるいもの。",
+    "type": "noun"
+  },
+  "つくえ": {
+    "definition": "べんきょうする、ときに、つかう、だい。",
+    "type": "noun"
+  },
+  "ともだち": {
+    "definition": "なかよくする、ひと。",
+    "type": "noun"
+  },
+  "とり": {
+    "definition": "つばさでとぶ、どうぶつ。",
+    "type": "noun"
+  },
+  "ねこ": {
+    "definition": "にゃあとなく、ちいさいどうぶつ。",
+    "type": "noun"
+  },
+  "ねる": {
+    "definition": "めをとじて、やすむ。",
+    "type": "verb"
+  },
+  "のむ": {
+    "definition": "くちで、みずを、いれる。",
+    "type": "verb"
+  },
+  "はな": {
+    "definition": "きにさく、うつくしいもの。",
+    "type": "noun"
+  },
+  "ひと": {
+    "definition": "かんがえて、はなす、いきもの。",
+    "type": "noun"
+  },
+  "ほん": {
+    "definition": "よむ、ための、もの。",
+    "type": "noun"
+  },
+  "まど": {
+    "definition": "いえの、ひかりがはいる、ところ。",
+    "type": "noun"
+  },
+  "みず": {
+    "definition": "のんだり、あらったりする、とうめいなもの。",
+    "type": "noun"
+  },
+  "みる": {
+    "definition": "めで、たしかめる。",
+    "type": "verb"
+  },
+  "やま": {
+    "definition": "たかくて、おおきい、りくのところ。",
+    "type": "noun"
+  },
+  "ゆき": {
+    "definition": "しろくて、つめたい、あめのようなもの。",
+    "type": "noun"
+  }
+}

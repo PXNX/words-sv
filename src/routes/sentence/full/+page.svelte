@@ -4,6 +4,7 @@
   import { onMount } from 'svelte';
   import { m } from '#lib/paraglide/messages.js';
   import { settings } from '#lib/state/settings.svelte.js';
+  import { scriptDirection } from '#lib/script/script.js';
   import { isSubmitKey } from '#lib/learn/keyboard.js';
   import type { GradeResult } from '#lib/sentence/grading.js';
   import { fullPromptForToday } from '#lib/sentence/prompt.js';
@@ -118,7 +119,7 @@
     {#if showReference}
       <div class="reference-text">
         <p class="reference-label">{labels.reference}</p>
-        <p class="reference-body" lang={settings.lang}>{prompt.reference}</p>
+        <p class="reference-body" lang={settings.lang} dir={scriptDirection(settings.lang)}>{prompt.reference}</p>
       </div>
     {/if}
   </div>
@@ -129,6 +130,7 @@
     bind:value={answer}
     rows={12}
     lang={settings.lang}
+    dir={scriptDirection(settings.lang)}
    onkeydown={(event) => { if (isSubmitKey(event)) { event.preventDefault(); void submit(); } }}></textarea>
 
   <div class="writing-toolbar">

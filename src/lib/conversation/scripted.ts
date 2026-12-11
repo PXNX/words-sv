@@ -1,6 +1,6 @@
 import type { Language, VocabularyLevel } from '#lib/data/vocabulary.js';
 import { usesWord } from './conversation.js';
-import { dialogues, partnerTopics, type DialogueContent, type DialogueStep, type Expect, type Lexicon, type TopicId } from './dialogues.js';
+import { dialogueContent, partnerTopics, type DialogueContent, type DialogueStep, type Expect, type Lexicon, type TopicId } from './dialogues.js';
 
 /*
  * The conversation without AI: a scripted dialogue that needs no model and no download. The
@@ -52,7 +52,7 @@ export type ScriptTurn = { state: ScriptState; line: string; verdict: Verdict };
 const MAX_ATTEMPTS = 2;
 
 function content(language: Language): DialogueContent {
-  return dialogues[language] ?? dialogues.en;
+  return dialogueContent(language);
 }
 
 function pick<T>(items: readonly T[], random: () => number): T {

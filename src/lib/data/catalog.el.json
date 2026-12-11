@@ -1,0 +1,210 @@
+{
+  "ΑΔΕΡΦΉ": {
+    "levels": [
+      "a1"
+    ],
+    "definition": "Κόρη των ίδιων γονιών.",
+    "article": "η",
+    "type": "Substantiv"
+  },
+  "ΑΔΕΡΦΌΣ": {
+    "levels": [
+      "a1"
+    ],
+    "definition": "Γιος των ίδιων γονιών.",
+    "article": "ο",
+    "type": "Substantiv"
+  },
+  "ΒΙΒΛΊΟ": {
+    "levels": [
+      "a1"
+    ],
+    "definition": "Σελίδες για διάβασμα.",
+    "article": "το",
+    "type": "Substantiv"
+  },
+  "ΒΟΥΝΌ": {
+    "levels": [
+      "a1"
+    ],
+    "definition": "Ψηλός όγκος γης.",
+    "article": "το",
+    "type": "Substantiv"
+  },
+  "ΓΆΤΑ": {
+    "levels": [
+      "a1"
+    ],
+    "definition": "Ζώο που νιαουρίζει.",
+    "article": "η",
+    "type": "Substantiv"
+  },
+  "ΔΡΌΜΟΣ": {
+    "levels": [
+      "a1"
+    ],
+    "definition": "Διάδρομος για οχήματα.",
+    "article": "ο",
+    "type": "Substantiv"
+  },
+  "ΉΛΙΟΣ": {
+    "levels": [
+      "a1"
+    ],
+    "definition": "Αστέρι που φωτίζει τη μέρα.",
+    "article": "ο",
+    "type": "Substantiv"
+  },
+  "ΘΆΛΑΣΣΑ": {
+    "levels": [
+      "a1"
+    ],
+    "definition": "Μεγάλο αλμυρό νερό.",
+    "article": "η",
+    "type": "Substantiv"
+  },
+  "ΜΈΡΑ": {
+    "levels": [
+      "a1"
+    ],
+    "definition": "Χρόνος με φως του ήλιου.",
+    "article": "η",
+    "type": "Substantiv"
+  },
+  "ΜΗΤΈΡΑ": {
+    "levels": [
+      "a1"
+    ],
+    "definition": "Γυναίκα που έχει παιδιά.",
+    "article": "η",
+    "type": "Substantiv"
+  },
+  "ΝΕΡΌ": {
+    "levels": [
+      "a1"
+    ],
+    "definition": "Υγρό που πίνουμε.",
+    "article": "το",
+    "type": "Substantiv"
+  },
+  "ΝΎΧΤΑ": {
+    "levels": [
+      "a1"
+    ],
+    "definition": "Χρόνος χωρίς φως του ήλιου.",
+    "article": "η",
+    "type": "Substantiv"
+  },
+  "ΠΑΤΈΡΑΣ": {
+    "levels": [
+      "a1"
+    ],
+    "definition": "Άντρας που έχει παιδιά.",
+    "article": "ο",
+    "type": "Substantiv"
+  },
+  "ΠΌΛΗ": {
+    "levels": [
+      "a1"
+    ],
+    "definition": "Μεγάλο μέρος με σπίτια.",
+    "article": "η",
+    "type": "Substantiv"
+  },
+  "ΠΟΤΆΜΙ": {
+    "levels": [
+      "a1"
+    ],
+    "definition": "Νερό που κυλά στη γη.",
+    "article": "το",
+    "type": "Substantiv"
+  },
+  "ΣΚΎΛΟΣ": {
+    "levels": [
+      "a1"
+    ],
+    "definition": "Ζώο που γαβγίζει.",
+    "article": "ο",
+    "type": "Substantiv"
+  },
+  "ΣΠΊΤΙ": {
+    "levels": [
+      "a1"
+    ],
+    "definition": "Μέρος όπου ζουν άνθρωποι.",
+    "article": "το",
+    "type": "Substantiv"
+  },
+  "ΣΧΟΛΕΊΟ": {
+    "levels": [
+      "a1"
+    ],
+    "definition": "Μέρος όπου μαθαίνουν παιδιά.",
+    "article": "το",
+    "type": "Substantiv"
+  },
+  "ΤΡΈΝΟ": {
+    "levels": [
+      "a1"
+    ],
+    "definition": "Όχημα που κινείται σε ράγες.",
+    "article": "το",
+    "type": "Substantiv"
+  },
+  "ΦΕΓΓΆΡΙ": {
+    "levels": [
+      "a1"
+    ],
+    "definition": "Φωτεινό σώμα στον νυχτερινό ουρανό.",
+    "article": "το",
+    "type": "Substantiv"
+  },
+  "ΦΊΛΗ": {
+    "levels": [
+      "a1"
+    ],
+    "definition": "Γυναίκα που αγαπάμε.",
+    "article": "η",
+    "type": "Substantiv"
+  },
+  "ΦΊΛΟΣ": {
+    "levels": [
+      "a1"
+    ],
+    "definition": "Άνθρωπος που αγαπάμε.",
+    "article": "ο",
+    "type": "Substantiv"
+  },
+  "ΧΡΌΝΟΣ": {
+    "levels": [
+      "a1"
+    ],
+    "definition": "Περίοδος με δώδεκα μήνες.",
+    "article": "ο",
+    "type": "Substantiv"
+  },
+  "ΧΡΏΜΑ": {
+    "levels": [
+      "a1"
+    ],
+    "definition": "Το κόκκινο ή το μπλε, για παράδειγμα.",
+    "article": "το",
+    "type": "Substantiv"
+  },
+  "ΨΆΡΙ": {
+    "levels": [
+      "a1"
+    ],
+    "definition": "Ζώο που ζει στο νερό.",
+    "article": "το",
+    "type": "Substantiv"
+  },
+  "ΨΩΜΊ": {
+    "levels": [
+      "a1"
+    ],
+    "definition": "Τροφή από αλεύρι.",
+    "article": "το",
+    "type": "Substantiv"
+  }
+}

@@ -27,9 +27,12 @@
   let known = $state(0);
   let missed = $state<readonly ScriptLetter[]>([]);
 
+  /** How many letters one quiz asks; the learn grid still shows them all. */
+  const QUIZ_LETTERS = 40;
+
   type Question = { cue: string; options: readonly string[]; answer: string; letter: ScriptLetter; askScript: boolean };
 
-  const SPEECH_LOCALE: Record<string, string> = { de: 'de-DE', en: 'en-US', fr: 'fr-FR', it: 'it-IT', es: 'es-ES', pt: 'pt-PT', uk: 'uk-UA' };
+  const SPEECH_LOCALE: Record<string, string> = { de: 'de-DE', en: 'en-US', fr: 'fr-FR', it: 'it-IT', es: 'es-ES', pt: 'pt-PT', uk: 'uk-UA', ru: 'ru-RU', el: 'el-GR', ar: 'ar-SA', fa: 'fa-IR', ja: 'ja-JP', zh: 'zh-CN' };
 
   function speak(text: string) {
     if (!('speechSynthesis' in window)) return;
@@ -41,8 +44,10 @@
   }
 
   function startQuiz() {
-    if (!info) return;
-    const letters = shuffled([...info.letters], Math.random);
+    if (!info?.letters.length) return;
+    // The card grid shows every letter, but the quiz asks a round-sized sample: a script with
+    // over two hundred kana would otherwise make one quiz endless.
+    const letters = shuffled([...info.letters], Math.random).slice(0, QUIZ_LETTERS);
     questions = letters.map((letter) => {
       const askScript = Math.random() < 0.5;
       // Two letters can share a Latin reading (И and Й are both "y"): such a twin is never offered
@@ -116,7 +121,7 @@
 <svelte:window onkeydown={handleKeydown} />
 
 <main class="script" dir={info?.direction ?? 'auto'} lang={language}>
-  {#if !info}
+  {#if !info?.letters.length}
     <div class="script-empty-card panel-play">
       <p class="script-empty">{m.script_unavailable({}, locale)}</p>
       <a class="btn-play btn-play-soft btn-play-sm" href="/settings">{m.settings({}, locale)}</a>
@@ -173,7 +178,7 @@
       </div>
     {/key}
   {:else}
-    <p class="script-result">{m.script_result({ known, total: info.letters.length }, locale)}</p>
+    <p class="script-result">{m.script_result({ known, total: questions.length }, locale)}</p>
     {#if missed.length}
       <p class="script-missed-label">{m.script_missed({}, locale)}</p>
       <div class="script-missed">

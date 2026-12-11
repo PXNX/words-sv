@@ -178,6 +178,31 @@ html.dark {
   :root { --dur-quick: 1ms; --dur-move: 1ms; --dur-show: 1ms; }
 }
 
+/*
+ * Script fallbacks. The bundled DM Sans / DM Serif Display faces cover Latin only, so text in
+ * another writing system falls through to fonts the device already has - nothing is downloaded
+ * here. `:lang(ar)` also matches `lang="ar-EG"`, and lang is set both on the document (the
+ * interface locale) and on single words (the learning language), so one rule per script covers
+ * both. DM Sans stays first wherever it has the glyphs; the display face gets the same treatment
+ * so serif headings fall back to a serif that can draw the script.
+ */
+:lang(ar), :lang(fa) {
+  font-family: 'DM Sans', 'Noto Sans Arabic', 'Segoe UI', Tahoma, 'Geeza Pro', 'Arabic Typesetting', system-ui, sans-serif;
+  --font-display: 'DM Serif Display', 'Noto Naskh Arabic', 'Traditional Arabic', 'Times New Roman', serif;
+}
+:lang(ja) {
+  font-family: 'DM Sans', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', Meiryo, 'Noto Sans CJK JP', 'Noto Sans JP', system-ui, sans-serif;
+  --font-display: 'DM Serif Display', 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif CJK JP', serif;
+}
+:lang(zh) {
+  font-family: 'DM Sans', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Noto Sans SC', system-ui, sans-serif;
+  --font-display: 'DM Serif Display', 'Songti SC', 'SimSun', 'Noto Serif CJK SC', serif;
+}
+:lang(el), :lang(ru), :lang(uk) {
+  font-family: 'DM Sans', 'Segoe UI', 'Noto Sans', 'DejaVu Sans', system-ui, sans-serif;
+  --font-display: 'DM Serif Display', 'Noto Serif', 'DejaVu Serif', serif;
+}
+
 * { box-sizing: border-box; }
 
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }

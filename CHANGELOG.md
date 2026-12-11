@@ -12,7 +12,16 @@ translated.
 
 ## Unreleased
 
+### New
+#### languages
+- The app can teach thirteen languages: German, English, French, Italian, Spanish, Portuguese, Ukrainian, Russian, Greek, Arabic, Persian, Japanese and Chinese, each with its own script, text direction and on-screen keyboard
+- Russian, Persian, Arabic, Japanese, Chinese and Greek have a starter set of words with definitions in the language itself
+- The script mode teaches the writing system of every non-Latin language, from Ukrainian to Chinese
+
 ### Improved
+#### games
+- Circle, Wordle, Hangman, Anagram, Pairs, Taboo and Scribble each have a themed stage, richer pieces, animated feedback and a fuller end-of-round card
+
 #### settings
 - Settings are grouped plainly into Learning, Reminders, App behavior, Privacy and data, and About and support; nothing has to be unfolded any more
 - Voices and AI models keep their own page, now linked from App behavior together with the date and number formats

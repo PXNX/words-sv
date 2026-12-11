@@ -1,0 +1,158 @@
+{
+  "αδερφή": {
+    "definition": "Κόρη των ίδιων γονιών.",
+    "type": "noun",
+    "genus": "feminine",
+    "article": "η"
+  },
+  "αδερφός": {
+    "definition": "Γιος των ίδιων γονιών.",
+    "type": "noun",
+    "genus": "masculine",
+    "article": "ο"
+  },
+  "βιβλίο": {
+    "definition": "Σελίδες για διάβασμα.",
+    "type": "noun",
+    "genus": "neuter",
+    "article": "το"
+  },
+  "βουνό": {
+    "definition": "Ψηλός όγκος γης.",
+    "type": "noun",
+    "genus": "neuter",
+    "article": "το"
+  },
+  "γάτα": {
+    "definition": "Ζώο που νιαουρίζει.",
+    "type": "noun",
+    "genus": "feminine",
+    "article": "η"
+  },
+  "δρόμος": {
+    "definition": "Διάδρομος για οχήματα.",
+    "type": "noun",
+    "genus": "masculine",
+    "article": "ο"
+  },
+  "ήλιος": {
+    "definition": "Αστέρι που φωτίζει τη μέρα.",
+    "type": "noun",
+    "genus": "masculine",
+    "article": "ο"
+  },
+  "θάλασσα": {
+    "definition": "Μεγάλο αλμυρό νερό.",
+    "type": "noun",
+    "genus": "feminine",
+    "article": "η"
+  },
+  "μέρα": {
+    "definition": "Χρόνος με φως του ήλιου.",
+    "type": "noun",
+    "genus": "feminine",
+    "article": "η"
+  },
+  "μητέρα": {
+    "definition": "Γυναίκα που έχει παιδιά.",
+    "type": "noun",
+    "genus": "feminine",
+    "article": "η"
+  },
+  "νερό": {
+    "definition": "Υγρό που πίνουμε.",
+    "type": "noun",
+    "genus": "neuter",
+    "article": "το"
+  },
+  "νύχτα": {
+    "definition": "Χρόνος χωρίς φως του ήλιου.",
+    "type": "noun",
+    "genus": "feminine",
+    "article": "η"
+  },
+  "πατέρας": {
+    "definition": "Άντρας που έχει παιδιά.",
+    "type": "noun",
+    "genus": "masculine",
+    "article": "ο"
+  },
+  "πόλη": {
+    "definition": "Μεγάλο μέρος με σπίτια.",
+    "type": "noun",
+    "genus": "feminine",
+    "article": "η"
+  },
+  "ποτάμι": {
+    "definition": "Νερό που κυλά στη γη.",
+    "type": "noun",
+    "genus": "neuter",
+    "article": "το"
+  },
+  "σκύλος": {
+    "definition": "Ζώο που γαβγίζει.",
+    "type": "noun",
+    "genus": "masculine",
+    "article": "ο"
+  },
+  "σπίτι": {
+    "definition": "Μέρος όπου ζουν άνθρωποι.",
+    "type": "noun",
+    "genus": "neuter",
+    "article": "το"
+  },
+  "σχολείο": {
+    "definition": "Μέρος όπου μαθαίνουν παιδιά.",
+    "type": "noun",
+    "genus": "neuter",
+    "article": "το"
+  },
+  "τρένο": {
+    "definition": "Όχημα που κινείται σε ράγες.",
+    "type": "noun",
+    "genus": "neuter",
+    "article": "το"
+  },
+  "φεγγάρι": {
+    "definition": "Φωτεινό σώμα στον νυχτερινό ουρανό.",
+    "type": "noun",
+    "genus": "neuter",
+    "article": "το"
+  },
+  "φίλη": {
+    "definition": "Γυναίκα που αγαπάμε.",
+    "type": "noun",
+    "genus": "feminine",
+    "article": "η"
+  },
+  "φίλος": {
+    "definition": "Άνθρωπος που αγαπάμε.",
+    "type": "noun",
+    "genus": "masculine",
+    "article": "ο"
+  },
+  "χρόνος": {
+    "definition": "Περίοδος με δώδεκα μήνες.",
+    "type": "noun",
+    "genus": "masculine",
+    "article": "ο"
+  },
+  "χρώμα": {
+    "definition": "Το κόκκινο ή το μπλε, για παράδειγμα.",
+    "type": "noun",
+    "genus": "neuter",
+    "article": "το"
+  },
+  "ψάρι": {
+    "definition": "Ζώο που ζει στο νερό.",
+    "type": "noun",
+    "genus": "neuter",
+    "article": "το"
+  },
+  "ψωμί": {
+    "definition": "Τροφή από αλεύρι.",
+    "type": "noun",
+    "genus": "neuter",
+    "article": "το"
+  }
+}

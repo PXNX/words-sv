@@ -1,0 +1,127 @@
+{
+  "брат": {
+    "definition": "Сын тех же родителей.",
+    "type": "noun",
+    "genus": "masculine"
+  },
+  "вода": {
+    "definition": "Прозрачная жидкость для питья.",
+    "type": "noun",
+    "genus": "feminine"
+  },
+  "глаз": {
+    "definition": "Часть тела, которой видят.",
+    "type": "noun",
+    "genus": "masculine"
+  },
+  "город": {
+    "definition": "Большое место, где живёт много людей.",
+    "type": "noun",
+    "genus": "masculine"
+  },
+  "дом": {
+    "definition": "Здание, где живут люди.",
+    "type": "noun",
+    "genus": "masculine"
+  },
+  "друг": {
+    "definition": "Человек, которому доверяют.",
+    "type": "noun",
+    "genus": "masculine"
+  },
+  "книга": {
+    "definition": "Страницы с текстом для чтения.",
+    "type": "noun",
+    "genus": "feminine"
+  },
+  "кот": {
+    "definition": "Домашнее животное, которое мяукает.",
+    "type": "noun",
+    "genus": "masculine"
+  },
+  "мама": {
+    "definition": "Женщина, у которой есть дети.",
+    "type": "noun",
+    "genus": "feminine"
+  },
+  "молоко": {
+    "definition": "Белая жидкость от коровы.",
+    "type": "noun",
+    "genus": "neuter"
+  },
+  "море": {
+    "definition": "Большая площадь солёной воды.",
+    "type": "noun",
+    "genus": "neuter"
+  },
+  "небо": {
+    "definition": "Пространство над землёй.",
+    "type": "noun",
+    "genus": "neuter"
+  },
+  "нога": {
+    "definition": "Часть тела для ходьбы.",
+    "type": "noun",
+    "genus": "feminine"
+  },
+  "нос": {
+    "definition": "Часть лица для дыхания и запаха.",
+    "type": "noun",
+    "genus": "masculine"
+  },
+  "папа": {
+    "definition": "Мужчина, у которого есть дети.",
+    "type": "noun",
+    "genus": "masculine"
+  },
+  "река": {
+    "definition": "Длинная полоса воды по земле.",
+    "type": "noun",
+    "genus": "feminine"
+  },
+  "рот": {
+    "definition": "Часть лица для еды и речи.",
+    "type": "noun",
+    "genus": "masculine"
+  },
+  "рука": {
+    "definition": "Часть тела для работы и приветствия.",
+    "type": "noun",
+    "genus": "feminine"
+  },
+  "сестра": {
+    "definition": "Дочь тех же родителей.",
+    "type": "noun",
+    "genus": "feminine"
+  },
+  "стол": {
+    "definition": "Мебель с плоской поверхностью.",
+    "type": "noun",
+    "genus": "masculine"
+  },
+  "сын": {
+    "definition": "Ребёнок мужского пола.",
+    "type": "noun",
+    "genus": "masculine"
+  },
+  "ухо": {
+    "definition": "Часть тела, которой слышат.",
+    "type": "noun",
+    "genus": "neuter"
+  },
+  "хлеб": {
+    "definition": "Еда, которую пекут из муки.",
+    "type": "noun",
+    "genus": "masculine"
+  },
+  "школа": {
+    "definition": "Место, где учатся дети.",
+    "type": "noun",
+    "genus": "feminine"
+  },
+  "яблоко": {
+    "definition": "Круглый фрукт, часто красный или зелёный.",
+    "type": "noun",
+    "genus": "neuter"
+  }
+}

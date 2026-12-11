@@ -26,7 +26,7 @@ describe('format context', () => {
   });
 
   it('has one convention per learned language', () => {
-    expect(Object.keys(LEARNING_FORMAT_TAGS).sort()).toEqual(['de', 'en', 'es', 'fr', 'it', 'pt', 'uk']);
+    expect(Object.keys(LEARNING_FORMAT_TAGS).sort()).toEqual(['ar', 'de', 'el', 'en', 'es', 'fa', 'fr', 'it', 'ja', 'pt', 'ru', 'uk', 'zh']);
   });
 });
 

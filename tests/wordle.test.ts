@@ -40,6 +40,39 @@ describe('Wordle words and keys', () => {
   });
 });
 
+describe('keyboard layouts for every playable language', () => {
+  const languages = ['de', 'en', 'fr', 'it', 'es', 'pt', 'uk', 'ru', 'el', 'ar', 'fa', 'ja', 'zh'];
+
+  it('has a layout of single-character keys for each language', () => {
+    for (const language of languages) {
+      const layout = keyboardLayoutFor(language);
+      expect(layout.rows.length, language).toBeGreaterThan(0);
+      for (const key of [...layout.rows.join(''), ...layout.extras]) {
+        expect(Array.from(key), `${language}:${key}`).toHaveLength(1);
+      }
+    }
+  });
+
+  it('stores the keys of cased scripts in uppercase', () => {
+    for (const language of ['de', 'en', 'fr', 'it', 'es', 'pt', 'uk', 'ru', 'el']) {
+      for (const key of layoutLetters(keyboardLayoutFor(language))) {
+        expect(key, `${language}:${key}`).toBe(key.toLocaleUpperCase());
+      }
+    }
+  });
+
+  it('only lets words through whose letters the layout can type', () => {
+    const russian = layoutLetters(keyboardLayoutFor('ru'));
+    expect(typeableWords(['ДОМ', 'ЁЖ'], russian)).toEqual(['ДОМ', 'ЁЖ']);
+    expect(typeableWords(['DOM'], russian)).toEqual([]);
+    const greek = layoutLetters(keyboardLayoutFor('el'));
+    expect(typeableWords(['ΚΑΦΕΣ'], greek)).toEqual(['ΚΑΦΕΣ']);
+    const japanese = layoutLetters(keyboardLayoutFor('ja'));
+    expect(typeableWords(['カナ'], japanese)).toEqual(['カナ']);
+    expect(typeableWords(['漢字'], japanese)).toEqual([]);
+  });
+});
+
 describe('Wordle saved round', () => {
   const candidates = ['APFEL', 'TASSE', 'KÄLTE'];
   const context = { language: 'de', level: 'a1', candidates };

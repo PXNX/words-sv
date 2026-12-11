@@ -15,7 +15,13 @@ const sounds: Record<Language, string> = {
   it: 'crash|toc(?:[, ]+toc)*|miao|bau|din[- ]don',
   es: 'crac|toc(?:[, ]+toc)*|miau|guau|din[- ]don',
   pt: 'crash|toc(?:[, ]+toc)*|miau|au(?:[, ]+au)*|ding[- ]dong',
-  uk: 'дзень|бах|тук(?:-тук)*|няв|гав|дзелень'
+  uk: 'дзень|бах|тук(?:-тук)*|няв|гав|дзелень',
+  ru: 'дзынь|бах|тук(?:[, ]+тук)*|мяу|гав|динь[- ]дон',
+  el: 'ντριν|μπαμ|νταμ|νιάου|γαβ|ντιν[- ]ντον',
+  ar: 'طرق|مياو|هوهو|دينغ[- ]دونغ',
+  fa: 'تق|میو|واق|دینگ[- ]دونگ',
+  ja: 'にゃあ|わん|こんこん|ちりん',
+  zh: '喵|汪|咚咚|叮咚'
 };
 const patterns = Object.fromEntries(Object.entries(sounds).map(([language, words]) => [
   language,

@@ -4,7 +4,7 @@
  */
 import type { ClientInit } from '@sveltejs/kit/hooks';
 import { baseLocale } from '#lib/paraglide/runtime.js';
-import { loadLocaleMessages } from '#lib/i18n/messages.js';
+import { loadLocaleMessages, learnLocale } from '#lib/i18n/messages.js';
 import { settings } from '#lib/state/settings.svelte.js';
 
 // The app starts once the messages of the learner's interface language are there; the other
@@ -16,5 +16,5 @@ export const init: ClientInit = async () => {
 	} catch {
 		await loadLocaleMessages(baseLocale).catch(() => undefined);
 	}
-	if (settings.lang !== settings.interfaceLocale) await loadLocaleMessages(settings.lang).catch(() => undefined);
+	if (settings.lang !== settings.interfaceLocale) await loadLocaleMessages(learnLocale(settings.lang)).catch(() => undefined);
 };

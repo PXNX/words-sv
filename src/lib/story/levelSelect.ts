@@ -7,11 +7,11 @@ type Levelled = { level: VocabularyLevel; languages?: Language[] };
 /**
  * Stories at the learner's level come first; when lower vocabulary is included, easier stories
  * follow. If nothing matches exactly (sparse levels), fall back to the nearest lower level.
- * Stories limited to other languages are left out.
+ * Stories limited to other languages, or not written in this one yet, are left out.
  */
-export function selectStories<Item extends Levelled>(pool: readonly Item[], language: Language, level: VocabularyLevel, includeLower: boolean): Item[] {
+export function selectStories<Item extends Levelled & { title?: Partial<Record<Language, string>> }>(pool: readonly Item[], language: Language, level: VocabularyLevel, includeLower: boolean): Item[] {
   const rank = vocabularyLevels.indexOf(level);
-  const available = pool.filter((story) => !story.languages || story.languages.includes(language));
+  const available = pool.filter((story) => (!story.languages || story.languages.includes(language)) && (!story.title || Boolean(story.title[language])));
   const exact = available.filter((story) => story.level === level);
   const lower = available.filter((story) => vocabularyLevels.indexOf(story.level) < rank).sort((a, b) => vocabularyLevels.indexOf(b.level) - vocabularyLevels.indexOf(a.level));
   if (includeLower) return [...exact, ...lower];

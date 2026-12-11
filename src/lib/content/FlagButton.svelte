@@ -6,6 +6,7 @@
 <script lang="ts">
   import { m } from '#lib/paraglide/messages.js';
   import { settings } from '#lib/state/settings.svelte.js';
+  import { scriptDirection } from '#lib/script/script.js';
   import BottomSheet from '#lib/app/BottomSheet.svelte';
   import { addFlag, readFlags, removeFlag, writeFlags, type ContentFlag } from './flags.js';
   import IconFlag from '~icons/material-symbols/flag-rounded';
@@ -39,7 +40,7 @@
 
 <BottomSheet bind:open title={m.flag_title({}, locale)}>
   <form class="flag-form" onsubmit={save}>
-    <p class="flag-item" lang={settings.lang}>{text}</p>
+    <p class="flag-item" lang={settings.lang} dir={scriptDirection(settings.lang)}>{text}</p>
     <label for="flag-note">{m.flag_note({}, locale)}</label>
     <textarea id="flag-note" class="field-play" rows="3" maxlength="500" bind:value={note} placeholder={m.flag_placeholder({}, locale)}></textarea>
     <p class="flag-hint">{m.flag_hint({}, locale)}</p>

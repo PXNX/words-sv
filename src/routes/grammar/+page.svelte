@@ -5,6 +5,7 @@
   import { page } from '$app/state';
   import { playSuccessSound, playErrorSound } from '#lib/feedback/sounds.js';
   import { settings } from '#lib/state/settings.svelte.js';
+  import { scriptDirection } from '#lib/script/script.js';
   import { isTypingTarget } from '#lib/learn/keyboard.js';
   import { wordPools, wordMetadata } from '#lib/data/vocabulary.js';
   import { m } from '#lib/paraglide/messages.js';
@@ -363,16 +364,16 @@
     {#if grammarMode === 'order'}
       {#key position}<article class="learn-card-in w-[min(100%,28rem)] min-h-[11.5rem] grid content-center justify-items-center gap-4 p-[clamp(1.2rem,6vw,2rem)] panel-play text-center" class:learn-correct={answerStatus === 'correct'} class:learn-wrong={answerStatus === 'wrong'}>
         <p class="m-0 text-accent text-[.84rem] font-black tracking-[.08em] uppercase">{labels.orderPrompt}</p>
-        <p class="m-0 min-h-[2.6em] text-base-content font-['DM_Serif_Display'] text-[clamp(1.35rem,6vw,2.1rem)] leading-[1.3]" lang={settings.lang}>{orderPreview()}</p>
+        <p class="m-0 min-h-[2.6em] text-base-content font-['DM_Serif_Display'] text-[clamp(1.35rem,6vw,2.1rem)] leading-[1.3]" lang={settings.lang} dir={scriptDirection(settings.lang)}>{orderPreview()}</p>
       </article>{/key}
-      <div class="w-[min(100%,28rem)] flex flex-wrap justify-center gap-[.45rem]" lang={settings.lang}>{#each orderWords as word, index}<button type="button" class="btn-play btn-play-choice min-h-[2.55rem] px-[.75rem] text-[.9rem] {selectedOrder.includes(index) ? 'border-neutral/30 bg-neutral/20 text-base-content/35 shadow-none' : ''}" onclick={() => chooseOrderWord(index)} disabled={selectedOrder.includes(index) || answerStatus !== null}>{word}</button>{/each}</div>
+      <div class="w-[min(100%,28rem)] flex flex-wrap justify-center gap-[.45rem]" lang={settings.lang} dir={scriptDirection(settings.lang)}>{#each orderWords as word, index}<button type="button" class="btn-play btn-play-choice min-h-[2.55rem] px-[.75rem] text-[.9rem] {selectedOrder.includes(index) ? 'border-neutral/30 bg-neutral/20 text-base-content/35 shadow-none' : ''}" onclick={() => chooseOrderWord(index)} disabled={selectedOrder.includes(index) || answerStatus !== null}>{word}</button>{/each}</div>
       <p class="mt-[.35rem] mb-0 text-center text-base-content/60 text-[.75rem] font-extrabold tracking-[.04em] pointer-coarse:hidden" aria-hidden="true">{m.order_keys({ count: orderWords.length }, { locale: settings.interfaceLocale })}</p>
       <!-- The feedback has its own slot, so the word tiles above stay where they are. -->
       <div class="grid justify-items-center content-start gap-[.5rem] min-h-[6.4rem]">
       {#if answerStatus === 'wrong'}
         <span class="answer-mark answer-mark-wrong" role="img" aria-label={labels.tryAgain}><IconClose aria-hidden="true" /></span>
         <!-- A rejected order shows a correct one and still lets the learner move on. -->
-        {#if currentOrderExercise}<p class="learn-reveal m-0 max-w-[28rem] text-center text-success font-bold leading-[1.4]" lang={settings.lang}>{currentOrderExercise.answers[0]}</p>{/if}
+        {#if currentOrderExercise}<p class="learn-reveal m-0 max-w-[28rem] text-center text-success font-bold leading-[1.4]" lang={settings.lang} dir={scriptDirection(settings.lang)}>{currentOrderExercise.answers[0]}</p>{/if}
         <div class="flex flex-wrap justify-center gap-[.5rem]">
           <button class="btn-play btn-play-soft" onclick={resetOrder}>{labels.orderReset}</button>
           <button class="btn-play btn-play-ink" onclick={continueLearning}>{labels.continue}</button>
@@ -385,14 +386,14 @@
     {:else}
     {#key position}<article class="learn-card-in w-[min(100%,28rem)] min-h-[11.5rem] grid content-center justify-items-center gap-4 p-[clamp(1.2rem,6vw,2rem)] panel-play text-center" class:learn-correct={answerStatus === 'correct'} class:learn-wrong={answerStatus === 'wrong'}>
             {#if prompt.question}<p class="m-0 text-accent text-[.84rem] font-black tracking-[.08em] uppercase">{questionText(prompt.question)}</p>{/if}
-            <p class="m-0 text-base-content font-['DM_Serif_Display'] text-[clamp(1.55rem,7vw,2.6rem)] font-normal tracking-[.04em] leading-[1.3]" lang={settings.lang}>{#if prompt.before}{prompt.before}{/if}{#if prompt.question}{#if prompt.highlight && prompt.after.includes(prompt.highlight)}{@const highlightIndex = prompt.after.indexOf(prompt.highlight)}{prompt.after.slice(0, highlightIndex)}<mark class="bg-primary/25 text-accent px-[.15rem]">{prompt.highlight}</mark>{prompt.after.slice(highlightIndex + prompt.highlight.length)}{:else}{prompt.after}{/if}{:else}<span class="inline-block border-b-4 border-dotted border-accent text-accent px-[.3rem]">___</span>{(/^[.,!?]/u).test(prompt.after) ? '' : ' '}{prompt.after}{/if}</p>
+            <p class="m-0 text-base-content font-['DM_Serif_Display'] text-[clamp(1.55rem,7vw,2.6rem)] font-normal tracking-[.04em] leading-[1.3]" lang={settings.lang} dir={scriptDirection(settings.lang)}>{#if prompt.before}{prompt.before}{/if}{#if prompt.question}{#if prompt.highlight && prompt.after.includes(prompt.highlight)}{@const highlightIndex = prompt.after.indexOf(prompt.highlight)}{prompt.after.slice(0, highlightIndex)}<mark class="bg-primary/25 text-accent px-[.15rem]">{prompt.highlight}</mark>{prompt.after.slice(highlightIndex + prompt.highlight.length)}{:else}{prompt.after}{/if}{:else}<span class="inline-block border-b-4 border-dotted border-accent text-accent px-[.3rem]">___</span>{(/^[.,!?]/u).test(prompt.after) ? '' : ' '}{prompt.after}{/if}</p>
     </article>{/key}
     {#if grammarMode === 'forms'}
       <form class="w-[min(100%,28rem)] grid gap-[.55rem]" onsubmit={checkForm} aria-label={labels.formsPrompt}>
-        <p class="m-0 text-accent text-[.8125rem] font-black tracking-[.1em] text-center uppercase">{labels.formsPrompt} · <span class="normal-case tracking-normal" lang={settings.lang}>{formLemma(currentKey)}</span></p>
+        <p class="m-0 text-accent text-[.8125rem] font-black tracking-[.1em] text-center uppercase">{labels.formsPrompt} · <span class="normal-case tracking-normal" lang={settings.lang} dir={scriptDirection(settings.lang)}>{formLemma(currentKey)}</span></p>
         <div class="flex gap-[.45rem]">
           <!-- svelte-ignore a11y_autofocus -->
-          <input class="input input-bordered flex-1 min-w-0 text-[1rem] font-bold" bind:value={typedForm} lang={settings.lang} autocomplete="off" autocapitalize="off" spellcheck="false" readonly={answerStatus !== null} aria-label={labels.formsPrompt} autofocus />
+          <input class="input input-bordered flex-1 min-w-0 text-[1rem] font-bold" bind:value={typedForm} lang={settings.lang} dir={scriptDirection(settings.lang)} autocomplete="off" autocapitalize="off" spellcheck="false" readonly={answerStatus !== null} aria-label={labels.formsPrompt} autofocus />
           <span class="grid justify-items-end min-w-[5.6rem]">
             {#if answerStatus === null || !formScore}<button type="submit" class="btn-play btn-play-ink" disabled={answerStatus !== null || !typedForm.trim()}>{labels.formsCheck}</button>
             {:else if formScore.credit >= 0.75}<span class="answer-mark answer-mark-right" role="img" aria-label={labels.correct}><IconCheck aria-hidden="true" /></span>
@@ -403,7 +404,7 @@
         <div class="grid justify-items-center content-start gap-[.45rem] min-h-[6.6rem] {answerStatus ? '' : 'invisible'}" aria-live="polite">
           {#if formScore && prompt}
             <p class="m-0 min-h-[2.6em] flex items-center gap-[.35rem] text-center text-[.9rem] font-extrabold leading-[1.3] {formScore.verdict === 'exact' ? 'text-success' : formScore.credit >= 0.75 ? 'text-accent' : 'text-error'}">
-              {#if formScore.verdict === 'exact'}<IconCheck class="w-[1rem] h-[1rem]" aria-hidden="true" />{labels.correct}{:else}{#if formScore.credit < 0.75}<IconClose class="w-[1rem] h-[1rem]" aria-hidden="true" />{/if}<span lang={settings.lang}>{labels.formsVerdict(formScore.verdict, prompt.correct)}</span>{/if}
+              {#if formScore.verdict === 'exact'}<IconCheck class="w-[1rem] h-[1rem]" aria-hidden="true" />{labels.correct}{:else}{#if formScore.credit < 0.75}<IconClose class="w-[1rem] h-[1rem]" aria-hidden="true" />{/if}<span lang={settings.lang} dir={scriptDirection(settings.lang)}>{labels.formsVerdict(formScore.verdict, prompt.correct)}</span>{/if}
             </p>
           {/if}
           <button type="button" class="btn-play btn-play-ink" onclick={continueLearning} tabindex={answerStatus ? 0 : -1}>{labels.continue}</button>

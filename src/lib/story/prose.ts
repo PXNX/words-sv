@@ -1,6 +1,6 @@
 import type { Language } from '#lib/data/vocabulary.js';
 import { characterNames, fillName, withDetails } from './storyKit';
-import type { CharacterId, Story, StoryBeat } from './stories';
+import { textIn, type CharacterId, type Story, type StoryBeat } from './stories';
 import type { ReadingBlock, ReadingQuestion, SpeechStyle } from './readingTexts';
 
 export type ReadingQuestionView = ReadingQuestion & { answer: string };
@@ -18,7 +18,13 @@ const speechVerbs: Record<Language, Record<SpeechStyle, string>> = {
   it: { say: 'dice', shout: 'grida', whisper: 'sussurra', ask: 'chiede', answer: 'risponde', laugh: 'ride', sigh: 'sospira', murmur: 'mormora', call: 'chiama' },
   es: { say: 'dice', shout: 'grita', whisper: 'susurra', ask: 'pregunta', answer: 'responde', laugh: 'ríe', sigh: 'suspira', murmur: 'murmura', call: 'llama' },
   pt: { say: 'diz', shout: 'grita', whisper: 'sussurra', ask: 'pergunta', answer: 'responde', laugh: 'ri', sigh: 'suspira', murmur: 'murmura', call: 'chama' },
-  uk: { say: 'каже', shout: 'кричить', whisper: 'шепоче', ask: 'питає', answer: 'відповідає', laugh: 'сміється', sigh: 'зітхає', murmur: 'бурмоче', call: 'кличе' }
+  uk: { say: 'каже', shout: 'кричить', whisper: 'шепоче', ask: 'питає', answer: 'відповідає', laugh: 'сміється', sigh: 'зітхає', murmur: 'бурмоче', call: 'кличе' },
+  ru: { say: 'говорит', shout: 'кричит', whisper: 'шепчет', ask: 'спрашивает', answer: 'отвечает', laugh: 'смеётся', sigh: 'вздыхает', murmur: 'бормочет', call: 'зовёт' },
+  el: { say: 'λέει', shout: 'φωνάζει', whisper: 'ψιθυρίζει', ask: 'ρωτάει', answer: 'απαντάει', laugh: 'γελάει', sigh: 'αναστενάζει', murmur: 'μουρμουρίζει', call: 'καλεί' },
+  ar: { say: 'يقول', shout: 'يصرخ', whisper: 'يهمس', ask: 'يسأل', answer: 'يجيب', laugh: 'يضحك', sigh: 'يتنهد', murmur: 'يتمتم', call: 'ينادي' },
+  fa: { say: 'می‌گوید', shout: 'فریاد می‌زند', whisper: 'زمزمه می‌کند', ask: 'می‌پرسد', answer: 'پاسخ می‌دهد', laugh: 'می‌خندد', sigh: 'آه می‌کشد', murmur: 'زیر لب می‌گوید', call: 'صدا می‌زند' },
+  ja: { say: '言う', shout: '叫ぶ', whisper: 'ささやく', ask: '尋ねる', answer: '答える', laugh: '笑う', sigh: 'ため息をつく', murmur: 'つぶやく', call: '呼ぶ' },
+  zh: { say: '说', shout: '喊', whisper: '低声说', ask: '问', answer: '回答', laugh: '笑', sigh: '叹气', murmur: '嘟囔', call: '叫' }
 };
 
 /** How a line is spoken, read from its explicit mood and from the shape of the German text. */
@@ -100,25 +106,25 @@ export function storyProse(story: Story, language: Language, name: string, seed 
   const questions: ReadingQuestionView[] = [];
   for (const beat of resolved.beats) {
     if (beat.kind === 'narration') {
-      pushParagraph(blocks, fillName(beat.text[language], name));
+      pushParagraph(blocks, fillName(textIn(beat.text, language), name));
       continue;
     }
     if (beat.kind === 'line') {
       blocks.push({
         kind: 'quote',
         speaker: beat.speaker,
-        text: fillName(beat.text[language], name),
+        text: fillName(textIn(beat.text, language), name),
         speech: speechStyleFor(beat)
       });
       continue;
     }
     if (beat.kind === 'reply') {
-      blocks.push({ kind: 'quote', speaker: 'you', text: fillName(beat.options[0]![language], name), speech: 'answer' });
+      blocks.push({ kind: 'quote', speaker: 'you', text: fillName(textIn(beat.options[0]!, language), name), speech: 'answer' });
       continue;
     }
     questions.push(questionView(
-      fillName(beat.prompt[language], name),
-      beat.options.map((option) => fillName(option[language], name)),
+      fillName(textIn(beat.prompt, language), name),
+      beat.options.map((option) => fillName(textIn(option, language), name)),
       `${seed}:${questions.length}`
     ));
   }
@@ -127,7 +133,7 @@ export function storyProse(story: Story, language: Language, name: string, seed 
 
 /** The speaker's display name, with the reader's own name for their replies. */
 export function speakerName(speaker: CharacterId | 'you', language: Language, name: string): string {
-  return speaker === 'you' ? name : characterNames[speaker][language];
+  return speaker === 'you' ? name : textIn(characterNames[speaker], language);
 }
 
 const quoteMarks: Record<Language, { open: string; close: string }> = {
@@ -137,7 +143,13 @@ const quoteMarks: Record<Language, { open: string; close: string }> = {
   it: { open: '« ', close: ' »' },
   es: { open: '« ', close: ' »' },
   pt: { open: '« ', close: ' »' },
-  uk: { open: '« ', close: ' »' }
+  uk: { open: '« ', close: ' »' },
+  ru: { open: '« ', close: ' »' },
+  el: { open: '« ', close: ' »' },
+  ar: { open: '« ', close: ' »' },
+  fa: { open: '« ', close: ' »' },
+  ja: { open: '「', close: '」' },
+  zh: { open: '「', close: '」' }
 };
 
 /**
