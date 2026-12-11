@@ -25,7 +25,7 @@
     practice = true;
     round += 1;
   }
-  const lengthOptions = [3, 4, 5, 6, 7].map((length) => ({ value: String(length), label: num(length) }));
+  const lengthOptions = [2, 3, 4, 5, 6, 7].map((length) => ({ value: String(length), label: num(length) }));
 
   // Result feedback is in the language being learnt, the controls stay in the app's language.
   const learn = $derived({ locale: learnLocale(settings.lang) });

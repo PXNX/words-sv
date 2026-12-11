@@ -1,3 +1,5 @@
+import { vocabularyLevels, wordPools } from '../data/vocabulary.js';
+
 export type KeyboardLayout = { rows: string[]; extras: string[] };
 
 export const keyboardLayouts: Record<string, KeyboardLayout> = {
@@ -28,15 +30,27 @@ export const keyboardLayouts: Record<string, KeyboardLayout> = {
       'わをんワヲン'
     ],
     extras: ['ー', 'っ', 'ッ', 'ゃ', 'ゅ', 'ょ', 'ャ', 'ュ', 'ョ']
-  },
-  // Chinese words are typed as pinyin, so the keys are Latin letters plus the tone-marked vowels.
-  zh: {
-    rows: ['QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM'],
-    extras: ['Ā', 'Á', 'Ǎ', 'À', 'Ē', 'É', 'Ě', 'È', 'Ī', 'Í', 'Ǐ', 'Ì', 'Ō', 'Ó', 'Ǒ', 'Ò', 'Ū', 'Ú', 'Ǔ', 'Ù', 'Ü']
   }
 };
 
+// Chinese is written in characters, not in an alphabet: the keys are the characters that actually
+// occur in the loaded vocabulary, so every word of the pool can be typed. The set grows with the
+// word files; a level that is not loaded yet simply contributes no keys.
+function chineseLayout(): KeyboardLayout {
+  const characters = new Set<string>();
+  for (const level of vocabularyLevels) {
+    for (const word of wordPools.zh[level]) for (const character of word) characters.add(character);
+  }
+  if (characters.size === 0) return keyboardLayouts.en!;
+  const perRow = 8;
+  const all = [...characters];
+  const rows: string[] = [];
+  for (let start = 0; start < all.length; start += perRow) rows.push(all.slice(start, start + perRow).join(''));
+  return { rows, extras: [] };
+}
+
 export function keyboardLayoutFor(language: string): KeyboardLayout {
+  if (language === 'zh') return chineseLayout();
   // Every supported interface language has a layout; unknown ones fall back to the English one.
   return keyboardLayouts[language] ?? keyboardLayouts.en!;
 }

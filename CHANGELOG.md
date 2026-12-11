@@ -15,12 +15,16 @@ translated.
 ### New
 #### languages
 - The app can teach thirteen languages: German, English, French, Italian, Spanish, Portuguese, Ukrainian, Russian, Greek, Arabic, Persian, Japanese and Chinese, each with its own script, text direction and on-screen keyboard
-- Russian, Persian, Arabic, Japanese, Chinese and Greek have a starter set of words with definitions in the language itself
-- The script mode teaches the writing system of every non-Latin language, from Ukrainian to Chinese
+- Greek, Japanese and Chinese can also be the interface language
+- Russian, Persian, Arabic, Japanese, Chinese and Greek have their own words with definitions in the language itself, from A1 up to B1
+- The script mode teaches the writing system of every non-Latin language, from Ukrainian to Chinese, and an approximate IPA hint sits next to words in those scripts
+- Reading gets its first texts in the six new learning languages
+- False friends has a set for every learning language, with English meanings where the interface language has none
 
 ### Improved
 #### games
 - Circle, Wordle, Hangman, Anagram, Pairs, Taboo and Scribble each have a themed stage, richer pieces, animated feedback and a fuller end-of-round card
+- Chinese can play Wordle, Hangman, Anagram, Pairs and Definitions too: its keyboard offers the characters it is learning, and two-character words are a valid Wordle round
 
 #### settings
 - Settings are grouped plainly into Learning, Reminders, App behavior, Privacy and data, and About and support; nothing has to be unfolded any more

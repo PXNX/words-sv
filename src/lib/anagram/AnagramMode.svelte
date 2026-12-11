@@ -51,7 +51,7 @@
   const layout = $derived(keyboardLayoutFor(language));
   // The solved word and its definition are read in the learning language's direction.
   const direction = $derived(scriptDirection(language as Language));
-  const candidates = $derived(anagramCandidates(words, layout));
+  const candidates = $derived(anagramCandidates(words, layout, language === 'zh' ? 2 : 4));
   const definition = $derived(won ? wordDefinitions[language as Language]?.[target] ?? null : null);
   const spelling = $derived(won ? spokenWord(language as Language, target) : '');
   const revealHref = $derived(won ? wiktionaryUrl(language as Language, wordMetadata[language as Language]?.[target]?.spelling ?? target) : '#');

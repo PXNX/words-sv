@@ -1,0 +1,82 @@
+{
+  "あさ": {
+    "definition": "ひが、のぼる、とき。",
+    "type": "noun"
+  },
+  "あした": {
+    "definition": "きょうの、つぎのひ。",
+    "type": "noun"
+  },
+  "いく": {
+    "definition": "あるいて、はなれる。",
+    "type": "verb"
+  },
+  "おおきい": {
+    "definition": "ながさや、おもさが、おおきい。",
+    "type": "adjective"
+  },
+  "おちゃ": {
+    "definition": "おゆで、つくる、のみもの。",
+    "type": "noun"
+  },
+  "おとこ": {
+    "definition": "おんなじゃない、ひと。",
+    "type": "noun"
+  },
+  "おや": {
+    "definition": "こどもを、そだてる、ひと。",
+    "type": "noun"
+  },
+  "おんな": {
+    "definition": "おとこじゃない、ひと。",
+    "type": "noun"
+  },
+  "きのう": {
+    "definition": "きょうの、まえのひ。",
+    "type": "noun"
+  },
+  "きょう": {
+    "definition": "いまの、ひ。",
+    "type": "noun"
+  },
+  "くだもの": {
+    "definition": "きに、なる、あまい、たべもの。",
+    "type": "noun"
+  },
+  "くろ": {
+    "definition": "よるの、いろ。",
+    "type": "noun"
+  },
+  "じかん": {
+    "definition": "ときを、はかる、もの。",
+    "type": "noun"
+  },
+  "しろ": {
+    "definition": "ゆきの、いろ。",
+    "type": "noun"
+  },
+  "たべもの": {
+    "definition": "くちで、たべる、もの。",
+    "type": "noun"
+  },
+  "ちいさい": {
+    "definition": "ながさや、おもさが、すくない。",
+    "type": "adjective"
+  },
+  "にく": {
+    "definition": "どうぶつから、とる、たべもの。",
+    "type": "noun"
+  },
+  "ひる": {
+    "definition": "あさと、よるの、あいだ。",
+    "type": "noun"
+  },
+  "よむ": {
+    "definition": "もじを、みて、わかる。",
+    "type": "verb"
+  },
+  "よる": {
+    "definition": "くらくて、ねる、とき。",
+    "type": "noun"
+  }
+}

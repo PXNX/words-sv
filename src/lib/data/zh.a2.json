@@ -1,0 +1,82 @@
+{
+  "白色": {
+    "definition": "雪的颜色。",
+    "type": "adjective"
+  },
+  "城市": {
+    "definition": "很多人住的大地方。",
+    "type": "noun"
+  },
+  "吃饭": {
+    "definition": "把食物放进嘴里。",
+    "type": "verb"
+  },
+  "窗户": {
+    "definition": "墙上透光的地方。",
+    "type": "noun"
+  },
+  "读书": {
+    "definition": "看文字学习。",
+    "type": "verb"
+  },
+  "孩子": {
+    "definition": "年纪小的人。",
+    "type": "noun"
+  },
+  "喝水": {
+    "definition": "把水喝下去。",
+    "type": "verb"
+  },
+  "黑色": {
+    "definition": "夜晚的颜色。",
+    "type": "adjective"
+  },
+  "街道": {
+    "definition": "城市里的路。",
+    "type": "noun"
+  },
+  "开心": {
+    "definition": "心里高兴。",
+    "type": "adjective"
+  },
+  "男人": {
+    "definition": "成年男性。",
+    "type": "noun"
+  },
+  "女人": {
+    "definition": "成年女性。",
+    "type": "noun"
+  },
+  "时间": {
+    "definition": "白天和黑夜的流逝。",
+    "type": "noun"
+  },
+  "食物": {
+    "definition": "可以吃的东西。",
+    "type": "noun"
+  },
+  "水果": {
+    "definition": "植物上长出的甜食物。",
+    "type": "noun"
+  },
+  "下午": {
+    "definition": "中午之后的时候。",
+    "type": "noun"
+  },
+  "写字": {
+    "definition": "用笔写出文字。",
+    "type": "verb"
+  },
+  "星期": {
+    "definition": "七天的时间。",
+    "type": "noun"
+  },
+  "中午": {
+    "definition": "一天中间的时候。",
+    "type": "noun"
+  },
+  "昨天": {
+    "definition": "今天之前的一天。",
+    "type": "noun"
+  }
+}

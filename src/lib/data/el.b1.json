@@ -1,0 +1,72 @@
+{
+  "αίσθημα": {
+    "definition": "Αυτό που νιώθουμε μέσα.",
+    "type": "noun",
+    "genus": "neuter",
+    "article": "το"
+  },
+  "αλήθεια": {
+    "definition": "Αυτό που είναι σωστό.",
+    "type": "noun",
+    "genus": "feminine",
+    "article": "η"
+  },
+  "απάντηση": {
+    "definition": "Ό,τι λέμε σε μια ερώτηση.",
+    "type": "noun",
+    "genus": "feminine",
+    "article": "η"
+  },
+  "απόφαση": {
+    "definition": "Επιλογή μετά από σκέψη.",
+    "type": "noun",
+    "genus": "feminine",
+    "article": "η"
+  },
+  "επιλογή": {
+    "definition": "Παίρνω ένα από πολλά.",
+    "type": "noun",
+    "genus": "feminine",
+    "article": "η"
+  },
+  "ερώτηση": {
+    "definition": "Ό,τι λέμε για να μάθουμε κάτι.",
+    "type": "noun",
+    "genus": "feminine",
+    "article": "η"
+  },
+  "λόγος": {
+    "definition": "Αυτό που κάνει κάτι να συμβεί.",
+    "type": "noun",
+    "genus": "masculine",
+    "article": "ο"
+  },
+  "μέλλον": {
+    "definition": "Χρόνος που έρχεται.",
+    "type": "noun",
+    "genus": "neuter",
+    "article": "το"
+  },
+  "νόημα": {
+    "definition": "Αυτό που δηλώνει μια λέξη.",
+    "type": "noun",
+    "genus": "neuter",
+    "article": "το"
+  },
+  "πάντα": {
+    "definition": "Σε κάθε στιγμή.",
+    "type": "adverb"
+  },
+  "πείρα": {
+    "definition": "Γνώση από πράξεις.",
+    "type": "noun",
+    "genus": "feminine",
+    "article": "η"
+  },
+  "στόχος": {
+    "definition": "Αυτό που θέλουμε να φτάσουμε.",
+    "type": "noun",
+    "genus": "masculine",
+    "article": "ο"
+  }
+}

@@ -15,6 +15,58 @@
     "article": "ο",
     "type": "Substantiv"
   },
+  "ΑΊΣΘΗΜΑ": {
+    "levels": [
+      "b1"
+    ],
+    "definition": "Αυτό που νιώθουμε μέσα.",
+    "article": "το",
+    "type": "Substantiv"
+  },
+  "ΑΛΉΘΕΙΑ": {
+    "levels": [
+      "b1"
+    ],
+    "definition": "Αυτό που είναι σωστό.",
+    "article": "η",
+    "type": "Substantiv"
+  },
+  "ΆΝΤΡΑΣ": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Ενήλικο αρσενικό άτομο.",
+    "article": "ο",
+    "type": "Substantiv"
+  },
+  "ΑΠΆΝΤΗΣΗ": {
+    "levels": [
+      "b1"
+    ],
+    "definition": "Ό,τι λέμε σε μια ερώτηση.",
+    "article": "η",
+    "type": "Substantiv"
+  },
+  "ΑΠΌΦΑΣΗ": {
+    "levels": [
+      "b1"
+    ],
+    "definition": "Επιλογή μετά από σκέψη.",
+    "article": "η",
+    "type": "Substantiv"
+  },
+  "ΆΣΠΡΟ": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Το χρώμα του χιονιού."
+  },
+  "ΑΎΡΙΟ": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Η μέρα μετά."
+  },
   "ΒΙΒΛΊΟ": {
     "levels": [
       "a1"
@@ -39,12 +91,48 @@
     "article": "η",
     "type": "Substantiv"
   },
+  "ΓΡΆΦΩ": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Φτιάχνω λέξεις με γράμματα."
+  },
+  "ΓΥΝΑΊΚΑ": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Ενήλικο θηλυκό άτομο.",
+    "article": "η",
+    "type": "Substantiv"
+  },
+  "ΔΙΑΒΆΖΩ": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Κοιτάζω κείμενο και καταλαβαίνω."
+  },
   "ΔΡΌΜΟΣ": {
     "levels": [
       "a1"
     ],
     "definition": "Διάδρομος για οχήματα.",
     "article": "ο",
+    "type": "Substantiv"
+  },
+  "ΕΠΙΛΟΓΉ": {
+    "levels": [
+      "b1"
+    ],
+    "definition": "Παίρνω ένα από πολλά.",
+    "article": "η",
+    "type": "Substantiv"
+  },
+  "ΕΡΏΤΗΣΗ": {
+    "levels": [
+      "b1"
+    ],
+    "definition": "Ό,τι λέμε για να μάθουμε κάτι.",
+    "article": "η",
     "type": "Substantiv"
   },
   "ΉΛΙΟΣ": {
@@ -63,6 +151,42 @@
     "article": "η",
     "type": "Substantiv"
   },
+  "ΚΡΈΑΣ": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Τροφή από ζώο.",
+    "article": "το",
+    "type": "Substantiv"
+  },
+  "ΛΌΓΟΣ": {
+    "levels": [
+      "b1"
+    ],
+    "definition": "Αυτό που κάνει κάτι να συμβεί.",
+    "article": "ο",
+    "type": "Substantiv"
+  },
+  "ΜΑΎΡΟ": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Το χρώμα της νύχτας."
+  },
+  "ΜΕΓΆΛΟ": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Που έχει πολύ μέγεθος."
+  },
+  "ΜΈΛΛΟΝ": {
+    "levels": [
+      "b1"
+    ],
+    "definition": "Χρόνος που έρχεται.",
+    "article": "το",
+    "type": "Substantiv"
+  },
   "ΜΈΡΑ": {
     "levels": [
       "a1"
@@ -79,11 +203,25 @@
     "article": "η",
     "type": "Substantiv"
   },
+  "ΜΙΚΡΌ": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Που έχει λίγο μέγεθος."
+  },
   "ΝΕΡΌ": {
     "levels": [
       "a1"
     ],
     "definition": "Υγρό που πίνουμε.",
+    "article": "το",
+    "type": "Substantiv"
+  },
+  "ΝΌΗΜΑ": {
+    "levels": [
+      "b1"
+    ],
+    "definition": "Αυτό που δηλώνει μια λέξη.",
     "article": "το",
     "type": "Substantiv"
   },
@@ -95,6 +233,20 @@
     "article": "η",
     "type": "Substantiv"
   },
+  "ΠΑΙΔΊ": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Μικρός άνθρωπος.",
+    "article": "το",
+    "type": "Substantiv"
+  },
+  "ΠΆΝΤΑ": {
+    "levels": [
+      "b1"
+    ],
+    "definition": "Σε κάθε στιγμή."
+  },
   "ΠΑΤΈΡΑΣ": {
     "levels": [
       "a1"
@@ -103,11 +255,39 @@
     "article": "ο",
     "type": "Substantiv"
   },
+  "ΠΕΊΡΑ": {
+    "levels": [
+      "b1"
+    ],
+    "definition": "Γνώση από πράξεις.",
+    "article": "η",
+    "type": "Substantiv"
+  },
+  "ΠΗΓΑΊΝΩ": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Κινούμαι προς ένα μέρος."
+  },
+  "ΠΊΝΩ": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Βάζω υγρό στο στόμα."
+  },
   "ΠΌΛΗ": {
     "levels": [
       "a1"
     ],
     "definition": "Μεγάλο μέρος με σπίτια.",
+    "article": "η",
+    "type": "Substantiv"
+  },
+  "ΠΌΡΤΑ": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Μέρος που ανοίγει την είσοδο.",
     "article": "η",
     "type": "Substantiv"
   },
@@ -118,6 +298,12 @@
     "definition": "Νερό που κυλά στη γη.",
     "article": "το",
     "type": "Substantiv"
+  },
+  "ΣΉΜΕΡΑ": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Αυτή η μέρα."
   },
   "ΣΚΎΛΟΣ": {
     "levels": [
@@ -135,6 +321,14 @@
     "article": "το",
     "type": "Substantiv"
   },
+  "ΣΤΌΧΟΣ": {
+    "levels": [
+      "b1"
+    ],
+    "definition": "Αυτό που θέλουμε να φτάσουμε.",
+    "article": "ο",
+    "type": "Substantiv"
+  },
   "ΣΧΟΛΕΊΟ": {
     "levels": [
       "a1"
@@ -148,6 +342,28 @@
       "a1"
     ],
     "definition": "Όχημα που κινείται σε ράγες.",
+    "article": "το",
+    "type": "Substantiv"
+  },
+  "ΤΡΏΩ": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Βάζω τροφή στο στόμα."
+  },
+  "ΤΣΆΙ": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Ζεστό ρόφημα από φύλλα.",
+    "article": "το",
+    "type": "Substantiv"
+  },
+  "ΦΑΓΗΤΌ": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Ό,τι τρώμε.",
     "article": "το",
     "type": "Substantiv"
   },
@@ -173,6 +389,14 @@
     ],
     "definition": "Άνθρωπος που αγαπάμε.",
     "article": "ο",
+    "type": "Substantiv"
+  },
+  "ΦΡΟΎΤΟ": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Γλυκό μέρος φυτού που τρώμε.",
+    "article": "το",
     "type": "Substantiv"
   },
   "ΧΡΌΝΟΣ": {
@@ -205,6 +429,14 @@
     ],
     "definition": "Τροφή από αλεύρι.",
     "article": "το",
+    "type": "Substantiv"
+  },
+  "ΏΡΑ": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Χρόνος από εξήντα λεπτά.",
+    "article": "η",
     "type": "Substantiv"
   }
 }

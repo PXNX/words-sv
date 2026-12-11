@@ -1,13 +1,15 @@
 import type { GrammarPrompt } from './cases';
+import type { Language } from '#lib/data/vocabulary.js';
 
 /*
  * False friends: a word in the language being learned that looks like a word of a language the
- * learner already speaks, but means something else. Each set belongs to one learned language
- * (German or English) and one "source" language, and its meanings are written in that source
- * language, so a Russian speaker learning German reads "консервная банка" and the trap "доза".
+ * learner already speaks, but means something else. Each set belongs to one learned language and
+ * one "source" language, and its meanings are written in that source language, so a Russian
+ * speaker learning German reads "консервная банка" and the trap "доза".
  *
- * The source is the interface language; when there is no set for it, German falls back to the
- * English set (English is the most common bridge language) and English to the German one.
+ * Every learned language has at least an English-source set (meanings in English), so the mode
+ * works for all of them. The source is the interface language when a set exists for it;
+ * otherwise the fallback below is used: English for every other language, German for English.
  */
 export type FalseFriendPair = {
 	/** The word in the learned language. */
@@ -18,7 +20,7 @@ export type FalseFriendPair = {
 	trapMeaning: string;
 };
 
-export type FalseFriendTarget = 'de' | 'en';
+export type FalseFriendTarget = Language;
 export type FalseFriendSource = 'en' | 'de' | 'ru' | 'uk' | 'pt';
 
 const pair = (word: string, correctMeaning: string, trapMeaning: string): FalseFriendPair => ({ word, correctMeaning, trapMeaning });
@@ -177,19 +179,141 @@ export const falseFriendSets: Record<FalseFriendTarget, Partial<Record<FalseFrie
 			pair('assist', 'ajudar', 'assistir (ver)'),
 			pair('realize', 'perceber', 'realizar')
 		]
+	},
+	fr: {
+		en: [
+			pair('actuellement', 'currently / at the moment', 'actually (in fact)'),
+			pair('éventuellement', 'possibly / if need be', 'eventually (in the end)'),
+			pair('blesser', 'to injure / wound', 'to bless'),
+			pair('librairie', 'bookshop', 'library'),
+			pair('sensible', 'sensitive', 'sensible (reasonable)'),
+			pair('demander', 'to ask', 'to demand')
+		]
+	},
+	it: {
+		en: [
+			pair('attualmente', 'currently / at the moment', 'actually (in fact)'),
+			pair('eventualmente', 'possibly / if need be', 'eventually (in the end)'),
+			pair('camera', 'room', 'camera (the device)'),
+			pair('parente', 'relative (family member)', 'parent'),
+			pair('fabbrica', 'factory', 'fabric'),
+			pair('sensibile', 'sensitive', 'sensible (reasonable)')
+		]
+	},
+	es: {
+		en: [
+			pair('actualmente', 'currently / at the moment', 'actually (in fact)'),
+			pair('eventualmente', 'possibly / if need be', 'eventually (in the end)'),
+			pair('embarazada', 'pregnant', 'embarrassed'),
+			pair('largo', 'long', 'large'),
+			pair('asistir', 'to attend', 'to assist'),
+			pair('éxito', 'success', 'exit')
+		]
+	},
+	pt: {
+		en: [
+			pair('atualmente', 'currently / at the moment', 'actually (in fact)'),
+			pair('eventualmente', 'possibly / if need be', 'eventually (in the end)'),
+			pair('pretender', 'to intend', 'to pretend'),
+			pair('livraria', 'bookshop', 'library'),
+			pair('parentes', 'relatives', 'parents'),
+			pair('esquisito', 'weird / strange', 'exquisite')
+		]
+	},
+	uk: {
+		en: [
+			pair('магазин', 'shop / store', 'magazine'),
+			pair('акуратний', 'neat / tidy', 'accurate'),
+			pair('фабрика', 'factory', 'fabric'),
+			pair('декада', 'ten-day period', 'decade'),
+			pair('симпатичний', 'likable / nice', 'sympathetic'),
+			pair('проспект', 'avenue', 'prospect')
+		]
+	},
+	ru: {
+		en: [
+			pair('магазин', 'shop / store', 'magazine'),
+			pair('аккуратный', 'neat / tidy', 'accurate'),
+			pair('фабрика', 'factory', 'fabric'),
+			pair('декада', 'ten-day period', 'decade'),
+			pair('симпатичный', 'likable / nice', 'sympathetic'),
+			pair('проспект', 'avenue', 'prospect')
+		]
+	},
+	el: {
+		en: [
+			pair('συμπαθητικός', 'likable / nice', 'sympathetic'),
+			pair('γυμνάσιο', 'high school', 'gymnasium (gym)'),
+			pair('φάρμακο', 'medicine / drug', 'pharmacy (the shop)'),
+			pair('αγωνία', 'anxiety / suspense', 'agony (extreme pain)'),
+			pair('μάρτυρας', 'witness', 'martyr'),
+			pair('φυσικός', 'natural; physicist', 'physical')
+		]
+	},
+	ar: {
+		en: [
+			pair('كحل', 'kohl (eyeliner)', 'alcohol'),
+			pair('مخزن', 'storehouse / warehouse', 'magazine (publication)'),
+			pair('جبر', 'compulsion / forcing', 'algebra'),
+			pair('برقوق', 'plum', 'apricot'),
+			pair('شراب', 'drink / beverage', 'syrup'),
+			pair('موس', 'razor', 'moose (the animal)')
+		]
+	},
+	fa: {
+		en: [
+			pair('پوست', 'skin', 'post (mail)'),
+			pair('فرش', 'carpet', 'fresh'),
+			pair('حوله', 'towel', 'hole'),
+			pair('دختر', 'girl', 'daughter'),
+			pair('کاسه', 'bowl', 'case'),
+			pair('حال', 'state / mood', 'hall')
+		]
+	},
+	ja: {
+		en: [
+			pair('マンション', 'apartment / condo building', 'mansion (large house)'),
+			pair('クレーム', 'complaint', 'claim'),
+			pair('テンション', 'mood / excitement', 'tension (stress)'),
+			pair('スマート', 'slim / slender', 'smart (clever)'),
+			pair('ハンドル', 'steering wheel', 'handle'),
+			pair('ジュース', 'soft drink / soda', 'juice')
+		]
+	},
+	zh: {
+		en: [
+			pair('爱人', 'spouse (husband or wife)', 'lover'),
+			pair('点心', 'snack / dim sum', 'dessert'),
+			pair('扑克', 'playing cards', 'poker (the card game)'),
+			pair('休克', 'medical shock (collapse)', 'shock (surprise)'),
+			pair('雪茄', 'cigar', 'sugar'),
+			pair('卡通', 'cartoon', 'carton (a box)')
+		]
 	}
 };
 
-const FALLBACK: Record<FalseFriendTarget, FalseFriendSource> = { de: 'en', en: 'de' };
+const FALLBACK: Record<FalseFriendTarget, FalseFriendSource> = {
+	de: 'en',
+	en: 'de',
+	fr: 'en',
+	it: 'en',
+	es: 'en',
+	pt: 'en',
+	uk: 'en',
+	ru: 'en',
+	el: 'en',
+	ar: 'en',
+	fa: 'en',
+	ja: 'en',
+	zh: 'en'
+};
 
-/** The set for a learned language as seen from the interface language, or null without one. */
-export function falseFriendsFor(target: string, interfaceLocale: string): { source: FalseFriendSource; pairs: FalseFriendPair[] } | null {
-	if (target !== 'de' && target !== 'en') return null;
+/** The set for a learned language as seen from the interface language; never null for a supported target. */
+export function falseFriendsFor(target: FalseFriendTarget, interfaceLocale: string): { source: FalseFriendSource; pairs: FalseFriendPair[] } {
 	const sets = falseFriendSets[target];
 	const spoken = interfaceLocale.split('-')[0] as FalseFriendSource;
 	const source = spoken !== target && sets[spoken]?.length ? spoken : FALLBACK[target];
-	const pairs = sets[source];
-	return pairs?.length ? { source, pairs } : null;
+	return { source, pairs: sets[source]! };
 }
 
 export function buildFalseFriendPrompt(pair: FalseFriendPair, pool: FalseFriendPair[], random: () => number, shuffle: <T>(values: T[], random: () => number) => T[], question: string): GrammarPrompt {

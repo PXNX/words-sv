@@ -1,0 +1,100 @@
+{
+  "άντρας": {
+    "definition": "Ενήλικο αρσενικό άτομο.",
+    "type": "noun",
+    "genus": "masculine",
+    "article": "ο"
+  },
+  "άσπρο": {
+    "definition": "Το χρώμα του χιονιού.",
+    "type": "adjective"
+  },
+  "αύριο": {
+    "definition": "Η μέρα μετά.",
+    "type": "adverb"
+  },
+  "γράφω": {
+    "definition": "Φτιάχνω λέξεις με γράμματα.",
+    "type": "verb"
+  },
+  "γυναίκα": {
+    "definition": "Ενήλικο θηλυκό άτομο.",
+    "type": "noun",
+    "genus": "feminine",
+    "article": "η"
+  },
+  "διαβάζω": {
+    "definition": "Κοιτάζω κείμενο και καταλαβαίνω.",
+    "type": "verb"
+  },
+  "κρέας": {
+    "definition": "Τροφή από ζώο.",
+    "type": "noun",
+    "genus": "neuter",
+    "article": "το"
+  },
+  "μαύρο": {
+    "definition": "Το χρώμα της νύχτας.",
+    "type": "adjective"
+  },
+  "μεγάλο": {
+    "definition": "Που έχει πολύ μέγεθος.",
+    "type": "adjective"
+  },
+  "μικρό": {
+    "definition": "Που έχει λίγο μέγεθος.",
+    "type": "adjective"
+  },
+  "παιδί": {
+    "definition": "Μικρός άνθρωπος.",
+    "type": "noun",
+    "genus": "neuter",
+    "article": "το"
+  },
+  "πηγαίνω": {
+    "definition": "Κινούμαι προς ένα μέρος.",
+    "type": "verb"
+  },
+  "πίνω": {
+    "definition": "Βάζω υγρό στο στόμα.",
+    "type": "verb"
+  },
+  "πόρτα": {
+    "definition": "Μέρος που ανοίγει την είσοδο.",
+    "type": "noun",
+    "genus": "feminine",
+    "article": "η"
+  },
+  "σήμερα": {
+    "definition": "Αυτή η μέρα.",
+    "type": "adverb"
+  },
+  "τρώω": {
+    "definition": "Βάζω τροφή στο στόμα.",
+    "type": "verb"
+  },
+  "τσάι": {
+    "definition": "Ζεστό ρόφημα από φύλλα.",
+    "type": "noun",
+    "genus": "neuter",
+    "article": "το"
+  },
+  "φαγητό": {
+    "definition": "Ό,τι τρώμε.",
+    "type": "noun",
+    "genus": "neuter",
+    "article": "το"
+  },
+  "φρούτο": {
+    "definition": "Γλυκό μέρος φυτού που τρώμε.",
+    "type": "noun",
+    "genus": "neuter",
+    "article": "το"
+  },
+  "ώρα": {
+    "definition": "Χρόνος από εξήντα λεπτά.",
+    "type": "noun",
+    "genus": "feminine",
+    "article": "η"
+  }
+}

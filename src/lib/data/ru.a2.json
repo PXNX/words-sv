@@ -1,0 +1,96 @@
+{
+  "белый": {
+    "definition": "Цвета снега.",
+    "type": "adjective"
+  },
+  "время": {
+    "definition": "Время, которое проходит.",
+    "type": "noun",
+    "genus": "neuter"
+  },
+  "год": {
+    "definition": "Период из двенадцати месяцев.",
+    "type": "noun",
+    "genus": "masculine"
+  },
+  "день": {
+    "definition": "Часть суток, когда светло.",
+    "type": "noun",
+    "genus": "masculine"
+  },
+  "дети": {
+    "definition": "Маленькие люди.",
+    "type": "noun"
+  },
+  "жена": {
+    "definition": "Женщина в браке.",
+    "type": "noun",
+    "genus": "feminine"
+  },
+  "жизнь": {
+    "definition": "Время, когда человек живёт.",
+    "type": "noun",
+    "genus": "feminine"
+  },
+  "идти": {
+    "definition": "Двигаться пешком.",
+    "type": "verb"
+  },
+  "муж": {
+    "definition": "Мужчина в браке.",
+    "type": "noun",
+    "genus": "masculine"
+  },
+  "мясо": {
+    "definition": "Еда из животного.",
+    "type": "noun",
+    "genus": "neuter"
+  },
+  "ночь": {
+    "definition": "Тёмное время суток для сна.",
+    "type": "noun",
+    "genus": "feminine"
+  },
+  "окно": {
+    "definition": "Стекло в стене для света.",
+    "type": "noun",
+    "genus": "neuter"
+  },
+  "писать": {
+    "definition": "Создавать текст буквами.",
+    "type": "verb"
+  },
+  "работа": {
+    "definition": "Дело, за которое платят.",
+    "type": "noun",
+    "genus": "feminine"
+  },
+  "семья": {
+    "definition": "Родители и дети вместе.",
+    "type": "noun",
+    "genus": "feminine"
+  },
+  "слово": {
+    "definition": "Часть речи с одним значением.",
+    "type": "noun",
+    "genus": "neuter"
+  },
+  "чай": {
+    "definition": "Горячий напиток из листьев.",
+    "type": "noun",
+    "genus": "masculine"
+  },
+  "чёрный": {
+    "definition": "Цвета ночи.",
+    "type": "adjective"
+  },
+  "читать": {
+    "definition": "Смотреть на текст и понимать.",
+    "type": "verb"
+  },
+  "язык": {
+    "definition": "Средство говорить и писать.",
+    "type": "noun",
+    "genus": "masculine"
+  }
+}

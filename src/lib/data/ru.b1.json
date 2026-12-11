@@ -1,0 +1,61 @@
+{
+  "вопрос": {
+    "definition": "То, что спрашивают.",
+    "type": "noun",
+    "genus": "masculine"
+  },
+  "выбор": {
+    "definition": "Когда выбирают одно из многого.",
+    "type": "noun",
+    "genus": "masculine"
+  },
+  "опыт": {
+    "definition": "Знание от практики.",
+    "type": "noun",
+    "genus": "masculine"
+  },
+  "ответ": {
+    "definition": "То, что говорят на вопрос.",
+    "type": "noun",
+    "genus": "masculine"
+  },
+  "понять": {
+    "definition": "Ясно увидеть смысл.",
+    "type": "verb"
+  },
+  "правда": {
+    "definition": "То, что верно.",
+    "type": "noun",
+    "genus": "feminine"
+  },
+  "пример": {
+    "definition": "Случай, чтобы пояснить.",
+    "type": "noun",
+    "genus": "masculine"
+  },
+  "причина": {
+    "definition": "Почему что-то случилось.",
+    "type": "noun",
+    "genus": "feminine"
+  },
+  "решение": {
+    "definition": "Выбор после раздумья.",
+    "type": "noun",
+    "genus": "neuter"
+  },
+  "смысл": {
+    "definition": "Значение чего-либо.",
+    "type": "noun",
+    "genus": "masculine"
+  },
+  "цель": {
+    "definition": "То, чего хотят достичь.",
+    "type": "noun",
+    "genus": "feminine"
+  },
+  "чувство": {
+    "definition": "Что человек ощущает внутри.",
+    "type": "noun",
+    "genus": "neuter"
+  }
+}

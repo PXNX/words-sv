@@ -8,11 +8,19 @@ describe('false friends', () => {
     expect(falseFriendsFor('en', 'de')?.source).toBe('de');
   });
 
-  it('falls back to English for German and German for English', () => {
+  it('falls back to English for every language without a set, German for English', () => {
     expect(falseFriendsFor('de', 'fa')?.source).toBe('en');
     expect(falseFriendsFor('de', 'de')?.source).toBe('en');
     expect(falseFriendsFor('en', 'en')?.source).toBe('de');
-    expect(falseFriendsFor('fr', 'en')).toBeNull();
+    expect(falseFriendsFor('fr', 'ja')?.source).toBe('en');
+  });
+
+  it('has a non-empty set for every learning language', () => {
+    const languages = ['de', 'en', 'fr', 'it', 'es', 'pt', 'uk', 'ru', 'el', 'ar', 'fa', 'ja', 'zh'] as const;
+    for (const language of languages) {
+      const set = falseFriendsFor(language, 'en');
+      expect(set.pairs.length, language).toBeGreaterThan(0);
+    }
   });
 
   it('has no duplicate words and never the trap as the answer', () => {

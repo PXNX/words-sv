@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { evaluateWordleGuess, fiveLetterWords } from '../src/lib/wordle/wordleWords';
 import { keyboardLayoutFor, keyboardMarksFrom, layoutLetters, physicalKeyAction, typeableWords } from '../src/lib/wordle/keyboardLayouts';
+import { vocabularyLevels, warmLanguage, wordPools } from '../src/lib/data/vocabulary';
 import { readWordleState, writeWordleState } from '../src/lib/wordle/wordleState';
 
 describe('Wordle scoring', () => {
@@ -70,6 +71,16 @@ describe('keyboard layouts for every playable language', () => {
     const japanese = layoutLetters(keyboardLayoutFor('ja'));
     expect(typeableWords(['カナ'], japanese)).toEqual(['カナ']);
     expect(typeableWords(['漢字'], japanese)).toEqual([]);
+  });
+
+  it('offers every character of the Chinese vocabulary on its keyboard', async () => {
+    await warmLanguage('zh');
+    const keys = layoutLetters(keyboardLayoutFor('zh'));
+    for (const level of vocabularyLevels) {
+      for (const word of wordPools.zh[level]) {
+        for (const character of word) expect(keys.has(character), `${word}: ${character}`).toBe(true);
+      }
+    }
   });
 });
 

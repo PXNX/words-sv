@@ -27,18 +27,18 @@ export type HomeMode = {
   languages?: readonly string[];
 };
 
-// The letter games need words the on-screen keyboard can spell. Chinese is written in characters
-// while its keys are pinyin, so no Chinese word can ever be typed or picked apart: those games stay
-// off for it (each would otherwise just show its empty state or fall back to a German word).
-const LETTER_GAME_LANGUAGES = ['de', 'en', 'fr', 'it', 'es', 'pt', 'uk', 'ru', 'el', 'ar', 'fa', 'ja'] as const;
+// The crossword wheel needs a base word with enough letters to build a wheel of crossing words;
+// Chinese words are two characters, so the wheel stays off for Chinese. Every other game now has
+// a Chinese keyboard (the characters of the vocabulary).
+const CROSSWORD_WHEEL_LANGUAGES = ['de', 'en', 'fr', 'it', 'es', 'pt', 'uk', 'ru', 'el', 'ar', 'fa', 'ja'] as const;
 
 export const HOME_MODES: readonly HomeMode[] = [
-  { id: 'circle', href: '/circle', group: 'games', channels: ['play', 'words'], streak: 'circle', languages: LETTER_GAME_LANGUAGES },
-  { id: 'definitions', href: '/circle/definitions', group: 'games', channels: ['play', 'read', 'words'], streak: 'definitions', languages: LETTER_GAME_LANGUAGES },
-  { id: 'wordle', href: '/wordle', group: 'games', channels: ['play', 'write'], streak: 'wordle', languages: LETTER_GAME_LANGUAGES },
-  { id: 'hangman', href: '/hangman', group: 'games', channels: ['play', 'words'], streak: 'hangman', languages: LETTER_GAME_LANGUAGES },
-  { id: 'anagram', href: '/anagram', group: 'games', channels: ['play', 'words'], streak: 'anagram', languages: LETTER_GAME_LANGUAGES },
-  { id: 'pairs', href: '/pairs', group: 'games', channels: ['play', 'words'], streak: 'pairs', languages: LETTER_GAME_LANGUAGES },
+  { id: 'circle', href: '/circle', group: 'games', channels: ['play', 'words'], streak: 'circle', languages: CROSSWORD_WHEEL_LANGUAGES },
+  { id: 'definitions', href: '/circle/definitions', group: 'games', channels: ['play', 'read', 'words'], streak: 'definitions' },
+  { id: 'wordle', href: '/wordle', group: 'games', channels: ['play', 'write'], streak: 'wordle' },
+  { id: 'hangman', href: '/hangman', group: 'games', channels: ['play', 'words'], streak: 'hangman' },
+  { id: 'anagram', href: '/anagram', group: 'games', channels: ['play', 'words'], streak: 'anagram' },
+  { id: 'pairs', href: '/pairs', group: 'games', channels: ['play', 'words'], streak: 'pairs' },
   { id: 'taboo', href: '/taboo', group: 'games', channels: ['play', 'write', 'speak'], streak: 'taboo' },
   { id: 'scribble', href: '/scribble', group: 'games', channels: ['play', 'words'], streak: null, languages: ['de', 'en'] },
   { id: 'stories', href: '/stories', group: 'stories', channels: ['read', 'hear'], streak: 'story' },

@@ -5,6 +5,36 @@
     ],
     "definition": "有孩子的男人。"
   },
+  "白色": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "雪的颜色。"
+  },
+  "城市": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "很多人住的大地方。"
+  },
+  "吃饭": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "把食物放进嘴里。"
+  },
+  "窗户": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "墙上透光的地方。"
+  },
+  "读书": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "看文字学习。"
+  },
   "房子": {
     "levels": [
       "a1"
@@ -17,17 +47,53 @@
     ],
     "definition": "在天上飞的交通工具。"
   },
+  "感觉": {
+    "levels": [
+      "b1"
+    ],
+    "definition": "心里的感受。"
+  },
   "哥哥": {
     "levels": [
       "a1"
     ],
     "definition": "比自己大的兄弟。"
   },
+  "孩子": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "年纪小的人。"
+  },
+  "喝水": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "把水喝下去。"
+  },
+  "黑色": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "夜晚的颜色。"
+  },
+  "回答": {
+    "levels": [
+      "b1"
+    ],
+    "definition": "对问题的回应。"
+  },
   "火车": {
     "levels": [
       "a1"
     ],
     "definition": "在铁路上开的车。"
+  },
+  "街道": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "城市里的路。"
   },
   "姐姐": {
     "levels": [
@@ -41,11 +107,35 @@
     ],
     "definition": "现在的这一天。"
   },
+  "经验": {
+    "levels": [
+      "b1"
+    ],
+    "definition": "做过事情后的知识。"
+  },
+  "决定": {
+    "levels": [
+      "b1"
+    ],
+    "definition": "想过后做出的选择。"
+  },
+  "开心": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "心里高兴。"
+  },
   "老师": {
     "levels": [
       "a1"
     ],
     "definition": "在学校教人的人。"
+  },
+  "例子": {
+    "levels": [
+      "b1"
+    ],
+    "definition": "用来说明的东西。"
   },
   "妈妈": {
     "levels": [
@@ -71,6 +161,18 @@
     ],
     "definition": "今天之后的一天。"
   },
+  "目标": {
+    "levels": [
+      "b1"
+    ],
+    "definition": "想达到的地方。"
+  },
+  "男人": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "成年男性。"
+  },
   "你好": {
     "levels": [
       "a1"
@@ -82,6 +184,12 @@
       "a1"
     ],
     "definition": "白色的饮料，来自牛。"
+  },
+  "女人": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "成年女性。"
   },
   "朋友": {
     "levels": [
@@ -101,6 +209,24 @@
     ],
     "definition": "在公路上开的车。"
   },
+  "时间": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "白天和黑夜的流逝。"
+  },
+  "食物": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "可以吃的东西。"
+  },
+  "水果": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "植物上长出的甜食物。"
+  },
   "太阳": {
     "levels": [
       "a1"
@@ -119,11 +245,29 @@
     ],
     "definition": "天黑的时候。"
   },
+  "文化": {
+    "levels": [
+      "b1"
+    ],
+    "definition": "一个地方的生活方式。"
+  },
+  "问题": {
+    "levels": [
+      "b1"
+    ],
+    "definition": "需要回答的事。"
+  },
   "喜欢": {
     "levels": [
       "a1"
     ],
     "definition": "觉得某样东西很好。"
+  },
+  "下午": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "中午之后的时候。"
   },
   "下雨": {
     "levels": [
@@ -131,11 +275,29 @@
     ],
     "definition": "水从云里落下来。"
   },
+  "写字": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "用笔写出文字。"
+  },
   "谢谢": {
     "levels": [
       "a1"
     ],
     "definition": "得到帮助后说的话。"
+  },
+  "星期": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "七天的时间。"
+  },
+  "选择": {
+    "levels": [
+      "b1"
+    ],
+    "definition": "从多个里面取一个。"
   },
   "学生": {
     "levels": [
@@ -148,6 +310,18 @@
       "a1"
     ],
     "definition": "孩子学习的地方。"
+  },
+  "意思": {
+    "levels": [
+      "b1"
+    ],
+    "definition": "词语表达的内容。"
+  },
+  "原因": {
+    "levels": [
+      "b1"
+    ],
+    "definition": "让事情发生的东西。"
   },
   "月亮": {
     "levels": [
@@ -166,5 +340,23 @@
       "a1"
     ],
     "definition": "一天开始的时候。"
+  },
+  "真相": {
+    "levels": [
+      "b1"
+    ],
+    "definition": "真实的事情。"
+  },
+  "中午": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "一天中间的时候。"
+  },
+  "昨天": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "今天之前的一天。"
   }
 }

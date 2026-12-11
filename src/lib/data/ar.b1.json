@@ -1,0 +1,62 @@
+{
+  "اختيار": {
+    "definition": "أخذ واحد من أشياء كثيرة.",
+    "type": "noun",
+    "genus": "masculine"
+  },
+  "جواب": {
+    "definition": "كلام نرد به على سؤال.",
+    "type": "noun",
+    "genus": "masculine"
+  },
+  "حقيقة": {
+    "definition": "ما هو صحيح.",
+    "type": "noun",
+    "genus": "feminine"
+  },
+  "خبرة": {
+    "definition": "علم من الممارسة.",
+    "type": "noun",
+    "genus": "feminine"
+  },
+  "سؤال": {
+    "definition": "كلام نطلب به جوابا.",
+    "type": "noun",
+    "genus": "masculine"
+  },
+  "سبب": {
+    "definition": "ما يجعل الشيء يحدث.",
+    "type": "noun",
+    "genus": "masculine"
+  },
+  "شعور": {
+    "definition": "ما نحسه في القلب.",
+    "type": "noun",
+    "genus": "masculine"
+  },
+  "قرار": {
+    "definition": "اختيار بعد تفكير.",
+    "type": "noun",
+    "genus": "masculine"
+  },
+  "مثال": {
+    "definition": "نموذج للتوضيح.",
+    "type": "noun",
+    "genus": "masculine"
+  },
+  "مجتمع": {
+    "definition": "مجموعة الناس الذين يعيشون معا.",
+    "type": "noun",
+    "genus": "masculine"
+  },
+  "معنى": {
+    "definition": "ما يقصده شيء.",
+    "type": "noun",
+    "genus": "masculine"
+  },
+  "هدف": {
+    "definition": "ما نريد الوصول إليه.",
+    "type": "noun",
+    "genus": "masculine"
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "امروز": {
+    "definition": "این روز.",
+    "type": "noun"
+  },
+  "بچه": {
+    "definition": "انسان کوچک و جوان.",
+    "type": "noun"
+  },
+  "بزرگ": {
+    "definition": "اندازه‌ی زیاد.",
+    "type": "adjective"
+  },
+  "پسر": {
+    "definition": "بچه‌ای که مرد می‌شود.",
+    "type": "noun"
+  },
+  "چای": {
+    "definition": "نوشیدنی گرم گیاهی.",
+    "type": "noun"
+  },
+  "دختر": {
+    "definition": "بچه‌ای که زن می‌شود.",
+    "type": "noun"
+  },
+  "دیروز": {
+    "definition": "روز قبل.",
+    "type": "noun"
+  },
+  "رفتن": {
+    "definition": "حرکت کردن به جایی.",
+    "type": "verb"
+  },
+  "زن": {
+    "definition": "انسان بزرگسالی که مرد نیست.",
+    "type": "noun"
+  },
+  "ساعت": {
+    "definition": "ابزار برای دیدن زمان.",
+    "type": "noun"
+  },
+  "سفید": {
+    "definition": "رنگ برف.",
+    "type": "adjective"
+  },
+  "سیاه": {
+    "definition": "رنگ شب.",
+    "type": "adjective"
+  },
+  "غذا": {
+    "definition": "چیزی که می‌خوریم.",
+    "type": "noun"
+  },
+  "فردا": {
+    "definition": "روز بعد.",
+    "type": "noun"
+  },
+  "کوچک": {
+    "definition": "اندازه‌ی کم.",
+    "type": "adjective"
+  },
+  "گوشت": {
+    "definition": "خوراکی از حیوان.",
+    "type": "noun"
+  },
+  "مرد": {
+    "definition": "انسان بزرگسالی که زن نیست.",
+    "type": "noun"
+  },
+  "میوه": {
+    "definition": "بخش خوراکی گیاه.",
+    "type": "noun"
+  },
+  "وقت": {
+    "definition": "زمان برای کاری.",
+    "type": "noun"
+  },
+  "هفته": {
+    "definition": "هفت روز.",
+    "type": "noun"
+  }
+}

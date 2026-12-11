@@ -288,6 +288,207 @@ export const readingTexts: ReadingText[] = [
       { prompt: 'Was fordert Jana statt Verzicht?', options: ['Zeitwohlstand für alle', 'Höhere Löhne für Manager', 'Mehr Werbung für Freizeit'] },
       { prompt: 'Was verschreibt Sabine ihren Patienten nicht mehr?', options: ['Ruhe', 'Medikamente', 'Sport'] }
     ]
+  },
+  // First texts in the newer learning languages. These are standalone originals rather than
+  // translations: each one is written in its language and says so in `languages`.
+  {
+    id: 'reading-ru-a1-one-day',
+    level: 'a1',
+    scene: 'home',
+    cast: ['mia', 'tom'],
+    languages: ['ru'],
+    title: 'Один день',
+    subtitle: 'Короткая история о доме, школе и вечере.',
+    keyWords: ['дом', 'стол', 'хлеб', 'молоко', 'вода', 'кот', 'школа', 'книга', 'река', 'яблоко'],
+    blocks: [
+      { kind: 'heading', text: 'Утро' },
+      { kind: 'paragraph', text: 'Утро. Mia на кухне. На столе хлеб, молоко и яблоко. Вода в чашке. Кот сидит у окна.' },
+      { kind: 'quote', speaker: 'mia', text: 'Ты хочешь есть?', speech: 'ask' },
+      { kind: 'quote', speaker: 'tom', text: 'Да, я хочу хлеб и молоко.', speech: 'answer' },
+      { kind: 'paragraph', text: 'Tom ест хлеб. Он смотрит в окно. Небо голубое, солнце тёплое.' },
+      { kind: 'heading', text: 'В школу' },
+      { kind: 'paragraph', text: 'Потом Mia и Tom идут в школу. У Tom есть книга. У Mia есть ручка. По дороге они видят реку.' },
+      { kind: 'quote', speaker: 'tom', text: 'Смотри, река!', speech: 'shout' },
+      { kind: 'quote', speaker: 'mia', text: 'Да! Там утка.', speech: 'laugh' },
+      { kind: 'heading', text: 'Вечер' },
+      { kind: 'paragraph', text: 'Вечером они дома. Мама готовит ужин. Папа читает газету. Сестра играет с котом.' },
+      { kind: 'quote', speaker: 'mia', text: 'Добрый вечер!', speech: 'say' },
+      { kind: 'quote', speaker: 'tom', text: 'Я устал. Хочу спать.', speech: 'sigh' },
+      { kind: 'paragraph', text: 'Дом тихий. Все спят.' }
+    ],
+    questions: [
+      { prompt: 'Где утром Mia?', options: ['На кухне', 'В школе', 'На море'] },
+      { prompt: 'Что хочет есть Tom?', options: ['Хлеб и молоко', 'Рыбу и рис', 'Яблоко и сыр'] },
+      { prompt: 'Куда идут Mia и Tom?', options: ['В школу', 'На море', 'В город'] },
+      { prompt: 'Что они видят по дороге?', options: ['Реку', 'Море', 'Дом'] }
+    ]
+  },
+  {
+    id: 'reading-fa-a1-one-day',
+    level: 'a1',
+    scene: 'home',
+    cast: ['mia', 'tom'],
+    languages: ['fa'],
+    title: 'یک روز',
+    subtitle: 'داستان کوتاه برای خواندن اول: خانه، شهر و شب.',
+    keyWords: ['خانه', 'مادر', 'نان', 'آب', 'گربه', 'شهر', 'دوست', 'کتاب', 'گل', 'شب', 'ماه', 'سگ'],
+    blocks: [
+      { kind: 'heading', text: 'صبح' },
+      { kind: 'paragraph', text: 'خورشید می‌درخشد. Mia در خانه است. مادر نان می‌آورد. گربه کنار پنجره است.' },
+      { kind: 'quote', speaker: 'mia', text: 'آب کجاست؟', speech: 'ask' },
+      { kind: 'quote', speaker: 'tom', text: 'آب روی میز است.', speech: 'answer' },
+      { kind: 'paragraph', text: 'آنها نان می‌خورند و آب می‌نوشند. نان تازه است.' },
+      { kind: 'heading', text: 'در شهر' },
+      { kind: 'paragraph', text: 'بعد Mia و Tom به شهر می‌روند. یک دوست آنجا کار می‌کند. راه دور نیست.' },
+      { kind: 'quote', speaker: 'tom', text: 'دوست من اینجاست!', speech: 'shout' },
+      { kind: 'quote', speaker: 'mia', text: 'خوب است!', speech: 'laugh' },
+      { kind: 'paragraph', text: 'دوست آنها یک کتاب دارد. Mia کتاب را می‌خواند. Tom گل می‌بیند.' },
+      { kind: 'heading', text: 'شب' },
+      { kind: 'paragraph', text: 'شب می‌شود. ماه و ستاره‌ها در آسمان هستند. آنها به خانه برمی‌گردند. سگ در خانه منتظر است.' },
+      { kind: 'quote', speaker: 'mia', text: 'شب بخیر!', speech: 'say' },
+      { kind: 'quote', speaker: 'tom', text: 'خسته‌ام. می‌خوابم.', speech: 'sigh' },
+      { kind: 'paragraph', text: 'خانه آرام است. همه می‌خوابند.' }
+    ],
+    questions: [
+      { prompt: 'Mia کجاست؟', options: ['در خانه', 'در دریا', 'در مدرسه'] },
+      { prompt: 'مادر چه می‌آورد؟', options: ['نان', 'گربه', 'ماه'] },
+      { prompt: 'Mia و Tom به کجا می‌روند؟', options: ['به شهر', 'به دریا', 'به مدرسه'] },
+      { prompt: 'دوست آنها چه دارد؟', options: ['یک کتاب', 'یک گربه', 'یک سگ'] }
+    ]
+  },
+  {
+    id: 'reading-ar-a1-one-day',
+    level: 'a1',
+    scene: 'home',
+    cast: ['mia', 'tom'],
+    languages: ['ar'],
+    title: 'يوم جديد',
+    subtitle: 'قصة قصيرة عن البيت والمدينة والبحر.',
+    keyWords: ['بيت', 'مدينة', 'بحر', 'شمس', 'قمر', 'ليل', 'ماء', 'سمك', 'كتاب', 'قلم', 'كلب', 'قط'],
+    blocks: [
+      { kind: 'heading', text: 'الصباح' },
+      { kind: 'paragraph', text: 'الشمس تشرق. الأم في البيت. الأب يقرأ كتابًا. القط نائم عند الباب.' },
+      { kind: 'quote', speaker: 'mia', text: 'أين الماء؟', speech: 'ask' },
+      { kind: 'quote', speaker: 'tom', text: 'الماء على الطاولة.', speech: 'answer' },
+      { kind: 'paragraph', text: 'Mia تشرب الماء. Tom يأكل السمك.' },
+      { kind: 'heading', text: 'في المدينة' },
+      { kind: 'paragraph', text: 'Mia تمشي إلى المدينة. Tom يمشي معها. المدينة كبيرة وجميلة. صديقهم يعمل هناك.' },
+      { kind: 'quote', speaker: 'tom', text: 'صديقي هنا!', speech: 'shout' },
+      { kind: 'quote', speaker: 'mia', text: 'جيد!', speech: 'laugh' },
+      { kind: 'paragraph', text: 'الصديق عنده قلم وكتاب. Mia تقرأ الكتاب. ثم يمشيان إلى البحر. البحر جميل.' },
+      { kind: 'heading', text: 'الليل' },
+      { kind: 'paragraph', text: 'الليل يأتي. القمر في السماء. يعودان إلى البيت. الكلب ينتظر عند الباب.' },
+      { kind: 'quote', speaker: 'mia', text: 'إلى الغد!', speech: 'say' },
+      { kind: 'quote', speaker: 'tom', text: 'أنا متعب. أنام.', speech: 'sigh' },
+      { kind: 'paragraph', text: 'البيت هادئ. الكل نائم.' }
+    ],
+    questions: [
+      { prompt: 'أين الماء؟', options: ['على الطاولة', 'في البحر', 'عند الباب'] },
+      { prompt: 'ماذا يقرأ الأب؟', options: ['كتابًا', 'قلمًا', 'سمكًا'] },
+      { prompt: 'إلى أين يمشيان بعد المدينة؟', options: ['إلى البحر', 'إلى البيت', 'إلى المدرسة'] },
+      { prompt: 'من ينتظر عند الباب في الليل؟', options: ['الكلب', 'القط', 'الأب'] }
+    ]
+  },
+  {
+    id: 'reading-ja-a1-one-day',
+    level: 'a1',
+    scene: 'park',
+    cast: ['mia', 'tom'],
+    languages: ['ja'],
+    title: 'いちにち',
+    subtitle: 'あさから よるまで。はじめての よみものです。',
+    keyWords: ['いえ', 'ごはん', 'たまご', 'さかな', 'みず', 'たべる', 'かわ', 'とり', 'いぬ', 'つき', 'ねこ', 'ねる', 'まど'],
+    blocks: [
+      { kind: 'heading', text: 'あさ' },
+      { kind: 'paragraph', text: 'あさです。そらは あおいです。Miaは いえに います。Tomも いえに います。' },
+      { kind: 'quote', speaker: 'mia', text: 'おはよう。', speech: 'say' },
+      { kind: 'quote', speaker: 'tom', text: 'おはよう。ごはんは どこですか。', speech: 'ask' },
+      { kind: 'paragraph', text: 'つくえの うえに たまごと さかなと みずが あります。' },
+      { kind: 'quote', speaker: 'mia', text: 'たまごが ありますよ。', speech: 'say' },
+      { kind: 'quote', speaker: 'tom', text: 'やった！ たべましょう。', speech: 'laugh' },
+      { kind: 'heading', text: 'かわへ' },
+      { kind: 'paragraph', text: 'ごはんの あとで、Miaと Tomは かわへ いきます。かわは しずかです。とりが います。' },
+      { kind: 'quote', speaker: 'tom', text: 'とりが います！', speech: 'shout' },
+      { kind: 'quote', speaker: 'mia', text: 'しずかに。', speech: 'whisper' },
+      { kind: 'paragraph', text: 'いぬも きます。いぬは はしります。' },
+      { kind: 'heading', text: 'よる' },
+      { kind: 'paragraph', text: 'よるです。つきが でます。Miaと Tomは いえへ かえります。' },
+      { kind: 'quote', speaker: 'mia', text: 'おやすみ。', speech: 'say' },
+      { kind: 'quote', speaker: 'tom', text: 'つかれました。ねます。', speech: 'sigh' },
+      { kind: 'paragraph', text: 'ねこは まどの そばで ねます。いえは しずかです。' }
+    ],
+    questions: [
+      { prompt: 'あさ、だれが いえに いますか。', options: ['Miaと Tom', 'せんせい', 'とり'] },
+      { prompt: 'つくえの うえに なにが ありますか。', options: ['たまごと さかなと みず', 'ほんと かばん', 'くるまと いぬ'] },
+      { prompt: 'Miaと Tomは どこへ いきますか。', options: ['かわ', 'うみ', 'やま'] },
+      { prompt: 'よる、なにが でますか。', options: ['つき', 'たいよう', 'あめ'] }
+    ]
+  },
+  {
+    id: 'reading-zh-a1-one-day',
+    level: 'a1',
+    scene: 'home',
+    cast: ['mia', 'tom'],
+    languages: ['zh'],
+    title: '一天',
+    subtitle: '一个简单的故事：早上、学校、晚上。',
+    keyWords: ['今天', '早上', '妈妈', '面包', '牛奶', '苹果', '学校', '老师', '朋友', '火车', '晚上', '月亮', '米饭', '明天', '再见'],
+    blocks: [
+      { kind: 'heading', text: '早上' },
+      { kind: 'paragraph', text: '早上，太阳出来了。天气很好。Mia在家里。妈妈在做早饭。' },
+      { kind: 'quote', speaker: 'mia', text: '妈妈，早饭有什么？', speech: 'ask' },
+      { kind: 'quote', speaker: 'tom', text: '有面包、牛奶和苹果。', speech: 'answer' },
+      { kind: 'paragraph', text: 'Mia和Tom吃面包，喝牛奶。苹果很甜。' },
+      { kind: 'heading', text: '在学校' },
+      { kind: 'paragraph', text: '今天Mia和Tom去学校。学校很大。老师在那里。' },
+      { kind: 'quote', speaker: 'tom', text: '老师，你好！', speech: 'say' },
+      { kind: 'quote', speaker: 'mia', text: '你好！', speech: 'laugh' },
+      { kind: 'paragraph', text: '老师的朋友坐火车来。他喜欢苹果。' },
+      { kind: 'heading', text: '晚上' },
+      { kind: 'paragraph', text: '晚上，月亮出来了。Mia和Tom回家。爸爸在家里。' },
+      { kind: 'quote', speaker: 'mia', text: '晚上好！', speech: 'say' },
+      { kind: 'quote', speaker: 'tom', text: '我累了，想睡觉。', speech: 'sigh' },
+      { kind: 'paragraph', text: '一家人吃米饭。明天再见。' }
+    ],
+    questions: [
+      { prompt: '早上谁在家里？', options: ['Mia', '老师', '朋友'] },
+      { prompt: '早饭吃什么？', options: ['面包、牛奶和苹果', '米饭和鱼', '火车'] },
+      { prompt: '老师的朋友怎么来？', options: ['坐火车', '坐飞机', '坐汽车'] },
+      { prompt: '晚上谁出来了？', options: ['月亮', '太阳', '下雨'] }
+    ]
+  },
+  {
+    id: 'reading-el-a1-one-day',
+    level: 'a1',
+    scene: 'home',
+    cast: ['mia', 'tom'],
+    languages: ['el'],
+    title: 'Μια μέρα',
+    subtitle: 'Μια μικρή ιστορία για το σπίτι, το σχολείο και τη θάλασσα.',
+    keyWords: ['σπίτι', 'μέρα', 'ήλιος', 'μητέρα', 'ψωμί', 'νερό', 'γάτα', 'σχολείο', 'φίλος', 'βιβλίο', 'νύχτα', 'φεγγάρι', 'σκύλος', 'πατέρας'],
+    blocks: [
+      { kind: 'heading', text: 'Το πρωί' },
+      { kind: 'paragraph', text: 'Είναι πρωί. Ο ήλιος λάμπει. Η Mia είναι στο σπίτι. Ο Tom είναι στο σπίτι. Η μητέρα φέρνει ψωμί. Η γάτα κοιμάται.' },
+      { kind: 'quote', speaker: 'mia', text: 'Πού είναι το νερό;', speech: 'ask' },
+      { kind: 'quote', speaker: 'tom', text: 'Το νερό είναι στο τραπέζι.', speech: 'answer' },
+      { kind: 'paragraph', text: 'Τρώνε ψωμί και πίνουν νερό.' },
+      { kind: 'heading', text: 'Στο σχολείο' },
+      { kind: 'paragraph', text: 'Μετά η Mia και ο Tom πάνε στο σχολείο. Το σχολείο είναι μεγάλο. Ο φίλος τους είναι εκεί.' },
+      { kind: 'quote', speaker: 'tom', text: 'Γεια σου, φίλε!', speech: 'say' },
+      { kind: 'quote', speaker: 'mia', text: 'Γεια σας!', speech: 'laugh' },
+      { kind: 'paragraph', text: 'Ο φίλος έχει ένα βιβλίο. Η Mia διαβάζει. Το βιβλίο έχει πολλά χρώματα.' },
+      { kind: 'heading', text: 'Το βράδυ' },
+      { kind: 'paragraph', text: 'Το βράδυ βγαίνει το φεγγάρι. Η Mia και ο Tom γυρίζουν στο σπίτι. Ο πατέρας είναι εκεί. Ο σκύλος περιμένει.' },
+      { kind: 'quote', speaker: 'mia', text: 'Καλησπέρα!', speech: 'say' },
+      { kind: 'quote', speaker: 'tom', text: 'Είμαι κουρασμένος. Θέλω να κοιμηθώ.', speech: 'sigh' },
+      { kind: 'paragraph', text: 'Το σπίτι είναι ήσυχο. Όλοι κοιμούνται.' }
+    ],
+    questions: [
+      { prompt: 'Πού είναι η Mia και ο Tom το πρωί;', options: ['Στο σπίτι', 'Στο σχολείο', 'Στη θάλασσα'] },
+      { prompt: 'Τι τρώνε;', options: ['Ψωμί', 'Ψάρι', 'Πατάτες'] },
+      { prompt: 'Πού πάνε μετά;', options: ['Στο σχολείο', 'Στη θάλασσα', 'Στο βουνό'] },
+      { prompt: 'Τι βγαίνει το βράδυ;', options: ['Το φεγγάρι', 'Ο ήλιος', 'Το τρένο'] }
+    ]
   }
 ];
 

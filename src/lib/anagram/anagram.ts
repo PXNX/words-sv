@@ -1,14 +1,14 @@
 import { isLetterWord, normalizePlayableWord } from '../wordle/wordleWords';
 import type { KeyboardLayout } from '../wordle/keyboardLayouts';
 
-/** Words that can be played: four to eight letters, every letter typeable on the layout. */
-export function anagramCandidates(words: string[], layout: KeyboardLayout): string[] {
+/** Words that can be played: between `minimum` and eight letters, every letter typeable on the layout. */
+export function anagramCandidates(words: string[], layout: KeyboardLayout, minimum = 4): string[] {
   const letters = new Set([...layout.rows.flatMap((row) => Array.from(row)), ...layout.extras]);
   return [
     ...new Set(
       words
         .map(normalizePlayableWord)
-        .filter((word) => isLetterWord(word, 4, 8) && Array.from(word).every((letter) => letters.has(letter)))
+        .filter((word) => isLetterWord(word, minimum, 8) && Array.from(word).every((letter) => letters.has(letter)))
     )
   ];
 }

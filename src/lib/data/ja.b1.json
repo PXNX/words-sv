@@ -1,0 +1,50 @@
+{
+  "いみ": {
+    "definition": "ことばの、もつ、こころ。",
+    "type": "noun"
+  },
+  "えらぶ": {
+    "definition": "いくつかから、ひとつを、とる。",
+    "type": "verb"
+  },
+  "きもち": {
+    "definition": "こころの、かんじ。",
+    "type": "noun"
+  },
+  "けいけん": {
+    "definition": "やって、しった、こと。",
+    "type": "noun"
+  },
+  "けってい": {
+    "definition": "かんがえて、えらぶ、こと。",
+    "type": "noun"
+  },
+  "こたえ": {
+    "definition": "しつもんに、かえす、ことば。",
+    "type": "noun"
+  },
+  "しつもん": {
+    "definition": "わからないことを、きくこと。",
+    "type": "noun"
+  },
+  "ぶんか": {
+    "definition": "くにの、くらしと、かんがえ。",
+    "type": "noun"
+  },
+  "ほんとう": {
+    "definition": "うそじゃ、ない、こと。",
+    "type": "noun"
+  },
+  "もくてき": {
+    "definition": "めざす、ところ。",
+    "type": "noun"
+  },
+  "りゆう": {
+    "definition": "なぜ、そうなるのか。",
+    "type": "noun"
+  },
+  "れい": {
+    "definition": "わかりやすく、する、もの。",
+    "type": "noun"
+  }
+}

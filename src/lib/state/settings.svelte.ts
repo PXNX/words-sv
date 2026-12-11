@@ -41,7 +41,7 @@ const ACTIVITY_BY_EVENT: Partial<Record<StreakEvent, ActivityKind>> = {
 
 export type Theme = 'light' | 'dark';
 export type InterfaceLocale = Locale;
-export type WordleLength = 3 | 4 | 5 | 6 | 7;
+export type WordleLength = 2 | 3 | 4 | 5 | 6 | 7;
 // Story voices: one engine from voice/engines.ts, which describes each of them.
 export type VoiceQuality = VoiceEngineId;
 export const voiceQualities: readonly VoiceQuality[] = voiceEngineIds;
@@ -57,7 +57,10 @@ export const interfaceLocales = [
   { code: 'ar', label: 'العربية' },
   { code: 'uk', label: 'Українська' },
   { code: 'hi', label: 'हिन्दी' },
-  { code: 'ml', label: 'മലയാളം' }
+  { code: 'ml', label: 'മലയാളം' },
+  { code: 'el', label: 'Ελληνικά' },
+  { code: 'ja', label: '日本語' },
+  { code: 'zh', label: '中文' }
 ] as const satisfies ReadonlyArray<{ code: InterfaceLocale; label: string }>;
 
 const THEME_KEY = 'wordcircle-theme';
@@ -136,7 +139,7 @@ function readNaturalModel(): NaturalModel {
 function readWordleLength(): WordleLength {
   if (typeof localStorage === 'undefined') return 5;
   const value = Number(localStorage.getItem(WORDLE_LENGTH_KEY));
-  return Number.isInteger(value) && value >= 3 && value <= 7 ? value as WordleLength : 5;
+  return Number.isInteger(value) && value >= 2 && value <= 7 ? value as WordleLength : 5;
 }
 
 function readStored<T extends string>(key: string, values: readonly T[], fallback: T): T {

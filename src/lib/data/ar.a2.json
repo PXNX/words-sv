@@ -1,0 +1,96 @@
+{
+  "أبيض": {
+    "definition": "لون الثلج.",
+    "type": "adjective"
+  },
+  "أسبوع": {
+    "definition": "سبعة أيام.",
+    "type": "noun",
+    "genus": "masculine"
+  },
+  "أسود": {
+    "definition": "لون الليل.",
+    "type": "adjective"
+  },
+  "اليوم": {
+    "definition": "هذا النهار.",
+    "type": "noun",
+    "genus": "masculine"
+  },
+  "امرأة": {
+    "definition": "أنثى بالغة.",
+    "type": "noun",
+    "genus": "feminine"
+  },
+  "أمس": {
+    "definition": "اليوم السابق.",
+    "type": "noun",
+    "genus": "masculine"
+  },
+  "رجل": {
+    "definition": "ذكر بالغ.",
+    "type": "noun",
+    "genus": "masculine"
+  },
+  "ساعة": {
+    "definition": "أداة لمعرفة الوقت.",
+    "type": "noun",
+    "genus": "feminine"
+  },
+  "شاي": {
+    "definition": "شراب ساخن.",
+    "type": "noun",
+    "genus": "masculine"
+  },
+  "صغير": {
+    "definition": "حجمه قليل.",
+    "type": "adjective"
+  },
+  "طعام": {
+    "definition": "ما نأكله.",
+    "type": "noun",
+    "genus": "masculine"
+  },
+  "طفل": {
+    "definition": "إنسان صغير.",
+    "type": "noun",
+    "genus": "masculine"
+  },
+  "غدا": {
+    "definition": "اليوم التالي.",
+    "type": "noun",
+    "genus": "masculine"
+  },
+  "فاكهة": {
+    "definition": "ثمر النبات.",
+    "type": "noun",
+    "genus": "feminine"
+  },
+  "كبير": {
+    "definition": "حجمه كثير.",
+    "type": "adjective"
+  },
+  "لحم": {
+    "definition": "أكل من حيوان.",
+    "type": "noun",
+    "genus": "masculine"
+  },
+  "نافذة": {
+    "definition": "فتحة للضوء في الجدار.",
+    "type": "noun",
+    "genus": "feminine"
+  },
+  "وقت": {
+    "definition": "لحظة أو مدة.",
+    "type": "noun",
+    "genus": "masculine"
+  },
+  "يأكل": {
+    "definition": "يضع الطعام في فمه.",
+    "type": "verb"
+  },
+  "يذهب": {
+    "definition": "يمشي إلى مكان.",
+    "type": "verb"
+  }
+}
