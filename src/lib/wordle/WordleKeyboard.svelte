@@ -61,16 +61,34 @@
 <style>
   /* Scoped instead of utilities: Tailwind's dark: variants sort after plain utilities, so the
      neutral dark background used to hide the green/orange key marks in dark mode. */
-  .wordle-key { min-width:clamp(1.65rem,9.2cqw,3.05rem);height:clamp(2.4rem,11.8cqw,3.6rem);border:1.5px solid rgba(23,42,69,.5);border-radius:9px 6px 9px 7px;background:#fffdf7;box-shadow:0 2px 0 rgba(23,42,69,.32);color:var(--color-base-content);font-size:clamp(.7rem,3.2cqw,.95rem);font-weight:900;touch-action:manipulation;transition:translate .12s cubic-bezier(.34,1.4,.64,1),box-shadow .12s ease,background .1s ease; }
+  .wordle-key { position:relative;min-width:clamp(1.65rem,9.2cqw,3.05rem);height:clamp(2.4rem,11.8cqw,3.6rem);border:1.5px solid rgba(23,42,69,.5);border-radius:9px 6px 9px 7px;background:linear-gradient(180deg,#fffefb,#f3ecdd);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -2px 0 rgba(23,42,69,.1),0 3px 0 rgba(23,42,69,.32);color:var(--color-base-content);font-size:clamp(.7rem,3.2cqw,.95rem);font-weight:900;touch-action:manipulation;transition:translate .12s cubic-bezier(.34,1.4,.64,1),scale .12s cubic-bezier(.34,1.4,.64,1),box-shadow .12s ease,background .12s ease,color .12s ease; }
   .wordle-key.wide { min-width:clamp(1.95rem,10.2cqw,3.35rem); }
   .wordle-key.remove { min-width:clamp(2.25rem,11.8cqw,3.75rem); }
-  :global(html.dark) .wordle-key { box-shadow:0 2px 0 #0b1626; }
-  :global(html.dark) .wordle-key:not([data-mark]) { border-color:rgba(255,253,247,.38);background:#172a45; }
-  .wordle-key[data-mark='correct'] { border-color:var(--color-success);background:var(--color-success);color:#fffdf7; }
-  .wordle-key[data-mark='present'] { border-color:#d39723;background:var(--color-primary);color:var(--color-primary-content); }
-  .wordle-key[data-mark='absent'] { border-color:#69727a;background:#69727a;color:#fffdf7; }
-  .wordle-key:active, :global(html.dark) .wordle-key:active { translate:0 2px;box-shadow:none;background:var(--color-primary); }
+  /* A key lifts like a typebar on hover and sinks into the bed when pressed. */
+  @media (hover: hover) {
+    .wordle-key:not(:disabled):hover { translate:0 -1px;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -2px 0 rgba(23,42,69,.1),0 4px 0 rgba(23,42,69,.34); }
+  }
+  .wordle-key:focus-visible { outline:3px dashed #e6a527;outline-offset:2px; }
+  .wordle-key:active { translate:0 2px;scale:.97 1;box-shadow:inset 0 2px 3px rgba(23,42,69,.22),0 1px 0 rgba(23,42,69,.3); }
+
+  /* Only the unmarked keys get the dark keycap, so a green/orange mark keeps its own colour. */
+  :global(html.dark) .wordle-key:not([data-mark]) { border-color:rgba(255,253,247,.38);background:linear-gradient(180deg,#28486a,#1a2f4c);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -2px 0 rgba(0,0,0,.3),0 3px 0 #0b1626; }
+  :global(html.dark) .wordle-key:active { box-shadow:inset 0 2px 3px rgba(0,0,0,.4),0 1px 0 #0b1626; }
+
+  .wordle-key[data-mark='correct'] { border-color:color-mix(in oklch,var(--color-success) 72%,#172a45);background:linear-gradient(180deg,color-mix(in oklch,var(--color-success) 78%,#fffdf7),var(--color-success));color:#fffdf7;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -2px 0 rgba(0,0,0,.18),0 3px 0 color-mix(in oklch,var(--color-success) 58%,#172a45); }
+  .wordle-key[data-mark='present'] { border-color:#d39723;background:linear-gradient(180deg,color-mix(in oklch,var(--color-primary) 70%,#fffdf7),var(--color-primary));color:var(--color-primary-content);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -2px 0 rgba(0,0,0,.14),0 3px 0 #b7801a; }
+  .wordle-key[data-mark='absent'] { border-color:#5b636b;background:linear-gradient(180deg,#7a838b,#69727a);color:#fffdf7;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 -2px 0 rgba(0,0,0,.18),0 3px 0 #4c545b; }
+  /* Marks pop in the moment a checked row colours the key. */
+  .wordle-key[data-mark] { animation:key-mark .34s cubic-bezier(.34,1.4,.64,1); }
+  @keyframes key-mark { from { scale:.86; } }
+
   .wordle-key:disabled { opacity:.45; }
-  .wordle-key.expected, :global(html.dark) .wordle-key.expected { border-color:#e6a527;box-shadow:inset 0 0 0 1px #e6a527; }
+  .wordle-key.expected, :global(html.dark) .wordle-key.expected { border-color:#e6a527;box-shadow:inset 0 0 0 1px #e6a527,0 3px 0 rgba(23,42,69,.3);animation:key-glow 1.6s ease-in-out infinite; }
+  @keyframes key-glow { 50% { box-shadow:inset 0 0 0 1px #e6a527,0 0 0 4px rgba(230,165,39,.3),0 3px 0 rgba(23,42,69,.3); } }
   .wordle-key.dimmed { opacity:.42; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .wordle-key { transition:none; }
+    .wordle-key[data-mark], .wordle-key.expected { animation:none; }
+  }
 </style>

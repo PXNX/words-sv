@@ -108,7 +108,19 @@
 </script>
 
 <div class="draw-pad">
-  <canvas bind:this={canvas} width={SIZE} height={SIZE} aria-label={m.scribble_canvas_label({}, locale)} onpointerdown={down} onpointermove={move} onpointerup={up} onpointercancel={up}></canvas>
+  <!-- The canvas is framed like a stretched one: paper mat, tape at the corners and a grain that
+       sits above the picture but lets every pointer event through. -->
+  <div class="draw-frame">
+    <div class="draw-canvas">
+      <canvas bind:this={canvas} width={SIZE} height={SIZE} aria-label={m.scribble_canvas_label({}, locale)} onpointerdown={down} onpointermove={move} onpointerup={up} onpointercancel={up}></canvas>
+      <span class="draw-grain" aria-hidden="true"></span>
+      {#key lines.length}<span class="draw-ink" aria-hidden="true"></span>{/key}
+    </div>
+    <span class="draw-tape tape-a" aria-hidden="true"></span>
+    <span class="draw-tape tape-b" aria-hidden="true"></span>
+    <span class="draw-tape tape-c" aria-hidden="true"></span>
+    <span class="draw-tape tape-d" aria-hidden="true"></span>
+  </div>
   <div class="draw-tools">
     <div class="draw-colors" role="radiogroup" aria-label={m.scribble_color({}, locale)}>
       {#each COLORS as swatch (swatch)}
@@ -126,16 +138,112 @@
 </div>
 
 <style>
-  .draw-pad { display:grid;gap:.6rem; }
-  canvas { width:100%;max-width:28rem;aspect-ratio:1;justify-self:center;border:2px solid #172a45;border-radius:1rem;background:#fff;box-shadow:4px 4px 0 #172a45;touch-action:none;cursor:crosshair; }
-  :global(html.dark) canvas { border-color:#fffdf7;box-shadow:4px 4px 0 #0a1626; }
-  .draw-tools { display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.6rem; }
-  .draw-colors, .draw-sizes { display:flex;gap:.3rem; }
-  .draw-swatch { width:1.9rem;height:1.9rem;border:2px solid #172a45;border-radius:50%;background:var(--swatch);cursor:pointer; }
-  .draw-swatch[aria-checked='true'] { outline:3px solid #e6a527;outline-offset:2px; }
-  .draw-size, .draw-action { display:grid;place-items:center;width:2.2rem;height:2.2rem;border:2px solid currentColor;border-radius:.7rem;background:none;color:inherit;cursor:pointer; }
-  .draw-size[aria-checked='true'] { background:#e6a527;color:#172a45;border-color:#172a45; }
-  .draw-size i { display:block;width:var(--pen);height:var(--pen);border-radius:50%;background:currentColor; }
-  .draw-action:disabled { opacity:.35;cursor:default; }
-  .draw-action :global(svg) { width:1.2rem;height:1.2rem; }
+  .draw-pad { display:grid;gap:.7rem; }
+
+  /* ---- the stretched canvas ----------------------------------------------------------------
+     The mat and tape are the frame; the canvas itself keeps its full square and its own events. */
+  .draw-frame {
+    position: relative;
+    width: 100%;
+    max-width: 30rem;
+    justify-self: center;
+    padding: .75rem;
+    border: 2px solid #172a45;
+    border-radius: 1rem;
+    background:
+      radial-gradient(circle at 18% 12%, rgba(255, 255, 255, .7), transparent 42%),
+      linear-gradient(160deg, #f6efdf, #fffdf7 55%, #f0e6d3);
+    box-shadow: 4px 4px 0 #172a45, inset 0 0 0 3px rgba(255, 253, 247, .55);
+  }
+  :global(html.dark) .draw-frame {
+    border-color: #fffdf7;
+    background: linear-gradient(160deg, #24466d, #213a5d 55%, #172a45);
+    box-shadow: 4px 4px 0 #0a1626, inset 0 0 0 3px rgba(255, 253, 247, .1);
+  }
+  .draw-canvas { position: relative; overflow: hidden; border: 2px solid #172a45; border-radius: .35rem; background: #fff; box-shadow: inset 0 2px 8px rgba(23, 42, 69, .16); }
+  :global(html.dark) .draw-canvas { border-color: rgba(255, 253, 247, .65); }
+  canvas { display: block; width: 100%; aspect-ratio: 1; background: #fff; touch-action: none; cursor: crosshair; }
+
+  /* Paper grain over the picture; it never takes a pointer, so drawing is unchanged. */
+  .draw-grain {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(23, 42, 69, .05) 0 1px, transparent 1.4px),
+      radial-gradient(circle at 70% 60%, rgba(23, 42, 69, .04) 0 1px, transparent 1.5px);
+    background-size: 7px 9px, 11px 13px;
+    mix-blend-mode: multiply;
+    opacity: .6;
+  }
+
+  /* One short ink bloom per stroke (or undo), keyed on the line count so it replays each time. */
+  .draw-ink {
+    position: absolute;
+    right: .7rem;
+    bottom: .7rem;
+    width: .55rem;
+    height: .55rem;
+    border-radius: 50%;
+    background: var(--skill-play, #2a8f9e);
+    pointer-events: none;
+    animation: draw-ink .7s ease-out both;
+  }
+  @keyframes draw-ink {
+    0% { opacity: .8; scale: .4; }
+    100% { opacity: 0; scale: 2.1; }
+  }
+
+  /* Masking tape at the corners of the mat. */
+  .draw-tape { position: absolute; width: 2.6rem; height: .85rem; background: rgba(230, 165, 39, .5); box-shadow: inset 0 0 0 1px rgba(164, 94, 56, .25); }
+  .tape-a { top: -.45rem; left: -.7rem; transform: rotate(-38deg); }
+  .tape-b { top: -.45rem; right: -.7rem; transform: rotate(38deg); }
+  .tape-c { bottom: -.45rem; left: -.7rem; transform: rotate(38deg); }
+  .tape-d { bottom: -.45rem; right: -.7rem; transform: rotate(-38deg); }
+  :global(html.dark) .draw-tape { background: rgba(230, 165, 39, .32); }
+
+  /* ---- the tool tray ----------------------------------------------------------------------- */
+  .draw-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: .6rem;
+    padding: .45rem .6rem;
+    border: 1.5px dashed rgba(23, 42, 69, .28);
+    border-radius: .9rem;
+    background: color-mix(in srgb, #fffdf7 62%, transparent);
+  }
+  :global(html.dark) .draw-tools { border-color: rgba(255, 253, 247, .24); background: rgba(255, 253, 247, .05); }
+  .draw-colors, .draw-sizes { display: flex; gap: .35rem; }
+  .draw-swatch {
+    position: relative;
+    width: 1.9rem;
+    height: 1.9rem;
+    border: 2px solid #172a45;
+    border-radius: 52% 48% 46% 54% / 48% 54% 46% 52%;
+    background: var(--swatch);
+    cursor: pointer;
+    transition: scale .15s var(--ease-spring, ease), outline-color .15s ease;
+  }
+  .draw-swatch::after { content: ''; position: absolute; top: .25rem; left: .3rem; width: .4rem; height: .3rem; border-radius: 50%; background: rgba(255, 255, 255, .55); transform: rotate(-25deg); }
+  .draw-swatch[aria-checked='true'] { outline: 3px solid #e6a527; outline-offset: 2px; scale: 1.08; }
+  .draw-swatch:focus-visible, .draw-size:focus-visible, .draw-action:focus-visible { outline: 3px dashed #e6a527; outline-offset: 3px; }
+  .draw-size, .draw-action {
+    display: grid;
+    place-items: center;
+    width: 2.2rem;
+    height: 2.2rem;
+    border: 2px solid currentColor;
+    border-radius: .7rem;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+    transition: background .15s ease, scale .15s var(--ease-spring, ease);
+  }
+  .draw-size:active, .draw-action:active:not(:disabled) { scale: .92; }
+  .draw-size[aria-checked='true'] { background: #e6a527; color: #172a45; border-color: #172a45; }
+  .draw-size i { display: block; width: var(--pen); height: var(--pen); border-radius: 50%; background: currentColor; }
+  .draw-action:disabled { opacity: .35; cursor: default; }
+  .draw-action :global(svg) { width: 1.2rem; height: 1.2rem; }
 </style>

@@ -29,10 +29,54 @@
   });
 </script>
 
-<div class="live" role="img" aria-label={label}><canvas bind:this={canvas} width={SIZE} height={SIZE} aria-hidden="true"></canvas></div>
+<div class="live" role="img" aria-label={label}>
+  <div class="live-frame">
+    <div class="live-canvas"><canvas bind:this={canvas} width={SIZE} height={SIZE} aria-hidden="true"></canvas><span class="live-grain" aria-hidden="true"></span></div>
+    <span class="live-tape tape-a" aria-hidden="true"></span>
+    <span class="live-tape tape-b" aria-hidden="true"></span>
+    <span class="live-tape tape-c" aria-hidden="true"></span>
+    <span class="live-tape tape-d" aria-hidden="true"></span>
+  </div>
+</div>
 
 <style>
-  .live { display:grid;justify-items:center; }
-  canvas { width:100%;max-width:28rem;aspect-ratio:1;border:2px solid #172a45;border-radius:1rem;background:#fff;box-shadow:4px 4px 0 #172a45; }
-  :global(html.dark) canvas { border-color:#fffdf7;box-shadow:4px 4px 0 #0a1626; }
+  .live { display: grid; justify-items: center; }
+  /* Same stretched-canvas frame as the drawing pad, so the watchers see the picture as a painting. */
+  .live-frame {
+    position: relative;
+    width: 100%;
+    max-width: 30rem;
+    padding: .7rem;
+    border: 2px solid #172a45;
+    border-radius: 1rem;
+    background:
+      radial-gradient(circle at 18% 12%, rgba(255, 255, 255, .7), transparent 42%),
+      linear-gradient(160deg, #f6efdf, #fffdf7 55%, #f0e6d3);
+    box-shadow: 4px 4px 0 #172a45, inset 0 0 0 3px rgba(255, 253, 247, .55);
+  }
+  :global(html.dark) .live-frame {
+    border-color: #fffdf7;
+    background: linear-gradient(160deg, #24466d, #213a5d 55%, #172a45);
+    box-shadow: 4px 4px 0 #0a1626, inset 0 0 0 3px rgba(255, 253, 247, .1);
+  }
+  .live-canvas { position: relative; overflow: hidden; border: 2px solid #172a45; border-radius: .35rem; background: #fff; box-shadow: inset 0 2px 8px rgba(23, 42, 69, .16); }
+  :global(html.dark) .live-canvas { border-color: rgba(255, 253, 247, .65); }
+  canvas { display: block; width: 100%; aspect-ratio: 1; background: #fff; }
+  .live-grain {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(23, 42, 69, .05) 0 1px, transparent 1.4px),
+      radial-gradient(circle at 70% 60%, rgba(23, 42, 69, .04) 0 1px, transparent 1.5px);
+    background-size: 7px 9px, 11px 13px;
+    mix-blend-mode: multiply;
+    opacity: .6;
+  }
+  .live-tape { position: absolute; width: 2.6rem; height: .85rem; background: rgba(230, 165, 39, .5); box-shadow: inset 0 0 0 1px rgba(164, 94, 56, .25); }
+  .tape-a { top: -.45rem; left: -.7rem; transform: rotate(-38deg); }
+  .tape-b { top: -.45rem; right: -.7rem; transform: rotate(38deg); }
+  .tape-c { bottom: -.45rem; left: -.7rem; transform: rotate(38deg); }
+  .tape-d { bottom: -.45rem; right: -.7rem; transform: rotate(-38deg); }
+  :global(html.dark) .live-tape { background: rgba(230, 165, 39, .32); }
 </style>

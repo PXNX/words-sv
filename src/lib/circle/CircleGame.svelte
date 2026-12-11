@@ -14,8 +14,10 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
     type Placement, type Round, type StoredGame
   } from './engine';
   import { isGridKey, nextGridCell } from './gridNav';
+  import CircleScenery from './CircleScenery.svelte';
   import WordleKeyboard from '#lib/wordle/WordleKeyboard.svelte';
   import { keyboardLayoutFor } from '#lib/wordle/keyboardLayouts.js';
+  import { scriptDirection } from '#lib/script/script.js';
   import StoryCharacter from '#lib/story/StoryCharacter.svelte';
   import IconCheck from '~icons/material-symbols/check-circle-rounded';
   import IconClose from '~icons/material-symbols/cancel-rounded';
@@ -193,6 +195,8 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
   const grid = $derived(currentRound.grid);
   const circleLetters = $derived(currentRound.letters);
   const solvedSet = $derived(new Set(solvedWords));
+  // Words, chips and definitions follow the learning language's writing direction.
+  const direction = $derived(scriptDirection(settings.lang));
   const maxWordLength = $derived(currentRound.words.reduce((max, word) => Math.max(max, word.length), 0));
   const activeWord = $derived(selectedPath.map((index) => circleLetters[index]).join(''));
   const currentInput = $derived(showDefinitions ? typedWord : activeWord);
@@ -234,6 +238,36 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
     if (!placement) return cells;
     placementCells(placement).forEach((point, index) => cells.set(cellKey(point.row, point.col), typedWord[index] ?? ''));
     return cells;
+  });
+  // The HUD and the cell states only read data the round already carries.
+  const wordTotal = $derived(currentRound.words.length);
+  const wordSolved = $derived(solvedWords.length);
+  // The first word still missing, so the HUD can pulse the next slot even after out-of-order solves.
+  const nextWord = $derived(currentRound.words.find((word) => !solvedSet.has(word)) ?? null);
+  const cellTotal = $derived(grid.cells.size);
+  const cellFilled = $derived(solvedCells.size);
+  const stageLabel = $derived(showDefinitions ? m.mode_definitions({}, { locale: settings.interfaceLocale }) : m.mode_crossword({}, { locale: settings.interfaceLocale }));
+  // The word slot being typed (definitions) or just answered (either mode) lights up as a whole.
+  const activePlacement = $derived.by(() => {
+    const word = typingWord ?? (feedback === 'correct' || feedback === 'repeat' ? feedbackWord : '');
+    return word ? grid.placements.find((entry) => entry.word === word) ?? null : null;
+  });
+  const activeWordCells = $derived.by(() => new Set(activePlacement ? placementCells(activePlacement).map((point) => cellKey(point.row, point.col)) : []));
+  // A miss tints the slot the typed prefix was heading into, in step with the grid shake.
+  const wrongCells = $derived.by(() => {
+    if (feedback !== 'wrong' || !feedbackWord) return new Set<string>();
+    const placement = grid.placements.find((entry) => entry.word.startsWith(feedbackWord)) ?? null;
+    return new Set(placement ? placementCells(placement).map((point) => cellKey(point.row, point.col)) : []);
+  });
+  // Crossword-style numbers on every word start, in reading order. Purely a visual tick.
+  const cellNumbers = $derived.by(() => {
+    const numbers = new Map<string, number>();
+    const ordered = [...grid.placements].sort((a, b) => a.row - b.row || a.col - b.col || (a.orientation === 'across' ? -1 : 1));
+    for (const entry of ordered) {
+      const key = cellKey(entry.row, entry.col);
+      if (!numbers.has(key)) numbers.set(key, numbers.size + 1);
+    }
+    return numbers;
   });
 
   $effect(() => {
@@ -554,10 +588,9 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
     return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
   }
   function selectionAreaClasses() {
-    if (celebration) return 'relative z-[55] flex items-center justify-center h-[70px] min-h-[70px] p-0 bg-[#fffdf7] dark:bg-[#172a45] max-[579px]:h-[54px] max-[579px]:min-h-[54px]';
-    const base = 'relative z-[1] flex-none pt-[.75rem] pb-[.35rem] text-center bg-[#fffdf7] bg-[image:linear-gradient(90deg,transparent,rgba(23,42,69,.025)_22%,rgba(23,42,69,.025)_78%,transparent)] dark:bg-[#172a45] dark:bg-[image:linear-gradient(90deg,transparent,rgba(255,253,247,.04)_22%,rgba(255,253,247,.04)_78%,transparent)] max-[579px]:pt-[.45rem] max-[579px]:pb-[.1rem]';
-    const heights = 'min-h-[70px] max-[579px]:min-h-[54px]';
-    return `${base} ${heights}`;
+    // Colours and texture live in the component styles below; this only switches layout states.
+    if (celebration) return 'circle-selection is-celebration relative z-[55] flex items-center justify-center min-h-[70px] max-[579px]:min-h-[64px] p-0';
+    return 'circle-selection relative z-[1] flex-none pt-[.55rem] pb-[.35rem] text-center min-h-[70px] max-[579px]:pt-[.4rem] max-[579px]:pb-[.1rem] max-[579px]:min-h-[54px]';
   }
   function inRange(row: number, col: number) {
     return grid.cells.get(cellKey(row, col));
@@ -572,12 +605,35 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
 
 <svelte:window onpointerup={endSwipe} onpointercancel={endSwipe} onkeydown={handleKeydown} />
 
+<section class="circle-stage" aria-label={stageLabel}>
+  <CircleScenery variant={showDefinitions ? 'definitions' : 'crossword'} />
+  <h1 class="sr-only">{stageLabel}</h1>
+
 <div
-  class="relative min-h-[120px] min-[580px]:min-h-[150px] flex-1 grid place-items-stretch mt-0 p-[clamp(.35rem,1.6vw,.7rem)] bg-[#ede4d5] bg-[image:linear-gradient(rgba(23,42,69,.018)_1px,transparent_1px),linear-gradient(90deg,rgba(23,42,69,.018)_1px,transparent_1px)] bg-[length:24px_24px] border-t-0 border-b-2 border-b-[rgba(23,42,69,.45)] [transition:transform_.16s_cubic-bezier(.23,1,.32,1)] dark:bg-[#213a5d] dark:border-b-primary motion-reduce:animate-none {shakeGrid ? 'animate-[shake_.28s_cubic-bezier(.23,1,.32,1)]' : ''}"
+  class="circle-board-area relative min-h-[120px] min-[580px]:min-h-[150px] flex-1 mt-0 [transition:transform_.16s_cubic-bezier(.23,1,.32,1)] motion-reduce:animate-none {shakeGrid ? 'animate-[shake_.28s_cubic-bezier(.23,1,.32,1)]' : ''}"
   role="group"
   aria-label={labels.grid}
 >
-  <div class="relative z-[1] min-w-0 min-h-0 overflow-auto grid place-items-center p-[clamp(.65rem,3vw,1.25rem)] rounded-[22px_14px_20px_15px/15px_20px_14px_22px] [overscroll-behavior:contain] [touch-action:pan-x_pan-y] border-2 border-[rgba(23,42,69,.16)] bg-[linear-gradient(90deg,rgba(255,253,247,.3),rgba(255,253,247,.08)_18%,rgba(255,253,247,.08)_82%,rgba(255,253,247,.3))] shadow-[inset_0_0_0_6px_rgba(255,253,247,.15)] outline-0 [scrollbar-color:rgba(23,42,69,.4)_transparent]">
+  <!-- The round's own data, at a glance: round number, words found and cells filled. -->
+  <div class="circle-hud">
+    <span class="hud-round" role="img" aria-label={`${stageLabel} ${roundNumber}`}>
+      <span class="hud-round-mark" aria-hidden="true">№</span>
+      <b aria-hidden="true">{roundNumber}</b>
+    </span>
+    <span class="hud-meter hud-words" role="img" aria-label={labels.progress}>
+      <span class="hud-pips" aria-hidden="true">
+        {#each currentRound.words as word (word)}
+          <i class:done={solvedSet.has(word)} class:next={word === nextWord}></i>
+        {/each}
+      </span>
+      <b aria-hidden="true">{wordSolved}<span>/{wordTotal}</span></b>
+    </span>
+    <span class="hud-meter hud-cells" role="img" aria-label={`${labels.grid} ${cellFilled}/${cellTotal}`}>
+      <span class="hud-bar" aria-hidden="true"><i style={`--fill:${cellTotal ? cellFilled / cellTotal : 0}`}></i></span>
+      <b aria-hidden="true">{cellFilled}<span>/{cellTotal}</span></b>
+    </span>
+  </div>
+  <div class="board-frame relative z-[1] flex-1 min-w-0 min-h-0 overflow-auto grid place-items-center p-[clamp(.65rem,3vw,1.25rem)] rounded-[22px_14px_20px_15px/15px_20px_14px_22px] [overscroll-behavior:contain] [touch-action:pan-x_pan-y] border-2 border-[rgba(23,42,69,.16)] bg-[linear-gradient(90deg,rgba(255,253,247,.3),rgba(255,253,247,.08)_18%,rgba(255,253,247,.08)_82%,rgba(255,253,247,.3))] shadow-[inset_0_0_0_6px_rgba(255,253,247,.15)] outline-0 [scrollbar-color:rgba(23,42,69,.4)_transparent]">
     <div data-circle-grid class="relative grid w-max min-w-[calc(var(--cell-size)*3)] [--cell-size:clamp(1.85rem,8.2vw,2.4rem)]" style={`grid-template-columns: repeat(${grid.maxCol - grid.minCol + 1}, var(--cell-size));`}>
       {#each Array(grid.maxRow - grid.minRow + 1) as _, rowIndex}
         {#each Array(grid.maxCol - grid.minCol + 1) as _, colIndex}
@@ -587,15 +643,15 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
           {@const typingLetter = typingCells.get(cellKey(row, col))}
           {@const typing = typingLetter !== undefined && !solved}
           {@const foundAgain = solved && foundAgainCells.has(cellKey(row, col))}
+          {@const number = cellNumbers.get(cellKey(row, col))}
           {#if cell}
           <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
           <div
-            class="aspect-square min-w-0 grid place-items-center rounded-[4px] border border-[#172a45] bg-[#fffdf7] text-[#172a45] text-[clamp(.62rem,2.6vw,.92rem)] font-extrabold leading-none uppercase [transition:background_.18s_ease,color_.18s_ease,transform_.18s_cubic-bezier(.23,1,.32,1)] motion-reduce:animate-none"
+            class="circle-cell aspect-square min-w-0 grid place-items-center rounded-[4px] border border-[#172a45] bg-[#fffdf7] text-[#172a45] text-[clamp(.62rem,2.6vw,.92rem)] font-extrabold leading-none uppercase [transition:background_.18s_ease,color_.18s_ease,transform_.18s_cubic-bezier(.23,1,.32,1)] motion-reduce:animate-none"
             class:border-l-4={isWordStart(row, col, 'across')}
             class:border-r-4={isWordEnd(row, col, 'across')}
             class:border-t-4={isWordStart(row, col, 'down')}
             class:border-b-4={isWordEnd(row, col, 'down')}
-            class:relative={hinted || typing}
             class:z-[1]={hinted || typing}
             class:outline={hinted || typing}
             class:outline-[3px]={hinted || typing}
@@ -609,14 +665,23 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
             class:scale-[.965]={solved}
             class:animate-[solve-cell_.32s_cubic-bezier(.23,1,.32,1)]={solved}
             class:found-again={foundAgain}
+            class:is-active={activeWordCells.has(cellKey(row, col))}
+            class:is-wrong={wrongCells.has(cellKey(row, col))}
             class:cursor-pointer={showDefinitions}
             role={showDefinitions ? 'button' : undefined}
             tabindex={showDefinitions ? 0 : undefined}
             onclick={showDefinitions ? () => revealCellDefinition(row, col) : undefined}
             data-row={row} data-col={col}
             onkeydown={showDefinitions ? (event) => onCellKeydown(event, row, col) : undefined}
-            aria-label={solved ? cell.letter : showDefinitions ? labels.showDefinition : labels.emptyCell}
-          >{solved ? cell.letter : typing ? typingLetter : ''}</div>{:else}<div class="aspect-square"></div>{/if}
+            aria-label={solved ? `${cell.letter}. ${labels.correct}` : showDefinitions ? labels.showDefinition : labels.emptyCell}
+          >
+            {#if number}<span class="cell-number" aria-hidden="true">{number}</span>{/if}
+            {#if solved}
+              <span class="cell-letter is-solved" aria-hidden="true">{cell.letter}</span>
+            {:else if typing}
+              {#key typingLetter}<span class="cell-letter is-typing" aria-hidden="true">{typingLetter}</span>{/key}
+            {/if}
+          </div>{:else}<div class="aspect-square"></div>{/if}
         {/each}
       {/each}
     </div>
@@ -626,12 +691,14 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
 
 <div class={selectionAreaClasses()} aria-live="polite">
   {#if celebration}
-    <div class="relative z-[56] flex items-center justify-center w-full h-full gap-[.6rem] m-0 text-success animate-[completion-in_.24s_cubic-bezier(.23,1,.32,1)_both] motion-reduce:animate-none">
+    <div class="round-end-card">
       <ConfettiBurst active={celebration} />
-      <span class="block w-[2.4rem] h-[3rem] flex-none [&_.story-character]:w-full [&_.story-character]:h-full" aria-hidden="true"><StoryCharacter id="lilith" mood="happy" /></span>
-      <span class="grid gap-[.08rem] justify-items-start text-left">
+      <span class="round-end-figure block w-[2.4rem] h-[3rem] flex-none [&_.story-character]:w-full [&_.story-character]:h-full" aria-hidden="true"><StoryCharacter id="lilith" mood="happy" /></span>
+      <span class="round-end-copy">
         <strong class="text-success font-['DM_Serif_Display'] text-[1.05rem] font-normal tracking-[-.02em] leading-none">{labels.allDone}</strong>
+        <span class="round-end-progress">{labels.progress}</span>
         <small class="block text-base-content dark:text-base-content/74 font-['DM_Sans'] text-[.8125rem] font-extrabold tracking-[.06em] leading-[1.2] uppercase">{labels.time} <b class="text-success font-['DM_Serif_Display'] text-[1rem] tracking-normal">{formatDuration(completedDuration)}</b></small>
+        <span class="round-end-chips" aria-hidden="true">{#each solvedWords as word (word)}<i lang={settings.lang} dir={direction}>{word}</i>{/each}</span>
       </span>
       <button class="btn-play btn-play-go btn-play-sm disabled:cursor-wait disabled:opacity-80" onclick={continueRound} disabled={loadingNextRound} aria-busy={loadingNextRound}>
         {#if loadingNextRound}<IconProgressActivity class="w-[.85rem] h-[.85rem] animate-[startup-spin_1s_linear_infinite] motion-reduce:animate-none" aria-hidden="true" />{/if}
@@ -640,32 +707,37 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
     </div>
   {:else}
     {#if idleHintReady}<button class="btn-play btn-play-sm absolute z-[70] top-[.48rem] left-0 gap-[.3rem] px-[.6rem] text-accent opacity-0 translate-y-1 animate-[hint-fade-in_.28s_cubic-bezier(.23,1,.32,1)_forwards]" onclick={showIdleHint}><IconHelp class="w-[.9rem] h-[.9rem]" aria-hidden="true" /><span>{labels.idleHint}</span></button>{/if}
-    <div
-      class="min-h-[2.1rem] inline-flex items-center justify-center gap-[.48rem] text-[rgba(23,42,69,.35)] font-['DM_Serif_Display'] text-[clamp(1.35rem,5vw,1.75rem)] tracking-[.16em] leading-none"
-      class:text-base-content={previewWord.length > 0 && feedback !== 'wrong' && !(feedback === 'correct' && !explainOpen)}
-      class:text-error={feedback === 'wrong'}
-    >
-      {#if hintDefinition && !previewWord}
-        <span class="max-w-[min(32rem,74vw)] text-accent font-['DM_Sans'] text-[clamp(.63rem,2.5vw,.78rem)] font-bold tracking-[.01em] leading-[1.35] text-center">{hintDefinition}</span>
-      {:else if explainOpen && feedback === 'correct'}
-        <span class="max-w-[min(32rem,74vw)] text-accent font-['DM_Sans'] text-[clamp(.63rem,2.5vw,.78rem)] font-bold tracking-[.01em] leading-[1.35] text-center">{feedbackDefinition}<a class="ms-1 text-primary font-extrabold underline decoration-2 underline-offset-2 whitespace-nowrap" href={feedbackWiktionaryHref} target="_blank" rel="noreferrer">{labels.readMore}</a></span>
-      {:else if previewWord}
-        <span class={feedback === 'correct' ? 'text-[#3f7a50]' : feedback === 'repeat' ? 'opacity-60' : ''}>{previewWord}</span>{#if feedback === 'correct'}<IconCheck class="w-[1.45rem] h-[1.45rem]" aria-label={labels.correct} /><span class="sr-only">{labels.progress}</span>{#if feedbackDefinition}<button type="button" class="btn-play btn-play-soft btn-play-round btn-play-sm w-[1.45rem]! h-[1.45rem]! tracking-normal" onclick={() => (explainOpen = true)} aria-label={`${labels.explain}: ${feedbackSpelling}`}><IconHelp class="w-[.85rem] h-[.85rem]" aria-hidden="true" /></button>{:else}<a class="btn-play btn-play-soft btn-play-round btn-play-sm w-[1.45rem]! h-[1.45rem]! tracking-normal" href={feedbackWiktionaryHref} target="_blank" rel="noreferrer" aria-label={`${labels.explain}: ${feedbackSpelling}`}><IconHelp class="w-[.85rem] h-[.85rem]" aria-hidden="true" /><span class="sr-only">{labels.explain}</span></a>{/if}{:else if feedback === 'wrong'}<IconClose class="w-[1.45rem] h-[1.45rem]" aria-label={labels.wrong} />{:else if feedback === 'repeat'}<small class="rounded-full border border-[rgba(23,42,69,.2)] px-[.5rem] py-[.18rem] text-accent font-['DM_Sans'] text-[.8125rem] font-extrabold tracking-[.07em] uppercase dark:border-[rgba(255,253,247,.25)]">{labels.alreadyFound}</small>{/if}
-      {:else if showDefinitions}
-        {coreReadout}
-      {/if}
+    <div class="clue-card" class:is-correct={feedback === 'correct'} class:is-wrong={feedback === 'wrong'} class:is-repeat={feedback === 'repeat'}>
+      {#key revealedHintWord}
+        <span class="clue-stamp" aria-hidden="true">{showDefinitions ? m.mode_definitions({}, { locale: settings.interfaceLocale }) : m.mode_crossword({}, { locale: settings.interfaceLocale })}</span>
+        <div
+          class="clue-line min-h-[2.1rem] inline-flex items-center justify-center gap-[.48rem] text-[rgba(23,42,69,.35)] font-['DM_Serif_Display'] text-[clamp(1.35rem,5vw,1.75rem)] tracking-[.16em] leading-none"
+          class:text-base-content={previewWord.length > 0 && feedback !== 'wrong' && !(feedback === 'correct' && !explainOpen)}
+          class:text-error={feedback === 'wrong'}
+        >
+          {#if hintDefinition && !previewWord}
+            <span class="max-w-[min(32rem,74vw)] text-accent font-['DM_Sans'] text-[clamp(.63rem,2.5vw,.78rem)] font-bold tracking-[.01em] leading-[1.35] text-center" lang={settings.lang} dir={direction}>{hintDefinition}</span>
+          {:else if explainOpen && feedback === 'correct'}
+            <span class="max-w-[min(32rem,74vw)] text-accent font-['DM_Sans'] text-[clamp(.63rem,2.5vw,.78rem)] font-bold tracking-[.01em] leading-[1.35] text-center" lang={settings.lang} dir={direction}>{feedbackDefinition}<a class="ms-1 text-primary font-extrabold underline decoration-2 underline-offset-2 whitespace-nowrap" href={feedbackWiktionaryHref} target="_blank" rel="noreferrer">{labels.readMore}</a></span>
+          {:else if previewWord}
+            <span class={feedback === 'correct' ? 'text-[#3f7a50]' : feedback === 'repeat' ? 'opacity-60' : ''} lang={settings.lang} dir={direction}>{previewWord}</span>{#if feedback === 'correct'}<IconCheck class="w-[1.45rem] h-[1.45rem]" aria-label={labels.correct} /><span class="sr-only">{labels.progress}</span>{#if feedbackDefinition}<button type="button" class="btn-play btn-play-soft btn-play-round btn-play-sm w-[1.45rem]! h-[1.45rem]! tracking-normal" onclick={() => (explainOpen = true)} aria-label={`${labels.explain}: ${feedbackSpelling}`}><IconHelp class="w-[.85rem] h-[.85rem]" aria-hidden="true" /></button>{:else}<a class="btn-play btn-play-soft btn-play-round btn-play-sm w-[1.45rem]! h-[1.45rem]! tracking-normal" href={feedbackWiktionaryHref} target="_blank" rel="noreferrer" aria-label={`${labels.explain}: ${feedbackSpelling}`}><IconHelp class="w-[.85rem] h-[.85rem]" aria-hidden="true" /><span class="sr-only">{labels.explain}</span></a>{/if}{:else if feedback === 'wrong'}<IconClose class="w-[1.45rem] h-[1.45rem]" aria-label={labels.wrong} />{:else if feedback === 'repeat'}<small class="rounded-full border border-[rgba(23,42,69,.2)] px-[.5rem] py-[.18rem] text-accent font-['DM_Sans'] text-[.8125rem] font-extrabold tracking-[.07em] uppercase dark:border-[rgba(255,253,247,.25)]">{labels.alreadyFound}</small>{/if}
+          {:else if showDefinitions}
+            {coreReadout}
+          {/if}
+        </div>
+      {/key}
+      {#if hintDefinition && previewWord && !(explainOpen && feedback === 'correct')}<p class="mx-auto mt-[.15rem] max-w-[min(32rem,74vw)] truncate text-accent font-['DM_Sans'] text-[clamp(.58rem,2.2vw,.7rem)] font-bold leading-[1.3]" lang={settings.lang} dir={direction}>{hintDefinition}</p>{/if}
+      {#if tutorialPractice}<p class="flex items-center justify-center gap-[.5rem] mt-[.2rem] text-accent font-['DM_Sans'] text-[.8125rem] font-extrabold tracking-[.07em] uppercase"><span>{labels.tutorial}</span><b class="text-base-content text-[.8125rem] tracking-[.11em]">{tutorialHint}</b></p>{/if}
     </div>
-    {#if hintDefinition && previewWord && !(explainOpen && feedback === 'correct')}<p class="mx-auto mt-[.15rem] max-w-[min(32rem,74vw)] truncate text-accent font-['DM_Sans'] text-[clamp(.58rem,2.2vw,.7rem)] font-bold leading-[1.3]">{hintDefinition}</p>{/if}
-    {#if tutorialPractice}<p class="flex items-center justify-center gap-[.5rem] mt-[.2rem] text-accent font-['DM_Sans'] text-[.8125rem] font-extrabold tracking-[.07em] uppercase"><span>{labels.tutorial}</span><b class="text-base-content text-[.8125rem] tracking-[.11em]">{tutorialHint}</b></p>{/if}
   {/if}
 </div>
 
 {#if showDefinitions}
-  <div class="relative flex-none grid place-items-center border-t border-[rgba(23,42,69,.16)] bg-[#fffdf7] dark:bg-[#172a45] pt-[.65rem] pb-[max(.65rem,env(safe-area-inset-bottom))]">
+  <div class="circle-keyboard relative flex-none grid place-items-center border-t border-[rgba(23,42,69,.16)] pt-[.65rem] pb-[max(.65rem,env(safe-area-inset-bottom))]">
     <WordleKeyboard language={settings.lang} disabled={celebration} ariaLabel={labels.hint} onPress={pressLetter} onRemove={removeTypedLetter} />
   </div>
 {:else}
-  <div class="relative flex-[0_0_clamp(214px,34svh,270px)] min-[580px]:flex-[0_0_clamp(214px,34svh,340px)] min-h-0 grid place-items-center border-t border-b border-[rgba(23,42,69,.16)] bg-[#fffdf7] dark:bg-[#172a45]">
+  <div class="circle-wheel relative flex-[0_0_clamp(214px,34svh,270px)] min-[580px]:flex-[0_0_clamp(214px,34svh,340px)] min-h-0 grid place-items-center border-t border-b border-[rgba(23,42,69,.16)]">
     <svg bind:this={circleEl} viewBox="0 0 292 292" class="w-[min(100%,238px)] min-[580px]:w-[min(292px,31svh)] [touch-action:none] overflow-visible select-none" role="application" aria-label={labels.hint} onpointerdown={(event) => startSwipe(event)} onpointermove={extendSwipe}>
       <circle cx={CIRCLE} cy={CIRCLE} r={LETTER_RADIUS} class="[fill:none] stroke-[#172a45] [stroke-width:1.1] opacity-[.28] dark:stroke-[#fffdf7]" /><circle cx={CIRCLE} cy={CIRCLE} r="68" class="[fill:none] stroke-[#172a45] [stroke-width:1] opacity-[.12] dark:stroke-[#fffdf7]" /><circle cx={CIRCLE} cy={CIRCLE} r="47" class="[fill:none] stroke-primary [stroke-width:1.8] opacity-90" /><path d="M124 146a22 22 0 1 0 44 0a22 22 0 1 1-44 0Z" class="fill-[#172a45] opacity-[.83] dark:fill-[#fffdf7]" />
       <text x={CIRCLE} y="142" text-anchor="middle" class={`font-['DM_Serif_Display'] text-[13px] tracking-[.08em] fill-[rgba(23,42,69,.52)] dark:fill-[rgba(255,253,247,.55)] ${activeWord.length > 0 ? 'fill-[#c98220] dark:fill-primary' : 'fill-[#a0621d] font-[\'DM_Sans\'] text-[10.8px] font-extrabold tracking-[.08em]'}`}>{coreReadout}</text><text x={CIRCLE} y="161" text-anchor="middle" class="fill-[rgba(23,42,69,.5)] font-['DM_Sans'] text-[5.8px] font-extrabold tracking-[.18em] dark:fill-[rgba(255,253,247,.55)]">{activeWord ? traceCaption : '·'}</text>
@@ -680,9 +752,315 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
     </svg>
   </div>
 {/if}
+</section>
 
 <style>
+  /* ---- The stage -------------------------------------------------------------------- */
+  .circle-stage {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+  /* The content rows paint above the stage art (the scenery keeps its own absolute layer). */
+  .circle-board-area,
+  .circle-selection,
+  .circle-keyboard,
+  .circle-wheel { position: relative; z-index: 1; }
+
+  .circle-board-area {
+    display: flex;
+    flex-direction: column;
+    gap: .4rem;
+    padding: clamp(.35rem, 1.6vw, .7rem);
+    background-color: color-mix(in oklch, #ede4d5 52%, transparent);
+    background-image:
+      linear-gradient(rgba(23, 42, 69, .022) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(23, 42, 69, .022) 1px, transparent 1px);
+    background-size: 24px 24px;
+    border-bottom: 2px solid rgba(23, 42, 69, .45);
+  }
+  :global(html.dark) .circle-board-area {
+    background-color: color-mix(in oklch, #213a5d 76%, transparent);
+    background-image:
+      linear-gradient(rgba(255, 253, 247, .028) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 253, 247, .028) 1px, transparent 1px);
+    border-bottom-color: color-mix(in oklch, var(--sun) 55%, transparent);
+  }
+
+  /* ---- HUD -------------------------------------------------------------------------- */
+  .circle-hud {
+    display: flex;
+    align-items: center;
+    gap: .45rem;
+    padding: 0 .15rem;
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1;
+  }
+  :global(html.dark) .circle-hud { color: #fffdf7; }
+  .hud-round {
+    display: inline-flex;
+    align-items: baseline;
+    gap: .18rem;
+    padding: .12rem .4rem .1rem;
+    border: 1.5px solid color-mix(in oklch, var(--ink) 35%, transparent);
+    border-radius: 5px 4px 6px 4px / 4px 6px 4px 5px;
+    background: color-mix(in oklch, #fffdf7 72%, transparent);
+    box-shadow: 1px 1px 0 color-mix(in oklch, var(--ink) 18%, transparent);
+  }
+  :global(html.dark) .hud-round { border-color: rgba(255, 253, 247, .3); background: rgba(23, 42, 69, .55); box-shadow: 1px 1px 0 rgba(0, 0, 0, .3); }
+  .hud-round-mark { color: var(--clay); font-family: 'DM Serif Display', serif; font-size: .72rem; }
+  :global(html.dark) .hud-round-mark { color: var(--sun); }
+  .hud-round b { font-size: .7rem; font-weight: 900; letter-spacing: .03em; }
+
+  .hud-meter { display: inline-flex; align-items: center; gap: .34rem; }
+  .hud-pips { display: flex; gap: .18rem; }
+  .hud-pips i {
+    width: .42rem;
+    height: .42rem;
+    border: 1.5px solid color-mix(in oklch, var(--ink) 38%, transparent);
+    border-radius: 50%;
+    background: transparent;
+    transition: background-color .2s ease, border-color .2s ease, scale .2s var(--ease-spring);
+  }
+  .hud-pips i.done { border-color: color-mix(in oklch, var(--skill-play) 70%, var(--ink)); background: var(--skill-play); }
+  .hud-pips i.next { border-color: var(--sun); box-shadow: 0 0 0 2px color-mix(in oklch, var(--sun) 28%, transparent); animation: hud-pip 1.5s ease-in-out infinite; }
+  :global(html.dark) .hud-pips i { border-color: rgba(255, 253, 247, .38); }
+  :global(html.dark) .hud-pips i.done { border-color: var(--skill-play); }
+  @keyframes hud-pip { 50% { scale: 1.25; } }
+
+  .hud-meter b { font-size: .66rem; font-weight: 900; letter-spacing: .03em; }
+  .hud-meter b span { opacity: .5; }
+  .hud-cells { margin-inline-start: auto; }
+  .hud-bar {
+    width: clamp(2.4rem, 10vw, 4.5rem);
+    height: .34rem;
+    overflow: hidden;
+    border: 1px solid color-mix(in oklch, var(--ink) 35%, transparent);
+    border-radius: 999px;
+    background: color-mix(in oklch, #fffdf7 55%, transparent);
+  }
+  :global(html.dark) .hud-bar { border-color: rgba(255, 253, 247, .3); background: rgba(23, 42, 69, .5); }
+  .hud-bar i {
+    display: block;
+    width: calc(var(--fill, 0) * 100%);
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--sun), var(--skill-play));
+    transition: width .3s var(--ease-out);
+  }
+
+  /* ---- Crossword cells --------------------------------------------------------------- */
+  .circle-cell {
+    position: relative;
+    overflow: hidden;
+    background: #fffdf7;
+    color: #172a45;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, .8),
+      inset 0 -2px 0 rgba(23, 42, 69, .12),
+      0 1px 0 rgba(23, 42, 69, .14);
+  }
+  /* A word being typed or just answered gets a dashed inner frame, like a circled clue. */
+  .circle-cell::before {
+    content: '';
+    position: absolute;
+    inset: 2px;
+    z-index: 0;
+    border: 1px dashed color-mix(in oklch, var(--skill-play) 65%, transparent);
+    border-radius: 2px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .18s ease;
+  }
+  .circle-cell.is-active::before { opacity: .75; }
+  .circle-cell.is-active:not(.is-solved) {
+    background: color-mix(in oklch, var(--skill-play) 12%, #fffdf7);
+    box-shadow:
+      inset 0 0 0 2px color-mix(in oklch, var(--skill-play) 30%, transparent),
+      inset 0 1px 0 rgba(255, 255, 255, .8),
+      0 1px 0 rgba(23, 42, 69, .14);
+  }
+  .circle-cell.is-active.is-solved { outline: 2px solid color-mix(in oklch, var(--sun) 75%, transparent); outline-offset: -3px; }
+  .circle-cell.is-wrong {
+    border-color: #b54442;
+    background: #f6dcd8;
+    color: #8e2f2d;
+  }
+  :global(html.dark) .circle-cell:not(.is-solved) {
+    border-color: rgba(255, 253, 247, .55);
+    background: #1f3757;
+    color: #fffdf7;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, .12),
+      inset 0 -2px 0 rgba(0, 0, 0, .25),
+      0 1px 0 rgba(0, 0, 0, .3);
+  }
+  :global(html.dark) .circle-cell.is-active:not(.is-solved) { background: color-mix(in oklch, var(--skill-play) 28%, #1f3757); }
+  :global(html.dark) .circle-cell.is-wrong { border-color: #d98b86; background: color-mix(in oklch, #b54442 35%, #1f3757); color: #ffe4e1; }
+
+  .cell-number {
+    position: absolute;
+    top: 1px;
+    left: 2px;
+    z-index: 2;
+    color: rgba(23, 42, 69, .55);
+    font-family: 'DM Sans', sans-serif;
+    font-size: clamp(.34rem, 1.4vw, .48rem);
+    font-weight: 900;
+    letter-spacing: 0;
+    line-height: 1;
+  }
+  :global(html.dark) .cell-number { color: rgba(255, 253, 247, .58); }
+
+  .cell-letter { position: relative; z-index: 1; display: block; line-height: 1; }
+  .cell-letter.is-typing { animation: cell-pop .2s var(--ease-spring); }
+  @keyframes cell-pop { from { opacity: .2; scale: .55; } 65% { scale: 1.12; } }
+
   /* A word found a second time pops briefly in the grid; the cell's own transitions ease it back. */
   .found-again { background: #f7e2b0; transform: scale(1.06); }
   @media (prefers-reduced-motion: reduce) { .found-again { transform: scale(.965); } }
+
+  /* ---- Clue slip / index card -------------------------------------------------------- */
+  .circle-selection {
+    background:
+      linear-gradient(90deg, transparent, rgba(23, 42, 69, .025) 22%, rgba(23, 42, 69, .025) 78%, transparent),
+      color-mix(in oklch, #fffdf7 88%, transparent);
+  }
+  :global(html.dark) .circle-selection {
+    background:
+      linear-gradient(90deg, transparent, rgba(255, 253, 247, .04) 22%, rgba(255, 253, 247, .04) 78%, transparent),
+      color-mix(in oklch, #172a45 90%, transparent);
+  }
+  .clue-card {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    justify-items: center;
+    gap: .15rem;
+    width: min(100% - 1.1rem, 40rem);
+    margin-inline: auto;
+    padding: .35rem .8rem .3rem;
+    border: 1.5px solid rgba(23, 42, 69, .25);
+    border-radius: 10px 8px 11px 7px / 8px 11px 7px 10px;
+    background: linear-gradient(180deg, rgba(255, 253, 247, .96), rgba(255, 253, 247, .82));
+    box-shadow:
+      2px 2px 0 rgba(23, 42, 69, .12),
+      inset 0 0 0 1px rgba(255, 255, 255, .5);
+    transition: border-color .2s ease, box-shadow .2s ease;
+  }
+  /* The slip behind it: a second card peeking out. */
+  .clue-card::before {
+    content: '';
+    position: absolute;
+    inset: 4px -4px -4px 4px;
+    z-index: -1;
+    border: 1px solid rgba(23, 42, 69, .16);
+    border-radius: inherit;
+    background: rgba(255, 253, 247, .55);
+  }
+  :global(html.dark) .clue-card { border-color: rgba(255, 253, 247, .28); background: linear-gradient(180deg, rgba(33, 58, 93, .96), rgba(33, 58, 93, .82)); box-shadow: 2px 2px 0 rgba(0, 0, 0, .35), inset 0 0 0 1px rgba(255, 255, 255, .08); }
+  :global(html.dark) .clue-card::before { border-color: rgba(255, 253, 247, .18); background: rgba(23, 42, 69, .6); }
+  .clue-card.is-correct { border-color: rgba(52, 130, 77, .6); box-shadow: 2px 2px 0 rgba(52, 130, 77, .22), inset 0 0 0 1px rgba(255, 255, 255, .5); }
+  .clue-card.is-wrong { border-color: rgba(181, 68, 66, .62); animation: clue-wrong .28s cubic-bezier(.23, 1, .32, 1); }
+  .clue-card.is-repeat { opacity: .86; }
+  @keyframes clue-wrong { 25% { translate: -4px 0; } 55% { translate: 3px 0; } 80% { translate: -2px 0; } }
+
+  /* A little rubber stamp on the card's corner: the mode's own name. */
+  .clue-stamp {
+    position: absolute;
+    top: -.5rem;
+    right: .55rem;
+    z-index: 2;
+    padding: .08rem .34rem;
+    border: 1.5px solid color-mix(in oklch, var(--clay) 65%, transparent);
+    border-radius: 3px;
+    background: color-mix(in oklch, #fffdf7 92%, transparent);
+    color: var(--clay);
+    font-family: 'DM Sans', sans-serif;
+    font-size: .46rem;
+    font-weight: 900;
+    letter-spacing: .12em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    rotate: -2.5deg;
+    opacity: .85;
+    animation: stamp-in .22s var(--ease-spring);
+  }
+  :global(html.dark) .clue-stamp { border-color: color-mix(in oklch, var(--sun) 65%, transparent); background: #213a5d; color: var(--sun); }
+  @keyframes stamp-in { from { opacity: 0; scale: 1.5; rotate: -8deg; } }
+  .clue-line { animation: clue-in .22s var(--ease-out); }
+  @keyframes clue-in { from { opacity: 0; translate: 0 3px; } }
+
+  /* ---- Round-end card --------------------------------------------------------------- */
+  .round-end-card {
+    position: relative;
+    z-index: 56;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .6rem;
+    width: 100%;
+    margin: 0;
+    padding: .3rem clamp(.5rem, 2vw, .9rem);
+    color: var(--color-success);
+    animation: completion-in .24s cubic-bezier(.23, 1, .32, 1) both;
+  }
+  .round-end-copy { display: grid; gap: .08rem; justify-items: start; min-width: 0; text-align: start; }
+  .round-end-progress { color: var(--ink); font-family: 'DM Sans', sans-serif; font-size: .66rem; font-weight: 800; letter-spacing: .04em; }
+  :global(html.dark) .round-end-progress { color: rgba(255, 253, 247, .8); }
+  .round-end-chips { display: flex; flex-wrap: wrap; gap: .16rem; max-width: min(22rem, 48vw); margin-top: .1rem; }
+  .round-end-chips i {
+    padding: .04rem .3rem;
+    border: 1px solid rgba(52, 130, 77, .4);
+    border-radius: 999px;
+    background: rgba(52, 130, 77, .1);
+    font-family: 'DM Sans', sans-serif;
+    font-size: .56rem;
+    font-style: normal;
+    font-weight: 900;
+    letter-spacing: .04em;
+  }
+  @media (max-width: 579px) {
+    .round-end-card { gap: .4rem; }
+    .round-end-chips { display: none; }
+  }
+
+  /* ---- Keyboard / wheel trays -------------------------------------------------------- */
+  .circle-keyboard { background: color-mix(in oklch, #fffdf7 92%, transparent); }
+  :global(html.dark) .circle-keyboard { background: color-mix(in oklch, #172a45 92%, transparent); }
+  /* Index-card tabs along the keyboard's top edge. */
+  .circle-keyboard::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 9%;
+    right: 9%;
+    height: .28rem;
+    background: repeating-linear-gradient(90deg, color-mix(in oklch, var(--skill-play) 38%, transparent) 0 .9rem, transparent .9rem 1.5rem);
+    pointer-events: none;
+    opacity: .8;
+  }
+  .circle-wheel {
+    background:
+      radial-gradient(60% 55% at 50% 45%, color-mix(in oklch, var(--skill-play) 8%, transparent), transparent 70%),
+      color-mix(in oklch, #fffdf7 92%, transparent);
+  }
+  :global(html.dark) .circle-wheel {
+    background:
+      radial-gradient(60% 55% at 50% 45%, color-mix(in oklch, var(--skill-play) 16%, transparent), transparent 70%),
+      color-mix(in oklch, #172a45 92%, transparent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cell-letter.is-typing,
+    .clue-card,
+    .clue-stamp,
+    .clue-line,
+    .hud-pips i.next,
+    .round-end-card { animation: none; }
+  }
 </style>

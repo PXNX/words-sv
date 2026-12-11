@@ -16,7 +16,9 @@
 <script lang="ts">
   import * as v from 'valibot';
   import { m } from '#lib/paraglide/messages.js';
+  import { learnLocale } from '#lib/i18n/messages.js';
   import { settings } from '#lib/state/settings.svelte.js';
+  import { scriptDirection } from '#lib/script/script.js';
   import { num } from '#lib/format/num.svelte.js';
   import { haptic } from '#lib/feedback/haptics.js';
   import { playErrorSound, playSuccessSound } from '#lib/feedback/sounds.js';
@@ -88,7 +90,7 @@
 
   const locale = $derived({ locale: settings.interfaceLocale });
   // Announcements about the round are in the language being learnt; controls stay in the app's language.
-  const learn = $derived({ locale: settings.lang });
+  const learn = $derived({ locale: learnLocale(settings.lang) });
   const lang = $derived(language as Language);
   const session = $derived(groupGame.session?.session ?? '');
   const display = (word: string) => spokenWord(lang, word);
@@ -361,7 +363,7 @@
         {#each feed as entry (entry.id)}
           <li class={entry.result}>
             <b>{entry.name || '–'}</b>
-            <span lang={settings.lang}>{#if entry.result === 'right'}{entry.text ? `${entry.text} · ` : ''}{m.scribble_live_bubble_right({}, learn)}{:else if entry.result === 'close'}{entry.text ? `${entry.text} · ` : ''}{m.scribble_live_bubble_close({}, learn)}{:else}{entry.text}{/if}</span>
+            <span lang={settings.lang} dir={scriptDirection(settings.lang)}>{#if entry.result === 'right'}{entry.text ? `${entry.text} · ` : ''}{m.scribble_live_bubble_right({}, learn)}{:else if entry.result === 'close'}{entry.text ? `${entry.text} · ` : ''}{m.scribble_live_bubble_close({}, learn)}{:else}{entry.text}{/if}</span>
           </li>
         {/each}
       </ol>
@@ -473,11 +475,13 @@
           {@render guessFeed()}
         {:else}
           {@render wordSlots(slots, round.letters)}
-          <p class="live-result" class:solved={round.status === 'solved'} aria-live="polite">
-            {#if round.status === 'solved'}<span class="live-mark" aria-hidden="true"><IconCheck /></span>{/if}
-            {round.status === 'solved'
-              ? round.guessedByMe ? m.scribble_live_you_got_it({ word: round.word ?? '', points: num(round.points ?? 0) }, learn) : m.scribble_live_guessed({ name: round.guesser ?? '', word: round.word ?? '' }, learn)
-              : m.scribble_timeout({ word: round.word ?? '' }, learn)}
+          <p class="live-result" class:solved={round.status === 'solved'} class:timeout={round.status === 'timeout'} aria-live="polite">
+            <span class="live-stamp" class:solved={round.status === 'solved'} aria-hidden="true">{#if round.status === 'solved'}<IconCheck />{:else}<IconHourglass />{/if}</span>
+            <span class="live-result-text">
+              {round.status === 'solved'
+                ? round.guessedByMe ? m.scribble_live_you_got_it({ word: round.word ?? '', points: num(round.points ?? 0) }, learn) : m.scribble_live_guessed({ name: round.guesser ?? '', word: round.word ?? '' }, learn)
+                : m.scribble_timeout({ word: round.word ?? '' }, learn)}
+            </span>
           </p>
           {#if feed.length > 0}{@render guessFeed()}{/if}
         {/if}
@@ -505,7 +509,10 @@
 <style>
   .group-scribble { display:grid;gap:.85rem; }
   .live-head { display:flex;flex-wrap:wrap;align-items:center;gap:.5rem; }
-  .live-progress { display:grid;gap:.3rem;margin-inline-end:auto; }
+  /* The match so far, pinned to the top like a note on the studio wall. */
+  .live-progress { position:relative;display:grid;gap:.3rem;margin-inline-end:auto;padding:.45rem .75rem .4rem;border:2px solid #172a45;border-radius:.5rem .7rem .55rem .8rem;background:#fffdf7;box-shadow:2px 2px 0 rgba(23,42,69,.16);rotate:-.5deg; }
+  .live-progress::before { content:'';position:absolute;top:-.45rem;left:1.1rem;width:.8rem;height:.8rem;border-radius:50%;background:radial-gradient(circle at 35% 30%, #f6a1a1, #b54442 65%, #7d2422);box-shadow:1px 2px 2px rgba(23,42,69,.3); }
+  :global(html.dark) .live-progress { background:#213a5d;border-color:rgba(255,253,247,.55); }
   .live-round { font-size:.8rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase;opacity:.75; }
   .live-pill { display:inline-flex;align-items:center;gap:.3rem;padding:.28rem .7rem;border:2px solid currentColor;border-radius:999px;font-size:.88rem;font-weight:900;font-variant-numeric:tabular-nums; }
   .live-pill :global(svg) { width:1.05rem;height:1.05rem; }
@@ -520,23 +527,34 @@
   .live-dots i { width:.6rem;height:.6rem;border:2px solid currentColor;border-radius:50%;opacity:.45; }
   .live-dots i.done { background:currentColor;opacity:.8; }
   .live-dots i.now { background:#e6a527;border-color:#e6a527;opacity:1; }
-  .live-bar { flex:1 1 100%;height:.35rem;border-radius:999px;background:color-mix(in srgb, currentColor 14%, transparent);overflow:hidden; }
-  .live-bar i { display:block;height:100%;border-radius:inherit;background:#34824d;transition:width 1s linear, background-color .3s; }
+  .live-bar { position:relative;flex:1 1 100%;height:.45rem;border:1.5px solid rgba(23,42,69,.35);border-radius:999px;background:color-mix(in srgb, #fffdf7 65%, transparent);overflow:hidden; }
+  .live-bar i { display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg, var(--skill-play), #34824d);transition:width 1s linear, background-color .3s; }
+  .live-bar::after { content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg, transparent 0 calc(10% - 1px), rgba(23,42,69,.18) calc(10% - 1px) 10%);pointer-events:none; }
   .live-bar i.low { background:#c4522e; }
   .live-seats { display:flex;gap:.5rem; }
   .live-seats i { width:2.6rem;height:2.6rem;border:2px dashed currentColor;border-radius:50%;opacity:.45; }
   .live-seats i.taken { border-style:solid;background:#e6a527;opacity:1;animation:live-pop .4s cubic-bezier(.34,1.56,.64,1); }
   .live-seats i:not(.taken) { animation:live-pulse 1.6s ease-in-out infinite; }
-  .live-feed { display:grid;gap:.4rem;padding:.7rem .8rem;border:2px solid color-mix(in srgb, currentColor 22%, transparent);border-radius:1rem; }
+  /* Every guess as a sticky note on the board, newest first. */
+  .live-feed { display:grid;gap:.5rem;padding:.75rem .85rem;border:2px solid color-mix(in srgb, currentColor 22%, transparent);border-radius:1rem;background:color-mix(in srgb, #fffdf7 42%, transparent); }
   .live-feed h2 { margin:0;font-size:.78rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase;opacity:.7; }
-  .live-feed ol { display:grid;gap:.3rem;max-height:9.5rem;margin:0;padding:0;list-style:none;overflow-y:auto; }
-  .live-feed li { display:flex;gap:.45rem;align-items:baseline;padding:.25rem .5rem;border-radius:.6rem;font-size:.92rem;animation:live-feed-in .35s cubic-bezier(.34,1.56,.64,1); }
+  .live-feed ol { display:grid;gap:.5rem;max-height:11rem;margin:0;padding:.2rem .1rem 0;list-style:none;overflow-y:auto; }
+  .live-feed li { position:relative;display:flex;gap:.45rem;align-items:baseline;padding:.4rem .6rem .5rem;border:1.5px solid rgba(23,42,69,.16);border-radius:.2rem .2rem .2rem .4rem;background:#fff7c9;box-shadow:1.5px 2px 0 rgba(23,42,69,.12);rotate:-.7deg;font-size:.92rem;animation:live-feed-in .35s cubic-bezier(.34,1.56,.64,1); }
+  .live-feed li:nth-child(even) { rotate:.8deg; }
+  .live-feed li::before { content:'';position:absolute;top:-.3rem;left:50%;width:.9rem;height:.5rem;background:rgba(230,165,39,.5);transform:translateX(-50%) rotate(-3deg); }
   .live-feed li b { flex:none;font-weight:900; }
   .live-feed li span { min-width:0;overflow-wrap:anywhere;font-weight:700; }
-  .live-feed li.right { background:color-mix(in srgb, #34824d 16%, transparent); }
-  .live-feed li.close { background:color-mix(in srgb, #e6a527 22%, transparent); }
+  .live-feed li.right { background:#d8efd9; }
+  .live-feed li.close { background:#fbe7b5; }
   .live-feed-empty { margin:0;font-size:.88rem;font-weight:700;opacity:.6; }
-  .live-card { display:grid;justify-items:center;gap:.7rem;padding:1rem;border:2px solid currentColor;border-radius:1.1rem;background:color-mix(in srgb, currentColor 4%, transparent); }
+  :global(html.dark) .live-feed { background:rgba(255,253,247,.05); }
+  :global(html.dark) .live-feed li { border-color:rgba(255,253,247,.16); background:#3a4f66; color:#fffdf7; }
+  :global(html.dark) .live-feed li.right { background:#254c37; }
+  :global(html.dark) .live-feed li.close { background:#5a4a22; }
+  /* Cards are sheets of paper taped to the wall, not plain boxes. */
+  .live-card { position:relative;display:grid;justify-items:center;gap:.7rem;padding:1.1rem 1rem;border:2px solid #172a45;border-radius:.7rem .9rem .75rem 1rem;background:linear-gradient(160deg,#fffdf7,#fbf5e8);box-shadow:3px 3px 0 rgba(23,42,69,.16); }
+  .live-card::before { content:'';position:absolute;top:-.45rem;left:1.2rem;width:2.4rem;height:.8rem;background:rgba(230,165,39,.5);box-shadow:inset 0 0 0 1px rgba(164,94,56,.25);transform:rotate(-4deg); }
+  :global(html.dark) .live-card { background:linear-gradient(160deg,#24466d,#213a5d);border-color:rgba(255,253,247,.55);box-shadow:3px 3px 0 #0a1626; }
   .live-stage { display:grid;gap:.7rem; }
   .live-canvas { border-radius:1rem;overflow:hidden;box-shadow:0 .35rem 0 color-mix(in srgb, currentColor 18%, transparent); }
   .live-prompt { margin:0;text-align:center;font-size:1.08rem;font-weight:900; }
@@ -544,29 +562,39 @@
   .live-options { display:grid;grid-template-columns:repeat(auto-fit, minmax(7.5rem, 1fr));gap:.55rem;width:100%; }
   .live-keys { margin:0;text-align:center;color:#5d6878;font-size:.75rem;font-weight:800;letter-spacing:.04em; }
   @media (pointer: coarse) { .live-keys { display:none; } }
-  .live-choice { display:grid;justify-items:center;gap:.25rem;padding:.8rem .5rem;border:2px solid currentColor;border-radius:1rem;background:none;color:inherit;font:inherit;font-weight:900;cursor:pointer;transition:transform .12s ease, background .12s ease; }
-  .live-choice:hover:not(:disabled), .live-choice:focus-visible { background:#e6a527;color:#172a45;transform:translateY(-2px); }
+  .live-choice { position:relative;display:grid;justify-items:center;gap:.3rem;padding:.85rem .5rem;border:2px solid currentColor;border-radius:.6rem .8rem .65rem .9rem;background:#fffdf7;color:inherit;font:inherit;font-weight:900;cursor:pointer;box-shadow:2px 2px 0 rgba(23,42,69,.14);transition:transform .12s ease, background .12s ease, rotate .12s ease; }
+  .live-choice:nth-child(odd) { rotate:-.7deg; }
+  .live-choice:hover:not(:disabled), .live-choice:focus-visible { background:#e6a527;color:#172a45;transform:translateY(-2px);rotate:0deg; }
   .live-choice:disabled { opacity:.55;cursor:default; }
-  .live-emoji { font-size:2rem;line-height:1; }
+  .live-emoji { display:grid;place-items:center;width:2.6rem;height:2.6rem;border-radius:50%;background:color-mix(in srgb, var(--skill-play) 18%, transparent);font-size:1.7rem;line-height:1; }
+  :global(html.dark) .live-choice { background:#213a5d; }
   .live-times { display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.35rem; }
   .live-times span { display:inline-flex;align-items:center;gap:.25rem;flex:1 1 100%;justify-content:center;font-size:.9rem;font-weight:900; }
   .live-times span :global(svg) { width:1rem;height:1rem; }
-  .live-times button { padding:.3rem .7rem;border:2px solid currentColor;border-radius:999px;background:none;color:inherit;font:inherit;font-size:.86rem;font-weight:800;cursor:pointer; }
-  .live-times button[aria-checked='true'] { background:#e6a527;color:#172a45;border-color:#172a45; }
+  .live-times button { padding:.3rem .7rem;border:2px solid currentColor;border-radius:999px;background:none;color:inherit;font:inherit;font-size:.86rem;font-weight:800;cursor:pointer;transition:background .15s ease, scale .15s var(--ease-spring, ease); }
+  .live-times button:active { scale:.94; }
+  .live-times button[aria-checked='true'] { background:#e6a527;color:#172a45;border-color:#172a45;box-shadow:1.5px 1.5px 0 rgba(23,42,69,.25); }
   .live-guess { display:flex;gap:.5rem; }
-  .live-guess input { flex:1;min-width:0;padding:.65rem .85rem;border:2px solid currentColor;border-radius:.9rem;background:none;color:inherit;font:inherit;font-size:1.05rem;font-weight:800; }
+  .live-guess input { flex:1;min-width:0;padding:.65rem .85rem;border:2px solid currentColor;border-radius:.9rem;background:color-mix(in srgb, #fffdf7 55%, transparent);color:inherit;font:inherit;font-size:1.05rem;font-weight:800; }
+  :global(html.dark) .live-guess input { background:rgba(255,253,247,.06); }
   .live-guess input.close { border-color:#e6a527;box-shadow:0 0 0 3px color-mix(in srgb, #e6a527 35%, transparent); }
   .live-guess input.shake { animation:live-shake .3s ease; }
   .live-hint { margin:0;text-align:center;font-weight:800;color:#c4522e; }
   .live-hint.close { color:#b07a12; }
-  .live-result { margin:0;padding:.7rem;border-radius:1rem;text-align:center;font-size:1.05rem;font-weight:900;background:color-mix(in srgb, #c4522e 12%, transparent); }
-  .live-result.solved { background:color-mix(in srgb, #34824d 14%, transparent); }
-  .live-mark { display:inline-grid;place-items:center;width:1.6rem;height:1.6rem;margin-inline-end:.35rem;border-radius:50%;background:#34824d;color:#fffdf7;vertical-align:middle; }
-  .live-mark :global(svg) { width:1.1rem;height:1.1rem; }
+  /* The round-end card: a stamped verdict with the word spelled out in the text. */
+  .live-result { position:relative;display:flex;align-items:center;justify-content:center;gap:.6rem;margin:0;padding:.8rem 1rem;border:2px solid color-mix(in srgb, #c4522e 45%, transparent);border-radius:.7rem .9rem .75rem 1rem;text-align:center;font-size:1.05rem;font-weight:900;background:color-mix(in srgb, #c4522e 10%, #fffdf7);animation:live-pop .35s cubic-bezier(.34,1.56,.64,1); }
+  .live-result.solved { border-color:color-mix(in srgb, #34824d 48%, transparent);background:color-mix(in srgb, #34824d 12%, #fffdf7); }
+  .live-result-text { min-width:0; }
+  .live-stamp { display:grid;place-items:center;flex:none;width:2.6rem;height:2.6rem;border:3px solid #c4522e;border-radius:50%;color:#c4522e;transform:rotate(-10deg); }
+  .live-stamp.solved { border-color:#34824d;color:#34824d; }
+  .live-stamp :global(svg) { width:1.4rem;height:1.4rem; }
+  :global(html.dark) .live-result { background:#432b2b; }
+  :global(html.dark) .live-result.solved { background:#254c37; }
   .live-badge { display:grid;place-items:center;width:3rem;height:3rem;border-radius:50%;background:#e6a527;color:#172a45; }
   .live-badge :global(svg) { width:1.6rem;height:1.6rem; }
   .live-badge.pulse { animation:live-pulse 1.6s ease-in-out infinite; }
-  .live-champion { border-color:#e6a527;background:color-mix(in srgb, #e6a527 14%, transparent); }
+  .live-champion { border-color:#e6a527;background:linear-gradient(160deg,#fff8e2,#fdf0c8); }
+  :global(html.dark) .live-champion { background:linear-gradient(160deg,#4a3d1c,#3a3016); }
   .live-note { display:inline-flex;align-items:center;justify-content:center;gap:.25rem;margin:0;text-align:center;font-size:.86rem;font-weight:700;opacity:.7; }
   .live-note :global(svg) { width:1rem;height:1rem; }
   .live-error { margin:0;text-align:center;color:#c4522e;font-weight:800; }
@@ -585,13 +613,19 @@
   .live-name { max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.78rem;font-weight:800; }
   .live-points { font-size:.82rem;font-weight:900;opacity:.75; }
   .live-players li.lead .live-points { color:#b07a12;opacity:1; }
-  .live-bubble { position:absolute;bottom:calc(100% - .2rem);left:50%;z-index:2;max-width:8rem;padding:.3rem .55rem;border:2px solid currentColor;border-radius:.8rem;background:#fffdf7;color:#172a45;font-size:.8rem;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transform:translateX(-50%);animation:live-bubble 3.5s ease forwards; }
-  .live-bubble::after { content:'';position:absolute;left:50%;bottom:-.42rem;width:.6rem;height:.6rem;border:solid currentColor;border-width:0 2px 2px 0;background:inherit;transform:translateX(-50%) rotate(45deg); }
+  /* A guess floats over its player as a little sticky note with a folded corner. */
+  .live-bubble { position:absolute;bottom:calc(100% - .2rem);left:50%;z-index:2;max-width:8rem;padding:.35rem .6rem .45rem;border:1.5px solid rgba(23,42,69,.2);border-radius:.2rem .2rem .2rem .4rem;background:#fff7c9;color:#172a45;box-shadow:2px 2px 0 rgba(23,42,69,.14);font-size:.8rem;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transform:translateX(-50%) rotate(-2deg);animation:live-bubble 3.5s ease forwards; }
+  .live-bubble::before { content:'';position:absolute;top:-.28rem;left:50%;width:.8rem;height:.45rem;background:rgba(230,165,39,.55);transform:translateX(-50%) rotate(-3deg); }
+  .live-bubble::after { content:'';position:absolute;right:-1.5px;bottom:-1.5px;width:.55rem;height:.55rem;background:linear-gradient(135deg,transparent 48%,rgba(23,42,69,.16) 50%); }
   .live-bubble.right { background:#d8efd9;color:#1f5a33; }
   .live-bubble.close { background:#fbe7b5;color:#7a5306; }
-  .live-players li:first-child .live-bubble { left:0;transform:none; }
-  .live-players li:first-child .live-bubble::after { left:1.6rem; }
-  .live-slots { display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:center;gap:.3rem;margin:0; }
+  .live-players li:first-child .live-bubble { left:0;transform:rotate(-2deg); }
+  :global(html.dark) .live-bubble { border-color:rgba(255,253,247,.2); background:#3a4f66; color:#fffdf7; }
+  :global(html.dark) .live-bubble.right { background:#254c37; color:#d8efd9; }
+  :global(html.dark) .live-bubble.close { background:#5a4a22; color:#fbe7b5; }
+  .live-slots { position:relative;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:center;gap:.3rem;margin:0;padding:.75rem .9rem .55rem;border:2px solid #172a45;border-radius:.5rem .7rem .55rem .8rem;background:#fffdf7;box-shadow:2px 2px 0 rgba(23,42,69,.16);rotate:-.4deg; }
+  .live-slots::before { content:'';position:absolute;top:-.45rem;left:50%;width:.8rem;height:.8rem;border-radius:50%;background:radial-gradient(circle at 35% 30%, #f6a1a1, #b54442 65%, #7d2422);box-shadow:1px 2px 2px rgba(23,42,69,.3);transform:translateX(-50%); }
+  :global(html.dark) .live-slots { background:#213a5d;border-color:rgba(255,253,247,.55); }
   .live-slots .slot { display:grid;place-items:end center;width:1.5rem;height:2rem;border-bottom:3px solid currentColor;font-size:1.35rem;font-weight:900;line-height:1;text-transform:uppercase; }
   .live-slots .slot.open { border-color:#e6a527; }
   .live-slots .letter { animation:live-letter .45s cubic-bezier(.34,1.56,.64,1); }
@@ -611,6 +645,10 @@
   @keyframes live-pop { 0% { scale:.7; } 60% { scale:1.08; } 100% { scale:1; } }
   @keyframes live-feed-in { from { opacity:0;translate:0 -.35rem; } }
   @keyframes live-shake { 25% { transform:translateX(-4px); } 75% { transform:translateX(4px); } }
-  @media (prefers-reduced-motion: reduce) { .live-badge.pulse, .live-time.low, .live-guess input.shake, .live-slots .letter, .live-leave.confirm, .live-seats i, .live-feed li { animation:none; } .live-bubble { animation-name:none; } .live-bar i, .live-choice { transition:none; } }
+  @media (prefers-reduced-motion: reduce) { .live-badge.pulse, .live-time.low, .live-guess input.shake, .live-slots .letter, .live-leave.confirm, .live-seats i, .live-feed li { animation:none; } .live-bubble { animation-name:none; } .live-bar i, .live-choice, .live-times button { transition:none; } }
   :global(html.dark) .live-keys { color:rgba(255,253,247,.72); }
+  :global(html.dark) .live-bar { border-color:rgba(255,253,247,.28); background:rgba(255,253,247,.1); }
+  :global(html.dark) .live-bar::after { background:repeating-linear-gradient(90deg, transparent 0 calc(10% - 1px), rgba(255,253,247,.18) calc(10% - 1px) 10%); }
+  :global(html.dark) .live-stamp { color:#f08a80; border-color:#f08a80; }
+  :global(html.dark) .live-stamp.solved { color:#7fc08f; border-color:#7fc08f; }
 </style>

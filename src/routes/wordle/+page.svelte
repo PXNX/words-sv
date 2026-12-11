@@ -9,6 +9,7 @@
   import { settings } from '#lib/state/settings.svelte.js';
   import { wordPools } from '#lib/data/vocabulary.js';
   import { m } from '#lib/paraglide/messages.js';
+  import { learnLocale } from '#lib/i18n/messages.js';
   import GameToolbar from '#lib/app/GameToolbar.svelte';
   import GameSetting from '#lib/app/GameSetting.svelte';
   import Segmented from '#lib/settings/ui/Segmented.svelte';
@@ -27,7 +28,7 @@
   const lengthOptions = [3, 4, 5, 6, 7].map((length) => ({ value: String(length), label: num(length) }));
 
   // Result feedback is in the language being learnt, the controls stay in the app's language.
-  const learn = $derived({ locale: settings.lang });
+  const learn = $derived({ locale: learnLocale(settings.lang) });
   const labels = $derived({
     title: m.wordle_title({}, { locale: settings.interfaceLocale }),
     // The original texts say "five letters"; other lengths get their own, so translated five-letter texts stay in use.

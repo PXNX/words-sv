@@ -9,11 +9,13 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
   import { reportGroupScore } from '#lib/games/groupGame.svelte.js';
   import { hangmanScore } from '#lib/games/groupGameRules.js';
   import { m } from '#lib/paraglide/messages.js';
+  import { learnLocale } from '#lib/i18n/messages.js';
   import IconFire from '~icons/fluent-emoji-flat/fire';
   import { settings } from '#lib/state/settings.svelte.js';
   import { spokenWord, wordDefinitions, wordMetadata, type Language } from '#lib/data/vocabulary.js';
   import { wiktionaryUrl } from '#lib/vocab/wiktionary.js';
   import { keyboardLayoutFor, type WordleMark } from '#lib/wordle/keyboardLayouts.js';
+  import { scriptDirection } from '#lib/script/script.js';
   import WordleKeyboard from '#lib/wordle/WordleKeyboard.svelte';
   import { recordMissedWord } from '#lib/story/missedWords.js';
   import Companion from '#lib/story/Companion.svelte';
@@ -29,8 +31,10 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
 
   const locale = $derived(settings.interfaceLocale);
   // Feedback about the word is heard in the language being learnt.
-  const learn = $derived(settings.lang);
+  const learn = $derived(learnLocale(settings.lang));
   const layout = $derived(keyboardLayoutFor(language));
+  // The word slots, the revealed word and its definition follow the learning language's direction.
+  const direction = $derived(scriptDirection(language as Language));
   const candidates = $derived(hangmanCandidates(words, layout));
   const letters = $derived(Array.from(target));
   const guessedSet = $derived(new Set(guessed));
@@ -39,6 +43,7 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
   const won = $derived(isHangmanWon(target, guessed));
   const lost = $derived(isHangmanLost(target, guessed));
   const finished = $derived(won || lost);
+  const triesLabel = $derived(m.hangman_tries_left({ count: num(triesLeft) }, { locale }));
   const keyboardMarks = $derived.by(() => {
     const marks: Record<string, WordleMark> = {};
     for (const letter of guessed) marks[letter] = target.includes(letter) ? 'correct' : 'absent';
@@ -54,6 +59,16 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
   const lastGuess = $derived(guessed.at(-1));
   const lilithMood = $derived<Mood>(won ? 'happy' : lost ? 'sad' : !lastGuess ? 'curious' : !target.includes(lastGuess) ? (wrongGuesses >= 4 ? 'sad' : 'surprised') : 'happy');
   const lilithLine = $derived(won ? m.hangman_lilith_win({}, { locale: learn }) : lost ? m.hangman_lilith_lost({}, { locale: learn }) : '');
+  // How often a guessed letter occurs in the word, for the spoken label of its chip.
+  function hitCount(letter: string): number {
+    return letters.filter((candidate) => candidate === letter).length;
+  }
+  function chipLabel(letter: string): string {
+    const count = hitCount(letter);
+    return count > 0 ? m.hangman_hit({ letter, count: num(count) }, { locale: learn }) : m.hangman_miss({ letter }, { locale: learn });
+  }
+  // The figure's face is only a mood: worried when few tries are left, crossed out on a loss.
+  const figureMood = $derived<'calm' | 'worried' | 'lost'>(lost ? 'lost' : triesLeft <= 2 ? 'worried' : 'calm');
 
   let recordedCompletion = '';
   function start() {
@@ -157,63 +172,178 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
 
 <svelte:window onkeydown={onKeydown} />
 
-<section class="flex-1 min-h-0 grid grid-rows-[1fr_auto] content-stretch gap-[clamp(.75rem,2.8vw,1.2rem)] pt-[clamp(1.25rem,7svh,4rem)] px-[clamp(.8rem,3vw,1.25rem)] pb-[clamp(1rem,3vw,1.5rem)] overflow-x-hidden overflow-y-auto bg-[linear-gradient(180deg,rgba(237,228,213,.8),rgba(255,253,247,.65))] dark:bg-[linear-gradient(180deg,#213a5d,#172a45)]" aria-label={m.mode_hangman({}, { locale })}>
+<section class="hm-stage flex-1 min-h-0 grid grid-rows-[1fr_auto] content-stretch gap-[clamp(.75rem,2.8vw,1.2rem)] pt-[clamp(1.25rem,7svh,4rem)] px-[clamp(.8rem,3vw,1.25rem)] pb-[clamp(1rem,3vw,1.5rem)] overflow-x-hidden overflow-y-auto bg-[linear-gradient(180deg,rgba(237,228,213,.8),rgba(255,253,247,.65))] dark:bg-[linear-gradient(180deg,#213a5d,#172a45)]" aria-label={m.mode_hangman({}, { locale })}>
   <h1 class="sr-only">{m.mode_hangman({}, { locale })}</h1>
 
   {#if candidates.length === 0}
     <div class="note-play p-[1.25rem] text-accent text-[.9rem] font-extrabold text-center">{m.hangman_empty({}, { locale })}</div>
   {:else}
-    <div class="panel-play w-[min(100%,26rem)] justify-self-center grid content-center justify-items-center gap-[.9rem] px-[clamp(1rem,5vw,1.6rem)] py-[clamp(1rem,4vw,1.4rem)]">
-      <div class="flex items-end justify-center gap-[.7rem]">
-        <svg bind:this={figure} viewBox="0 0 120 140" class="w-[7.5rem] h-[8.75rem]" aria-hidden="true" fill="none">
-          <!-- gallows -->
-          <line x1="8" y1="132" x2="72" y2="132" class="stroke-base-content/70" stroke-width="5" stroke-linecap="round" />
-          <line x1="28" y1="132" x2="28" y2="10" class="stroke-base-content/70" stroke-width="5" stroke-linecap="round" />
-          <line x1="26" y1="10" x2="86" y2="10" class="stroke-base-content/70" stroke-width="5" stroke-linecap="round" />
-          <line x1="86" y1="10" x2="86" y2="24" class="stroke-base-content/70" stroke-width="5" stroke-linecap="round" />
-          <!-- figure: each wrong letter draws one more stroke -->
-          {#if wrongGuesses >= 1}<circle class="hm-part stroke-error" cx="86" cy="38" r="13" stroke-width="5" pathLength="1" />{/if}
-          {#if wrongGuesses >= 2}<line class="hm-part stroke-error" x1="86" y1="51" x2="86" y2="90" stroke-width="5" stroke-linecap="round" pathLength="1" />{/if}
-          {#if wrongGuesses >= 3}<line class="hm-part stroke-error" x1="86" y1="62" x2="66" y2="78" stroke-width="5" stroke-linecap="round" pathLength="1" />{/if}
-          {#if wrongGuesses >= 4}<line class="hm-part stroke-error" x1="86" y1="62" x2="106" y2="78" stroke-width="5" stroke-linecap="round" pathLength="1" />{/if}
-          {#if wrongGuesses >= 5}<line class="hm-part stroke-error" x1="86" y1="90" x2="68" y2="118" stroke-width="5" stroke-linecap="round" pathLength="1" />{/if}
-          {#if wrongGuesses >= 6}<line class="hm-part stroke-error" x1="86" y1="90" x2="104" y2="118" stroke-width="5" stroke-linecap="round" pathLength="1" />{/if}
-        </svg>
-        <span class="grid justify-items-start gap-[.3rem]">
-          <Companion id="lilith" mood={lilithMood} line={lilithLine} />
-          <!-- The dots are the tries left; the count is only spoken. -->
-          <span class="flex gap-[.22rem]" role="img" aria-label={m.hangman_tries_left({ count: num(triesLeft) }, { locale })}>
-            {#each Array(HANGMAN_LIVES) as _, index}<span class="hm-life" class:hm-life-spent={index >= triesLeft}></span>{/each}
-          </span>
-        </span>
-      </div>
-
-      {#if winCombo >= 2}
-        {#key winCombo}
-          <p class="hm-combo" aria-live="polite"><IconFire class="hm-combo-icon" aria-hidden="true" /> {m.game_combo({ count: String(winCombo) }, { locale: settings.interfaceLocale })}</p>
-        {/key}
-      {/if}
-      <div class="flex flex-wrap justify-center gap-[clamp(.2rem,1.2vw,.35rem)] text-[clamp(1.35rem,7vw,2.2rem)]" role="img" aria-label={wordLabel}>
-        {#each letters as letter, index (index)}
-          {@const shown = guessedSet.has(letter)}
-          <span class="hm-slot" class:hm-slot-missed={lost && !shown} class:hm-slot-won={won}>
-            {#if shown || lost}<span class="hm-letter">{letter}</span>{/if}
-          </span>
-        {/each}
-      </div>
-
-      <p class="min-h-[1rem] m-0 text-[.875rem] font-extrabold text-center" class:text-success={!finished && notice?.tone === 'hit'} class:text-error={!finished && notice?.tone === 'miss'} class:text-base-content={!finished && notice?.tone === 'info'} aria-live="polite">{finished ? '' : notice?.text ?? ''}</p>
-
-      {#if finished}
-        <div class="hm-reveal relative overflow-visible grid justify-items-center gap-[.4rem] text-center" role="status">
-          <ConfettiBurst active={won} />
-          <p class={won ? 'm-0 text-success text-[.9rem] font-extrabold' : 'm-0 text-error text-[.9rem] font-extrabold'}>{resultText}</p>
-          <p class="m-0 text-base-content font-['DM_Serif_Display'] text-[1.35rem] leading-tight">{revealSpelling}</p>
-          {#if revealDefinition}<p class="m-0 max-w-[22rem] text-base-content/70 text-[.875rem] font-bold leading-[1.4]">{revealDefinition}</p>{/if}
-          <a class="text-accent text-[.84rem] font-extrabold underline underline-offset-2" href={revealHref} target="_blank" rel="noreferrer">Wiktionary</a>
-          <button class="btn-play btn-play-go mt-[.2rem]" onclick={start}>{m.hangman_new_word({}, { locale })}</button>
+    <div class="hm-theatre">
+      <!-- The wings are set dressing: a playbill on one side, a ticket and a spotlight on the other. -->
+      <aside class="hm-wing hm-wing-left" aria-hidden="true">
+        <div class="hm-playbill">
+          <span class="hm-playbill-stars">★ ★ ★</span>
+          <p class="hm-playbill-title">{m.mode_hangman({}, { locale })}</p>
+          <span class="hm-playbill-rule"></span>
+          <span class="hm-playbill-ornament">✦</span>
         </div>
-      {/if}
+      </aside>
+
+      <div class="hm-panel panel-play">
+        <div class="hm-proscenium" class:hm-proscenium-won={won} class:hm-proscenium-lost={lost}>
+          <svg class="hm-backdrop" viewBox="0 0 320 220" preserveAspectRatio="none" aria-hidden="true">
+            <!-- back wall and the pool of spotlight on it -->
+            <rect width="320" height="220" class="hm-wall" />
+            <ellipse cx="160" cy="138" rx="104" ry="56" class="hm-glow" />
+            <path d="M40 220V74q0-44 48-44h144q48 0 48 44v146" class="hm-arch" />
+            <path d="M54 220V78q0-34 38-34h136q38 0 38 34v142" class="hm-arch-inner" />
+            <!-- curtains: a pair of folds framing the stage, tied back with the play colour -->
+            <path d="M0 0h86q-20 40-15 92t-23 128H0Z" class="hm-curtain" />
+            <path d="M64 0q-10 52-8 100t-16 120M40 0q-8 60-4 108t-10 112" class="hm-curtain-fold" />
+            <path d="M74 112q16 10 4 26" class="hm-tieback" />
+            <path d="M320 0h-86q20 40 15 92t23 128h48Z" class="hm-curtain" />
+            <path d="M256 0q10 52 8 100t16 120M280 0q8 60 4 108t10 112" class="hm-curtain-fold" />
+            <path d="M246 112q-16 10-4 26" class="hm-tieback" />
+            <!-- swag across the top -->
+            <path d="M0 0h320v28q-80 28-160 0T0 28Z" class="hm-swag" />
+            <path d="M0 28q80 28 160 0t160 0" class="hm-swag-trim" />
+            <!-- stage floor -->
+            <path d="M0 184h320v36H0Z" class="hm-floor" />
+            <path d="M0 184h320" class="hm-floor-edge" />
+            <path d="M52 220l9-36M112 220l4-36M168 220l-4-36M228 220l-9-36" class="hm-plank" />
+            <!-- a few paper stars in the flies -->
+            <path d="M116 58l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" class="hm-star" />
+            <path d="M202 44l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6Z" class="hm-star" />
+            <path d="M178 76l1.2 3 3 1.2-3 1.2-1.2 3-1.2-3-3-1.2 3-1.2Z" class="hm-star hm-star-small" />
+          </svg>
+          <span class="hm-spotlight" aria-hidden="true"></span>
+
+          <!-- One flash per guess: warm for a hit, red for a miss. -->
+          {#key guessed.length}
+            <span class="hm-flash" class:hm-flash-hit={notice?.tone === 'hit'} class:hm-flash-miss={notice?.tone === 'miss'} aria-hidden="true"></span>
+          {/key}
+
+          <div class="hm-actors">
+            <svg bind:this={figure} viewBox="0 0 120 140" class="hm-figure" fill="none" aria-hidden="true">
+              <ellipse cx="54" cy="134" rx="46" ry="4" class="hm-ground" />
+              <!-- gallows: inked wood with a little grain -->
+              <g class="hm-gallows">
+                <line x1="8" y1="132" x2="76" y2="132" stroke-width="6" stroke-linecap="round" />
+                <line x1="28" y1="132" x2="28" y2="10" stroke-width="6" stroke-linecap="round" />
+                <line x1="25" y1="10" x2="87" y2="10" stroke-width="6" stroke-linecap="round" />
+                <path d="M28 24l10-10" class="hm-grain" />
+                <path d="M32 118q3-14 0-26M24 84q-3 12 0 22M40 10q10-3 20 0" class="hm-grain" />
+              </g>
+              <!-- rope and figure swing together from the beam -->
+              <g class="hm-swing">
+                <line x1="86" y1="10" x2="86" y2="25" class="hm-rope" stroke-width="3" stroke-linecap="round" />
+                <circle cx="86" cy="25" r="2.6" class="hm-rope-knot" />
+                <!-- figure: each wrong letter draws one more stroke -->
+                {#if wrongGuesses >= 1}
+                  <circle class="hm-part stroke-error" cx="86" cy="38" r="13" stroke-width="4.5" pathLength="1" />
+                  <g>
+                    {#if figureMood === 'lost'}
+                      <path d="M79 34l6 6M85 34l-6 6M88 34l6 6M94 34l-6 6" class="hm-face-mark" />
+                      <path d="M81 46q5-4 10 0" class="hm-face-mark" />
+                    {:else if figureMood === 'worried'}
+                      <circle cx="81.5" cy="36" r="1.6" class="hm-face-dot" />
+                      <circle cx="90.5" cy="36" r="1.6" class="hm-face-dot" />
+                      <ellipse cx="86" cy="45" rx="3" ry="2.2" class="hm-face-mark" />
+                    {:else}
+                      <circle cx="81.5" cy="36" r="1.6" class="hm-face-dot" />
+                      <circle cx="90.5" cy="36" r="1.6" class="hm-face-dot" />
+                      <path d="M82 44h8" class="hm-face-mark" />
+                    {/if}
+                  </g>
+                {/if}
+                {#if wrongGuesses >= 2}
+                  <line class="hm-part stroke-error" x1="86" y1="51" x2="86" y2="90" stroke-width="4.5" stroke-linecap="round" pathLength="1" />
+                  <!-- a puppet's bow tie at the neck -->
+                  <path d="M86 55l-5-3v6Zm0 0l5-3v6Z" class="hm-bow" />
+                {/if}
+                {#if wrongGuesses >= 3}<line class="hm-part stroke-error" x1="86" y1="62" x2="66" y2="78" stroke-width="4.5" stroke-linecap="round" pathLength="1" />{/if}
+                {#if wrongGuesses >= 4}<line class="hm-part stroke-error" x1="86" y1="62" x2="106" y2="78" stroke-width="4.5" stroke-linecap="round" pathLength="1" />{/if}
+                {#if wrongGuesses >= 5}<line class="hm-part stroke-error" x1="86" y1="90" x2="68" y2="118" stroke-width="4.5" stroke-linecap="round" pathLength="1" />{/if}
+                {#if wrongGuesses >= 6}<line class="hm-part stroke-error" x1="86" y1="90" x2="104" y2="118" stroke-width="4.5" stroke-linecap="round" pathLength="1" />{/if}
+                <!-- paper joints, only where a limb already is -->
+                {#if wrongGuesses >= 2}<circle cx="86" cy="62" r="2.4" class="hm-joint" />{/if}
+                {#if wrongGuesses >= 5}<circle cx="68" cy="118" r="2.4" class="hm-joint" />{/if}
+                {#if wrongGuesses >= 6}<circle cx="104" cy="118" r="2.4" class="hm-joint" />{/if}
+              </g>
+            </svg>
+            <div class="hm-audience">
+              <Companion id="lilith" mood={lilithMood} line={lilithLine} />
+            </div>
+          </div>
+
+          <!-- footlights: one goes dark for every wrong letter -->
+          <div class="hm-footlights" aria-hidden="true">
+            {#each Array(HANGMAN_LIVES) as _, index}
+              <span class="hm-footlight" class:hm-footlight-out={index >= triesLeft}></span>
+            {/each}
+          </div>
+        </div>
+
+        <div class="hm-board">
+          <div class="hm-slots" role="img" aria-label={wordLabel} lang={language} dir={direction}>
+            {#each letters as letter, index (index)}
+              {@const shown = guessedSet.has(letter)}
+              <span class="hm-slot" class:hm-slot-missed={lost && !shown} class:hm-slot-won={won}>
+                {#if shown || lost}<span class="hm-letter">{letter}</span>{/if}
+              </span>
+            {/each}
+          </div>
+
+          <p class="hm-notice" aria-live="polite">
+            {#if !finished && notice}
+              {#key notice.text}<span class="hm-notice-text hm-notice-{notice.tone}">{notice.text}</span>{/key}
+            {/if}
+          </p>
+
+          <div class="hm-hud">
+            <span class="hm-hud-cell hm-hud-tries" role="img" aria-label={triesLabel}>
+              <svg class="hm-hud-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.2S3.8 15.4 2.2 10.6C1.1 7.4 3.2 4.6 6.2 4.6c1.8 0 3.2 1 3.8 2.2.6-1.2 2-2.2 3.8-2.2 3 0 5.1 2.8 4 6-1.6 4.8-9.8 9.6-9.8 9.6Z" /></svg>
+              <b class="hm-hud-count" aria-hidden="true">{triesLeft}</b>
+            </span>
+            <span class="hm-hud-cell hm-hud-guesses">
+              {#each guessed as letter (letter)}
+                <span class="hm-chip" class:hm-chip-hit={target.includes(letter)} role="img" aria-label={chipLabel(letter)}>{letter}</span>
+              {:else}
+                <span class="hm-hud-idle" aria-hidden="true">· · ·</span>
+              {/each}
+            </span>
+            {#if winCombo >= 2}
+              {#key winCombo}
+                <p class="hm-combo" aria-live="polite"><IconFire class="hm-combo-icon" aria-hidden="true" /> {m.game_combo({ count: String(winCombo) }, { locale: settings.interfaceLocale })}</p>
+              {/key}
+            {/if}
+          </div>
+
+          {#if finished}
+            <div class="hm-reveal" class:hm-reveal-won={won} class:hm-reveal-lost={lost} role="status">
+              <ConfettiBurst active={won} />
+              <p class="hm-reveal-result" class:text-success={won} class:text-error={lost}>{resultText}</p>
+              <p class="hm-reveal-word" lang={language} dir={direction}>{revealSpelling}</p>
+              {#if revealDefinition}<p class="hm-reveal-def" lang={language} dir={direction}>{revealDefinition}</p>{/if}
+              <div class="hm-reveal-actions">
+                <a class="hm-reveal-link" href={revealHref} target="_blank" rel="noreferrer">Wiktionary</a>
+                <button class="btn-play btn-play-go" onclick={start}>{m.hangman_new_word({}, { locale })}</button>
+              </div>
+            </div>
+          {/if}
+        </div>
+      </div>
+
+      <aside class="hm-wing hm-wing-right" aria-hidden="true">
+        <div class="hm-ticket">
+          <span class="hm-ticket-hole"></span>
+          <span class="hm-ticket-star">★</span>
+          <span class="hm-ticket-rule"></span>
+          <svg class="hm-ticket-mask" viewBox="0 0 64 64"><path d="M10 20c0-4 3-7 7-7h30c4 0 7 3 7 7v10c-4 0-6 2-6 5s2 5 6 5v10c0 4-3 7-7 7H17c-4 0-7-3-7-7V40c4 0 6-2 6-5s-2-5-6-5Z" /><circle cx="24" cy="27" r="2.6" class="hm-ticket-eye" /><circle cx="40" cy="27" r="2.6" class="hm-ticket-eye" /><path d="M24 39q8 6 16 0" class="hm-ticket-smile" /></svg>
+          <span class="hm-ticket-rule"></span>
+          <span class="hm-ticket-star hm-ticket-star-small">★</span>
+        </div>
+      </aside>
     </div>
 
     <WordleKeyboard {language} marks={keyboardMarks} disabled={finished} ariaLabel={m.hangman_keyboard({}, { locale })} onPress={press} onRemove={removeLetter} showRemove={false} />
@@ -221,33 +351,345 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
 </section>
 
 <style>
+  /* ---- palette of the theatre --------------------------------------------------------------
+     The scenery keeps the app's paper-and-ink look; the play colour is the small accent (tie-backs,
+     trim, ticket ink). Dark mode repaints the same shapes instead of inverting them. */
+  .hm-stage {
+    --hm-wall: #fff8ea;
+    --hm-wall-2: #f3e8d2;
+    --hm-curtain: #b5643c;
+    --hm-curtain-dark: #8a4527;
+    --hm-arch: #172a45;
+    --hm-wood: #172a45;
+    --hm-floor: #e6d9c2;
+    --hm-floor-edge: rgba(23, 42, 69, .55);
+    --hm-glow: rgba(230, 165, 39, .3);
+    --hm-star: #e6a527;
+  }
+  :global(html.dark) .hm-stage {
+    --hm-wall: #24466d;
+    --hm-wall-2: #1b3354;
+    --hm-curtain: #8a4527;
+    --hm-curtain-dark: #5f2f1b;
+    --hm-arch: #0b1626;
+    --hm-wood: #f0e2c8;
+    --hm-floor: #172a45;
+    --hm-floor-edge: rgba(255, 253, 247, .35);
+    --hm-glow: rgba(230, 165, 39, .22);
+  }
+
+  /* ---- the three-part stage: wings, play panel, wings --------------------------------------- */
+  .hm-theatre {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    align-items: center;
+    width: 100%;
+    max-width: 64rem;
+    justify-self: center;
+    gap: clamp(1rem, 3vw, 2rem);
+  }
+  /* Below a wide desktop there is no room for the wings; the panel takes the whole width. */
+  .hm-wing { display: none; }
+
+  .hm-panel {
+    width: min(100%, 30rem);
+    display: grid;
+    justify-items: center;
+    gap: .75rem;
+    padding: .7rem .7rem .9rem;
+  }
+
+  /* ---- proscenium: the framed stage the figure plays on ------------------------------------- */
+  .hm-proscenium {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    justify-items: center;
+    align-items: end;
+    width: 100%;
+    min-height: clamp(10.5rem, 27vh, 13.5rem);
+    overflow: hidden;
+    border: 2px solid var(--hm-arch);
+    border-radius: 18px 11px 16px 12px / 12px 16px 11px 18px;
+    background: linear-gradient(180deg, var(--hm-wall), var(--hm-wall-2));
+    box-shadow: inset 0 0 0 3px rgba(255, 253, 247, .45), inset 0 -14px 24px rgba(23, 42, 69, .12);
+  }
+  :global(html.dark) .hm-proscenium { box-shadow: inset 0 0 0 3px rgba(255, 253, 247, .08), inset 0 -14px 24px rgba(0, 0, 0, .3); }
+  .hm-backdrop { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; }
+  .hm-wall { fill: var(--hm-wall); }
+  .hm-glow { fill: var(--hm-glow); }
+  .hm-arch { fill: none; stroke: var(--hm-arch); stroke-width: 3; opacity: .55; }
+  .hm-arch-inner { fill: none; stroke: var(--hm-arch); stroke-width: 1; opacity: .22; }
+  .hm-curtain { fill: var(--hm-curtain); }
+  .hm-curtain-fold { fill: none; stroke: var(--hm-curtain-dark); stroke-width: 3; opacity: .45; }
+  .hm-tieback { fill: none; stroke: var(--skill-play); stroke-width: 4; stroke-linecap: round; }
+  .hm-swag { fill: var(--hm-curtain); opacity: .92; }
+  .hm-swag-trim { fill: none; stroke: var(--hm-curtain-dark); stroke-width: 2; stroke-linecap: round; }
+  .hm-floor { fill: var(--hm-floor); }
+  .hm-floor-edge { stroke: var(--hm-floor-edge); stroke-width: 2; }
+  .hm-plank { stroke: var(--hm-arch); stroke-width: 1.4; opacity: .25; }
+  .hm-star { fill: var(--hm-star); opacity: .8; }
+  .hm-star-small { opacity: .5; }
+
+  /* A warm cone from above, so the actors stand in a pool of light. */
+  .hm-spotlight {
+    position: absolute;
+    inset: -8% -10% auto;
+    z-index: -1;
+    height: 78%;
+    background: radial-gradient(50% 70% at 50% 0%, rgba(255, 232, 160, .55), rgba(255, 232, 160, .12) 55%, transparent 75%);
+    clip-path: polygon(42% 0, 58% 0, 86% 100%, 14% 100%);
+    mix-blend-mode: screen;
+    pointer-events: none;
+    transition: opacity .4s ease, filter .4s ease;
+  }
+  :global(html.dark) .hm-spotlight { background: radial-gradient(50% 70% at 50% 0%, rgba(255, 232, 160, .34), rgba(255, 232, 160, .07) 55%, transparent 75%); }
+  /* The light comes up on a win and drops on a loss - a small piece of stage drama. */
+  .hm-proscenium-won .hm-spotlight { opacity: 1; filter: saturate(1.2); }
+  .hm-proscenium-lost .hm-spotlight { opacity: .35; filter: grayscale(.4); }
+
+  .hm-flash { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; }
+  .hm-flash-hit { background: radial-gradient(circle at 50% 32%, rgba(230, 165, 39, .55), transparent 68%); animation: hm-flash .55s ease-out both; }
+  .hm-flash-miss { background: radial-gradient(circle at 50% 55%, rgba(181, 68, 66, .45), transparent 70%); animation: hm-flash .45s ease-out both; }
+  @keyframes hm-flash { 0% { opacity: 0; } 22% { opacity: 1; } 100% { opacity: 0; } }
+
+  .hm-actors {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: clamp(.2rem, 2vw, .8rem);
+    width: 100%;
+    padding: clamp(.5rem, 2vw, .9rem) clamp(.5rem, 2vw, 1rem) 1.35rem;
+  }
+  .hm-figure { width: clamp(6.4rem, 26vw, 8rem); height: auto; flex: none; }
+  .hm-audience { min-width: 0; padding-bottom: .2rem; }
+  /* Lilith shares the small stage, so her bubble may not run into the curtains. */
+  .hm-audience :global(.companion) { min-width: 0; }
+  .hm-audience :global(.companion-bubble) { max-width: min(11rem, 40vw); }
+  @media (max-width: 420px) {
+    .hm-audience :global(.companion-character) { width: 2.6rem; height: 3.2rem; }
+  }
+
+  .hm-ground { fill: rgba(23, 42, 69, .16); }
+  :global(html.dark) .hm-ground { fill: rgba(0, 0, 0, .28); }
+  .hm-gallows line { stroke: var(--hm-wood); }
+  .hm-grain { stroke: var(--hm-wood); stroke-width: 1.2; stroke-linecap: round; opacity: .35; }
+  .hm-rope { stroke: #a4752b; }
+  .hm-rope-knot { fill: #a4752b; }
+  :global(html.dark) .hm-rope { stroke: #d9a24a; }
+  :global(html.dark) .hm-rope-knot { fill: #d9a24a; }
+  .hm-swing { transform-origin: 86px 10px; animation: hm-sway 5.5s ease-in-out infinite alternate; }
+  @keyframes hm-sway { from { transform: rotate(-.8deg); } to { transform: rotate(.9deg); } }
+  .hm-bow { fill: var(--color-primary); }
+  .hm-joint { fill: #fffdf7; stroke: var(--hm-arch); stroke-width: 1.4; }
+  .hm-face-dot { fill: var(--hm-arch); }
+  .hm-face-mark { stroke: var(--hm-arch); stroke-width: 1.6; stroke-linecap: round; fill: none; }
+  :global(html.dark) .hm-joint { fill: #213a5d; }
+
   /* Each new stroke of the figure is drawn in, rather than popping up. */
   .hm-part { stroke-dasharray: 1; stroke-dashoffset: 0; animation: hm-draw .38s cubic-bezier(.4, 0, .2, 1) both; }
   @keyframes hm-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 
-  .hm-life { width: .5rem; height: .5rem; border: 1.5px solid var(--color-error); border-radius: 50%; background: var(--color-error); transition: background .25s ease, transform .25s ease; }
-  .hm-life-spent { background: transparent; transform: scale(.82); opacity: .55; }
+  .hm-footlights { position: absolute; bottom: .42rem; left: 50%; z-index: 2; display: flex; gap: .45rem; transform: translateX(-50%); }
+  .hm-footlight {
+    width: .5rem;
+    height: .5rem;
+    border-radius: 50% 50% 40% 40%;
+    background: radial-gradient(circle at 50% 35%, #fff2c4, var(--sun) 55%, #b8791a);
+    box-shadow: 0 0 7px 2px rgba(230, 165, 39, .5);
+    transition: opacity .3s ease, box-shadow .3s ease, background .3s ease, transform .3s ease;
+  }
+  .hm-footlight-out { background: rgba(23, 42, 69, .28); box-shadow: none; opacity: .7; transform: scale(.78); }
+  :global(html.dark) .hm-footlight-out { background: rgba(255, 253, 247, .22); }
 
-  .hm-slot { display: grid; place-items: end center; width: 1.05em; height: 1.3em; border-bottom: .12em solid rgba(23, 42, 69, .55); color: #172a45; font-family: 'DM Serif Display', serif; line-height: 1; }
+  /* ---- board: slots, notice, HUD, reveal ---------------------------------------------------- */
+  .hm-board { display: grid; justify-items: center; gap: .6rem; width: 100%; padding: 0 clamp(.15rem, 1.5vw, .5rem); }
+
+  .hm-slots { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(.22rem, 1.2vw, .38rem); font-size: clamp(1.35rem, 7vw, 2.15rem); }
+  /* Carved tiles rather than bare underlines: paper, a bevel and a nail at the top corner. */
+  .hm-slot {
+    position: relative;
+    display: grid;
+    place-items: end center;
+    width: 1.12em;
+    height: 1.34em;
+    padding-bottom: .07em;
+    border: 1.5px solid rgba(23, 42, 69, .38);
+    border-bottom: 3px solid rgba(23, 42, 69, .62);
+    border-radius: .18em .14em .16em .12em;
+    background: linear-gradient(180deg, #fffdf7, color-mix(in oklch, var(--paper-2) 72%, #fffdf7));
+    box-shadow: inset 0 2px 0 rgba(255, 255, 255, .85), inset 0 -3px 5px rgba(23, 42, 69, .1), 0 2px 0 rgba(23, 42, 69, .12);
+    color: #172a45;
+    font-family: 'DM Serif Display', serif;
+    line-height: 1;
+    transition: border-color .2s ease, box-shadow .2s ease, transform .2s var(--ease-spring);
+  }
+  .hm-slot::before { content: ''; position: absolute; top: .16em; left: .2em; width: .16em; height: .16em; border-radius: 50%; background: rgba(23, 42, 69, .2); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5); }
   .hm-letter { display: block; animation: hm-pop .26s cubic-bezier(.34, 1.4, .64, 1) both; }
-  .hm-slot-won { border-bottom-color: var(--color-success); }
-  .hm-slot-missed { color: var(--color-error); border-bottom-color: var(--color-error); }
+  .hm-slot-won { border-color: var(--color-success); border-bottom-color: var(--color-success); box-shadow: inset 0 2px 0 rgba(255, 255, 255, .7), 0 0 0 2px color-mix(in oklch, var(--color-success) 20%, transparent), 0 2px 0 rgba(52, 130, 77, .2); }
+  .hm-slot-won .hm-letter { animation: hm-stamp .4s var(--ease-spring) both; }
+  .hm-slot-missed { color: var(--color-error); border-color: var(--color-error); border-bottom-color: var(--color-error); }
   @keyframes hm-pop { from { transform: translateY(.25em) scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
+  @keyframes hm-stamp { 0% { transform: scale(1.35) rotate(-4deg); } 60% { transform: scale(.94) rotate(1deg); } 100% { transform: none; } }
+  /* On the dark stage the tiles turn into dark ivory instead of glaring paper. */
+  :global(html.dark) .hm-slot { background: linear-gradient(180deg, #2b4a73, #213a5d); border-color: rgba(255, 253, 247, .35); border-bottom-color: rgba(255, 253, 247, .6); box-shadow: inset 0 2px 0 rgba(255, 255, 255, .12), inset 0 -3px 5px rgba(0, 0, 0, .3), 0 2px 0 rgba(0, 0, 0, .25); color: #fffdf7; }
+  :global(html.dark) .hm-slot::before { background: rgba(255, 253, 247, .25); }
+  :global(html.dark) .hm-slot-won { border-color: #7fc08f; border-bottom-color: #7fc08f; }
+  :global(html.dark) .hm-slot-missed { color: #f08a80; border-color: #f08a80; border-bottom-color: #f08a80; }
+  :global(html.dark) .hm-notice-hit { color: #7fc08f; }
+  :global(html.dark) .hm-notice-miss { color: #f08a80; }
+  :global(html.dark) .hm-hud-tries { color: #f08a80; }
 
-  .hm-reveal { animation: hm-rise .3s ease-out both; }
-  @keyframes hm-rise { from { transform: translateY(.4rem); opacity: 0; } to { transform: none; opacity: 1; } }
+  .hm-notice { min-height: 1.1rem; margin: 0; text-align: center; font-size: .875rem; font-weight: 800; }
+  .hm-notice-text { display: inline-block; }
+  .hm-notice-hit { color: var(--color-success); animation: hm-notice-hit .38s var(--ease-spring) both; }
+  .hm-notice-miss { color: var(--color-error); animation: hm-notice-miss .38s ease both; }
+  .hm-notice-info { color: var(--color-base-content); }
+  @keyframes hm-notice-hit { from { transform: translateY(.25rem) scale(.86); opacity: 0; } }
+  @keyframes hm-notice-miss { 20% { transform: translateX(-4px); } 50% { transform: translateX(3px); } 80% { transform: translateX(-1px); } }
 
-  :global(html.dark) .hm-slot { color: #fffdf7; border-bottom-color: rgba(255, 253, 247, .5); }
-  :global(html.dark) .hm-slot-won { border-bottom-color: #7fc08f; }
-  :global(html.dark) .hm-slot-missed { color: #f08a80; border-bottom-color: #f08a80; }
+  .hm-hud { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .4rem; width: 100%; }
+  .hm-hud-cell {
+    display: inline-flex;
+    align-items: center;
+    gap: .3rem;
+    min-height: 1.65rem;
+    padding: .15rem .5rem;
+    border: 1.5px solid color-mix(in oklch, var(--hm-arch) 28%, transparent);
+    border-radius: 999px;
+    background: color-mix(in oklch, var(--hm-wall) 70%, transparent);
+    color: var(--color-base-content);
+    font-size: .78rem;
+    font-weight: 900;
+  }
+  :global(html.dark) .hm-hud-cell { background: rgba(255, 253, 247, .06); border-color: rgba(255, 253, 247, .2); }
+  .hm-hud-tries { color: var(--color-error); }
+  .hm-hud-icon { width: 1rem; height: 1rem; flex: none; fill: currentColor; }
+  .hm-hud-count { font-size: .9rem; line-height: 1; }
+  .hm-hud-guesses { flex-wrap: wrap; gap: .18rem; padding: .18rem .35rem; border-style: dashed; }
+  .hm-hud-idle { color: color-mix(in oklch, var(--color-base-content) 35%, transparent); letter-spacing: .1em; }
+  .hm-chip {
+    display: grid;
+    place-items: center;
+    width: 1.32rem;
+    height: 1.32rem;
+    border-radius: 6px 4px 6px 5px;
+    background: #69727a;
+    color: #fffdf7;
+    font-size: .74rem;
+    font-weight: 900;
+    line-height: 1;
+    animation: hm-chip-in .3s var(--ease-spring) both;
+  }
+  .hm-chip-hit { background: var(--color-success); }
+  @keyframes hm-chip-in { from { transform: scale(.4); opacity: 0; } }
 
-  .hm-combo { margin:0; display:inline-flex; align-items:center; gap:.35rem; justify-self:center; padding:.28rem .75rem; border:2px solid #d97706; border-radius:999px; background:rgba(251,191,36,.18); color:#92400e; font-size:.8rem; font-weight:900; letter-spacing:.02em; box-shadow:2px 2px 0 rgba(146,64,14,.18); animation:hm-combo-pop .38s cubic-bezier(.34,1.56,.64,1) both; }
-  .hm-combo :global(.hm-combo-icon) { width:1rem; height:1rem; flex:none; }
-  :global(html.dark) .hm-combo { background:rgba(251,191,36,.14); color:#fcd34d; border-color:#f59e0b; }
-  @keyframes hm-combo-pop { 0% { opacity:0; transform:scale(.7) translateY(.3rem); } 60% { transform:scale(1.08) translateY(-.05rem); } 100% { opacity:1; transform:scale(1) translateY(0); } }
+  .hm-combo { margin: 0; display: inline-flex; align-items: center; gap: .35rem; padding: .28rem .75rem; border: 2px solid #d97706; border-radius: 999px; background: rgba(251, 191, 36, .18); color: #92400e; font-size: .8rem; font-weight: 900; letter-spacing: .02em; box-shadow: 2px 2px 0 rgba(146, 64, 14, .18); animation: hm-combo-pop .38s cubic-bezier(.34, 1.56, .64, 1) both; }
+  .hm-combo :global(.hm-combo-icon) { width: 1rem; height: 1rem; flex: none; }
+  :global(html.dark) .hm-combo { background: rgba(251, 191, 36, .14); color: #fcd34d; border-color: #f59e0b; }
+  @keyframes hm-combo-pop { 0% { opacity: 0; transform: scale(.7) translateY(.3rem); } 60% { transform: scale(1.08) translateY(-.05rem); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
+
+  /* ---- curtain call: the round-end card ---------------------------------------------------- */
+  .hm-reveal {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: .35rem;
+    width: 100%;
+    margin-top: .15rem;
+    padding: .8rem .7rem .75rem;
+    overflow: visible;
+    border: 2px dashed color-mix(in oklch, var(--hm-arch) 30%, transparent);
+    border-radius: 14px 10px 14px 10px / 10px 14px 10px 14px;
+    background: linear-gradient(180deg, rgba(230, 165, 39, .1), rgba(255, 253, 247, .55));
+    text-align: center;
+    animation: hm-curtain-call .5s var(--ease-spring) both;
+  }
+  :global(html.dark) .hm-reveal { background: linear-gradient(180deg, rgba(230, 165, 39, .12), rgba(23, 42, 69, .35)); }
+  .hm-reveal-won { border-color: color-mix(in oklch, var(--color-success) 45%, transparent); }
+  .hm-reveal-lost { border-color: color-mix(in oklch, var(--color-error) 40%, transparent); }
+  @keyframes hm-curtain-call { from { transform: translateY(.6rem) scale(.96); opacity: 0; } }
+
+  .hm-reveal-result {
+    margin: 0;
+    display: inline-block;
+    padding: .16rem .8rem;
+    border: 2px solid currentColor;
+    border-radius: 999px;
+    background: #fffdf7;
+    font-size: .9rem;
+    font-weight: 900;
+    transform: rotate(-1.4deg);
+  }
+  :global(html.dark) .hm-reveal-result { background: #213a5d; }
+  .hm-reveal-word { margin: 0; color: var(--color-base-content); font-family: 'DM Serif Display', serif; font-size: 1.4rem; line-height: 1.15; }
+  .hm-reveal-def { margin: 0; max-width: 22rem; color: color-mix(in oklch, var(--color-base-content) 72%, transparent); font-size: .875rem; font-weight: 700; line-height: 1.4; }
+  .hm-reveal-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .6rem; margin-top: .2rem; }
+  .hm-reveal-link { color: var(--color-accent); font-size: .84rem; font-weight: 800; text-underline-offset: 2px; }
+  .hm-reveal-link:focus-visible { outline: 3px dashed #e6a527; outline-offset: 3px; border-radius: 4px; }
+
+  /* ---- wings -------------------------------------------------------------------------------- */
+  .hm-playbill {
+    display: grid;
+    justify-items: center;
+    gap: .5rem;
+    width: 14rem;
+    padding: 1.5rem 1rem 1.7rem;
+    border: 2px solid var(--play-line, #172a45);
+    border-radius: 14px 9px 13px 10px / 10px 13px 9px 14px;
+    background: #fffdf7;
+    box-shadow: 5px 6px 0 rgba(23, 42, 69, .16);
+    color: #172a45;
+    transform: rotate(-2.5deg);
+  }
+  :global(html.dark) .hm-playbill { background: #213a5d; color: #fffdf7; border-color: rgba(255, 253, 247, .4); box-shadow: 5px 6px 0 rgba(0, 0, 0, .28); }
+  .hm-playbill-stars { color: var(--sun); font-size: .9rem; letter-spacing: .35em; }
+  .hm-playbill-title { margin: 0; font-family: 'DM Serif Display', serif; font-size: 1.5rem; line-height: 1.1; text-align: center; }
+  .hm-playbill-rule { width: 80%; height: 2px; background: currentColor; opacity: .35; }
+  .hm-playbill-ornament { color: var(--skill-play); font-size: 1.2rem; }
+
+  .hm-ticket {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: .45rem;
+    width: 10.5rem;
+    padding: 1.4rem 1rem;
+    border: 2px solid var(--play-line, #172a45);
+    border-radius: 10px;
+    background: linear-gradient(180deg, #fff7dd, #fffdf7);
+    box-shadow: 5px 6px 0 rgba(23, 42, 69, .16);
+    color: #172a45;
+    transform: rotate(2.5deg);
+  }
+  :global(html.dark) .hm-ticket { background: linear-gradient(180deg, #2b3d57, #213a5d); color: #fffdf7; border-color: rgba(255, 253, 247, .4); box-shadow: 5px 6px 0 rgba(0, 0, 0, .28); }
+  .hm-ticket-hole { position: absolute; top: 50%; left: -.5rem; width: 1rem; height: 1rem; border: 2px solid currentColor; border-radius: 50%; background: var(--surface-2); transform: translateY(-50%); }
+  .hm-ticket-star { color: var(--sun); font-size: 1.1rem; }
+  .hm-ticket-star-small { font-size: .8rem; opacity: .7; }
+  .hm-ticket-rule { width: 70%; height: 1.5px; background: currentColor; opacity: .3; }
+  .hm-ticket-mask { width: 3.6rem; height: 3.6rem; fill: none; stroke: var(--skill-play); stroke-width: 2.4; stroke-linejoin: round; }
+  .hm-ticket-eye { fill: var(--skill-play); stroke: none; }
+  .hm-ticket-smile { stroke: var(--skill-play); }
+
+  /* From a wide desktop the wings appear and the panel keeps its comfortable reading width. */
+  @media (min-width: 900px) {
+    .hm-theatre { grid-template-columns: minmax(0, 1fr) minmax(0, 30rem) minmax(0, 1fr); }
+    .hm-wing { display: grid; justify-items: center; align-items: center; }
+    .hm-wing-left { justify-items: end; }
+    .hm-wing-right { justify-items: start; }
+  }
+  @media (max-width: 420px) {
+    .hm-panel { padding: .55rem .5rem .75rem; }
+    .hm-actors { gap: .1rem; padding-inline: .3rem; }
+    .hm-figure { width: 6rem; }
+    .hm-hud-cell { font-size: .72rem; }
+  }
 
   @media (prefers-reduced-motion: reduce) {
-    .hm-part, .hm-letter, .hm-reveal, .hm-combo { animation: none; }
-    .hm-life { transition: none; }
+    .hm-part, .hm-letter, .hm-reveal, .hm-combo, .hm-flash, .hm-notice-text, .hm-chip, .hm-swing { animation: none; }
+    .hm-footlight, .hm-spotlight { transition: none; }
   }
 </style>
