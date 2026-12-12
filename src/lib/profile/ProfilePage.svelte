@@ -120,7 +120,7 @@
         {#if editingName}
           <form class="profile-name-row" onsubmit={submitName}>
             <!-- svelte-ignore a11y_autofocus -->
-            <input class="profile-name-input" bind:value={nameDraft} type="text" autocomplete="given-name" autocapitalize="words" maxlength={FIRST_NAME_MAX_LENGTH} aria-label={m.profile_name_edit({}, locale)} autofocus />
+            <input class="profile-name-input" bind:value={nameDraft} type="text" autocomplete="given-name" autocapitalize="words" maxlength={FIRST_NAME_MAX_LENGTH} aria-label={m.profile_name_edit({}, locale)} onkeydown={nameKeys} autofocus />
             <button type="submit" class="profile-edit" aria-label={m.profile_name_save({}, locale)} title={m.profile_name_save({}, locale)}><IconCheck aria-hidden="true" /></button>
             <button type="button" class="profile-edit" aria-label={m.profile_name_cancel({}, locale)} title={m.profile_name_cancel({}, locale)} onclick={cancelNameEdit}><IconClose aria-hidden="true" /></button>
           </form>

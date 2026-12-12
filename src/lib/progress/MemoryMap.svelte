@@ -54,7 +54,7 @@
   function onTileKeydown(event: KeyboardEvent, index: number) {
     const total = map.tiles.length;
     const step = columns();
-    let next = index;
+    let next: number;
     if (event.key === 'ArrowRight') next = index + 1;
     else if (event.key === 'ArrowLeft') next = index - 1;
     else if (event.key === 'ArrowDown') next = index + step;
