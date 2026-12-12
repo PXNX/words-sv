@@ -34,16 +34,16 @@
 
 <button
   type="button"
-  class="slip slip-{state}"
+  class="slip slip-{state} relative flex items-center justify-center gap-[0.35rem] min-h-[3.1rem] px-[1.75rem] py-[0.65rem] text-[0.95rem] font-extrabold leading-[1.3] text-center cursor-pointer touch-manipulation"
   style={`--tilt:${tilt}`}
   {disabled}
   {lang}
   aria-label={label}
   onclick={onpick}
 >
-  <span class="slip-text">{choice}</span>
+  <span class="slip-text min-w-0 wrap-anywhere">{choice}</span>
   {#if flag}
-    <span class="slip-flag" aria-hidden="true">
+    <span class="slip-flag absolute end-[0.45rem] top-1/2 -translate-y-1/2 grid place-items-center w-[1.25rem] h-[1.25rem]" aria-hidden="true">
       {#if flag === 'check'}<IconCheck />{:else}<IconClose />{/if}
     </span>
   {/if}
@@ -51,13 +51,6 @@
 
 <style>
   .slip {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.35rem;
-    min-height: 3.1rem;
-    padding: 0.65rem 1.75rem;
     border: 2px solid var(--play-line, #172a45);
     border-radius: 9px 5px 8px 6px / 6px 8px 5px 9px;
     background:
@@ -65,12 +58,6 @@
       #fffdf7;
     color: #172a45;
     box-shadow: 2px 3px 0 var(--play-line, #172a45);
-    font-size: 0.95rem;
-    font-weight: 800;
-    line-height: 1.3;
-    text-align: center;
-    cursor: pointer;
-    touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
     rotate: var(--tilt, 0deg);
     transition:
@@ -124,19 +111,7 @@
   }
   .slip:disabled { cursor: default; }
 
-  .slip-text { min-width: 0; overflow-wrap: anywhere; }
-
   /* The verdict flag: a check or cross inked at the slip's end. */
-  .slip-flag {
-    position: absolute;
-    inset-inline-end: 0.45rem;
-    top: 50%;
-    translate: 0 -50%;
-    display: grid;
-    place-items: center;
-    width: 1.25rem;
-    height: 1.25rem;
-  }
   .slip-flag :global(svg) { width: 1.25rem; height: 1.25rem; }
 
   /* Right: the slip is stamped green, straightens and pops. */

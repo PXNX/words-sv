@@ -354,7 +354,7 @@
 {/snippet}
 
 {#snippet guessFeed()}
-  <section class="live-feed" aria-label={m.scribble_live_guesses({}, locale)}>
+  <section class="live-feed grid gap-[.5rem] py-[.75rem] px-[.85rem] rounded-[1rem]" aria-label={m.scribble_live_guesses({}, locale)}>
     <h2>{m.scribble_live_guesses({}, locale)}</h2>
     {#if feed.length === 0}
       <p class="live-feed-empty">{m.scribble_live_no_guesses({}, learn)}</p>
@@ -371,17 +371,17 @@
   </section>
 {/snippet}
 
-<div class="group-scribble">
+<div class="group-scribble grid gap-[.85rem]">
   {#if failed}<p class="live-error" role="alert">{failed}</p>{/if}
 
   {#if !game}
     <div class="live-card live-wait"><span class="live-badge pulse" aria-hidden="true"><IconBrush /></span><p class="live-note">{m.scribble_live_loading({}, locale)}</p></div>
   {:else}
-    <header class="live-head">
+    <header class="live-head flex flex-wrap items-center gap-[.5rem]">
       <!-- Where the match stands on the left, the clock (or your turn) and Leave on the right. -->
       <div class="live-progress">
         <span class="live-round">{m.scribble_live_round({ round: num(Math.max(1, game.match.round)), of: num(game.match.of) }, learn)}</span>
-        <span class="live-dots" aria-hidden="true">
+        <span class="live-dots inline-flex gap-[.3rem]" aria-hidden="true">
           {#each Array.from({ length: game.match.of }, (_, index) => index) as index (index)}<i class:done={index < game.match.round - (drawing ? 1 : 0)} class:now={drawing && index === game.match.round - 1}></i>{/each}
         </span>
       </div>
@@ -426,7 +426,7 @@
     {#if game.match.champion}
       <div class="live-card live-champion" aria-live="polite">
         <span class="live-badge gold" aria-hidden="true"><IconMedal /></span>
-        <p class="live-prompt">{m.scribble_live_champion({ name: game.match.champion.name || '–' }, learn)}</p>
+        <p class="live-prompt m-0 text-center text-[1.08rem] font-black">{m.scribble_live_champion({ name: game.match.champion.name || '–' }, learn)}</p>
         <small class="live-note">{m.scribble_live_champion_points({ points: num(game.match.champion.points), wins: num(game.match.champion.wins) }, learn)}</small>
       </div>
     {/if}
@@ -434,14 +434,14 @@
     {#if game.role === 'draw' && !round?.mine}
       <!-- Your turn: choose the word. -->
       <div class="live-card">
-        <p class="live-prompt">{m.scribble_choose_group({}, learn)}</p>
-        <div class="live-options">
+        <p class="live-prompt m-0 text-center text-[1.08rem] font-black">{m.scribble_choose_group({}, learn)}</p>
+        <div class="live-options grid grid-cols-[repeat(auto-fit,minmax(7.5rem,1fr))] gap-[.55rem] w-full">
           {#each choices as choice (choice)}
             <button type="button" class="live-choice" disabled={starting} onclick={() => start(choice)}><span class="live-emoji" aria-hidden="true">{pictureFor(language, choice)}</span><span>{display(choice)}</span></button>
           {/each}
           <p class="live-keys" aria-hidden="true">{m.scribble_keys({ count: choices.length }, locale)}</p>
         </div>
-        <div class="live-times" role="radiogroup" aria-label={m.scribble_live_round_time({}, locale)}>
+        <div class="live-times flex flex-wrap items-center justify-center gap-[.35rem]" role="radiogroup" aria-label={m.scribble_live_round_time({}, locale)}>
           <span><IconTimer aria-hidden="true" />{m.scribble_live_round_time({}, locale)}</span>
           {#each game.roundTimes as option (option)}
             <button type="button" role="radio" aria-checked={(seconds ?? game.roundSeconds) === option} tabindex={(seconds ?? game.roundSeconds) === option ? 0 : -1} onclick={() => (seconds = option)} onkeydown={(event) => onTimeKeydown(event, option)}>{m.scribble_seconds({ seconds: num(option) }, locale)}</button>
@@ -455,19 +455,19 @@
         <small class="live-note"><IconHourglass aria-hidden="true" />{m.scribble_live_turn_left({ seconds: num(game.turnSecondsLeft) }, learn)}</small>
       </div>
     {:else if iDraw && round}
-      <div class="live-stage">
-        <p class="live-prompt live-word">{m.scribble_draw_prompt({ word: round.word ?? chosen }, learn)}</p>
+      <div class="live-stage grid gap-[.7rem]">
+        <p class="live-prompt m-0 text-center text-[1.08rem] font-black live-word">{m.scribble_draw_prompt({ word: round.word ?? chosen }, learn)}</p>
         <DrawPad onlive={(next) => (pending = next)} />
         <small class="live-note">{m.scribble_live_drawing_hint({}, learn)}</small>
         {@render guessFeed()}
       </div>
     {:else if round}
-      <div class="live-stage">
+      <div class="live-stage grid gap-[.7rem]">
         <div class="live-canvas"><LiveCanvas {lines} label={m.scribble_live_canvas({ name: round.drawer }, learn)} /></div>
         {#if drawing}
-          <p class="live-prompt">{m.scribble_live_watch({ name: round.drawer }, learn)}</p>
+          <p class="live-prompt m-0 text-center text-[1.08rem] font-black">{m.scribble_live_watch({ name: round.drawer }, learn)}</p>
           {@render wordSlots(slots, round.letters)}
-          <form class="live-guess" onsubmit={(event) => { event.preventDefault(); void sendGuess(); }}>
+          <form class="live-guess flex gap-[.5rem]" onsubmit={(event) => { event.preventDefault(); void sendGuess(); }}>
             <input type="text" bind:value={typed} autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send" aria-label={m.scribble_spell_label({}, locale)} placeholder={m.scribble_spell_placeholder({}, locale)} class:close={hint === 'close'} class:shake={hint === 'wrong'} />
             <button type="submit" class="btn-play btn-play-ink" disabled={!typed.trim()}>{m.scribble_spell_submit({}, locale)}</button>
           </form>
@@ -491,14 +491,14 @@
     {#if waitingForPlayers}
       <!-- Alone at the table: nothing starts until somebody else presses Play. -->
       <div class="live-card live-wait">
-        <span class="live-seats" aria-hidden="true">{#each Array.from({ length: game.minPlayers }, (_, index) => index) as index (index)}<i class:taken={index < game.players}></i>{/each}</span>
-        <p class="live-prompt">{m.scribble_live_need_players({}, learn)}</p>
+        <span class="live-seats flex gap-[.5rem]" aria-hidden="true">{#each Array.from({ length: game.minPlayers }, (_, index) => index) as index (index)}<i class:taken={index < game.players}></i>{/each}</span>
+        <p class="live-prompt m-0 text-center text-[1.08rem] font-black">{m.scribble_live_need_players({}, learn)}</p>
         <small class="live-note">{m.scribble_live_need_players_hint({}, learn)}</small>
       </div>
     {:else if (!round || !drawing) && game.role === 'wait'}
       <div class="live-card live-wait">
         <span class="live-badge pulse" aria-hidden="true"><IconBrush /></span>
-        <p class="live-prompt">{game.drawer ? m.scribble_live_waiting({ name: game.drawer }, learn) : m.scribble_live_waiting_anyone({}, learn)}</p>
+        <p class="live-prompt m-0 text-center text-[1.08rem] font-black">{game.drawer ? m.scribble_live_waiting({ name: game.drawer }, learn) : m.scribble_live_waiting_anyone({}, learn)}</p>
       </div>
     {/if}
 
@@ -507,9 +507,6 @@
 {#if session}<TablemateCard {session} bind:player={cardOf} />{/if}
 
 <style>
-  .group-scribble { display:grid;gap:.85rem; }
-  .live-head { display:flex;flex-wrap:wrap;align-items:center;gap:.5rem; }
-  /* The match so far, pinned to the top like a note on the studio wall. */
   .live-progress { position:relative;display:grid;gap:.3rem;margin-inline-end:auto;padding:.45rem .75rem .4rem;border:2px solid #172a45;border-radius:.5rem .7rem .55rem .8rem;background:#fffdf7;box-shadow:2px 2px 0 rgba(23,42,69,.16);rotate:-.5deg; }
   .live-progress::before { content:'';position:absolute;top:-.45rem;left:1.1rem;width:.8rem;height:.8rem;border-radius:50%;background:radial-gradient(circle at 35% 30%, #f6a1a1, #b54442 65%, #7d2422);box-shadow:1px 2px 2px rgba(23,42,69,.3); }
   :global(html.dark) .live-progress { background:#213a5d;border-color:rgba(255,253,247,.55); }
@@ -523,7 +520,6 @@
   .live-leave:disabled { opacity:.5;cursor:default; }
   .live-leave :global(svg) { width:.95rem;height:.95rem; }
   .live-left { margin:0;padding:.35rem .7rem;border-radius:.7rem;text-align:center;font-size:.85rem;font-weight:800;background:color-mix(in srgb, #c4522e 12%, transparent); }
-  .live-dots { display:inline-flex;gap:.3rem; }
   .live-dots i { width:.6rem;height:.6rem;border:2px solid currentColor;border-radius:50%;opacity:.45; }
   .live-dots i.done { background:currentColor;opacity:.8; }
   .live-dots i.now { background:#e6a527;border-color:#e6a527;opacity:1; }
@@ -531,12 +527,11 @@
   .live-bar i { display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg, var(--skill-play), #34824d);transition:width 1s linear, background-color .3s; }
   .live-bar::after { content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg, transparent 0 calc(10% - 1px), rgba(23,42,69,.18) calc(10% - 1px) 10%);pointer-events:none; }
   .live-bar i.low { background:#c4522e; }
-  .live-seats { display:flex;gap:.5rem; }
   .live-seats i { width:2.6rem;height:2.6rem;border:2px dashed currentColor;border-radius:50%;opacity:.45; }
   .live-seats i.taken { border-style:solid;background:#e6a527;opacity:1;animation:live-pop .4s cubic-bezier(.34,1.56,.64,1); }
   .live-seats i:not(.taken) { animation:live-pulse 1.6s ease-in-out infinite; }
   /* Every guess as a sticky note on the board, newest first. */
-  .live-feed { display:grid;gap:.5rem;padding:.75rem .85rem;border:2px solid color-mix(in srgb, currentColor 22%, transparent);border-radius:1rem;background:color-mix(in srgb, #fffdf7 42%, transparent); }
+  .live-feed { border:2px solid color-mix(in srgb, currentColor 22%, transparent);background:color-mix(in srgb, #fffdf7 42%, transparent); }
   .live-feed h2 { margin:0;font-size:.78rem;font-weight:900;letter-spacing:.06em;text-transform:uppercase;opacity:.7; }
   .live-feed ol { display:grid;gap:.5rem;max-height:11rem;margin:0;padding:.2rem .1rem 0;list-style:none;overflow-y:auto; }
   .live-feed li { position:relative;display:flex;gap:.45rem;align-items:baseline;padding:.4rem .6rem .5rem;border:1.5px solid rgba(23,42,69,.16);border-radius:.2rem .2rem .2rem .4rem;background:#fff7c9;box-shadow:1.5px 2px 0 rgba(23,42,69,.12);rotate:-.7deg;font-size:.92rem;animation:live-feed-in .35s cubic-bezier(.34,1.56,.64,1); }
@@ -555,11 +550,8 @@
   .live-card { position:relative;display:grid;justify-items:center;gap:.7rem;padding:1.1rem 1rem;border:2px solid #172a45;border-radius:.7rem .9rem .75rem 1rem;background:linear-gradient(160deg,#fffdf7,#fbf5e8);box-shadow:3px 3px 0 rgba(23,42,69,.16); }
   .live-card::before { content:'';position:absolute;top:-.45rem;left:1.2rem;width:2.4rem;height:.8rem;background:rgba(230,165,39,.5);box-shadow:inset 0 0 0 1px rgba(164,94,56,.25);transform:rotate(-4deg); }
   :global(html.dark) .live-card { background:linear-gradient(160deg,#24466d,#213a5d);border-color:rgba(255,253,247,.55);box-shadow:3px 3px 0 #0a1626; }
-  .live-stage { display:grid;gap:.7rem; }
   .live-canvas { border-radius:1rem;overflow:hidden;box-shadow:0 .35rem 0 color-mix(in srgb, currentColor 18%, transparent); }
-  .live-prompt { margin:0;text-align:center;font-size:1.08rem;font-weight:900; }
   .live-word { font-size:1.2rem; }
-  .live-options { display:grid;grid-template-columns:repeat(auto-fit, minmax(7.5rem, 1fr));gap:.55rem;width:100%; }
   .live-keys { margin:0;text-align:center;color:#5d6878;font-size:.75rem;font-weight:800;letter-spacing:.04em; }
   @media (pointer: coarse) { .live-keys { display:none; } }
   .live-choice { position:relative;display:grid;justify-items:center;gap:.3rem;padding:.85rem .5rem;border:2px solid currentColor;border-radius:.6rem .8rem .65rem .9rem;background:#fffdf7;color:inherit;font:inherit;font-weight:900;cursor:pointer;box-shadow:2px 2px 0 rgba(23,42,69,.14);transition:transform .12s ease, background .12s ease, rotate .12s ease; }
@@ -568,13 +560,11 @@
   .live-choice:disabled { opacity:.55;cursor:default; }
   .live-emoji { display:grid;place-items:center;width:2.6rem;height:2.6rem;border-radius:50%;background:color-mix(in srgb, var(--skill-play) 18%, transparent);font-size:1.7rem;line-height:1; }
   :global(html.dark) .live-choice { background:#213a5d; }
-  .live-times { display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.35rem; }
   .live-times span { display:inline-flex;align-items:center;gap:.25rem;flex:1 1 100%;justify-content:center;font-size:.9rem;font-weight:900; }
   .live-times span :global(svg) { width:1rem;height:1rem; }
   .live-times button { padding:.3rem .7rem;border:2px solid currentColor;border-radius:999px;background:none;color:inherit;font:inherit;font-size:.86rem;font-weight:800;cursor:pointer;transition:background .15s ease, scale .15s var(--ease-spring, ease); }
   .live-times button:active { scale:.94; }
   .live-times button[aria-checked='true'] { background:#e6a527;color:#172a45;border-color:#172a45;box-shadow:1.5px 1.5px 0 rgba(23,42,69,.25); }
-  .live-guess { display:flex;gap:.5rem; }
   .live-guess input { flex:1;min-width:0;padding:.65rem .85rem;border:2px solid currentColor;border-radius:.9rem;background:color-mix(in srgb, #fffdf7 55%, transparent);color:inherit;font:inherit;font-size:1.05rem;font-weight:800; }
   :global(html.dark) .live-guess input { background:rgba(255,253,247,.06); }
   .live-guess input.close { border-color:#e6a527;box-shadow:0 0 0 3px color-mix(in srgb, #e6a527 35%, transparent); }

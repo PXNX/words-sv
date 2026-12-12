@@ -181,7 +181,7 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
   {#if candidates.length === 0}
     <div class="note-play p-[1.25rem] text-accent text-[.9rem] font-extrabold text-center">{m.hangman_empty({}, { locale })}</div>
   {:else}
-    <div class="hm-theatre">
+    <div class="hm-theatre grid grid-cols-1 justify-items-center items-center w-full max-w-5xl justify-self-center gap-[clamp(1rem,3vw,2rem)]">
       <!-- The wings are set dressing: a playbill on one side, a ticket and a spotlight on the other. -->
       <aside class="hm-wing hm-wing-left" aria-hidden="true">
         <div class="hm-playbill">
@@ -192,8 +192,8 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
         </div>
       </aside>
 
-      <div class="hm-panel panel-play">
-        <div class="hm-proscenium" class:hm-proscenium-won={won} class:hm-proscenium-lost={lost}>
+      <div class="hm-panel panel-play w-[min(100%,30rem)] grid justify-items-center gap-3 pt-[.7rem] px-[.7rem] pb-[.9rem]">
+        <div class="hm-proscenium relative isolate grid justify-items-center items-end w-full min-h-[clamp(10.5rem,27vh,13.5rem)] overflow-hidden" class:hm-proscenium-won={won} class:hm-proscenium-lost={lost}>
           <svg class="hm-backdrop" viewBox="0 0 320 220" preserveAspectRatio="none" aria-hidden="true">
             <!-- back wall and the pool of spotlight on it -->
             <rect width="320" height="220" class="hm-wall" />
@@ -226,8 +226,8 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
             <span class="hm-flash" class:hm-flash-hit={notice?.tone === 'hit'} class:hm-flash-miss={notice?.tone === 'miss'} aria-hidden="true"></span>
           {/key}
 
-          <div class="hm-actors">
-            <svg bind:this={figure} viewBox="0 0 120 140" class="hm-figure" fill="none" aria-hidden="true">
+          <div class="hm-actors relative z-[2] flex items-end justify-center gap-[clamp(.2rem,2vw,.8rem)] w-full pt-[clamp(.5rem,2vw,.9rem)] px-[clamp(.5rem,2vw,1rem)] pb-[1.35rem]">
+            <svg bind:this={figure} viewBox="0 0 120 140" class="hm-figure w-[clamp(6.4rem,26vw,8rem)] h-auto flex-none" fill="none" aria-hidden="true">
               <ellipse cx="54" cy="134" rx="46" ry="4" class="hm-ground" />
               <!-- gallows: inked wood with a little grain -->
               <g class="hm-gallows">
@@ -280,15 +280,15 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
           </div>
 
           <!-- footlights: one goes dark for every wrong letter -->
-          <div class="hm-footlights" aria-hidden="true">
+          <div class="hm-footlights absolute bottom-[.42rem] left-1/2 z-[2] flex gap-[.45rem] -translate-x-1/2" aria-hidden="true">
             {#each Array(HANGMAN_LIVES) as _, index}
               <span class="hm-footlight" class:hm-footlight-out={index >= triesLeft}></span>
             {/each}
           </div>
         </div>
 
-        <div class="hm-board">
-          <div class="hm-slots" role="img" aria-label={wordLabel} lang={language} dir={direction}>
+        <div class="hm-board grid justify-items-center gap-[.6rem] w-full px-[clamp(.15rem,1.5vw,.5rem)]">
+          <div class="hm-slots flex flex-wrap justify-center gap-[clamp(.22rem,1.2vw,.38rem)] text-[clamp(1.35rem,7vw,2.15rem)]" role="img" aria-label={wordLabel} lang={language} dir={direction}>
             {#each letters as letter, index (index)}
               {@const shown = guessedSet.has(letter)}
               <span class="hm-slot" class:hm-slot-missed={lost && !shown} class:hm-slot-won={won}>
@@ -297,13 +297,13 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
             {/each}
           </div>
 
-          <p class="hm-notice" aria-live="polite">
+          <p class="hm-notice min-h-[1.1rem] m-0 text-center text-sm font-extrabold" aria-live="polite">
             {#if !finished && notice}
               {#key notice.text}<span class="hm-notice-text hm-notice-{notice.tone}">{notice.text}</span>{/key}
             {/if}
           </p>
 
-          <div class="hm-hud">
+          <div class="hm-hud flex flex-wrap items-center justify-center gap-[.4rem] w-full">
             <span class="hm-hud-cell hm-hud-tries" role="img" aria-label={triesLabel}>
               <svg class="hm-hud-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.2S3.8 15.4 2.2 10.6C1.1 7.4 3.2 4.6 6.2 4.6c1.8 0 3.2 1 3.8 2.2.6-1.2 2-2.2 3.8-2.2 3 0 5.1 2.8 4 6-1.6 4.8-9.8 9.6-9.8 9.6Z" /></svg>
               <b class="hm-hud-count" aria-hidden="true">{triesLeft}</b>
@@ -328,7 +328,7 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
               <p class="hm-reveal-result" class:text-success={won} class:text-error={lost}>{resultText}</p>
               <p class="hm-reveal-word" lang={language} dir={direction}>{revealSpelling}</p>
               {#if revealDefinition}<p class="hm-reveal-def" lang={language} dir={direction}>{revealDefinition}</p>{/if}
-              <div class="hm-reveal-actions">
+              <div class="hm-reveal-actions flex flex-wrap items-center justify-center gap-[.6rem] mt-[.2rem]">
                 <a class="hm-reveal-link" href={revealHref} target="_blank" rel="noreferrer">Wiktionary</a>
                 <button class="btn-play btn-play-go" onclick={start}>{m.hangman_new_word({}, { locale })}</button>
               </div>
@@ -382,37 +382,11 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
   }
 
   /* ---- the three-part stage: wings, play panel, wings --------------------------------------- */
-  .hm-theatre {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    justify-items: center;
-    align-items: center;
-    width: 100%;
-    max-width: 64rem;
-    justify-self: center;
-    gap: clamp(1rem, 3vw, 2rem);
-  }
   /* Below a wide desktop there is no room for the wings; the panel takes the whole width. */
   .hm-wing { display: none; }
 
-  .hm-panel {
-    width: min(100%, 30rem);
-    display: grid;
-    justify-items: center;
-    gap: .75rem;
-    padding: .7rem .7rem .9rem;
-  }
-
   /* ---- proscenium: the framed stage the figure plays on ------------------------------------- */
   .hm-proscenium {
-    position: relative;
-    isolation: isolate;
-    display: grid;
-    justify-items: center;
-    align-items: end;
-    width: 100%;
-    min-height: clamp(10.5rem, 27vh, 13.5rem);
-    overflow: hidden;
     border: 2px solid var(--hm-arch);
     border-radius: 18px 11px 16px 12px / 12px 16px 11px 18px;
     background: linear-gradient(180deg, var(--hm-wall), var(--hm-wall-2));
@@ -457,17 +431,6 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
   .hm-flash-miss { background: radial-gradient(circle at 50% 55%, rgba(181, 68, 66, .45), transparent 70%); animation: hm-flash .45s ease-out both; }
   @keyframes hm-flash { 0% { opacity: 0; } 22% { opacity: 1; } 100% { opacity: 0; } }
 
-  .hm-actors {
-    position: relative;
-    z-index: 2;
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    gap: clamp(.2rem, 2vw, .8rem);
-    width: 100%;
-    padding: clamp(.5rem, 2vw, .9rem) clamp(.5rem, 2vw, 1rem) 1.35rem;
-  }
-  .hm-figure { width: clamp(6.4rem, 26vw, 8rem); height: auto; flex: none; }
   .hm-audience { min-width: 0; padding-bottom: .2rem; }
   /* Lilith shares the small stage, so her bubble may not run into the curtains. */
   .hm-audience :global(.companion) { min-width: 0; }
@@ -496,7 +459,6 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
   .hm-part { stroke-dasharray: 1; stroke-dashoffset: 0; animation: hm-draw .38s cubic-bezier(.4, 0, .2, 1) both; }
   @keyframes hm-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 
-  .hm-footlights { position: absolute; bottom: .42rem; left: 50%; z-index: 2; display: flex; gap: .45rem; transform: translateX(-50%); }
   .hm-footlight {
     width: .5rem;
     height: .5rem;
@@ -509,9 +471,6 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
   :global(html.dark) .hm-footlight-out { background: rgba(255, 253, 247, .22); }
 
   /* ---- board: slots, notice, HUD, reveal ---------------------------------------------------- */
-  .hm-board { display: grid; justify-items: center; gap: .6rem; width: 100%; padding: 0 clamp(.15rem, 1.5vw, .5rem); }
-
-  .hm-slots { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(.22rem, 1.2vw, .38rem); font-size: clamp(1.35rem, 7vw, 2.15rem); }
   /* Carved tiles rather than bare underlines: paper, a bevel and a nail at the top corner. */
   .hm-slot {
     position: relative;
@@ -546,7 +505,6 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
   :global(html.dark) .hm-notice-miss { color: #f08a80; }
   :global(html.dark) .hm-hud-tries { color: #f08a80; }
 
-  .hm-notice { min-height: 1.1rem; margin: 0; text-align: center; font-size: .875rem; font-weight: 800; }
   .hm-notice-text { display: inline-block; }
   .hm-notice-hit { color: var(--color-success); animation: hm-notice-hit .38s var(--ease-spring) both; }
   .hm-notice-miss { color: var(--color-error); animation: hm-notice-miss .38s ease both; }
@@ -554,7 +512,6 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
   @keyframes hm-notice-hit { from { transform: translateY(.25rem) scale(.86); opacity: 0; } }
   @keyframes hm-notice-miss { 20% { transform: translateX(-4px); } 50% { transform: translateX(3px); } 80% { transform: translateX(-1px); } }
 
-  .hm-hud { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .4rem; width: 100%; }
   .hm-hud-cell {
     display: inline-flex;
     align-items: center;
@@ -630,7 +587,6 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
   :global(html.dark) .hm-reveal-result { background: #213a5d; }
   .hm-reveal-word { margin: 0; color: var(--color-base-content); font-family: 'DM Serif Display', serif; font-size: 1.4rem; line-height: 1.15; }
   .hm-reveal-def { margin: 0; max-width: 22rem; color: color-mix(in oklch, var(--color-base-content) 72%, transparent); font-size: .875rem; font-weight: 700; line-height: 1.4; }
-  .hm-reveal-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .6rem; margin-top: .2rem; }
   .hm-reveal-link { color: var(--color-accent); font-size: .84rem; font-weight: 800; text-underline-offset: 2px; }
   .hm-reveal-link:focus-visible { outline: 3px dashed #e6a527; outline-offset: 3px; border-radius: 4px; }
 

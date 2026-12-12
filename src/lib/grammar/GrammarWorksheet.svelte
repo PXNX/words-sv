@@ -35,28 +35,28 @@
 </script>
 
 <article
-  class="worksheet {className}"
+  class="worksheet {className} relative w-[min(100%,28rem)] min-h-[11.5rem] grid content-center justify-items-center gap-[0.8rem] pt-[clamp(1.2rem,6vw,2rem)] pe-[clamp(1.2rem,6vw,2rem)] pb-[clamp(1.2rem,6vw,2rem)] ps-[clamp(2rem,8vw,2.6rem)] text-center"
   class:is-correct={status === 'correct'}
   class:is-wrong={status === 'wrong'}
   data-mode={mode}
 >
-  <span class="worksheet-holes" aria-hidden="true"></span>
+  <span class="worksheet-holes absolute top-1/2 left-[clamp(0.5rem,2vw,0.7rem)] grid gap-[clamp(1.6rem,5vw,2.2rem)] -translate-y-1/2" aria-hidden="true"></span>
 
   {#if tag}
-    <p class="worksheet-tag"><span>{tag}</span></p>
+    <p class="worksheet-tag relative z-[1] m-0 inline-flex"><span>{tag}</span></p>
   {/if}
 
-  <p class="worksheet-line" lang={lang} dir={direction}>
+  <p class="worksheet-line relative z-[1] m-0 max-w-full text-base-content text-[clamp(1.45rem,6.4vw,2.4rem)] font-normal tracking-[0.03em] leading-[1.35] wrap-anywhere" lang={lang} dir={direction}>
     {#if before}{before}{/if}
     {#if question}
       {#if highlight && after.includes(highlight)}
         {@const highlightIndex = after.indexOf(highlight)}
-        {after.slice(0, highlightIndex)}<mark class="worksheet-mark">{highlight}</mark>{after.slice(highlightIndex + highlight.length)}
+        {after.slice(0, highlightIndex)}<mark class="worksheet-mark px-[0.12em] py-0">{highlight}</mark>{after.slice(highlightIndex + highlight.length)}
       {:else}
         {after}
       {/if}
     {:else}
-      <span class="worksheet-gap">___</span>{(/^[.,!?]/u).test(after) ? '' : ' '}{after}
+      <span class="worksheet-gap relative inline-block z-0 min-w-[2.4ch] px-[0.35rem] py-0 text-[var(--mode-accent,var(--skill-grammar))] font-normal leading-[1.1]">___</span>{(/^[.,!?]/u).test(after) ? '' : ' '}{after}
     {/if}
   </p>
 
@@ -64,7 +64,7 @@
 
   {#if status}
     <!-- The verdict is announced by the feedback card below; this corner mark is only the stamp. -->
-    <span class="worksheet-stamp" class:worksheet-stamp-right={status === 'correct'} class:worksheet-stamp-wrong={status === 'wrong'} aria-hidden="true">
+    <span class="worksheet-stamp absolute top-[0.9rem] right-[0.9rem] z-[2] grid place-items-center w-[2.1rem] h-[2.1rem] text-[1.15rem] font-black leading-none rotate-[-12deg]" class:worksheet-stamp-right={status === 'correct'} class:worksheet-stamp-wrong={status === 'wrong'} aria-hidden="true">
       {status === 'correct' ? '✓' : '✗'}
     </span>
   {/if}
@@ -72,14 +72,6 @@
 
 <style>
   .worksheet {
-    position: relative;
-    width: min(100%, 28rem);
-    min-height: 11.5rem;
-    display: grid;
-    align-content: center;
-    justify-items: center;
-    gap: 0.8rem;
-    padding: clamp(1.2rem, 6vw, 2rem) clamp(1.2rem, 6vw, 2rem) clamp(1.2rem, 6vw, 2rem) clamp(2rem, 8vw, 2.6rem);
     border: 2px solid var(--play-line, #172a45);
     border-radius: 18px 12px 17px 13px / 13px 17px 12px 18px;
     background-color: #fffdf7;
@@ -87,7 +79,6 @@
       linear-gradient(180deg, rgba(255, 255, 255, 0.55), transparent 38%),
       repeating-linear-gradient(0deg, transparent 0 1.85rem, rgba(23, 42, 69, 0.055) 1.85rem calc(1.85rem + 1px));
     box-shadow: 4px 4px 0 var(--play-line, #172a45);
-    text-align: center;
     transition: box-shadow 0.2s ease, border-color 0.2s ease;
   }
   /* The red margin line of a ruled page, just inside the punched holes. */
@@ -118,14 +109,6 @@
   :global(html.dark) .worksheet::after { border-color: rgba(255, 253, 247, 0.14); }
 
   /* Two punched holes down the margin. */
-  .worksheet-holes {
-    position: absolute;
-    top: 50%;
-    left: clamp(0.5rem, 2vw, 0.7rem);
-    display: grid;
-    gap: clamp(1.6rem, 5vw, 2.2rem);
-    translate: 0 -50%;
-  }
   .worksheet-holes::before,
   .worksheet-holes::after {
     content: '';
@@ -143,14 +126,7 @@
   }
 
   /* The task tag is a stamp: uppercase, inked, a little off the straight. */
-  .worksheet-tag {
-    position: relative;
-    z-index: 1;
-    margin: 0;
-    display: inline-flex;
-  }
   .worksheet-tag span {
-    display: inline-block;
     padding: 0.14rem 0.6rem;
     border: 1.5px solid color-mix(in oklch, var(--mode-accent, var(--skill-grammar)) 70%, var(--ink));
     border-radius: 5px 3px 6px 4px;
@@ -170,30 +146,12 @@
 
   /* The sentence itself: the display serif, set on the ruled line. */
   .worksheet-line {
-    position: relative;
-    z-index: 1;
-    margin: 0;
-    max-width: 100%;
-    color: var(--color-base-content);
     font-family: 'DM Serif Display', serif;
-    font-size: clamp(1.45rem, 6.4vw, 2.4rem);
-    font-weight: 400;
-    letter-spacing: 0.03em;
-    line-height: 1.35;
-    overflow-wrap: anywhere;
   }
 
   /* The gap is inked in, not just dotted: a green wash behind a heavy baseline. */
   .worksheet-gap {
-    position: relative;
-    display: inline-block;
-    z-index: 0;
-    min-width: 2.4ch;
-    padding: 0 0.35rem;
-    color: var(--mode-accent, var(--skill-grammar));
     border-bottom: 3px solid currentColor;
-    font-weight: 400;
-    line-height: 1.1;
     animation: worksheet-gap-pulse 2.6s ease-in-out infinite;
   }
   .worksheet-gap::before {
@@ -211,7 +169,6 @@
 
   /* A word to notice inside a full sentence: a highlighter stroke. */
   .worksheet-mark {
-    padding: 0 0.12em;
     border-radius: 3px 2px 4px 2px;
     background: color-mix(in oklch, var(--sun) 45%, transparent);
     color: inherit;
@@ -247,21 +204,9 @@
 
   /* The corner stamp: a round ink mark that lands with a small turn. */
   .worksheet-stamp {
-    position: absolute;
-    top: 0.9rem;
-    right: 0.9rem;
-    z-index: 2;
-    display: grid;
-    place-items: center;
-    width: 2.1rem;
-    height: 2.1rem;
     border: 2px solid currentColor;
     border-radius: 48% 52% 50% 50% / 52% 48% 52% 48%;
     color: var(--no);
-    font-size: 1.15rem;
-    font-weight: 900;
-    line-height: 1;
-    rotate: -12deg;
     animation: worksheet-stamp-in 0.4s var(--ease-spring) both;
   }
   .worksheet-stamp-right { color: var(--go); rotate: 8deg; }

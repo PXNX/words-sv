@@ -202,21 +202,21 @@
   {#if candidates.length === 0}
     <div class="note-play relative z-[1] p-[1.25rem] text-accent text-[.9rem] font-extrabold text-center">{m.anagram_empty({}, { locale })}</div>
   {:else}
-    <div class="anagram-court">
+    <div class="anagram-court relative z-[1] grid grid-cols-1 justify-items-center items-center gap-[clamp(1rem,3vw,2.2rem)] w-full min-h-0">
       <aside class="anagram-side anagram-side-left" aria-hidden="true"><AnagramScenery part="left" /></aside>
 
-      <div class="panel-play anagram-panel justify-self-center grid content-center justify-items-center gap-[1rem] px-[clamp(1rem,5vw,1.6rem)] py-[clamp(1rem,4vw,1.4rem)]" class:anagram-panel-won={won} class:anagram-panel-shake={shaking}>
-        <div class="anagram-hud">
-          <span class="anagram-stat anagram-stat-pool">
-            <span class="anagram-stat-value">{num(pool.length)}</span>
+      <div class="panel-play anagram-panel relative w-[min(100%,30rem)] justify-self-center grid content-center justify-items-center gap-[1rem] px-[clamp(1rem,5vw,1.6rem)] py-[clamp(1rem,4vw,1.4rem)]" class:anagram-panel-won={won} class:anagram-panel-shake={shaking}>
+        <div class="anagram-hud flex flex-wrap justify-center gap-[.4rem] w-full">
+          <span class="anagram-stat anagram-stat-pool inline-flex items-baseline gap-[.3rem] pt-[.16rem] px-[.55rem] pb-[.2rem] rounded-full text-[.66rem] font-black tracking-[.07em] leading-[1.1] uppercase">
+            <span class="anagram-stat-value font-['DM_Serif_Display'] text-base tracking-normal">{num(pool.length)}</span>
             <span class="anagram-stat-label">{m.anagram_pool({}, { locale })}</span>
           </span>
-          <span class="anagram-stat anagram-stat-word">
-            <span class="anagram-stat-value">{num(answer.length)}<span class="anagram-stat-of">/</span>{num(target.length)}</span>
+          <span class="anagram-stat anagram-stat-word inline-flex items-baseline gap-[.3rem] pt-[.16rem] px-[.55rem] pb-[.2rem] rounded-full text-[.66rem] font-black tracking-[.07em] leading-[1.1] uppercase">
+            <span class="anagram-stat-value font-['DM_Serif_Display'] text-base tracking-normal">{num(answer.length)}<span class="anagram-stat-of mx-[.05rem] opacity-[.45]">/</span>{num(target.length)}</span>
             <span class="anagram-stat-label">{m.anagram_answer({}, { locale })}</span>
           </span>
-          <span class="anagram-stat anagram-stat-rounds">
-            <span class="anagram-stat-value">{num(winCombo)}</span>
+          <span class="anagram-stat anagram-stat-rounds inline-flex items-baseline gap-[.3rem] pt-[.16rem] px-[.55rem] pb-[.2rem] rounded-full text-[.66rem] font-black tracking-[.07em] leading-[1.1] uppercase">
+            <span class="anagram-stat-value font-['DM_Serif_Display'] text-base tracking-normal">{num(winCombo)}</span>
             <span class="anagram-stat-label">{m.completed({}, { locale })}</span>
           </span>
         </div>
@@ -236,22 +236,22 @@
 
         <div class="grid justify-items-center gap-[.35rem] w-full">
           <p class="anagram-label">{m.anagram_build({}, { locale })}</p>
-          <div bind:this={slotsEl} class="anagram-slots flex flex-wrap justify-center gap-[.4rem]" class:anagram-shake={shaking} role="group" aria-label={m.anagram_answer({}, { locale })}>
+          <div bind:this={slotsEl} class="anagram-slots relative w-full pt-[.3rem] px-[.4rem] pb-[.5rem] rounded-[14px] flex flex-wrap justify-center gap-[.4rem]" class:anagram-shake={shaking} role="group" aria-label={m.anagram_answer({}, { locale })}>
             {#each answer as tile (tile.id)}
               <button
                 type="button"
-                class="anagram-tile anagram-tile-answer"
+                class="anagram-tile anagram-tile-answer relative grid place-items-center w-[clamp(2.6rem,11vw,3.2rem)] h-[clamp(2.8rem,12vw,3.4rem)] p-0 rounded-[12px_8px_11px_9px] font-['DM_Serif_Display'] text-[clamp(1.2rem,5.5vw,1.55rem)] leading-none cursor-pointer"
                 class:anagram-tile-flying={flight?.id === tile.id}
                 style={flightStyle(tile)}
                 onclick={() => unpick(tile)}
                 animate:flip={{ duration: moveDuration }}
                 aria-label={tile.letter}
               >
-                <span>{tile.letter}</span>
+                <span class="relative z-[1]">{tile.letter}</span>
               </button>
             {/each}
             {#each Array(Math.max(0, target.length - answer.length)) as _, index (index)}
-              <span class="anagram-slot" aria-hidden="true"></span>
+              <span class="anagram-slot relative w-[clamp(2.6rem,11vw,3.2rem)] h-[clamp(2.8rem,12vw,3.4rem)] rounded-[12px_8px_11px_9px]" aria-hidden="true"></span>
             {/each}
           </div>
         </div>
@@ -262,13 +262,13 @@
             {#each pool as tile (tile.id)}
               <button
                 type="button"
-                class="anagram-tile anagram-tile-pool"
+                class="anagram-tile anagram-tile-pool relative grid place-items-center w-[clamp(2.6rem,11vw,3.2rem)] h-[clamp(2.8rem,12vw,3.4rem)] p-0 rounded-[12px_8px_11px_9px] font-['DM_Serif_Display'] text-[clamp(1.2rem,5.5vw,1.55rem)] leading-none cursor-pointer"
                 class:anagram-tile-return={returned === tile.id}
                 onclick={(event) => pick(tile, event)}
                 animate:flip={{ duration: moveDuration }}
                 aria-label={tile.letter}
               >
-                <span>{tile.letter}</span>
+                <span class="relative z-[1]">{tile.letter}</span>
               </button>
             {/each}
             {#if pool.length === 0 && !won}
@@ -285,13 +285,13 @@
         {/if}
 
         {#if won}
-          <div class="anagram-result" role="status">
+          <div class="anagram-result relative grid justify-items-center gap-[.35rem] w-full pt-[1.15rem] px-[.9rem] pb-[.95rem] text-center" role="status">
             <ConfettiBurst active={won} />
             <span class="anagram-stamp" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5 10 17.5 19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
             </span>
             <p class="anagram-result-kicker">{m.anagram_win({}, learn)}</p>
-            <div class="anagram-solved-strip" aria-hidden="true" dir={direction}>
+            <div class="anagram-solved-strip flex justify-center gap-[.22rem]" aria-hidden="true" dir={direction}>
               {#each Array.from(target) as letter, index (index)}
                 <span class="anagram-solved-tile" style="--i:{index}">{letter}</span>
               {/each}
@@ -312,17 +312,6 @@
 <style>
   /* The stage: scenery sits behind the panel, and on a wide screen two small props flank it. */
   .anagram-stage { position: relative; isolation: isolate; }
-  .anagram-court {
-    position: relative;
-    z-index: 1;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    justify-items: center;
-    align-items: center;
-    gap: clamp(1rem, 3vw, 2.2rem);
-    width: 100%;
-    min-height: 0;
-  }
   .anagram-side { display: none; }
   /* Only a page with room beside the 30rem play column gets the extra props. */
   @media (min-width: 1024px) {
@@ -333,8 +322,6 @@
   }
 
   .anagram-panel {
-    position: relative;
-    width: min(100%, 30rem);
     background-image:
       radial-gradient(circle at 16% 8%, color-mix(in oklch, var(--skill-play) 13%, transparent), transparent 44%),
       radial-gradient(circle at 88% 92%, color-mix(in oklch, var(--sun) 16%, transparent), transparent 48%);
@@ -367,25 +354,13 @@
   }
 
   /* HUD: the numbers the round already keeps, as small kitchen labels. */
-  .anagram-hud { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; width: 100%; }
   .anagram-stat {
-    display: inline-flex;
-    align-items: baseline;
-    gap: .3rem;
-    padding: .16rem .55rem .2rem;
     border: 1.5px solid color-mix(in oklch, var(--ink) 22%, transparent);
-    border-radius: 999px;
     background: color-mix(in oklch, var(--paper-2) 62%, transparent);
     color: var(--ink-soft);
-    font-size: .66rem;
-    font-weight: 900;
-    letter-spacing: .07em;
-    line-height: 1.1;
-    text-transform: uppercase;
   }
-  .anagram-stat-value { font-family: 'DM Serif Display', serif; font-size: 1rem; letter-spacing: 0; color: var(--ink); }
+  .anagram-stat-value { color: var(--ink); }
   .anagram-stat-word .anagram-stat-value { color: var(--skill-play); }
-  .anagram-stat-of { margin: 0 .05rem; opacity: .45; }
   .anagram-stat-pool::before,
   .anagram-stat-word::before,
   .anagram-stat-rounds::before {
@@ -414,29 +389,18 @@
    */
   .anagram-tile {
     --tile-tint: var(--sun);
-    position: relative;
-    display: grid;
-    place-items: center;
-    width: clamp(2.6rem, 11vw, 3.2rem);
-    height: clamp(2.8rem, 12vw, 3.4rem);
-    padding: 0;
     border: 2px solid color-mix(in oklch, var(--clay) 50%, var(--ink));
-    border-radius: 12px 8px 11px 9px;
     background-color: var(--paper, #fffdf7);
     background-image:
       linear-gradient(180deg, rgba(255, 255, 255, .5), transparent 42%),
       repeating-linear-gradient(96deg, transparent 0 7px, rgba(120, 74, 38, .055) 7px 8px),
       linear-gradient(160deg, color-mix(in oklch, var(--tile-tint) 30%, var(--paper)), color-mix(in oklch, var(--clay) 15%, var(--paper)));
     color: var(--ink, #172a45);
-    font-family: 'DM Serif Display', serif;
-    font-size: clamp(1.2rem, 5.5vw, 1.55rem);
-    line-height: 1;
     box-shadow:
       inset 0 1px 0 rgba(255, 253, 247, .8),
       inset 0 -3px 0 rgba(120, 74, 38, .16),
       2px 3px 0 rgba(23, 42, 69, .22),
       0 6px 10px -6px rgba(23, 42, 69, .35);
-    cursor: pointer;
     -webkit-tap-highlight-color: transparent;
     transition: translate var(--dur-quick) var(--ease-out), rotate var(--dur-quick) var(--ease-out), box-shadow var(--dur-quick) var(--ease-out);
   }
@@ -460,7 +424,6 @@
     border-radius: 7px 5px 7px 5px;
     pointer-events: none;
   }
-  .anagram-tile > span { position: relative; z-index: 1; }
   .anagram-tile-pool { --tile-tint: var(--sun); }
   .anagram-tile-answer { --tile-tint: var(--go); }
   @media (hover: hover) {
@@ -499,7 +462,6 @@
   }
 
   /* The answer line: a stitched slot with empty places sewn along it. */
-  .anagram-slots { position: relative; width: 100%; padding: .3rem .4rem .5rem; border-radius: 14px; }
   .anagram-slots::before {
     content: '';
     position: absolute;
@@ -508,11 +470,7 @@
     border-top: 2px dashed color-mix(in oklch, var(--ink) 24%, transparent);
   }
   .anagram-slot {
-    position: relative;
-    width: clamp(2.6rem, 11vw, 3.2rem);
-    height: clamp(2.8rem, 12vw, 3.4rem);
     border: 2px dashed color-mix(in oklch, var(--ink) 30%, transparent);
-    border-radius: 12px 8px 11px 9px;
     background:
       radial-gradient(circle at 50% 118%, color-mix(in oklch, var(--skill-play) 20%, transparent), transparent 68%),
       color-mix(in oklch, var(--paper-2) 55%, transparent);
@@ -560,18 +518,11 @@
 
   /* Round-end card: a stamped recipe slip with the word, its meaning and the replay. */
   .anagram-result {
-    position: relative;
-    display: grid;
-    justify-items: center;
-    gap: .35rem;
-    width: 100%;
-    padding: 1.15rem .9rem .95rem;
     border: 2px dashed color-mix(in oklch, var(--go) 55%, var(--ink));
     border-radius: 16px 11px 15px 12px / 12px 15px 11px 16px;
     background:
       radial-gradient(circle at 50% 0%, color-mix(in oklch, var(--go) 16%, transparent), transparent 62%),
       color-mix(in oklch, var(--go-soft) 45%, var(--paper));
-    text-align: center;
     animation: anagram-reveal .45s var(--ease-spring) both;
   }
   :global(html.dark) .anagram-result {
@@ -600,7 +551,6 @@
   :global(html.dark) .anagram-stamp { background: #213a5d; color: #7fc08f; border-color: #7fc08f; }
   .anagram-result-kicker { margin: 0; color: var(--go, #3f8a5a); font-size: .9rem; font-weight: 800; letter-spacing: .02em; }
   :global(html.dark) .anagram-result-kicker { color: #7fc08f; }
-  .anagram-solved-strip { display: flex; justify-content: center; gap: .22rem; }
   .anagram-solved-tile {
     display: grid;
     place-items: center;

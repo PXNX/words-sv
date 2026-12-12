@@ -652,20 +652,20 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
   aria-label={labels.grid}
 >
   <!-- The round's own data, at a glance: round number, words found and cells filled. -->
-  <div class="circle-hud">
-    <span class="hud-round" role="img" aria-label={`${stageLabel} ${roundNumber}`}>
+  <div class="circle-hud flex items-center gap-[.45rem] px-[.15rem] leading-none font-['DM_Sans']">
+    <span class="hud-round inline-flex items-baseline gap-[.18rem] pt-[.12rem] px-[.4rem] pb-[.1rem]" role="img" aria-label={`${stageLabel} ${roundNumber}`}>
       <span class="hud-round-mark" aria-hidden="true">№</span>
       <b aria-hidden="true">{roundNumber}</b>
     </span>
-    <span class="hud-meter hud-words" role="img" aria-label={labels.progress}>
-      <span class="hud-pips" aria-hidden="true">
+    <span class="hud-meter hud-words inline-flex items-center gap-[.34rem]" role="img" aria-label={labels.progress}>
+      <span class="hud-pips flex gap-[.18rem]" aria-hidden="true">
         {#each currentRound.words as word (word)}
           <i class:done={solvedSet.has(word)} class:next={word === nextWord}></i>
         {/each}
       </span>
       <b aria-hidden="true">{wordSolved}<span>/{wordTotal}</span></b>
     </span>
-    <span class="hud-meter hud-cells" role="img" aria-label={`${labels.grid} ${cellFilled}/${cellTotal}`}>
+    <span class="hud-meter hud-cells inline-flex items-center gap-[.34rem] ms-auto" role="img" aria-label={`${labels.grid} ${cellFilled}/${cellTotal}`}>
       <span class="hud-bar" aria-hidden="true"><i style={`--fill:${cellTotal ? cellFilled / cellTotal : 0}`}></i></span>
       <b aria-hidden="true">{cellFilled}<span>/{cellTotal}</span></b>
     </span>
@@ -715,9 +715,9 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
           >
             {#if number}<span class="cell-number" aria-hidden="true">{number}</span>{/if}
             {#if solved}
-              <span class="cell-letter is-solved" aria-hidden="true">{cell.letter}</span>
+              <span class="cell-letter is-solved relative z-[1] block leading-none" aria-hidden="true">{cell.letter}</span>
             {:else if typing}
-              {#key typingLetter}<span class="cell-letter is-typing" aria-hidden="true">{typingLetter}</span>{/key}
+              {#key typingLetter}<span class="cell-letter is-typing relative z-[1] block leading-none" aria-hidden="true">{typingLetter}</span>{/key}
             {/if}
           </div>{:else}<div class="aspect-square"></div>{/if}
         {/each}
@@ -729,14 +729,14 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
 
 <div class={selectionAreaClasses()} aria-live="polite">
   {#if celebration}
-    <div class="round-end-card">
+    <div class="round-end-card relative z-[56] flex items-center justify-center gap-[.6rem] w-full m-0 py-[.3rem] px-[clamp(.5rem,2vw,.9rem)]">
       <ConfettiBurst active={celebration} />
       <span class="round-end-figure block w-[2.4rem] h-[3rem] flex-none [&_.story-character]:w-full [&_.story-character]:h-full" aria-hidden="true"><StoryCharacter id="lilith" mood="happy" /></span>
-      <span class="round-end-copy">
+      <span class="round-end-copy grid gap-[.08rem] justify-items-start min-w-0 text-start">
         <strong class="text-success font-['DM_Serif_Display'] text-[1.05rem] font-normal tracking-[-.02em] leading-none">{labels.allDone}</strong>
         <span class="round-end-progress">{labels.progress}</span>
         <small class="block text-base-content dark:text-base-content/74 font-['DM_Sans'] text-[.8125rem] font-extrabold tracking-[.06em] leading-[1.2] uppercase">{labels.time} <b class="text-success font-['DM_Serif_Display'] text-[1rem] tracking-normal">{formatDuration(completedDuration)}</b></small>
-        <span class="round-end-chips" aria-hidden="true">{#each solvedWords as word (word)}<i lang={settings.lang} dir={direction}>{word}</i>{/each}</span>
+        <span class="round-end-chips flex flex-wrap gap-[.16rem] max-w-[min(22rem,48vw)] mt-[.1rem]" aria-hidden="true">{#each solvedWords as word (word)}<i lang={settings.lang} dir={direction}>{word}</i>{/each}</span>
       </span>
       <button class="btn-play btn-play-go btn-play-sm disabled:cursor-wait disabled:opacity-80" onclick={continueRound} disabled={loadingNextRound} aria-busy={loadingNextRound}>
         {#if loadingNextRound}<IconProgressActivity class="w-[.85rem] h-[.85rem] animate-[startup-spin_1s_linear_infinite] motion-reduce:animate-none" aria-hidden="true" />{/if}
@@ -745,7 +745,7 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
     </div>
   {:else}
     {#if idleHintReady}<button class="btn-play btn-play-sm absolute z-[70] top-[.48rem] left-0 gap-[.3rem] px-[.6rem] text-accent opacity-0 translate-y-1 animate-[hint-fade-in_.28s_cubic-bezier(.23,1,.32,1)_forwards]" onclick={showIdleHint}><IconHelp class="w-[.9rem] h-[.9rem]" aria-hidden="true" /><span>{labels.idleHint}</span></button>{/if}
-    <div class="clue-card" class:is-correct={feedback === 'correct'} class:is-wrong={feedback === 'wrong'} class:is-repeat={feedback === 'repeat'}>
+    <div class="clue-card relative isolate grid justify-items-center gap-[.15rem] w-[min(100%_-_1.1rem,40rem)] mx-auto pt-[.35rem] px-[.8rem] pb-[.3rem]" class:is-correct={feedback === 'correct'} class:is-wrong={feedback === 'wrong'} class:is-repeat={feedback === 'repeat'}>
       {#key revealedHintWord}
         <span class="clue-stamp" aria-hidden="true">{showDefinitions ? m.mode_definitions({}, { locale: settings.interfaceLocale }) : m.mode_crossword({}, { locale: settings.interfaceLocale })}</span>
         <div
@@ -836,21 +836,9 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
   }
 
   /* ---- HUD -------------------------------------------------------------------------- */
-  .circle-hud {
-    display: flex;
-    align-items: center;
-    gap: .45rem;
-    padding: 0 .15rem;
-    color: var(--ink);
-    font-family: 'DM Sans', sans-serif;
-    line-height: 1;
-  }
+  .circle-hud { color: var(--ink); }
   :global(html.dark) .circle-hud { color: #fffdf7; }
   .hud-round {
-    display: inline-flex;
-    align-items: baseline;
-    gap: .18rem;
-    padding: .12rem .4rem .1rem;
     border: 1.5px solid color-mix(in oklch, var(--ink) 35%, transparent);
     border-radius: 5px 4px 6px 4px / 4px 6px 4px 5px;
     background: color-mix(in oklch, #fffdf7 72%, transparent);
@@ -861,8 +849,6 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
   :global(html.dark) .hud-round-mark { color: var(--sun); }
   .hud-round b { font-size: .7rem; font-weight: 900; letter-spacing: .03em; }
 
-  .hud-meter { display: inline-flex; align-items: center; gap: .34rem; }
-  .hud-pips { display: flex; gap: .18rem; }
   .hud-pips i {
     width: .42rem;
     height: .42rem;
@@ -879,7 +865,6 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
 
   .hud-meter b { font-size: .66rem; font-weight: 900; letter-spacing: .03em; }
   .hud-meter b span { opacity: .5; }
-  .hud-cells { margin-inline-start: auto; }
   .hud-bar {
     width: clamp(2.4rem, 10vw, 4.5rem);
     height: .34rem;
@@ -961,7 +946,6 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
   }
   :global(html.dark) .cell-number { color: rgba(255, 253, 247, .58); }
 
-  .cell-letter { position: relative; z-index: 1; display: block; line-height: 1; }
   .cell-letter.is-typing { animation: cell-pop .2s var(--ease-spring); }
   @keyframes cell-pop { from { opacity: .2; scale: .55; } 65% { scale: 1.12; } }
 
@@ -985,14 +969,6 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
       color-mix(in oklch, #172a45 90%, transparent);
   }
   .clue-card {
-    position: relative;
-    isolation: isolate;
-    display: grid;
-    justify-items: center;
-    gap: .15rem;
-    width: min(100% - 1.1rem, 40rem);
-    margin-inline: auto;
-    padding: .35rem .8rem .3rem;
     border: 1.5px solid rgba(23, 42, 69, .25);
     border-radius: 10px 8px 11px 7px / 8px 11px 7px 10px;
     background: linear-gradient(180deg, rgba(255, 253, 247, .96), rgba(255, 253, 247, .82));
@@ -1046,22 +1022,11 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
 
   /* ---- Round-end card --------------------------------------------------------------- */
   .round-end-card {
-    position: relative;
-    z-index: 56;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: .6rem;
-    width: 100%;
-    margin: 0;
-    padding: .3rem clamp(.5rem, 2vw, .9rem);
     color: var(--color-success);
     animation: completion-in .24s cubic-bezier(.23, 1, .32, 1) both;
   }
-  .round-end-copy { display: grid; gap: .08rem; justify-items: start; min-width: 0; text-align: start; }
   .round-end-progress { color: var(--ink); font-family: 'DM Sans', sans-serif; font-size: .66rem; font-weight: 800; letter-spacing: .04em; }
   :global(html.dark) .round-end-progress { color: rgba(255, 253, 247, .8); }
-  .round-end-chips { display: flex; flex-wrap: wrap; gap: .16rem; max-width: min(22rem, 48vw); margin-top: .1rem; }
   .round-end-chips i {
     padding: .04rem .3rem;
     border: 1px solid rgba(52, 130, 77, .4);

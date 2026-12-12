@@ -301,12 +301,12 @@ target = candidates.length > 0 ? (candidates[Math.floor(Math.random() * candidat
   <div class="wordle-inner">
     <WordleScenery />
 
-    <header class="wordle-head">
+    <header class="wordle-head grid justify-items-center gap-2">
       <h1 class="sr-only">{labels.title}</h1>
-      <div class="wordle-head-row">
+      <div class="wordle-head-row flex flex-wrap items-center justify-center gap-[.6rem]">
         <Companion id="lilith" mood={practiceActive ? 'happy' : lilithMood} size="sm" />
         {#if !practiceActive}
-          <div class="wordle-hud">
+          <div class="wordle-hud flex flex-wrap items-center justify-center gap-[.4rem]">
             <span class="wordle-chip" role="img" aria-label={lengthLabel}>
               <IconLength class="wordle-chip-icon" aria-hidden="true" />
               <b class="wordle-chip-value">{num(wordLength)}</b>
@@ -331,26 +331,26 @@ target = candidates.length > 0 ? (candidates[Math.floor(Math.random() * candidat
     </header>
 
     {#if practiceActive && tutorialRound}
-      <div class="wordle-play">
+      <div class="wordle-play grid content-center justify-items-center gap-[.65rem] min-h-0">
         <div class="wordle-tray wordle-tray-practice">
           <WordleGrid rows={2} wordLength={5} {entries} currentGuess={practiceFinished ? '' : guess} {revealRow} ariaLabel={labels.title} playing={!practiceFinished} compact {language} direction={direction} />
         </div>
         {#if practiceFinished}
-          <p class="wordle-prompt wordle-prompt-done">{practiceCompleteLabel}</p>
+          <p class="wordle-prompt wordle-prompt-done m-0 text-center text-accent text-sm font-extrabold">{practiceCompleteLabel}</p>
           <button class="btn-play btn-play-go" onclick={finishPractice}>{practiceContinueLabel}</button>
         {:else}
-          <p class="wordle-prompt">{practicePromptLabel} <b>{practiceExpectedWord}</b></p>
+          <p class="wordle-prompt m-0 text-center text-accent text-sm font-extrabold">{practicePromptLabel} <b>{practiceExpectedWord}</b></p>
         {/if}
       </div>
       {#if !practiceFinished}
-        <div class="wordle-keys">
+        <div class="wordle-keys grid">
           <WordleKeyboard {language} expectedLetter={practiceExpectedWord[guess.length]} ariaLabel={labels.input} onPress={practicePress} onRemove={practiceRemoveLetter} />
         </div>
       {/if}
     {:else if candidates.length === 0}
-      <div class="wordle-empty note-play">{labels.empty}</div>
+      <div class="wordle-empty note-play justify-self-center self-center max-w-[28rem] p-[1.25rem] text-center text-accent text-[.9rem] font-extrabold">{labels.empty}</div>
     {:else}
-      <div class="wordle-play">
+      <div class="wordle-play grid content-center justify-items-center gap-[.65rem] min-h-0">
         <div class="wordle-tray">
           <span class="wordle-reg tl" aria-hidden="true"></span>
           <span class="wordle-reg tr" aria-hidden="true"></span>
@@ -359,7 +359,7 @@ target = candidates.length > 0 ? (candidates[Math.floor(Math.random() * candidat
           <WordleGrid rows={maxAttempts} {wordLength} {entries} currentGuess={guess} {invalid} {revealRow} {markLabels} playing={!roundOver} ariaLabel={labels.title} explainLabel={(word) => m.wordle_explain({ word }, { locale: settings.interfaceLocale })} onExplain={(word) => (explanationWord = explanationWord === word ? null : word)} {language} direction={direction} />
         </div>
         {#if explanation}<div class="note-play pop-in flex items-start gap-[.45rem] max-w-[min(100%,28rem)] p-[.55rem_.7rem] text-accent text-[.84rem] font-bold leading-[1.35]"><IconHelp class="w-[.9rem] h-[.9rem] flex-none mt-[.05rem]" aria-hidden="true" /><span lang={language} dir={direction}>{explanation.definition ?? noDefinitionLabel}<a class="ms-1 font-extrabold underline underline-offset-2" href={explanation.href} target="_blank" rel="noreferrer">Wiktionary</a></span></div>{/if}
-        <p class="wordle-notice" role="status" aria-live="polite">{notice}</p>
+        <p class="wordle-notice min-h-4 m-0 text-center text-accent text-sm font-extrabold" role="status" aria-live="polite">{notice}</p>
         <p class="sr-only" aria-live="polite">{announcement}</p>
         {#if answer}
           <div class="wordle-result" style:--reveal-delay={revealDelay}>
@@ -367,10 +367,10 @@ target = candidates.length > 0 ? (candidates[Math.floor(Math.random() * candidat
             <span class="wordle-seal" class:won class:lost={exhausted} aria-hidden="true">
               {#if won}<IconCheck />{:else}<IconClose />{/if}
             </span>
-            <p class="wordle-result-kicker" class:won>{won ? `${labels.win} ${solvedLabel}` : revealLabel}</p>
-            <p class="wordle-result-word" lang={language} dir={direction}>{#if answer.article}<span class="wordle-result-article" dir={direction}>{answer.article}</span>{' '}{/if}{answer.spelling}</p>
-            <p class="wordle-result-def" lang={language} dir={direction}>{answer.definition ?? noDefinitionLabel}<a class="ms-1 font-extrabold text-accent underline underline-offset-2" href={answer.href} target="_blank" rel="noreferrer">Wiktionary</a></p>
-            <button class="wordle-replay btn-play btn-play-go disabled:cursor-wait disabled:opacity-80" onclick={continueRound} disabled={loadingNextRound} aria-busy={loadingNextRound}>
+            <p class="wordle-result-kicker m-0 text-accent text-[.86rem] font-black tracking-[.02em]" class:won>{won ? `${labels.win} ${solvedLabel}` : revealLabel}</p>
+            <p class="wordle-result-word m-0 font-['DM_Serif_Display'] text-[1.5rem] leading-[1.1]" lang={language} dir={direction}>{#if answer.article}<span class="wordle-result-article" dir={direction}>{answer.article}</span>{' '}{/if}{answer.spelling}</p>
+            <p class="wordle-result-def m-0 text-[.84rem] font-bold leading-[1.35]" lang={language} dir={direction}>{answer.definition ?? noDefinitionLabel}<a class="ms-1 font-extrabold text-accent underline underline-offset-2" href={answer.href} target="_blank" rel="noreferrer">Wiktionary</a></p>
+            <button class="wordle-replay btn-play btn-play-go mt-[.35rem] disabled:cursor-wait disabled:opacity-80" onclick={continueRound} disabled={loadingNextRound} aria-busy={loadingNextRound}>
               {#if loadingNextRound}<IconProgressActivity class="w-[1rem] h-[1rem] animate-[startup-spin_1s_linear_infinite] motion-reduce:animate-none" aria-hidden="true" />{/if}
               <span>{labels.again}</span>
             </button>
@@ -378,7 +378,7 @@ target = candidates.length > 0 ? (candidates[Math.floor(Math.random() * candidat
         {/if}
       </div>
 
-      <div class="wordle-keys">
+      <div class="wordle-keys grid">
         <WordleKeyboard {language} marks={keyboardMarks} disabled={roundOver} ariaLabel={labels.input} {markLabels} removeLabel={deleteLabel} onPress={press} onRemove={removeLetter} />
       </div>
     {/if}
@@ -391,11 +391,6 @@ target = candidates.length > 0 ? (candidates[Math.floor(Math.random() * candidat
   :global(html.dark) .wordle-world { background:linear-gradient(180deg,#213a5d,#172a45); }
   .wordle-inner { position:relative;isolation:isolate;display:grid;grid-template-rows:auto 1fr auto;align-content:stretch;gap:clamp(.75rem,2.8vw,1.2rem);min-height:100%;padding:clamp(1.25rem,7svh,4rem) clamp(.8rem,3vw,1.25rem) clamp(1rem,3vw,1.5rem); }
   .wordle-head, .wordle-play, .wordle-keys { position:relative;z-index:1; }
-  .wordle-keys { display:grid; }
-
-  .wordle-head { display:grid;justify-items:center;gap:.5rem; }
-  .wordle-head-row { display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.6rem; }
-  .wordle-hud { display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.4rem; }
   .wordle-chip { display:inline-flex;align-items:center;gap:.26rem;min-height:1.9rem;padding:.14rem .5rem;border:1.5px solid color-mix(in oklch,var(--text) 30%,transparent);border-radius:10px 7px 10px 8px;background:color-mix(in oklch,var(--surface) 82%,transparent);box-shadow:2px 2px 0 color-mix(in oklch,var(--text) 16%,transparent);color:var(--text);font-size:.78rem;font-weight:900; }
   :global(html.dark) .wordle-chip { border-color:color-mix(in oklch,var(--text) 22%,transparent);box-shadow:2px 2px 0 rgba(0,0,0,.35); }
   :global(.wordle-chip-icon) { width:.95rem;height:.95rem;flex:none;color:color-mix(in oklch,var(--text) 60%,transparent); }
@@ -408,7 +403,6 @@ target = candidates.length > 0 ? (candidates[Math.floor(Math.random() * candidat
   @keyframes wordle-dot-pulse { 50% { box-shadow:0 0 0 3px color-mix(in oklch,var(--skill-play) 22%,transparent); } }
 
   /* The composing tray the board sits in, with printer's registration marks at its corners. */
-  .wordle-play { display:grid;align-content:center;justify-items:center;gap:.65rem;min-height:0; }
   .wordle-tray { position:relative;padding:clamp(.5rem,2.4vw,.85rem) clamp(.45rem,2vw,.8rem);border:2px solid color-mix(in oklch,var(--text) 22%,transparent);border-radius:18px 12px 16px 13px;background:color-mix(in oklch,var(--surface) 62%,transparent);box-shadow:inset 0 0 0 1px color-mix(in oklch,var(--text) 8%,transparent),inset 0 6px 18px -12px rgba(23,42,69,.5),0 10px 26px -18px rgba(23,42,69,.55); }
   .wordle-tray-practice { padding:clamp(.4rem,2vw,.6rem); }
   .wordle-reg { position:absolute;width:.7rem;height:.7rem;border:0 solid color-mix(in oklch,var(--text) 40%,transparent); }
@@ -417,10 +411,7 @@ target = candidates.length > 0 ? (candidates[Math.floor(Math.random() * candidat
   .wordle-reg.bl { bottom:.3rem;inset-inline-start:.3rem;border-bottom-width:2px;border-inline-start-width:2px; }
   .wordle-reg.br { bottom:.3rem;inset-inline-end:.3rem;border-bottom-width:2px;border-inline-end-width:2px; }
 
-  .wordle-notice { min-height:1rem;margin:0;text-align:center;color:var(--color-accent);font-size:.875rem;font-weight:800; }
-  .wordle-prompt { margin:0;text-align:center;color:var(--color-accent);font-size:.875rem;font-weight:800; }
   .wordle-prompt-done { color:var(--color-success); }
-  .wordle-empty { justify-self:center;align-self:center;max-width:28rem;padding:1.25rem;text-align:center;color:var(--color-accent);font-size:.9rem;font-weight:800; }
 
   /* End of round: a printed result card with a stamped seal. */
   .wordle-result { position:relative;display:grid;justify-items:center;gap:.28rem;max-width:min(100%,28rem);padding:.85rem 1rem .9rem;text-align:center;border:2px solid color-mix(in oklch,var(--text) 30%,transparent);border-radius:16px 10px 14px 11px;background:linear-gradient(180deg,color-mix(in oklch,var(--surface) 94%,transparent),color-mix(in oklch,var(--surface) 78%,transparent));box-shadow:3px 3px 0 color-mix(in oklch,var(--text) 16%,transparent),0 14px 30px -20px rgba(23,42,69,.6);overflow:visible;animation:wordle-result .32s cubic-bezier(.34,1.3,.64,1) backwards;animation-delay:var(--reveal-delay,0ms); }
@@ -429,12 +420,10 @@ target = candidates.length > 0 ? (candidates[Math.floor(Math.random() * candidat
   .wordle-seal :global(svg) { width:1.35rem;height:1.35rem; }
   .wordle-seal.won { color:var(--color-success); }
   .wordle-seal.lost { color:var(--color-error); }
-  .wordle-result-kicker { margin:0;color:var(--color-accent);font-size:.86rem;font-weight:900;letter-spacing:.02em; }
   .wordle-result-kicker.won { color:var(--color-success); }
-  .wordle-result-word { margin:0;color:var(--text);font-family:'DM Serif Display',serif;font-size:1.5rem;line-height:1.1; }
+  .wordle-result-word { color:var(--text); }
   .wordle-result-article { color:color-mix(in oklch,var(--text) 55%,transparent);font-size:1rem; }
-  .wordle-result-def { margin:0;color:color-mix(in oklch,var(--text) 78%,transparent);font-size:.84rem;font-weight:700;line-height:1.35; }
-  .wordle-replay { margin-top:.35rem; }
+  .wordle-result-def { color:color-mix(in oklch,var(--text) 78%,transparent); }
 
   /* The answer and the next-word button arrive once the last row has turned over. */
   @keyframes wordle-result { from { opacity:0;translate:0 .4rem; } }

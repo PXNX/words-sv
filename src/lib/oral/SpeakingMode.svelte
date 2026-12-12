@@ -131,158 +131,158 @@
 
 <svelte:window onkeydown={handleKeydown} />
 
-<section class="oral-page speaking" aria-label={m.speaking_prompts_title({}, { locale })}>
+<section class="oral-page speaking relative z-0 flex-1 min-h-0 grid content-start w-full p-[clamp(.9rem,3vw,1.5rem)] overflow-x-hidden overflow-y-auto" aria-label={m.speaking_prompts_title({}, { locale })}>
   <h1 class="sr-only">{m.speaking_prompts_title({}, { locale })}</h1>
 
   <div class="oral-stage">
     <VoiceStudio accent="speak" active={listening} />
 
     <!-- Left wing: the stack of prompt cards by the studio door. Set dressing only. -->
-    <aside class="oral-wing oral-wing-left" aria-hidden="true">
-      <div class="studio-stack">
-        <span class="studio-stack-card studio-stack-back"></span>
-        <span class="studio-stack-card studio-stack-mid"></span>
-        <figure class="studio-stack-card studio-stack-top">
-          <svg class="studio-bubble-art" viewBox="0 0 80 80" focusable="false">
+    <aside class="oral-wing oral-wing-left hidden relative z-[1]" aria-hidden="true">
+      <div class="studio-stack relative w-32 h-36">
+        <span class="studio-stack-card studio-stack-back absolute inset-0 grid justify-items-center content-center gap-[0.45rem] m-0 px-[0.7rem] py-[0.8rem]"></span>
+        <span class="studio-stack-card studio-stack-mid absolute inset-0 grid justify-items-center content-center gap-[0.45rem] m-0 px-[0.7rem] py-[0.8rem]"></span>
+        <figure class="studio-stack-card studio-stack-top absolute inset-0 grid justify-items-center content-center gap-[0.45rem] m-0 px-[0.7rem] py-[0.8rem]">
+          <svg class="studio-bubble-art w-[4.6rem] h-auto" viewBox="0 0 80 80" focusable="false">
             <path d="M12 18h56v38H38L24 68V56H12Z" class="bubble-shape" />
             <path d="M22 30h36M22 38h28M22 46h18" class="bubble-line" />
             <path d="M58 8l3 6 6 3-6 3-3 6-3-6-6-3 6-3Z" class="bubble-spark" />
           </svg>
-          <figcaption class="studio-stack-title">{m.speaking_prompts_title({}, { locale })}</figcaption>
+          <figcaption class="studio-stack-title text-[1rem] leading-[1.1] text-center">{m.speaking_prompts_title({}, { locale })}</figcaption>
         </figure>
       </div>
     </aside>
 
-    <div class="oral-panel panel-play">
-      <header class="oral-head">
-        <p class="kicker">{m.speaking_prompts_kicker({}, { locale })}</p>
-        <h2 class="title">{m.speaking_prompts_title({}, { locale })}</h2>
-        <p class="lead">{m.speaking_prompts_lead({}, { locale })}</p>
+    <div class="oral-panel panel-play relative z-[2] grid gap-[0.8rem] w-[min(100%,30rem)] p-[clamp(.9rem,3.5vw,1.25rem)] justify-self-center">
+      <header class="oral-head grid gap-[0.25rem]">
+        <p class="kicker m-0 text-[0.72rem] font-extrabold uppercase tracking-[0.08em]">{m.speaking_prompts_kicker({}, { locale })}</p>
+        <h2 class="title m-0 text-[clamp(1.5rem,4vw,2.2rem)] leading-[1.1]">{m.speaking_prompts_title({}, { locale })}</h2>
+        <p class="lead m-0">{m.speaking_prompts_lead({}, { locale })}</p>
       </header>
 
       {#if !current}
-        <div class="oral-empty pop-in">
-          <svg class="oral-empty-art" viewBox="0 0 160 120" aria-hidden="true" focusable="false">
+        <div class="oral-empty grid justify-items-center gap-3 py-2 pop-in">
+          <svg class="oral-empty-art w-[min(9rem,46vw)] h-auto" viewBox="0 0 160 120" aria-hidden="true" focusable="false">
             <ellipse cx="80" cy="104" rx="46" ry="6" class="empty-shadow" />
             <path d="M32 30h96v52H74L56 98V82H32Z" class="empty-bubble" />
             <path d="M50 48h60M50 58h44M50 68h28" class="empty-line" />
             <path d="M112 40q8 6 0 14M120 34q13 11 0 26" class="empty-wave" />
           </svg>
-          <p class="note-play oral-note">{m.speaking_prompts_empty({}, { locale })}</p>
+          <p class="note-play oral-note px-3 py-[0.6rem] text-[0.85rem]">{m.speaking_prompts_empty({}, { locale })}</p>
         </div>
       {:else}
         <!-- The HUD reads only what the round already knows: streak, prompt number, level, words. -->
-        <div class="oral-hud" role="group" aria-label={m.speaking_prompts_title({}, { locale })}>
+        <div class="oral-hud flex flex-wrap justify-center gap-[0.35rem]" role="group" aria-label={m.speaking_prompts_title({}, { locale })}>
           {#if streakDays > 0}
-            <span class="oral-chip oral-chip-streak" role="img" aria-label={`${m.streak({}, { locale })}: ${streakDays}`}>
-              <IconFire class="oral-chip-icon" aria-hidden="true" />
-              <b aria-hidden="true">{streakDays}</b>
+            <span class="oral-chip oral-chip-streak inline-flex items-center gap-[0.3rem] px-[0.55rem] py-[0.2rem] rounded-[999px] text-[0.74rem] font-black leading-[1.2] whitespace-nowrap" role="img" aria-label={`${m.streak({}, { locale })}: ${streakDays}`}>
+              <IconFire class="oral-chip-icon w-[0.95rem] h-[0.95rem] flex-none" aria-hidden="true" />
+              <b class="text-[0.8rem] tabular-nums" aria-hidden="true">{streakDays}</b>
             </span>
           {/if}
-          <span class="oral-chip" role="img" aria-label={`${m.speaking_prompts_title({}, { locale })}: ${roundNumber} / ${totalPrompts}`}>
-            <svg class="oral-chip-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <span class="oral-chip inline-flex items-center gap-[0.3rem] px-[0.55rem] py-[0.2rem] rounded-[999px] text-[0.74rem] font-black leading-[1.2] whitespace-nowrap" role="img" aria-label={`${m.speaking_prompts_title({}, { locale })}: ${roundNumber} / ${totalPrompts}`}>
+            <svg class="oral-chip-icon w-[0.95rem] h-[0.95rem] flex-none" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <rect x="4" y="5" width="16" height="15" rx="2.4" stroke="currentColor" stroke-width="1.8" />
               <path d="M4 9h16M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
             </svg>
-            <b aria-hidden="true">{roundNumber}<span class="oral-chip-sep">/</span>{totalPrompts}</b>
+            <b class="text-[0.8rem] tabular-nums" aria-hidden="true">{roundNumber}<span class="oral-chip-sep mx-[0.08em] opacity-[0.45]">/</span>{totalPrompts}</b>
           </span>
-          <span class="oral-chip oral-chip-level" role="img" aria-label={`${m.mock_level_label({}, { locale })}: ${current.level}`}>
-            <span class="oral-chip-dot" aria-hidden="true"></span>
-            <b aria-hidden="true">{current.level}</b>
+          <span class="oral-chip oral-chip-level inline-flex items-center gap-[0.3rem] px-[0.55rem] py-[0.2rem] rounded-[999px] text-[0.74rem] font-black leading-[1.2] whitespace-nowrap" role="img" aria-label={`${m.mock_level_label({}, { locale })}: ${current.level}`}>
+            <span class="oral-chip-dot w-2 h-2 rounded-[50%]" aria-hidden="true"></span>
+            <b class="text-[0.8rem] tabular-nums" aria-hidden="true">{current.level}</b>
           </span>
-          <span class="oral-chip" role="img" aria-label={`${m.speaking_prompts_keywords({}, { locale })}: ${matched.length} / ${keywordTotal}`}>
-            <svg class="oral-chip-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <span class="oral-chip inline-flex items-center gap-[0.3rem] px-[0.55rem] py-[0.2rem] rounded-[999px] text-[0.74rem] font-black leading-[1.2] whitespace-nowrap" role="img" aria-label={`${m.speaking_prompts_keywords({}, { locale })}: ${matched.length} / ${keywordTotal}`}>
+            <svg class="oral-chip-icon w-[0.95rem] h-[0.95rem] flex-none" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="M4 6h16M4 12h10M4 18h13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
             </svg>
-            <b aria-hidden="true">{matched.length}<span class="oral-chip-sep">/</span>{keywordTotal}</b>
+            <b class="text-[0.8rem] tabular-nums" aria-hidden="true">{matched.length}<span class="oral-chip-sep mx-[0.08em] opacity-[0.45]">/</span>{keywordTotal}</b>
           </span>
         </div>
 
-        <div class="oral-card pop-in">
-          <div class="oral-card-top">
-            <p class="prompt-label">{m.speaking_prompts_prompt({}, { locale })}</p>
-            <span class="oral-card-tag" aria-hidden="true">{current.level}</span>
+        <div class="oral-card grid gap-[0.7rem] p-[clamp(.75rem,3vw,1rem)] pop-in">
+          <div class="oral-card-top flex items-center justify-between gap-2">
+            <p class="prompt-label m-0">{m.speaking_prompts_prompt({}, { locale })}</p>
+            <span class="oral-card-tag flex-none px-[0.45rem] py-[0.12rem] rounded-[999px] text-[0.68rem] font-black" aria-hidden="true">{current.level}</span>
           </div>
 
           <!-- The prompt sits in a speech bubble with a hand-drawn tail. -->
-          <div class="oral-bubble">
-            <p class="prompt" lang={promptLang}>{promptText}</p>
-            {#if promptGloss}<p class="gloss">{promptGloss}</p>{/if}
-            <span class="oral-bubble-tail" aria-hidden="true"></span>
+          <div class="oral-bubble relative px-[0.8rem] pt-[0.55rem] pb-[0.65rem]">
+            <p class="prompt m-0 text-[clamp(1.2rem,3.6vw,1.7rem)] leading-[1.25]" lang={promptLang}>{promptText}</p>
+            {#if promptGloss}<p class="gloss text-[0.84rem] font-bold">{promptGloss}</p>{/if}
+            <span class="oral-bubble-tail absolute -bottom-[0.6rem] left-[0.4rem] w-4 h-4 rotate-[8deg]" aria-hidden="true"></span>
           </div>
 
-          <p class="oral-hint">
-            <span class="oral-hint-mark" aria-hidden="true">✎</span>
+          <p class="oral-hint flex items-baseline gap-[0.35rem] m-0 px-[0.6rem] py-[0.45rem] text-[0.84rem]">
+            <span class="oral-hint-mark flex-none text-[0.95rem]" aria-hidden="true">✎</span>
             <b>{m.speaking_prompts_hint({}, { locale })}:</b> {hintText}
           </p>
 
-          <div class="oral-mic-stage" class:is-live={listening}>
-            <span class="oral-wave oral-wave-a"><WaveMeter active={listening} tone={waveTone} bars={6} /></span>
+          <div class="oral-mic-stage grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 py-[0.2rem]" class:is-live={listening}>
+            <span class="oral-wave oral-wave-a flex min-w-0 justify-end"><WaveMeter active={listening} tone={waveTone} bars={6} /></span>
             {#if supported}
               <button
                 type="button"
-                class="oral-mic"
+                class="oral-mic relative grid place-items-center w-[clamp(4.4rem,14vw,5.4rem)] h-[clamp(4.4rem,14vw,5.4rem)] p-0 cursor-pointer"
                 class:is-live={listening}
                 onclick={listening ? stopListening : startListening}
                 aria-pressed={listening}
                 aria-label={listening ? m.shadowing_stop({}, { locale }) : m.shadowing_speak({}, { locale })}
               >
-                <span class="oral-mic-halo" aria-hidden="true"></span>
-                <span class="oral-mic-ring" aria-hidden="true"></span>
+                <span class="oral-mic-halo absolute rounded-[50%] pointer-events-none" aria-hidden="true"></span>
+                <span class="oral-mic-ring absolute rounded-[50%] pointer-events-none" aria-hidden="true"></span>
                 {#if listening}<IconStop aria-hidden="true" />{:else}<IconMic aria-hidden="true" />{/if}
               </button>
             {:else}
-              <span class="oral-mic is-off" aria-hidden="true"><IconMic /></span>
+              <span class="oral-mic is-off relative grid place-items-center w-[clamp(4.4rem,14vw,5.4rem)] h-[clamp(4.4rem,14vw,5.4rem)] p-0 cursor-pointer" aria-hidden="true"><IconMic /></span>
             {/if}
-            <span class="oral-wave oral-wave-b"><WaveMeter active={listening} tone={waveTone} bars={6} /></span>
+            <span class="oral-wave oral-wave-b flex min-w-0 justify-start"><WaveMeter active={listening} tone={waveTone} bars={6} /></span>
           </div>
 
-          <p class="oral-mic-caption" class:is-live={listening}>
-            {#if listening}<span class="oral-live-dot" aria-hidden="true"></span>{m.shadowing_speak({}, { locale })}{:else}{m.speaking_prompts_prompt({}, { locale })}{/if}
+          <p class="oral-mic-caption flex items-center justify-center gap-[0.4rem] m-0 min-h-[1.1rem] text-center text-[0.74rem] font-extrabold tracking-[0.05em] uppercase" class:is-live={listening}>
+            {#if listening}<span class="oral-live-dot w-2 h-2 flex-none rounded-[50%]" aria-hidden="true"></span>{m.shadowing_speak({}, { locale })}{:else}{m.speaking_prompts_prompt({}, { locale })}{/if}
           </p>
 
-          <div class="actions">
+          <div class="actions flex flex-wrap gap-2 justify-center">
             <button class="btn-play" onclick={speakPrompt}><IconVolume aria-hidden="true" /> {m.shadowing_listen({}, { locale })}</button>
             {#if supported && listening}
               <button class="btn-play btn-play-go listening" onclick={stopListening}><IconStop aria-hidden="true" /> {m.shadowing_stop({}, { locale })}</button>
             {/if}
             <button class="btn-play" onclick={next}><IconSkipNext aria-hidden="true" /> {m.shadowing_next({}, { locale })}</button>
           </div>
-          <p class="speaking-keys" aria-hidden="true">{m.speaking_keys({}, { locale })}</p>
+          <p class="speaking-keys text-center text-[0.75rem] font-extrabold tracking-[0.04em]" aria-hidden="true">{m.speaking_keys({}, { locale })}</p>
 
           {#if !supported}
-            <p class="note-play oral-note">{m.shadowing_no_mic({}, { locale })}</p>
+            <p class="note-play oral-note px-3 py-[0.6rem] text-[0.85rem]">{m.shadowing_no_mic({}, { locale })}</p>
           {/if}
 
           {#if heard || interim}
-            <div class="oral-heard pop-in" class:is-final={!!heard} aria-live={heard ? 'polite' : 'off'}>
-              <p class="heard-label"><span class="oral-live-dot" aria-hidden="true"></span>{m.shadowing_heard({}, { locale })}</p>
-              <p class="heard-text">{heard || interim}</p>
+            <div class="oral-heard grid gap-[0.2rem] pt-[0.6rem] pe-3 pb-[0.7rem] ps-4 rounded-[4px_10px_10px_4px] pop-in" class:is-final={!!heard} aria-live={heard ? 'polite' : 'off'}>
+              <p class="heard-label m-0 flex items-center gap-[0.4rem] text-[0.78rem] font-extrabold uppercase tracking-[0.05em]"><span class="oral-live-dot w-2 h-2 flex-none rounded-[50%]" aria-hidden="true"></span>{m.shadowing_heard({}, { locale })}</p>
+              <p class="heard-text m-0 font-bold">{heard || interim}</p>
             </div>
           {/if}
 
           {#if heard}
-            <div class="oral-feedback pop-in" class:hit={matched.length > 0} role="status">
-              <div class="oral-feedback-head">
-                <p class="heard-label">{m.speaking_prompts_keywords({}, { locale })}</p>
-                <span class="oral-feedback-count" aria-hidden="true">{matched.length}<span class="oral-chip-sep">/</span>{current.keywords.length}</span>
+            <div class="oral-feedback grid gap-[0.45rem] px-[0.8rem] py-[0.7rem] pop-in" class:hit={matched.length > 0} role="status">
+              <div class="oral-feedback-head flex items-center justify-between gap-2">
+                <p class="heard-label m-0 flex items-center gap-[0.4rem] text-[0.78rem] font-extrabold uppercase tracking-[0.05em]">{m.speaking_prompts_keywords({}, { locale })}</p>
+                <span class="oral-feedback-count text-[0.82rem] font-black tabular-nums" aria-hidden="true">{matched.length}<span class="oral-chip-sep mx-[0.08em] opacity-[0.45]">/</span>{current.keywords.length}</span>
               </div>
-              <div class="chips">
+              <div class="chips flex flex-wrap gap-[0.35rem]">
                 {#each current.keywords as k, i}
-                  <span class="chip" class:hit={matched.includes(k)} style="--i: {i}">{k}</span>
+                  <span class="chip px-[0.55rem] py-[0.2rem] rounded-[999px] text-[0.78rem] font-bold" class:hit={matched.includes(k)} style="--i: {i}">{k}</span>
                 {/each}
               </div>
               <div
-                class="oral-feedback-meter"
+                class="oral-feedback-meter h-2 overflow-hidden rounded-[999px]"
                 role="progressbar"
                 aria-valuemin="0"
                 aria-valuemax={current.keywords.length}
                 aria-valuenow={matched.length}
                 aria-label={m.speaking_prompts_keywords({}, { locale })}
               >
-                <span class="oral-feedback-fill" style="width: {hitShare}%"></span>
+                <span class="oral-feedback-fill block h-full w-0" style="width: {hitShare}%"></span>
               </div>
-              <p class="feedback-text">{matched.length > 0 ? m.speaking_prompts_good({ count: String(matched.length) }, { locale }) : m.speaking_prompts_try({}, { locale })}</p>
+              <p class="feedback-text m-0 font-bold">{matched.length > 0 ? m.speaking_prompts_good({ count: String(matched.length) }, { locale }) : m.speaking_prompts_try({}, { locale })}</p>
             </div>
           {/if}
         </div>
@@ -290,15 +290,15 @@
     </div>
 
     <!-- Right wing: a record sleeve labelled with the keyword theme. Set dressing only. -->
-    <aside class="oral-wing oral-wing-right" aria-hidden="true">
-      <figure class="studio-vinyl">
-        <svg class="studio-vinyl-art" viewBox="0 0 120 120" focusable="false">
+    <aside class="oral-wing oral-wing-right hidden relative z-[1]" aria-hidden="true">
+      <figure class="studio-vinyl grid justify-items-center gap-2 w-32 m-0 px-[0.7rem] py-4 rotate-[2deg]">
+        <svg class="studio-vinyl-art w-[5.2rem] h-auto" viewBox="0 0 120 120" focusable="false">
           <circle cx="60" cy="60" r="44" class="vinyl-disc" />
           <circle cx="60" cy="60" r="31" class="vinyl-groove" />
           <circle cx="60" cy="60" r="13" class="vinyl-label" />
           <circle cx="60" cy="60" r="3" class="vinyl-hole" />
         </svg>
-        <figcaption class="studio-tag">{m.speaking_prompts_keywords({}, { locale })}</figcaption>
+        <figcaption class="studio-tag text-[0.68rem] font-extrabold text-center leading-[1.3]">{m.speaking_prompts_keywords({}, { locale })}</figcaption>
       </figure>
     </aside>
   </div>
@@ -311,48 +311,15 @@
   .oral-page {
     --oral-accent: var(--skill-speak);
     --oral-accent-soft: color-mix(in oklch, var(--oral-accent) 14%, #fffdf7);
-    position: relative;
-    z-index: 0;
-    flex: 1;
-    min-height: 0;
-    display: grid;
-    align-content: start;
-    width: 100%;
-    padding: clamp(.9rem, 3vw, 1.5rem);
-    overflow-x: hidden;
-    overflow-y: auto;
     background:
       radial-gradient(120% 80% at 50% 0%, color-mix(in oklch, var(--oral-accent) 8%, transparent), transparent 60%),
       linear-gradient(180deg, rgba(237, 228, 213, .82), rgba(255, 253, 247, .66));
   }
   :global(html.dark) .oral-page { background: linear-gradient(180deg, #213a5d, #172a45); }
 
-  .oral-stage {
-    position: relative;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    justify-items: center;
-    align-items: center;
-    gap: clamp(1rem, 3vw, 2rem);
-    width: 100%;
-    max-width: 72rem;
-    margin-inline: auto;
-    padding-block: clamp(.4rem, 2vw, 1rem);
-  }
-
-  .oral-wing { display: none; position: relative; z-index: 1; }
   .oral-wing-left { justify-items: end; }
   .oral-wing-right { justify-items: start; }
 
-  .oral-panel {
-    position: relative;
-    z-index: 2;
-    display: grid;
-    gap: .8rem;
-    width: min(100%, 30rem);
-    padding: clamp(.9rem, 3.5vw, 1.25rem);
-    justify-self: center;
-  }
   .oral-panel::before {
     content: '';
     position: absolute;
@@ -363,40 +330,24 @@
   }
   :global(html.dark) .oral-panel::before { border-color: rgba(255, 253, 247, .14); }
 
-  .oral-head { display: grid; gap: .25rem; }
-  .kicker { margin: 0; font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--clay, #8e4322); }
-  .title { margin: 0; font-family: 'DM Serif Display', serif; font-size: clamp(1.5rem, 4vw, 2.2rem); color: var(--ink, #172a45); line-height: 1.1; }
-  .lead, .prompt-label, .heard-label { margin: 0; color: color-mix(in oklch, var(--ink, #172a45) 72%, white); }
+  .kicker { color: var(--clay, #8e4322); }
+  .title { font-family: 'DM Serif Display', serif; color: var(--ink, #172a45); }
+  .lead, .prompt-label, .heard-label { color: color-mix(in oklch, var(--ink, #172a45) 72%, white); }
 
   /* ---- HUD chips --------------------------------------------------------------------------- */
-  .oral-hud { display: flex; flex-wrap: wrap; justify-content: center; gap: .35rem; }
   .oral-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: .3rem;
-    padding: .2rem .55rem;
     border: 1.5px solid color-mix(in oklch, var(--ink) 30%, transparent);
-    border-radius: 999px;
     background: #fffdf7;
     color: #172a45;
     box-shadow: 1.5px 1.5px 0 color-mix(in oklch, var(--ink) 16%, transparent);
-    font-size: .74rem;
-    font-weight: 900;
-    line-height: 1.2;
-    white-space: nowrap;
   }
-  .oral-chip b { font-size: .8rem; font-variant-numeric: tabular-nums; }
-  .oral-chip-icon { width: .95rem; height: .95rem; flex: none; color: var(--oral-accent); }
-  .oral-chip-sep { margin: 0 .08em; opacity: .45; }
+  .oral-chip-icon { color: var(--oral-accent); }
   .oral-chip-streak { border-color: color-mix(in oklch, #e8622c 45%, transparent); }
   .oral-chip-level { padding-inline-start: .42rem; }
-  .oral-chip-dot { width: .5rem; height: .5rem; border-radius: 50%; background: var(--oral-accent); box-shadow: 0 0 0 3px color-mix(in oklch, var(--oral-accent) 20%, transparent); }
+  .oral-chip-dot { background: var(--oral-accent); box-shadow: 0 0 0 3px color-mix(in oklch, var(--oral-accent) 20%, transparent); }
 
   /* ---- the prompt card ---------------------------------------------------------------------- */
   .oral-card {
-    display: grid;
-    gap: .7rem;
-    padding: clamp(.75rem, 3vw, 1rem);
     border: 2px dashed color-mix(in oklch, var(--ink) 22%, transparent);
     border-radius: 14px 9px 13px 10px / 10px 13px 9px 14px;
     background:
@@ -411,22 +362,14 @@
     border-color: rgba(255, 253, 247, .2);
     box-shadow: none;
   }
-  .oral-card-top { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
   .oral-card-tag {
-    flex: none;
-    padding: .12rem .45rem;
     border: 1.5px solid color-mix(in oklch, var(--oral-accent) 45%, transparent);
-    border-radius: 999px;
     background: var(--oral-accent-soft);
     color: color-mix(in oklch, var(--oral-accent) 70%, var(--ink));
-    font-size: .68rem;
-    font-weight: 900;
   }
   :global(html.dark) .oral-card-tag { background: color-mix(in oklch, var(--oral-accent) 24%, #213a5d); color: #fffdf7; }
 
   .oral-bubble {
-    position: relative;
-    padding: .55rem .8rem .65rem;
     border: 2px solid color-mix(in oklch, var(--oral-accent) 45%, var(--ink));
     border-radius: 14px 14px 14px 3px;
     background: #fffdf7;
@@ -434,63 +377,34 @@
   }
   :global(html.dark) .oral-bubble { background: #172a45; border-color: color-mix(in oklch, var(--oral-accent) 55%, rgba(255, 253, 247, .4)); }
   .oral-bubble-tail {
-    position: absolute;
-    bottom: -0.6rem;
-    left: .4rem;
-    width: 1rem;
-    height: 1rem;
     border-inline-start: 2px solid color-mix(in oklch, var(--oral-accent) 45%, var(--ink));
     border-bottom: 2px solid color-mix(in oklch, var(--oral-accent) 45%, var(--ink));
     background: inherit;
     clip-path: polygon(0 0, 100% 0, 0 100%);
-    rotate: 8deg;
   }
-  .prompt { margin: 0; font-family: 'DM Serif Display', serif; font-size: clamp(1.2rem, 3.6vw, 1.7rem); color: var(--ink, #172a45); line-height: 1.25; }
-  .gloss { margin: .2rem 0 0; font-size: .84rem; font-weight: 700; color: var(--text-soft); }
+  .prompt { font-family: 'DM Serif Display', serif; color: var(--ink, #172a45); }
+  .gloss { margin: .2rem 0 0; color: var(--text-soft); }
 
   .oral-hint {
-    display: flex;
-    align-items: baseline;
-    gap: .35rem;
-    margin: 0;
-    padding: .45rem .6rem;
     border: 1.5px dashed color-mix(in oklch, var(--sun) 55%, transparent);
     border-radius: 9px 6px 8px 7px;
     background: color-mix(in oklch, var(--sun) 10%, #fffdf7);
-    font-size: .84rem;
     color: color-mix(in oklch, var(--ink) 78%, white);
   }
   :global(html.dark) .oral-hint { background: rgba(230, 165, 39, .1); color: rgba(255, 253, 247, .78); }
-  .oral-hint-mark { flex: none; color: var(--clay); font-size: .95rem; }
+  .oral-hint-mark { color: var(--clay); }
   .oral-hint b { color: var(--ink); }
   :global(html.dark) .oral-hint b { color: #fffdf7; }
 
   /* ---- the mic stage ------------------------------------------------------------------------ */
-  .oral-mic-stage {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-    align-items: center;
-    gap: .5rem;
-    padding-block: .2rem;
-  }
-  .oral-wave { display: flex; min-width: 0; }
-  .oral-wave-a { justify-content: flex-end; }
-  .oral-wave-b { justify-content: flex-start; }
   .oral-wave :global(.wave-meter) { --wave-accent: var(--oral-accent); }
 
   .oral-mic {
-    position: relative;
-    display: grid;
-    place-items: center;
-    width: clamp(4.4rem, 14vw, 5.4rem);
-    height: clamp(4.4rem, 14vw, 5.4rem);
-    padding: 0;
     border: 2px solid var(--play-line, #172a45);
     border-radius: 48% 52% 50% 50% / 52% 48% 50% 50%;
     background: radial-gradient(circle at 34% 28%, #fffdf7, color-mix(in oklch, var(--sun) 24%, #fffdf7));
     color: #172a45;
     box-shadow: 3px 3px 0 var(--play-line, #172a45);
-    cursor: pointer;
     transition: scale .18s var(--play-ease, ease), box-shadow .18s ease, background .25s ease, color .25s ease;
     -webkit-tap-highlight-color: transparent;
   }
@@ -508,8 +422,6 @@
   :global(html.dark) .oral-mic { background: radial-gradient(circle at 34% 28%, #2b4a73, #213a5d); color: #fffdf7; border-color: rgba(255, 253, 247, .45); box-shadow: 3px 3px 0 #0b1626; }
   :global(html.dark) .oral-mic.is-live { background: radial-gradient(circle at 34% 28%, color-mix(in oklch, var(--oral-accent) 55%, #213a5d), color-mix(in oklch, var(--oral-accent) 85%, #213a5d)); }
 
-  .oral-mic-halo,
-  .oral-mic-ring { position: absolute; border-radius: 50%; pointer-events: none; }
   .oral-mic-halo {
     inset: -1.1rem;
     background: radial-gradient(closest-side, color-mix(in oklch, var(--oral-accent) 24%, transparent), transparent 72%);
@@ -524,25 +436,10 @@
   @keyframes mic-ring { 0% { opacity: .8; scale: .85; } 100% { opacity: 0; scale: 1.35; } }
 
   .oral-mic-caption {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: .4rem;
-    margin: 0;
-    min-height: 1.1rem;
-    text-align: center;
-    font-size: .74rem;
-    font-weight: 800;
-    letter-spacing: .05em;
-    text-transform: uppercase;
     color: var(--text-soft);
   }
   .oral-mic-caption.is-live { color: color-mix(in oklch, var(--oral-accent) 75%, var(--ink)); }
   .oral-live-dot {
-    width: .5rem;
-    height: .5rem;
-    flex: none;
-    border-radius: 50%;
     background: var(--oral-accent);
     box-shadow: 0 0 0 0 color-mix(in oklch, var(--oral-accent) 45%, transparent);
     animation: live-blink 1.4s ease-out infinite;
@@ -550,31 +447,20 @@
   @keyframes live-blink { 0% { box-shadow: 0 0 0 0 color-mix(in oklch, var(--oral-accent) 45%, transparent); } 70%, 100% { box-shadow: 0 0 0 .5rem transparent; } }
 
   /* ---- actions and feedback ----------------------------------------------------------------- */
-  .actions { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; }
   .actions :global(svg) { margin-inline-end: .25rem; }
-  .speaking-keys { margin: .1rem 0 0; text-align: center; color: var(--text-soft); font-size: .75rem; font-weight: 800; letter-spacing: .04em; }
+  .speaking-keys { margin: .1rem 0 0; color: var(--text-soft); }
   @media (pointer: coarse) { .speaking-keys { display: none; } }
   .listening { animation: pulse 1.2s ease-in-out infinite; }
   @keyframes pulse { 50% { box-shadow: 0 0 0 6px color-mix(in oklch, var(--oral-accent) 22%, transparent); } }
 
-  .oral-note { padding: .6rem .75rem; font-size: .85rem; }
-
   .oral-heard {
-    display: grid;
-    gap: .2rem;
-    padding: .6rem .75rem .7rem 1rem;
     border-inline-start: 4px solid var(--oral-accent);
-    border-radius: 4px 10px 10px 4px;
     background: color-mix(in oklch, var(--oral-accent) 8%, #fffdf7);
   }
   .oral-heard.is-final { background: color-mix(in oklch, var(--oral-accent) 12%, #fffdf7); }
-  .heard-label { display: flex; align-items: center; gap: .4rem; font-size: .78rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; }
-  .heard-text { margin: 0; font-weight: 700; color: var(--ink, #172a45); }
+  .heard-text { color: var(--ink, #172a45); }
 
   .oral-feedback {
-    display: grid;
-    gap: .45rem;
-    padding: .7rem .8rem;
     border: 2px solid color-mix(in oklch, var(--oral-accent) 30%, transparent);
     border-radius: 12px 8px 11px 9px / 8px 11px 9px 12px;
     background: color-mix(in oklch, var(--oral-accent) 6%, #fffdf7);
@@ -582,17 +468,11 @@
   }
   .oral-feedback.hit { border-color: color-mix(in oklch, var(--color-success, #34824d) 50%, transparent); background: color-mix(in oklch, var(--color-success, #34824d) 8%, #fffdf7); }
   @keyframes feedback-in { from { opacity: 0; translate: 0 .35rem; scale: .97; } }
-  .oral-feedback-head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
-  .oral-feedback-count { font-size: .82rem; font-weight: 900; font-variant-numeric: tabular-nums; color: var(--oral-accent); }
+  .oral-feedback-count { color: var(--oral-accent); }
   .oral-feedback.hit .oral-feedback-count { color: var(--color-success, #34824d); }
 
-  .chips { display: flex; flex-wrap: wrap; gap: .35rem; }
   .chip {
-    padding: .2rem .55rem;
     border: 1.5px solid color-mix(in oklch, var(--ink) 18%, transparent);
-    border-radius: 999px;
-    font-size: .78rem;
-    font-weight: 700;
     background: rgba(23, 42, 69, .06);
     color: var(--ink, #172a45);
     transition: transform .15s ease, background-color .2s ease, color .2s ease, border-color .2s ease;
@@ -608,10 +488,10 @@
   :global(html.dark) .chip { background: rgba(255, 253, 247, .1); color: #fffdf7; }
   :global(html.dark) .chip.hit { background: color-mix(in oklch, var(--color-success, #34824d) 28%, #213a5d); color: #b7e4c2; }
 
-  .oral-feedback-meter { height: .5rem; overflow: hidden; border: 1.5px solid color-mix(in oklch, var(--ink) 22%, transparent); border-radius: 999px; background: rgba(23, 42, 69, .06); }
-  .oral-feedback-fill { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, var(--oral-accent), color-mix(in oklch, var(--oral-accent) 60%, var(--sun))); transition: width .5s var(--ease-out, ease); }
+  .oral-feedback-meter { border: 1.5px solid color-mix(in oklch, var(--ink) 22%, transparent); background: rgba(23, 42, 69, .06); }
+  .oral-feedback-fill { border-radius: inherit; background: linear-gradient(90deg, var(--oral-accent), color-mix(in oklch, var(--oral-accent) 60%, var(--sun))); transition: width .5s var(--ease-out, ease); }
   .oral-feedback.hit .oral-feedback-fill { background: linear-gradient(90deg, var(--color-success, #34824d), color-mix(in oklch, var(--color-success, #34824d) 60%, var(--sun))); }
-  .feedback-text { margin: 0; font-weight: 700; color: var(--ink, #172a45); }
+  .feedback-text { color: var(--ink, #172a45); }
 
   :global(html.dark) .title,
   :global(html.dark) .prompt,
@@ -628,8 +508,6 @@
   :global(html.dark) .oral-feedback-meter { background: rgba(255, 253, 247, .08); border-color: rgba(255, 253, 247, .22); }
 
   /* ---- the empty studio --------------------------------------------------------------------- */
-  .oral-empty { display: grid; justify-items: center; gap: .75rem; padding-block: .5rem; }
-  .oral-empty-art { width: min(9rem, 46vw); height: auto; }
   .empty-shadow { fill: color-mix(in oklch, var(--ink) 12%, transparent); }
   .empty-bubble { fill: #fffdf7; stroke: color-mix(in oklch, var(--ink) 40%, transparent); stroke-width: 2; stroke-linejoin: round; }
   .empty-line { fill: none; stroke: color-mix(in oklch, var(--ink) 30%, transparent); stroke-width: 2; stroke-linecap: round; }
@@ -639,16 +517,7 @@
   :global(html.dark) .empty-shadow { fill: rgba(0, 0, 0, .3); }
 
   /* ---- wings: set dressing only, hidden until the paper is wide enough ---------------------- */
-  .studio-stack { position: relative; width: 8rem; height: 9rem; }
   .studio-stack-card {
-    position: absolute;
-    inset: 0;
-    display: grid;
-    justify-items: center;
-    align-content: center;
-    gap: .45rem;
-    margin: 0;
-    padding: .8rem .7rem;
     border: 2px solid var(--play-line, #172a45);
     border-radius: 10px 7px 9px 8px;
     background: #fffdf7;
@@ -660,36 +529,27 @@
   :global(html.dark) .studio-stack-back { background: #1b3050; }
   :global(html.dark) .studio-stack-mid { background: #1b3050; }
   .studio-stack-top { rotate: -1.5deg; }
-  .studio-bubble-art { width: 4.6rem; height: auto; }
   .bubble-shape { fill: color-mix(in oklch, var(--oral-accent) 10%, #fffdf7); stroke: color-mix(in oklch, var(--ink) 50%, transparent); stroke-width: 2.2; stroke-linejoin: round; }
   .bubble-line { fill: none; stroke: color-mix(in oklch, var(--ink) 45%, transparent); stroke-width: 2; stroke-linecap: round; }
   .bubble-spark { fill: none; stroke: var(--sun); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
   :global(html.dark) .bubble-shape { fill: #172a45; stroke: rgba(255, 253, 247, .5); }
   :global(html.dark) .bubble-line { stroke: rgba(255, 253, 247, .5); }
-  .studio-stack-title { font-family: 'DM Serif Display', serif; font-size: 1rem; line-height: 1.1; text-align: center; color: var(--ink, #172a45); }
+  .studio-stack-title { font-family: 'DM Serif Display', serif; color: var(--ink, #172a45); }
   :global(html.dark) .studio-stack-title { color: #fffdf7; }
 
   .studio-vinyl {
-    display: grid;
-    justify-items: center;
-    gap: .5rem;
-    width: 8rem;
-    margin: 0;
-    padding: 1rem .7rem;
     border: 2px dashed color-mix(in oklch, var(--ink) 30%, transparent);
     border-radius: 8px;
     background: color-mix(in oklch, var(--oral-accent) 6%, #fffdf7);
-    rotate: 2deg;
   }
   :global(html.dark) .studio-vinyl { background: rgba(255, 253, 247, .05); border-color: rgba(255, 253, 247, .25); }
-  .studio-vinyl-art { width: 5.2rem; height: auto; }
   .vinyl-disc { fill: color-mix(in oklch, var(--ink) 88%, #172a45); }
   .vinyl-groove { fill: none; stroke: rgba(255, 253, 247, .22); stroke-width: 1.4; stroke-dasharray: 2 3; }
   .vinyl-label { fill: var(--oral-accent); }
   .vinyl-hole { fill: #fffdf7; }
   :global(html.dark) .vinyl-disc { fill: #0b1626; }
   :global(html.dark) .vinyl-hole { fill: #213a5d; }
-  .studio-tag { font-size: .68rem; font-weight: 800; text-align: center; line-height: 1.3; color: var(--text-soft); }
+  .studio-tag { color: var(--text-soft); }
 
   /* From a wide desktop the wings appear and the panel keeps its reading width. */
   @media (min-width: 1280px) {

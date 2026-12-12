@@ -68,36 +68,36 @@
   }
 </script>
 
-<section class="grade-card" data-verdict={result.verdict} aria-live="polite">
-  <span class="grade-clip" aria-hidden="true"></span>
+<section class="grade-card relative grid gap-3 px-[1.1rem] pt-[1.1rem] pb-4 overflow-hidden" data-verdict={result.verdict} aria-live="polite">
+  <span class="grade-clip absolute -top-2 end-[1.4rem] w-[0.6rem] h-[1.8rem] border-2 border-[var(--ink-soft,#596477)] rounded-[999px] rotate-[8deg] opacity-[0.55]" aria-hidden="true"></span>
 
-  <header class="grade-head">
-    <span class="grade-stamp" aria-hidden="true">
-      <span class="grade-number">{Math.round(result.score * 100)}<small>%</small></span>
+  <header class="grade-head flex items-center gap-[0.85rem]">
+    <span class="grade-stamp relative grid place-items-center flex-none w-[4.6rem] h-[4.6rem] rounded-[50%] rotate-[-9deg]" aria-hidden="true">
+      <span class="grade-number text-[1.75rem] leading-none">{Math.round(result.score * 100)}<small class="text-[0.8rem]">%</small></span>
     </span>
-    <div class="grade-head-text">
-      <span class="grade-mark" aria-hidden="true">{verdictMark}</span>
-      <span class="grade-verdict">{verdictLabel}</span>
+    <div class="grade-head-text grid gap-[0.1rem] min-w-0">
+      <span class="grade-mark text-[1.1rem] leading-none" aria-hidden="true">{verdictMark}</span>
+      <span class="grade-verdict text-[#172a45] text-[1rem] font-black tracking-[0.04em] uppercase">{verdictLabel}</span>
     </div>
   </header>
 
-  <p class="grade-stats">
-    <span class="grade-stat">{m.sentence_words({ count: num(result.words) }, { locale: settings.interfaceLocale })}</span>
+  <p class="grade-stats flex flex-wrap gap-[0.35rem] m-0">
+    <span class="grade-stat px-[0.48rem] py-[0.16rem] text-[0.8rem] font-extrabold">{m.sentence_words({ count: num(result.words) }, { locale: settings.interfaceLocale })}</span>
     {#if result.paragraphs > 1}
-      <span class="grade-stat">{m.full_text_paragraphs({ count: num(result.paragraphs) }, { locale: settings.interfaceLocale })}</span>
+      <span class="grade-stat px-[0.48rem] py-[0.16rem] text-[0.8rem] font-extrabold">{m.full_text_paragraphs({ count: num(result.paragraphs) }, { locale: settings.interfaceLocale })}</span>
     {/if}
-    <span class="grade-stat grade-source">{sourceLabel}</span>
+    <span class="grade-stat grade-source px-[0.48rem] py-[0.16rem] text-[0.8rem] font-extrabold">{sourceLabel}</span>
   </p>
 
   {#if result.comment}
-    <p class="grade-comment">{result.comment}</p>
+    <p class="grade-comment relative m-0 pt-[0.6rem] pe-[0.7rem] pb-[0.6rem] ps-[0.9rem] text-[0.95rem] font-semibold leading-[1.5] rotate-[-0.3deg]">{result.comment}</p>
   {/if}
 
   {#if result.factors.length}
-    <ul class="grade-factors">
+    <ul class="grade-factors grid gap-[0.35rem] m-0 p-0 list-none">
       {#each result.factors as factor, index (factor.key + (factor.value ?? ''))}
-        <li class="grade-factor" data-key={factor.key} data-tone={factorTone(factor.key)} style="--i: {index}">
-          <span class="grade-factor-dot" aria-hidden="true">{toneMark(factor.key)}</span>
+        <li class="grade-factor flex items-start gap-[0.45rem] px-[0.55rem] py-[0.4rem] text-[0.88rem] font-semibold leading-[1.4]" data-key={factor.key} data-tone={factorTone(factor.key)} style="--i: {index}">
+          <span class="grade-factor-dot grid place-items-center flex-none w-[1.1rem] h-[1.1rem] mt-[0.05rem] rounded-[50%] text-[0.72rem] font-black" aria-hidden="true">{toneMark(factor.key)}</span>
           <span class="grade-factor-text">{factorLabel(factor)}</span>
         </li>
       {/each}
@@ -107,11 +107,6 @@
 
 <style>
   .grade-card {
-    position: relative;
-    display: grid;
-    gap: 0.75rem;
-    padding: 1.1rem 1.1rem 1rem;
-    overflow: hidden;
     border: 2px solid rgba(23, 42, 69, 0.6);
     border-radius: 6px 16px 8px 14px / 14px 7px 16px 8px;
     background: linear-gradient(180deg, #fffdf7, #fbf4e6);
@@ -127,31 +122,10 @@
     border-bottom: 2px dashed rgba(23, 42, 69, 0.14);
     pointer-events: none;
   }
-  .grade-clip {
-    position: absolute;
-    top: -0.5rem;
-    inset-inline-end: 1.4rem;
-    width: 0.6rem;
-    height: 1.8rem;
-    border: 2px solid var(--ink-soft, #596477);
-    border-radius: 999px;
-    rotate: 8deg;
-    opacity: 0.55;
-  }
-
-  .grade-head { display: flex; align-items: center; gap: 0.85rem; }
 
   /* The score as an ink stamp: a double ring, slightly off the straight, pressed onto the page. */
   .grade-stamp {
-    position: relative;
-    display: grid;
-    place-items: center;
-    flex: none;
-    width: 4.6rem;
-    height: 4.6rem;
     border: 2.5px solid currentColor;
-    border-radius: 50%;
-    rotate: -9deg;
     background: radial-gradient(circle at 40% 35%, rgba(255, 255, 255, 0.9), rgba(255, 253, 247, 0.4));
     box-shadow: inset 0 0 0 4px rgba(255, 253, 247, 0.7), inset 0 0 0 6px currentColor;
     animation: grade-stamp 0.55s cubic-bezier(0.34, 1.5, 0.64, 1) both;
@@ -164,49 +138,35 @@
     border-radius: 50%;
     opacity: 0.35;
   }
-  .grade-number { font-family: 'DM Serif Display', serif; font-size: 1.75rem; line-height: 1; }
-  .grade-number small { font-size: 0.8rem; }
+  .grade-number { font-family: 'DM Serif Display', serif; }
 
   .grade-card[data-verdict='high'] .grade-stamp { color: #34824d; }
   .grade-card[data-verdict='ok'] .grade-stamp { color: #c9862b; }
   .grade-card[data-verdict='low'] .grade-stamp { color: #c9604e; }
 
-  .grade-head-text { display: grid; gap: 0.1rem; min-width: 0; }
-  .grade-mark { font-size: 1.1rem; line-height: 1; }
   .grade-card[data-verdict='high'] .grade-mark { color: #34824d; }
   .grade-card[data-verdict='ok'] .grade-mark { color: #c9862b; }
   .grade-card[data-verdict='low'] .grade-mark { color: #c9604e; }
-  .grade-verdict { color: #172a45; font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 900; letter-spacing: 0.04em; text-transform: uppercase; }
+  .grade-verdict { font-family: 'DM Sans', sans-serif; }
 
   /* Stats as small letterpress chips. */
-  .grade-stats { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0; }
   .grade-stat {
-    padding: 0.16rem 0.48rem;
     border: 1.5px solid rgba(23, 42, 69, 0.28);
     border-radius: 6px 4px 6px 5px;
     background: rgba(255, 253, 247, 0.7);
     box-shadow: 0 1px 0 rgba(23, 42, 69, 0.1);
     color: #4c586b;
     font-family: 'DM Sans', sans-serif;
-    font-size: 0.8rem;
-    font-weight: 800;
   }
   .grade-source { color: #a45e38; border-color: rgba(164, 94, 56, 0.35); }
 
   /* The model's remark as a pinned sticky note. */
   .grade-comment {
-    position: relative;
-    margin: 0;
-    padding: 0.6rem 0.7rem 0.6rem 0.9rem;
     border: 1.5px solid rgba(164, 94, 56, 0.35);
     border-radius: 3px 8px 4px 7px;
     background: linear-gradient(180deg, #fff7dd, #fbecc4);
     color: #243449;
     font-family: 'DM Sans', sans-serif;
-    font-size: 0.95rem;
-    font-weight: 600;
-    line-height: 1.5;
-    rotate: -0.3deg;
   }
   .grade-comment::before {
     content: '';
@@ -221,35 +181,18 @@
   }
 
   /* One letterpress slip per factor, settling in one after another. */
-  .grade-factors { display: grid; gap: 0.35rem; margin: 0; padding: 0; list-style: none; }
   .grade-factor {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.45rem;
-    padding: 0.4rem 0.55rem;
     border: 1.5px solid rgba(23, 42, 69, 0.22);
     border-radius: 6px 4px 7px 5px;
     background: linear-gradient(180deg, #fffdf7, #f7f0e1);
     box-shadow: 0 2px 0 rgba(23, 42, 69, 0.1);
     color: #243449;
     font-family: 'DM Sans', sans-serif;
-    font-size: 0.88rem;
-    font-weight: 600;
-    line-height: 1.4;
     animation: grade-slip 0.4s var(--ease-spring) both;
     animation-delay: calc(var(--i, 0) * 55ms + 120ms);
   }
   .grade-factor-dot {
-    display: grid;
-    place-items: center;
-    flex: none;
-    width: 1.1rem;
-    height: 1.1rem;
-    margin-top: 0.05rem;
-    border-radius: 50%;
     color: #fffdf7;
-    font-size: 0.72rem;
-    font-weight: 900;
   }
   .grade-factor[data-tone='good'] { border-color: rgba(52, 130, 77, 0.35); background: linear-gradient(180deg, #f2faf4, #e9f3ec); }
   .grade-factor[data-tone='good'] .grade-factor-dot { background: #34824d; }

@@ -20,7 +20,7 @@
 </script>
 
 <div
-  class="wordle-grid grid justify-center gap-[clamp(.25rem,1.2vw,.42rem)]"
+  class="wordle-grid relative isolate grid justify-center gap-[clamp(.25rem,1.2vw,.42rem)]"
   class:mx-auto={compact}
   class:my-[.1rem]={compact}
   class:solved
@@ -35,7 +35,7 @@
       <div class="grid gap-[clamp(.2rem,1vw,.34rem)]" class:wordle-shake={invalid && row === entries.length} role={entry && markLabels ? 'img' : undefined} aria-label={entry && markLabels ? describe(entry) : undefined} style={`grid-template-columns:repeat(${wordLength},minmax(0,clamp(1.6rem,${Math.min(10, 48 / wordLength)}vw,2.55rem)));`}>
       {#each Array(wordLength) as _, column}
         {@const letter = entry ? entryLetters[column] ?? '' : row === entries.length ? guessLetters[column] ?? '' : ''}
-        <span class="wordle-tile" class:filled={!entry && letter !== ''} class:empty={!entry && letter === ''} class:reveal={row === revealRow} class:win={won} style:--i={column} data-mark={entry?.marks[column] || undefined}>{letter}</span>
+        <span class="wordle-tile relative grid aspect-square place-items-center border-2 rounded-[10px_7px_10px_8px] text-[clamp(.75rem,3.8vw,1.05rem)] font-black leading-none" class:filled={!entry && letter !== ''} class:empty={!entry && letter === ''} class:reveal={row === revealRow} class:win={won} style:--i={column} data-mark={entry?.marks[column] || undefined}>{letter}</span>
       {/each}
       </div>
       {#if entry && onExplain}<button type="button" class="btn-play btn-play-soft btn-play-round btn-play-sm flex-none" onclick={() => onExplain(entry.word)} aria-label={explainLabel(entry.word)}><IconHelp class="w-[.95rem] h-[.95rem]" aria-hidden="true" /></button>{/if}
@@ -46,7 +46,6 @@
 <style>
   /* Scoped instead of utilities: Tailwind's dark: variants sort after plain utilities, so the
      neutral dark background used to win over the green/orange/grey marks in dark mode. */
-  .wordle-grid { position:relative;isolation:isolate; }
   .wordle-grid.solved::before { content:'';position:absolute;inset:-10% -7%;z-index:-1;border-radius:42%;background:radial-gradient(closest-side,color-mix(in oklch,var(--color-success) 18%,transparent),transparent);animation:wordle-halo .8s ease-out both;pointer-events:none; }
   @keyframes wordle-halo { from { opacity:0;scale:.7; } }
 
@@ -55,7 +54,7 @@
   @keyframes wordle-row-in { from { opacity:0;translate:0 .5rem; } }
 
   /* A letterpress tile: paper face, a cut edge below and a soft printed shadow. */
-  .wordle-tile { position:relative;display:grid;aspect-ratio:1;place-items:center;border:2px solid;border-radius:10px 7px 10px 8px;background:linear-gradient(180deg,#fffefb,#f6efe1);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -3px 0 rgba(23,42,69,.08),0 3px 0 rgba(23,42,69,.22),0 6px 8px -4px rgba(23,42,69,.28);font-size:clamp(.75rem,3.8vw,1.05rem);font-weight:900;line-height:1;transition:background-color .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease,scale .18s cubic-bezier(.34,1.4,.64,1); }
+  .wordle-tile { background:linear-gradient(180deg,#fffefb,#f6efe1);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -3px 0 rgba(23,42,69,.08),0 3px 0 rgba(23,42,69,.22),0 6px 8px -4px rgba(23,42,69,.28);transition:background-color .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease,scale .18s cubic-bezier(.34,1.4,.64,1); }
   .wordle-tile:not([data-mark]) { border-color:rgba(23,42,69,.4);color:var(--color-base-content); }
   :global(html.dark) .wordle-tile:not([data-mark]) { border-color:rgba(255,253,247,.38);background:linear-gradient(180deg,#244263,#1a2f4c);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),inset 0 -3px 0 rgba(0,0,0,.3),0 3px 0 #0b1626,0 6px 8px -4px rgba(0,0,0,.55); }
 

@@ -20,7 +20,7 @@
 </script>
 
 <span
-  class="wave-meter"
+  class="wave-meter inline-flex items-center justify-center gap-[0.18rem] h-[2.7rem]"
   class:is-active={active}
   data-tone={tone}
   role={label ? 'img' : undefined}
@@ -28,18 +28,13 @@
   aria-hidden={label ? undefined : 'true'}
 >
   {#each Array(bars) as _, i}
-    <span class="wave-bar" style="--i: {i}; --h: {heights[i % heights.length]}%"></span>
+    <span class="wave-bar w-[0.26rem] h-[var(--h,50%)] rounded-[999px] origin-center" style="--i: {i}; --h: {heights[i % heights.length]}%"></span>
   {/each}
 </span>
 
 <style>
-  .wave-meter { display: inline-flex; align-items: center; justify-content: center; gap: .18rem; height: 2.7rem; }
   .wave-bar {
-    width: .26rem;
-    height: var(--h, 50%);
-    border-radius: 999px;
     background: color-mix(in oklch, var(--ink) 26%, transparent);
-    transform-origin: center;
     transition: background-color .3s ease, height .3s ease;
   }
   .wave-meter[data-tone='live'] .wave-bar { background: var(--wave-accent, var(--skill-speak)); }

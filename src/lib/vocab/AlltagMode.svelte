@@ -109,69 +109,69 @@
 <svelte:window onkeydown={handleKeydown} />
 
 <section class="alltag-page quiz-stage flex-1 min-h-0 grid justify-items-center p-[clamp(1rem,4vw,2rem)] overflow-y-auto" aria-label={m.alltag_page_title({}, { locale: settings.interfaceLocale })}>
-  <div class="alltag-stage">
+  <div class="alltag-stage relative z-[1] grid justify-items-center content-start gap-[clamp(0.8rem,2.6vw,1.15rem)] w-full min-h-full pt-[clamp(0.4rem,2vw,0.8rem)] pb-[clamp(1.2rem,5vw,2.4rem)]">
     <AlltagScenery />
 
-    <header class="alltag-head">
-      <h1 class="alltag-title">{m.alltag_page_title({}, { locale: settings.interfaceLocale })}</h1>
-      <p class="alltag-lead">{m.alltag_page_lead({}, { locale: settings.interfaceLocale })}</p>
+    <header class="alltag-head z-[1] grid justify-items-center gap-[0.1rem] text-center">
+      <h1 class="alltag-title mx-0 my-[0.16rem] text-[clamp(1.7rem,7vw,2.65rem)] font-normal leading-none">{m.alltag_page_title({}, { locale: settings.interfaceLocale })}</h1>
+      <p class="alltag-lead m-0 text-[0.84rem] font-extrabold">{m.alltag_page_lead({}, { locale: settings.interfaceLocale })}</p>
     </header>
 
-    <div class="panel-play alltag-panel">
-      <div class="alltag-hud">
-        <span class="alltag-chip alltag-chip-level">
-          <span class="alltag-chip-icon" aria-hidden="true">
+    <div class="panel-play alltag-panel relative z-[1] grid justify-items-center gap-[0.65rem] w-[min(100%,30rem)] p-[clamp(0.8rem,3.2vw,1.1rem)]">
+      <div class="alltag-hud flex flex-wrap items-center justify-center gap-[0.35rem] w-full">
+        <span class="alltag-chip alltag-chip-level inline-flex items-center gap-[0.3rem] px-[0.55rem] py-[0.2rem] rounded-[999px] text-[0.72rem] font-black leading-[1.2] whitespace-nowrap">
+          <span class="alltag-chip-icon grid place-items-center w-4 h-4" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none"><path d="M4 20h16M6 20v-5h4v5M10 15v-5h4v5M14 10V5h4v5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
           </span>
-          <span class="alltag-chip-label">{m.vocabulary({}, { locale: settings.interfaceLocale })}</span>
-          <b>{levelLabel}</b>
+          <span class="alltag-chip-label font-extrabold opacity-[0.65]">{m.vocabulary({}, { locale: settings.interfaceLocale })}</span>
+          <b class="text-[0.8rem] tabular-nums">{levelLabel}</b>
         </span>
-        <span class="alltag-chip alltag-chip-round" role="img" aria-label={roundLabel}>
-          <span class="alltag-chip-icon" aria-hidden="true">
+        <span class="alltag-chip alltag-chip-round inline-flex items-center gap-[0.3rem] px-[0.55rem] py-[0.2rem] rounded-[999px] text-[0.72rem] font-black leading-[1.2] whitespace-nowrap" role="img" aria-label={roundLabel}>
+          <span class="alltag-chip-icon grid place-items-center w-4 h-4" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none"><rect x="5" y="4" width="14" height="13" rx="3" stroke="currentColor" stroke-width="1.8" /><path d="M8 8h8M8 12h8M8 17v2M16 17v2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /><circle cx="9" cy="19" r="1.4" fill="currentColor" /><circle cx="15" cy="19" r="1.4" fill="currentColor" /></svg>
           </span>
-          <b aria-hidden="true">{num(roundNumber)}</b>
+          <b class="text-[0.8rem] tabular-nums" aria-hidden="true">{num(roundNumber)}</b>
         </span>
         {#if streakDays > 0}
           {#key streakDays}
-            <span class="alltag-chip alltag-chip-streak alltag-chip-pop" role="img" aria-label={streakLabel}>
-              <span class="alltag-chip-icon" aria-hidden="true"><IconFire /></span>
-              <b aria-hidden="true">{num(streakDays)}</b>
+            <span class="alltag-chip alltag-chip-streak alltag-chip-pop inline-flex items-center gap-[0.3rem] px-[0.55rem] py-[0.2rem] rounded-[999px] text-[0.72rem] font-black leading-[1.2] whitespace-nowrap" role="img" aria-label={streakLabel}>
+              <span class="alltag-chip-icon grid place-items-center w-4 h-4" aria-hidden="true"><IconFire /></span>
+              <b class="text-[0.8rem] tabular-nums" aria-hidden="true">{num(streakDays)}</b>
             </span>
           {/key}
         {/if}
       </div>
 
       {#key step}
-        <article class="alltag-postcard" class:alltag-postcard-right={verdict === 'right'} class:alltag-postcard-wrong={verdict === 'wrong'} dir={scriptDirection(settings.lang)}>
-          <span class="alltag-tag">{tagText}</span>
-          <span class="alltag-stamp" aria-hidden="true">
+        <article class="alltag-postcard relative grid justify-items-center content-center gap-[0.3rem] w-full min-h-[14.5rem] px-[1.1rem] pt-6 pb-[0.8rem]" class:alltag-postcard-right={verdict === 'right'} class:alltag-postcard-wrong={verdict === 'wrong'} dir={scriptDirection(settings.lang)}>
+          <span class="alltag-tag absolute -top-[0.65rem] start-[0.9rem] max-w-[calc(100%_-_4.4rem)] pt-[0.16rem] pe-[0.55rem] pb-[0.16rem] ps-[0.95rem] text-[0.68rem] font-black tracking-[0.03em] leading-[1.3] rotate-[-2.5deg]">{tagText}</span>
+          <span class="alltag-stamp absolute top-[0.6rem] right-[0.75rem] grid place-items-center w-[2.4rem] h-[2.9rem] rotate-[3deg]" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path d="M12 3.2 14.2 9l6.2.5-4.7 4 1.4 6-5.1-3.2L6.9 19.5l1.4-6-4.7-4L9.8 9Z" /></svg>
           </span>
 
-          <div class="alltag-photo" aria-hidden="true">
-            <span class="alltag-photo-emoji">{drill ? { time: '🕒', date: '📅', number: '🔢', price: '🏷️' }[drill.kind] : currentEmoji}</span>
+          <div class="alltag-photo relative grid place-items-center w-[7.4rem] h-20 mt-[0.2rem]" aria-hidden="true">
+            <span class="alltag-photo-emoji text-[clamp(2.4rem,11vw,3.4rem)] leading-none">{drill ? { time: '🕒', date: '📅', number: '🔢', price: '🏷️' }[drill.kind] : currentEmoji}</span>
           </div>
 
-          <p class="alltag-prompt" lang={settings.lang} dir={scriptDirection(settings.lang)}>{promptText}</p>
+          <p class="alltag-prompt m-0 text-[clamp(1.7rem,8vw,2.5rem)] leading-[1.05] tracking-[0.03em] text-center wrap-anywhere" lang={settings.lang} dir={scriptDirection(settings.lang)}>{promptText}</p>
           {#if !drill}
-            <p class="alltag-caption">{current.category === 'Zahlen' ? (numberReverse ? m.alltag_which_number({}, { locale: settings.interfaceLocale }) : m.alltag_spell_number({}, { locale: settings.interfaceLocale })) : m.alltag_choose_meaning({}, { locale: settings.interfaceLocale })}</p>
+            <p class="alltag-caption m-0 text-[0.8rem] font-extrabold text-center">{current.category === 'Zahlen' ? (numberReverse ? m.alltag_which_number({}, { locale: settings.interfaceLocale }) : m.alltag_spell_number({}, { locale: settings.interfaceLocale })) : m.alltag_choose_meaning({}, { locale: settings.interfaceLocale })}</p>
           {/if}
 
-          <div class="alltag-postcard-foot" aria-hidden="true">
-            <span class="alltag-card-no">№ {num(roundNumber)}</span>
-            <span class="alltag-postmark"></span>
+          <div class="alltag-postcard-foot absolute right-[0.9rem] bottom-[0.55rem] left-[0.9rem] flex items-end justify-between gap-2" aria-hidden="true">
+            <span class="alltag-card-no text-[0.68rem] font-black tracking-[0.08em]">№ {num(roundNumber)}</span>
+            <span class="alltag-postmark relative grid place-items-center w-[2.4rem] h-[2.4rem] rounded-[50%] rotate-[-12deg] opacity-80"></span>
           </div>
 
           {#if verdict}
-            <span class="alltag-verdict" class:alltag-verdict-right={verdict === 'right'} class:alltag-verdict-wrong={verdict === 'wrong'} aria-hidden="true">
+            <span class="alltag-verdict absolute top-[0.7rem] right-4 z-[1] grid place-items-center w-[4.2rem] h-[4.2rem] rounded-[50%] rotate-[-14deg]" class:alltag-verdict-right={verdict === 'right'} class:alltag-verdict-wrong={verdict === 'wrong'} aria-hidden="true">
               {#if verdict === 'right'}<IconCheck />{:else}<IconClose />{/if}
             </span>
           {/if}
         </article>
       {/key}
 
-      <div class="alltag-options" lang={drill ? settings.lang : undefined} dir={scriptDirection(settings.lang)}>
+      <div class="alltag-options grid gap-2 w-full" lang={drill ? settings.lang : undefined} dir={scriptDirection(settings.lang)}>
         {#key step}
           {#each options as choice, i}
             {@const isRight = answer !== null && choice === expected}
@@ -181,15 +181,15 @@
               value={choice}
               onclick={() => choose(choice)}
               disabled={answer !== null}
-              class="alltag-option"
+              class="alltag-option relative flex items-center gap-[0.6rem] w-full min-h-[3.05rem] px-3 py-[0.55rem] text-[0.95rem] font-extrabold leading-[1.25] text-start cursor-pointer"
               class:alltag-option-right={isRight}
               class:alltag-option-wrong={isWrong}
               class:alltag-option-muted={answer !== null && !isRight && !isWrong}
               style="--i: {i}"
             >
-              <span class="alltag-option-key" aria-hidden="true">{i + 1}</span>
-              <span class="alltag-option-text">{choice}</span>
-              <span class="alltag-option-flag" aria-hidden="true">
+              <span class="alltag-option-key flex-none grid place-items-center w-[1.55rem] h-[1.55rem] text-[0.7rem] font-black opacity-[0.55]" aria-hidden="true">{i + 1}</span>
+              <span class="alltag-option-text flex-auto min-w-0">{choice}</span>
+              <span class="alltag-option-flag flex-none grid place-items-center w-[1.4rem] h-[1.4rem]" aria-hidden="true">
                 {#if isRight}<IconCheck />{:else if isWrong}<IconClose />{/if}
               </span>
             </button>
@@ -198,27 +198,27 @@
       </div>
 
       <!-- The result slot is always there: empty before an answer, a stamped ticket after one. -->
-      <div class="alltag-result-slot" aria-live="polite">
+      <div class="alltag-result-slot grid place-items-center w-full min-h-[2.5rem]" aria-live="polite">
         {#if verdict}
-          <div class="alltag-result" class:alltag-result-right={verdict === 'right'} class:alltag-result-wrong={verdict === 'wrong'}>
-            <span class="alltag-result-badge" aria-hidden="true">
+          <div class="alltag-result flex items-center gap-2 w-full px-[0.55rem] py-[0.3rem] font-extrabold" class:alltag-result-right={verdict === 'right'} class:alltag-result-wrong={verdict === 'wrong'}>
+            <span class="alltag-result-badge flex-none grid place-items-center w-6 h-6 rounded-[50%]" aria-hidden="true">
               {#if verdict === 'right'}<IconCheck />{:else}<IconClose />{/if}
             </span>
-            <span class="alltag-result-pair">
+            <span class="alltag-result-pair flex flex-wrap items-center gap-[0.35rem] min-w-0 text-[0.85rem]">
               <span class="alltag-result-from" lang={settings.lang} dir={scriptDirection(settings.lang)}>{promptText}</span>
-              <span class="alltag-result-arrow" aria-hidden="true">→</span>
-              <span class="alltag-result-to">{expected}</span>
+              <span class="alltag-result-arrow opacity-50" aria-hidden="true">→</span>
+              <span class="alltag-result-to font-black">{expected}</span>
             </span>
           </div>
         {:else}
-          <div class="alltag-result-empty" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="alltag-result-empty flex items-center justify-center gap-[0.3rem] w-full min-h-[2.1rem]" aria-hidden="true"><span class="w-[0.32rem] h-[0.32rem] rounded-[50%]"></span><span class="w-[0.32rem] h-[0.32rem] rounded-[50%]"></span><span class="w-[0.32rem] h-[0.32rem] rounded-[50%]"></span></div>
         {/if}
       </div>
 
       <!-- Always in place, so the choices do not move when it appears. -->
-      <button class="btn-play btn-play-ink alltag-continue {answer ? '' : 'invisible'}" onclick={next} tabindex={answer ? 0 : -1} aria-hidden={!answer}>{m.alltag_continue({}, { locale: settings.interfaceLocale })}</button>
+      <button class="btn-play btn-play-ink alltag-continue w-full max-w-[18rem] justify-self-center {answer ? '' : 'invisible'}" onclick={next} tabindex={answer ? 0 : -1} aria-hidden={!answer}>{m.alltag_continue({}, { locale: settings.interfaceLocale })}</button>
 
-      <p class="alltag-keys" aria-hidden="true">{m.quiz_keys({ count: options.length }, { locale: settings.interfaceLocale })}</p>
+      <p class="alltag-keys m-0 text-[0.72rem] font-extrabold tracking-[0.04em] text-center" aria-hidden="true">{m.quiz_keys({ count: options.length }, { locale: settings.interfaceLocale })}</p>
     </div>
   </div>
 </section>
@@ -250,47 +250,12 @@
   }
 
   /* The stage holds the scenery behind, and the header and play panel in front of it. */
-  .alltag-stage {
-    position: relative;
-    z-index: 1;
-    display: grid;
-    justify-items: center;
-    align-content: start;
-    gap: clamp(0.8rem, 2.6vw, 1.15rem);
-    width: 100%;
-    min-height: 100%;
-    padding-block: clamp(0.4rem, 2vw, 0.8rem) clamp(1.2rem, 5vw, 2.4rem);
-  }
-  .alltag-head {
-    z-index: 1;
-    display: grid;
-    justify-items: center;
-    gap: 0.1rem;
-    text-align: center;
-  }
   .alltag-title {
-    margin: 0.16rem 0;
     color: var(--alltag-ink);
     font-family: var(--font-display);
-    font-size: clamp(1.7rem, 7vw, 2.65rem);
-    font-weight: 400;
-    line-height: 1;
   }
   .alltag-lead {
-    margin: 0;
     color: color-mix(in oklch, var(--alltag-ink) 60%, transparent);
-    font-size: 0.84rem;
-    font-weight: 800;
-  }
-
-  .alltag-panel {
-    position: relative;
-    z-index: 1;
-    display: grid;
-    justify-items: center;
-    gap: 0.65rem;
-    width: min(100%, 30rem);
-    padding: clamp(0.8rem, 3.2vw, 1.1rem);
   }
   /* A dashed inlay, like the inside of a postcard or a notice board. */
   .alltag-panel::before {
@@ -303,33 +268,14 @@
   }
 
   /* ---- HUD: level, card number and the daily streak ---------------------------------------- */
-  .alltag-hud {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 0.35rem;
-    width: 100%;
-  }
   .alltag-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3rem;
-    padding: 0.2rem 0.55rem;
     border: 1.5px solid color-mix(in oklch, var(--alltag-ink) 35%, transparent);
-    border-radius: 999px;
     background: var(--alltag-paper);
     color: var(--alltag-ink);
     box-shadow: 1.5px 1.5px 0 color-mix(in oklch, var(--play-line) 18%, transparent);
-    font-size: 0.72rem;
-    font-weight: 900;
-    line-height: 1.2;
-    white-space: nowrap;
   }
   :global(html.dark) .alltag-chip { background: #172a45; box-shadow: 1.5px 1.5px 0 rgba(0, 0, 0, 0.3); }
-  .alltag-chip b { font-size: 0.8rem; font-variant-numeric: tabular-nums; }
-  .alltag-chip-label { font-weight: 800; opacity: 0.65; }
-  .alltag-chip-icon { display: grid; place-items: center; width: 1rem; height: 1rem; color: var(--alltag-accent); }
+  .alltag-chip-icon { color: var(--alltag-accent); }
   .alltag-chip-icon :global(svg) { width: 100%; height: 100%; }
   .alltag-chip-level { border-color: color-mix(in oklch, var(--alltag-accent) 55%, var(--alltag-ink)); }
   .alltag-chip-round { border-style: dashed; }
@@ -344,14 +290,6 @@
 
   /* ---- the phrase card as a printed postcard ------------------------------------------------ */
   .alltag-postcard {
-    position: relative;
-    display: grid;
-    justify-items: center;
-    align-content: center;
-    gap: 0.3rem;
-    width: 100%;
-    min-height: 14.5rem;
-    padding: 1.5rem 1.1rem 0.8rem;
     border: 2px solid var(--play-line);
     border-radius: 8px 14px 7px 12px / 12px 8px 14px 7px;
     background:
@@ -395,21 +333,11 @@
 
   /* The situation label is a luggage tag pinned to the card. */
   .alltag-tag {
-    position: absolute;
-    top: -0.65rem;
-    left: 0.9rem;
-    max-width: calc(100% - 4.4rem);
-    padding: 0.16rem 0.55rem 0.16rem 0.95rem;
     border: 1.5px solid var(--play-line);
     border-radius: 4px 10px 10px 4px;
     background: color-mix(in oklch, var(--alltag-accent) 26%, var(--alltag-paper));
     color: var(--alltag-ink);
     box-shadow: 1.5px 2px 0 color-mix(in oklch, var(--play-line) 28%, transparent);
-    font-size: 0.68rem;
-    font-weight: 900;
-    letter-spacing: 0.03em;
-    line-height: 1.3;
-    rotate: -2.5deg;
   }
   .alltag-tag::before {
     content: '';
@@ -426,30 +354,16 @@
 
   /* A postage stamp in the corner, in the words colour. */
   .alltag-stamp {
-    position: absolute;
-    top: 0.6rem;
-    right: 0.75rem;
-    display: grid;
-    place-items: center;
-    width: 2.4rem;
-    height: 2.9rem;
     border: 2px dashed color-mix(in oklch, var(--alltag-accent) 70%, var(--alltag-ink));
     border-radius: 3px;
     background: color-mix(in oklch, var(--alltag-accent) 26%, var(--alltag-paper));
     color: color-mix(in oklch, var(--alltag-accent) 55%, var(--alltag-ink));
     box-shadow: 1.5px 2px 0 color-mix(in oklch, var(--play-line) 22%, transparent);
-    rotate: 3deg;
   }
   .alltag-stamp svg { width: 1.2rem; height: 1.2rem; fill: currentColor; }
 
   /* The word sits in a taped photo frame. */
   .alltag-photo {
-    position: relative;
-    display: grid;
-    place-items: center;
-    width: 7.4rem;
-    height: 5rem;
-    margin-top: 0.2rem;
     border: 2px solid var(--play-line);
     border-radius: 4px;
     background:
@@ -470,59 +384,26 @@
   .alltag-photo::before { left: -0.4rem; rotate: -38deg; }
   .alltag-photo::after { right: -0.4rem; rotate: 38deg; }
   .alltag-photo-emoji {
-    font-size: clamp(2.4rem, 11vw, 3.4rem);
-    line-height: 1;
     filter: drop-shadow(0 3px 2px rgba(23, 42, 69, 0.14));
     animation: alltag-bob 4s ease-in-out infinite;
   }
   @keyframes alltag-bob { 50% { translate: 0 -3px; } }
 
   .alltag-prompt {
-    margin: 0;
     color: var(--alltag-ink);
     font-family: var(--font-display);
-    font-size: clamp(1.7rem, 8vw, 2.5rem);
-    line-height: 1.05;
-    letter-spacing: 0.03em;
-    text-align: center;
-    overflow-wrap: anywhere;
   }
   .alltag-caption {
-    margin: 0;
     color: color-mix(in oklch, var(--alltag-ink) 62%, transparent);
-    font-size: 0.8rem;
-    font-weight: 800;
-    text-align: center;
-  }
-
-  .alltag-postcard-foot {
-    position: absolute;
-    right: 0.9rem;
-    bottom: 0.55rem;
-    left: 0.9rem;
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 0.5rem;
   }
   .alltag-card-no {
     color: color-mix(in oklch, var(--alltag-ink) 45%, transparent);
-    font-size: 0.68rem;
-    font-weight: 900;
-    letter-spacing: 0.08em;
   }
   /* A rubber postmark: two rings and a row of wavy lines trailing off to the side. */
   .alltag-postmark {
-    position: relative;
-    display: grid;
-    place-items: center;
-    width: 2.4rem;
-    height: 2.4rem;
     border: 2px solid color-mix(in oklch, var(--alltag-ink) 32%, transparent);
     border-radius: 50%;
     color: color-mix(in oklch, var(--alltag-ink) 32%, transparent);
-    rotate: -12deg;
-    opacity: 0.8;
   }
   .alltag-postmark::before { content: ''; width: 1.5rem; height: 1.5rem; border: 1px solid currentColor; border-radius: 50%; }
   .alltag-postmark::after {
@@ -539,17 +420,8 @@
 
   /* The verdict lands like a rubber stamp, right over the postage stamp. */
   .alltag-verdict {
-    position: absolute;
-    top: 0.7rem;
-    right: 1rem;
-    z-index: 1;
-    display: grid;
-    place-items: center;
-    width: 4.2rem;
-    height: 4.2rem;
     border: 3px double currentColor;
     border-radius: 50%;
-    rotate: -14deg;
     animation: alltag-stamp-in 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) both;
   }
   .alltag-verdict :global(svg) { width: 2rem; height: 2rem; }
@@ -562,25 +434,12 @@
   }
 
   /* ---- answer cards: paper with depth, then a clear right/wrong state ----------------------- */
-  .alltag-options { display: grid; gap: 0.5rem; width: 100%; }
   .alltag-option {
-    position: relative;
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    width: 100%;
-    min-height: 3.05rem;
-    padding: 0.55rem 0.75rem;
     border: 2px solid var(--play-line);
     border-radius: 12px 8px 11px 9px / 9px 11px 8px 12px;
     background: var(--alltag-paper);
     color: var(--alltag-ink);
     box-shadow: 2px 3px 0 var(--play-line);
-    font-size: 0.95rem;
-    font-weight: 800;
-    line-height: 1.25;
-    text-align: start;
-    cursor: pointer;
     transition: translate 0.18s var(--ease-spring), box-shadow 0.18s ease, background-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
     animation: alltag-option-in 0.4s var(--ease-spring) both;
     animation-delay: calc(var(--i, 0) * 55ms);
@@ -592,21 +451,11 @@
   .alltag-option:focus-visible { outline: 3px dashed #e6a527; outline-offset: 3px; }
   .alltag-option:disabled { cursor: default; }
   .alltag-option-key {
-    flex: none;
-    display: grid;
-    place-items: center;
-    width: 1.55rem;
-    height: 1.55rem;
     border: 1.5px solid currentColor;
     border-radius: 50% 46% 50% 48%;
-    font-size: 0.7rem;
-    font-weight: 900;
-    opacity: 0.55;
     transition: rotate 0.2s var(--ease-spring), opacity 0.2s ease;
   }
   .alltag-option:not(:disabled):hover .alltag-option-key { rotate: -8deg; opacity: 0.85; }
-  .alltag-option-text { flex: 1 1 auto; min-width: 0; }
-  .alltag-option-flag { flex: none; display: grid; place-items: center; width: 1.4rem; height: 1.4rem; }
   .alltag-option-flag :global(svg) { width: 1.25rem; height: 1.25rem; }
   .alltag-option-muted { opacity: 0.45; box-shadow: 2px 2px 0 color-mix(in oklch, var(--play-line) 45%, transparent); }
   .alltag-option-right {
@@ -637,41 +486,22 @@
   }
 
   /* ---- result ticket: the answered pair, or three waiting dots ----------------------------- */
-  .alltag-result-slot { display: grid; place-items: center; width: 100%; min-height: 2.5rem; }
   .alltag-result {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    width: 100%;
-    padding: 0.3rem 0.55rem;
     border: 1.5px dashed currentColor;
     border-radius: 10px 6px 9px 7px;
     background: color-mix(in oklch, currentColor 7%, var(--alltag-paper));
-    font-weight: 800;
     animation: alltag-result-in 0.38s var(--ease-spring) both;
   }
   .alltag-result-right { color: var(--alltag-go-text); }
   .alltag-result-wrong { color: var(--alltag-no-text); }
-  .alltag-result-badge { flex: none; display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border: 1.5px solid currentColor; border-radius: 50%; }
+  .alltag-result-badge { border: 1.5px solid currentColor; }
   .alltag-result-badge :global(svg) { width: 1rem; height: 1rem; }
-  .alltag-result-pair { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; min-width: 0; font-size: 0.85rem; }
   .alltag-result-from { color: var(--alltag-ink); }
-  .alltag-result-arrow { opacity: 0.5; }
-  .alltag-result-to { font-weight: 900; }
   .alltag-result-empty {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.3rem;
-    width: 100%;
-    min-height: 2.1rem;
     border: 1.5px dashed color-mix(in oklch, var(--alltag-ink) 22%, transparent);
     border-radius: 10px 6px 9px 7px;
   }
   .alltag-result-empty span {
-    width: 0.32rem;
-    height: 0.32rem;
-    border-radius: 50%;
     background: color-mix(in oklch, var(--alltag-ink) 30%, transparent);
     animation: alltag-dot 1.6s ease-in-out infinite;
   }
@@ -683,15 +513,8 @@
   }
   @keyframes alltag-result-in { from { opacity: 0; translate: 0 0.3rem; } }
 
-  .alltag-continue { width: 100%; max-width: 18rem; justify-self: center; }
-
   .alltag-keys {
-    margin: 0;
     color: color-mix(in oklch, var(--alltag-ink) 55%, transparent);
-    font-size: 0.72rem;
-    font-weight: 800;
-    letter-spacing: 0.04em;
-    text-align: center;
   }
   @media (pointer: coarse) {
     .alltag-keys { display: none; }

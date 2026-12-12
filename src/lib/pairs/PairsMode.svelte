@@ -141,7 +141,7 @@
   {#if candidates.length < 2}
     <div class="note-play relative p-[1.25rem] text-accent text-[.9rem] font-extrabold text-center">{m.pairs_empty({}, { locale })}</div>
   {:else}
-    <div class="pairs-stage">
+    <div class="pairs-stage relative z-[1] grid place-items-center w-full min-h-full py-[clamp(.5rem,3vw,1.5rem)]">
       <PairsScenery />
       <div class="panel-play pairs-panel">
         {#if winCombo >= 2}
@@ -150,9 +150,9 @@
           {/key}
         {/if}
 
-        <div class="pairs-hud">
+        <div class="pairs-hud flex flex-wrap items-end justify-center gap-[.4rem_.7rem] w-full">
           <Companion id="lilith" mood={lilithMood} line={lilithLine} />
-          <div class="pairs-chips">
+          <div class="pairs-chips flex flex-wrap items-center justify-center gap-[.35rem]">
             <span class="pairs-chip">
               <svg class="pairs-chip-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path d="M20 11a8 8 0 1 0-2.3 5.7" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
@@ -161,7 +161,7 @@
               {m.pairs_moves({ count: String(moves) }, { locale })}
             </span>
             <div class="pairs-meter pairs-chip" role="progressbar" aria-valuemin="0" aria-valuemax={pairCount} aria-valuenow={pairsFound} aria-label={m.mode_pairs({}, { locale })}>
-              <span class="pairs-meter-dots" aria-hidden="true">
+              <span class="pairs-meter-dots flex gap-[.18rem]" aria-hidden="true">
                 {#each Array(pairCount) as _, i (i)}
                   <span class="pairs-meter-dot" class:on={i < pairsFound}></span>
                 {/each}
@@ -177,13 +177,13 @@
           </div>
         </div>
 
-        <div class="pairs-grid" role="group" aria-label={m.pairs_grid({}, { locale })}>
+        <div class="pairs-grid grid grid-cols-4 gap-2 w-full" role="group" aria-label={m.pairs_grid({}, { locale })}>
           {#each deck as card, i (card.id)}
             {@const faceUp = isFaceUp(card)}
             {@const isMatched = matched.has(card.pairId)}
             <button
               type="button"
-              class="pairs-card"
+              class="pairs-card relative aspect-[3/4] p-0 border-0 rounded-xl cursor-pointer [perspective:900px] touch-manipulation"
               class:face-up={faceUp}
               class:matched={isMatched}
               class:mismatch={mismatch && flipped.includes(card.id)}
@@ -192,12 +192,12 @@
               aria-label={faceUp ? card.text : m.pairs_hidden({}, { locale })}
               aria-pressed={faceUp}
             >
-              <span class="pairs-inner pop-in" style="animation-delay: {i * 35}ms">
-                <span class="pairs-front" aria-hidden="true">
+              <span class="pairs-inner pop-in absolute inset-0 block" style="animation-delay: {i * 35}ms">
+                <span class="pairs-front absolute inset-0 grid place-items-center p-[.35rem] overflow-hidden" aria-hidden="true">
                   <span class="pairs-front-glyph">?</span>
                 </span>
-                <span class="pairs-back" class:pairs-def={card.kind === 'definition'}>
-                  <span class="pairs-text" lang={language} dir={direction}>{card.text}</span>
+                <span class="pairs-back absolute inset-0 grid place-items-center p-[.35rem] overflow-hidden" class:pairs-def={card.kind === 'definition'}>
+                  <span class="pairs-text relative z-[1] text-[clamp(.62rem,2.4vw,.82rem)] font-extrabold leading-[1.25] text-center [overflow-wrap:anywhere] [hyphens:auto]" lang={language} dir={direction}>{card.text}</span>
                 </span>
               </span>
             </button>
@@ -212,7 +212,7 @@
               <path d="M24 4.5 28.6 17.4 42.5 18.2 31.6 26.8 35.2 40.4 24 32.8 12.8 40.4 16.4 26.8 5.5 18.2 19.4 17.4Z" />
             </svg>
             <p class="pairs-win-title">{m.pairs_win({ count: String(moves) }, learn)}</p>
-            <div class="pairs-win-stats">
+            <div class="pairs-win-stats flex flex-wrap justify-center gap-[.3rem]">
               <span class="pairs-chip">
                 <svg class="pairs-chip-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                   <path d="M20 11a8 8 0 1 0-2.3 5.7" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
@@ -240,16 +240,6 @@
   .pairs-page { background-color: #f3ebdb; }
   :global(html.dark) .pairs-page { background-color: #172a45; }
 
-  .pairs-stage {
-    position: relative;
-    z-index: 1;
-    display: grid;
-    place-items: center;
-    width: 100%;
-    min-height: 100%;
-    padding-block: clamp(.5rem, 3vw, 1.5rem);
-  }
-
   /* The play panel is the card table: an ink outline, a hard shadow and a dashed inlay. */
   .pairs-panel {
     position: relative;
@@ -269,22 +259,6 @@
     pointer-events: none;
   }
   :global(html.dark) .pairs-panel::before { border-color: rgba(255, 253, 247, .14); }
-
-  .pairs-hud {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: center;
-    gap: .4rem .7rem;
-    width: 100%;
-  }
-  .pairs-chips {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: .35rem;
-  }
 
   /* Small paper pills for the HUD numbers. */
   .pairs-chip {
@@ -313,7 +287,6 @@
 
   /* Pairs found: one dot per pair, filled as they are matched, and the count beside them. */
   .pairs-meter { padding-inline: .55rem .6rem; }
-  .pairs-meter-dots { display: flex; gap: .18rem; }
   .pairs-meter-dot {
     width: .46rem;
     height: .46rem;
@@ -332,32 +305,14 @@
   .pairs-meter-count { font-variant-numeric: tabular-nums; font-weight: 900; font-size: .78rem; }
   .pairs-meter-sep { margin: 0 .08em; opacity: .45; }
 
-  .pairs-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: .5rem;
-    width: 100%;
-  }
-
   .pairs-card {
-    position: relative;
-    aspect-ratio: 3 / 4;
-    padding: 0;
-    border: 0;
     background: none;
-    border-radius: 12px;
-    cursor: pointer;
-    perspective: 900px;
-    touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
   }
   .pairs-card:focus-visible { outline: 3px dashed var(--sun, #e6a527); outline-offset: 3px; border-radius: 12px; }
 
   /* The flip: a shared 3D turn that lifts the card towards the reader. */
   .pairs-inner {
-    position: absolute;
-    inset: 0;
-    display: block;
     transform-style: preserve-3d;
     transition: transform .52s cubic-bezier(.2, .85, .3, 1.12), translate .22s ease;
     will-change: transform;
@@ -371,12 +326,6 @@
 
   .pairs-front,
   .pairs-back {
-    position: absolute;
-    inset: 0;
-    display: grid;
-    place-items: center;
-    padding: .35rem;
-    overflow: hidden;
     border: 2px solid color-mix(in oklch, var(--ink) 65%, transparent);
     border-radius: 13px 9px 12px 10px / 10px 12px 9px 13px;
     backface-visibility: hidden;
@@ -466,16 +415,6 @@
     opacity: .85;
   }
 
-  .pairs-text {
-    position: relative;
-    z-index: 1;
-    font-size: clamp(.62rem, 2.4vw, .82rem);
-    font-weight: 800;
-    line-height: 1.25;
-    text-align: center;
-    overflow-wrap: anywhere;
-    hyphens: auto;
-  }
   /* A word is the headline of its card; a definition is the gloss set smaller. */
   .pairs-back:not(.pairs-def) .pairs-text {
     font-family: 'DM Serif Display', serif;
@@ -566,7 +505,6 @@
   :global(html.dark) .pairs-win-star { stroke: #0b1626; }
   .pairs-win-title { margin: 0; color: var(--color-success, #34824d); font-size: .95rem; font-weight: 900; line-height: 1.3; }
   :global(html.dark) .pairs-win-title { color: #7fc08f; }
-  .pairs-win-stats { display: flex; flex-wrap: wrap; justify-content: center; gap: .3rem; }
   @keyframes pairs-spin { to { rotate: 360deg; } }
   @keyframes pairs-win-in { from { opacity: 0; translate: 0 .7rem; scale: .94; } }
   @keyframes pairs-star-pop { from { opacity: 0; scale: .3; rotate: -30deg; } }

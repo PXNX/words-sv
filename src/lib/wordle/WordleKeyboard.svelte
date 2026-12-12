@@ -71,7 +71,7 @@
   {@const expected = guided && expectedLetter === letter}
   <button
     type="button"
-    class="wordle-key"
+    class="wordle-key relative min-w-[clamp(1.65rem,9.2cqw,3.05rem)] h-[clamp(2.4rem,11.8cqw,3.6rem)] rounded-[9px_6px_9px_7px] text-[clamp(.7rem,3.2cqw,.95rem)] font-black"
     class:wide
     class:expected
     class:dimmed={guided && !expected}
@@ -87,7 +87,7 @@
   >{letter}</button>
 {/snippet}
 
-<div class="wordle-keyboard @container grid justify-center gap-[clamp(.2rem,1cqw,.36rem)] pt-[.1rem]" class:dense={layout.rows.length > 6} role="group" aria-label={ariaLabel} data-wordle-keyboard>
+<div class="wordle-keyboard @container grid justify-center gap-[clamp(.2rem,1cqw,.36rem)] pt-[.1rem] pb-[.1rem] max-h-[min(44svh,21rem)] overflow-y-auto overscroll-contain" class:dense={layout.rows.length > 6} role="group" aria-label={ariaLabel} data-wordle-keyboard>
   {#each layout.rows as row, rowIndex}
     <div class="flex justify-center gap-[clamp(.15rem,.8cqw,.3rem)]">
       {#each Array.from(row) as letter, colIndex}{@render key(letter, false, rowIndex, colIndex)}{/each}
@@ -98,7 +98,7 @@
     {#if showRemove}
       {@const removeRow = layout.rows.length}
       {@const removeCol = layout.extras.length}
-      <button type="button" class="wordle-key remove" class:dimmed={guided} aria-label={removeLabel} data-key-row={removeRow} data-key-col={removeCol} tabindex={isActive(removeRow, removeCol) ? 0 : -1} onfocus={() => (activeKey = { row: removeRow, col: removeCol })} onkeydown={(event) => onKeydown(event, removeRow, removeCol)} onclick={onRemove} disabled={disabled && !guided}>{REMOVE_KEY}</button>
+      <button type="button" class="wordle-key remove relative min-w-[clamp(1.65rem,9.2cqw,3.05rem)] h-[clamp(2.4rem,11.8cqw,3.6rem)] rounded-[9px_6px_9px_7px] text-[clamp(.7rem,3.2cqw,.95rem)] font-black" class:dimmed={guided} aria-label={removeLabel} data-key-row={removeRow} data-key-col={removeCol} tabindex={isActive(removeRow, removeCol) ? 0 : -1} onfocus={() => (activeKey = { row: removeRow, col: removeCol })} onkeydown={(event) => onKeydown(event, removeRow, removeCol)} onclick={onRemove} disabled={disabled && !guided}>{REMOVE_KEY}</button>
     {/if}
   </div>
 </div>
@@ -106,12 +106,11 @@
 <style>
   /* Many-row layouts (16 Japanese kana rows) would run past the sheet: cap the height and scroll,
      and shrink the keys so more than a few rows stay visible at once. */
-  .wordle-keyboard { max-height: min(44svh, 21rem); overflow-y: auto; overscroll-behavior: contain; padding-block: .1rem; }
   .wordle-keyboard.dense .wordle-key { height: clamp(1.7rem, 7.6cqw, 2.4rem); font-size: clamp(.6rem, 2.6cqw, .8rem); }
 
   /* Scoped instead of utilities: Tailwind's dark: variants sort after plain utilities, so the
      neutral dark background used to hide the green/orange key marks in dark mode. */
-  .wordle-key { position:relative;min-width:clamp(1.65rem,9.2cqw,3.05rem);height:clamp(2.4rem,11.8cqw,3.6rem);border:1.5px solid rgba(23,42,69,.5);border-radius:9px 6px 9px 7px;background:linear-gradient(180deg,#fffefb,#f3ecdd);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -2px 0 rgba(23,42,69,.1),0 3px 0 rgba(23,42,69,.32);color:var(--color-base-content);font-size:clamp(.7rem,3.2cqw,.95rem);font-weight:900;touch-action:manipulation;transition:translate .12s cubic-bezier(.34,1.4,.64,1),scale .12s cubic-bezier(.34,1.4,.64,1),box-shadow .12s ease,background .12s ease,color .12s ease; }
+  .wordle-key { border:1.5px solid rgba(23,42,69,.5);background:linear-gradient(180deg,#fffefb,#f3ecdd);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -2px 0 rgba(23,42,69,.1),0 3px 0 rgba(23,42,69,.32);color:var(--color-base-content);touch-action:manipulation;transition:translate .12s cubic-bezier(.34,1.4,.64,1),scale .12s cubic-bezier(.34,1.4,.64,1),box-shadow .12s ease,background .12s ease,color .12s ease; }
   .wordle-key.wide { min-width:clamp(1.95rem,10.2cqw,3.35rem); }
   .wordle-key.remove { min-width:clamp(2.25rem,11.8cqw,3.75rem); }
   /* A key lifts like a typebar on hover and sinks into the bed when pressed. */

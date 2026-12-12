@@ -5,12 +5,12 @@
   screen is wide enough to leave room beside the panel. The words colour (--skill-words) is the
   accent, like the awnings and the tram sign.
 -->
-<div class="alltag-scenery" aria-hidden="true">
-  <div class="alltag-wall"></div>
-  <div class="alltag-glow"></div>
-  <div class="alltag-street"></div>
+<div class="alltag-scenery absolute inset-0 z-0 overflow-hidden pointer-events-none" aria-hidden="true">
+  <div class="alltag-wall absolute inset-0"></div>
+  <div class="alltag-glow absolute inset-0"></div>
+  <div class="alltag-street absolute inset-x-0 bottom-0 h-[clamp(7rem,20vh,11rem)]"></div>
 
-  <svg class="alltag-stop" viewBox="0 0 110 170" fill="none" aria-hidden="true">
+  <svg class="alltag-stop absolute bottom-[clamp(2.4rem,9vh,4rem)] left-[clamp(0.4rem,3vw,2.5rem)] w-[clamp(4rem,6vw,5.5rem)] h-auto overflow-visible" viewBox="0 0 110 170" fill="none" aria-hidden="true">
     <ellipse class="art-shadow" cx="55" cy="164" rx="32" ry="4" />
     <path class="art-line" d="M55 164V64" stroke-width="5" stroke-linecap="round" />
     <!-- the round stop sign: a little tram in the ring -->
@@ -32,7 +32,7 @@
     <path class="art-line" d="M14 131h44" stroke-width="2" opacity=".5" />
   </svg>
 
-  <svg class="alltag-side alltag-bakery" viewBox="0 0 220 330" fill="none" aria-hidden="true">
+  <svg class="alltag-side alltag-bakery absolute bottom-[clamp(1.2rem,6vh,3.2rem)] h-auto overflow-visible w-[clamp(9rem,13vw,12rem)] rotate-[-1.4deg]" viewBox="0 0 220 330" fill="none" aria-hidden="true">
     <ellipse class="art-shadow" cx="110" cy="322" rx="94" ry="7" />
     <path class="art-paper" d="M34 96h152v226H34Z" stroke-width="3" />
     <path class="art-wood-deep" d="M24 86q86-14 172 0v16q-86-10-172 0Z" stroke-width="3" />
@@ -78,7 +78,7 @@
     <path class="art-line" d="M26 322h168" stroke-width="2" opacity=".3" stroke-linecap="round" />
   </svg>
 
-  <svg class="alltag-side alltag-kiosk" viewBox="0 0 200 320" fill="none" aria-hidden="true">
+  <svg class="alltag-side alltag-kiosk absolute bottom-[clamp(1.2rem,6vh,3.2rem)] h-auto overflow-visible w-[clamp(8rem,12vw,11rem)] rotate-[1.2deg]" viewBox="0 0 200 320" fill="none" aria-hidden="true">
     <ellipse class="art-shadow" cx="100" cy="312" rx="84" ry="7" />
     <path class="art-paper" d="M32 112h136v194H32Z" stroke-width="3" />
     <path class="art-wood-deep" d="M22 100q78-12 156 0v14q-78-8-156 0Z" stroke-width="3" />
@@ -119,18 +119,8 @@
 </div>
 
 <style>
-  .alltag-scenery {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    overflow: hidden;
-    pointer-events: none;
-  }
-
   /* Paper wall with a faint dot grid, like the rest of the app's pages. */
   .alltag-wall {
-    position: absolute;
-    inset: 0;
     background-color: #efe6d5;
     background-image:
       radial-gradient(circle at 50% 20%, rgba(255, 255, 255, 0.5), transparent 62%),
@@ -155,8 +145,6 @@
 
   /* Warm window light from above and a cool spill from the street below. */
   .alltag-glow {
-    position: absolute;
-    inset: 0;
     background:
       radial-gradient(55% 40% at 50% 0%, color-mix(in oklch, var(--sun) 24%, transparent), transparent 72%),
       radial-gradient(48% 36% at 50% 104%, color-mix(in oklch, var(--skill-words) 16%, transparent), transparent 72%);
@@ -168,11 +156,6 @@
 
   /* The street: pavement, curb, road and the two tram rails, all in flat colour bands. */
   .alltag-street {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    height: clamp(7rem, 20vh, 11rem);
     background: linear-gradient(
       180deg,
       transparent 0 44%,
@@ -223,12 +206,6 @@
 
   /* The tram stop waits on the pavement, whatever the screen size. */
   .alltag-stop {
-    position: absolute;
-    bottom: clamp(2.4rem, 9vh, 4rem);
-    left: clamp(0.4rem, 3vw, 2.5rem);
-    width: clamp(4rem, 6vw, 5.5rem);
-    height: auto;
-    overflow: visible;
     filter: drop-shadow(0 8px 6px rgba(23, 42, 69, 0.12));
   }
   .alltag-stop-tram {
@@ -241,22 +218,12 @@
   }
 
   /* Bakery and kiosk sit beside the panel, so they only appear when there is room. */
-  .alltag-side {
-    position: absolute;
-    bottom: clamp(1.2rem, 6vh, 3.2rem);
-    height: auto;
-    overflow: visible;
-  }
   .alltag-bakery {
     left: max(-1.5rem, calc(50% - 27rem));
-    width: clamp(9rem, 13vw, 12rem);
-    rotate: -1.4deg;
     filter: drop-shadow(0 12px 10px rgba(23, 42, 69, 0.14));
   }
   .alltag-kiosk {
     right: max(-1.5rem, calc(50% - 27rem));
-    width: clamp(8rem, 12vw, 11rem);
-    rotate: 1.2deg;
     filter: drop-shadow(0 10px 12px rgba(23, 42, 69, 0.12));
   }
   @media (max-width: 900px) {

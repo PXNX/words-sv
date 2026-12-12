@@ -7,8 +7,8 @@
   let { accent = 'speak', active = false }: { accent?: 'speak' | 'hear'; active?: boolean } = $props();
 </script>
 
-<div class="voice-studio" class:is-live={active} data-accent={accent} aria-hidden="true">
-  <svg class="studio-art" viewBox="0 0 1000 620" preserveAspectRatio="xMidYMid slice" focusable="false">
+<div class="voice-studio absolute inset-0 z-0 overflow-hidden pointer-events-none" class:is-live={active} data-accent={accent} aria-hidden="true">
+  <svg class="studio-art absolute inset-0 w-full h-full" viewBox="0 0 1000 620" preserveAspectRatio="xMidYMid slice" focusable="false">
     <defs>
       <pattern id="studio-dots" width="26" height="26" patternUnits="userSpaceOnUse">
         <circle cx="2.2" cy="2.2" r="1.1" class="studio-dot" />
@@ -54,15 +54,12 @@
     <path d="M0 552q250-16 500 0t500 0" class="studio-floor" />
     <path d="M0 560q250-16 500 0t500 0" class="studio-floor-shadow" />
   </svg>
-  <span class="studio-glow"></span>
+  <span class="studio-glow absolute left-1/2 top-[42%] w-[min(46rem,90%)] aspect-[1.6] -translate-x-1/2 -translate-y-1/2 opacity-80"></span>
 </div>
 
 <style>
-  .voice-studio { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
   .voice-studio[data-accent='speak'] { --studio-accent: var(--skill-speak); }
   .voice-studio[data-accent='hear'] { --studio-accent: var(--skill-hear); }
-
-  .studio-art { position: absolute; inset: 0; width: 100%; height: 100%; }
 
   /* Ink on paper, kept faint so the panel always reads first. */
   .studio-dot { fill: color-mix(in oklch, var(--ink) 6%, transparent); }
@@ -90,14 +87,7 @@
 
   /* A soft pool of accent light in the middle, under the panel. */
   .studio-glow {
-    position: absolute;
-    left: 50%;
-    top: 42%;
-    width: min(46rem, 90%);
-    aspect-ratio: 1.6;
-    translate: -50% -50%;
     background: radial-gradient(closest-side, color-mix(in oklch, var(--studio-accent) 12%, transparent), transparent 72%);
-    opacity: .8;
     transition: opacity .4s ease;
   }
   .voice-studio.is-live .studio-glow { opacity: 1; }

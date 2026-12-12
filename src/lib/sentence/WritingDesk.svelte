@@ -9,9 +9,9 @@
   let { mode = 'short', children }: { mode?: 'short' | 'full'; children: Snippet } = $props();
 </script>
 
-<div class="wd" data-mode={mode}>
-  <aside class="wd-wing wd-wing-start" aria-hidden="true">
-    <svg class="wd-art" viewBox="0 0 200 240">
+<div class="wd relative grid grid-cols-[minmax(0,1fr)] justify-items-center w-full max-w-5xl mx-auto" data-mode={mode}>
+  <aside class="wd-wing wd-wing-start hidden" aria-hidden="true">
+    <svg class="wd-art w-[min(100%,13rem)] h-auto overflow-visible" viewBox="0 0 200 240">
       <g class="wd-shadow"><ellipse cx="100" cy="222" rx="72" ry="8" /></g>
 
       <!-- a sheet already in the typewriter, with a line of ink on it -->
@@ -55,14 +55,14 @@
     </svg>
   </aside>
 
-  <div class="wd-panel panel-play">
-    <span class="wd-tape" aria-hidden="true"></span>
-    <span class="wd-staple" aria-hidden="true"></span>
+  <div class="wd-panel panel-play relative z-[1] grid gap-[0.8rem] w-[min(100%,44rem)] p-[clamp(0.85rem,2.6vw,1.25rem)] rotate-[-0.2deg]">
+    <span class="wd-tape absolute -top-[0.65rem] left-1/2 z-[2] w-[5.5rem] h-5 -translate-x-1/2 rotate-[-1.6deg] opacity-[0.85]" aria-hidden="true"></span>
+    <span class="wd-staple absolute top-[0.55rem] end-[0.8rem] w-[1.2rem] h-[0.35rem] border-2 border-[var(--ink-soft)] rounded-[2px] rotate-[8deg] opacity-[0.45]" aria-hidden="true"></span>
     {@render children()}
   </div>
 
-  <aside class="wd-wing wd-wing-end" aria-hidden="true">
-    <svg class="wd-art" viewBox="0 0 200 240">
+  <aside class="wd-wing wd-wing-end hidden" aria-hidden="true">
+    <svg class="wd-art w-[min(100%,13rem)] h-auto overflow-visible" viewBox="0 0 200 240">
       <g class="wd-shadow"><ellipse cx="100" cy="222" rx="78" ry="8" /></g>
 
       <!-- the short mode leaves a sealed letter, the full mode a stack of manuscript pages -->
@@ -125,13 +125,6 @@
     --wd-accent: var(--skill-write);
     --wd-wood: #b5643c;
     --wd-shadow: rgba(23, 42, 69, 0.14);
-    position: relative;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    justify-items: center;
-    width: 100%;
-    max-width: 64rem;
-    margin: 0 auto;
   }
   :global(html.dark) .wd {
     --wd-ink: #fffdf7;
@@ -161,15 +154,6 @@
       repeating-linear-gradient(45deg, rgba(255, 253, 247, 0.025) 0 1px, transparent 1px 7px);
   }
 
-  .wd-panel {
-    position: relative;
-    z-index: 1;
-    display: grid;
-    gap: 0.8rem;
-    width: min(100%, 44rem);
-    padding: clamp(0.85rem, 2.6vw, 1.25rem);
-    rotate: -0.2deg;
-  }
   /* Layered over .panel-play with more specificity, so the desk paper wins in both themes. */
   .wd .wd-panel {
     background:
@@ -184,37 +168,16 @@
 
   /* A strip of tape and a staple: the panel looks pinned to the desk rather than floating. */
   .wd-tape {
-    position: absolute;
-    top: -0.65rem;
-    left: 50%;
-    z-index: 2;
-    width: 5.5rem;
-    height: 1.25rem;
-    translate: -50% 0;
-    rotate: -1.6deg;
     border-inline: 1px dashed rgba(164, 94, 56, 0.28);
     background: color-mix(in oklch, var(--sun-soft) 85%, transparent);
-    opacity: 0.85;
   }
   :global(html.dark) .wd-tape { background: rgba(230, 165, 39, 0.28); border-color: rgba(230, 165, 39, 0.4); }
-  .wd-staple {
-    position: absolute;
-    top: 0.55rem;
-    inset-inline-end: 0.8rem;
-    width: 1.2rem;
-    height: 0.35rem;
-    border: 2px solid var(--ink-soft);
-    border-radius: 2px;
-    rotate: 8deg;
-    opacity: 0.45;
-  }
 
   /* ---- scenery ---------------------------------------------------------------------------- */
   /* The wings are decoration, but the writing sheet is 44rem and the paper column tops out
      near 900px, so there is never room for them beside it: hidden rather than squeezed to a
      sliver. */
-  .wd-wing { display: none; }
-  .wd-art { width: min(100%, 13rem); height: auto; overflow: visible; filter: drop-shadow(0 10px 12px rgba(23, 42, 69, 0.12)); }
+  .wd-art { filter: drop-shadow(0 10px 12px rgba(23, 42, 69, 0.12)); }
   :global(html.dark) .wd-art { filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.35)); }
 
   .wd-shadow ellipse, .wd-shadow-sm { fill: var(--wd-shadow); }

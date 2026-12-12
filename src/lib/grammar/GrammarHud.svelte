@@ -17,11 +17,11 @@
   const streakDays = $derived(settings.streak.streakCount);
 </script>
 
-<div class="grammar-hud">
-  <span class="hud-stamp">{mode}</span>
-  <span class="hud-chip hud-level">{level.toLocaleUpperCase()}</span>
+<div class="grammar-hud flex flex-wrap items-center justify-center gap-x-[0.45rem] gap-y-[0.4rem] w-full">
+  <span class="hud-stamp inline-flex items-center px-[0.6rem] py-[0.18rem] border-2 border-[var(--mode-accent,var(--skill-grammar))] rounded-[6px_4px_7px_5px] text-[0.68rem] font-black tracking-[0.1em] leading-[1.2] uppercase rotate-[-1.6deg]">{mode}</span>
+  <span class="hud-chip hud-level inline-flex items-center gap-[0.35rem] px-[0.55rem] py-[0.22rem] rounded-[999px] text-[0.76rem] font-extrabold leading-[1.2] whitespace-nowrap tabular-nums tracking-[0.08em]">{level.toLocaleUpperCase()}</span>
   <span
-    class="hud-chip hud-meter"
+    class="hud-chip hud-meter inline-flex items-center rounded-[999px] text-[0.76rem] font-extrabold leading-[1.2] whitespace-nowrap"
     role="progressbar"
     aria-valuemin="0"
     aria-valuemax={total}
@@ -29,46 +29,26 @@
     aria-valuetext={`${num(done)} / ${num(total)}`}
     aria-label={mode}
   >
-    <span class="hud-meter-boxes" aria-hidden="true">
+    <span class="hud-meter-boxes flex items-center gap-[0.2rem]" aria-hidden="true">
       {#each Array(total) as _, index (index)}
-        <span class="hud-meter-box" class:on={index < done}></span>
+        <span class="hud-meter-box w-[0.52rem] h-[0.52rem] rounded-[2px_1px_2px_1px]" class:on={index < done}></span>
       {/each}
     </span>
-    <span class="hud-meter-count" aria-hidden="true">{num(done)}<span class="hud-meter-sep">/</span>{num(total)}</span>
+    <span class="hud-meter-count tabular-nums font-black text-[0.78rem]" aria-hidden="true">{num(done)}<span class="hud-meter-sep mx-[0.08em] opacity-[0.45]">/</span>{num(total)}</span>
   </span>
   {#if streakDays > 0}
-    <span class="hud-chip hud-streak" role="img" aria-label={`${m.streak({}, { locale })}: ${num(streakDays)}`}>
-      <IconFire class="hud-icon" aria-hidden="true" />
+    <span class="hud-chip hud-streak inline-flex items-center gap-[0.35rem] px-[0.55rem] py-[0.22rem] rounded-[999px] text-[0.76rem] font-extrabold leading-[1.2] whitespace-nowrap" role="img" aria-label={`${m.streak({}, { locale })}: ${num(streakDays)}`}>
+      <IconFire class="hud-icon w-[0.95rem] h-[0.95rem] flex-none" aria-hidden="true" />
       <span aria-hidden="true">{num(streakDays)}</span>
     </span>
   {/if}
 </div>
 
 <style>
-  .grammar-hud {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 0.4rem 0.45rem;
-    width: 100%;
-  }
-
   /* The mode is a rubber stamp, not a chip: inked outline, a slight tilt, uppercase. */
   .hud-stamp {
-    display: inline-flex;
-    align-items: center;
-    padding: 0.18rem 0.6rem;
-    border: 2px solid var(--mode-accent, var(--skill-grammar));
-    border-radius: 6px 4px 7px 5px;
     background: color-mix(in oklch, var(--mode-accent, var(--skill-grammar)) 10%, var(--surface));
     color: color-mix(in oklch, var(--mode-accent, var(--skill-grammar)) 80%, var(--ink));
-    font-size: 0.68rem;
-    font-weight: 900;
-    letter-spacing: 0.1em;
-    line-height: 1.2;
-    text-transform: uppercase;
-    rotate: -1.6deg;
     box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--mode-accent, var(--skill-grammar)) 25%, transparent);
   }
   :global(html.dark) .hud-stamp {
@@ -78,19 +58,10 @@
 
   /* Small paper pills for the numbers, with the ink outline and hard shadow of the app. */
   .hud-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    padding: 0.22rem 0.55rem;
     border: 1.5px solid rgba(23, 42, 69, 0.35);
-    border-radius: 999px;
     background: #fffdf7;
     color: #172a45;
     box-shadow: 1.5px 1.5px 0 rgba(23, 42, 69, 0.16);
-    font-size: 0.76rem;
-    font-weight: 800;
-    line-height: 1.2;
-    white-space: nowrap;
   }
   :global(html.dark) .hud-chip {
     background: #172a45;
@@ -99,8 +70,6 @@
     box-shadow: 1.5px 1.5px 0 rgba(0, 0, 0, 0.3);
   }
   .hud-level {
-    font-variant-numeric: tabular-nums;
-    letter-spacing: 0.08em;
     border-style: dashed;
   }
 
@@ -109,16 +78,8 @@
     gap: 0.5rem;
     padding-inline: 0.55rem 0.6rem;
   }
-  .hud-meter-boxes {
-    display: flex;
-    align-items: center;
-    gap: 0.2rem;
-  }
   .hud-meter-box {
-    width: 0.52rem;
-    height: 0.52rem;
     border: 1.5px solid color-mix(in oklch, var(--mode-accent, var(--skill-grammar)) 55%, #172a45);
-    border-radius: 2px 1px 2px 1px;
     background: transparent;
     transition: background 0.22s ease, scale 0.22s var(--ease-spring), box-shadow 0.22s ease;
   }
@@ -131,23 +92,8 @@
   :global(html.dark) .hud-meter-box {
     border-color: color-mix(in oklch, var(--mode-accent, var(--skill-grammar)) 55%, #fffdf7);
   }
-  .hud-meter-count {
-    font-variant-numeric: tabular-nums;
-    font-weight: 900;
-    font-size: 0.78rem;
-  }
-  .hud-meter-sep {
-    margin: 0 0.08em;
-    opacity: 0.45;
-  }
-
   .hud-streak {
     border-color: color-mix(in oklch, #e8622c 45%, transparent);
-  }
-  .hud-streak :global(.hud-icon) {
-    width: 0.95rem;
-    height: 0.95rem;
-    flex: none;
   }
 
   @media (prefers-reduced-motion: reduce) {

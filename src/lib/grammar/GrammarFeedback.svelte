@@ -26,37 +26,30 @@
   } = $props();
 </script>
 
-<div class="verdict verdict-{status}" role="status">
-  <span class="verdict-stamp" aria-hidden="true">
+<div class="verdict verdict-{status} relative grid justify-items-center gap-[0.45rem] w-[min(100%,28rem)] pt-4 px-4 pb-[0.85rem] text-center" role="status">
+  <span class="verdict-stamp relative z-[1] grid place-items-center w-[2.6rem] h-[2.6rem] rotate-[-8deg]" aria-hidden="true">
     {#if status === 'correct'}<IconCheck />{:else if status === 'partial'}≈{:else}<IconClose />{/if}
   </span>
 
-  <p class="verdict-title">{title}</p>
+  <p class="verdict-title relative z-[1] m-0 text-base-content text-[1.05rem] leading-[1.25]">{title}</p>
 
   {#if answer}
-    <p class="verdict-answer" lang={answerLang} dir={answerDir}>
-      <span class="verdict-arrow" aria-hidden="true">→</span>
-      <span class="verdict-answer-text">{answer}</span>
+    <p class="verdict-answer m-0 inline-flex items-baseline gap-[0.35rem] max-w-full px-[0.7rem] py-[0.2rem] rounded-[8px_5px_8px_6px] text-base-content text-[1.15rem] leading-[1.3]" lang={answerLang} dir={answerDir}>
+      <span class="verdict-arrow text-[var(--mode-accent,var(--skill-grammar))] text-[0.9rem]" aria-hidden="true">→</span>
+      <span class="verdict-answer-text min-w-0 wrap-anywhere">{answer}</span>
     </p>
   {/if}
 
   {#if children}
-    <div class="verdict-actions">{@render children()}</div>
+    <div class="verdict-actions flex flex-wrap items-center justify-center gap-2 mt-[0.1rem]">{@render children()}</div>
   {/if}
 </div>
 
 <style>
   .verdict {
-    position: relative;
-    display: grid;
-    justify-items: center;
-    gap: 0.45rem;
-    width: min(100%, 28rem);
-    padding: 1rem 1rem 0.85rem;
     border: 2px dashed color-mix(in oklch, var(--ink) 30%, transparent);
     border-radius: 14px 10px 14px 10px / 10px 14px 10px 14px;
     background: linear-gradient(180deg, rgba(255, 253, 247, 0.7), rgba(255, 253, 247, 0.35));
-    text-align: center;
     animation: verdict-in 0.42s var(--ease-spring) both;
   }
   :global(html.dark) .verdict {
@@ -89,16 +82,9 @@
   }
 
   .verdict-stamp {
-    position: relative;
-    z-index: 1;
-    display: grid;
-    place-items: center;
-    width: 2.6rem;
-    height: 2.6rem;
     border: 2px solid currentColor;
     border-radius: 48% 52% 50% 50% / 52% 48% 52% 48%;
     background: color-mix(in oklch, currentColor 10%, transparent);
-    rotate: -8deg;
     animation: verdict-stamp 0.45s var(--ease-spring) 0.08s both;
   }
   .verdict-stamp :global(svg) { width: 1.35rem; height: 1.35rem; }
@@ -107,41 +93,15 @@
   }
 
   .verdict-title {
-    position: relative;
-    z-index: 1;
-    margin: 0;
-    color: var(--color-base-content);
     font-family: 'DM Serif Display', serif;
-    font-size: 1.05rem;
-    line-height: 1.25;
   }
 
   .verdict-answer {
-    margin: 0;
-    display: inline-flex;
-    align-items: baseline;
-    gap: 0.35rem;
-    max-width: 100%;
-    padding: 0.2rem 0.7rem;
-    border-radius: 8px 5px 8px 6px;
     background: color-mix(in oklch, var(--mode-accent, var(--skill-grammar)) 10%, transparent);
-    color: var(--color-base-content);
     font-family: 'DM Serif Display', serif;
-    font-size: 1.15rem;
-    line-height: 1.3;
   }
   :global(html.dark) .verdict-answer { background: rgba(255, 253, 247, 0.08); }
-  .verdict-arrow { color: var(--mode-accent, var(--skill-grammar)); font-family: 'DM Sans', sans-serif; font-size: 0.9rem; }
-  .verdict-answer-text { min-width: 0; overflow-wrap: anywhere; }
-
-  .verdict-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    margin-top: 0.1rem;
-  }
+  .verdict-arrow { font-family: 'DM Sans', sans-serif; }
 
   @media (prefers-reduced-motion: reduce) {
     .verdict, .verdict-stamp { animation: none; }

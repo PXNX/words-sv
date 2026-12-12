@@ -264,7 +264,7 @@
 <section class="scribble" aria-labelledby="scribble-title">
   <ScribbleStudio />
 
-  <header class="scribble-head">
+  <header class="scribble-head flex items-center gap-[.6rem] w-[min(100%,40rem)] mx-auto">
     {#if view !== 'menu' && !inGroup}<button type="button" class="scribble-back" onclick={() => (view = 'menu')} aria-label={m.scribble_back({}, locale)}><IconArrowBack aria-hidden="true" class="rtl:rotate-180" /></button>{/if}
     <h1 id="scribble-title">{m.scribble_title({}, locale)}</h1>
     {#if view === 'guess'}<span class="scribble-score" aria-live="polite">{m.scribble_score({ score: num(score) }, learn)}</span>{/if}
@@ -277,7 +277,7 @@
     <div class="scribble-play scribble-group"><GroupScribble {words} {language} /></div>
   {:else if view === 'menu'}
     <div class="scribble-play scribble-menu">
-      <div class="scribble-menu-cards">
+      <div class="scribble-menu-cards grid gap-[.85rem]">
         <button type="button" class="scribble-card panel-play" onclick={startGuessing}>
           <span class="scribble-card-icon" aria-hidden="true"><IconVisibility /></span>
           <strong>{m.scribble_mode_guess({}, locale)}</strong>
@@ -290,26 +290,26 @@
         </button>
       </div>
       <div class="scribble-settings">
-        <div class="scribble-choice-row" role="radiogroup" aria-label={m.scribble_time_setting({}, locale)}>
+        <div class="scribble-choice-row flex flex-wrap items-center gap-[.35rem]" role="radiogroup" aria-label={m.scribble_time_setting({}, locale)}>
           <span>{m.scribble_time_setting({}, locale)}</span>
           {#each TIME_VALUES as value (value)}
             <button type="button" role="radio" aria-checked={timeChoice === value} tabindex={timeChoice === value ? 0 : -1} onclick={() => { timeChoice = value; remember(TIME_KEY, value); }} onkeydown={(event) => onChoiceKeydown(event, TIME_VALUES, value, (next) => { timeChoice = next; remember(TIME_KEY, next); })}>{value === 'short' ? m.scribble_time_short({}, locale) : value === 'normal' ? m.scribble_time_normal({}, locale) : m.scribble_time_long({}, locale)}</button>
           {/each}
         </div>
-        <div class="scribble-choice-row" role="radiogroup" aria-label={m.scribble_speed_setting({}, locale)}>
+        <div class="scribble-choice-row flex flex-wrap items-center gap-[.35rem]" role="radiogroup" aria-label={m.scribble_speed_setting({}, locale)}>
           <span>{m.scribble_speed_setting({}, locale)}</span>
           {#each SPEED_VALUES as value (value)}
             <button type="button" role="radio" aria-checked={speedChoice === value} tabindex={speedChoice === value ? 0 : -1} onclick={() => { speedChoice = value; remember(SPEED_KEY, value); }} onkeydown={(event) => onChoiceKeydown(event, SPEED_VALUES, value, (next) => { speedChoice = next; remember(SPEED_KEY, next); })}>{value === 'slow' ? m.scribble_speed_slow({}, locale) : value === 'normal' ? m.scribble_speed_normal({}, locale) : m.scribble_speed_fast({}, locale)}</button>
           {/each}
         </div>
-        <label class="scribble-setting"><input type="checkbox" class="toggle toggle-sm toggle-primary" checked={spell} onchange={(event) => setSpell((event.currentTarget as HTMLInputElement).checked)} /><span><strong>{m.scribble_spell({}, locale)}</strong><small>{m.scribble_spell_hint({}, locale)}</small></span></label>
+        <label class="scribble-setting flex items-center gap-[.7rem] py-[.15rem] px-0 cursor-pointer"><input type="checkbox" class="toggle toggle-sm toggle-primary" checked={spell} onchange={(event) => setSpell((event.currentTarget as HTMLInputElement).checked)} /><span><strong>{m.scribble_spell({}, locale)}</strong><small>{m.scribble_spell_hint({}, locale)}</small></span></label>
       </div>
       <p class="scribble-note">{m.scribble_group_hint({}, locale)}</p>
     </div>
   {:else if view === 'guess'}
     <div class="scribble-play scribble-round-stage" class:good={finished && right} class:bad={finished && !right}>
       <!-- The round label is pinned to the easel, like a card above a painting. -->
-      <div class="scribble-label">
+      <div class="scribble-label relative flex flex-wrap items-center gap-[.45rem] pt-[.6rem] px-[.8rem] pb-[.6rem]">
         <span class="scribble-pin" aria-hidden="true"></span>
         <span class="scribble-level {difficulty}">{difficultyLabel}{#if rule.multiplier > 1} ×{num(rule.multiplier)}{/if}</span>
         <span class="scribble-time" class:low={timeLeft <= 5 && !finished}><IconTimer aria-hidden="true" />{num(Math.ceil(timeLeft))}</span>
@@ -324,9 +324,9 @@
           {#if finished}<span class="scribble-stamp" class:right aria-hidden="true">{#if right}<IconCheck />{:else}<IconCross />{/if}</span>{/if}
         </div>
 
-        <div class="scribble-answer">
+        <div class="scribble-answer grid gap-[.7rem] content-start">
           {#if finished}
-            <div class="scribble-result panel-play" role="status">
+            <div class="scribble-result panel-play relative grid justify-items-center gap-[.5rem] pt-[1.1rem] px-4 pb-4 text-center" role="status">
               <ConfettiBurst active={right} />
               <span class="scribble-result-mark" class:right aria-hidden="true">{#if right}<IconCheck />{:else}<IconCross />{/if}</span>
               <p class="scribble-result-text">{right ? m.scribble_right({ points: num(lastPoints) }, learn) : timedOut ? m.scribble_timeout({ word: display(target) }, learn) : m.scribble_wrong({ word: display(target) }, learn)}</p>
@@ -358,7 +358,7 @@
         <span class="scribble-chip">{m.scribble_live_letters({ count: num(wordLetters) }, learn)}</span>
       </div>
       <DrawPad bind:this={pad} onchange={(count) => (lines = count)} />
-      <button type="button" class="btn-play btn-play-ink scribble-done" disabled={lines === 0} onclick={finishDrawing}>{m.scribble_done({}, locale)}</button>
+      <button type="button" class="btn-play btn-play-ink scribble-done justify-self-center min-w-36" disabled={lines === 0} onclick={finishDrawing}>{m.scribble_done({}, locale)}</button>
     </div>
   {:else if view === 'pass'}
     <div class="scribble-play scribble-pass">
@@ -376,7 +376,7 @@
         <span class="scribble-tape tape-b" aria-hidden="true"></span>
       </div>
       {#if finished}
-        <div class="scribble-result panel-play" role="status">
+        <div class="scribble-result panel-play relative grid justify-items-center gap-[.5rem] pt-[1.1rem] px-4 pb-4 text-center" role="status">
           <ConfettiBurst active={right} />
           <span class="scribble-result-mark" class:right aria-hidden="true">{#if right}<IconCheck />{:else}<IconCross />{/if}</span>
           <p class="scribble-result-text">{right ? m.scribble_friend_right({}, learn) : m.scribble_wrong({ word: display(target) }, learn)}</p>
@@ -417,7 +417,6 @@
   }
   .scribble-head, .scribble-play, .scribble-empty { position: relative; z-index: 1; }
 
-  .scribble-head { display: flex; align-items: center; gap: .6rem; width: min(100%, 40rem); margin-inline: auto; }
   .scribble-head h1 { flex: 1; margin: 0; font-family: 'DM Serif Display', serif; font-size: clamp(1.8rem, 5vw, 2.3rem); font-weight: 400; line-height: 1; }
   .scribble-head h1::after { content: ''; display: block; width: 3.2rem; height: .3rem; margin-top: .3rem; border-radius: 999px; background: var(--skill-play); opacity: .75; }
   .scribble-back {
@@ -444,7 +443,6 @@
 
   /* ---- menu: two index cards and a strip of settings --------------------------------------- */
   .scribble-menu { display: grid; gap: .9rem; }
-  .scribble-menu-cards { display: grid; gap: .85rem; }
   .scribble-card {
     position: relative;
     display: grid;
@@ -500,7 +498,6 @@
     background: color-mix(in srgb, #fffdf7 60%, transparent);
   }
   :global(html.dark) .scribble-settings { border-color: rgba(255, 253, 247, .24); background: rgba(255, 253, 247, .05); }
-  .scribble-choice-row { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; }
   .scribble-choice-row > span { flex: 1 1 100%; font-size: .78rem; font-weight: 900; letter-spacing: .04em; text-transform: uppercase; opacity: .7; }
   .scribble-choice-row button {
     padding: .3rem .8rem;
@@ -516,18 +513,11 @@
   }
   .scribble-choice-row button:active { scale: .94; }
   .scribble-choice-row button[aria-checked='true'] { background: var(--sun); color: #172a45; border-color: #172a45; box-shadow: 1.5px 1.5px 0 rgba(23, 42, 69, .25); }
-  .scribble-setting { display: flex; align-items: center; gap: .7rem; padding: .15rem 0; cursor: pointer; }
   .scribble-setting span { display: grid; gap: .1rem; }
   .scribble-setting small { font-size: .82rem; font-weight: 700; opacity: .7; }
 
   /* ---- the pinned round label and the clock ------------------------------------------------- */
   .scribble-label {
-    position: relative;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: .45rem;
-    padding: .6rem .8rem;
     border: 2px solid var(--play-line, #172a45);
     border-radius: .5rem .7rem .55rem .8rem;
     background: #fffdf7;
@@ -594,7 +584,6 @@
   @keyframes stage-shake { 20% { translate: -4px 0; } 45% { translate: 4px 0; } 70% { translate: -2px 0; } }
   .scribble-round-stage.good .scribble-easel { filter: drop-shadow(0 0 1.2rem color-mix(in srgb, var(--go, #34824d) 40%, transparent)); }
 
-  .scribble-answer { display: grid; gap: .7rem; align-content: start; }
   .scribble-prompt { margin: 0; text-align: center; font-size: 1.05rem; font-weight: 800; line-height: 1.35; }
 
   /* ---- answer buttons: paper tiles with a number, and a clear right/wrong colour ------------ */
@@ -619,8 +608,6 @@
   .scribble-word-label { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .5rem; padding: .7rem .9rem; border: 2px solid var(--play-line, #172a45); border-radius: .5rem .7rem .55rem .8rem; background: #fffdf7; box-shadow: 3px 3px 0 rgba(23, 42, 69, .18); rotate: -.5deg; }
   :global(html.dark) .scribble-word-label { background: #213a5d; border-color: rgba(255, 253, 247, .55); }
   .scribble-word-label p { margin: 0; font-size: 1.08rem; font-weight: 900; }
-  .scribble-done { justify-self: center; min-width: 9rem; }
-
   /* ---- pass the phone: a note tucked under the easel ---------------------------------------- */
   .scribble-pass { place-items: center; }
   .scribble-pass-card { display: grid; justify-items: center; gap: .9rem; width: 100%; padding: 1.3rem 1rem; text-align: center; rotate: -.6deg; }
@@ -636,7 +623,7 @@
   .scribble-tape.tape-a { top: -.45rem; left: -.7rem; transform: rotate(-38deg); }
   .scribble-tape.tape-b { bottom: -.45rem; right: -.7rem; transform: rotate(-38deg); }
 
-  .scribble-result { position: relative; display: grid; justify-items: center; gap: .5rem; padding: 1.1rem 1rem; text-align: center; animation: result-in .4s var(--ease-spring, cubic-bezier(.34, 1.4, .64, 1)) both; }
+  .scribble-result { animation: result-in .4s var(--ease-spring, cubic-bezier(.34, 1.4, .64, 1)) both; }
   .scribble-result-mark { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; background: var(--no, #c4522e); color: #fffdf7; box-shadow: 0 0 0 4px color-mix(in srgb, var(--no, #c4522e) 18%, transparent); }
   .scribble-result-mark.right { background: var(--go, #34824d); box-shadow: 0 0 0 4px color-mix(in srgb, var(--go, #34824d) 18%, transparent); }
   .scribble-result-mark :global(svg) { width: 1.7rem; height: 1.7rem; }

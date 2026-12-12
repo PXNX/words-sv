@@ -146,7 +146,7 @@
         {/if}
 
         <!-- HUD: the round lamp, the daily streak and the score of the last check. -->
-        <div class="taboo-hud">
+        <div class="taboo-hud flex flex-wrap items-center justify-center gap-[.4rem]">
           <span
             class="taboo-hud-cell taboo-lamp"
             class:taboo-lamp-pass={lamp === 'pass'}
@@ -165,16 +165,16 @@
           {/if}
           {#if rating}
             <span class="taboo-hud-cell taboo-hud-score" class:taboo-hud-score-pass={rating.verdict === 'pass'} class:taboo-hud-score-close={rating.verdict === 'close'} class:taboo-hud-score-fail={rating.verdict === 'fail'} role="img" aria-label={verdictText}>
-              <span class="taboo-score-ring" style="--score:{rating.score}"><b>{rating.score}</b></span>
+              <span class="taboo-score-ring relative grid place-items-center w-8 h-8 rounded-full" style="--score:{rating.score}"><b>{rating.score}</b></span>
             </span>
           {/if}
         </div>
 
-        <p class="taboo-kicker">{m.taboo_kicker({}, locale)}</p>
+        <p class="taboo-kicker m-0 text-center uppercase text-[.8125rem] font-black tracking-[.14em]">{m.taboo_kicker({}, locale)}</p>
 
         <!-- The little stage: spotlight, curtains, the word card on its stand and a buzzer. -->
         <div
-          class="taboo-showcase"
+          class="taboo-showcase relative isolate grid justify-items-center items-end min-h-[clamp(8.5rem,24vw,11rem)] pt-[1.35rem] px-8 pb-[2.1rem] overflow-hidden"
           class:taboo-showcase-done={done}
           class:taboo-showcase-pass={rating?.verdict === 'pass'}
           class:taboo-buzz={rating?.verdict === 'fail'}
@@ -201,9 +201,9 @@
         </div>
 
         {#if !done}
-          <div class="taboo-forbidden">
+          <div class="taboo-forbidden grid justify-items-center gap-[.38rem] text-center">
             <span class="taboo-forbidden-label">{m.taboo_forbidden_label({}, locale)}</span>
-            <span class="taboo-chip-row">
+            <span class="taboo-chip-row flex flex-wrap justify-center gap-[.35rem]">
               {#each forbiddenForms as word (word)}
                 <span class="taboo-chip taboo-chip-forbidden">
                   <span class="taboo-chip-text" lang={language} dir={direction}>{word}</span>
@@ -236,18 +236,18 @@
               {/if}
               {#if rating.matched.length > 0}
                 <p class="taboo-note">{m.taboo_matched({}, locale)}</p>
-                <span class="taboo-chip-row">{#each rating.matched as word (word)}<span class="taboo-chip taboo-chip-hit" lang={language} dir={direction}>{word}</span>{/each}</span>
+                <span class="taboo-chip-row flex flex-wrap justify-center gap-[.35rem]">{#each rating.matched as word (word)}<span class="taboo-chip taboo-chip-hit" lang={language} dir={direction}>{word}</span>{/each}</span>
               {/if}
               {#if rating.missed.length > 0}
                 <p class="taboo-note">{m.taboo_missed({}, locale)}</p>
-                <span class="taboo-chip-row">{#each rating.missed as word (word)}<span class="taboo-chip" lang={language} dir={direction}>{word}</span>{/each}</span>
+                <span class="taboo-chip-row flex flex-wrap justify-center gap-[.35rem]">{#each rating.missed as word (word)}<span class="taboo-chip" lang={language} dir={direction}>{word}</span>{/each}</span>
               {/if}
             {:else if revealed}
               <p class="taboo-skipped" aria-live="polite">{m.taboo_skipped({}, locale)}</p>
             {/if}
 
             {#if definition}
-              <div class="taboo-definition">
+              <div class="taboo-definition grid gap-[.28rem] px-[.8rem] py-[.65rem] rounded-[.7rem]">
                 <p class="taboo-definition-label">{m.taboo_meaning({}, locale)}</p>
                 <p class="taboo-spelling" lang={language} dir={direction}>{spelling}</p>
                 <p class="taboo-definition-text" lang={language} dir={direction}>{definition}</p>
@@ -258,8 +258,8 @@
           </div>
         {:else}
           <!-- The answer sheet: ruled note paper with a margin line and a pad of holes. -->
-          <div class="taboo-pad">
-            <div class="taboo-pad-head">
+          <div class="taboo-pad grid gap-[.45rem]">
+            <div class="taboo-pad-head flex items-baseline justify-between gap-[.5rem]">
               <label class="taboo-label" for="taboo-input">{m.taboo_input_label({}, locale)}</label>
               <span class="taboo-pad-count" aria-hidden="true">{draft.length}<span class="taboo-pad-max">/500</span></span>
             </div>
@@ -283,11 +283,11 @@
             <div class="taboo-ink" aria-hidden="true">
               <span class="taboo-ink-fill" style="width:{Math.min(100, draft.length / 5)}%"></span>
             </div>
-            <div class="taboo-actions">
+            <div class="taboo-actions flex flex-wrap gap-[.55rem]">
               <button class="btn-play btn-play-go" onclick={check} disabled={!draft.trim()}>{m.taboo_check({}, locale)}</button>
               <button class="btn-play btn-play-soft" onclick={skip}>{m.taboo_skip({}, locale)}</button>
             </div>
-            <p class="taboo-hint"><span class="taboo-hint-bulb" aria-hidden="true"></span>{m.taboo_hint({}, locale)}</p>
+            <p class="taboo-hint flex items-center gap-[.45rem] m-0 text-[.8125rem] font-bold leading-[1.4]"><span class="taboo-hint-bulb" aria-hidden="true"></span>{m.taboo_hint({}, locale)}</p>
           </div>
         {/if}
       </div>
@@ -350,7 +350,6 @@
   :global(html.dark) .taboo-panel::before { border-color: rgba(255, 253, 247, .14); }
 
   /* ---- HUD --------------------------------------------------------------------------------- */
-  .taboo-hud { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .4rem; }
   .taboo-hud-cell {
     display: inline-flex;
     align-items: center;
@@ -392,12 +391,6 @@
   /* The verdict score as an ink ring that fills up to the number. */
   .taboo-hud-score { --score-color: var(--skill-play); padding: .1rem .38rem .1rem .1rem; }
   .taboo-score-ring {
-    position: relative;
-    display: grid;
-    place-items: center;
-    width: 2rem;
-    height: 2rem;
-    border-radius: 50%;
     background: conic-gradient(var(--score-color) calc(var(--score) * 1%), rgba(23, 42, 69, .14) 0);
   }
   :global(html.dark) .taboo-score-ring { background: conic-gradient(var(--score-color) calc(var(--score) * 1%), rgba(255, 253, 247, .16) 0); }
@@ -409,17 +402,9 @@
   .taboo-hud-score-fail { --score-color: #b54442; }
 
   /* ---- kicker and the mini stage ------------------------------------------------------------ */
-  .taboo-kicker { margin: 0; color: #a45e38; font-size: .8125rem; font-weight: 900; letter-spacing: .14em; text-align: center; text-transform: uppercase; }
+  .taboo-kicker { color: #a45e38; }
 
   .taboo-showcase {
-    position: relative;
-    isolation: isolate;
-    display: grid;
-    justify-items: center;
-    align-items: end;
-    min-height: clamp(8.5rem, 24vw, 11rem);
-    padding: 1.35rem 2rem 2.1rem;
-    overflow: hidden;
     border: 2px solid rgba(23, 42, 69, .5);
     border-radius: 18px 11px 16px 12px / 12px 16px 11px 18px;
     background:
@@ -544,7 +529,6 @@
   @keyframes taboo-card-in { from { opacity: 0; scale: .82; rotate: -5deg; } }
 
   /* ---- forbidden words: stamped "do not say" chips ----------------------------------------- */
-  .taboo-forbidden { display: grid; justify-items: center; gap: .38rem; text-align: center; }
   .taboo-forbidden-label {
     display: inline-flex;
     align-items: center;
@@ -560,7 +544,6 @@
     rotate: -1deg;
   }
   :global(html.dark) .taboo-forbidden-label { color: #f08a80; border-color: rgba(240, 138, 128, .55); }
-  .taboo-chip-row { display: flex; flex-wrap: wrap; justify-content: center; gap: .35rem; }
   .taboo-chip {
     position: relative;
     display: inline-block;
@@ -611,8 +594,6 @@
   :global(html.dark) .taboo-chip-hit { border-color: rgba(127, 192, 143, .5); background: rgba(127, 192, 143, .13); color: #7fc08f; }
 
   /* ---- answer pad -------------------------------------------------------------------------- */
-  .taboo-pad { display: grid; gap: .45rem; }
-  .taboo-pad-head { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; }
   .taboo-label { color: #172a45; font-size: .8125rem; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }
   :global(html.dark) .taboo-label { color: #fffdf7; }
   .taboo-pad-count { color: rgba(23, 42, 69, .45); font-size: .72rem; font-weight: 800; font-variant-numeric: tabular-nums; }
@@ -674,10 +655,9 @@
   :global(html.dark) .taboo-ink { background: rgba(255, 253, 247, .12); }
   .taboo-ink-fill { display: block; height: 100%; border-radius: 2px; background: linear-gradient(90deg, var(--skill-play), #e6a527); transition: width .18s ease; }
 
-  .taboo-actions { display: flex; flex-wrap: wrap; gap: .55rem; }
   .taboo-actions .btn-play { flex: 1 1 8rem; justify-content: center; }
 
-  .taboo-hint { display: flex; align-items: center; gap: .45rem; margin: 0; color: rgba(23, 42, 69, .65); font-size: .8125rem; font-weight: 700; line-height: 1.4; }
+  .taboo-hint { color: rgba(23, 42, 69, .65); }
   :global(html.dark) .taboo-hint { color: rgba(255, 253, 247, .62); }
   .taboo-hint-bulb {
     flex: none;
@@ -747,7 +727,7 @@
   .taboo-note-error { color: #a33027; text-transform: none; letter-spacing: 0; font-size: .875rem; }
   .taboo-skipped { margin: 0; color: #a45e38; font-size: .84rem; font-weight: 800; }
 
-  .taboo-definition { display: grid; gap: .28rem; padding: .65rem .8rem; border: 1px solid rgba(23, 42, 69, .16); border-radius: .7rem; background: rgba(23, 42, 69, .04); text-align: center; }
+  .taboo-definition { border: 1px solid rgba(23, 42, 69, .16); background: rgba(23, 42, 69, .04); text-align: center; }
   .taboo-definition-label { margin: 0; color: rgba(23, 42, 69, .55); font-size: .72rem; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
   .taboo-definition-text { margin: 0; color: rgba(23, 42, 69, .82); font-size: .9rem; font-weight: 700; line-height: 1.45; }
   .taboo-spelling { margin: 0; color: #a45e38; font-family: 'DM Serif Display', serif; font-size: 1.05rem; }

@@ -18,48 +18,32 @@
   const streak = $derived(settings.streak.streakCount);
 </script>
 
-<div class="whud" role="group" aria-label={m.skill_writing({}, locale)}>
-  <span class="whud-slip whud-level" role="img" aria-label={`${m.mock_level_label({}, locale)}: ${level}`}>
+<div class="whud flex flex-wrap items-center gap-[0.4rem]" role="group" aria-label={m.skill_writing({}, locale)}>
+  <span class="whud-slip whud-level relative inline-flex items-center gap-[0.28rem] min-h-[1.7rem] px-2 py-[0.16rem] rounded-[7px_4px_7px_5px] text-[0.75rem] font-black tracking-[0.05em]" role="img" aria-label={`${m.mock_level_label({}, locale)}: ${level}`}>
     <span class="whud-level-mark" aria-hidden="true">{level}</span>
   </span>
-  <span class="whud-slip" role="img" aria-label={m.scribble_rounds({ count: num(rounds) }, locale)}>
-    <span class="whud-icon" aria-hidden="true"><IconArticle /></span>
+  <span class="whud-slip relative inline-flex items-center gap-[0.28rem] min-h-[1.7rem] px-2 py-[0.16rem] rounded-[7px_4px_7px_5px] text-[0.75rem] font-black tracking-[0.05em]" role="img" aria-label={m.scribble_rounds({ count: num(rounds) }, locale)}>
+    <span class="whud-icon inline-grid place-items-center w-[0.95rem] h-[0.95rem] flex-none" aria-hidden="true"><IconArticle /></span>
     <b aria-hidden="true">{rounds}</b>
   </span>
-  <span class="whud-slip whud-streak" role="img" aria-label={`${m.streak({}, locale)}: ${streak}`}>
-    <span class="whud-icon" aria-hidden="true"><IconFire /></span>
+  <span class="whud-slip whud-streak relative inline-flex items-center gap-[0.28rem] min-h-[1.7rem] px-2 py-[0.16rem] rounded-[7px_4px_7px_5px] text-[0.75rem] font-black tracking-[0.05em]" role="img" aria-label={`${m.streak({}, locale)}: ${streak}`}>
+    <span class="whud-icon inline-grid place-items-center w-[0.95rem] h-[0.95rem] flex-none" aria-hidden="true"><IconFire /></span>
     <b aria-hidden="true">{streak}</b>
   </span>
-  <span class="whud-slip whud-words" role="img" aria-label={m.sentence_words({ count: num(words) }, locale)}>
-    <span class="whud-icon" aria-hidden="true"><IconEditNote /></span>
+  <span class="whud-slip whud-words relative inline-flex items-center gap-[0.28rem] min-h-[1.7rem] px-2 py-[0.16rem] rounded-[7px_4px_7px_5px] text-[0.75rem] font-black tracking-[0.05em] ms-auto" role="img" aria-label={m.sentence_words({ count: num(words) }, locale)}>
+    <span class="whud-icon inline-grid place-items-center w-[0.95rem] h-[0.95rem] flex-none" aria-hidden="true"><IconEditNote /></span>
     <b aria-hidden="true">{words}</b>
   </span>
 </div>
 
 <style>
-  .whud {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.4rem;
-  }
   /* Letterpress slips: a warm paper face, a hard bottom edge and a fine printed grain. */
   .whud-slip {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.28rem;
-    min-height: 1.7rem;
-    padding: 0.16rem 0.5rem;
     border: 1.5px solid rgba(23, 42, 69, 0.55);
-    border-radius: 7px 4px 7px 5px;
     background: linear-gradient(180deg, #fffdf7, #f3ead8);
     box-shadow: inset 0 1px 0 #fff, 0 2px 0 rgba(23, 42, 69, 0.18);
     color: #172a45;
     font-family: 'DM Sans', sans-serif;
-    font-size: 0.75rem;
-    font-weight: 900;
-    letter-spacing: 0.05em;
     animation: whud-in 0.4s var(--ease-spring) both;
   }
   .whud-slip:nth-child(2) { animation-delay: 50ms; }
@@ -73,7 +57,6 @@
     background: repeating-linear-gradient(0deg, rgba(23, 42, 69, 0.045) 0 1px, transparent 1px 3px);
     pointer-events: none;
   }
-  .whud-icon { display: inline-grid; place-items: center; width: 0.95rem; height: 0.95rem; flex: none; }
   .whud-icon :global(svg) { width: 100%; height: 100%; }
   .whud-level {
     border-color: color-mix(in oklch, var(--skill-write) 60%, #172a45);
@@ -88,7 +71,6 @@
     border-color: rgba(164, 94, 56, 0.55);
     background: linear-gradient(180deg, #fff3cf, #f7e2b0);
   }
-  .whud-words { margin-inline-start: auto; }
 
   :global(html.dark) .whud-slip {
     border-color: rgba(255, 253, 247, 0.35);
