@@ -13,6 +13,12 @@ translated.
 ## Unreleased
 
 ### Improved
+#### languages
+- More words in every learning language: French, Italian, Spanish, Portuguese and Ukrainian now have A2 and B1 words, and the newer six got a few more
+- Every learning language has a second reading text
+- Japanese reads the small っ correctly (がっこう reads gakkou) and offers the voiced kana (が, ざ, だ, ば, ぱ) on its keyboard
+- Definitions that gave their own word away were rewritten, and CJK or Arabic definitions ending in their own full stop count as complete
+
 #### screens
 - Shadowing, Speaking, Script, Grammar, Sentence, Alltag and the placement and mock tests each have a themed stage, richer cards and animated feedback for every state
 

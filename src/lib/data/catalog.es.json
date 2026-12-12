@@ -1,4 +1,24 @@
 {
+  "ABRIR": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Hacer que una puerta deje de estar cerrada."
+  },
+  "ACEPTAR": {
+    "levels": [
+      "b1"
+    ],
+    "definition": "Decir sí a algo."
+  },
+  "AGUA": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Líquido que se bebe.",
+    "article": "el",
+    "type": "Substantiv"
+  },
   "AMAR": {
     "levels": [
       "a1"
@@ -9,6 +29,28 @@
     "levels": [
       "c2"
     ]
+  },
+  "AMIGO": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Persona que se quiere.",
+    "article": "el",
+    "type": "Substantiv"
+  },
+  "APOYAR": {
+    "levels": [
+      "b1"
+    ],
+    "definition": "Dar ayuda a algo o a alguien."
+  },
+  "ÁRBOL": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Planta con tronco y ramas.",
+    "article": "el",
+    "type": "Substantiv"
   },
   "AREA": {
     "levels": [
@@ -31,6 +73,20 @@
       "b1"
     ]
   },
+  "BEBER": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Tragar un líquido."
+  },
+  "CARRERA": {
+    "levels": [
+      "b1"
+    ],
+    "definition": "Estudios o profesión de una persona.",
+    "article": "la",
+    "type": "Substantiv"
+  },
   "CASA": {
     "levels": [
       "a1"
@@ -39,10 +95,24 @@
     "article": "la",
     "type": "Substantiv"
   },
+  "CERRAR": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Dejar una puerta sin abertura."
+  },
   "CIUDAD": {
     "levels": [
       "a2"
     ]
+  },
+  "COCINA": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Habitación donde se prepara la comida.",
+    "article": "la",
+    "type": "Substantiv"
   },
   "COHERENCIA": {
     "levels": [
@@ -54,10 +124,22 @@
       "a2"
     ]
   },
+  "COMPRAR": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Tomar algo pagando."
+  },
   "CONCILIAR": {
     "levels": [
       "c2"
     ]
+  },
+  "CONFIAR": {
+    "levels": [
+      "b1"
+    ],
+    "definition": "Tener fe en alguien."
   },
   "CONSECUENCIA": {
     "levels": [
@@ -84,15 +166,51 @@
       "b2"
     ]
   },
+  "DECIDIR": {
+    "levels": [
+      "b1"
+    ],
+    "definition": "Elegir tras pensar."
+  },
   "DESARROLLO": {
     "levels": [
       "b2"
     ]
   },
+  "DÍA": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Tiempo de luz entre dos noches.",
+    "article": "el",
+    "type": "Substantiv"
+  },
+  "DINERO": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Moneda para comprar cosas.",
+    "article": "el",
+    "type": "Substantiv"
+  },
+  "DORMIR": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Descansar con los ojos cerrados."
+  },
   "ELEGIR": {
     "levels": [
       "b1"
     ]
+  },
+  "EMPRESA": {
+    "levels": [
+      "b1"
+    ],
+    "definition": "Organización que produce bienes o servicios.",
+    "article": "la",
+    "type": "Substantiv"
   },
   "ENFOQUE": {
     "levels": [
@@ -111,6 +229,12 @@
     "definition": "Lugar donde aprenden los estudiantes.",
     "article": "la",
     "type": "Substantiv"
+  },
+  "EVITAR": {
+    "levels": [
+      "b1"
+    ],
+    "definition": "Hacer que algo no ocurra."
   },
   "EXIGENCIA": {
     "levels": [
@@ -145,6 +269,22 @@
       "a2"
     ]
   },
+  "HERMANA": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Hija de los mismos padres.",
+    "article": "la",
+    "type": "Substantiv"
+  },
+  "HERMANO": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Hijo de los mismos padres.",
+    "article": "el",
+    "type": "Substantiv"
+  },
   "HOMBRE": {
     "levels": [
       "a1"
@@ -152,6 +292,20 @@
     "definition": "Persona adulta de sexo masculino.",
     "article": "el",
     "type": "Substantiv"
+  },
+  "HORA": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Sesenta minutos.",
+    "article": "la",
+    "type": "Substantiv"
+  },
+  "LEER": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Entender un texto escrito."
   },
   "LIBRO": {
     "levels": [
@@ -165,6 +319,14 @@
     "levels": [
       "b2"
     ]
+  },
+  "MADRE": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Mujer que tiene hijos.",
+    "article": "la",
+    "type": "Substantiv"
   },
   "MAÑANA": {
     "levels": [
@@ -188,12 +350,14 @@
   "MATA": {
     "levels": [
       "a1"
-    ]
+    ],
+    "definition": "Conjunto de plantas y arbustos."
   },
   "MATAR": {
     "levels": [
       "a1"
-    ]
+    ],
+    "definition": "Quitar la vida a alguien o algo."
   },
   "MATERIA": {
     "levels": [
@@ -208,6 +372,12 @@
       "c1"
     ]
   },
+  "MEJORAR": {
+    "levels": [
+      "b1"
+    ],
+    "definition": "Hacer algo más bueno."
+  },
   "MIRA": {
     "levels": [
       "a1"
@@ -217,7 +387,8 @@
   "MIRAR": {
     "levels": [
       "a1"
-    ]
+    ],
+    "definition": "Dirigir la vista hacia algo."
   },
   "MOTIVO": {
     "levels": [
@@ -236,6 +407,28 @@
     "levels": [
       "a2"
     ]
+  },
+  "OFICINA": {
+    "levels": [
+      "b1"
+    ],
+    "definition": "Lugar donde se trabaja.",
+    "article": "la",
+    "type": "Substantiv"
+  },
+  "PADRE": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Hombre que tiene hijos.",
+    "article": "el",
+    "type": "Substantiv"
+  },
+  "PAGAR": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Dar dinero por algo."
   },
   "PAÍS": {
     "levels": [
@@ -263,18 +456,35 @@
   "RATA": {
     "levels": [
       "a1"
-    ]
+    ],
+    "definition": "Roedor pequeño que roe la comida."
   },
   "RELEVANTE": {
     "levels": [
       "c1"
     ]
   },
+  "REUNIÓN": {
+    "levels": [
+      "b1"
+    ],
+    "definition": "Encuentro para hablar de un tema.",
+    "article": "la",
+    "type": "Substantiv"
+  },
   "RIMA": {
     "levels": [
       "a1"
     ],
     "definition": "Semejanza de sonido al final de dos palabras.",
+    "article": "la",
+    "type": "Substantiv"
+  },
+  "SEMANA": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Siete días seguidos.",
     "article": "la",
     "type": "Substantiv"
   },
@@ -292,6 +502,14 @@
     "levels": [
       "c1"
     ]
+  },
+  "SUELDO": {
+    "levels": [
+      "b1"
+    ],
+    "definition": "Dinero que se recibe por trabajar.",
+    "article": "el",
+    "type": "Substantiv"
   },
   "SUTILEZA": {
     "levels": [
@@ -315,12 +533,27 @@
   "TIRAR": {
     "levels": [
       "a1"
-    ]
+    ],
+    "definition": "Mover algo hacia sí."
   },
   "TRABAJO": {
     "levels": [
       "b1"
     ]
+  },
+  "VALORAR": {
+    "levels": [
+      "b1"
+    ],
+    "definition": "Juzgar el valor de algo."
+  },
+  "VENTANA": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Abertura en la pared para la luz.",
+    "article": "la",
+    "type": "Substantiv"
   },
   "VIAJE": {
     "levels": [

@@ -1,8 +1,20 @@
 {
-  "consecuencia": {},
-  "costumbre": {},
-  "cultura": {},
-  "desarrollo": {},
-  "lograr": {},
-  "sociedad": {}
+  "consecuencia": {
+    "type": "noun"
+  },
+  "costumbre": {
+    "type": "noun"
+  },
+  "cultura": {
+    "type": "noun"
+  },
+  "desarrollo": {
+    "type": "noun"
+  },
+  "lograr": {
+    "type": "verb"
+  },
+  "sociedad": {
+    "type": "noun"
+  }
 }

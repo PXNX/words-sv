@@ -1,4 +1,9 @@
 {
+  "влияние": {
+    "definition": "Сила, которая меняет что-то.",
+    "type": "noun",
+    "genus": "neuter"
+  },
   "вопрос": {
     "definition": "То, что спрашивают.",
     "type": "noun",
@@ -8,6 +13,21 @@
     "definition": "Когда выбирают одно из многого.",
     "type": "noun",
     "genus": "masculine"
+  },
+  "мнение": {
+    "definition": "То, что человек думает о чём-то.",
+    "type": "noun",
+    "genus": "neuter"
+  },
+  "надежда": {
+    "definition": "Ожидание хорошего.",
+    "type": "noun",
+    "genus": "feminine"
+  },
+  "общение": {
+    "definition": "Обмен словами между людьми.",
+    "type": "noun",
+    "genus": "neuter"
   },
   "опыт": {
     "definition": "Знание от практики.",
@@ -45,6 +65,11 @@
   },
   "смысл": {
     "definition": "Значение чего-либо.",
+    "type": "noun",
+    "genus": "masculine"
+  },
+  "успех": {
+    "definition": "Хороший результат.",
     "type": "noun",
     "genus": "masculine"
   },

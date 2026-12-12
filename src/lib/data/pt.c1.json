@@ -1,8 +1,20 @@
 {
-  "abordagem": {},
-  "coerência": {},
-  "nuance": {},
-  "questão": {},
-  "relevante": {},
-  "sustentável": {}
+  "abordagem": {
+    "type": "noun"
+  },
+  "coerência": {
+    "type": "noun"
+  },
+  "nuance": {
+    "type": "noun"
+  },
+  "questão": {
+    "type": "noun"
+  },
+  "relevante": {
+    "type": "adjective"
+  },
+  "sustentável": {
+    "type": "adjective"
+  }
 }

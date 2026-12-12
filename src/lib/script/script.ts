@@ -4,7 +4,7 @@
 // transliteration that sits under a word wherever the app shows it.
 import type { Language } from '#lib/data/vocabulary.js';
 
-export type ScriptLetter = { letter: string; latin: string; name?: string };
+export type ScriptLetter = { letter: string; latin: string; name?: string; geminate?: boolean };
 export type ScriptInfo = { direction: 'ltr' | 'rtl'; letters: readonly ScriptLetter[] };
 
 // The Ukrainian alphabet in its usual order, with the national romanisation. A letter's name is
@@ -223,14 +223,17 @@ const PERSIAN: ScriptInfo = {
 
 // Kana are written as "kana:romaji" pairs in gojūon order, one line per row. Combination kana
 // (きゃ, シャ) are entries of their own: transliterate() tries the longest grapheme first, so they
-// win over their two parts. っ/ッ and ー have no sound of their own and read as nothing.
+// win over their two parts. っ/ッ have no sound of their own: they double the consonant after
+// them (がっこう reads gakkou), which transliterate() does once it sees that consonant. ー (the
+// long-vowel mark) reads as nothing, as its length depends on the vowel before it.
 function kana(table: string): ScriptLetter[] {
   return table
     .trim()
     .split(/\s+/)
     .map((pair) => {
       const [letter, latin] = pair.split(':');
-      return { letter: letter!, latin: latin! };
+      const geminate = letter === 'っ' || letter === 'ッ';
+      return { letter: letter!, latin: latin!, ...(geminate ? { geminate } : {}) };
     });
 }
 
@@ -322,20 +325,31 @@ export function scriptDirection(language: Language): ScriptInfo['direction'] {
 
 /** The Latin reading of a word, letter by letter: "дім" reads "dim", "Щука" reads "Shchuka".
  * Letters the script does not know pass through, so a mixed word stays readable. A script with
- * no letters (Chinese characters) has no letter-by-letter reading, so it answers ''. */
+ * no letters (Chinese characters) has no letter-by-letter reading, so it answers ''. The word is
+ * normalized to NFC first, so a composed and a decomposed spelling read the same. */
 export function transliterate(language: Language, word: string): string {
   const info = scripts[language];
   if (!info || !word || info.letters.length === 0) return '';
+  // NFC keeps a word one grapheme per letter even when the source wrote a base and a combining mark.
+  const normalized = word.normalize('NFC');
   const graphemes = [...info.letters].sort((a, b) => b.letter.length - a.letter.length);
-  const chars = [...word];
+  const chars = [...normalized];
   let out = '';
+  // A っ has no reading of its own: it doubles the consonant of the next grapheme.
+  let geminate = false;
   for (let index = 0; index < chars.length; index += 1) {
     const rest = chars.slice(index).join('');
     const grapheme = graphemes.find((entry) => rest.toLowerCase().startsWith(entry.letter.toLowerCase()));
     if (grapheme) {
-      out += grapheme.latin;
       index += [...grapheme.letter].length - 1;
+      if (grapheme.geminate) {
+        geminate = true;
+        continue;
+      }
+      out += geminate ? geminated(grapheme.latin) : grapheme.latin;
+      geminate = false;
     } else {
+      geminate = false;
       out += chars[index]!;
     }
   }
@@ -343,6 +357,14 @@ export function transliterate(language: Language, word: string): string {
   // without letter case (Arabic, Persian, kana) are left alone instead of shouting the reading.
   const cased = chars.some((char) => char.toLowerCase() !== char.toUpperCase());
   if (!cased) return out;
-  if (word === word.toUpperCase()) return out.toUpperCase();
-  return word[0] === word[0]!.toUpperCase() ? out.charAt(0).toUpperCase() + out.slice(1) : out;
+  if (normalized === normalized.toUpperCase()) return out.toUpperCase();
+  const first = chars[0]!;
+  return first === first.toUpperCase() ? out.charAt(0).toUpperCase() + out.slice(1) : out;
+}
+
+/** The reading a っ gives the next sound: it doubles the consonant (がっこう → gakkou). Hepburn
+ * writes っち as tchi (まっちゃ → matcha), so a "ch" takes a leading t instead of a doubled c. */
+function geminated(latin: string): string {
+  if (latin.startsWith('ch')) return `t${latin}`;
+  return /^[bcdfghjklmnpqrstvz]/.test(latin) ? latin[0]! + latin : latin;
 }

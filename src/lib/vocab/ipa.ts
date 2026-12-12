@@ -379,5 +379,6 @@ export function transcribeToIpa(word: string, language: Language): string {
 	const trimmed = word.trim();
 	if (!trimmed) return '';
 	const transcriber = transcribers[language] ?? ((value: string) => value);
-	return transcriber(trimmed.toLocaleLowerCase());
+	// NFC so a base letter with a combining accent matches the rules written for the composed form.
+	return transcriber(trimmed.normalize('NFC').toLocaleLowerCase());
 }

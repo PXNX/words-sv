@@ -4,6 +4,14 @@
       "b2"
     ]
   },
+  "ALBERO": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Pianta con tronco e rami.",
+    "article": "l’",
+    "type": "Substantiv"
+  },
   "AMARE": {
     "levels": [
       "a1"
@@ -14,6 +22,28 @@
     "levels": [
       "c2"
     ]
+  },
+  "AMICO": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Persona a cui si vuole bene.",
+    "article": "l’",
+    "type": "Substantiv"
+  },
+  "ANNO": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Dodici mesi.",
+    "article": "l’",
+    "type": "Substantiv"
+  },
+  "APRIRE": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Rendere una porta non chiusa."
   },
   "AREA": {
     "levels": [
@@ -31,6 +61,28 @@
     "article": "l’",
     "type": "Substantiv"
   },
+  "AZIENDA": {
+    "levels": [
+      "b1"
+    ],
+    "definition": "Impresa che produce beni o servizi.",
+    "article": "l’",
+    "type": "Substantiv"
+  },
+  "BERE": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Mandare giù un liquido."
+  },
+  "CANE": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Animale domestico che abbaia.",
+    "article": "il",
+    "type": "Substantiv"
+  },
   "CAPIRE": {
     "levels": [
       "b1"
@@ -43,6 +95,12 @@
     "definition": "Luogo in cui si abita.",
     "article": "la",
     "type": "Substantiv"
+  },
+  "CERCARE": {
+    "levels": [
+      "b1"
+    ],
+    "definition": "Provare a trovare qualcosa."
   },
   "CITTÀ": {
     "levels": [
@@ -69,6 +127,20 @@
       "c2"
     ]
   },
+  "CREDERE": {
+    "levels": [
+      "b1"
+    ],
+    "definition": "Pensare che sia vero."
+  },
+  "CUCINA": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Stanza dove si prepara il cibo.",
+    "article": "la",
+    "type": "Substantiv"
+  },
   "CULTURA": {
     "levels": [
       "b2"
@@ -82,20 +154,70 @@
     "article": "la",
     "type": "Substantiv"
   },
+  "DORMIRE": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Riposare con gli occhi chiusi."
+  },
+  "DUBBIO": {
+    "levels": [
+      "b1"
+    ],
+    "definition": "Incertezza tra due cose.",
+    "article": "il",
+    "type": "Substantiv"
+  },
   "DUREVOLE": {
     "levels": [
       "c1"
     ]
+  },
+  "ERRORE": {
+    "levels": [
+      "b1"
+    ],
+    "definition": "Cosa fatta in modo sbagliato.",
+    "article": "l’",
+    "type": "Substantiv"
   },
   "ESIGENZA": {
     "levels": [
       "c2"
     ]
   },
+  "FACILE": {
+    "levels": [
+      "b1"
+    ],
+    "definition": "Semplice da fare."
+  },
   "FAMIGLIA": {
     "levels": [
       "a2"
     ]
+  },
+  "FELICE": {
+    "levels": [
+      "b1"
+    ],
+    "definition": "Che prova gioia."
+  },
+  "FIDUCIA": {
+    "levels": [
+      "b1"
+    ],
+    "definition": "Fede in una persona.",
+    "article": "la",
+    "type": "Substantiv"
+  },
+  "FIGLIO": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Bambino di un genitore.",
+    "article": "il",
+    "type": "Substantiv"
   },
   "FUTURO": {
     "levels": [
@@ -110,6 +232,14 @@
     "article": "il",
     "type": "Substantiv"
   },
+  "GIORNO": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Tempo di luce tra due notti.",
+    "article": "il",
+    "type": "Substantiv"
+  },
   "GRANDE": {
     "levels": [
       "a2"
@@ -119,6 +249,18 @@
     "levels": [
       "b1"
     ]
+  },
+  "LEGGERE": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Capire un testo scritto."
+  },
+  "LIBERO": {
+    "levels": [
+      "b1"
+    ],
+    "definition": "Che può fare ciò che vuole."
   },
   "LIBRO": {
     "levels": [
@@ -147,6 +289,14 @@
     ],
     "definition": "Movimento periodico del livello del mare."
   },
+  "MARITO": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Uomo sposato.",
+    "article": "il",
+    "type": "Substantiv"
+  },
   "MATERIA": {
     "levels": [
       "a1"
@@ -160,26 +310,80 @@
       "a2"
     ]
   },
+  "MESE": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Una parte dell’anno.",
+    "article": "il",
+    "type": "Substantiv"
+  },
   "MIRA": {
     "levels": [
       "a1"
     ],
     "definition": "Punto verso cui si dirige uno sguardo o un’azione."
   },
+  "MOGLIE": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Donna sposata.",
+    "article": "la",
+    "type": "Substantiv"
+  },
   "MOTIVO": {
     "levels": [
       "b1"
     ]
+  },
+  "NONNA": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Madre di un genitore.",
+    "article": "la",
+    "type": "Substantiv"
+  },
+  "NONNO": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Padre di un genitore.",
+    "article": "il",
+    "type": "Substantiv"
+  },
+  "ORA": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Sessanta minuti.",
+    "article": "l’",
+    "type": "Substantiv"
   },
   "PAESE": {
     "levels": [
       "a2"
     ]
   },
+  "PAGARE": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Dare soldi per qualcosa."
+  },
   "PARLARE": {
     "levels": [
       "a2"
     ]
+  },
+  "PAURA": {
+    "levels": [
+      "b1"
+    ],
+    "definition": "Sensazione davanti a un pericolo.",
+    "article": "la",
+    "type": "Substantiv"
   },
   "PERCORSO": {
     "levels": [
@@ -204,7 +408,8 @@
   "RATA": {
     "levels": [
       "a1"
-    ]
+    ],
+    "definition": "Roditore notturno che rosicchia il cibo."
   },
   "RILEVANTE": {
     "levels": [
@@ -228,6 +433,14 @@
     "levels": [
       "b1"
     ]
+  },
+  "SCELTA": {
+    "levels": [
+      "b1"
+    ],
+    "definition": "Decisione tra più cose.",
+    "article": "la",
+    "type": "Substantiv"
   },
   "SCUOLA": {
     "levels": [
@@ -257,6 +470,22 @@
       "b2"
     ]
   },
+  "SOLDI": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Moneta per comprare cose.",
+    "article": "i",
+    "type": "Substantiv"
+  },
+  "SORELLA": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Figlia degli stessi genitori.",
+    "article": "la",
+    "type": "Substantiv"
+  },
   "SOTTIGLIEZZA": {
     "levels": [
       "c2"
@@ -285,6 +514,14 @@
       "a1"
     ],
     "definition": "Muove qualcosa verso di sé."
+  },
+  "UFFICIO": {
+    "levels": [
+      "b1"
+    ],
+    "definition": "Luogo dove si lavora.",
+    "article": "l’",
+    "type": "Substantiv"
   },
   "UOMO": {
     "levels": [

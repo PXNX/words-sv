@@ -23,6 +23,24 @@
     "genus": "feminine",
     "article": "η"
   },
+  "γνώση": {
+    "definition": "Αυτό που ξέρουμε.",
+    "type": "noun",
+    "genus": "feminine",
+    "article": "η"
+  },
+  "δύναμη": {
+    "definition": "Ικανότητα να κάνεις κάτι.",
+    "type": "noun",
+    "genus": "feminine",
+    "article": "η"
+  },
+  "ελπίδα": {
+    "definition": "Περιμένω κάτι καλό.",
+    "type": "noun",
+    "genus": "feminine",
+    "article": "η"
+  },
   "επιλογή": {
     "definition": "Παίρνω ένα από πολλά.",
     "type": "noun",
@@ -63,10 +81,22 @@
     "genus": "feminine",
     "article": "η"
   },
+  "πρόοδος": {
+    "definition": "Πηγαίνω μπροστά.",
+    "type": "noun",
+    "genus": "feminine",
+    "article": "η"
+  },
   "στόχος": {
     "definition": "Αυτό που θέλουμε να φτάσουμε.",
     "type": "noun",
     "genus": "masculine",
     "article": "ο"
+  },
+  "σχέδιο": {
+    "definition": "Κάτι που θέλουμε να κάνουμε.",
+    "type": "noun",
+    "genus": "neuter",
+    "article": "το"
   }
 }

@@ -42,9 +42,25 @@
     "type": "noun",
     "genus": "masculine"
   },
+  "شتاء": {
+    "definition": "فصل البرد.",
+    "type": "noun"
+  },
+  "شجرة": {
+    "definition": "نبات له ساق وأغصان.",
+    "type": "noun"
+  },
   "صغير": {
     "definition": "حجمه قليل.",
     "type": "adjective"
+  },
+  "صيف": {
+    "definition": "فصل الحر.",
+    "type": "noun"
+  },
+  "طائر": {
+    "definition": "حيوان له أجنحة.",
+    "type": "noun"
   },
   "طعام": {
     "definition": "ما نأكله.",
@@ -74,6 +90,10 @@
     "definition": "أكل من حيوان.",
     "type": "noun",
     "genus": "masculine"
+  },
+  "مطر": {
+    "definition": "ماء ينزل من السماء.",
+    "type": "noun"
   },
   "نافذة": {
     "definition": "فتحة للضوء في الجدار.",

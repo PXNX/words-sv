@@ -1,8 +1,20 @@
 {
-  "conséquence": {},
-  "culture": {},
-  "développer": {},
-  "habitude": {},
-  "réussir": {},
-  "société": {}
+  "conséquence": {
+    "type": "noun"
+  },
+  "culture": {
+    "type": "noun"
+  },
+  "développer": {
+    "type": "verb"
+  },
+  "habitude": {
+    "type": "noun"
+  },
+  "réussir": {
+    "type": "verb"
+  },
+  "société": {
+    "type": "noun"
+  }
 }

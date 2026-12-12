@@ -14,7 +14,9 @@
     "type": "noun",
     "article": "o"
   },
-  "gatos": {},
+  "gatos": {
+    "type": "noun"
+  },
   "homem": {
     "definition": "Pessoa adulta do sexo masculino.",
     "type": "noun",
@@ -25,7 +27,9 @@
     "type": "noun",
     "article": "a"
   },
-  "lima": {},
+  "lima": {
+    "type": "noun"
+  },
   "livro": {
     "definition": "Conjunto de páginas para ler.",
     "type": "noun",
@@ -46,14 +50,17 @@
     "type": "noun",
     "article": "a"
   },
-  "matar": {},
+  "matar": {
+    "type": "verb"
+  },
   "material": {
     "definition": "Substância ou conjunto de coisas usadas para uma atividade.",
     "type": "noun",
     "article": "o"
   },
   "mira": {
-    "definition": "Ponto para o qual se dirige a vista ou uma ação."
+    "definition": "Ponto para o qual se dirige a vista ou uma ação.",
+    "type": "noun"
   },
   "mulher": {
     "definition": "Pessoa adulta do sexo feminino.",
@@ -65,15 +72,22 @@
     "type": "noun",
     "article": "a"
   },
-  "rimar": {},
+  "rimar": {
+    "type": "verb"
+  },
   "tema": {
     "definition": "Assunto principal de um texto ou conversa.",
     "type": "noun",
     "article": "o"
   },
-  "temas": {},
-  "tira": {
-    "definition": "Puxa algo para perto de si."
+  "temas": {
+    "type": "noun"
   },
-  "tirar": {}
+  "tira": {
+    "definition": "Puxa algo para perto de si.",
+    "type": "verb"
+  },
+  "tirar": {
+    "type": "verb"
+  }
 }

@@ -489,6 +489,356 @@ export const readingTexts: ReadingText[] = [
       { prompt: 'Πού πάνε μετά;', options: ['Στο σχολείο', 'Στη θάλασσα', 'Στο βουνό'] },
       { prompt: 'Τι βγαίνει το βράδυ;', options: ['Το φεγγάρι', 'Ο ήλιος', 'Το τρένο'] }
     ]
+  },
+  // A second text for the six newer languages (A2) and a first text for the five remaining
+  // languages (A1), again written in the language itself.
+  {
+    id: 'reading-fr-a1-journee',
+    level: 'a1',
+    scene: 'home',
+    cast: ['mia', 'tom'],
+    languages: ['fr'],
+    title: 'Une journée',
+    subtitle: 'Une fille, un garçon et une école.',
+    keyWords: ['école', 'fille', 'garçon', 'livre', 'pomme', 'porte', 'table', 'couleur', 'cœur', 'rue', 'train', 'roue', 'lueur'],
+    blocks: [
+      { kind: 'heading', text: 'Le matin' },
+      { kind: 'paragraph', text: "Le matin, Mia est à la maison. Elle mange une pomme sur la table. La porte est ouverte. Le chat est sur la chaise." },
+      { kind: 'quote', speaker: 'mia', text: 'Tu veux une pomme, Tom ?', speech: 'ask' },
+      { kind: 'quote', speaker: 'tom', text: 'Oui, et un peu de pain.', speech: 'answer' },
+      { kind: 'paragraph', text: "Après le petit-déjeuner, Mia et Tom vont à l'école. La rue est calme. Un train passe." },
+      { kind: 'quote', speaker: 'tom', text: 'Regarde le train !', speech: 'shout' },
+      { kind: 'quote', speaker: 'mia', text: 'Il est rouge !', speech: 'laugh' },
+      { kind: 'heading', text: "À l'école" },
+      { kind: 'paragraph', text: "À l'école, il y a une fille et un garçon. La fille lit un livre. Le garçon dessine une roue." },
+      { kind: 'quote', speaker: 'mia', text: 'Le livre a des couleurs.', speech: 'say' },
+      { kind: 'quote', speaker: 'tom', text: "J'aime le rouge.", speech: 'say' },
+      { kind: 'heading', text: 'Le soir' },
+      { kind: 'paragraph', text: 'Le soir, Mia rentre à la maison. La lueur de la lampe est douce. Ils louent un film.' },
+      { kind: 'paragraph', text: 'Le cœur content, Mia dit bonsoir.' },
+      { kind: 'quote', speaker: 'mia', text: 'Bonne nuit, Tom !', speech: 'say' },
+      { kind: 'quote', speaker: 'tom', text: 'Bonne nuit. Je suis fatigué.', speech: 'sigh' }
+    ],
+    questions: [
+      { prompt: 'Que mange Mia le matin ?', options: ['Une pomme', 'Un gâteau', 'Un poisson'] },
+      { prompt: 'Où vont Mia et Tom ?', options: ["À l'école", 'À la mer', 'Au marché'] },
+      { prompt: "Qu'est-ce que le garçon dessine ?", options: ['Une roue', 'Un chat', 'Un train'] }
+    ]
+  },
+  {
+    id: 'reading-it-a1-scuola',
+    level: 'a1',
+    scene: 'home',
+    cast: ['mia', 'tom'],
+    languages: ['it'],
+    title: 'A casa e a scuola',
+    subtitle: 'Una mattina semplice con Mia, Tom e un gatto.',
+    keyWords: ['casa', 'scuola', 'donna', 'uomo', 'gatto', 'libro', 'mare', 'amare', 'arte'],
+    blocks: [
+      { kind: 'heading', text: 'La mattina' },
+      { kind: 'paragraph', text: "È mattina. Mia è a casa. Tom è a casa. Il gatto è sul tavolo. La donna prepara il caffè. L'uomo legge un libro." },
+      { kind: 'quote', speaker: 'mia', text: 'Vuoi un caffè, Tom?', speech: 'ask' },
+      { kind: 'quote', speaker: 'tom', text: "Sì, grazie. E un po' di pane.", speech: 'answer' },
+      { kind: 'paragraph', text: 'Dopo la colazione, Mia e Tom vanno a scuola.' },
+      { kind: 'quote', speaker: 'tom', text: 'Il gatto viene con noi!', speech: 'shout' },
+      { kind: 'quote', speaker: 'mia', text: 'No, il gatto resta a casa!', speech: 'laugh' },
+      { kind: 'heading', text: 'A scuola' },
+      { kind: 'paragraph', text: "A scuola ci sono una donna e un uomo. La donna insegna arte. L'uomo legge un libro sul mare. Gli studenti amano la scuola." },
+      { kind: 'quote', speaker: 'mia', text: 'Il mare è bello.', speech: 'say' },
+      { kind: 'quote', speaker: 'tom', text: 'Sì, amo il mare.', speech: 'say' },
+      { kind: 'heading', text: 'La sera' },
+      { kind: 'paragraph', text: 'La sera, Mia torna a casa. Il gatto dorme. La casa è calma.' },
+      { kind: 'quote', speaker: 'mia', text: 'Buona notte!', speech: 'say' },
+      { kind: 'quote', speaker: 'tom', text: 'Buona notte. Sono stanco.', speech: 'sigh' }
+    ],
+    questions: [
+      { prompt: 'Chi è sul tavolo la mattina?', options: ['Il gatto', 'La donna', "L'uomo"] },
+      { prompt: 'Dove vanno Mia e Tom?', options: ['A scuola', 'Al mare', 'Al mercato'] },
+      { prompt: 'Cosa insegna la donna?', options: ['Arte', 'Matematica', 'Musica'] }
+    ]
+  },
+  {
+    id: 'reading-es-a1-dia',
+    level: 'a1',
+    scene: 'home',
+    cast: ['mia', 'tom'],
+    languages: ['es'],
+    title: 'Un día sencillo',
+    subtitle: 'Mia, Tom, un gato y un perro.',
+    keyWords: ['casa', 'escuela', 'mujer', 'hombre', 'gato', 'perro', 'libro', 'mar', 'amar', 'arte', 'mirar'],
+    blocks: [
+      { kind: 'heading', text: 'La mañana' },
+      { kind: 'paragraph', text: 'Es por la mañana. Mia está en casa. Tom está en casa. La mujer prepara el desayuno. El hombre lee un libro. El gato mira por la ventana.' },
+      { kind: 'quote', speaker: 'mia', text: '¿Quieres café, Tom?', speech: 'ask' },
+      { kind: 'quote', speaker: 'tom', text: 'Sí, gracias. Y un poco de pan.', speech: 'answer' },
+      { kind: 'paragraph', text: 'Después del desayuno, Mia y Tom van a la escuela.' },
+      { kind: 'quote', speaker: 'tom', text: '¡El perro viene con nosotros!', speech: 'shout' },
+      { kind: 'quote', speaker: 'mia', text: '¡No, el perro se queda en casa!', speech: 'laugh' },
+      { kind: 'heading', text: 'En la escuela' },
+      { kind: 'paragraph', text: 'En la escuela hay una mujer y un hombre. La mujer enseña arte. El hombre habla del mar. Los niños aman la escuela.' },
+      { kind: 'quote', speaker: 'mia', text: 'El mar es bonito.', speech: 'say' },
+      { kind: 'quote', speaker: 'tom', text: 'Sí, amo el mar.', speech: 'say' },
+      { kind: 'heading', text: 'La noche' },
+      { kind: 'paragraph', text: 'Por la noche, Mia vuelve a casa. El gato duerme. La casa está tranquila.' },
+      { kind: 'quote', speaker: 'mia', text: '¡Buenas noches!', speech: 'say' },
+      { kind: 'quote', speaker: 'tom', text: 'Buenas noches. Estoy cansado.', speech: 'sigh' }
+    ],
+    questions: [
+      { prompt: '¿Quién mira por la ventana?', options: ['El gato', 'El perro', 'La mujer'] },
+      { prompt: '¿Adónde van Mia y Tom?', options: ['A la escuela', 'Al mar', 'Al mercado'] },
+      { prompt: '¿Qué enseña la mujer?', options: ['Arte', 'Matemáticas', 'Música'] }
+    ]
+  },
+  {
+    id: 'reading-pt-a1-dia',
+    level: 'a1',
+    scene: 'home',
+    cast: ['mia', 'tom'],
+    languages: ['pt'],
+    title: 'Um dia simples',
+    subtitle: 'Mia, Tom, um gato e o mar.',
+    keyWords: ['casa', 'escola', 'mulher', 'homem', 'gato', 'livro', 'mar', 'tema'],
+    blocks: [
+      { kind: 'heading', text: 'A manhã' },
+      { kind: 'paragraph', text: 'É de manhã. Mia está em casa. Tom está em casa. A mulher prepara o café. O homem lê um livro. O gato olha pela janela.' },
+      { kind: 'quote', speaker: 'mia', text: 'Quer café, Tom?', speech: 'ask' },
+      { kind: 'quote', speaker: 'tom', text: 'Sim, obrigado. E um pouco de pão.', speech: 'answer' },
+      { kind: 'paragraph', text: 'Depois do café, Mia e Tom vão à escola.' },
+      { kind: 'quote', speaker: 'tom', text: 'O gato vem com a gente!', speech: 'shout' },
+      { kind: 'quote', speaker: 'mia', text: 'Não, o gato fica em casa!', speech: 'laugh' },
+      { kind: 'heading', text: 'Na escola' },
+      { kind: 'paragraph', text: 'Na escola há uma mulher e um homem. A mulher fala de arte. O homem lê um livro. O tema do livro é o mar. Os alunos gostam da escola.' },
+      { kind: 'quote', speaker: 'mia', text: 'O mar é bonito.', speech: 'say' },
+      { kind: 'quote', speaker: 'tom', text: 'Sim, eu amo o mar.', speech: 'say' },
+      { kind: 'heading', text: 'A noite' },
+      { kind: 'paragraph', text: 'À noite, Mia volta para casa. O gato dorme. A casa está calma.' },
+      { kind: 'quote', speaker: 'mia', text: 'Boa noite!', speech: 'say' },
+      { kind: 'quote', speaker: 'tom', text: 'Boa noite. Estou cansado.', speech: 'sigh' }
+    ],
+    questions: [
+      { prompt: 'Quem olha pela janela?', options: ['O gato', 'O homem', 'A mulher'] },
+      { prompt: 'Para onde vão Mia e Tom?', options: ['Para a escola', 'Para o mar', 'Para o mercado'] },
+      { prompt: 'Qual é o tema do livro?', options: ['O mar', 'O futebol', 'A música'] }
+    ]
+  },
+  {
+    id: 'reading-uk-a1-one-day',
+    level: 'a1',
+    scene: 'home',
+    cast: ['mia', 'tom'],
+    languages: ['uk'],
+    title: 'Один день',
+    subtitle: 'Коротка історія про дім, школу і вечір.',
+    keyWords: ['дім', 'мати', 'дитина', 'жінка', 'чоловік', 'кіт', 'книга', 'школа', 'рік', 'садок'],
+    blocks: [
+      { kind: 'heading', text: 'Ранок' },
+      { kind: 'paragraph', text: 'Ранок. Mia вдома. Жінка на кухні. На столі хліб і молоко. Кіт сидить біля вікна.' },
+      { kind: 'quote', speaker: 'mia', text: 'Ти хочеш їсти?', speech: 'ask' },
+      { kind: 'quote', speaker: 'tom', text: 'Так, я хочу хліб і молоко.', speech: 'answer' },
+      { kind: 'paragraph', text: 'Tom їсть хліб. Він дивиться у вікно. Небо синє, сонце тепле.' },
+      { kind: 'heading', text: 'До школи' },
+      { kind: 'paragraph', text: 'Потім Mia і Tom ідуть до школи. У Tom є книга. У Mia є ручка. По дорозі вони бачать річку.' },
+      { kind: 'quote', speaker: 'tom', text: 'Дивись, річка!', speech: 'shout' },
+      { kind: 'quote', speaker: 'mia', text: 'Так! Там качка.', speech: 'laugh' },
+      { kind: 'heading', text: 'Вечір' },
+      { kind: 'paragraph', text: 'Увечері вони вдома. Мати готує вечерю. Чоловік читає книгу. Дитина грає з котом у садку. Наступного року вона піде до школи.' },
+      { kind: 'quote', speaker: 'mia', text: 'Добрий вечір!', speech: 'say' },
+      { kind: 'quote', speaker: 'tom', text: 'Я втомився. Хочу спати.', speech: 'sigh' },
+      { kind: 'paragraph', text: 'Дім тихий. Усі сплять.' }
+    ],
+    questions: [
+      { prompt: 'Де Mia вранці?', options: ['Вдома', 'У школі', 'На морі'] },
+      { prompt: 'Що хоче їсти Tom?', options: ['Хліб і молоко', 'Рибу і рис', 'Яблуко і сир'] },
+      { prompt: 'Куди йдуть Mia і Tom?', options: ['До школи', 'На море', 'До міста'] },
+      { prompt: 'Що вони бачать по дорозі?', options: ['Річку', 'Море', 'Дім'] }
+    ]
+  },
+  {
+    id: 'reading-ru-a2-family-saturday',
+    level: 'a2',
+    scene: 'home',
+    cast: ['mia', 'tom'],
+    languages: ['ru'],
+    title: 'Семейная суббота',
+    subtitle: 'Утро дома, обед в городе и тихий вечер.',
+    keyWords: ['семья', 'муж', 'жена', 'дети', 'чай', 'мясо', 'читать', 'писать', 'день', 'ночь', 'окно', 'дом'],
+    blocks: [
+      { kind: 'heading', text: 'Утро' },
+      { kind: 'paragraph', text: 'Сегодня суббота. Mia и её муж Tom дома. У них двое детей. Утром вся семья пьёт чай. На столе хлеб, сыр и яблоки.' },
+      { kind: 'quote', speaker: 'mia', text: 'Кто хочет чай с молоком?', speech: 'ask' },
+      { kind: 'quote', speaker: 'tom', text: 'Я хочу. И дай мне, пожалуйста, хлеб.', speech: 'answer' },
+      { kind: 'paragraph', text: 'Дети читают книгу у окна. Потом они пишут письмо бабушке.' },
+      { kind: 'heading', text: 'В городе' },
+      { kind: 'paragraph', text: 'Днём семья идёт на рынок. Там они покупают мясо, рыбу и фрукты. Рынок большой и шумный.' },
+      { kind: 'quote', speaker: 'tom', text: 'Этот сыр очень вкусный!', speech: 'shout' },
+      { kind: 'quote', speaker: 'mia', text: 'Да, но он дорогой.', speech: 'laugh' },
+      { kind: 'paragraph', text: 'После рынка они сидят в маленьком кафе. Жена пьёт кофе, а муж ест суп.' },
+      { kind: 'heading', text: 'Вечер' },
+      { kind: 'paragraph', text: 'Вечером они идут домой. За окном уже ночь. Дети спят. Mia читает, а Tom пишет.' },
+      { kind: 'quote', speaker: 'mia', text: 'Какой хороший день!', speech: 'say' },
+      { kind: 'quote', speaker: 'tom', text: 'Да, но я устал. Спокойной ночи!', speech: 'sigh' }
+    ],
+    questions: [
+      { prompt: 'Что семья пьёт утром?', options: ['Чай', 'Кофе', 'Сок'] },
+      { prompt: 'Что они покупают на рынке?', options: ['Мясо, рыбу и фрукты', 'Книги и ручки', 'Молоко и хлеб'] },
+      { prompt: 'Что делает Tom вечером?', options: ['Пишет письмо', 'Читает книгу', 'Спит на диване'] }
+    ]
+  },
+  {
+    id: 'reading-fa-a2-market-day',
+    level: 'a2',
+    scene: 'square',
+    cast: ['mia', 'tom'],
+    languages: ['fa'],
+    title: 'یک روز در بازار',
+    subtitle: 'خانواده‌ای کوچک، یک بازار بزرگ و چای بعد از کار.',
+    keyWords: ['امروز', 'دیروز', 'فردا', 'بچه', 'بزرگ', 'کوچک', 'چای', 'میوه', 'گوشت', 'غذا', 'زن', 'مرد', 'وقت', 'ساعت', 'هفته', 'رفتن'],
+    blocks: [
+      { kind: 'heading', text: 'صبح' },
+      { kind: 'paragraph', text: 'امروز جمعه است. Mia و Tom در خانه هستند. آنها یک پسر و یک دختر دارند. همه دور میز می‌نشینند و چای می‌نوشند.' },
+      { kind: 'quote', speaker: 'mia', text: 'بچه‌ها، میوه می‌خواهید؟', speech: 'ask' },
+      { kind: 'quote', speaker: 'tom', text: 'بله، و کمی نان هم می‌خواهیم.', speech: 'answer' },
+      { kind: 'paragraph', text: 'دیروز هوا سرد بود، اما امروز خورشید می‌درخشد.' },
+      { kind: 'heading', text: 'در بازار' },
+      { kind: 'paragraph', text: 'بعد از چای، زن و مرد با بچه‌ها به بازار می‌روند. بازار بزرگ است و آنها وقت زیادی دارند. میوه، گوشت و سبزی می‌خرند.' },
+      { kind: 'quote', speaker: 'tom', text: 'این سیب‌ها خیلی قرمز هستند!', speech: 'shout' },
+      { kind: 'quote', speaker: 'mia', text: 'بله، اما زیاد نگیر.', speech: 'laugh' },
+      { kind: 'paragraph', text: 'مردی در بازار نان تازه می‌فروشد. دختر کوچک یک نان می‌گیرد.' },
+      { kind: 'heading', text: 'بعد از کار' },
+      { kind: 'paragraph', text: 'بعد از بازار، خانواده به خانه برمی‌گردد. ساعت پنج است. چای تازه آماده است. غذای گرم روی میز است.' },
+      { kind: 'quote', speaker: 'mia', text: 'چه روز خوبی بود!', speech: 'say' },
+      { kind: 'quote', speaker: 'tom', text: 'بله، اما من خسته‌ام. فردا کار دوباره شروع می‌شود.', speech: 'sigh' }
+    ],
+    questions: [
+      { prompt: 'خانواده امروز چه می‌نوشد؟', options: ['چای', 'آب', 'قهوه'] },
+      { prompt: 'آنها در بازار چه می‌خرند؟', options: ['میوه، گوشت و سبزی', 'کتاب و لباس', 'نان و چای'] },
+      { prompt: 'ساعت چند چای آماده است؟', options: ['ساعت پنج', 'ساعت هشت', 'ساعت دوازده'] }
+    ]
+  },
+  {
+    id: 'reading-ar-a2-market-day',
+    level: 'a2',
+    scene: 'square',
+    cast: ['mia', 'tom'],
+    languages: ['ar'],
+    title: 'يوم في السوق',
+    subtitle: 'عائلة صغيرة تذهب إلى السوق ثم تعود إلى البيت.',
+    keyWords: ['اليوم', 'أمس', 'غدا', 'أسبوع', 'رجل', 'امرأة', 'طفل', 'كبير', 'صغير', 'ساعة', 'وقت', 'شاي', 'طعام', 'فاكهة', 'لحم', 'يأكل', 'يذهب', 'نافذة'],
+    blocks: [
+      { kind: 'heading', text: 'الصباح' },
+      { kind: 'paragraph', text: 'اليوم يوم جمعة. Mia و Tom في البيت. عندهما طفلان: طفل كبير وطفلة صغيرة. الشمس تدخل من النافذة. يجلس الجميع حول الطاولة ويشربون الشاي.' },
+      { kind: 'quote', speaker: 'mia', text: 'هل تريدون الفاكهة يا أولاد؟', speech: 'ask' },
+      { kind: 'quote', speaker: 'tom', text: 'نعم، نريد فاكهة وخبزا.', speech: 'answer' },
+      { kind: 'paragraph', text: 'أمس كان الجو باردا، أما اليوم فالشمس تشرق.' },
+      { kind: 'heading', text: 'في السوق' },
+      { kind: 'paragraph', text: 'بعد الشاي، يذهب الرجل والمرأة مع الأطفال إلى السوق. السوق كبير، والوقت طويل. يشترون لحما وفاكهة وخضارا.' },
+      { kind: 'quote', speaker: 'tom', text: 'هذا التفاح أحمر جدا!', speech: 'shout' },
+      { kind: 'quote', speaker: 'mia', text: 'نعم، لكن لا تأخذ كثيرا.', speech: 'laugh' },
+      { kind: 'paragraph', text: 'رجل في السوق يبيع خبزا ساخنا. الطفلة الصغيرة تأخذ خبزا واحدا.' },
+      { kind: 'heading', text: 'بعد الظهر' },
+      { kind: 'paragraph', text: 'بعد السوق، تعود العائلة إلى البيت. الساعة الخامسة. الشاي الجديد جاهز، والجميع يأكل الطعام الدافئ على الطاولة.' },
+      { kind: 'quote', speaker: 'mia', text: 'يا له من يوم جميل!', speech: 'say' },
+      { kind: 'quote', speaker: 'tom', text: 'نعم، لكنني متعب. غدا يبدأ أسبوع جديد.', speech: 'sigh' }
+    ],
+    questions: [
+      { prompt: 'ماذا تشرب العائلة في الصباح؟', options: ['الشاي', 'القهوة', 'الحليب'] },
+      { prompt: 'ماذا يشترون في السوق؟', options: ['لحما وفاكهة وخضارا', 'كتبا وملابس', 'شايا وخبزا'] },
+      { prompt: 'كم الساعة عندما تعود العائلة إلى البيت؟', options: ['الخامسة', 'الثامنة', 'الثانية عشرة'] }
+    ]
+  },
+  {
+    id: 'reading-ja-a2-market-day',
+    level: 'a2',
+    scene: 'square',
+    cast: ['mia', 'tom'],
+    languages: ['ja'],
+    title: 'いちばの ひ',
+    subtitle: 'あさの おちゃから よるの たべものまで。',
+    keyWords: ['あさ', 'きょう', 'きのう', 'あした', 'おおきい', 'ちいさい', 'おちゃ', 'くだもの', 'にく', 'たべもの', 'ひる', 'よる', 'よむ', 'いく', 'おとこ', 'おんな'],
+    blocks: [
+      { kind: 'heading', text: 'あさ' },
+      { kind: 'paragraph', text: 'きょうは にちようびです。Miaと Tomは いえに います。こどもが ふたり います。みんなで おちゃを のみます。' },
+      { kind: 'quote', speaker: 'mia', text: 'おちゃを もっと のみますか。', speech: 'ask' },
+      { kind: 'quote', speaker: 'tom', text: 'はい、おねがいします。パンも たべたいです。', speech: 'answer' },
+      { kind: 'paragraph', text: 'きのうは さむかったです。でも、きょうは はれです。' },
+      { kind: 'heading', text: 'いちばで' },
+      { kind: 'paragraph', text: 'おちゃの あとで、かぞくは いちばへ いきます。いちばは おおきいです。くだものと にくを かいます。' },
+      { kind: 'quote', speaker: 'tom', text: 'この りんごは あかいですね！', speech: 'shout' },
+      { kind: 'quote', speaker: 'mia', text: 'ええ。でも、たくさん かわないで ください。', speech: 'laugh' },
+      { kind: 'paragraph', text: 'いちばには おとこの ひとと おんなの ひとが います。おとこの ひとは パンを うります。ちいさい こどもは パンを ひとつ かいます。' },
+      { kind: 'heading', text: 'ひるから よる' },
+      { kind: 'paragraph', text: 'ひるに なりました。かぞくは いえへ かえります。よる、おやは たべものを つくります。こどもは ほんを よみます。' },
+      { kind: 'quote', speaker: 'mia', text: 'とても おいしいです！', speech: 'say' },
+      { kind: 'quote', speaker: 'tom', text: 'おいしいです。でも、ねむいです。おやすみなさい。', speech: 'sigh' }
+    ],
+    questions: [
+      { prompt: 'あさ、かぞくは なにを のみますか。', options: ['おちゃ', 'コーヒー', 'みず'] },
+      { prompt: 'いちばで なにを かいますか。', options: ['くだものと にく', 'ほんと くつ', 'パンと おちゃ'] },
+      { prompt: 'よる、こどもは なにを しますか。', options: ['ほんを よみます', 'パンを かいます', 'いちばへ いきます'] }
+    ]
+  },
+  {
+    id: 'reading-zh-a2-city-sunday',
+    level: 'a2',
+    scene: 'square',
+    cast: ['mia', 'tom'],
+    languages: ['zh'],
+    title: '星期天在城市',
+    subtitle: '一家人的一天：早上、市场、下午。',
+    keyWords: ['城市', '街道', '孩子', '男人', '女人', '时间', '食物', '水果', '吃饭', '喝水', '读书', '写字', '开心', '星期', '下午', '中午', '昨天', '窗户', '黑色', '白色'],
+    blocks: [
+      { kind: 'heading', text: '早上' },
+      { kind: 'paragraph', text: '今天是星期天。Mia和Tom在家里。他们有两个孩子。早上，一家人喝水，吃面包。' },
+      { kind: 'quote', speaker: 'mia', text: '孩子们，你们要水果吗？', speech: 'ask' },
+      { kind: 'quote', speaker: 'tom', text: '要，我们还要一点面包。', speech: 'answer' },
+      { kind: 'paragraph', text: '昨天很冷，但是今天太阳很好。' },
+      { kind: 'heading', text: '在城市里' },
+      { kind: 'paragraph', text: '吃完早饭，他们去城市里。街道很大，人很多。他们买水果、蔬菜和肉。' },
+      { kind: 'quote', speaker: 'tom', text: '这些苹果很红！', speech: 'shout' },
+      { kind: 'quote', speaker: 'mia', text: '对，但是不要买太多。', speech: 'laugh' },
+      { kind: 'paragraph', text: '街上有一个男人在卖面包。小女孩买了一个面包。' },
+      { kind: 'heading', text: '下午' },
+      { kind: 'paragraph', text: '中午，他们在小饭馆吃饭。下午，他们回家。时间不早了。女人做饭，男人读书。孩子写字。' },
+      { kind: 'paragraph', text: '窗外是黑色的夜，月亮是白色的。' },
+      { kind: 'quote', speaker: 'mia', text: '今天真开心！', speech: 'say' },
+      { kind: 'quote', speaker: 'tom', text: '是，但是我累了。明天是星期一。', speech: 'sigh' }
+    ],
+    questions: [
+      { prompt: '早上，一家人喝什么？', options: ['水', '咖啡', '茶'] },
+      { prompt: '他们在城市里买什么？', options: ['水果、蔬菜和肉', '书和衣服', '面包和水'] },
+      { prompt: '下午，孩子在做什么？', options: ['写字', '做饭', '买面包'] }
+    ]
+  },
+  {
+    id: 'reading-el-a2-market-day',
+    level: 'a2',
+    scene: 'square',
+    cast: ['mia', 'tom'],
+    languages: ['el'],
+    title: 'Μια μέρα στην αγορά',
+    subtitle: 'Μια μικρή οικογένεια, μια μεγάλη αγορά και ένα ήσυχο βράδυ.',
+    keyWords: ['σήμερα', 'αύριο', 'άντρας', 'γυναίκα', 'παιδί', 'μεγάλο', 'μικρό', 'τσάι', 'φαγητό', 'φρούτο', 'κρέας', 'πίνω', 'τρώω', 'πηγαίνω', 'διαβάζω', 'γράφω', 'πόρτα', 'ώρα'],
+    blocks: [
+      { kind: 'heading', text: 'Το πρωί' },
+      { kind: 'paragraph', text: 'Σήμερα είναι Σάββατο. Η Mia και ο Tom είναι στο σπίτι. Έχουν δύο παιδιά. Το πρωί όλη η οικογένεια πίνει τσάι. Η πόρτα είναι ανοιχτή και ο ήλιος μπαίνει μέσα.' },
+      { kind: 'quote', speaker: 'mia', text: 'Παιδιά, θέλετε φρούτα;', speech: 'ask' },
+      { kind: 'quote', speaker: 'tom', text: 'Ναι, και λίγο ψωμί, παρακαλώ.', speech: 'answer' },
+      { kind: 'paragraph', text: 'Χθες έκανε κρύο, αλλά σήμερα ο καιρός είναι καλός.' },
+      { kind: 'heading', text: 'Στην αγορά' },
+      { kind: 'paragraph', text: 'Μετά το τσάι, ο άντρας και η γυναίκα πηγαίνουν στην αγορά με τα παιδιά. Η αγορά είναι μεγάλη. Αγοράζουν φρούτα, κρέας και ψωμί.' },
+      { kind: 'quote', speaker: 'tom', text: 'Αυτά τα μήλα είναι πολύ κόκκινα!', speech: 'shout' },
+      { kind: 'quote', speaker: 'mia', text: 'Ναι, αλλά μη παίρνεις πολλά.', speech: 'laugh' },
+      { kind: 'paragraph', text: 'Ένας άντρας πουλάει ψωμί. Το μικρό παιδί παίρνει ένα ψωμί.' },
+      { kind: 'heading', text: 'Το βράδυ' },
+      { kind: 'paragraph', text: 'Το μεσημέρι τρώνε σε ένα μικρό εστιατόριο. Το βράδυ γυρίζουν στο σπίτι. Είναι οκτώ η ώρα. Το φαγητό είναι ζεστό στο τραπέζι. Η Mia διαβάζει και ο Tom γράφει.' },
+      { kind: 'quote', speaker: 'mia', text: 'Τι ωραία μέρα!', speech: 'say' },
+      { kind: 'quote', speaker: 'tom', text: 'Ναι, αλλά είμαι κουρασμένος. Αύριο δουλεύω πάλι.', speech: 'sigh' }
+    ],
+    questions: [
+      { prompt: 'Τι πίνει η οικογένεια το πρωί;', options: ['Τσάι', 'Καφέ', 'Νερό'] },
+      { prompt: 'Τι αγοράζουν στην αγορά;', options: ['Φρούτα, κρέας και ψωμί', 'Βιβλία και ρούχα', 'Γάλα και τσάι'] },
+      { prompt: 'Τι κάνει η Mia το βράδυ;', options: ['Διαβάζει', 'Γράφει', 'Μαγειρεύει'] }
+    ]
   }
 ];
 

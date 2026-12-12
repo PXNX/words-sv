@@ -323,7 +323,7 @@
   },
   "ausruhen": {
     "type": "verb",
-    "definition": "Sich nach einer Anstrengung erholen; sich ausruhen."
+    "definition": "Nach einer Anstrengung erholen."
   },
   "außen": {
     "type": "adverb",
@@ -537,7 +537,7 @@
   },
   "beruhigen": {
     "type": "verb",
-    "definition": "Jemanden ruhiger machen; sich beruhigen: wieder ruhig werden."
+    "definition": "Jemanden ruhiger machen; wieder ruhig werden."
   },
   "beschädigen": {
     "type": "verb",
@@ -545,7 +545,7 @@
   },
   "beschäftigen": {
     "type": "verb",
-    "definition": "Jemandem Arbeit geben; sich beschäftigen: sich mit etwas befassen."
+    "definition": "Jemandem Arbeit geben; mit einem Thema zu tun haben."
   },
   "Beschäftigung": {
     "type": "noun",
@@ -649,7 +649,7 @@
   },
   "bewegen": {
     "type": "verb",
-    "definition": "Die Lage oder Stelle von etwas ändern; sich bewegen: nicht still sein."
+    "definition": "Die Lage oder Stelle von etwas ändern; nicht still sein."
   },
   "Bewegung": {
     "type": "noun",
@@ -973,7 +973,7 @@
   },
   "drehen": {
     "type": "verb",
-    "definition": "Etwas im Kreis bewegen; sich drehen: sich um sich selbst bewegen."
+    "definition": "Etwas im Kreis bewegen; um die eigene Achse kreisen."
   },
   "Droge": {
     "type": "noun",
@@ -1005,7 +1005,7 @@
   },
   "eben": {
     "type": "adverb",
-    "definition": "Gerade eben, vor kurzer Zeit; auch: flach und ohne Hügel."
+    "definition": "Vor kurzer Zeit; auch: flach und ohne Hügel."
   },
   "Ehe": {
     "type": "noun",
@@ -1235,7 +1235,7 @@
   },
   "entwickeln": {
     "type": "verb",
-    "definition": "Etwas Neues schaffen oder verbessern; sich entwickeln: wachsen, sich ändern."
+    "definition": "Etwas Neues schaffen oder verbessern; wachsen und anders werden."
   },
   "Entwicklung": {
     "type": "noun",
@@ -1283,7 +1283,7 @@
   },
   "ergeben": {
     "type": "verb",
-    "definition": "Als Ergebnis haben; sich ergeben: als Folge entstehen."
+    "definition": "Als Ergebnis haben; als Folge entstehen."
   },
   "erhalten": {
     "type": "verb",
@@ -1317,7 +1317,7 @@
   },
   "erkundigen": {
     "type": "verb",
-    "definition": "Sich erkundigen: nach Informationen fragen."
+    "definition": "Nach Informationen fragen."
   },
   "Erlaubnis": {
     "type": "noun",
@@ -1345,7 +1345,7 @@
   },
   "ernähren": {
     "type": "verb",
-    "definition": "Jemandem Essen geben; sich ernähren: etwas Bestimmtes essen."
+    "definition": "Jemandem Essen geben; etwas Bestimmtes essen."
   },
   "Ernährung": {
     "type": "noun",
@@ -2363,7 +2363,7 @@
   },
   "informieren": {
     "type": "verb",
-    "definition": "Jemandem Nachrichten oder Wissen geben; sich informieren: etwas herausfinden."
+    "definition": "Jemandem Nachrichten oder Wissen geben; etwas herausfinden."
   },
   "Ingenieur": {
     "type": "noun",
@@ -2897,7 +2897,7 @@
   },
   "langweilen": {
     "type": "verb",
-    "definition": "Jemanden uninteressiert machen; sich langweilen: nichts Spannendes erleben."
+    "definition": "Jemanden uninteressiert machen; nichts Spannendes erleben."
   },
   "Lärm": {
     "type": "noun",
@@ -4273,7 +4273,7 @@
   },
   "schminken": {
     "type": "verb",
-    "definition": "Farbe ins Gesicht tun, um schöner auszusehen; sich schminken."
+    "definition": "Farbe ins Gesicht tun, um schöner auszusehen."
   },
   "Schmuck": {
     "type": "noun",
@@ -4507,7 +4507,7 @@
   },
   "sorgen": {
     "type": "verb",
-    "definition": "Sich um jemanden kümmern; sich sorgen: Angst um jemanden haben."
+    "definition": "Für jemanden da sein; Angst um jemanden haben."
   },
   "Souvenir": {
     "type": "noun",
@@ -5669,7 +5669,7 @@
   },
   "verziehen": {
     "type": "verb",
-    "definition": "Das Gesicht schief machen; sich verziehen: leise weggehen."
+    "definition": "Das Gesicht schief machen; leise weggehen."
   },
   "Video": {
     "type": "noun",
@@ -6011,7 +6011,7 @@
   },
   "zählen": {
     "type": "verb",
-    "definition": "Zahlen der Reihe nach nennen; feststellen, wie viele es sind."
+    "definition": "Der Reihe nach nummerieren, feststellen, wie viele es sind."
   },
   "Zahlung": {
     "type": "noun",

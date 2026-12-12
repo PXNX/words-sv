@@ -1,8 +1,20 @@
 {
-  "cohérence": {},
-  "démarche": {},
-  "durable": {},
-  "enjeu": {},
-  "nuance": {},
-  "pertinent": {}
+  "cohérence": {
+    "type": "noun"
+  },
+  "démarche": {
+    "type": "noun"
+  },
+  "durable": {
+    "type": "adjective"
+  },
+  "enjeu": {
+    "type": "noun"
+  },
+  "nuance": {
+    "type": "noun"
+  },
+  "pertinent": {
+    "type": "adjective"
+  }
 }

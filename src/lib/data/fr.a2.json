@@ -1,14 +1,128 @@
 {
-  "famille": {},
-  "grand": {},
-  "manger": {},
-  "matin": {},
-  "monde": {},
-  "nuit": {},
-  "parler": {},
-  "pays": {},
-  "petit": {},
-  "soiree": {},
-  "ville": {},
-  "voyage": {}
+  "acheter": {
+    "definition": "Prendre quelque chose en payant.",
+    "type": "verb"
+  },
+  "arbre": {
+    "definition": "Plante avec un tronc et des branches.",
+    "type": "noun",
+    "article": "l’"
+  },
+  "argent": {
+    "definition": "Monnaie pour acheter des choses.",
+    "type": "noun",
+    "article": "l’"
+  },
+  "boire": {
+    "definition": "Avaler un liquide.",
+    "type": "verb"
+  },
+  "chat": {
+    "definition": "Petit animal domestique qui miaule.",
+    "type": "noun",
+    "article": "le"
+  },
+  "chien": {
+    "definition": "Animal domestique qui aboie.",
+    "type": "noun",
+    "article": "le"
+  },
+  "cuisine": {
+    "definition": "Pièce où l’on prépare les repas.",
+    "type": "noun",
+    "article": "la"
+  },
+  "dormir": {
+    "definition": "Se reposer les yeux fermés.",
+    "type": "verb"
+  },
+  "écouter": {
+    "definition": "Faire attention aux sons.",
+    "type": "verb"
+  },
+  "écrire": {
+    "definition": "Faire des lettres avec un stylo.",
+    "type": "verb"
+  },
+  "famille": {
+    "type": "noun"
+  },
+  "fenêtre": {
+    "definition": "Ouverture vitrée dans un mur.",
+    "type": "noun",
+    "article": "la"
+  },
+  "fermer": {
+    "definition": "Rendre une porte close.",
+    "type": "verb"
+  },
+  "grand": {
+    "type": "adjective"
+  },
+  "heure": {
+    "definition": "Soixante minutes.",
+    "type": "noun",
+    "article": "l’"
+  },
+  "jour": {
+    "definition": "Temps de lumière entre deux nuits.",
+    "type": "noun",
+    "article": "le"
+  },
+  "lire": {
+    "definition": "Comprendre un texte écrit.",
+    "type": "verb"
+  },
+  "maison": {
+    "definition": "Lieu où l’on habite.",
+    "type": "noun",
+    "article": "la"
+  },
+  "manger": {
+    "type": "verb"
+  },
+  "marcher": {
+    "definition": "Avancer à pied.",
+    "type": "verb"
+  },
+  "matin": {
+    "type": "noun"
+  },
+  "monde": {
+    "type": "noun"
+  },
+  "nuit": {
+    "type": "noun"
+  },
+  "ouvrir": {
+    "definition": "Faire qu’une porte ne soit plus fermée.",
+    "type": "verb"
+  },
+  "parler": {
+    "type": "verb"
+  },
+  "payer": {
+    "definition": "Donner de l’argent pour un achat.",
+    "type": "verb"
+  },
+  "pays": {
+    "type": "noun"
+  },
+  "petit": {
+    "type": "adjective"
+  },
+  "semaine": {
+    "definition": "Sept jours de suite.",
+    "type": "noun",
+    "article": "la"
+  },
+  "soiree": {
+    "type": "noun"
+  },
+  "ville": {
+    "type": "noun"
+  },
+  "voyage": {
+    "type": "noun"
+  }
 }

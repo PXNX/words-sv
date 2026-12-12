@@ -53,7 +53,7 @@
   },
   "anpassen": {
     "type": "verb",
-    "definition": "Etwas so ändern, dass es passt; sich anpassen: sich nach anderen richten."
+    "definition": "Etwas so ändern, dass es passt; sich nach anderen richten."
   },
   "Ansatz": {
     "type": "noun",
@@ -145,11 +145,11 @@
   },
   "befassen": {
     "type": "verb",
-    "definition": "Sich mit etwas befassen: sich mit einem Thema genau beschäftigen."
+    "definition": "Mit einem Thema genau beschäftigen."
   },
   "befinden": {
     "type": "verb",
-    "definition": "Sich an einem Ort befinden: an einem Ort sein."
+    "definition": "An einem Ort sein."
   },
   "befragt": {
     "type": "adjective",
@@ -203,7 +203,7 @@
     "type": "noun",
     "genus": "masculine",
     "article": "der",
-    "definition": "Nur in festen Wendungen gebräuchlich, etwa \"in Betracht ziehen\" (erwägen) oder \"in Betracht kommen\" (infrage kommen)."
+    "definition": "Nur in festen Wendungen gebräuchlich, etwa erwägen oder infrage kommen."
   },
   "bewahren": {
     "type": "verb",
@@ -331,7 +331,7 @@
   },
   "einigen": {
     "type": "verb",
-    "definition": "Sich einigen: nach einem Gespräch zu derselben Meinung kommen."
+    "definition": "Nach einem Gespräch zu derselben Meinung kommen."
   },
   "einsam": {
     "type": "adjective",
@@ -489,7 +489,7 @@
   },
   "fügen": {
     "type": "verb",
-    "definition": "Teile zusammensetzen; sich fügen: tun, was andere wollen."
+    "definition": "Teile zusammensetzen; tun, was andere wollen."
   },
   "fürchten": {
     "type": "verb",
@@ -727,7 +727,7 @@
   },
   "lehnen": {
     "type": "verb",
-    "definition": "Etwas schräg an etwas stellen; sich an etwas lehnen: sich dagegen stützen."
+    "definition": "Etwas schräg an etwas stellen; stützen an etwas."
   },
   "Lektor": {
     "type": "noun",
@@ -755,7 +755,7 @@
   },
   "lohnen": {
     "type": "verb",
-    "definition": "Sich lohnen: einen Nutzen bringen; die Mühe ist es wert."
+    "definition": "Einen Nutzen bringen; die Mühe ist es wert."
   },
   "mangelnd": {
     "type": "adjective",
@@ -1123,7 +1123,7 @@
   },
   "trennen": {
     "type": "verb",
-    "definition": "Dinge oder Menschen auseinander bringen; sich trennen: nicht mehr zusammen sein."
+    "definition": "Dinge oder Menschen auseinander bringen; nicht mehr zusammen sein."
   },
   "Trennung": {
     "type": "noun",
@@ -1151,7 +1151,7 @@
   },
   "umgehen": {
     "type": "verb",
-    "definition": "Mit etwas umgehen: etwas auf eine bestimmte Art behandeln."
+    "definition": "Mit etwas auf eine bestimmte Art behandeln."
   },
   "Umstand": {
     "type": "noun",
@@ -1187,7 +1187,7 @@
   },
   "verfügen": {
     "type": "verb",
-    "definition": "Über etwas verfügen: etwas haben und benutzen können."
+    "definition": "Etwas haben und benutzen können."
   },
   "vergehen": {
     "type": "verb",
@@ -1241,7 +1241,7 @@
   },
   "wandeln": {
     "type": "verb",
-    "definition": "Etwas verändern; sich wandeln: anders werden."
+    "definition": "Etwas verändern; anders werden."
   },
   "wertvoll": {
     "type": "adjective",

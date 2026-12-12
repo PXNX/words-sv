@@ -29,6 +29,18 @@
     ],
     "definition": "墙上透光的地方。"
   },
+  "大树": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "很高的植物。"
+  },
+  "冬天": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "最冷的季节。"
+  },
   "读书": {
     "levels": [
       "a2"
@@ -89,6 +101,12 @@
     ],
     "definition": "在铁路上开的车。"
   },
+  "计划": {
+    "levels": [
+      "b1"
+    ],
+    "definition": "以后要做的事。"
+  },
   "街道": {
     "levels": [
       "a2"
@@ -131,11 +149,23 @@
     ],
     "definition": "在学校教人的人。"
   },
+  "力量": {
+    "levels": [
+      "b1"
+    ],
+    "definition": "做事的能力。"
+  },
   "例子": {
     "levels": [
       "b1"
     ],
     "definition": "用来说明的东西。"
+  },
+  "练习": {
+    "levels": [
+      "b1"
+    ],
+    "definition": "反复做来学会。"
   },
   "妈妈": {
     "levels": [
@@ -233,6 +263,12 @@
     ],
     "definition": "白天照亮天空的星球。"
   },
+  "讨论": {
+    "levels": [
+      "b1"
+    ],
+    "definition": "几个人一起说。"
+  },
   "天气": {
     "levels": [
       "a1"
@@ -257,6 +293,12 @@
     ],
     "definition": "需要回答的事。"
   },
+  "希望": {
+    "levels": [
+      "b1"
+    ],
+    "definition": "想要好事发生。"
+  },
   "喜欢": {
     "levels": [
       "a1"
@@ -274,6 +316,18 @@
       "a1"
     ],
     "definition": "水从云里落下来。"
+  },
+  "夏天": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "最热的季节。"
+  },
+  "小鸟": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "会飞的动物。"
   },
   "写字": {
     "levels": [
@@ -352,6 +406,12 @@
       "a2"
     ],
     "definition": "一天中间的时候。"
+  },
+  "桌子": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "放东西的家具。"
   },
   "昨天": {
     "levels": [

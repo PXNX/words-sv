@@ -3,16 +3,32 @@
     "definition": "این روز.",
     "type": "noun"
   },
+  "باران": {
+    "definition": "آبی که از ابر می‌بارد.",
+    "type": "noun"
+  },
   "بچه": {
     "definition": "انسان کوچک و جوان.",
+    "type": "noun"
+  },
+  "برف": {
+    "definition": "آب سفید و سرد از آسمان.",
     "type": "noun"
   },
   "بزرگ": {
     "definition": "اندازه‌ی زیاد.",
     "type": "adjective"
   },
+  "پاییز": {
+    "definition": "فصلی که برگ‌ها می‌ریزند.",
+    "type": "noun"
+  },
   "پسر": {
     "definition": "بچه‌ای که مرد می‌شود.",
+    "type": "noun"
+  },
+  "تابستان": {
+    "definition": "گرم‌ترین فصل سال.",
     "type": "noun"
   },
   "چای": {
@@ -30,6 +46,10 @@
   "رفتن": {
     "definition": "حرکت کردن به جایی.",
     "type": "verb"
+  },
+  "زمستان": {
+    "definition": "سردترین فصل سال.",
+    "type": "noun"
   },
   "زن": {
     "definition": "انسان بزرگسالی که مرد نیست.",

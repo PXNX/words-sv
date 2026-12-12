@@ -1,9 +1,76 @@
 {
-  "aunque": {},
-  "elegir": {},
-  "entender": {},
-  "futuro": {},
-  "motivo": {},
-  "proyecto": {},
-  "trabajo": {}
+  "aceptar": {
+    "definition": "Decir sí a algo.",
+    "type": "verb"
+  },
+  "apoyar": {
+    "definition": "Dar ayuda a algo o a alguien.",
+    "type": "verb"
+  },
+  "aunque": {
+    "type": "conjunction"
+  },
+  "carrera": {
+    "definition": "Estudios o profesión de una persona.",
+    "type": "noun",
+    "article": "la"
+  },
+  "confiar": {
+    "definition": "Tener fe en alguien.",
+    "type": "verb"
+  },
+  "decidir": {
+    "definition": "Elegir tras pensar.",
+    "type": "verb"
+  },
+  "elegir": {
+    "type": "verb"
+  },
+  "empresa": {
+    "definition": "Organización que produce bienes o servicios.",
+    "type": "noun",
+    "article": "la"
+  },
+  "entender": {
+    "type": "verb"
+  },
+  "evitar": {
+    "definition": "Hacer que algo no ocurra.",
+    "type": "verb"
+  },
+  "futuro": {
+    "type": "noun"
+  },
+  "mejorar": {
+    "definition": "Hacer algo más bueno.",
+    "type": "verb"
+  },
+  "motivo": {
+    "type": "noun"
+  },
+  "oficina": {
+    "definition": "Lugar donde se trabaja.",
+    "type": "noun",
+    "article": "la"
+  },
+  "proyecto": {
+    "type": "noun"
+  },
+  "reunión": {
+    "definition": "Encuentro para hablar de un tema.",
+    "type": "noun",
+    "article": "la"
+  },
+  "sueldo": {
+    "definition": "Dinero que se recibe por trabajar.",
+    "type": "noun",
+    "article": "el"
+  },
+  "trabajo": {
+    "type": "noun"
+  },
+  "valorar": {
+    "definition": "Juzgar el valor de algo.",
+    "type": "verb"
+  }
 }

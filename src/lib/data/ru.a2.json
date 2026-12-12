@@ -4,7 +4,7 @@
     "type": "adjective"
   },
   "время": {
-    "definition": "Время, которое проходит.",
+    "definition": "То, что течёт от прошлого к будущему.",
     "type": "noun",
     "genus": "neuter"
   },
@@ -22,6 +22,11 @@
     "definition": "Маленькие люди.",
     "type": "noun"
   },
+  "дождь": {
+    "definition": "Вода, которая падает из облаков.",
+    "type": "noun",
+    "genus": "masculine"
+  },
   "жена": {
     "definition": "Женщина в браке.",
     "type": "noun",
@@ -32,9 +37,19 @@
     "type": "noun",
     "genus": "feminine"
   },
+  "зима": {
+    "definition": "Самое холодное время года.",
+    "type": "noun",
+    "genus": "feminine"
+  },
   "идти": {
     "definition": "Двигаться пешком.",
     "type": "verb"
+  },
+  "лето": {
+    "definition": "Самое тёплое время года.",
+    "type": "noun",
+    "genus": "neuter"
   },
   "муж": {
     "definition": "Мужчина в браке.",
@@ -60,6 +75,11 @@
     "definition": "Создавать текст буквами.",
     "type": "verb"
   },
+  "птица": {
+    "definition": "Животное с крыльями и перьями.",
+    "type": "noun",
+    "genus": "feminine"
+  },
   "работа": {
     "definition": "Дело, за которое платят.",
     "type": "noun",
@@ -74,6 +94,11 @@
     "definition": "Часть речи с одним значением.",
     "type": "noun",
     "genus": "neuter"
+  },
+  "цветок": {
+    "definition": "Часть растения с яркими лепестками.",
+    "type": "noun",
+    "genus": "masculine"
   },
   "чай": {
     "definition": "Горячий напиток из листьев.",

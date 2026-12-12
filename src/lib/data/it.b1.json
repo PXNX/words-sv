@@ -1,9 +1,78 @@
 {
-  "capire": {},
-  "futuro": {},
-  "lavoro": {},
-  "motivo": {},
-  "progetto": {},
-  "scegliere": {},
-  "spesso": {}
+  "azienda": {
+    "definition": "Impresa che produce beni o servizi.",
+    "type": "noun",
+    "article": "l’"
+  },
+  "capire": {
+    "type": "verb"
+  },
+  "cercare": {
+    "definition": "Provare a trovare qualcosa.",
+    "type": "verb"
+  },
+  "credere": {
+    "definition": "Pensare che sia vero.",
+    "type": "verb"
+  },
+  "dubbio": {
+    "definition": "Incertezza tra due cose.",
+    "type": "noun",
+    "article": "il"
+  },
+  "errore": {
+    "definition": "Cosa fatta in modo sbagliato.",
+    "type": "noun",
+    "article": "l’"
+  },
+  "facile": {
+    "definition": "Semplice da fare.",
+    "type": "adjective"
+  },
+  "felice": {
+    "definition": "Che prova gioia.",
+    "type": "adjective"
+  },
+  "fiducia": {
+    "definition": "Fede in una persona.",
+    "type": "noun",
+    "article": "la"
+  },
+  "futuro": {
+    "type": "noun"
+  },
+  "lavoro": {
+    "type": "noun"
+  },
+  "libero": {
+    "definition": "Che può fare ciò che vuole.",
+    "type": "adjective"
+  },
+  "motivo": {
+    "type": "noun"
+  },
+  "paura": {
+    "definition": "Sensazione davanti a un pericolo.",
+    "type": "noun",
+    "article": "la"
+  },
+  "progetto": {
+    "type": "noun"
+  },
+  "scegliere": {
+    "type": "verb"
+  },
+  "scelta": {
+    "definition": "Decisione tra più cose.",
+    "type": "noun",
+    "article": "la"
+  },
+  "spesso": {
+    "type": "adverb"
+  },
+  "ufficio": {
+    "definition": "Luogo dove si lavora.",
+    "type": "noun",
+    "article": "l’"
+  }
 }

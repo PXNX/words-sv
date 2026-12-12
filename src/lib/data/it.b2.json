@@ -1,8 +1,20 @@
 {
-  "abitudine": {},
-  "conseguenza": {},
-  "cultura": {},
-  "riuscire": {},
-  "società": {},
-  "sviluppo": {}
+  "abitudine": {
+    "type": "noun"
+  },
+  "conseguenza": {
+    "type": "noun"
+  },
+  "cultura": {
+    "type": "noun"
+  },
+  "riuscire": {
+    "type": "verb"
+  },
+  "società": {
+    "type": "noun"
+  },
+  "sviluppo": {
+    "type": "noun"
+  }
 }

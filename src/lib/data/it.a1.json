@@ -1,6 +1,7 @@
 {
   "amare": {
-    "definition": "Provare affetto profondo per qualcuno o qualcosa."
+    "definition": "Provare affetto profondo per qualcuno o qualcosa.",
+    "type": "verb"
   },
   "area": {
     "definition": "Spazio o zona delimitata.",
@@ -38,7 +39,8 @@
     "article": "il"
   },
   "marea": {
-    "definition": "Movimento periodico del livello del mare."
+    "definition": "Movimento periodico del livello del mare.",
+    "type": "noun"
   },
   "materia": {
     "definition": "Argomento o sostanza di cui si parla.",
@@ -46,9 +48,12 @@
     "article": "la"
   },
   "mira": {
-    "definition": "Punto verso cui si dirige uno sguardo o un’azione."
+    "definition": "Punto verso cui si dirige uno sguardo o un’azione.",
+    "type": "noun"
   },
-  "rata": {},
+  "rata": {
+    "type": "noun"
+  },
   "rima": {
     "definition": "Somiglianza di suono alla fine di due parole.",
     "type": "noun",
@@ -65,7 +70,8 @@
     "article": "il"
   },
   "tira": {
-    "definition": "Muove qualcosa verso di sé."
+    "definition": "Muove qualcosa verso di sé.",
+    "type": "verb"
   },
   "uomo": {
     "definition": "Persona adulta di sesso maschile.",

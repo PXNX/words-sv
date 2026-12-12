@@ -71,7 +71,7 @@
   },
   "alte": {
     "type": "adjective",
-    "definition": "Gebeugte Form von „alt“ bei weiblichen Wörtern; zum Beispiel „die alte Frau“."
+    "definition": "Gebeugte Form von „alt“; sie steht vor weiblichen Wörtern."
   },
   "Alter": {
     "type": "noun",
@@ -127,7 +127,7 @@
   },
   "anmachen": {
     "type": "verb",
-    "definition": "Ein Gerät einschalten; zum Beispiel das Licht anmachen."
+    "definition": "Ein Gerät einschalten, zum Beispiel das Licht."
   },
   "anmelden": {
     "type": "verb",
@@ -191,7 +191,7 @@
   },
   "anziehen": {
     "type": "verb",
-    "definition": "Kleidung an den Körper ziehen; sich anziehen."
+    "definition": "Kleidung an den Körper ziehen; auch: sich etwas überziehen."
   },
   "Apartment": {
     "type": "noun",
@@ -321,7 +321,7 @@
   },
   "ausmachen": {
     "type": "verb",
-    "definition": "Ein Gerät ausschalten; zum Beispiel das Licht ausmachen."
+    "definition": "Ein Gerät ausschalten, zum Beispiel das Licht."
   },
   "Aussage": {
     "type": "noun",
@@ -331,7 +331,7 @@
   },
   "aussehen": {
     "type": "verb",
-    "definition": "Einen bestimmten Eindruck machen; zum Beispiel gut aussehen."
+    "definition": "Einen bestimmten Eindruck machen; zum Beispiel gut wirken."
   },
   "aussteigen": {
     "type": "verb",
@@ -345,7 +345,7 @@
   },
   "ausziehen": {
     "type": "verb",
-    "definition": "Kleidung vom Körper nehmen; sich ausziehen."
+    "definition": "Kleidung vom Körper nehmen; auch: sich etwas herunternehmen."
   },
   "Auto": {
     "type": "noun",
@@ -515,7 +515,7 @@
   },
   "bestellen": {
     "type": "verb",
-    "definition": "Etwas ordern; zum Beispiel Essen im Restaurant bestellen."
+    "definition": "Etwas ordern, zum Beispiel Essen im Restaurant."
   },
   "besuchen": {
     "definition": "Zu einer Person, einem Ort oder einer Veranstaltung gehen.",
@@ -629,7 +629,7 @@
   },
   "bringen": {
     "type": "verb",
-    "definition": "Etwas zu einem Ort oder zu einer Person bringen."
+    "definition": "Etwas zu einem Ort oder zu einer Person schaffen."
   },
   "Brot": {
     "type": "noun",
@@ -753,15 +753,15 @@
   },
   "deine": {
     "type": "pronoun",
-    "definition": "Besitzanzeigendes Wort für Dinge, die zu „du“ gehören; zum Beispiel „deine Tasche“."
+    "definition": "Besitzanzeigendes Wort für Dinge, die zu „du“ gehören."
   },
   "deinen": {
     "type": "pronoun",
-    "definition": "Form von „dein“ für männliche Wörter im Akkusativ; zum Beispiel „deinen Vater“."
+    "definition": "Form von „dein“ für männliche Wörter im Akkusativ."
   },
   "denn": {
     "type": "conjunction",
-    "definition": "Leitet einen Grund ein; zum Beispiel „Ich bleibe, denn es regnet“."
+    "definition": "Leitet einen Grund ein; zum Beispiel „Ich bleibe, weil es regnet“."
   },
   "der": {
     "type": "article",
@@ -769,11 +769,11 @@
   },
   "dich": {
     "type": "pronoun",
-    "definition": "Form von „du“ im Akkusativ; zum Beispiel „Ich sehe dich“."
+    "definition": "Form von „du“ im Akkusativ."
   },
   "diesen": {
     "type": "pronoun",
-    "definition": "Form von „dieser“ für männliche Wörter im Akkusativ; zum Beispiel „diesen Tag“."
+    "definition": "Form von „dieser“ für männliche Wörter im Akkusativ."
   },
   "Disco": {
     "type": "noun",
@@ -895,7 +895,7 @@
   },
   "einen": {
     "type": "article",
-    "definition": "Form von „ein“ für männliche Wörter im Akkusativ; zum Beispiel „einen Apfel“."
+    "definition": "Form von „ein“ für männliche Wörter im Akkusativ."
   },
   "einfach": {
     "type": "adjective",
@@ -1007,7 +1007,7 @@
   },
   "erzählen": {
     "type": "verb",
-    "definition": "Etwas mit Worten berichten; eine Geschichte erzählen."
+    "definition": "Etwas mit Worten berichten oder schildern."
   },
   "es": {
     "type": "pronoun",
@@ -1019,7 +1019,7 @@
   },
   "euer": {
     "type": "pronoun",
-    "definition": "Besitzanzeigendes Wort für Dinge, die zu „ihr“ gehören; zum Beispiel „euer Haus“."
+    "definition": "Besitzanzeigendes Wort für Dinge, die zu „ihr“ gehören."
   },
   "fahren": {
     "type": "verb",
@@ -1089,13 +1089,13 @@
   },
   "feiern": {
     "type": "verb",
-    "definition": "Ein Fest begehen; gemeinsam etwas feiern."
+    "definition": "Ein Fest begehen; gemeinsam einen Anlass würdigen."
   },
   "Fernsehen": {
     "type": "noun",
     "genus": "neuter",
     "article": "das",
-    "definition": "Das Fernsehprogramm; das Ansehen von Sendungen im Fernsehen."
+    "definition": "Das Fernsehprogramm; das Ansehen von Sendungen auf dem Bildschirm."
   },
   "fertig": {
     "type": "adjective",
@@ -1291,7 +1291,7 @@
   },
   "geboren": {
     "type": "adjective",
-    "definition": "Auf die Welt gekommen; zum Beispiel „Ich bin 1990 geboren“."
+    "definition": "Auf die Welt gekommen; zum Beispiel mit dem Jahrgang 1990."
   },
   "Geburtsjahr": {
     "type": "noun",
@@ -1313,7 +1313,7 @@
   },
   "geehrte": {
     "type": "adjective",
-    "definition": "Form von „geehrt“ in der Anrede; zum Beispiel „Sehr geehrte Frau …“."
+    "definition": "Höfliche Form der Anrede in Briefen; zum Beispiel vor einem Namen."
   },
   "gefallen": {
     "type": "verb",
@@ -1359,7 +1359,7 @@
   },
   "gern": {
     "type": "adverb",
-    "definition": "Mit Freude; etwas gern tun."
+    "definition": "Mit Freude; etwas gerne tun."
   },
   "Geschäft": {
     "type": "noun",
@@ -1743,7 +1743,7 @@
   },
   "jeden": {
     "type": "pronoun",
-    "definition": "Form von „jeder“ für männliche Wörter im Akkusativ; zum Beispiel „jeden Tag“."
+    "definition": "Form von „jeder“ für männliche Wörter im Akkusativ."
   },
   "jetzt": {
     "type": "adverb",
@@ -1985,7 +1985,7 @@
   },
   "lassen": {
     "type": "verb",
-    "definition": "Etwas nicht verändern; so lassen, wie es ist."
+    "definition": "Etwas nicht verändern; so beibehalten, wie es ist."
   },
   "laufen": {
     "type": "verb",
@@ -2025,7 +2025,7 @@
   },
   "leid": {
     "type": "adjective",
-    "definition": "Drückt Bedauern aus; zum Beispiel „Es tut mir leid“."
+    "definition": "Drückt Bedauern aus; zum Beispiel nach einem Fehler."
   },
   "leider": {
     "type": "adverb",
@@ -2159,7 +2159,7 @@
   },
   "meinem": {
     "type": "pronoun",
-    "definition": "Form von „mein“ für männliche oder sächliche Wörter im Dativ; zum Beispiel „mit meinem Bruder“."
+    "definition": "Form von „mein“ für männliche oder sächliche Wörter im Dativ."
   },
   "meinen": {
     "type": "verb",
@@ -2257,7 +2257,7 @@
   },
   "müssen": {
     "type": "verb",
-    "definition": "Etwas tun müssen; keine andere Wahl haben."
+    "definition": "Etwas tun sollen; keine andere Wahl haben."
   },
   "Mutter": {
     "type": "noun",
@@ -2271,7 +2271,7 @@
   },
   "nächsten": {
     "type": "adjective",
-    "definition": "Form von „nah“ im Superlativ; der folgende; zum Beispiel „nächsten Montag“."
+    "definition": "Form von „nah“ im Superlativ; der folgende."
   },
   "Name": {
     "type": "noun",
@@ -2281,7 +2281,7 @@
   },
   "nehmen": {
     "type": "verb",
-    "definition": "Etwas in die Hand nehmen; zu sich nehmen."
+    "definition": "Etwas in die Hand bekommen; zu sich holen."
   },
   "nein": {
     "type": "particle",
@@ -2293,15 +2293,15 @@
   },
   "neuen": {
     "type": "adjective",
-    "definition": "Gebeugte Form von „neu“; zum Beispiel „die neuen Schuhe“."
+    "definition": "Gebeugte Form von „neu“."
   },
   "neues": {
     "type": "adjective",
-    "definition": "Gebeugte Form von „neu“ bei sächlichen Wörtern; zum Beispiel „ein neues Haus“."
+    "definition": "Gebeugte Form von „neu“ bei sächlichen Wörtern."
   },
   "nicht": {
     "type": "adverb",
-    "definition": "Drückt Verneinung aus; kein, nicht so."
+    "definition": "Drückt Verneinung aus; kein, nein."
   },
   "nichts": {
     "type": "pronoun",
@@ -2341,7 +2341,7 @@
   },
   "oder": {
     "type": "conjunction",
-    "definition": "Verbindet zwei Möglichkeiten; zum Beispiel „Tee oder Kaffee“."
+    "definition": "Verbindet zwei Möglichkeiten zur Auswahl."
   },
   "öffnen": {
     "type": "verb",
@@ -2759,7 +2759,7 @@
   },
   "schwere": {
     "type": "adjective",
-    "definition": "Gebeugte Form von „schwer“; zum Beispiel „eine schwere Tasche“."
+    "definition": "Gebeugte Form von „schwer“; zum Beispiel bei „eine Tasche“."
   },
   "Schwester": {
     "type": "noun",
@@ -2803,7 +2803,7 @@
   },
   "seinem": {
     "type": "pronoun",
-    "definition": "Form von „sein“ für männliche oder sächliche Wörter im Dativ; zum Beispiel „mit seinem Vater“."
+    "definition": "Form von „sein“ für männliche oder sächliche Wörter im Dativ."
   },
   "seit": {
     "type": "preposition",
@@ -2815,7 +2815,7 @@
   },
   "sich": {
     "type": "pronoun",
-    "definition": "Reflexivpronomen; bezieht sich auf das Subjekt zurück."
+    "definition": "Reflexivpronomen; verweist auf das Subjekt zurück."
   },
   "sie": {
     "type": "pronoun",
@@ -3139,11 +3139,11 @@
   },
   "unsere": {
     "type": "pronoun",
-    "definition": "Besitzanzeigendes Wort für Dinge, die zu „wir“ gehören; zum Beispiel „unsere Schule“."
+    "definition": "Besitzanzeigendes Wort für Dinge, die zu „wir“ gehören."
   },
   "unser": {
     "type": "pronoun",
-    "definition": "Besitzanzeigendes Wort für Dinge, die zu „wir“ gehören; zum Beispiel „unser Haus“."
+    "definition": "Besitzanzeigendes Wort für Dinge, die zu „wir“ gehören."
   },
   "unten": {
     "type": "adverb",
@@ -3493,7 +3493,7 @@
   },
   "zusammen": {
     "type": "adverb",
-    "definition": "Gemeinsam; mit anderen zusammen."
+    "definition": "Gemeinsam; mit anderen."
   },
   "zwischen": {
     "type": "preposition",

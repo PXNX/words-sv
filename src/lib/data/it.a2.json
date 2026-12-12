@@ -1,12 +1,127 @@
 {
-  "città": {},
-  "famiglia": {},
-  "grande": {},
-  "mangiare": {},
-  "mattina": {},
-  "paese": {},
-  "parlare": {},
-  "piccolo": {},
-  "sera": {},
-  "viaggio": {}
+  "albero": {
+    "definition": "Pianta con tronco e rami.",
+    "type": "noun",
+    "article": "l’"
+  },
+  "amico": {
+    "definition": "Persona a cui si vuole bene.",
+    "type": "noun",
+    "article": "l’"
+  },
+  "anno": {
+    "definition": "Dodici mesi.",
+    "type": "noun",
+    "article": "l’"
+  },
+  "aprire": {
+    "definition": "Rendere una porta non chiusa.",
+    "type": "verb"
+  },
+  "bere": {
+    "definition": "Mandare giù un liquido.",
+    "type": "verb"
+  },
+  "cane": {
+    "definition": "Animale domestico che abbaia.",
+    "type": "noun",
+    "article": "il"
+  },
+  "città": {
+    "type": "noun"
+  },
+  "cucina": {
+    "definition": "Stanza dove si prepara il cibo.",
+    "type": "noun",
+    "article": "la"
+  },
+  "dormire": {
+    "definition": "Riposare con gli occhi chiusi.",
+    "type": "verb"
+  },
+  "famiglia": {
+    "type": "noun"
+  },
+  "figlio": {
+    "definition": "Bambino di un genitore.",
+    "type": "noun",
+    "article": "il"
+  },
+  "giorno": {
+    "definition": "Tempo di luce tra due notti.",
+    "type": "noun",
+    "article": "il"
+  },
+  "grande": {
+    "type": "adjective"
+  },
+  "leggere": {
+    "definition": "Capire un testo scritto.",
+    "type": "verb"
+  },
+  "mangiare": {
+    "type": "verb"
+  },
+  "marito": {
+    "definition": "Uomo sposato.",
+    "type": "noun",
+    "article": "il"
+  },
+  "mattina": {
+    "type": "noun"
+  },
+  "mese": {
+    "definition": "Una parte dell’anno.",
+    "type": "noun",
+    "article": "il"
+  },
+  "moglie": {
+    "definition": "Donna sposata.",
+    "type": "noun",
+    "article": "la"
+  },
+  "nonna": {
+    "definition": "Madre di un genitore.",
+    "type": "noun",
+    "article": "la"
+  },
+  "nonno": {
+    "definition": "Padre di un genitore.",
+    "type": "noun",
+    "article": "il"
+  },
+  "ora": {
+    "definition": "Sessanta minuti.",
+    "type": "noun",
+    "article": "l’"
+  },
+  "paese": {
+    "type": "noun"
+  },
+  "pagare": {
+    "definition": "Dare soldi per qualcosa.",
+    "type": "verb"
+  },
+  "parlare": {
+    "type": "verb"
+  },
+  "piccolo": {
+    "type": "adjective"
+  },
+  "sera": {
+    "type": "noun"
+  },
+  "soldi": {
+    "definition": "Moneta per comprare cose.",
+    "type": "noun",
+    "article": "i"
+  },
+  "sorella": {
+    "definition": "Figlia degli stessi genitori.",
+    "type": "noun",
+    "article": "la"
+  },
+  "viaggio": {
+    "type": "noun"
+  }
 }

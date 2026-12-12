@@ -39,7 +39,7 @@ for (const file of readdirSync(data).sort()) {
     if (definition === undefined) continue;
     if (!definition.trim()) { error(where, 'empty definition'); continue; }
     if (/\s{2,}/u.test(definition)) warning(where, 'doubled space in the definition');
-    if (!/[.!?…)"”“]$/u.test(definition.trim())) warning(where, 'definition without end punctuation');
+    if (!/[.!?…。！？؟।)"”“]$/u.test(definition.trim())) warning(where, 'definition without end punctuation');
     // A definition that contains the word itself is no help in a quiz that asks for the meaning.
     if (key.length >= 4 && new RegExp(`(?<![\\p{L}])${fold(key).replace(/[.*+?^${}()|[\]\\]/gu, '\\$&')}(?![\\p{L}])`, 'u').test(fold(definition))) warning(where, 'the definition contains the word');
   }

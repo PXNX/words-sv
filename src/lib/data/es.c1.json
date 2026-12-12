@@ -1,8 +1,20 @@
 {
-  "coherencia": {},
-  "cuestion": {},
-  "enfoque": {},
-  "matiz": {},
-  "relevante": {},
-  "sostenible": {}
+  "coherencia": {
+    "type": "noun"
+  },
+  "cuestion": {
+    "type": "noun"
+  },
+  "enfoque": {
+    "type": "noun"
+  },
+  "matiz": {
+    "type": "noun"
+  },
+  "relevante": {
+    "type": "adjective"
+  },
+  "sostenible": {
+    "type": "adjective"
+  }
 }

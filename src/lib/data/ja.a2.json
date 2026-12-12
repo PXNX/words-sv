@@ -1,4 +1,8 @@
 {
+  "あき": {
+    "definition": "すずしい、きせつ。",
+    "type": "noun"
+  },
   "あさ": {
     "definition": "ひが、のぼる、とき。",
     "type": "noun"
@@ -12,7 +16,7 @@
     "type": "verb"
   },
   "おおきい": {
-    "definition": "ながさや、おもさが、おおきい。",
+    "definition": "ながさや、おもさが、たくさんある。",
     "type": "adjective"
   },
   "おちゃ": {
@@ -47,6 +51,10 @@
     "definition": "よるの、いろ。",
     "type": "noun"
   },
+  "こころ": {
+    "definition": "きもちを、かんじるところ。",
+    "type": "noun"
+  },
   "じかん": {
     "definition": "ときを、はかる、もの。",
     "type": "noun"
@@ -63,12 +71,24 @@
     "definition": "ながさや、おもさが、すくない。",
     "type": "adjective"
   },
+  "なつ": {
+    "definition": "あつい、きせつ。",
+    "type": "noun"
+  },
   "にく": {
     "definition": "どうぶつから、とる、たべもの。",
     "type": "noun"
   },
+  "はる": {
+    "definition": "あたたかい、きせつ。",
+    "type": "noun"
+  },
   "ひる": {
     "definition": "あさと、よるの、あいだ。",
+    "type": "noun"
+  },
+  "ふゆ": {
+    "definition": "さむい、きせつ。",
     "type": "noun"
   },
   "よむ": {

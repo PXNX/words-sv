@@ -4,6 +4,26 @@
       "c1"
     ]
   },
+  "ABRIR": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Fazer uma porta deixar de estar fechada."
+  },
+  "ACEITAR": {
+    "levels": [
+      "b1"
+    ],
+    "definition": "Dizer sim a algo."
+  },
+  "ÁGUA": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Líquido que se bebe.",
+    "article": "a",
+    "type": "Substantiv"
+  },
   "ALCANÇAR": {
     "levels": [
       "b2"
@@ -13,6 +33,56 @@
     "levels": [
       "c2"
     ]
+  },
+  "AMIGO": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Pessoa de quem gostamos.",
+    "article": "o",
+    "type": "Substantiv"
+  },
+  "ANO": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Doze meses.",
+    "article": "o",
+    "type": "Substantiv"
+  },
+  "APOIAR": {
+    "levels": [
+      "b1"
+    ],
+    "definition": "Dar ajuda a alguém ou algo."
+  },
+  "ÁRVORE": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Planta com tronco e ramos.",
+    "article": "a",
+    "type": "Substantiv"
+  },
+  "AVALIAR": {
+    "levels": [
+      "b1"
+    ],
+    "definition": "Julgar o valor de algo."
+  },
+  "BEBER": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Engolir um líquido."
+  },
+  "CÃO": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Animal doméstico que late.",
+    "article": "o",
+    "type": "Substantiv"
   },
   "CASA": {
     "levels": [
@@ -37,10 +107,22 @@
       "a2"
     ]
   },
+  "COMPRAR": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Tomar algo pagando."
+  },
   "CONCILIAR": {
     "levels": [
       "c2"
     ]
+  },
+  "CONFIAR": {
+    "levels": [
+      "b1"
+    ],
+    "definition": "Ter fé em alguém."
   },
   "CONSEQUÊNCIA": {
     "levels": [
@@ -57,15 +139,51 @@
       "b2"
     ]
   },
+  "COZINHA": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Lugar onde se prepara a comida.",
+    "article": "a",
+    "type": "Substantiv"
+  },
   "CULTURA": {
     "levels": [
       "b2"
     ]
   },
+  "DECIDIR": {
+    "levels": [
+      "b1"
+    ],
+    "definition": "Escolher depois de pensar."
+  },
   "DESENVOLVER": {
     "levels": [
       "b2"
     ]
+  },
+  "DIA": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Tempo de luz entre duas noites.",
+    "article": "o",
+    "type": "Substantiv"
+  },
+  "DORMIR": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Descansar com os olhos fechados."
+  },
+  "EMPRESA": {
+    "levels": [
+      "b1"
+    ],
+    "definition": "Organização que produz bens ou serviços.",
+    "article": "a",
+    "type": "Substantiv"
   },
   "ENTENDER": {
     "levels": [
@@ -85,6 +203,12 @@
       "b1"
     ]
   },
+  "EVITAR": {
+    "levels": [
+      "b1"
+    ],
+    "definition": "Fazer com que algo não aconteça."
+  },
   "EXIGÊNCIA": {
     "levels": [
       "c2"
@@ -99,6 +223,12 @@
     "levels": [
       "a2"
     ]
+  },
+  "FECHAR": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Deixar uma porta sem abertura."
   },
   "FUTURO": {
     "levels": [
@@ -116,7 +246,8 @@
   "GATOS": {
     "levels": [
       "a1"
-    ]
+    ],
+    "definition": "Animais domésticos pequenos que miam."
   },
   "GRANDE": {
     "levels": [
@@ -131,6 +262,30 @@
     "article": "o",
     "type": "Substantiv"
   },
+  "HORA": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Sessenta minutos.",
+    "article": "a",
+    "type": "Substantiv"
+  },
+  "IRMÃO": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Filho dos mesmos pais.",
+    "article": "o",
+    "type": "Substantiv"
+  },
+  "JANELA": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Abertura na parede para a luz.",
+    "article": "a",
+    "type": "Substantiv"
+  },
   "LATA": {
     "levels": [
       "a1"
@@ -139,10 +294,17 @@
     "article": "a",
     "type": "Substantiv"
   },
+  "LER": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Entender um texto escrito."
+  },
   "LIMA": {
     "levels": [
       "a1"
-    ]
+    ],
+    "definition": "Fruta cítrica verde; também uma ferramenta de metal."
   },
   "LIVRO": {
     "levels": [
@@ -150,6 +312,14 @@
     ],
     "definition": "Conjunto de páginas para ler.",
     "article": "o",
+    "type": "Substantiv"
+  },
+  "MÃE": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Mulher que tem filhos.",
+    "article": "a",
     "type": "Substantiv"
   },
   "MALA": {
@@ -184,7 +354,8 @@
   "MATAR": {
     "levels": [
       "a1"
-    ]
+    ],
+    "definition": "Tirar a vida de alguém ou algo."
   },
   "MATERIAL": {
     "levels": [
@@ -205,6 +376,12 @@
       "b1"
     ]
   },
+  "MUDAR": {
+    "levels": [
+      "b1"
+    ],
+    "definition": "Fazer algo diferente."
+  },
   "MULHER": {
     "levels": [
       "a1"
@@ -223,15 +400,41 @@
       "c1"
     ]
   },
+  "PAGAR": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Dar dinheiro por algo."
+  },
+  "PAI": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Homem que tem filhos.",
+    "article": "o",
+    "type": "Substantiv"
+  },
   "PAÍS": {
     "levels": [
       "a2"
     ]
   },
+  "PENSAR": {
+    "levels": [
+      "b1"
+    ],
+    "definition": "Usar a mente."
+  },
   "PEQUENO": {
     "levels": [
       "a2"
     ]
+  },
+  "PREVER": {
+    "levels": [
+      "b1"
+    ],
+    "definition": "Pensar em algo antes que aconteça."
   },
   "PROJETO": {
     "levels": [
@@ -248,6 +451,14 @@
       "c1"
     ]
   },
+  "REUNIÃO": {
+    "levels": [
+      "b1"
+    ],
+    "definition": "Encontro para falar de um tema.",
+    "article": "a",
+    "type": "Substantiv"
+  },
   "RIMA": {
     "levels": [
       "a1"
@@ -259,7 +470,24 @@
   "RIMAR": {
     "levels": [
       "a1"
-    ]
+    ],
+    "definition": "Ter som parecido no fim das palavras."
+  },
+  "SALÁRIO": {
+    "levels": [
+      "b1"
+    ],
+    "definition": "Dinheiro recebido pelo trabalho.",
+    "article": "o",
+    "type": "Substantiv"
+  },
+  "SEMANA": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Sete dias seguidos.",
+    "article": "a",
+    "type": "Substantiv"
   },
   "SINTETIZAR": {
     "levels": [
@@ -297,7 +525,8 @@
   "TEMAS": {
     "levels": [
       "a1"
-    ]
+    ],
+    "definition": "Assuntos principais de um texto."
   },
   "TIRA": {
     "levels": [
@@ -308,7 +537,8 @@
   "TIRAR": {
     "levels": [
       "a1"
-    ]
+    ],
+    "definition": "Puxar algo para perto de si."
   },
   "TRABALHO": {
     "levels": [

@@ -1,6 +1,7 @@
 {
   "amar": {
-    "definition": "Sentir afecto profundo por alguien o algo."
+    "definition": "Sentir afecto profundo por alguien o algo.",
+    "type": "verb"
   },
   "area": {
     "definition": "Espacio o zona delimitada.",
@@ -43,19 +44,27 @@
     "article": "el"
   },
   "marea": {
-    "definition": "Movimiento periódico del nivel del mar."
+    "definition": "Movimiento periódico del nivel del mar.",
+    "type": "noun"
   },
-  "mata": {},
-  "matar": {},
+  "mata": {
+    "type": "noun"
+  },
+  "matar": {
+    "type": "verb"
+  },
   "materia": {
     "definition": "Tema o sustancia de la que se trata.",
     "type": "noun",
     "article": "la"
   },
   "mira": {
-    "definition": "Punto hacia el que se dirige la vista o una acción."
+    "definition": "Punto hacia el que se dirige la vista o una acción.",
+    "type": "noun"
   },
-  "mirar": {},
+  "mirar": {
+    "type": "verb"
+  },
   "mujer": {
     "definition": "Persona adulta de sexo femenino.",
     "type": "noun",
@@ -66,7 +75,9 @@
     "type": "noun",
     "article": "el"
   },
-  "rata": {},
+  "rata": {
+    "type": "noun"
+  },
   "rima": {
     "definition": "Semejanza de sonido al final de dos palabras.",
     "type": "noun",
@@ -78,7 +89,10 @@
     "article": "el"
   },
   "tira": {
-    "definition": "Mueve algo hacia sí."
+    "definition": "Mueve algo hacia sí.",
+    "type": "verb"
   },
-  "tirar": {}
+  "tirar": {
+    "type": "verb"
+  }
 }

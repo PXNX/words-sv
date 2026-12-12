@@ -7,6 +7,10 @@
     "definition": "对问题的回应。",
     "type": "noun"
   },
+  "计划": {
+    "definition": "以后要做的事。",
+    "type": "noun"
+  },
   "经验": {
     "definition": "做过事情后的知识。",
     "type": "noun"
@@ -15,13 +19,25 @@
     "definition": "想过后做出的选择。",
     "type": "noun"
   },
+  "力量": {
+    "definition": "做事的能力。",
+    "type": "noun"
+  },
   "例子": {
     "definition": "用来说明的东西。",
     "type": "noun"
   },
+  "练习": {
+    "definition": "反复做来学会。",
+    "type": "verb"
+  },
   "目标": {
     "definition": "想达到的地方。",
     "type": "noun"
+  },
+  "讨论": {
+    "definition": "几个人一起说。",
+    "type": "verb"
   },
   "文化": {
     "definition": "一个地方的生活方式。",
@@ -30,6 +46,10 @@
   "问题": {
     "definition": "需要回答的事。",
     "type": "noun"
+  },
+  "希望": {
+    "definition": "想要好事发生。",
+    "type": "verb"
   },
   "选择": {
     "definition": "从多个里面取一个。",

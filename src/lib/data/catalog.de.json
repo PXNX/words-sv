@@ -376,7 +376,7 @@
     "levels": [
       "a1"
     ],
-    "definition": "Gebeugte Form von „alt“ bei weiblichen Wörtern; zum Beispiel „die alte Frau“.",
+    "definition": "Gebeugte Form von „alt“; sie steht vor weiblichen Wörtern.",
     "type": "adjective"
   },
   "ALTENHEIM": {
@@ -604,7 +604,7 @@
     "levels": [
       "a1"
     ],
-    "definition": "Ein Gerät einschalten; zum Beispiel das Licht anmachen.",
+    "definition": "Ein Gerät einschalten, zum Beispiel das Licht.",
     "type": "verb"
   },
   "ANMELDEN": {
@@ -643,7 +643,7 @@
     "levels": [
       "b2"
     ],
-    "definition": "Etwas so ändern, dass es passt; sich anpassen: sich nach anderen richten.",
+    "definition": "Etwas so ändern, dass es passt; sich nach anderen richten.",
     "type": "verb"
   },
   "ANREDE": {
@@ -811,7 +811,7 @@
     "levels": [
       "a1"
     ],
-    "definition": "Kleidung an den Körper ziehen; sich anziehen.",
+    "definition": "Kleidung an den Körper ziehen; auch: sich etwas überziehen.",
     "type": "verb"
   },
   "ANZUG": {
@@ -1274,7 +1274,7 @@
     "levels": [
       "a1"
     ],
-    "definition": "Ein Gerät ausschalten; zum Beispiel das Licht ausmachen.",
+    "definition": "Ein Gerät ausschalten, zum Beispiel das Licht.",
     "type": "verb"
   },
   "AUSNAHME": {
@@ -1297,7 +1297,7 @@
     "levels": [
       "b1"
     ],
-    "definition": "Sich nach einer Anstrengung erholen; sich ausruhen.",
+    "definition": "Nach einer Anstrengung erholen.",
     "type": "verb"
   },
   "AUSSAGE": {
@@ -1313,7 +1313,7 @@
     "levels": [
       "a1"
     ],
-    "definition": "Einen bestimmten Eindruck machen; zum Beispiel gut aussehen.",
+    "definition": "Einen bestimmten Eindruck machen; zum Beispiel gut wirken.",
     "type": "verb"
   },
   "AUSSEN": {
@@ -1391,7 +1391,7 @@
     "levels": [
       "a1"
     ],
-    "definition": "Kleidung vom Körper nehmen; sich ausziehen.",
+    "definition": "Kleidung vom Körper nehmen; auch: sich etwas herunternehmen.",
     "type": "verb"
   },
   "AUTO": {
@@ -1754,7 +1754,7 @@
     "levels": [
       "a2"
     ],
-    "definition": "Sich bei jemandem bedanken: einer Person Danke sagen.",
+    "definition": "Dank ausdrücken, zum Beispiel mit einem freundlichen Wort.",
     "type": "verb"
   },
   "BEDARF": {
@@ -1811,7 +1811,7 @@
     "levels": [
       "a2"
     ],
-    "definition": "Sich beeilen: etwas schnell machen, um nicht zu spät zu sein.",
+    "definition": "Etwas schnell machen, um nicht zu spät zu sein.",
     "type": "verb"
   },
   "BEEINFLUSSEN": {
@@ -1832,14 +1832,14 @@
     "levels": [
       "b2"
     ],
-    "definition": "Sich mit etwas befassen: sich mit einem Thema genau beschäftigen.",
+    "definition": "Mit einem Thema genau beschäftigen.",
     "type": "verb"
   },
   "BEFINDEN": {
     "levels": [
       "b2"
     ],
-    "definition": "Sich an einem Ort befinden: an einem Ort sein.",
+    "definition": "An einem Ort sein.",
     "type": "verb"
   },
   "BEFRAGT": {
@@ -2207,7 +2207,7 @@
     "levels": [
       "b1"
     ],
-    "definition": "Jemanden ruhiger machen; sich beruhigen: wieder ruhig werden.",
+    "definition": "Jemanden ruhiger machen; wieder ruhig werden.",
     "type": "verb"
   },
   "BERÜHMT": {
@@ -2228,7 +2228,7 @@
     "levels": [
       "b1"
     ],
-    "definition": "Jemandem Arbeit geben; sich beschäftigen: sich mit etwas befassen.",
+    "definition": "Jemandem Arbeit geben; mit einem Thema zu tun haben.",
     "type": "verb"
   },
   "BESCHÄFTIGUNG": {
@@ -2364,7 +2364,7 @@
     "levels": [
       "a1"
     ],
-    "definition": "Etwas ordern; zum Beispiel Essen im Restaurant bestellen.",
+    "definition": "Etwas ordern, zum Beispiel Essen im Restaurant.",
     "type": "verb"
   },
   "BESTEN": {
@@ -2408,7 +2408,7 @@
     "levels": [
       "b2"
     ],
-    "definition": "Nur in festen Wendungen gebräuchlich, etwa \"in Betracht ziehen\" (erwägen) oder \"in Betracht kommen\" (infrage kommen).",
+    "definition": "Nur in festen Wendungen gebräuchlich, etwa erwägen oder infrage kommen.",
     "type": "noun",
     "genus": "masculine",
     "article": "der"
@@ -2508,7 +2508,7 @@
     "levels": [
       "b1"
     ],
-    "definition": "Die Lage oder Stelle von etwas ändern; sich bewegen: nicht still sein.",
+    "definition": "Die Lage oder Stelle von etwas ändern; nicht still sein.",
     "type": "verb"
   },
   "BEWEGUNG": {
@@ -2990,7 +2990,7 @@
     "levels": [
       "a1"
     ],
-    "definition": "Etwas zu einem Ort oder zu einer Person bringen.",
+    "definition": "Etwas zu einem Ort oder zu einer Person schaffen.",
     "type": "verb"
   },
   "BROSCHÜRE": {
@@ -3450,14 +3450,14 @@
     "levels": [
       "a1"
     ],
-    "definition": "Besitzanzeigendes Wort für Dinge, die zu „du“ gehören; zum Beispiel „deine Tasche“.",
+    "definition": "Besitzanzeigendes Wort für Dinge, die zu „du“ gehören.",
     "type": "pronoun"
   },
   "DEINEN": {
     "levels": [
       "a1"
     ],
-    "definition": "Form von „dein“ für männliche Wörter im Akkusativ; zum Beispiel „deinen Vater“.",
+    "definition": "Form von „dein“ für männliche Wörter im Akkusativ.",
     "type": "pronoun"
   },
   "DEKORIEREN": {
@@ -3487,7 +3487,7 @@
     "levels": [
       "a1"
     ],
-    "definition": "Leitet einen Grund ein; zum Beispiel „Ich bleibe, denn es regnet“.",
+    "definition": "Leitet einen Grund ein; zum Beispiel „Ich bleibe, weil es regnet“.",
     "type": "conjunction"
   },
   "DER": {
@@ -3571,7 +3571,7 @@
     "levels": [
       "a1"
     ],
-    "definition": "Form von „du“ im Akkusativ; zum Beispiel „Ich sehe dich“.",
+    "definition": "Form von „du“ im Akkusativ.",
     "type": "pronoun"
   },
   "DICK": {
@@ -3610,7 +3610,7 @@
     "levels": [
       "a1"
     ],
-    "definition": "Form von „dieser“ für männliche Wörter im Akkusativ; zum Beispiel „diesen Tag“.",
+    "definition": "Form von „dieser“ für männliche Wörter im Akkusativ.",
     "type": "pronoun"
   },
   "DILEMMA": {
@@ -3803,7 +3803,7 @@
     "levels": [
       "b1"
     ],
-    "definition": "Etwas im Kreis bewegen; sich drehen: sich um sich selbst bewegen.",
+    "definition": "Etwas im Kreis bewegen; um die eigene Achse kreisen.",
     "type": "verb"
   },
   "DREI": {
@@ -4023,7 +4023,7 @@
     "levels": [
       "b1"
     ],
-    "definition": "Gerade eben, vor kurzer Zeit; auch: flach und ohne Hügel.",
+    "definition": "Vor kurzer Zeit; auch: flach und ohne Hügel.",
     "type": "adverb"
   },
   "EBENE": {
@@ -4187,7 +4187,7 @@
     "levels": [
       "a1"
     ],
-    "definition": "Form von „ein“ für männliche Wörter im Akkusativ; zum Beispiel „einen Apfel“.",
+    "definition": "Form von „ein“ für männliche Wörter im Akkusativ.",
     "type": "article"
   },
   "EINFACH": {
@@ -4269,7 +4269,7 @@
     "levels": [
       "b2"
     ],
-    "definition": "Sich einigen: nach einem Gespräch zu derselben Meinung kommen.",
+    "definition": "Nach einem Gespräch zu derselben Meinung kommen.",
     "type": "verb"
   },
   "EINKAUFEN": {
@@ -4740,7 +4740,7 @@
     "levels": [
       "b1"
     ],
-    "definition": "Etwas Neues schaffen oder verbessern; sich entwickeln: wachsen, sich ändern.",
+    "definition": "Etwas Neues schaffen oder verbessern; wachsen und anders werden.",
     "type": "verb"
   },
   "ENTWICKLUNG": {
@@ -4843,7 +4843,7 @@
     "levels": [
       "b1"
     ],
-    "definition": "Als Ergebnis haben; sich ergeben: als Folge entstehen.",
+    "definition": "Als Ergebnis haben; als Folge entstehen.",
     "type": "verb"
   },
   "ERGEBNIS": {
@@ -4898,7 +4898,7 @@
     "levels": [
       "a2"
     ],
-    "definition": "Etwas Vergangenes wieder im Kopf haben; sich erinnern.",
+    "definition": "Etwas Vergangenes wieder im Kopf haben.",
     "type": "verb"
   },
   "ERINNERUNG": {
@@ -4928,7 +4928,7 @@
     "levels": [
       "b1"
     ],
-    "definition": "Sich erkundigen: nach Informationen fragen.",
+    "definition": "Nach Informationen fragen.",
     "type": "verb"
   },
   "ERLAUBEN": {
@@ -5004,7 +5004,7 @@
     "levels": [
       "b1"
     ],
-    "definition": "Jemandem Essen geben; sich ernähren: etwas Bestimmtes essen.",
+    "definition": "Jemandem Essen geben; etwas Bestimmtes essen.",
     "type": "verb"
   },
   "ERNÄHRUNG": {
@@ -5149,7 +5149,7 @@
     "levels": [
       "c1"
     ],
-    "definition": "Sich als etwas erweisen: sich als etwas zeigen; auch: jemandem einen Dienst leisten.",
+    "definition": "Als etwas zeigen; auch: jemandem einen Dienst leisten.",
     "type": "verb"
   },
   "ERWERB": {
@@ -5172,7 +5172,7 @@
     "levels": [
       "a1"
     ],
-    "definition": "Etwas mit Worten berichten; eine Geschichte erzählen.",
+    "definition": "Etwas mit Worten berichten oder schildern.",
     "type": "verb"
   },
   "ERZÄHLUNG": {
@@ -5250,7 +5250,7 @@
     "levels": [
       "a1"
     ],
-    "definition": "Besitzanzeigendes Wort für Dinge, die zu „ihr“ gehören; zum Beispiel „euer Haus“.",
+    "definition": "Besitzanzeigendes Wort für Dinge, die zu „ihr“ gehören.",
     "type": "pronoun"
   },
   "EURO": {
@@ -5613,7 +5613,7 @@
     "levels": [
       "a1"
     ],
-    "definition": "Ein Fest begehen; gemeinsam etwas feiern.",
+    "definition": "Ein Fest begehen; gemeinsam einen Anlass würdigen.",
     "type": "verb"
   },
   "FEIERTAG": {
@@ -5672,7 +5672,7 @@
     "levels": [
       "a1"
     ],
-    "definition": "Das Fernsehprogramm; das Ansehen von Sendungen im Fernsehen.",
+    "definition": "Das Fernsehprogramm; das Ansehen von Sendungen auf dem Bildschirm.",
     "type": "noun",
     "genus": "neuter",
     "article": "das"
@@ -6309,14 +6309,14 @@
     "levels": [
       "b2"
     ],
-    "definition": "Teile zusammensetzen; sich fügen: tun, was andere wollen.",
+    "definition": "Teile zusammensetzen; tun, was andere wollen.",
     "type": "verb"
   },
   "FÜHLEN": {
     "levels": [
       "a2"
     ],
-    "definition": "Etwas mit dem Körper oder im Herzen merken; sich gut oder schlecht fühlen.",
+    "definition": "Wahrnehmen, was im Körper oder im Herzen passiert.",
     "type": "verb"
   },
   "FÜHREN": {
@@ -6648,7 +6648,7 @@
     "levels": [
       "a1"
     ],
-    "definition": "Auf die Welt gekommen; zum Beispiel „Ich bin 1990 geboren“.",
+    "definition": "Auf die Welt gekommen; zum Beispiel mit dem Jahrgang 1990.",
     "type": "adjective"
   },
   "GEBRAUCH": {
@@ -6745,7 +6745,7 @@
     "levels": [
       "a1"
     ],
-    "definition": "Form von „geehrt“ in der Anrede; zum Beispiel „Sehr geehrte Frau …“.",
+    "definition": "Höfliche Form der Anrede in Briefen; zum Beispiel vor einem Namen.",
     "type": "adjective"
   },
   "GEEIGNET": {
@@ -7054,7 +7054,7 @@
     "levels": [
       "a1"
     ],
-    "definition": "Mit Freude; etwas gern tun.",
+    "definition": "Mit Freude; etwas gerne tun.",
     "type": "adverb"
   },
   "GESAMT": {
@@ -8608,7 +8608,7 @@
     "levels": [
       "b1"
     ],
-    "definition": "Jemandem Nachrichten oder Wissen geben; sich informieren: etwas herausfinden.",
+    "definition": "Jemandem Nachrichten oder Wissen geben; etwas herausfinden.",
     "type": "verb"
   },
   "INGENIEUR": {
@@ -8820,7 +8820,7 @@
     "levels": [
       "a1"
     ],
-    "definition": "Form von „jeder“ für männliche Wörter im Akkusativ; zum Beispiel „jeden Tag“.",
+    "definition": "Form von „jeder“ für männliche Wörter im Akkusativ.",
     "type": "pronoun"
   },
   "JETZT": {
@@ -10312,7 +10312,7 @@
     "levels": [
       "b1"
     ],
-    "definition": "Jemanden uninteressiert machen; sich langweilen: nichts Spannendes erleben.",
+    "definition": "Jemanden uninteressiert machen; nichts Spannendes erleben.",
     "type": "verb"
   },
   "LÄRM": {
@@ -10328,7 +10328,7 @@
     "levels": [
       "a1"
     ],
-    "definition": "Etwas nicht verändern; so lassen, wie es ist.",
+    "definition": "Etwas nicht verändern; so beibehalten, wie es ist.",
     "type": "verb"
   },
   "LAST": {
@@ -10493,7 +10493,7 @@
     "levels": [
       "b2"
     ],
-    "definition": "Etwas schräg an etwas stellen; sich an etwas lehnen: sich dagegen stützen.",
+    "definition": "Etwas schräg an etwas stellen; stützen an etwas.",
     "type": "verb"
   },
   "LEHRE": {
@@ -10543,7 +10543,7 @@
     "levels": [
       "a1"
     ],
-    "definition": "Drückt Bedauern aus; zum Beispiel „Es tut mir leid“.",
+    "definition": "Drückt Bedauern aus; zum Beispiel nach einem Fehler.",
     "type": "adjective"
   },
   "LEIDEN": {
@@ -10876,7 +10876,7 @@
     "levels": [
       "b2"
     ],
-    "definition": "Sich lohnen: einen Nutzen bringen; die Mühe ist es wert.",
+    "definition": "Einen Nutzen bringen; die Mühe ist es wert.",
     "type": "verb"
   },
   "LÖHNEN": {
@@ -11334,7 +11334,7 @@
     "levels": [
       "a1"
     ],
-    "definition": "Form von „mein“ für männliche oder sächliche Wörter im Dativ; zum Beispiel „mit meinem Bruder“.",
+    "definition": "Form von „mein“ für männliche oder sächliche Wörter im Dativ.",
     "type": "pronoun"
   },
   "MEINEN": {
@@ -11988,7 +11988,7 @@
     "levels": [
       "a1"
     ],
-    "definition": "Etwas tun müssen; keine andere Wahl haben.",
+    "definition": "Etwas tun sollen; keine andere Wahl haben.",
     "type": "verb"
   },
   "MUSTER": {
@@ -12065,7 +12065,7 @@
     "levels": [
       "a1"
     ],
-    "definition": "Form von „nah“ im Superlativ; der folgende; zum Beispiel „nächsten Montag“.",
+    "definition": "Form von „nah“ im Superlativ; der folgende.",
     "type": "adjective"
   },
   "NACHT": {
@@ -12210,14 +12210,14 @@
     "levels": [
       "a1"
     ],
-    "definition": "Etwas in die Hand nehmen; zu sich nehmen.",
+    "definition": "Etwas in die Hand bekommen; zu sich holen.",
     "type": "verb"
   },
   "NEIGEN": {
     "levels": [
       "c1"
     ],
-    "definition": "Etwas schräg halten; zu etwas neigen: etwas oft tun oder haben.",
+    "definition": "Etwas schräg halten; etwas oft tun oder haben.",
     "type": "verb"
   },
   "NEIGUNG": {
@@ -12295,14 +12295,14 @@
     "levels": [
       "a1"
     ],
-    "definition": "Gebeugte Form von „neu“; zum Beispiel „die neuen Schuhe“.",
+    "definition": "Gebeugte Form von „neu“.",
     "type": "adjective"
   },
   "NEUES": {
     "levels": [
       "a1"
     ],
-    "definition": "Gebeugte Form von „neu“ bei sächlichen Wörtern; zum Beispiel „ein neues Haus“.",
+    "definition": "Gebeugte Form von „neu“ bei sächlichen Wörtern.",
     "type": "adjective"
   },
   "NEUIGKEIT": {
@@ -12327,7 +12327,7 @@
     "levels": [
       "a1"
     ],
-    "definition": "Drückt Verneinung aus; kein, nicht so.",
+    "definition": "Drückt Verneinung aus; kein, nein.",
     "type": "adverb"
   },
   "NICHTE": {
@@ -12535,7 +12535,7 @@
     "levels": [
       "a1"
     ],
-    "definition": "Verbindet zwei Möglichkeiten; zum Beispiel „Tee oder Kaffee“.",
+    "definition": "Verbindet zwei Möglichkeiten zur Auswahl.",
     "type": "conjunction"
   },
   "OFFEN": {
@@ -14298,7 +14298,7 @@
     "levels": [
       "c1"
     ],
-    "definition": "Etwas in eine Richtung bringen; sich richten nach: sich an etwas orientieren.",
+    "definition": "Etwas in eine Richtung bringen; nach etwas orientieren.",
     "type": "verb"
   },
   "RICHTER": {
@@ -14978,7 +14978,7 @@
     "levels": [
       "b1"
     ],
-    "definition": "Farbe ins Gesicht tun, um schöner auszusehen; sich schminken.",
+    "definition": "Farbe ins Gesicht tun, um schöner auszusehen.",
     "type": "verb"
   },
   "SCHMUCK": {
@@ -15299,7 +15299,7 @@
     "levels": [
       "a1"
     ],
-    "definition": "Gebeugte Form von „schwer“; zum Beispiel „eine schwere Tasche“.",
+    "definition": "Gebeugte Form von „schwer“; zum Beispiel bei „eine Tasche“.",
     "type": "adjective"
   },
   "SCHWESTER": {
@@ -15402,7 +15402,7 @@
     "levels": [
       "a1"
     ],
-    "definition": "Form von „sein“ für männliche oder sächliche Wörter im Dativ; zum Beispiel „mit seinem Vater“.",
+    "definition": "Form von „sein“ für männliche oder sächliche Wörter im Dativ.",
     "type": "pronoun"
   },
   "SEIT": {
@@ -15537,7 +15537,7 @@
     "levels": [
       "a1"
     ],
-    "definition": "Reflexivpronomen; bezieht sich auf das Subjekt zurück.",
+    "definition": "Reflexivpronomen; verweist auf das Subjekt zurück.",
     "type": "pronoun"
   },
   "SICHERN": {
@@ -15786,7 +15786,7 @@
     "levels": [
       "b1"
     ],
-    "definition": "Sich um jemanden kümmern; sich sorgen: Angst um jemanden haben.",
+    "definition": "Für jemanden da sein; Angst um jemanden haben.",
     "type": "verb"
   },
   "SOUVENIR": {
@@ -17496,7 +17496,7 @@
     "levels": [
       "c1"
     ],
-    "definition": "Jemandem vertrauen; sich trauen: den Mut haben, etwas zu tun.",
+    "definition": "Jemandem vertrauen; den Mut haben, etwas zu tun.",
     "type": "verb"
   },
   "TRAUM": {
@@ -17551,7 +17551,7 @@
     "levels": [
       "b2"
     ],
-    "definition": "Dinge oder Menschen auseinander bringen; sich trennen: nicht mehr zusammen sein.",
+    "definition": "Dinge oder Menschen auseinander bringen; nicht mehr zusammen sein.",
     "type": "verb"
   },
   "TRENNUNG": {
@@ -17895,7 +17895,7 @@
     "levels": [
       "b2"
     ],
-    "definition": "Mit etwas umgehen: etwas auf eine bestimmte Art behandeln.",
+    "definition": "Mit etwas auf eine bestimmte Art behandeln.",
     "type": "verb"
   },
   "UMGEZOGEN": {
@@ -18066,14 +18066,14 @@
     "levels": [
       "a1"
     ],
-    "definition": "Besitzanzeigendes Wort für Dinge, die zu „wir“ gehören; zum Beispiel „unser Haus“.",
+    "definition": "Besitzanzeigendes Wort für Dinge, die zu „wir“ gehören.",
     "type": "pronoun"
   },
   "UNSERE": {
     "levels": [
       "a1"
     ],
-    "definition": "Besitzanzeigendes Wort für Dinge, die zu „wir“ gehören; zum Beispiel „unsere Schule“.",
+    "definition": "Besitzanzeigendes Wort für Dinge, die zu „wir“ gehören.",
     "type": "pronoun"
   },
   "UNTEN": {
@@ -18445,7 +18445,7 @@
     "levels": [
       "b2"
     ],
-    "definition": "Über etwas verfügen: etwas haben und benutzen können.",
+    "definition": "Etwas haben und benutzen können.",
     "type": "verb"
   },
   "VERGANGENHEIT": {
@@ -18633,7 +18633,7 @@
     "levels": [
       "a2"
     ],
-    "definition": "Sich verlieben: anfangen, eine Person sehr zu lieben.",
+    "definition": "Anfangen, eine Person sehr zu lieben.",
     "type": "verb"
   },
   "VERLIEBT": {
@@ -19006,7 +19006,7 @@
     "levels": [
       "b1"
     ],
-    "definition": "Das Gesicht schief machen; sich verziehen: leise weggehen.",
+    "definition": "Das Gesicht schief machen; leise weggehen.",
     "type": "verb"
   },
   "VIDEO": {
@@ -19394,7 +19394,7 @@
     "levels": [
       "b2"
     ],
-    "definition": "Etwas verändern; sich wandeln: anders werden.",
+    "definition": "Etwas verändern; anders werden.",
     "type": "verb"
   },
   "WANDERN": {
@@ -20200,7 +20200,7 @@
     "levels": [
       "b1"
     ],
-    "definition": "Zahlen der Reihe nach nennen; feststellen, wie viele es sind.",
+    "definition": "Der Reihe nach nummerieren, feststellen, wie viele es sind.",
     "type": "verb"
   },
   "ZAHLUNG": {
@@ -20604,7 +20604,7 @@
     "levels": [
       "a1"
     ],
-    "definition": "Gemeinsam; mit anderen zusammen.",
+    "definition": "Gemeinsam; mit anderen.",
     "type": "adverb"
   },
   "ZUSAMMENARBEIT": {

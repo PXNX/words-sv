@@ -83,11 +83,27 @@
     "article": "το",
     "type": "Substantiv"
   },
+  "ΒΡΟΧΉ": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Νερό από τα σύννεφα.",
+    "article": "η",
+    "type": "Substantiv"
+  },
   "ΓΆΤΑ": {
     "levels": [
       "a1"
     ],
     "definition": "Ζώο που νιαουρίζει.",
+    "article": "η",
+    "type": "Substantiv"
+  },
+  "ΓΝΏΣΗ": {
+    "levels": [
+      "b1"
+    ],
+    "definition": "Αυτό που ξέρουμε.",
     "article": "η",
     "type": "Substantiv"
   },
@@ -105,6 +121,14 @@
     "article": "η",
     "type": "Substantiv"
   },
+  "ΔΈΝΤΡΟ": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Φυτό με κορμό και κλαδιά.",
+    "article": "το",
+    "type": "Substantiv"
+  },
   "ΔΙΑΒΆΖΩ": {
     "levels": [
       "a2"
@@ -117,6 +141,22 @@
     ],
     "definition": "Διάδρομος για οχήματα.",
     "article": "ο",
+    "type": "Substantiv"
+  },
+  "ΔΎΝΑΜΗ": {
+    "levels": [
+      "b1"
+    ],
+    "definition": "Ικανότητα να κάνεις κάτι.",
+    "article": "η",
+    "type": "Substantiv"
+  },
+  "ΕΛΠΊΔΑ": {
+    "levels": [
+      "b1"
+    ],
+    "definition": "Περιμένω κάτι καλό.",
+    "article": "η",
     "type": "Substantiv"
   },
   "ΕΠΙΛΟΓΉ": {
@@ -148,6 +188,14 @@
       "a1"
     ],
     "definition": "Μεγάλο αλμυρό νερό.",
+    "article": "η",
+    "type": "Substantiv"
+  },
+  "ΚΑΡΈΚΛΑ": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Έπιπλο για να κάθεσαι.",
     "article": "η",
     "type": "Substantiv"
   },
@@ -299,6 +347,22 @@
     "article": "το",
     "type": "Substantiv"
   },
+  "ΠΟΥΛΊ": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Ζώο με φτερά.",
+    "article": "το",
+    "type": "Substantiv"
+  },
+  "ΠΡΌΟΔΟΣ": {
+    "levels": [
+      "b1"
+    ],
+    "definition": "Πηγαίνω μπροστά.",
+    "article": "η",
+    "type": "Substantiv"
+  },
   "ΣΉΜΕΡΑ": {
     "levels": [
       "a2"
@@ -327,6 +391,14 @@
     ],
     "definition": "Αυτό που θέλουμε να φτάσουμε.",
     "article": "ο",
+    "type": "Substantiv"
+  },
+  "ΣΧΈΔΙΟ": {
+    "levels": [
+      "b1"
+    ],
+    "definition": "Κάτι που θέλουμε να κάνουμε.",
+    "article": "το",
     "type": "Substantiv"
   },
   "ΣΧΟΛΕΊΟ": {
@@ -396,6 +468,14 @@
       "a2"
     ],
     "definition": "Γλυκό μέρος φυτού που τρώμε.",
+    "article": "το",
+    "type": "Substantiv"
+  },
+  "ΧΙΌΝΙ": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Άσπρο και κρύο νερό από τον ουρανό.",
     "article": "το",
     "type": "Substantiv"
   },

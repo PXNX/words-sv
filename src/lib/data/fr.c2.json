@@ -1,8 +1,20 @@
 {
-  "ambiguïté": {},
-  "concilier": {},
-  "controverse": {},
-  "exigence": {},
-  "subtilité": {},
-  "synthétiser": {}
+  "ambiguïté": {
+    "type": "noun"
+  },
+  "concilier": {
+    "type": "verb"
+  },
+  "controverse": {
+    "type": "noun"
+  },
+  "exigence": {
+    "type": "noun"
+  },
+  "subtilité": {
+    "type": "noun"
+  },
+  "synthétiser": {
+    "type": "verb"
+  }
 }

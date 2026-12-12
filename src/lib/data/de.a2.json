@@ -113,11 +113,11 @@
   },
   "bedanken": {
     "type": "verb",
-    "definition": "Sich bei jemandem bedanken: einer Person Danke sagen."
+    "definition": "Dank ausdrücken, zum Beispiel mit einem freundlichen Wort."
   },
   "beeilen": {
     "type": "verb",
-    "definition": "Sich beeilen: etwas schnell machen, um nicht zu spät zu sein."
+    "definition": "Etwas schnell machen, um nicht zu spät zu sein."
   },
   "beenden": {
     "type": "verb",
@@ -373,7 +373,7 @@
   },
   "erinnern": {
     "type": "verb",
-    "definition": "Etwas Vergangenes wieder im Kopf haben; sich erinnern."
+    "definition": "Etwas Vergangenes wieder im Kopf haben."
   },
   "ernst": {
     "type": "adjective",
@@ -489,7 +489,7 @@
   },
   "fühlen": {
     "type": "verb",
-    "definition": "Etwas mit dem Körper oder im Herzen merken; sich gut oder schlecht fühlen."
+    "definition": "Wahrnehmen, was im Körper oder im Herzen passiert."
   },
   "Führerschein": {
     "type": "noun",
@@ -1619,7 +1619,7 @@
   },
   "verlieben": {
     "type": "verb",
-    "definition": "Sich verlieben: anfangen, eine Person sehr zu lieben."
+    "definition": "Anfangen, eine Person sehr zu lieben."
   },
   "verliebt": {
     "type": "adjective",

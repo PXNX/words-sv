@@ -1,8 +1,20 @@
 {
-  "ambigüedad": {},
-  "conciliar": {},
-  "controversia": {},
-  "exigencia": {},
-  "sintetizar": {},
-  "sutileza": {}
+  "ambigüedad": {
+    "type": "noun"
+  },
+  "conciliar": {
+    "type": "verb"
+  },
+  "controversia": {
+    "type": "noun"
+  },
+  "exigencia": {
+    "type": "noun"
+  },
+  "sintetizar": {
+    "type": "verb"
+  },
+  "sutileza": {
+    "type": "noun"
+  }
 }

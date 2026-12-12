@@ -1,9 +1,74 @@
 {
-  "entender": {},
-  "escolher": {},
-  "futuro": {},
-  "motivo": {},
-  "projeto": {},
-  "também": {},
-  "trabalho": {}
+  "aceitar": {
+    "definition": "Dizer sim a algo.",
+    "type": "verb"
+  },
+  "apoiar": {
+    "definition": "Dar ajuda a alguém ou algo.",
+    "type": "verb"
+  },
+  "avaliar": {
+    "definition": "Julgar o valor de algo.",
+    "type": "verb"
+  },
+  "confiar": {
+    "definition": "Ter fé em alguém.",
+    "type": "verb"
+  },
+  "decidir": {
+    "definition": "Escolher depois de pensar.",
+    "type": "verb"
+  },
+  "empresa": {
+    "definition": "Organização que produz bens ou serviços.",
+    "type": "noun",
+    "article": "a"
+  },
+  "entender": {
+    "type": "verb"
+  },
+  "escolher": {
+    "type": "verb"
+  },
+  "evitar": {
+    "definition": "Fazer com que algo não aconteça.",
+    "type": "verb"
+  },
+  "futuro": {
+    "type": "noun"
+  },
+  "motivo": {
+    "type": "noun"
+  },
+  "mudar": {
+    "definition": "Fazer algo diferente.",
+    "type": "verb"
+  },
+  "pensar": {
+    "definition": "Usar a mente.",
+    "type": "verb"
+  },
+  "prever": {
+    "definition": "Pensar em algo antes que aconteça.",
+    "type": "verb"
+  },
+  "projeto": {
+    "type": "noun"
+  },
+  "reunião": {
+    "definition": "Encontro para falar de um tema.",
+    "type": "noun",
+    "article": "a"
+  },
+  "salário": {
+    "definition": "Dinheiro recebido pelo trabalho.",
+    "type": "noun",
+    "article": "o"
+  },
+  "também": {
+    "type": "adverb"
+  },
+  "trabalho": {
+    "type": "noun"
+  }
 }

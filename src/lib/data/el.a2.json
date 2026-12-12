@@ -13,6 +13,12 @@
     "definition": "Η μέρα μετά.",
     "type": "adverb"
   },
+  "βροχή": {
+    "definition": "Νερό από τα σύννεφα.",
+    "type": "noun",
+    "genus": "feminine",
+    "article": "η"
+  },
   "γράφω": {
     "definition": "Φτιάχνω λέξεις με γράμματα.",
     "type": "verb"
@@ -23,9 +29,21 @@
     "genus": "feminine",
     "article": "η"
   },
+  "δέντρο": {
+    "definition": "Φυτό με κορμό και κλαδιά.",
+    "type": "noun",
+    "genus": "neuter",
+    "article": "το"
+  },
   "διαβάζω": {
     "definition": "Κοιτάζω κείμενο και καταλαβαίνω.",
     "type": "verb"
+  },
+  "καρέκλα": {
+    "definition": "Έπιπλο για να κάθεσαι.",
+    "type": "noun",
+    "genus": "feminine",
+    "article": "η"
   },
   "κρέας": {
     "definition": "Τροφή από ζώο.",
@@ -65,6 +83,12 @@
     "genus": "feminine",
     "article": "η"
   },
+  "πουλί": {
+    "definition": "Ζώο με φτερά.",
+    "type": "noun",
+    "genus": "neuter",
+    "article": "το"
+  },
   "σήμερα": {
     "definition": "Αυτή η μέρα.",
     "type": "adverb"
@@ -87,6 +111,12 @@
   },
   "φρούτο": {
     "definition": "Γλυκό μέρος φυτού που τρώμε.",
+    "type": "noun",
+    "genus": "neuter",
+    "article": "το"
+  },
+  "χιόνι": {
+    "definition": "Άσπρο και κρύο νερό από τον ουρανό.",
     "type": "noun",
     "genus": "neuter",
     "article": "το"

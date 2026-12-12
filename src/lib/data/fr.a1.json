@@ -5,7 +5,8 @@
     "article": "le"
   },
   "coule": {
-    "definition": "Se déplace comme un liquide."
+    "definition": "Se déplace comme un liquide.",
+    "type": "verb"
   },
   "couleur": {
     "definition": "La teinte visible d’un objet.",
@@ -33,7 +34,8 @@
     "article": "le"
   },
   "louer": {
-    "definition": "Prendre ou donner quelque chose pour une durée contre paiement."
+    "definition": "Prendre ou donner quelque chose pour une durée contre paiement.",
+    "type": "verb"
   },
   "lueur": {
     "definition": "Faible lumière dans l’obscurité.",
@@ -56,7 +58,8 @@
     "article": "la"
   },
   "roule": {
-    "definition": "Se déplace en tournant sur une surface."
+    "definition": "Se déplace en tournant sur une surface.",
+    "type": "verb"
   },
   "rue": {
     "definition": "Voie dans une ville.",

@@ -4,6 +4,22 @@
     "type": "noun",
     "genus": "masculine"
   },
+  "أمل": {
+    "definition": "انتظار شيء جيد.",
+    "type": "noun"
+  },
+  "تعاون": {
+    "definition": "العمل مع الآخرين.",
+    "type": "noun"
+  },
+  "تغيير": {
+    "definition": "جعله مختلفا.",
+    "type": "noun"
+  },
+  "ثقة": {
+    "definition": "الإيمان بشخص.",
+    "type": "noun"
+  },
   "جواب": {
     "definition": "كلام نرد به على سؤال.",
     "type": "noun",
@@ -53,6 +69,10 @@
     "definition": "ما يقصده شيء.",
     "type": "noun",
     "genus": "masculine"
+  },
+  "نجاح": {
+    "definition": "الوصول إلى الهدف.",
+    "type": "noun"
   },
   "هدف": {
     "definition": "ما نريد الوصول إليه.",

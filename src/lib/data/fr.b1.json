@@ -1,10 +1,79 @@
 {
-  "avenir": {},
-  "choisir": {},
-  "comprendre": {},
-  "pourquoi": {},
-  "projet": {},
-  "souvent": {},
-  "travail": {},
-  "vraiment": {}
+  "avenir": {
+    "type": "noun"
+  },
+  "choisir": {
+    "type": "verb"
+  },
+  "chômage": {
+    "definition": "Situation d’une personne sans emploi.",
+    "type": "noun",
+    "article": "le"
+  },
+  "comprendre": {
+    "type": "verb"
+  },
+  "confier": {
+    "definition": "Donner quelque chose à une personne de confiance.",
+    "type": "verb"
+  },
+  "décider": {
+    "definition": "Choisir après réflexion.",
+    "type": "verb"
+  },
+  "dossier": {
+    "definition": "Ensemble de documents sur un sujet.",
+    "type": "noun",
+    "article": "le"
+  },
+  "engager": {
+    "definition": "Commencer une action ou prendre un devoir.",
+    "type": "verb"
+  },
+  "évaluer": {
+    "definition": "Estimer la valeur de quelque chose.",
+    "type": "verb"
+  },
+  "éviter": {
+    "definition": "Faire en sorte de ne pas avoir quelque chose.",
+    "type": "verb"
+  },
+  "métier": {
+    "definition": "Activité professionnelle.",
+    "type": "noun",
+    "article": "le"
+  },
+  "pourquoi": {
+    "type": "adverb"
+  },
+  "prévoir": {
+    "definition": "Penser à l’avance à quelque chose.",
+    "type": "verb"
+  },
+  "projet": {
+    "type": "noun"
+  },
+  "refuser": {
+    "definition": "Dire non à une demande.",
+    "type": "verb"
+  },
+  "réunion": {
+    "definition": "Rencontre pour parler d’un sujet.",
+    "type": "noun",
+    "article": "la"
+  },
+  "salaire": {
+    "definition": "Argent reçu pour un travail.",
+    "type": "noun",
+    "article": "le"
+  },
+  "souvent": {
+    "type": "adverb"
+  },
+  "travail": {
+    "type": "noun"
+  },
+  "vraiment": {
+    "type": "adverb"
+  }
 }

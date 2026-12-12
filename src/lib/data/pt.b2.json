@@ -1,8 +1,20 @@
 {
-  "alcançar": {},
-  "consequência": {},
-  "costume": {},
-  "cultura": {},
-  "desenvolver": {},
-  "sociedade": {}
+  "alcançar": {
+    "type": "verb"
+  },
+  "consequência": {
+    "type": "noun"
+  },
+  "costume": {
+    "type": "noun"
+  },
+  "cultura": {
+    "type": "noun"
+  },
+  "desenvolver": {
+    "type": "verb"
+  },
+  "sociedade": {
+    "type": "noun"
+  }
 }

@@ -1,12 +1,125 @@
 {
-  "ciudad": {},
-  "comer": {},
-  "familia": {},
-  "grande": {},
-  "hablar": {},
-  "mañana": {},
-  "noche": {},
-  "país": {},
-  "pequeño": {},
-  "viaje": {}
+  "abrir": {
+    "definition": "Hacer que una puerta deje de estar cerrada.",
+    "type": "verb"
+  },
+  "agua": {
+    "definition": "Líquido que se bebe.",
+    "type": "noun",
+    "article": "el"
+  },
+  "amigo": {
+    "definition": "Persona que se quiere.",
+    "type": "noun",
+    "article": "el"
+  },
+  "árbol": {
+    "definition": "Planta con tronco y ramas.",
+    "type": "noun",
+    "article": "el"
+  },
+  "beber": {
+    "definition": "Tragar un líquido.",
+    "type": "verb"
+  },
+  "cerrar": {
+    "definition": "Dejar una puerta sin abertura.",
+    "type": "verb"
+  },
+  "ciudad": {
+    "type": "noun"
+  },
+  "cocina": {
+    "definition": "Habitación donde se prepara la comida.",
+    "type": "noun",
+    "article": "la"
+  },
+  "comer": {
+    "type": "verb"
+  },
+  "comprar": {
+    "definition": "Tomar algo pagando.",
+    "type": "verb"
+  },
+  "día": {
+    "definition": "Tiempo de luz entre dos noches.",
+    "type": "noun",
+    "article": "el"
+  },
+  "dinero": {
+    "definition": "Moneda para comprar cosas.",
+    "type": "noun",
+    "article": "el"
+  },
+  "dormir": {
+    "definition": "Descansar con los ojos cerrados.",
+    "type": "verb"
+  },
+  "familia": {
+    "type": "noun"
+  },
+  "grande": {
+    "type": "adjective"
+  },
+  "hablar": {
+    "type": "verb"
+  },
+  "hermana": {
+    "definition": "Hija de los mismos padres.",
+    "type": "noun",
+    "article": "la"
+  },
+  "hermano": {
+    "definition": "Hijo de los mismos padres.",
+    "type": "noun",
+    "article": "el"
+  },
+  "hora": {
+    "definition": "Sesenta minutos.",
+    "type": "noun",
+    "article": "la"
+  },
+  "leer": {
+    "definition": "Entender un texto escrito.",
+    "type": "verb"
+  },
+  "madre": {
+    "definition": "Mujer que tiene hijos.",
+    "type": "noun",
+    "article": "la"
+  },
+  "mañana": {
+    "type": "noun"
+  },
+  "noche": {
+    "type": "noun"
+  },
+  "padre": {
+    "definition": "Hombre que tiene hijos.",
+    "type": "noun",
+    "article": "el"
+  },
+  "pagar": {
+    "definition": "Dar dinero por algo.",
+    "type": "verb"
+  },
+  "país": {
+    "type": "noun"
+  },
+  "pequeño": {
+    "type": "adjective"
+  },
+  "semana": {
+    "definition": "Siete días seguidos.",
+    "type": "noun",
+    "article": "la"
+  },
+  "ventana": {
+    "definition": "Abertura en la pared para la luz.",
+    "type": "noun",
+    "article": "la"
+  },
+  "viaje": {
+    "type": "noun"
+  }
 }

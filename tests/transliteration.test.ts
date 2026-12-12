@@ -51,6 +51,15 @@ describe('script tables', () => {
     expect(transliterate('ja', 'こんにちは')).toBe('konnichiha');
   });
 
+  it('doubles the consonant after a small っ', () => {
+    expect(transliterate('ja', 'がっこう')).toBe('gakkou');
+    expect(transliterate('ja', 'ちょっと')).toBe('chotto');
+    expect(transliterate('ja', 'けっしん')).toBe('kesshin');
+    expect(transliterate('ja', 'まっちゃ')).toBe('matcha'); // Hepburn writes っち as tchi
+    expect(transliterate('ja', 'ガッコウ')).toBe('gakkou');
+    expect(transliterate('ja', 'きって')).toBe('kitte');
+  });
+
   it('has no letter-by-letter reading for Chinese characters', () => {
     expect(scriptFor('zh')?.letters).toHaveLength(0);
     expect(transliterate('zh', '中文')).toBe('');
@@ -62,6 +71,23 @@ describe('script tables', () => {
     expect(scriptDirection('ja')).toBe('ltr');
     expect(scriptDirection('de')).toBe('ltr');
     expect(scriptFor('ar')?.direction).toBe('rtl');
+  });
+
+  it('keeps right-to-left words in their logical order when transliterating', () => {
+    // The reading follows the letters as written (first letter first), never the visual
+    // right-to-left direction, so it must not come out reversed.
+    expect(transliterate('ar', 'سلام')).toBe('slam');
+    expect(transliterate('ar', 'مرحبا')).toBe('mrḥba');
+    expect(transliterate('fa', 'چای')).toBe('chay');
+    expect(scriptDirection('ar')).toBe('rtl');
+  });
+
+  it('reads a decomposed word like its composed (NFC) spelling', () => {
+    // A base letter plus a combining accent must not leave the accent in the reading.
+    expect(transliterate('el', 'α\u0301')).toBe(transliterate('el', 'ά'));
+    expect(transliterate('ru', 'е\u0308ж')).toBe(transliterate('ru', 'ёж'));
+    expect(transliterate('el', 'α\u0301')).toBe('a');
+    expect(transliterate('ru', 'е\u0308ж')).toBe('yozh');
   });
 
   it('keeps the shape of the word and letters it does not know', () => {

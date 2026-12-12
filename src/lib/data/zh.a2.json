@@ -15,6 +15,14 @@
     "definition": "墙上透光的地方。",
     "type": "noun"
   },
+  "大树": {
+    "definition": "很高的植物。",
+    "type": "noun"
+  },
+  "冬天": {
+    "definition": "最冷的季节。",
+    "type": "noun"
+  },
   "读书": {
     "definition": "看文字学习。",
     "type": "verb"
@@ -63,6 +71,14 @@
     "definition": "中午之后的时候。",
     "type": "noun"
   },
+  "夏天": {
+    "definition": "最热的季节。",
+    "type": "noun"
+  },
+  "小鸟": {
+    "definition": "会飞的动物。",
+    "type": "noun"
+  },
   "写字": {
     "definition": "用笔写出文字。",
     "type": "verb"
@@ -73,6 +89,10 @@
   },
   "中午": {
     "definition": "一天中间的时候。",
+    "type": "noun"
+  },
+  "桌子": {
+    "definition": "放东西的家具。",
     "type": "noun"
   },
   "昨天": {

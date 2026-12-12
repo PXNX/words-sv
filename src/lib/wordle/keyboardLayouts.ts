@@ -27,7 +27,15 @@ export const keyboardLayouts: Record<string, KeyboardLayout> = {
       'まみむめもマミムメモ',
       'やゆよヤユヨ',
       'らりるれろラリルレロ',
-      'わをんワヲン'
+      'わをんワヲン',
+      // Voiced and semi-voiced kana are single characters, so each one needs a key of its own.
+      'がぎぐげごガギグゲゴ',
+      'ざじずぜぞザジズゼゾ',
+      'だぢづでどダヂヅデド',
+      'ばびぶべぼバビブベボ',
+      'ぱぴぷぺぽパピプペポ',
+      // The small vowels only combine with a preceding kana, but they are kana of their own.
+      'ぁぃぅぇぉァィゥェォ'
     ],
     extras: ['ー', 'っ', 'ッ', 'ゃ', 'ゅ', 'ょ', 'ャ', 'ュ', 'ョ']
   }

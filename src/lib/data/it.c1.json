@@ -1,8 +1,20 @@
 {
-  "coerenza": {},
-  "durevole": {},
-  "percorso": {},
-  "questione": {},
-  "rilevante": {},
-  "sfumatura": {}
+  "coerenza": {
+    "type": "noun"
+  },
+  "durevole": {
+    "type": "adjective"
+  },
+  "percorso": {
+    "type": "noun"
+  },
+  "questione": {
+    "type": "noun"
+  },
+  "rilevante": {
+    "type": "adjective"
+  },
+  "sfumatura": {
+    "type": "noun"
+  }
 }

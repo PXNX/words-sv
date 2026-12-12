@@ -1,18 +1,70 @@
 {
+  "ACHETER": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Prendre quelque chose en payant."
+  },
   "AMBIGUÏTÉ": {
     "levels": [
       "c2"
     ]
+  },
+  "ARBRE": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Plante avec un tronc et des branches.",
+    "article": "l’",
+    "type": "Substantiv"
+  },
+  "ARGENT": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Monnaie pour acheter des choses.",
+    "article": "l’",
+    "type": "Substantiv"
   },
   "AVENIR": {
     "levels": [
       "b1"
     ]
   },
+  "BOIRE": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Avaler un liquide."
+  },
+  "CHAT": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Petit animal domestique qui miaule.",
+    "article": "le",
+    "type": "Substantiv"
+  },
+  "CHIEN": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Animal domestique qui aboie.",
+    "article": "le",
+    "type": "Substantiv"
+  },
   "CHOISIR": {
     "levels": [
       "b1"
     ]
+  },
+  "CHÔMAGE": {
+    "levels": [
+      "b1"
+    ],
+    "definition": "Situation d’une personne sans emploi.",
+    "article": "le",
+    "type": "Substantiv"
   },
   "CŒUR": {
     "levels": [
@@ -36,6 +88,12 @@
     "levels": [
       "c2"
     ]
+  },
+  "CONFIER": {
+    "levels": [
+      "b1"
+    ],
+    "definition": "Donner quelque chose à une personne de confiance."
   },
   "CONSÉQUENCE": {
     "levels": [
@@ -61,10 +119,24 @@
     "article": "la",
     "type": "Substantiv"
   },
+  "CUISINE": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Pièce où l’on prépare les repas.",
+    "article": "la",
+    "type": "Substantiv"
+  },
   "CULTURE": {
     "levels": [
       "b2"
     ]
+  },
+  "DÉCIDER": {
+    "levels": [
+      "b1"
+    ],
+    "definition": "Choisir après réflexion."
   },
   "DÉMARCHE": {
     "levels": [
@@ -75,6 +147,20 @@
     "levels": [
       "b2"
     ]
+  },
+  "DORMIR": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Se reposer les yeux fermés."
+  },
+  "DOSSIER": {
+    "levels": [
+      "b1"
+    ],
+    "definition": "Ensemble de documents sur un sujet.",
+    "article": "le",
+    "type": "Substantiv"
   },
   "DURABLE": {
     "levels": [
@@ -89,10 +175,40 @@
     "article": "l’",
     "type": "Substantiv"
   },
+  "ÉCOUTER": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Faire attention aux sons."
+  },
+  "ÉCRIRE": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Faire des lettres avec un stylo."
+  },
+  "ENGAGER": {
+    "levels": [
+      "b1"
+    ],
+    "definition": "Commencer une action ou prendre un devoir."
+  },
   "ENJEU": {
     "levels": [
       "c1"
     ]
+  },
+  "ÉVALUER": {
+    "levels": [
+      "b1"
+    ],
+    "definition": "Estimer la valeur de quelque chose."
+  },
+  "ÉVITER": {
+    "levels": [
+      "b1"
+    ],
+    "definition": "Faire en sorte de ne pas avoir quelque chose."
   },
   "EXIGENCE": {
     "levels": [
@@ -103,6 +219,20 @@
     "levels": [
       "a2"
     ]
+  },
+  "FENÊTRE": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Ouverture vitrée dans un mur.",
+    "article": "la",
+    "type": "Substantiv"
+  },
+  "FERMER": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Rendre une porte close."
   },
   "FILLE": {
     "levels": [
@@ -130,6 +260,28 @@
       "b2"
     ]
   },
+  "HEURE": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Soixante minutes.",
+    "article": "l’",
+    "type": "Substantiv"
+  },
+  "JOUR": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Temps de lumière entre deux nuits.",
+    "article": "le",
+    "type": "Substantiv"
+  },
+  "LIRE": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Comprendre un texte écrit."
+  },
   "LIVRE": {
     "levels": [
       "a1"
@@ -152,15 +304,37 @@
     "article": "la",
     "type": "Substantiv"
   },
+  "MAISON": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Lieu où l’on habite.",
+    "article": "la",
+    "type": "Substantiv"
+  },
   "MANGER": {
     "levels": [
       "a2"
     ]
   },
+  "MARCHER": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Avancer à pied."
+  },
   "MATIN": {
     "levels": [
       "a2"
     ]
+  },
+  "MÉTIER": {
+    "levels": [
+      "b1"
+    ],
+    "definition": "Activité professionnelle.",
+    "article": "le",
+    "type": "Substantiv"
   },
   "MONDE": {
     "levels": [
@@ -177,10 +351,22 @@
       "a2"
     ]
   },
+  "OUVRIR": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Faire qu’une porte ne soit plus fermée."
+  },
   "PARLER": {
     "levels": [
       "a2"
     ]
+  },
+  "PAYER": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Donner de l’argent pour un achat."
   },
   "PAYS": {
     "levels": [
@@ -218,10 +404,30 @@
       "b1"
     ]
   },
+  "PRÉVOIR": {
+    "levels": [
+      "b1"
+    ],
+    "definition": "Penser à l’avance à quelque chose."
+  },
   "PROJET": {
     "levels": [
       "b1"
     ]
+  },
+  "REFUSER": {
+    "levels": [
+      "b1"
+    ],
+    "definition": "Dire non à une demande."
+  },
+  "RÉUNION": {
+    "levels": [
+      "b1"
+    ],
+    "definition": "Rencontre pour parler d’un sujet.",
+    "article": "la",
+    "type": "Substantiv"
   },
   "RÉUSSIR": {
     "levels": [
@@ -247,6 +453,22 @@
       "a1"
     ],
     "definition": "Voie dans une ville.",
+    "article": "la",
+    "type": "Substantiv"
+  },
+  "SALAIRE": {
+    "levels": [
+      "b1"
+    ],
+    "definition": "Argent reçu pour un travail.",
+    "article": "le",
+    "type": "Substantiv"
+  },
+  "SEMAINE": {
+    "levels": [
+      "a2"
+    ],
+    "definition": "Sept jours de suite.",
     "article": "la",
     "type": "Substantiv"
   },
