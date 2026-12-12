@@ -12,6 +12,10 @@ translated.
 
 ## Unreleased
 
+## 2026-12-12
+
+Thirteen learning languages in their own scripts, and a richer look for the word games
+
 ### New
 #### languages
 - The app can teach thirteen languages: German, English, French, Italian, Spanish, Portuguese, Ukrainian, Russian, Greek, Arabic, Persian, Japanese and Chinese, each with its own script, text direction and on-screen keyboard
@@ -20,6 +24,17 @@ translated.
 - The script mode teaches the writing system of every non-Latin language, from Ukrainian to Chinese, and an approximate IPA hint sits next to words in those scripts
 - Reading gets its first texts in the six new learning languages
 - False friends has a set for every learning language, with English meanings where the interface language has none
+
+#### friends
+- Tap a face at a Scribble table or a name on a group game's scoreboard to see that player's card: character, streak, level and finished achievements
+- Add the people you play with as friends; they appear on your profile, where you can open their card or remove them
+- A separate friend link on your profile: whoever opens it taps Add friend, and you both end up on each other's friends list
+
+#### invite
+- Invite links open a page that shows who invites you, with their character and name, and the welcome gift: friends who join get 3 days of Pro
+
+#### grammar
+- A German topic on the two-way prepositions (Akkusativ for direction, Dativ for place)
 
 ### Improved
 #### games
@@ -81,6 +96,7 @@ translated.
 #### app
 - Opening or reloading the app shows the loading circle on the right background at once instead of a blank page
 - After an update or newer progress from another device, the page no longer reloads while you are using it; the reload waits until the app is in the background
+
 #### repeat
 - Home, Repeat, the exam coach, the memory map and the due session now count the same due words
 - Words marked while reading open the word quiz; grammar items show in their spelling, and the count no longer appears twice
@@ -114,18 +130,6 @@ translated.
 #### dark mode
 - Kickers, speaker names, hints and status colors stay readable on the dark background
 - The muted hints are a shade darker in light mode, so they read better on the paper
-
-### New
-#### friends
-- Tap a face at a Scribble table or a name on a group game's scoreboard to see that player's card: character, streak, level and finished achievements
-- Add the people you play with as friends; they appear on your profile, where you can open their card or remove them
-- A separate friend link on your profile: whoever opens it taps Add friend, and you both end up on each other's friends list
-
-#### invite
-- Invite links open a page that shows who invites you, with their character and name, and the welcome gift: friends who join get 3 days of Pro
-
-#### grammar
-- A German topic on the two-way prepositions (Akkusativ for direction, Dativ for place)
 
 ## 2026-12-07
 
