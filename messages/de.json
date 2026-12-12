@@ -198,6 +198,7 @@
   "stats_sessions": "Einheiten",
   "stats_week_chart": "Minuten pro Tag, letzte 7 Tage",
   "stats_minutes_short": "{count} Min.",
+  "stats_hours_short": "{count} Std.",
   "stats_most_played": "Diese Woche am meisten gespielt",
   "stats_reward_item": "Bringt ein Teil für deinen Charakter",
   "stats_subtitle": "Serie, Tagesziel und gespielte Runden auf einen Blick.",

@@ -198,6 +198,7 @@
   "stats_sessions": "Sessions",
   "stats_week_chart": "Minutes per day, last 7 days",
   "stats_minutes_short": "{count} min",
+  "stats_hours_short": "{count} h",
   "stats_most_played": "Most played this week",
   "stats_reward_item": "Unlocks a piece for your character",
   "stats_subtitle": "Your streak, today's goal, and rounds played at a glance.",

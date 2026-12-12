@@ -57,10 +57,9 @@
   const totalSeconds = $derived(timeByMode().reduce((s, r) => s + r.seconds, 0));
   function fmtDuration(sec: number) {
     const minutes = Math.floor(sec / 60);
-    // The short minutes unit already exists; there is no hour message yet, so "h" stays literal.
     const min = (count: number) => m.stats_minutes_short({ count: num(count) }, locale);
     if (minutes < 60) return min(minutes);
-    return `${num(Math.floor(minutes / 60))} h ${min(minutes % 60)}`;
+    return `${m.stats_hours_short({ count: num(Math.floor(minutes / 60)) }, locale)} ${min(minutes % 60)}`;
   }
 
   const modeNames = $derived<Partial<Record<EventMode, string>>>({
