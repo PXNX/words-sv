@@ -16,420 +16,419 @@ translated.
 
 A visual pass over the learning screens, sturdier desktop input, and a lighter first load
 
+### New
+#### ui
+- Expand the visual experience of the learning screens
+#### languages
+- More words and reading texts for every language
+
 ### Improved
 #### app
-- The first load is about a quarter lighter: overlays that are only needed on demand (toasts, changelog, group scoreboard, background jobs) load after the page is up
-#### languages
-- More words in every learning language: French, Italian, Spanish, Portuguese and Ukrainian now have A2 and B1 words, and the newer six got a few more
-- Every learning language has a second reading text
-- Japanese reads the small っ correctly (がっこう reads gakkou) and offers the voiced kana (が, ざ, だ, ば, ぱ) on its keyboard
-- Definitions that gave their own word away were rewritten, and CJK or Arabic definitions ending in their own full stop count as complete
-#### screens
-- Shadowing, Speaking, Script, Grammar, Sentence, Alltag and the placement and mock tests each have a themed stage, richer cards and animated feedback for every state
+- Load on-demand overlays after the page is up
 
 ### Fixed
 #### app
-- Keyboard and pointer use across the app: dialogs keep focus inside and give it back, the vocabulary quiz still continues with Enter after an answer, and answer tiles stay reachable after they are used
-- One tab stop instead of hundreds where a grid or text is dense: the memory map, the reading words, the Japanese keyboard and the crossword definitions move with arrow keys
-- Long pages scroll instead of clipping on short windows: the writing pages, the listening lab and Scribble
-- Desktop layouts use their width: wider exercise cards, a compact activity heatmap, wrapping avatar tabs, a visible focus ring on the dictionary search and arrow keys in the language menus
+- Make desktop input work across the learning screens
+- Wire the name field's Escape key and tidy the memory map counter
+- Finish the desktop audit fixes
 #### games
-- The crossword wheel works with a click as well as a drag, shows the selected letters in the grid with focus rings, and offers Check and Clear
-- Tutorial and settings overlays pause the game behind them; the Hangman and Taboo stage props shrink to fit their column
-- Wordle puts the board beside the keyboard on wide screens, follows the learning language's direction, and its Japanese keyboard is one tab stop with arrow keys instead of 162
+- Fix desktop input and layout in the word games
+#### insights
+- Give the hours unit a message and refresh the size budgets
 
 ## 2026-12-11
 
 Thirteen languages in their own scripts, a richer look for the word games, and Chinese can play them
 
 ### New
-#### languages
-- The app can teach thirteen languages: German, English, French, Italian, Spanish, Portuguese, Ukrainian, Russian, Greek, Arabic, Persian, Japanese and Chinese, each with its own script, text direction and on-screen keyboard
-- Greek, Japanese and Chinese can also be the interface language
-- Russian, Persian, Arabic, Japanese, Chinese and Greek have their own words with definitions in the language itself, from A1 up to B1
-- The script mode teaches the writing system of every non-Latin language, from Ukrainian to Chinese, and an approximate IPA hint sits next to words in those scripts
-- Reading gets its first texts in the six new learning languages
-- False friends has a set for every learning language, with English meanings where the interface language has none
-
-### Improved
 #### games
-- Circle, Wordle, Hangman, Anagram, Pairs, Taboo and Scribble each have a themed stage, richer pieces, animated feedback and a fuller end-of-round card
-- Chinese can play Wordle, Hangman, Anagram, Pairs and Definitions too: its keyboard offers the characters it is learning, and two-character words are a valid Wordle round
+- Give the word games a richer visual stage
+#### languages
+- Teach thirteen languages with their own scripts
+- Round out the new languages with content and full coverage
 
-## 2026-12-10
-
-Each page links a destination once
-
-### Improved
-#### app
-- A page links each destination once: the repeated links on home, settings and the legal pages are gone; links that open different content (like a ready-made review round) stay separate
+### Fixed
+#### hangman
+- Let two-character Chinese words be played
 
 ## 2026-12-09
 
 Settings, profile, friends, legal pages and the AI page get their finished shape
 
 ### New
-#### friends
-- Tap a face at a Scribble table or a name on a group game's scoreboard to see that player's card: character, streak, level and finished achievements
-- Add the people you play with as friends; they appear on your profile, where you can open their card or remove them
-- A separate friend link on your profile: whoever opens it taps Add friend, and you both end up on each other's friends list
-#### invite
-- Invite links open a page that shows who invites you, with their character and name, and the welcome gift: friends who join get 3 days of Pro
-
-### Improved
-#### settings
-- Settings are grouped plainly into Learning, Reminders, App behavior, Privacy and data, and About and support; nothing has to be unfolded any more
-- Voices and AI models keep their own page, now linked from App behavior together with the date and number formats
-- The Telegram channel and donating sit together under About and support
-- One switch turns streak reminders on: in Telegram when you are signed in there, otherwise as a notification on the device
-- Switching the level shows a smooth comet spinner and a soft glowing ring on the level you picked, then switches once its stories and texts are there; the language pickers spin too
-- The GitHub link is gone
-#### legal
-- The legal pages are written in English, and the terms cover Pro, the other Stars purchases and donations; the payment screen states the waiver of the right of withdrawal
 #### home
-- The day card leads with your next step; the five-minute goal and the second "review due" row are gone, the tricky words sit next to "Surprise me"
-- Only modes added after your first visit carry the "new" badge, and finished ones lose it
-#### progress
-- One Telegram sign-in under the freeze and Pro offers instead of one per card
-- The memory map has smaller tiles, its legend on top and a word card that stays in view while you tap through a long level
-- The exam coach gives its heading the full width on phones
-- The memory map now lives on the Insights page, linked from the Levels and tests card
-- The weekly recap can no longer be shared, and the one-time streak shield is no longer sold next to the streak
-#### profile
-- A Pro member's profile card is gold-trimmed with a shining Pro badge, on the profile and on the progress page
-- The public profile page and the separate shop page are gone; a profile you shared earlier is unpublished on your next visit
-- The invite page is gone; your invite link, your friends count and the reward progress stay on the profile page
-#### store
-- Prices in Stars show Telegram's star and the amount, without a second emoji star
-- The Pro button shows the price and the period together: 75 Stars / 30 days
-#### ai
-- The AI page is a stack of cards - device check first, then stories' voices, your chat partner, an optional cloud AI and the space used - written for everyone
-- The device card runs a quick benchmark and says plainly whether the bigger chat models are likely to run
-- Edge voices now use your own Microsoft Azure Speech key and region instead of the free read-aloud endpoint, so they actually speak
-- A note on the voice list explains that a download brings the voice model, while every line is still generated on the device
-- Qwen4 35B is a suggested cloud model for OpenRouter, with a plain note that it is far too big for a phone or a browser
-#### privacy
-- The privacy policy describes the anonymous usage statistics, and a switch under "Share and more" turns them off; stored usage rows are deleted after 13 months
+- Lead the day card with the next step and drop the duplicate due row and time goal
 #### admin
-- The usage dashboard moved to `/admin` and opens only for devices linked to a Telegram account with the admin role; the shared key is gone
+- Gate the stats dashboard on the admin role only and move it to /admin
+#### privacy
+- Disclose the usage statistics, let learners turn them off and delete rows after 13 months
+#### invite
+- Show friends who invites them and give them 3 days of Pro for joining
+#### legal
+- Write the legal pages in English and cover Pro and Stars purchases in the terms
+#### settings
+- Group the everyday settings plainly and move voices and AI models to their own page
+- Tidy the settings, the Stars buttons and language loading
+- Load a level before switching, with a spinner and ring on the target
+#### friends
+- Open the cards of the people you play with and add them as friends
+#### progress
+- Drop the recap share and the one-time streak shield
+#### ai
+- Plain AI page, Qwen4 in the cloud and visible level loading
+- Card layout, a device benchmark and Edge voices with an Azure key
+#### profile
+- Give Pro members a gold profile card and show 75 / 30 days on the Pro button
+- Share a friend link that adds both sides as friends
 
 ### Fixed
-#### app
-- Opening or reloading the app shows the loading circle on the right background at once instead of a blank page
-- After an update or newer progress from another device, the page no longer reloads while you are using it; the reload waits until the app is in the background
-#### repeat
-- Home, Repeat, the exam coach, the memory map and the due session now count the same due words
-- Words marked while reading open the word quiz; grammar items show in their spelling, and the count no longer appears twice
-#### dictionary
-- Links to a word (from Repeat or the word of the day) open that word, also from the dictionary itself
-- The word of the day is written in its spelling, and missed words come first
-#### games
-- Grammar topics and speaking prompts appear in the language you learn, with a gloss in yours
-- Listening lab, speaking, shadowing and the mock test score each attempt once and grade near misses fairly
-- Number keys answer what is shown in reading, the mock test and Scribble; timers and speech stop when you leave a game
-- Conversation keeps listening after it filtered its own echo, and its settings button is back
-#### settings
-- The accepted terms stay ticked, and the consent sentence follows the interface language
-#### friends
-- A player's card opens from a group scoreboard for 30 days after the game was started, not only for 24 hours
-- The local mock server answers the friends endpoint, with a demo friend to open
-#### vocabulary
-- Switching the learning language really loads that language's words; the warm-up no longer stays on the first language
-#### audio
-- The voice download screens say they download the voice model, and that the audio is generated on the device afterwards
 #### stats
-- Usage totals are sent once per day and never shrink on the server
+- Send day totals once, keep the larger value on the server and lock the admin view to its own secret
+#### profile
+- Route shared profile links to the generated profile page on Vercel
+- Return the stored share code after a racing first publish
+- Name the invite page link after what it adds instead of repeating the card heading
+#### home
+- Offer only rounds with real progress to resume
+- Mark only later modes as new, track grammar visits by mode, catch skipped round milestones and fill the tablet layout
+- Clear Lilith's press and hearts timers when leaving
+#### streak
+- Show one sign-in in the missed-day sheet instead of one per offer
+- Restore the dark flame disc and glow only on qualified days
+#### grammar
+- Show topic practice in the learned language, keep notes wrapping and let focused buttons take Enter
+#### reading
+- Answer number keys in the order the questions and options are shown
+#### listening-lab
+- Score once per sentence, count each word once and close the audio context
+#### speaking
+- Show prompts in the learned language and score one whole-word transcript per attempt
+#### shadowing
+- Grade near misses as close and stop speech when leaving
+#### placement
+- Cancel the reveal timer when Enter moves on first
+#### mock
+- Reset the time-up notice, skip the hidden option on keys, use the learned language for starters and stop double transcripts
+#### conversation
+- Compare echoes without punctuation, keep barge-in alive and restore the toolbar
+#### scribble
+- Number keys pick a word only while the choice card shows
+#### pairs
+- Clear the flip-back timer on a new round and on leaving
+#### invite
+- Label the copy button as copying
+#### settings
+- Keep the accepted terms ticked and translate the consent sentence on language switch
+- Label the second profile row as the invite shortcut it is and jump to that section
+#### dictionary
+- Pick the word of the day from its best tier so missed words come first
+- Open words linked from the same page, show the word of the day in its spelling and space the section headings
+#### rtl
+- Nudge the continue rows and profile links toward the reading direction
+#### progress
+- One store sign-in, room for the coach heading on phones and a memory-map detail that stays in view
+#### repeat
+- Count due words from one source so home, repeat, the coach and the due session agree
+#### legal
+- Cover donations in the terms again and point comments at the Rust bot
+#### friends
+- Keep sessions for scoreboard cards and answer friends in mock mode
+#### audio
+- Say that voice downloads bring the model and the audio is generated afterwards
+#### app
+- Paint a boot screen before the scripts and reload only when it can't interrupt
 
 ## 2026-12-08
 
 The profile page and the shop are trimmed to what is left
 
-### Improved
-#### settings
-- The shop link and the "show the tutorials again" entry are gone
+### New
 #### profile
-- Your name and your look are changed on the profile page; the profile card on the progress page links there
-- The profile page is just your name and your look now: the round previews, the hint, the duplicate name with its share button and the level badges are gone
+- Change the name and look on the profile page only
+- Drop the round character previews from the profile page
+- Keep only the name and look editors on the profile page
+#### settings
+- Drop the shop link and the tutorials-again entry
 
 ## 2026-12-07
 
 A profile page, timed mock exams and audio-to-audio conversations
 
 ### New
-#### conversation
-- Audio to audio: the partner's replies are spoken, the mic stays open, and speaking interrupts the reply like on a phone call; the audio mode is remembered
-#### profile
-- A dedicated profile page: your character with its look editor, your streak, friends and inviting, the Pro gift, and a way to your progress
-- Share your profile with friends: publish it (opt-in) and send the /profile/<code> link – only name, character, languages and levels are shown, never your Telegram id
-- Signing in now asks you to accept the terms, the privacy note and the withdrawal information first
-- A Widerruf page: how to unlink your account, object to processing and get an accidental donation back
-- Your language levels on your identity card – the level you reached in every language you practised – and a button to share the card
-- An invite page with your shared profile, invite link, friends count and the reward progress
+#### changelog
+- Keep the changelog and version history by UTC day
+- Show the day's date and summary on folded entries
 #### settings
-- The legal links (imprint, privacy, terms, credits) moved into Settings → About
-- Backup and restore: your settings, streak, progress and reviews as one file you can keep and load back
-- "Show the tutorials again" reopens the guided first round of every game on your next visit
-#### store
-- A shop page gathers Pro, the streak shield, the Pro gift and the way to your character items
-#### home
-- Word of the day: one word you have not learned yet or keep getting wrong, with its article, type and pronunciation – tap the card to flip it and check the meaning
-#### app
-- More room on tablets and desktops: every page's sheet grows with the screen, the home cards flow in two columns on wide screens, and tablets pair the day card with the word of the day
-- The mock exam intro shows your recent attempts and whether you are improving
-#### grammar
-- Two more German topics: Konjunktiv II for wishes and polite requests, and the passive with werden + Partizip II
-- Three more English topics: present perfect vs past simple, conditionals type 1 and 2, and comparatives
-- A German topic on the two-way prepositions (Akkusativ for direction, Dativ for place)
+- Drop the friends block from settings now that the profile page owns it
+- Stagger the sections in with the shared entrance utility
+- Back up and restore the learner's data as one file
+- Offer to show the game tutorials again
+- Walk the model lists with the arrow keys
+- Say which languages each voice engine speaks
+#### conversation
+- Add an audio-to-audio mode with barge-in and a saved audio preference
+- Let the learner pick who to talk to
+- Start with Enter and stop voice or mic with Escape
 #### mock
-- A quick version of the mock exam (about half the questions), chosen on the intro, for a short daily practice
+- Time each exam section like the real test, report the time and celebrate a pass
+- Draw comprehension questions and options in a fresh order
+- Show recent attempts and the trend on the exam intro
+- Take the exam from the keyboard on desktop
+- Say how ready the result says you are
+- Animate the result bars and the score badge in
+- Make the level picker a real radio group
+- Offer a quick version of the exam
+- Remember the chosen exam length
+#### reading
+- Shuffle questions and options on every visit
+- Show per-text progress in the shelf
+- Answer the next open question from the keyboard
+- Settle a right answer and shake a wrong one in reading and stories
+#### app
+- Word of the day, language levels and an invite page, with more room on larger screens
+- Stagger the store, profile and invite cards in and rename the share section
+#### home
+- Flip the word of the day to reveal its meaning
+- Keep Lilith's purr under reduced motion, stop only ambient motion
+- Make the channel chips a real radio group
+#### profile
+- Share the identity card as text
+- Keep the look editor open instead of toggling it
+- Require accepting the terms before signing in and add a Widerruf page
+- Publish and open shared profiles at /profile/<code>
+- Celebrate a newly reached language level
+- Achievements on the profile, streak on progress, no profile preview
+- Let the achievements span the profile grid
+- Offer the placement test when no level is known yet
+- Settle the invite steps in
+#### grammar
+- Shuffle the practice choices so the right answer moves
+- Order sentence words from the keyboard on desktop
+- Add three English topics with practice
+- Practise a topic from the keyboard
+- Add two German topics and guard the topic content
+- Settle the topic cards in
+- Add the two-way prepositions topic
+#### story
+- Celebrate the first finish of a story
+- Play stories from the keyboard
+#### listen
+- Add a 15-second rewind and translate the player controls
+#### vocab
+- Answer and continue from the keyboard on desktop
+- Settle a right answer and shake a wrong one
 #### dictionary
-- Browse the dictionary by level when you are not searching, with a word list and "load more"
+- Walk the results with the arrow keys and open one with Enter
+- Move the word of the day onto the dictionary page
+- Add the word of the day to the review queue
+- Prefer due words for the word of the day
+- Use the desktop width and hide the word of the day while searching
+- Open a random word with one tap and link the Widerruf page
+- Browse the dictionary by level
+- Let the browsed words fly in like the search hits
+- Move the level chips with the arrow keys
+#### pairs
+- Walk the card board with the arrow keys
+#### circle
+- Walk the board with the arrow keys in definitions mode
+#### alltag
+- Answer and continue from the keyboard on desktop
+- Translate the drill's title, lead and prompts
+#### server
+- Opt-in public profiles under a random share code
+#### store
+- Show the Pro days left and link the shared profile from invites
+- Add a shop page gathering every purchase
+- Ask for sign-in once for the whole shop
+- Lift and settle the shop cards under the pointer
+#### placement
+- Answer the exam from the keyboard
+#### script
+- Learn the script from the keyboard
+- Walk the letter cards with the arrow keys
+- Turn the empty state into a card with a way to the languages
+#### pronunciation
+- Translate every label and status line
+- Add keyboard shortcuts for the sample, mic, next word and meaning
+#### listening-lab
+- Add keyboard shortcuts for playback and checking
+#### speaking
+- Add keyboard shortcuts for listening, the mic and the next prompt
+#### scribble
+- Make the timing choices a real arrow-key radio group
+- Answer the guess options from the keyboard
+- Arrow keys on the drawing colours and sizes
+- Keyboard for the group round times and word choices
+#### sentence
+- Submit a text with Ctrl or Cmd and Enter
+#### progress
+- Grow the week's bars in
+- Cascade the achievement badges in
+#### repeat
+- Settle the review groups in
+- Open a due word in the dictionary
+- Show the gender of due words
+#### insights
+- Lay the panels out in two columns on desktop
+- Open a flagged word in the dictionary and cascade the flags
+#### shadowing
+- Add keyboard shortcuts for hearing, the mic and the next sentence
 
 ### Improved
-#### changelog
-- The version history is kept by day, and a folded entry still shows its date and summary
-#### rtl
-- Right-to-left fixes for alignment and spacing in grammar topics, the listening lab and shadowing
-#### reading
-- Answer the questions from the keyboard on a desktop: 1–4 solve the next open question
-- The text shelf shows how far you got in each text, with a check when every question is solved
-- A right answer settles and a wrong one shakes in reading and in stories, like the other quizzes
 #### app
-- The cards on the store, profile and invite pages settle in one after another
-- The voice engine registry loads only when a voice is really used, cutting about 11 KB from the first visit
-#### settings
-- The section with sharing and about links is called "Share and more", since the friends block lives on the profile page
-- The sections rise in one after another
-- The voice and conversation model lists work with the arrow keys (Enter or Space picks), with one card in the tab order
-- Each voice engine now says what it can speak: "all languages" or the few it covers
-#### speaking
-- Shortcuts for the speaking prompts on a desktop: L hears the prompt, M starts or stops the mic, N moves on
-#### listen
-- Shortcuts in the listening lab on a desktop: Space plays, S slowly, N next, R shows the answer, Enter checks
-#### story
-- Play a story from the keyboard on a desktop: Enter continues, 1–3 answer a question
-- Finishing a story for the first time is celebrated with a little confetti
-#### conversation
-- The voice model is prepared when the partner first speaks, not when the page opens
-- Pick who you talk to from the cast instead of only drawing a random partner
-- Keyboard on a desktop: Enter starts the conversation, Escape stops the partner's voice or the microphone
-#### profile
-- A newly reached language level is celebrated with a short confetti and a badge
-- The invite page links to your shared profile and celebrates when the friend reward is reached
-- The invite steps settle in one after another
-- With no level yet, the profile offers the placement test instead of only saying so
-- The achievements fill the whole width on a tablet or desktop instead of one half column
-- Achievements now live on your profile, and the daily streak only on your progress page
-- The profile is no longer published from the app, and the invite page no longer previews how others see you
-#### script
-- Walk the letter cards with the arrow keys on a desktop and hear the focused letter with Enter
-- Learn the script from the keyboard on a desktop: Enter starts the quiz, 1–4 answer
-- When your language has no script trainer yet, the page says so in a card with a way to the language settings
-#### pronunciation
-- Every label and status line speaks your interface language, not a hardcoded English
-- Shortcuts on a desktop: L or Space hears the sample, M toggles the mic, N is the next word, D the meaning
-#### placement
-- Answer the placement exam from the keyboard on a desktop (1–5 to choose, Enter to move on)
-#### mock
-- The result tells you how ready you are: ready, almost, or worth more practice
-- Take the mock exam from the keyboard on a desktop: Enter starts a section, 1–5 answer
-- The mock exam intro shows your recent attempts and whether you are improving
-- The result bars grow in one after another and the score badge pops in, with a reduced-motion fallback
-- The level buttons behave like a real radio group: arrow keys move between them, one is in the tab order
-- The Full/Quick choice is remembered for the next visit
-#### store
-- Pro shows how many days are left, not just the end date
-- The shop cards lift under the pointer with a springy shadow, or a badge tilt, and settle on press
-- The shop asks you to sign in once at the top instead of repeating the same prompt in every card
-#### dictionary
-- The word of the day prefers words that are due for review, and says when one is
-- The word of the day can go straight into your review queue
-- Walk the search results with the arrow keys and open one with Enter
-- A dice button opens a random dictionary word; the Widerruf page is linked from the settings' legal links
-- On a desktop the dictionary spreads out and shows its hits in two columns
-- The word of the day steps aside while you search
-- The level chips also move with the arrow keys
-#### grammar
-- Order sentence words from the keyboard on a desktop: a number picks a tile, Backspace takes it back
-- The answer choices of a grammar topic come in a fresh order, so the right one is not always first
-- Practise a grammar topic from the keyboard on a desktop: 1–3 answer, Enter continues
-- The topic cards settle in one after another
-#### alltag
-- Play the everyday drill from the keyboard on a desktop: 1–4 answer, Enter moves on
-- The drill's title, lead and prompts speak your interface language
-#### circle
-- Walk the board with the arrow keys in definitions mode and open a cell with Enter
-#### pairs
-- Walk the card board with the arrow keys on a desktop, following the reading direction
-#### vocab
-- Play the quiz from the keyboard on a desktop: 1–4 pick an answer, Enter rates or continues
-- A right answer settles with a spring and a wrong one shakes, like the learning cards elsewhere
-#### home
-- Lilith still purrs when you tap or hold her, even with reduced motion – only the automatic motion stops
-- The channel chips behave like a real radio group: arrow keys move between them, and only the chosen one is in the tab order
-- The dictionary card left the home page: the bottom navigation opens it
-#### repeat
-- The due words show their article and gender colour, like everywhere else
-- A due word opens in the dictionary with one tap, with its article and meaning
-- The review groups settle in one after another
-#### progress
-- The achievement badges cascade in one after another
-- The week's bars grow in one after another, with a reduced-motion fallback
-#### insights
-- On a desktop the panels sit in two columns instead of one long strip
-- A flagged word opens in the dictionary, and the flags cascade in
-#### scribble
-- Guess from the keyboard on a desktop: 1–4 pick an answer
-- The round length and speed choices work like a real radio group: arrow keys change them
-- In a group round the time choices work like a radio group with the arrow keys, and 1–n picks a word on a desktop
-- The colour and pen size rows of the drawing pad work with the arrow keys, one item in the tab order
-#### sentence
-- Submit a text with Ctrl/⌘ + Enter from the writing field, with a hint next to the word count
-#### shadowing
-- Shortcuts on a desktop: L or Space hears the sentence, M toggles the mic, N is the next sentence
-#### legal
-- The legal pages now live at English URLs (`/privacy`, `/imprint`, `/terms`, `/withdrawal`); old links redirect
+- Load the voice engine registry only when needed
 
 ### Fixed
-#### progress
-- The memory map's little cells are big enough to hit on a phone
+#### app
+- Remove unused variables and type the story sound helpers
+- Remove unused variables and type the mock database parameters
+#### server
+- A comma operator hid a streak merge; clear the remaining lint findings
+#### release
+- Curated changelog entries win over derived commit entries
+#### profile
+- Remember the shared profile code so it can be stopped after a reload
+#### conversation
+- Prepare the voice lazily and catch page failures in a boundary
 #### settings
-- The sections rise in their real order again (the backup card no longer waits longer than the ones after it)
-#### dark mode
-- Kickers, speaker names, hints and status colors stay readable on the dark background
-- The muted hints are a shade darker in light mode, so they read better on the paper
+- Number the sections in their real order for the stagger
+#### progress
+- Make the memory map cells touchable
+#### dark-mode
+- Keep accents, hints and status colors readable on the dark background
+#### a11y
+- Darken the muted hint text and keep it readable in dark mode
 
 ## 2026-12-06
 
 Polish for home and streak.
 
-### Improved
+### New
 #### home
-- Show today’s accuracy next to the daily goal on the home card
-- Animate the accuracy badge and goal label with playful feedback
-- Lift the Today card on hover for a snappier feel
-- Add playful hover lift to mix cards
-- Add gentle bob animation to the Today card icon
-- Pulse high-accuracy badges for extra encouragement
-- Add playful hover pop to tricky-word chips
-- Gently pulse new mode badges
-- Pop the Today card start button on hover
-- Add tactile press feedback to mix cards
-- Subtle hover highlight on the due review row
+- Show today accuracy on home
+- Animate accuracy badge pop-in
+- Bounce goal label when daily goal reached
+- Add playful hover lift to today card
+- Playful hover lift on mix cards
+- Add gentle bob to today card icon
+- Gentle pulse for high accuracy badge
+- Playful hover pop on tricky word chips
+- Gentle pulse on new mode badges
+- Pop the today start pill on hover
+- Tactile press feedback on mix cards
+- Subtle hover on due review row
 - Subtle hover highlight on tricky words row
 - Springy hover on tricky word chips
-- Celebrate completed daily mix with a playful count pop
-- Add a playful tilt and lift to game cards on hover
-- Playful hover lift on the profile avatar
-- Add playful hover lift to channel filter chips
+- Celebrate completed daily mix count
+- Playful tilt on game card hover
+- Playful hover lift on profile avatar
+- Playful hover lift on channel chips
 - Nudge continue arrows on hover
-- Wiggle mix step icons on hover
+- Playful wiggle on mix step icons hover
 - Gentle pulse on due badges
-- Celebrate completing the daily mix with confetti
-- Smooth color transitions on the accuracy badge
-- Add performance hints for animated home elements
-#### streak
-- Wiggle the streak flame when hovering the streak link
-- Scale the collect reward button on hover
-- Add performance hint to the Today badge
-- Lift the streak link on hover
-- Playful hover scale on freeze badge
-- Intensify flame glow and speed for longer streaks
-#### home
-- Smooth background transition on mix step icons
+- Celebrate completing daily mix
+- Smooth accuracy badge color transition
 - Smooth hover color on legal links
 - Lift game cards with shadow on hover
-- Smooth mix step background transitions
-- Pulse the Today card when you have not practiced yet
+- Pulse today card when no practice yet
 - Celebrate round milestones with confetti
-- Lift the due review row on hover
-- Heartbeat the Today icon when you have not practiced yet
-- Playful wiggle on the Surprise icon hover
-- Performance hint for the Surprise icon
-- Ring pop animation on completed mix icons
-- Stronger lift and shadow on mix step hover
-- Performance hint for mix step cards
-#### streak
-- Add press feedback to the collect reward button
-- Glow pulse on the today streak dot
-- Icy glow on freeze badge hover
-#### home
-- Playful hover on the goal label
-- Bounce the Start button when hovering the Today card
-- Glow pulse on the goal done label
-- Lilith wiggles playfully on hover
+- Lift due review row on hover
+- Heartbeat today icon when no practice yet
+- Playful wiggle on surprise icon hover
+- Ring pop on completed mix icons
+- Lift mix steps with stronger shadow on hover
+- Playful hover on goal label
+- Bounce start button on today card hover
+- Glow pulse on goal done label
+- Lilith hover wiggle
 - Playful tilt on family characters hover
 - Press feedback on game cards
-- Press feedback on the Today card
-- Pop-in animation when the due review badge appears
-- Bouncier pop animation for the mix counter
-- Playful hover effects on tricky chips and continue details
-#### streak
-- Playful hover effect on the best streak badge
-- Performance hint for the streak link
-- Playful hover on the week dots
-#### home
-- Gentle pulse on the selected channel chip
+- Pop-in animation for due badge
+- Bouncier mix count pop
+- Playful hover on tricky chips and continue detail
+- Pulse selected channel chip shadow
 - Nudge continue rows on hover
-- Playful hover on the accuracy badge
-- Wiggle the streak milestone trophy on hover
-- Performance hint for the Today card
-- Wiggle new badges when hovering game cards
-- Warm glow on Today card hover
-- Playful hover on the mix counter
-- Accent color on Surprise hover
+- Playful hover on accuracy badge
+- Wiggle milestone trophy on hover
+- Wiggle new badges on card hover
+- Warm glow on today card hover
+- Hover polish for today card and mix count
+- Accent color on surprise hover
 - Animate channel chip dots on hover
-- Accent color for continue labels on hover
-- Scale the Today title on hover
-- Performance hint for the continue detail
+- Accent continue label on hover
+- Scale today title on hover
+#### streak
+- Playful wiggle on flame hover
+- Playful hover scale on collect button
+- Lift streak link on hover
+- Playful hover scale on freeze badge
+- Intensify flame animation for long streaks
+- Press feedback on collect button
+- Glow pulse on today streak dot
+- Icy glow on freeze badge hover
+- Playful hover on best streak badge
+- Playful hover on week dots
+#### settings
+- Move the Pro gift card to the friends section
+- Move the legal links into the about section
+#### profile
+- Add a dedicated profile page with streak, avatar editor and friends
 
 ### Fixed
-#### home
-- Fixed conflicting hover and pulse animations on the home page and the streak strip
+#### home/streak
+- Resolve animation conflicts and regressions from polish commits
+#### seo
+- Describe the profile and insights admin routes and rewrite them on Vercel
+#### i18n
+- Keep message keys snake_case so the lazy messages find them
+#### rtl
+- Use logical properties for text alignment and margins
 
 ## 2026-12-05
 
 Quick practice card for tricky words on the home screen.
 
 ### New
-#### home
-- Add a "Surprise me" button that starts a random mode, preferring ones not done today
-#### wordle
-- Add a win-combo badge that celebrates consecutive solved words
-#### stats
-- Show today's learning time and rounds on the home screen
-- Track learning time per mode locally and sync aggregated telemetry to the server
-- Add an admin usage dashboard with time, rounds, accuracy by mode, and learning-progress totals
-#### home
-- Add an animated daily 5-minute learning-goal progress bar
-#### hangman
-- Add a win-combo badge that celebrates consecutive solved words
-#### home
-- Show a review-due nudge when vocabulary reviews are waiting
-- Celebrate reaching the daily learning goal with a confetti burst
-#### anagram
-- Add a win-combo badge that celebrates consecutive solved anagrams
-#### home
-- Celebrate streak milestones (3/7/14/21/30/50/75/100 days) with a banner and confetti
-#### pairs
-- Add a win-combo badge that celebrates consecutive solved rounds
-#### taboo
-- Add a win-combo badge that celebrates consecutive passed explanations
-#### home
-- Show small "New" badges on modes the learner has not opened yet
-- Show a "Practice tricky words" card with recent missed words linking to stories
-
-### Improved
-#### feedback
-- Make confetti bursts use gravity, drag, and spin for more joyful win celebrations
+#### assessment
+- Add exam realism, weakness focus, and kind hints
 #### bot
-- Port the Telegram bot from Python to Rust with CI and a container image
+- Port telegram bot from python to rust
+#### feedback
+- Make confetti burst use gravity physics
+#### home
+- Add surprise me mode picker
+- Add animated daily learning goal progress
+- Show due review words nudge
+- Celebrate daily goal with confetti burst
+- Celebrate streak milestones with confetti
+- Show new badges on unvisited modes
+- Add tricky words quick practice card
+#### wordle
+- Add win combo streak badge
+#### stats
+- Add learning telemetry and admin usage dashboard
+#### hangman
+- Add win combo streak badge
+#### anagram
+- Add win combo streak badge
+#### pairs
+- Add win combo streak badge
+#### taboo
+- Add win combo streak badge
 
 ### Fixed
+#### learning
+- Repair type errors in oral and game modes
+#### voices
+- Show download speed for tts model progress
+#### models
+- Unify llm download progress details
 #### settings
-- Let voice and conversation models be selected before download so the download flow is clearer
+- Allow selecting models before download
+#### wordle
+- Use fluent-emoji icon for combo badge
 #### home
-- Show due-review nudge reliably and include grammar due count
+- Show due review nudge when vocab pool not loaded
 
 ## 2026-12-04
 
@@ -438,6 +437,7 @@ Speaking prompts, deeper grammar topics, and adjustable listening noise
 ### New
 #### pairs
 - Add pairs memory match game
+- Add subtle card entrance animation
 #### bot-api
 - Add Rust REST service for bot logic
 - Add Python client for Rust bot-api service
@@ -446,61 +446,90 @@ Speaking prompts, deeper grammar topics, and adjustable listening noise
 - Add grammar topics, shadowing, and listening lab modes
 #### grammar
 - Deepen grammar topics with six more detailed drills
+- Add subtle progress bar to topic practice
 #### listening
 - Add adjustable noise level to listening lab
+- Add slow playback to listening lab
+- Add subtle playing equalizer animation
 #### oral
 - Add speaking prompts mode with keyword feedback
+- Add subtle keyword highlight transition
+#### ui
+- Add subtle animations and button micro-interactions
+- Soften panel transitions for subtle polish
 
 ## 2026-12-03
 
 A new Anagram game and more joyful win celebrations.
 
 ### New
-#### anagram
-- Add Anagram: unscramble the letters of a word, with a definition hint, keyboard input, skip and a streak that counts toward the day
-
-### Improved
 #### wordle
-- Bounce the winning row and burst confetti when a word is solved
+- Bounce winning row and burst confetti on win
+#### hangman
+- Burst confetti on a won word
 #### games
-- Burst confetti on Hangman, Circle and Taboo wins
+- Burst confetti on circle and taboo wins
+#### anagram
+- Add anagram word scramble game
+- Count anagram wins toward the daily streak
+- Add skip button for stuck words
+
+## 2026-11-28
+
+A one-tap daily round, resumable games, a one-minute placement, and Pro for invites
+
+### New
+#### today
+- One tap starts a ready-made daily round from the start card
+- Resume crossword, Wordle, Hangman, speaking and listening rounds from home
+#### settings
+- A one-minute placement in onboarding sets the starting level
+#### store
+- One-tap Telegram sign-in instead of a dead-end web store
+- Single-use streak freeze bought with Telegram Stars
+- Gift WordCircle Pro to a friend with a Telegram link
+#### telegram
+- Every five invites earn a week of WordCircle Pro
 
 ## 2026-11-23
 
 A steadier Scribble lobby, more forgiving word order, a Telegram login you can try without a bot, and a grouped version history.
 
-### Improved
+### New
 #### changelog
-- Group a release's entries by type and scope in the version history, with the scope as a subheading, and keep the whole changelog in English
-
-### Fixed
-#### scribble
-- Wait for a second player before a live game starts, list every guess for the drawer and the guessers, tidy the header and add a two-tap Leave
-- Drop a closed page out of a live game the same way, so the other side never waits on an absent player; the last player leaving resets the table
-#### grammar
-- Accept more correct word orders, such as a dass/weil/because clause in front and the natural alternatives of hand-checked sentences; when an answer is rejected, show a correct sentence and a Continue button that always advances
+- Group entries by type and scope
 
 ## 2026-11-17
 
 A Telegram login you can try without a bot or a database
 
 ### New
+#### scribble
+- Live game waits for a second player, lists every guess for drawer and guessers, tidier header and a two-tap Leave
 #### telegram
-- Try the Telegram login without a bot, token or database: `TELEGRAM_MOCK=1 bun server/main.ts` answers the Telegram endpoints from an in-memory fake database and links the device straight away, and `VITE_TELEGRAM_MOCK=1 bun run dev` lets the app talk to that server
+- Mock mode for the Telegram login with an in-memory fake database
+
+### Fixed
+#### grammar
+- Word order accepts more correct orders, e.g. a dass/weil/because clause in front and the natural alternatives of hand-checked sentences
+- A rejected word order shows a correct sentence and offers Continue, and Continue always advances
+#### scribble
+- A closed page drops out of a live game like Leave, and rounds only start with two players there
 
 ## 2026-11-16
 
 More English B1 vocabulary, game feedback in the learner's language, and themed error pages.
 
-### Improved
-#### data
-- Cover the TOEFL vocabulary of PrepScholar's 327-word list and the Magoosh decks at English B1, and add everyday words from Cambridge's B1 Preliminary list, each with a definition and word type; also correct adjectives that were tagged as nouns in A1–B1
+### New
 #### i18n
-- Announce game results and feedback in the language being learnt: Scribble, Hangman, Wordle and group scores now read in the learner's language, with wording added for French, Italian, Spanish, Portuguese and Ukrainian
-#### design
-- Give error pages their own themed card: 404, 500 and other statuses get their own localized title and text, Lilith's reaction, and a way home or to retry
+- Announce games in the learning language, theme error pages and document deployment
+#### data
+- Cover a TOEFL core at English B1 and fix A1–B1 word types
+
+### Fixed
+- Add vocabs and mis fixes
 #### scribble
-- Let either player leave a live Scribble game: the leaver drops out of the standings, their turn passes at once and an unfinished drawing is closed, so the other side never waits on an absent player; the last player leaving resets the table
+- Either player can leave a live game without stalling the other side
 
 ## 2026-11-15
 
@@ -508,243 +537,427 @@ Group games from the bot, a group page for Scribble, and fixes across the app.
 
 ### New
 #### scribble
-- Play Scribble in a Telegram group: the group page shows faces, guess bubbles, underlined letter slots, a letter-reveal switch and a winner card, and the group only sees game messages so ordinary chat stays readable
-- Let the drawer choose the group round's time (45 s to 3 min), remembered for the group
+- Group rounds live only on the page: guesses, bubbles, revealed letters and the winner, no chat messages, and games shared inline work too
+- Group page with faces, guess bubbles, underlined letter slots, a letter reveal switch and a winner card; no other-words or back-to-chat buttons
 #### games
-- Open Wordle, Hangman and vocabulary from the bot's `/games` inline results with real Play buttons and leaderboards; an unregistered game is skipped quietly, a game opened from Play has no home button, `/start` answers in groups and long emoji names can play
+- A game opened from Telegram's Play button has no home button
+#### bot
+- Groups get only game messages: /games posts the games directly, inline results are real games with Play and leaderboard (Scribble too), unregistered games are skipped quietly, and chat replies are no longer Scribble guesses
 
 ### Fixed
-#### wordle
-- Keep the round on a reload when the current row is a rejected guess
-#### script
-- Stop offering a letter that shares its Latin reading as a wrong answer
-#### progress
-- Keep finished achievements finished after the activity log rolls over
-#### vocab
-- Name the streak that can actually be restored in the repair screen, not the best one
-#### audio
-- Delete the word audio in the settings for real
-#### reminders
-- Let the deadline warning through and bring the weekly recap once
+#### streak
+- Count each answer once and keep a streak played offline
+#### sync
+- Carry a live streak into a device that has not played today
+#### conversation
+- Retry and the switch to the device model no longer strand the chat
+#### listen
+- Lower-level stories are no longer generated again on every visit
 #### offline
 - Keep a newer deployment's page out of this build's cache
-#### listen
-- Stop regenerating lower-level stories on every visit
-#### conversation
-- Keep retry and the switch to the device model from stranding the chat
-#### sync
-- Carry a live streak into a device that has not played today, count each answer once and keep streaks played offline
+#### reminders
+- The deadline warning gets through, the weekly recap comes once
+#### audio
+- Deleting the word audio in the settings really deletes it
+#### vocab
+- The repair screen names the streak that can be restored, not the best one
+#### progress
+- Finished achievements stay finished once the activity log rolls over
+#### bot
+- /start answers in groups, and long emoji names can play
+#### script
+- A letter that shares its Latin reading is no longer offered as a wrong answer
+#### grammar
+- A dropped letter no longer passes as a plainly typed umlaut
+#### wordle
+- A reload keeps the round when the current row is a rejected guess
 
 ## 2026-11-14
 
 Learn the Ukrainian script, navigate faster, and get more from OpenRouter.
 
 ### New
-#### script
-- Learn the Ukrainian script with an alphabet table and Latin transcription, words shown in their letters with a small transliteration, and a practice mode
-#### conversation
-- Explain a failed reply with a retry and a switch to the device model, so either action keeps the chat going
-#### cloud
-- Start with a free OpenRouter model and say so, and explain when the learner's own key has run out of usage
-#### offline
-- Show how fast an update is downloading in the update sheet
-
-### Improved
 #### data
-- Finish definitions for English B2, C1 and C2 and add word types throughout A1 to B1
+- More English B1 definitions
+- More English B1 definitions (F to H)
+- More English B1 definitions (I to M)
+- More English B1 definitions (N to P)
+- More English B1 definitions (P to S)
+- Finish English B1 definitions
+- Finish English A2 definitions
+- English B2 to C2 reuse known definitions
+- Finish English B2, C1 and C2 definitions
+- Add word types to English A1 to B1 entries
 #### nav
-- Show a progress bar while a tap's page is on its way, preload the likely next destinations, and fall back to the cached page after a short wait instead of a long one
+- Preload likely next destinations ahead of a tap
+- Show a progress bar while a tap's page is on its way
+#### cloud
+- Start with a free OpenRouter model and say so
+- Say when OpenRouter answers with a spent usage limit
+#### story
+- Lilith purrs on every page, not just home
 #### home
-- Make holding Lilith burst hearts above her head, and let her purr on every story page
+- Holding Lilith bursts hearts above her head
+#### offline
+- The update sheet shows how fast the new version downloads
+#### script
+- Ukrainian alphabet table with Latin transliteration
+- A mode to learn the Ukrainian script
+#### ui
+- Show script words in their letters with a small transliteration
+#### conversation
+- Explain a failed reply with retry and model-switch actions
 
 ### Fixed
-#### grammar
-- Stop treating a dropped letter as a plainly typed umlaut
+#### data
+- Avoid repeating the headword in English definitions
+- Type English B1 'paid' as adjective
+#### voice
+- Speak with a rendered voice where the browser lists none
+#### nav
+- Fall back to the cached page after 1.2s instead of 3.5s
 #### offline
-- Stop reading a downloaded model loading into memory as downloading
-#### telegram
-- Speak in Telegram's Mini App again: its webview lists no voices of its own, so the browser voice was silent; the app now hears that and speaks with its rendered voices instead
+- A downloaded model loading into memory no longer reads as downloading
 
 ## 2026-11-13
 
 Scribble drawing and Telegram groups, English definitions, and a wider layout.
 
 ### New
-#### scribble
-- Draw against the clock: Lilith draws in colour at three difficulties while a countdown runs, with invite links for a friend and champion achievements for the winners
-- Add Scribble to a group with `?startgroup=scribble`, with turns, guesses by reply, points and time-outs
-#### bot
-- List the games as inline results with logo and description
-#### store
-- Add a small donate button in the settings with a custom Stars amount, and accept any donation from 500 Stars in the bot
-#### data
-- Put definitions on English A1, A2 and B1 words
 #### profile
-- Put more avatar items behind achievements as unlockable bundles
-
-### Improved
-#### layout
-- Widen the pages on tablets and desktops: the framed sheet grows, the home screen shows its two columns earlier, and the progress panels and repeat groups sit side by side instead of trailing down one phone column (phones unchanged)
+- Put more avatar items behind achievements as bundles
+#### pwa
+- Raise update popup z-index above all layers
 #### settings
-- Put the learning language and the interface language together in one box in the settings, each with its own name, hint and dropdown, so it is clear which language is being learnt and which one the app speaks
-- Show the version history in a sheet over the settings instead of its own page, without links out to GitHub; links to `/changelog` now open the sheet on the settings
-#### onboarding
-- Give the first run's introduction the sheet to itself: no dock under it, and an update waits until it is done
-#### changelog
-- Keep the version history English throughout
+- Download voice engines side by side without switching
+- Disable model selection when voices/models aren't downloaded
+- Put both languages together and name them clearly
+#### data
+- English A1 words carry definitions
+- English A2 words carry definitions
+- English B1 words carry definitions (first batch)
+#### bot
+- Reach the API server directly through WORDS_API_URL
+- /games lists the games as inline results with logo and description
+- Donations of any amount from 500 Stars (/donate 750)
+- Scribble in groups: turns, guesses by reply, points and time-outs
+- Adding the bot to a group with ?startgroup=scribble starts Scribble there
+#### scribble
+- Rules for the drawing game: drawable words, guesses, Lilith's strokes
+- Drawing game: Lilith draws and you guess, or draw for a friend
+- API posts a group drawing to the chat and opens the round
+- Small Invite button with a share menu: Telegram group, Telegram chat or elsewhere
+- Lilith draws in colour at three difficulties against a countdown
+- Live group rounds on the API server
+- Watch the group's drawing live and guess in the app; champion achievements
+- The drawer chooses the group round's time (45 s to 3 min), remembered for the group
+- Settings for the round time and Lilith's drawing speed
+#### store
+- Small donate button in the settings with a custom Stars amount from 500
 
 ### Fixed
 #### settings
-- Keep Sign in with Telegram clickable when the status check fails
+- Keep Sign in with Telegram clickable when the status check failed
+#### seo
+- Link previews resolve icon aliases, so the build no longer fails on brush-rounded
 
 ## 2026-11-12
 
 Loads about half as much up front, shows insights from the learner's own activity, and leads the home screen with the streak.
 
 ### New
-- Rebuild the home screen around the streak: a big flame and count, the week as marks, bars for today's goal and the next milestone, a daily mix with one step each for ear, eye and hand, cards coloured and filtered by skill, and a dock for the hub pages
-- Add `/insights`: activity, return rates, modes compared, recall by presentation and flagged content, all on the device
-- Add on-device experiments with a first one on animated explanations (`docs/experiments.md`)
-- Add a credits page that names the typefaces, icons, voices, models and software the app builds on, with their licences
-- Add afro, braids, headscarf and turban as hair, kippah and hearing aid as extras, and give Lilith a sitting rig with a flicking tail, twitching ears and a nod
-- Draw the market, old town, corner shop, factory and classroom scenes
-- Run a content QA script that walks vocabulary, stories, tense gaps and word-order sentences and fails CI on hard errors
-
-### Improved
-- Load interface messages per language and stories per level (shell 316 → 158 KB gzip, story routes 563 → 226 KB gzip); lower the budgets and run Lighthouse in CI
-- Keep quiz pages still: fixed card heights and reserved feedback slots, the verdict always a check on green or a cross on red with the answer sound
-- Keep tutorial cards at one height across their steps and answered reading options in place, the right one green and wrong picks red
-- Give the home screen more room at the top and between the blocks, fewer loose tiles, and the mix's hint only before the first step
-- Add 119 tense gaps for Futur I and II, Konjunktiv I, Perfekt, Präteritum, Konjunktiv II, passive and genitive from A2, and fifty more word-order sentences weighted towards B2 and C2
-- Rework the model cards in the settings: a radio, the name, size, memory and one line about it, and beneath them the model's state with the one action that fits it (its download with the size, in use, or delete)
-- A voice or model that is not on the device yet stays chosen and says so on its card instead of falling back to "no language model"; downloading a model also chooses it
+#### app
+- Load the interface messages one language at a time: the first visit fetches only the language in use, a switch waits for the next one (shell 316 → 158 KB gzip)
+- A credits page names the typefaces, icons, voices, models and software the app builds on, with their licences
+#### grammar
+- 119 tense gaps with Futur and Konjunktiv I across A2 to C2, and fifty more word-order sentences weighted towards B2 to C2
+#### experiments
+- On-device A/B assignment, a first experiment on animated rule chains, and a report that compares recall by how a card was shown
+#### insights
+- A page with the learner's own activity, return rates, modes compared and what pictures and animations did for recall, plus flags for content that looks wrong
+#### content
+- A QA script walks vocabulary, stories, tense gaps and word-order sentences and fails CI on hard errors
+#### streak
+- The streak leads the home screen with a big flame and count, the week as marks, and bars for today's goal and the next milestone
+#### home
+- More room at the top and between the blocks, fewer loose tiles and the mix's hint only before the first step
+#### story
+- Load the stories and reading texts one level at a time: a story page fetches only the learner's level, lower levels only when they are included (story routes 563 → 226 KB gzip)
+- Lilith flicks her tail, twitches an ear and nods when happy while she sits
+- The market, the old town, the corner shop, the factory and the classroom get their own scenes
+#### profile
+- Afro, braids, headscarf and turban as hair choices, kippah and hearing aid as extras, free for everyone
+#### settings
+- Each model card states itself and offers its one action
 
 ### Fixed
-- Replace the duplicate library story with a film night; ask the learner for advice in the job application story
-- Write the cast's names in Persian and Arabic script and Telegram in Latin throughout
-- Keep words' own reading direction inside right-to-left interfaces, and let the German dock label fit
-- Derive the flag button's state instead of copying it in an effect
-- Make text readable in the dark theme on the dictionary, changelog, progress and writing pages
+#### app
+- Quiz pages keep still when an answer lands, and right or wrong is always the sound plus a check on green or a cross on red
+- A tutorial card keeps one height across its steps, so its buttons stay put
+- Persian and Arabic write the cast's names in their own script and Telegram in Latin throughout, kept by a test
+- Words keep their own reading direction inside right-to-left interfaces, and the German dock label fits
+- The first run's introduction gets the sheet to itself
+#### reading
+- Answered questions keep their options in place, the right one green with a check and wrong picks red with a cross
+#### stories
+- A film night replaces the second library story, the job application asks the learner for advice, and tests guard duplicates and level names
+#### insights
+- The flag button derives its state instead of copying it in an effect
+#### settings
+- The segmented control wraps long labels instead of clipping them
+#### messages
+- Rename camelCase message keys so lazy messages find them again
+- Update call sites for the snake_case message keys
 
 ## 2026-11-11
 
 Taboo, letter tiles and a home screen that asks words by ear, eye and hand.
 
 ### New
-- Add a mock test per level with reading, listening, language, a rubric-scored writing task and a spoken task the browser transcribes
-- Show a writing rubric per level (task, vocabulary, accuracy, coherence) under the full-text grade
-- Add Formen: typed verb and adjective forms with partial credit for capitals, umlauts and typos
-- Add hand-checked gap sentences for Perfekt, Präteritum, Konjunktiv II, passive and genitive in Lücken füllen from A2
-- Add listening questions to placements and checkpoints: hear the word, pick its meaning
-- Add L1 error priors, so a new learner's grammar focus starts where speakers of their first language usually struggle
-- Offer OpenRouter as an opt-in with the learner's own key where WebGPU is missing, or always, and choose the chat model per learning language
-- Give every mode that reads aloud or uses a model a voice and language-model chooser in its settings sheet
-- Complete the Persian and Arabic interfaces
-- Add Taboo: describe a word without saying it or any word built on the same base, rated against the definition's key words, with a tutorial, offline grading and the definition on skip; it counts as a streak mode
-- Ask words in the quiz by meaning, sound, picture, typing, dictation or letter tiles; known words are recalled instead of recognised, and a learning style setting decides what comes first
-- Add pictures for 480 everyday words and a coverage report (`bun run pictures`)
-- Add letter tiles with physics on the home screen and after a finished round
-- Show a memory map on the progress page: one tile per word of the level, filled by how well it is remembered
-- Explain every case answer with a rule chain (cue, case, form) that builds itself
-- Define design tokens in OKLCH for colours, skills, type and motion, and pair every gender colour with a shape
-- Raise the type scale: no running text below 13 px
-- Put a shimmering golden stage behind Pro subscribers, and sell the store colours in the editor with an animated star and the price in the information bar
-- Show face and name on the progress page's profile card, with the look editor behind a button
-
-### Improved
-- Check bundle and pack budgets in CI, and load the reading catalogue on the home page only while a text is in progress (home 489 → 320 KB gzip)
-- Move customising onto the progress page with the colour bundles; WordCircle Pro sits with the streak once signed in with Telegram
+#### sentence
+- A writing rubric per language level (task, vocabulary, accuracy, coherence) under the full-text grade
+#### placement
+- A mock test per language level with reading, listening, language and a rubric-scored writing task
+- A spoken task in the mock test where the browser transcribes speech, scored with a spoken level rubric
+- Reading comprehension in the mock test, questions on one of the level's texts shown beside them
+#### progress
+- L1 error priors, so a new learner's grammar focus starts where speakers of their first language usually struggle
+- Customising opens right on the progress page with the colour bundles as part of it, the store page is gone, and WordCircle Pro sits with the streak when signed in with Telegram
+- The profile card shows face and name, the look editor opens on request, and the page reads properly in the dark theme
+- A memory map with one tile per word of the level, filled by how well the word is remembered
+#### grammar
+- Formen, typed verb and adjective forms with partial credit for capitals, umlauts and typos
+- Hand-checked gap sentences for Perfekt, Präteritum, Konjunktiv II, passive and genitive in Lücken füllen from A2
+- After each case answer a small chain builds itself and shows why: the cue, the case, the form
+#### app
+- Complete the Persian interface translation
+- Complete the Arabic interface translation
+- A voice and language-model chooser in the settings sheet of every mode that reads aloud or uses a model
+- Voice and model choice in the mode settings sheets as cards like in the settings page
+- Design tokens in OKLCH for colours, skills, type and motion, and a shape beside every gender colour
+- Letter tiles with a small physics step that can be grabbed and flicked
+#### conversation
+- Provider router with OpenRouter as an opt-in (own API key) where WebGPU is missing or always, and the chat model chosen per learning language
+#### settings
+- Device hardware and the GPU check together at the top of voices and models; Web Speech and no language model marked as the defaults
+#### streak
+- After a missed day a sheet on the start page offers the repair and WordCircle Pro to Telegram learners
+#### wordle
+- Word length as a row of choices like the language level instead of a dropdown
+#### profile
+- Colours for Telegram Stars carry an animated star with the price in the editor's information bar, bought right there, and a new Sets category replaces the separate bundles
+- A shimmering golden stage with twinkling sparkles behind the character of Pro subscribers
+#### taboo
+- Rate explanations locally and count Taboo as a streak mode
+- Add the Taboo game with a tutorial, offline grading and the definition on skip
+- Put Taboo on the home screen and in the progress activity view
+#### home
+- A home screen with a daily mix for ear, eye and hand, cards coloured and filtered by skill, and a dock for the hub pages
+#### vocab
+- Pictures for 480 everyday words, and rules for asking a word by meaning, sound, picture, typing, dictation or letter tiles
+- The word quiz asks through ear, eye and hand, recalls known words by typing or building them, and follows the learner's chosen style
 
 ### Fixed
-- Use logical start and end spacing, borders and mirrored arrows in the right-to-left interface, kept by a guard test
-- Turn the extra word lists into real stories in every level and reply to whoever spoke last
-- Restore the Persian, Arabic and story loader texts that were saved as question marks
-- Build grammar sentences that fit their noun (people, things, everything else) and follow the interface language in the headings and task lines
+#### story
+- Turn the C1 extra word lists into real stories
+- Turn the C2 extra word lists into real stories
+- Restore the story loader texts that were saved as question marks in several languages
+- Turn the A1 filler word lists into real stories and reply to whoever spoke last
+- Turn the A2 filler word lists into real stories and reply to whoever spoke last
+- Turn the B1 filler word lists into real stories and reply to whoever spoke last
+- Turn the B2 filler word lists into real stories and reply to whoever spoke last
+- Turn the C1 filler word lists into real stories
+- Turn the C2 filler word lists into real stories
+#### app
+- Logical start/end spacing, borders and alignment for the right-to-left interface, mirrored arrows, and a guard test
+- Replace the corrupted Persian and Arabic loader texts
+- Readable text in the dark theme on the dictionary, changelog, progress and writing pages
+#### progress
+- The customising with bundles and the Pro card on the progress page, left out of the commit that removed the store page
+#### grammar
+- Generated sentences fit their noun (people, things, everything else), and the headings follow the interface language
+- The rule chain's arrow uses a logical inset
+- The rule chain's arrow head uses a logical border
 
 ## 2026-11-10
 
 A store for Telegram Stars with WordCircle Pro, and speech models on the device.
 
 ### New
-- Streaks across every mode, a selectable daily goal and progress ring.
-- Today coach card, session recaps and continue cards.
-- Unified review ledger with a Repeat hub.
-- Milestones, weekly recap and ten achievements.
-- Reminders capped at one per day, with streak freezes and repair.
-- Shared word audio for Learn and Listen; learner avatar in the stories.
-- Short-sentence and full-text writing with on-device grading.
-- Dates, times and numbers follow the learned language; Settings → "Format like" switches back to the app language, with calendar and digit choices for Persian and Arabic.
-- Spoken forms for German and English numbers, ordinals and clock times.
-- Typed grammar-feature taxonomy and branded domain ids as the base for per-feature progress.
-- Version row in Settings and a "What's new" page listing every release offline.
-- Schedule reviews with FSRS-5; older entries keep their due dates
-- Record every answer in an on-device learning event log
-- Offer updates in a bottom sheet with a link to what's new
-- Build release notes from feat and fix commits, leaving out docs and chore
+#### writing
+- Grade with the on-device language model
+- Always grade with the on-device model and ask for its download before the first grade
+- Grade by rules without downloading the AI model, and switch between with and without AI once it is there
+#### data
+- Merge vocabulary catalogs for all languages
+#### types
+- Add branded domain ids, assertNever and the typed grammar-feature taxonomy
+#### format
+- Add learned-language formatters and German/English spoken forms
+- Show download sizes and speeds in the learner's number format
+- Show quiz counters, scores, recap minutes and ETAs in the learner's number format, and localise the listening progress line
+#### settings
+- Format dates and numbers like the learned language, with an app-language option
+- Show the app version and a bundled What's new page with unseen-release badges
 - Show changelog entries as bullets under separate feature and fix headings
-- Build a level ladder and per-skill readiness overview from scheduler states and events
 - Choose a target exam for weighted readiness
-- Show readiness ranges, the level ladder, known words and frequent mistakes
-- Draw three new face shapes, five eye styles and five noses
-- Unlock the new faces, eyes and noses with eight long-road achievements and per-language practice
-- Tag activity with its learning language
-- Focus the progress page on the selected learning language
-- Install updates automatically with a joyful Lilith instead of asking
+- Show model and voice downloads and loading into memory with the shared progress bar
+- Tell a downloaded model apart from one loaded into memory with distinct badges
+- Redesign settings as folding, animated sections with one-line summaries, shared row and segmented controls, and a device card with the WebGPU check
+- List the voice models like the chat models, with size class, number of voices, where they run and the download for this device
+#### release
+- Add CalVer versioning, a typed CHANGELOG.md parser and the release script
+- Build release notes from feat and fix commits, leaving out docs and chore
 - Pick the unseen releases' features and fixes for the what's new sheet
 - Celebrate each update with a what's new sheet, confetti and a bouncing Lilith
-- Introduce Mia, Tom and Lilith with an animated welcome flow, and let Lilith stroll between them on a walk cycle
-- Add a yes/no vocabulary placement model with invented words, then an adaptive placement exam with meaning, article and grammar questions and guessing-corrected scoring
-- Store placements as four-weekly checkpoints spaced by the daily word goal, with a trend and the next due date
-- Keep a weekly snapshot of level mastery and forecast when 80 % of the level will be known
-- Rebuild the progress page around exam preparation: a readiness ring, next steps, skill tiles, the level ladder and a step-by-step readiness explanation with the learner's own numbers
-- Name the grammar features each German prompt tests, label them in German and English, log tested and wrong answers, track accuracy per feature, and plan a session for the weakest feature from the home screen
-- Distinguish a downloaded model from one loaded into memory with badges, and always grade writing with the on-device model, asking for its download before the first grade
-- Add one progress component for downloads, loading into memory and updates, with Lilith walking around the word and story loaders
 - Add a fire to the what's new sheet's go button
-- Add a scripted dialogue engine with topics per partner, word questions and rule-checked answers in all seven languages, with reply suggestions and a with-or-without-AI switch once a model is there
-- Grade writing by rules without downloading the AI model
-- Play Telegram group games: open Wordle, Hangman and vocabulary rounds from a group session, post every round to the group's scoreboard and ask for the boards with `/top`
-- Sign a device in to its Telegram account through a one-time bot link, from settings or the save-your-progress hint, and out again
-- Add `/version` to the bot, with the app version and a link to its changelog entry
-- Redesign settings as four folding cards with one-line summaries, shared row and segmented controls, and a device card with a real WebGPU check (device plus a compute shader) before the first on-device model
-- Add false friends for learners coming from Russian, Ukrainian, Portuguese, English and German, with meanings in the learner's language
-- Run the word-order mode on a sentence builder that builds correct German and English sentences from a checked lexicon
-- Celebrate unlocks with a badge, rays, confetti and a one-tap way to wear the new item, and open game tutorials over the running round with game settings in a bottom sheet
-- Show quiz counters, scores, recap minutes and ETAs in the learner's number format
-- Sell character items, sets and a Pro subscription for Telegram Stars, with invoice links and payment records on the server, checked and booked by the bot
-- Let WordCircle Pro forgive one missed day a week before a freeze is used, on the device and on the server
-- Add the store's six colours as character items, with a page to try them on
-- Run Supertonic 3 voices on the device for every language the app teaches, with ten named voices on WebGPU or WebAssembly
-- Add Kokoro's 28 English voices and Kitten TTS's 8 voices (25 MB) through one StyleTTS 2 worker
-- Describe every engine fully in the registry (name, tier, footprint, licence, named voices) and list voice models like the chat models
-- Add an offline dictionary of the learning language: search words, forms and meanings across all levels, German cases and compound parts, listen and add to review
-- Drill clock times, dates, numbers and prices in German and English every other card, and read clock times and euro prices in German texts the way people say them
+- Link the full changelog in GitHub release notes
+#### review
+- Schedule reviews with FSRS-5 and migrate SM-2 entries without moving due dates
+#### progress
+- Add the append-only learning event log with daily compaction
+- Log review answers, reading questions and mode completions as learning events
+- Compute coverage, mastery, retained accuracy and readiness ranges per skill
+- Build a level ladder and per-skill readiness overview from scheduler states and events
+- Show readiness ranges, the level ladder, known words and frequent mistakes
+- Tag activity with its learning language
+- Focus the progress page on the selected learning language
+- Log writing scores and every hangman round as learning events
+- Save each placement as a checkpoint and show the trend and when the next is due
+- Keep a weekly snapshot of level mastery for forecasts
+- Forecast when 80 % of the current level will be known
+- Name frequent mistakes by grammar feature, e.g. Kasus · Dativ
+- Track accuracy per grammar feature from the event log
+- Show when the next checkpoint is due for the chosen daily goal
+- Add an exam coach with a readiness ring, next steps, skill tiles and the level ladder
+- Rebuild the progress page around exam preparation in the learning language, without milestones
+- Validate stored daily aggregates and the sync metadata with Valibot
+- Explain step by step how readiness is calculated, with the learner's own numbers per skill
+- Open the readiness explanation from a small question-mark button in a bottom sheet instead of a folding card
+- Log circle words, wordle rounds and the words used in conversation as learning events
 - Set a goal date for the level and see whether the forecast gets there in time
-- Show an offline pill, disable network-only buttons while offline and audit what works without a connection
-- Prepare story audio as a background job that outlives the page
-- Format reminders and Telegram numbers with the learner's digit choice
+#### pwa
+- Offer updates in a bottom sheet with a link to what's new
+- Install updates automatically with a joyful Lilith instead of asking
+- Report how far a new version's download is while it installs
+- Show Lilith walking with the update's real progress, hopping once it is fetched
+#### profile
+- Draw three new face shapes, five eye styles and five noses
+- Unlock the new faces, eyes and noses with eight long-road achievements and per-language practice
+- Celebrate unlocks with a badge, rays, confetti and a one-tap way to wear the new item
 - Reward ten friends joined through the invite link with an exclusive Telegram-blue top, announced in Telegram
-
-### Improved
+- Add the store's six colours as character items that unlock once bought
+#### app
+- Add an animated welcome flow that introduces Mia, Tom and Lilith
+- Greet first-time learners with the welcome flow instead of plain forms
+- Let Lilith stroll between Mia and Tom on the welcome screen
+- Open game tutorials over the running round and game settings in a bottom sheet
+- Show a one-time "Updated to …" snackbar and always link the update sheet to its changelog entry
+- Run a real WebGPU check (device plus a compute shader) once before the first on-device model, and gate the chat model on it
+- Make the start page more joyful: drifting letter tiles, a waving title, a hopping cast, cards that pop in and icons that wiggle
+#### assessment
+- Add a yes/no vocabulary placement model with invented words
+- Add the placement test page that sets the learner's level
+- Link the placement test from Settings and the progress page
+- Store placement results as four-weekly checkpoints with a trend
+- Space checkpoints by the daily word goal
+- Build real exam questions with guessing-corrected scoring and adaptive levels
+- Run the placement test as an adaptive exam with meaning, article and grammar questions
+- Listening questions in placements and checkpoints: hear the word, pick its meaning
+#### grammar
+- Name the grammar features each German prompt tests
+- Log wrong grammar answers against the features they test
+- Label every grammar feature in German and English
+- Record every tested feature, not only the wrong ones
+- False friends for learning German and English from Russian, Ukrainian, Portuguese, English and German, with meanings in the learner's language
+- Build correct German and English word-order sentences from a checked lexicon
+- Run the word-order mode on the sentence builder for German and English
+#### today
+- Plan a session for the weakest grammar feature
+- Suggest practising the weakest grammar feature on the home screen
+#### story
+- Give Lilith a walk cycle with stepping legs, a bobbing body and a swishing tail
+- Move the dialect setting into the stories' and listening's settings sheet
+#### offline
+- Add one download progress component for downloads, loading into memory and updates
 - Ask before large downloads on mobile data or with data saver on
-- Check that every locale matches the German keys and placeholders
-- Run every worker (WAV encoder, voices, on-device LLM) on one typed request/reply protocol
-- Validate every `api/` reply with Valibot through one typed fetch client, and port the server functions to TypeScript
-- Snapshot a v1.0.0 learner's local data and test that the current readers keep it
-- Make the start page more joyful: drifting letter tiles, a waving title, a hopping cast, cards that pop in and wiggly icons
-- Link the update sheet to its changelog entry
-- Log writing scores, hangman rounds, circle words, Wordle rounds and the words used in conversation as learning events
+- Warn on mobile data before downloading language models and voice packs
+- An offline pill, network-only buttons disabled while offline, and an audit of what works without a connection
+#### audio
+- Let Lilith really walk around the word and story loaders, with the shared progress bar
+- Prepare story audio as a background job that outlives the page, and offer to do something else meanwhile from the story and listening loaders
+#### bot
+- Add /version with the app version and a link to its changelog entry
+- Post WordCircle games in groups with /games, open them from Play with a server session, and show the group's scoreboards with /top
+- Check and record WordCircle store payments (items, sets, Pro renewals) through the server
+#### workers
+- Add a typed request/reply protocol shared by worker clients and workers
+#### sync
+- Validate every api/ reply with Valibot schemas through one typed fetch client
+- Validate the LLM grade JSON and Telegram's initData user with Valibot
+- Sign a device in to its Telegram account through a one-time bot link, and sign it out again
+- Sign in with Telegram from settings and the save-your-progress hint, and sign out again
+#### reminders
+- Format the numbers in PWA reminders with the learner's digit choice
+- Format the numbers in Telegram and push reminders with the learner's digit choice
+#### groups
+- Group leagues on the server, with weekly points scored from the streak state
+- A /groups page with weekly rankings, invites by link or code, and a home entry
+#### games
+- Telegram group games on the server: Play sessions for the bot and scores onto the group's scoreboard
+- Report Wordle, Hangman and vocabulary rounds to the group's Telegram scoreboard when opened from a group game, with the board after each round
+#### conversation
+- Add a scripted dialogue engine with topics per partner, word questions and rule-checked answers in all seven languages
+- Talk without AI through the scripted dialogue when no model is available, with reply suggestions and a with/without AI switch once it is
+#### store
+- Sell character items, sets and a Pro subscription for Telegram Stars: catalog, invoice links and payment records on the server
+- A /store page with the character editor, Pro and colours to try on and buy with Telegram Stars, linked from the progress page (or the save-progress offer while not signed in)
+#### streak
+- WordCircle Pro forgives one missed day a week before a freeze is used, on the device and on the server
+#### voice
+- Supertonic 3 voices on the device for every language the app teaches, ten named voices, WebGPU or WebAssembly
+- Kokoro (28 English voices) and Kitten TTS (8 voices, 25 MB) on the device through one StyleTTS 2 worker
+- Let the app's WebGPU check decide whether speech models run on WebGPU or WebAssembly
+#### dictionary
+- An offline dictionary of the learning language: search words, forms and meanings across all levels, German cases and compound parts, listen and add to review
+- Open a word from the reading sheet straight in the dictionary
+#### alltag
+- Drills for clock times, dates, numbers and prices in German and English, every other card
+#### listen
+- Read clock times and euro prices in German texts the way people say them
 
 ### Fixed
+#### data
+- Restore the directory listing in the catalog presence test
 - Define every German word and correct mistyped, misspelled and inflected headwords
+#### story
 - Correct the spelling of entstehen in a B2 story
-- Show wrong answers in red instead of greyed out, in texts, stories and quizzes
+- Turn the A2 extra word lists into real stories
+- Turn the B1 extra word lists into real stories
+- Turn the B2 extra word lists into real stories
+#### app
 - Translate the empty Telegram share text in four locales
+- Move the game toolbar to a thumb-reachable rail clear of Telegram's header
+- Close the in-game tutorial from the bottom, away from Telegram's header
+- Put the game toolbar back at the top next to the home button, keeping a header strip free in Telegram fullscreen
+- Keep space for late lines and answer buttons, centre the audio loaders when alone, and show the store notice as an overlay, so nothing jumps
+#### reading
+- Show wrong answers in red instead of greyed out, in texts, stories and quizzes
+#### sentence
+- Accept and store sentence_completed in the streak endpoint, so writing keeps the day after a sync
+- Suggest sich anziehen instead of the unidiomatic sich wecken in the morning-routine hint
+#### streak
+- Keep best_streak a number when an event leaves it unset, instead of storing NaN
+#### bot
+- Forward the app's sign-in, reminder and invite /start links to the server and reply with the result
+#### grammar
 - Decline weak masculine nouns, drop doubled adjective endings and keep verb examples right for every person
-- Keep the day after a sync by accepting `sentence_completed` in the streak endpoint, and keep `best_streak` a number when an event leaves it unset
-- Keep the game toolbar clear of Telegram's header
+#### vocab
+- Keep the speech status line's space in audio prompts
+#### voice
 - Remove VoxCPM, which never loaded in a stock browser runtime; its setting falls back to Piper and its 1.6 GB cache is freed
-- Serve Web Push from one serverless function so a deployment stays within the plan's function limit
+#### push
+- Serve the push key and the subscription from one serverless function
 
 ## 2026-11-09
 
@@ -759,6 +972,8 @@ A sentence mode, a two-mode writing screen and a spoken word explainer
 - Split composition into a short-sentence and a full-text mode
 
 ### Fixed
+#### types
+- Finish the strict-mode cleanup and warm the vocabulary cache in the data tests
 #### seo
 - List the sentence mode in the page metadata and Vercel rewrites
 
@@ -769,6 +984,14 @@ Settings speak German, and every story voice says what it is
 ### Fixed
 #### settings
 - Speak German in the settings and describe every story voice
+
+## 2026-11-07
+
+Changes across the app
+
+### Fixed
+#### types
+- Type the story casts, API endpoints and the Telegram test
 
 ## 2026-11-06
 
@@ -794,6 +1017,8 @@ Tablet layouts, a guided tutorial, and sturdier voices and downloads
 #### tutorial
 - Add a step-by-step tutorial view with an animated example per step, Back/Next, progress dots, arrow keys and a skip link
 - Walk through Wordle, Hangman and the word circle one step at a time with animated examples (tiles turning orange and green, letters filling the slots, a word traced across the wheel and dropping into the grid) before the guided first round
+#### bot
+- Keep the donation ledger in PostgreSQL instead of a SQLite file, and describe deploying the bot without naming hosts
 
 ### Fixed
 #### wordle
@@ -814,25 +1039,8 @@ Physical keyboards in every word game, a merged review ledger, Telegram sync and
 
 ### New
 #### conversation
-- Download several conversation models at once: fetch a model's files straight into WebLLM's cache without loading it onto the GPU, with per-model progress, speed, cancel and retry, resuming from shards already fetched
-#### circle
-- Slide back onto the previous wheel letter to undo the last one while tracing
-- Play with a physical keyboard: letters type in definitions mode and pick wheel bubbles in circle mode, Enter submits a traced word, Backspace takes a letter back and Escape clears; Enter on a focused wheel letter can now submit and Space no longer scrolls the page
-#### sync
-- Save progress snapshots per Telegram account on the server, pulled and pushed compare-and-set by linked devices, and report whether a device is linked
-- Collect the learner's progress from storage and merge it with the account's without losing anything (newest review entries, joined timelines and rewards, newer streak day, higher counters, this device's settings)
-- Keep a Telegram-linked device's progress in step with the account: merge the account's progress in at startup and right after linking (reloading once when it brings something new), then save every change, carrying offline progress over on the first save
-- Invite unlinked learners to save their progress with Telegram on the progress page and in the settings, and show when it was last saved once linked
-#### hangman
-- Resume an unfinished word after reload, play with the physical keyboard, reveal the word with article and meaning, and give per-letter feedback
-#### wordle
-- Play with a physical keyboard (letters incl. umlauts, Backspace, Enter for the next word) and keep a rejected guess on the board with a shake, a short buzz and a reason (not in this level, already tried, not enough letters) announced to screen readers, instead of wiping the row
-- Turn a checked row tile by tile so its colours appear one letter at a time, and pop each typed letter into its tile; both stay still with reduced motion
-- End each round with the answer, its article and meaning and the score once the last row has turned, read each checked row and used key out for screen readers, and name the chosen word length in the subtitle instead of always 'five letters'
-
-### Improved
-#### conversation
 - Trim the conversation models to four current ones: Qwen 3.5 at 2B, 4B and 9B and Gemma 4 E2B, recommended per language and size
+- Download several conversation models at once: fetch a model's files straight into WebLLM's cache without loading it onto the GPU, with per-model progress, speed, cancel and retry, resuming from shards already fetched
 #### settings
 - Unify all on-device models in one settings section: story voices (engine, quality, test, dialects) and the conversation model now sit together under Models & storage
 #### streak
@@ -840,8 +1048,20 @@ Physical keyboards in every word game, a merged review ledger, Telegram sync and
 - Make the daily streak quieter and more rewarding: a slim strip with the count, the last seven days and one gentle line replaces the streak and ember rows; game cards drop the 'counts today' pills and only show a small check once done; a short toast celebrates keeping the streak, brighter on milestones
 #### circle
 - Keep a revealed circle hint on screen while the player works on it: the idle hint and a tapped definition no longer vanish on the first letter, show as a small line under the current input, and clear once their word is solved
+- Slide back onto the previous wheel letter to undo the last one while tracing
+- Play with a physical keyboard: letters type in definitions mode and pick wheel bubbles in circle mode, Enter submits a traced word, Backspace takes a letter back and Escape clears; Enter on a focused wheel letter can now submit and Space no longer scrolls the page
 #### hangman
 - Add pure Hangman rules: playable words limited to letters the keyboard can type (no unwinnable CAFÉ on the German keys), win/loss and wrong-letter counting, physical key mapping and a validated saved-round format, with tests
+- Resume an unfinished word after reload, play with the physical keyboard, reveal the word with article and meaning, and give per-letter feedback
+#### sync
+- Save progress snapshots per Telegram account on the server, pulled and pushed compare-and-set by linked devices, and report whether a device is linked
+- Collect the learner's progress from storage and merge it with the account's without losing anything (newest review entries, joined timelines and rewards, newer streak day, higher counters, this device's settings)
+- Keep a Telegram-linked device's progress in step with the account: merge the account's progress in at startup and right after linking (reloading once when it brings something new), then save every change, carrying offline progress over on the first save
+- Invite unlinked learners to save their progress with Telegram on the progress page and in the settings, and show when it was last saved once linked
+#### wordle
+- Play with a physical keyboard (letters incl. umlauts, Backspace, Enter for the next word) and keep a rejected guess on the board with a shake, a short buzz and a reason (not in this level, already tried, not enough letters) announced to screen readers, instead of wiping the row
+- Turn a checked row tile by tile so its colours appear one letter at a time, and pop each typed letter into its tile; both stay still with reduced motion
+- End each round with the answer, its article and meaning and the score once the last row has turned, read each checked row and used key out for screen readers, and name the chosen word length in the subtitle instead of always 'five letters'
 
 ### Fixed
 #### circle
@@ -858,26 +1078,21 @@ Physical keyboards in every word game, a merged review ledger, Telegram sync and
 A model manager, a smarter review scheduler and stories that target weak words
 
 ### New
-#### conversation
-- Rework the conversation mode: random story characters with their own background and story memory, the level from the settings, level vocabulary in the prompt, a playful stage-and-stickers UI, and a place in the stories section
-#### settings
-- Add a Models & storage section: download the selected voices and the conversation model in one place with progress and live speed, see what is stored and how big it is, delete it, and ask the browser to keep downloads
-
-### Improved
 #### voice
-- Add VoxCPM2 as an experimental on-device engine (a WebGPU worker following the model card's generation loop) with a resumable, chunk-cached downloader for bad connections
+- Add VoxCPM2 as an experimental on-device engine (WebGPU worker following the model card's generation loop) with a resumable, chunk-cached downloader for bad connections
+- Remove the non-working OmniVoice and NeuTTS sketches and their unused files (see docs/voice-engines.md for why they are not wired in)
 #### conversation
 - Measure live download speed, starting with the conversation model download
-#### app
-- Make the app usable on bad connections: navigations fall back to the cached page after 3.5 s, and on-demand model workers and the ONNX runtime are kept once fetched
-#### settings
+- Rework the conversation mode: random story characters with their own background and story memory, the level from the settings, level vocabulary in the prompt, a playful stage-and-stickers UI, and a place in the stories section
 - Let learners pick the conversation model in the settings, from small to large with per-language recommendations, and show what each takes (download, GPU memory, fit warning) and what is in use (GPU, app memory, tokens per second)
+#### app
+- Add a Models & storage section to the settings: download the selected voices and the conversation model in one place with progress and live speed, see what is stored and how big it is, delete it, and ask the browser to keep downloads
+- Make the app usable on bad connections: navigations fall back to the cached page after 3.5 s, and on-demand model workers and the ONNX runtime are kept once fetched
+- Make vocabulary and grammar practice stick better: grade answers by speed, re-grade from the rating buttons, colour noun genders, reveal the word and meaning after audio prompts, space missed grammar items, and add subtle card motion and round progress dots
 #### review
 - Replace the fixed review ladder with an ease-based spaced-repetition scheduler: misses return within minutes, quick answers space further out, slow ones stay close, with stable per-item jitter
-#### vocab
-- Make vocabulary and grammar practice stick better: grade answers by speed, re-grade from the rating buttons, colour noun genders, reveal the word and meaning after audio prompts, space missed grammar items, and add subtle card motion and round progress dots
-#### stories
-- Target generated stories at the learner's weak spots: weight words by recent misses, lapses, low ease and overdue reviews from every mode, draw them at random by weight, ask articles more when they are a weakness, recall the weakest word at the end, and vary the weather
+#### story
+- Target generated stories at the learner's weak spots: weight words by recent misses, lapses, low ease and overdue reviews from every mode, draw them at random by weight for variety, ask articles more when they are a weakness, recall the weakest word at the end, and vary the weather
 
 ## 2026-11-03
 
@@ -885,33 +1100,49 @@ Talk out loud with an on-device partner, plus rewards, background audio and hapt
 
 ### New
 #### conversation
-- Add the conversation mode logic: target word picking, prompt building and word usage tracking
-- Add the on-device conversation model: WebLLM (Qwen 2.5 1.5B) running in a web worker over WebGPU
+- Add conversation mode logic: target word picking, prompt building and word usage tracking
+- Add on-device conversation model: WebLLM (Qwen 2.5 1.5B) running in a web worker over WebGPU
+- Keep WebLLM inside the conversation worker and out of the offline precache
+#### app
 - Add conversation mode: talk out loud with an on-device partner around five random words of a chosen level, with a transcript and replay buttons
+- Standardize voice engines behind one registry and add Supertonic 2 as an on-device engine in its own worker, with Piper fallback for languages it does not speak and a shared foreground-first queue
+- Add haptic feedback across the app (taps, right and wrong answers, wins, rewards) through one haptics module, with Telegram and iOS fallbacks, behind the existing settings switch
 #### profile
 - Add cosmetic rewards: one avatar item per mode, unlocked by playing that mode really well, with locked tiles in the editor and an unlock pop-up
-#### voice
-- Standardize voice engines behind one registry and add Supertonic 2 as an on-device engine in its own worker, with Piper fallback for languages it does not speak and a shared foreground-first queue
-
-### Improved
-#### pwa
-- Keep WebLLM inside the conversation worker and out of the offline precache
-#### voice
+#### audio
 - Keep audio rendering and model downloads running in the background across modes, with a priority queue so foreground speech never waits, WAV encoding in a worker and a corner badge showing background progress
-#### app
-- Add haptic feedback across the app (taps, right and wrong answers, wins, rewards) through one haptics module, with Telegram and iOS fallbacks, behind the existing settings switch
 
 ## 2026-10-29
 
 Ninety new German stories, five per level from A1 to C2
 
 ### New
-#### stories
-- Add ninety German stories, five per level from A1 to C2 across three themed sets, all built from vocabulary that had no story yet
+#### story
+- Add 5 new a1 German vocabulary stories using unused de.a1 words
+- Add 5 new a2 German vocabulary stories using unused de.a2 words
+- Add 5 new b1 German vocabulary stories using unused de.b1 words
+- Add 5 new b2 German vocabulary stories using unused de.b2 words
+- Add 5 new c1 German vocabulary stories using unused de.c1 words
+- Add 5 new c2 German vocabulary stories using unused de.c2 words
+- Add 5 a1 Germany stories using unused vocabulary
+- Add 5 a2 Germany stories using unused vocabulary
+- Add 5 b1 Germany stories using unused vocabulary
+- Add 5 b2 Germany stories using unused vocabulary
+- Add 5 c1 Germany stories using unused vocabulary
+- Add 5 German stories for level a1 using unused vocabulary
+- Add 5 c2 Germany stories using unused vocabulary
+- Add 5 German stories for level a2 using unused vocabulary
+- Add 5 German stories for level b1 using unused vocabulary
+- Add 5 German stories for level b2 using unused vocabulary
+- Add 5 German stories for level c1 using unused vocabulary
+- Add 5 German stories for level c2 using unused vocabulary
+#### app
+- Add helper scripts and snippet files for story generation
 
 ### Fixed
-#### stories
-- Fix the a1-extra3 story to use one more of its unused words
+#### story
+- Fix a1-extra3 to include one more unused word
+- Fix TypeScript 6.0.3, missing commas in germanStories, build passes
 
 ## 2026-10-28
 
@@ -930,9 +1161,17 @@ A tiny splash icon and a Telegram-safe layout
 Profile and achievements, legal pages, a fullscreen PWA and a smoother listen mode
 
 ### New
-#### bot
-- Add ptb-words: the WordCircle bot with Telegram Stars donations and a serverless donation Mini App
-- Add /set_cmd to set the bot's profile photo, name, description and short description
+- Play a bing when audio generation finishes
+- Let birds chirp under a blue sky
+#### app
+- Add two German test messages from local qwen3:8b and document TTS findings
+- Add ptb-words: WordCircle bot with Telegram Stars donations and a Serverless donation Mini App
+#### listen
+- Start a history clip right away when it is tapped
+- Chime between audios and carry on with the next clip
+- Keep the animated scene in step with the playing audio
+- Keep the audio playlist in a stable order
+- Describe the new hand-over between audios
 #### voice
 - Add recorded and Edge voices, shared word bank and loading ETA
 #### profile
@@ -944,6 +1183,9 @@ Profile and achievements, legal pages, a fullscreen PWA and a smoother listen mo
 - Add imprint, privacy and terms pages
 #### pwa
 - Run the installed app fullscreen without a URL bar
+#### bot
+- Add /set_cmd to set the bot's profile photo, name, description and short description
+- Show /set_cmd in the admin's command menu and open the donation tiers from a start=donate deep link
 #### telegram
 - Streak reminders from @word_circle_bot and embers for inviting friends
 - Take the player's profile from the Mini App launch
@@ -953,19 +1195,6 @@ Profile and achievements, legal pages, a fullscreen PWA and a smoother listen mo
 - Navy background with rings and letter tiles for the Telegram description picture
 - Trace the splash icon into a single one-colour path
 - Add a light splash icon for the navy background
-
-### Improved
-#### listen
-- Start a history clip right away when it is tapped
-- Chime between audios and carry on with the next clip
-- Keep the animated scene in step with the playing audio
-- Play a bing when audio generation finishes
-- Keep the audio playlist in a stable order
-- Describe the hand-over between listen audios
-#### stories
-- Let birds chirp under a blue sky
-#### bot
-- Show /set_cmd in the admin's command menu and open the donation tiers from a start=donate deep link
 
 ### Fixed
 #### home
@@ -979,45 +1208,42 @@ Profile and achievements, legal pages, a fullscreen PWA and a smoother listen mo
 A habit loop with a Today coach, recaps and milestones, plus far better story voices
 
 ### New
-#### story
 - Let reading, stories, grammar, listening and pronunciation feed the streak
-- Move Sonnenuntergang story to A2 and simplify
-- Show voice-download ETA on the story loading screen
-- Show an ETA while the story's clips are generated
-#### home
 - Add a Today coach to the home screen
-#### app
 - Give every practice session a recap and an undo
 - Unify review state in one ledger and add a Repeat hub
 - Add learning milestones and a weekly recap
-- Finish the habit loop with quick fixes and Lilith moods
-- Show birds when sky is blue
-#### streak
 - Add smarter reminders, streak repair and freeze UI
+- Finish the habit loop with quick fixes and Lilith moods
 - Let every game mode feed the daily streak
-#### listen
 - Share naturally spoken words between Learn and Listen
+- Move Sonnenuntergang story to A2 and simplify
+- Show birds when sky is blue
 - In listen mode read only correct answer for questions
-#### pwa
 - Run the PWA edge-to-edge without a URL bar
-
-### Improved
-#### voice
-- Fix mumbly character voices: use Thorsten Emotional model instead of old Piper 0.2.0 voices
-- Use MLS audiobook model for German cast: 236 distinct clear speakers
-- Add free Microsoft Edge TTS provider (no API key)
-- Add free TTS providers: Edge TTS, Supertonic 2/3, VoxCPM2, OmniVoice, NeuTTS Air
-- Add Edge TTS voice build script for character recordings
-- Add pre-recorded character voice playback (Piper-generated MP3s)
-#### story
+- Show voice-download ETA on the story loading screen
+- Show an ETA while the story's clips are generated
+#### app
 - Lazy-load vocabulary per language and auto-track wrong story words
+#### story
+- Use MLS audiobook model for German cast: 236 distinct clear speakers
+- Add pre-recorded character voice playback (Piper-generated MP3s)
+#### state
+- Add free Microsoft Edge TTS provider (no API key)
+#### voice
+- Add free TTS providers: Edge TTS, Supertonic 2/3, VoxCPM2, OmniVoice, NeuTTS Air
+#### deps
+- Add Edge TTS voice build script for character recordings
+
+### Fixed
+#### story
+- Fix mumbly character voices: use Thorsten Emotional model instead of old Piper 0.2.0 voices
 
 ## 2026-10-25
 
 Reading mode, a reworked listen mode and thirty more stories
 
 ### New
-#### story
 - Move story voice and dialect controls into a Stories settings section
 - Add twelve long-form German stories for listening, politics and science
 - Add a reading mode that shows the whole story and all questions at once
@@ -1025,27 +1251,42 @@ Reading mode, a reworked listen mode and thirty more stories
 - Show more detail and an estimate while story audio loads
 - Resume story audio loading where it stopped
 - Drop percentage, bar and countdown from the story audio loader
-- Restyle the story audio loader after the listen loading card
-- Show a progress bar and percentage while a story loads
-#### reading
 - Add a dedicated reading mode with one written text per level
+- Restyle the story audio loader after the listen loading card
 - Mark reading words and show their meaning in a bottom sheet
 - Explain genitive, number and current case in reading words
 - Open character and article sheets while reading
+- Show a progress bar and percentage while a story loads
 - Hint that marked reading words repeat more often
-#### app
 - Explain every German A1 word
-
-### Improved
 #### story
 - Add simple A1 and A2 stories
 - Add B1 banker and Tagesschau stories with banker character
 - Rework listen mode around one story per session
+- Add regional dialect voices and a setting to turn them off
+- Read German numbers and Röschen correctly
 - Show story scenes in listen history and player
 - Show one card per listen story with its level
 - Keep story speech in sync with sound effects
+- Use high quality Piper narrators where available
+- Generate all listen audios for a level at once
 - Prepare full natural story audio when a story opens
 - Add Hessian innkeeper character and story audio loading state
+- Restore story mode questions and add six new German stories (A1-C2)
+- Update stories, listen mode, settings and sounds
+#### i18n
+- Add missing home group and grammar message keys
+#### app
+- Fetch uncached navigations instead of serving the app shell
+- Update installed apps to new builds before play
+- Use unicode middle dot instead of 'dot' in listen audio text
+- Remove audio progress text from listen player
+#### settings
+- Explain the standard and natural voice options
+- Add share icon to the share button
+- Add on-device voice model quality and download sizes
+- Move dialects toggle from behavior to voice settings
+#### stories
 - Show title, level and progress in audio loading state
 - Add a1-restaurant with A1 vocabulary
 - Add a2-haircut with A2 vocabulary
@@ -1055,103 +1296,69 @@ Reading mode, a reworked listen mode and thirty more stories
 - Add b1-car-repair with B1 vocabulary
 - Add b2-conference with B2 vocabulary
 - Add b2-job-application with B2 vocabulary
-- Restore story mode questions and add six new German stories (A1-C2)
-- Update stories, listen mode, settings and sounds
-#### grammar
-- Add missing home group and grammar message keys
-#### pwa
-- Fetch uncached navigations instead of serving the app shell
-- Update installed apps to new builds before play
-#### voice
-- Add regional dialect voices and a setting to turn them off
-- Explain the standard and natural voice options
-- Read German numbers and names like Röschen correctly for speech
-- Use high quality Piper narrators where available
-- Add on-device voice model quality and download sizes
-#### app
-- Add the share icon to the share button
 #### listen
-- Generate all listen audios for a level at once
-- Use a middle dot instead of "dot" in the listen audio text
-- Remove the audio progress text from the listen player
 - Auto-start playback when selecting an audio from the history list
-#### settings
-- Move dialects toggle from behavior to voice settings
-#### reading
-- Stop underlining character names in reading
 
 ### Fixed
-#### listen
-- Fix the listen mode runtime and lengthen the single-word question pauses
-- Keep listen mode audio in the current learning language
-#### story
 - Make story voices clearer and keep Enzo's Italian accent subtle
+- Keep listen mode audio in the current learning language
 - Read saved story progress on every visit to the page
 - Keep the story loading card compact in short viewports
 - Rewrite the stories, reading and listen routes on Vercel
 - Read stories as one continuous text without placeholders
+#### story
+- Fix listen mode runtime and lengthen single-word question pauses
 
 ## 2026-10-24
 
 Natural story voices, custom dropdowns and a shareable app
 
 ### New
-#### wordle
 - Add help tooltips for wordle length and reverse spelling settings
-#### pwa
 - Offer PWA installation from the app
-#### streak
 - Send streak reminders without a server
-#### story
 - Improve natural story narration, pacing and highlights
-- Add a full-story listening mode
-#### app
 - Add custom dropdowns
-#### voice
 - Show natural voice download progress and ETA
 - Use natural voices for pronunciation samples
-#### listen
+- Add a full-story listening mode
 - Save listen-mode audio so sessions can be resumed
-
-### Improved
 #### story
 - Highlight each word as stories are read aloud, add natural on-device story voices, ask for meanings in practice stories and vary story details between playthroughs
 - Cast German story characters from 236 measured MLS speakers and keep the voice worker from stalling in long stories
 - Increase pause after questions in story mode
+- Add longer break after single word questions
 - Update listen mode: add sfx support, longer sessions, single-audio story flow, new track controls
 - Auto-generate next story on end, add chime, sync animation
+- Normalize number separators for speech
 #### voice
 - Keep tuning the story voices to sound more natural
-- Normalize number separators for speech
-#### app
-- Add longer break after single word questions
-- Add wind sound effect
 #### settings
 - Add share button and OG metadata; adjust settings labels
+#### sounds
+- Add wind sound effect
 #### home
 - Localize home page labels
 
 ### Fixed
-#### settings
 - Resolve Svelte event handler syntax error for settings tooltips
-#### voice
 - Map Piper phonemes per model and steady the voice rhythm
-#### app
 - Give spoken dashes a short thinking break
-#### listen
-- Fix syntax errors in the listen mode
+#### story
+- Fix syntax error in ListenMode
 
 ## 2026-10-21
 
 More than twenty German stories and their scenes, from A1 to C2
 
-### Improved
+### New
 #### story
 - Add Ali, Robert, Bauer Fritz, Tobias, Selma, Kumar and Simon as German-only story characters
 - Stage story characters, add station announcements, more moods, held props, and speak German abbreviations with German letter names
 - Add an A1 German story about Lilith's third birthday with a fish cake, candles, colors and times
 - Add an A2 German Christmas Eve story at Oma's with the tree's colors, a delayed train, presents and lots of numbers and times
 - Add an A2 German New Year's Eve story where Mia, Tom and Kumar share their resolutions, count down and watch colorful fireworks
+- Let household events change the German word evening with Lilith
 - Add a B1 German story where Tobias coaches Leo in the park on setting concrete, measurable fitness goals
 - Add a B1 German story about saying goodbye to Opa at home with nurse Selma and remembering him with Oma afterwards
 - Add the German A2 story Kumar lernt Deutsch
@@ -1166,93 +1373,91 @@ More than twenty German stories and their scenes, from A1 to C2
 - Add a B2 German story where Sabine questions the learner about a tangled crossing accident, grows suspicious under a single lamp, and Tom clears it up as an eyewitness
 - Add a B1 German story where the fuse trips in the dark flat, Kumar trips it again, and Robert the handyman explains the overloaded circuit
 - Add the German A2 story Psst! Ein Morgen im Wald, with a forest scene, a deer and a fox
+- Let morning mist drift through the forest scene
 - Add the German A2 story Auf der Alm, with an Alps scene and an eagle circling overhead
 - Add the German B1 story Beim Märchenkönig, with a Neuschwanstein scene and König Ludwig
 - Add two German A2 stories at Lake Constance, at Lindau harbour and on the flower island of Mainau, each with its own scene
 - Add the German B1 story Kreidefelsen und Fischbrötchen, with a Rügen cliffs scene and a seagull
 - Add the German B1 story Berlin mit Albert, with a Berlin scene
 - Add the German A2 story Ein Tag in Hamburg, with a Hamburg harbour scene
+- Let Simon talk like a true Hamburger in Ein Tag in Hamburg
 - Add the German A2 story München mit Hans, with a Marienplatz scene
 - Add the German B1 story Ein Tag in Köln, with a Cologne scene and a crow
 - Add the German B2 story Mainhattan, with a Frankfurt scene
 - Draw the farm, zoo and shop scenes and the farm and zoo animals, give them sounds, add more questions and include the German-only stories
 - Pick a random unread story of the nearest level instead of always the first one, so Story mode no longer opens the zoo story every time at A2
-#### app
+#### vocab
 - Show color emoji with the German word in the emoji quiz and always include the correct number answer
 - Add simple animals to the emoji quiz
-- Let household events change the German word evening with Lilith
-- Let morning mist drift through the forest scene
-- Let Simon talk like a true Hamburger in Ein Tag in Hamburg
-#### pwa
-- Serve every page from the service worker cache so the installed app opens offline and on flaky connections: precache each page route's own HTML, answer navigations cache-first with the shell as fallback, and cache pages individually so a redirect-only route cannot fail the whole install
+#### app
+- Serve every page from the service worker cache so the installed app opens offline and on flaky connections - Precache each page route's own HTML instead of only the home shell, deriving the list from $app/manifest routes because prerendered is empty when the worker is built. - Answer navigations cache-first, falling back to the shell, so the browser's offline page never appears while a request hangs or fails. - Cache pages individually so a route without a page of its own (e.g. /stats, which only redirects) cannot fail the whole install
 
 ## 2026-10-20
 
 Story mode with Lilith and friends, a progress page, and a tablet layout
 
 ### New
-#### stories
+#### seo
+- Add per-page Open Graph tags and generated preview images
+#### story
 - Add story mode with SVG characters and first-name onboarding
 - Add Lilith, character voices, lip sync, sound effects and generated stories
+- Read story narration in a deep, calm male voice
 - Read story narration aloud, give each character a distinct voice and replay sound effects
-- Add German stories
-#### app
 - Add the Companion component that shows a story character reacting alongside a game mode
-
-### Improved
+- Add theatre lighting, weather, Lilith's hearts and Bello's ball to stories, and continue after a right answer
+- Pause between story sentences, strengthen intonation and show the question above the answers
 #### app
-- Add per-page Open Graph tags and generated preview images
 - Upgrade to SvelteKit 3 and add a responsive tablet/desktop layout
+- Rework the stats page into a playful progress page at /progress
 - Add Lilith, Tom and Mia as companions in the game modes and force LF line endings
 #### home
 - Make the UI more playful, with Lilith sitting on the home screen
-- Turn home entries into links with directional view transitions, tidy the home header and fix quiz casing
-#### pronunciation
-- Simplify pronunciation UI, add word meaning and spoken correction
-#### pwa
-- Fix 404s from the missing service worker and extend the playful styling
-#### stories
-- Read story narration in a deep, calm male voice
-- Add theatre lighting, weather, Lilith's hearts and Bello's ball to stories, and continue after a right answer
-- Pause between story sentences, strengthen intonation and show the question above the answers
-- Refine the stories, their scenes, voices and generated content
-#### progress
-- Rework the stats page into a playful progress page at /progress
-- Split progress per language into vocabulary and grammar and calm down the page
 #### vocab
+- Simplify pronunciation UI, add word meaning and spoken correction
+#### grammar
+- Split progress per language into vocabulary and grammar and calm down the page
+#### progress
 - Show top and tricky words when opening a language card and let Lilith mirror the streak
+#### stories
+- Refine the stories, their scenes, voices and generated content
+- Add German stories
 
 ### Fixed
-#### pronunciation
-- Match pronunciation input by sound instead of loose spelling and stop stale results leaking into the next word
+#### vocab
+- Fix pronunciation voice input: match by sound instead of loose spelling, stop stale results leaking into the next word
 - Fix pronunciation voice input on phones
+#### app
+- Fix 404s from the missing service worker and extend the playful styling
+- Turn home entries into links with directional view transitions, tidy the home header and fix quiz casing
 
 ## 2026-09-11
 
 Crossword input settles, grids shrink, home cards show the streak
 
-### Improved
+### New
 #### circle
-- Replace crossword wheel with keyboard input, fix stale definitions round, polish UI
 - Restore circle wheel input, shrink grids, color home cards by streak status
 - Restore full-height crossword container after shrink overcorrected it
 
 ### Fixed
+#### circle
+- Keep pronunciation self-healing after errors; fix Kreuzwort routing through tutorial
 #### app
-- Keep pronunciation self-healing after errors and fix Kreuzwort routing through the tutorial
+- Replace crossword wheel with keyboard input, fix stale definitions round, polish UI
 
 ## 2026-09-10
 
 Fixes across Hangman, pronunciation and the crossword, with a 2×2 home grid
 
-### Improved
+### New
 #### home
-- Make the home screen cards fully clickable and rename the crossword+definitions tile
+- Make home screen cards fully clickable, rename crossword+definitions tile
 
 ### Fixed
 #### app
-- Fix the Hangman keyboard, pronunciation feedback and pull-to-refresh, and add a crossword definitions mode
-- Fix the pronunciation verification stall, show crossword definitions on verticals, soften the UI and use a 2×2 home grid
+- Fix hangman keyboard, pronunciation feedback, pull-to-refresh; add crossword definitions mode
+- Fix pronunciation verification stall, crossword definitions on verticals; soften UI, 2x2 home grid
 
 ## 2026-09-02
 
@@ -1261,57 +1466,56 @@ False friends, cleaner German vocabulary and better pronunciation feedback
 ### New
 #### vocab
 - Add false friends and IPA with speech matching, and fix the root page and the grammar highlights
+#### pronunciation
+- Enhance pronunciation feedback with speech matching, a Hangman tutorial and a reworked pronunciation mode
 
-### Improved
+### Fixed
 #### app
 - Polish the UI across the home, grammar, vocabulary and Wordle screens
 #### data
 - Clean up the German vocabulary lists
-#### pronunciation
-- Enhance pronunciation feedback with speech matching, a Hangman tutorial and a reworked pronunciation mode
 
 ## 2026-09-01
 
 Hangman joins, Wordle gets lengths and explanations, and grammar grows
 
 ### New
-#### hangman
-- Add Hangman mode, with Wordle explanations
-
-### Improved
-#### grammar
+#### circle
 - Add round loading feedback and grammar error mark
+#### grammar
 - Keep grammar answer feedback visible
 - Expand grammar exercises with property prompts
-- Expand grammar paths and add pronunciation practice
 - Refine grammar determination highlights
-- Add sentence ordering grammar mode
 #### wordle
 - Gray out unmatched used Wordle letters
-- Fix gray styling for unmatched Wordle keys
 - Allow configurable Wordle word lengths
-#### pronunciation
-- Add realtime pronunciation waveform
+- Add Hangman mode and Wordle explanations
+#### app
+- Expand grammar paths and add pronunciation practice
 #### vocab
+- Add realtime pronunciation waveform
 - Add Alltag vocabulary mode
-#### alltag
+- Add sentence ordering grammar mode
 - Focus Alltag number practice on seven
+
+### Fixed
+#### wordle
+- Fix gray styling for unmatched Wordle keys
 
 ## 2026-08-31
 
 A grammar mode, intro stats and more German words
 
 ### New
-#### grammar
-- Add the grammar mode with adjective, case and verb exercises
-
-### Improved
 #### home
 - Add the intro and learning stats, with better spaced repetition
+#### grammar
+- Add a negative sound, fix Wordle issues, add the grammar mode and more words
+- Add the grammar mode with adjective, case and verb exercises
+
+### Fixed
 #### vocab
 - Fix UI issues and add more German A2 and B1 words
-#### app
-- Add a negative sound, fix Wordle issues and add more words
 
 ## 2026-08-30
 
@@ -1320,8 +1524,6 @@ A stats page, the final typefaces and one vocabulary structure
 ### New
 #### progress
 - Add a stats page with learning statistics and a slimmer Wordle tutorial
-
-### Improved
 #### design
 - Add the DM Sans and DM Serif Display typefaces and tidy the styles
 #### data
@@ -1331,131 +1533,103 @@ A stats page, the final typefaces and one vocabulary structure
 
 A code cleanup and a settings/stats layout that scales
 
-### Improved
+### New
 #### app
-- Split the Wordle tutorial into its own page and tidy the codebase
-- Move the settings content into its own page and add a stats page, restructuring the layout
+- Split the Wordle tutorial into its own page and tidy up the codebase
+- Move the settings into their own page and add a stats page
 
 ## 2026-08-28
 
 One vocabulary catalog for every language
 
-### Improved
-#### data
-- Merge the vocabulary catalogs
+### New
+- Merge vocabulary catalogs
 
 ## 2026-08-27
 
 Saved Wordle rounds and marked keys
 
-### Improved
-#### wordle
-- Mark used Wordle keys
+### New
 - Persist active Wordle games locally
+
+### Fixed
+- Lock Bun deployment and mark used Wordle keys
 
 ## 2026-08-26
 
 Wordle and learning modes, a settings page, co-op rooms and a branded 404
 
 ### New
-#### app
-- Add co-op rooms through a Vercel serverless function
-- Route the game modes and refine Wordle input
+- Add Vercel serverless co-op rooms
+- Add idle definition hints and refine settings
+- Add level-based learning and wordle modes
+- Route game modes and refine wordle input
+- Refine mobile wordle and learning interactions
+- Refine learning entry and review flow
+- Move settings to a dedicated page
 - Add streak reminders and multilingual vocabulary metadata
-#### circle
-- Add idle definition hints and refine the settings
-#### wordle
-- Add level-based learning and Wordle modes
-#### settings
-- Move the settings to a dedicated page
-
-### Improved
-#### circle
-- Tighten the bubble selection sizing
-- Widen the wheel and the completion rail
-#### wordle
-- Use keyboard-only Wordle input
-- Refine mobile Wordle and the learning interactions
-#### vocab
-- Refine the learning entry and review flow
-- Clarify the vocabulary answer feedback
+#### app
+- Tighten bubble selection sizing
+- Widen wheel and completion rail
+- Clarify vocabulary answer feedback
 
 ### Fixed
-#### deploy
 - Allow Vercel to detect SvelteKit
-- Restore the static WordCircle release
-- Restore the Bun deployment commands
-#### vocab
+- Restore static WordCircle release
 - Submit vocabulary definition answers reliably
-#### app
-- Add a static route fallback and a branded 404
-- Serve the branded static 404 page
-#### wordle
-- Refine the game navigation and Wordle input
+- Add static route fallback and branded 404
+- Serve branded static 404 page
+- Refine game navigation and wordle input
+- Restore Bun deployment commands
 
 ## 2026-08-25
 
 CEFR vocabulary, interface locales, a first-play tutorial and an installable PWA
 
 ### New
-#### vocab
-- Add a commonality-based word puzzle
-#### app
-- Restore the level controls and dark mode
-- Add a first-play tutorial
-#### pwa
-- Add an install prompt and repair the PWA delivery
-#### i18n
-- Add a Persian interface sharing link
+- Add commonality-based word puzzle and PWA
+- Restore level controls and dark mode
+- Add install prompt and repair PWA delivery
+- Expand German vocabulary and add Wiktionary help
+- Add first-play tutorial
+- Align vocabulary with CEFR sources
+- Add Persian interface sharing link
 - Add Paraglide interface locales
-
-### Improved
-#### app
-- Restore words-sv to the CEFR version
-#### vocab
-- Expand the German vocabulary and add Wiktionary help
-- Align the vocabulary with the CEFR sources
-#### settings
-- Refine the input and settings controls
+#### home
+- Refine input and settings controls
 
 ### Fixed
-#### app
-- Restore the minimal game UI and the settings icons
-- Replace the input with an unblurred completion state
-- Clear the idle input preview branding
-- Remove the dark completion confetti
-- Simplify the completion and preserve German characters
-- Title-case the German Wiktionary links
-#### pwa
-- Register the PWA assets for Android Chrome
+- Restore minimal game UI and settings icons
+- Restore words-sv to CEFR version
+- Replace input with unblurred completion state
+- Clear idle input preview branding
+- Remove dark completion confetti
+- Simplify completion and preserve German characters
+- Title-case German Wiktionary links
+- Register PWA assets for Android Chrome
 
 ## 2026-08-22
 
 WordCircle is born: the circle game, a crossword, levels and an offline app
 
 ### New
-#### app
-- Start the WordCircle project: a SvelteKit game managed with Bun
-- Build the first WordCircle: a SvelteKit game with DaisyUI, Unplugin Icons, separate German and English word lists, a crossword grid and a swipeable letter wheel
-- Add separate JSON word lists, language and dark-mode settings, haptic feedback, bubbly letters, success animations and confetti for solved rounds
+- Add offline PWA and repeat-letter puzzles
+- Generate spaced random crossword rounds
+- Restore active crossword after refresh
 - Relocate controls and persist round totals
+- Randomize distinct reversed crossword rounds
+- Expand word lists and compact game layout
 - Add backward word setting
 - Expand German noun pool
 - Add solve time and scrollable grid
 - Lock viewport and refine game chrome
-#### pwa
-- Add offline PWA and repeat-letter puzzles
-#### circle
-- Generate spaced random crossword rounds
-- Restore active crossword after refresh
-- Randomize distinct reversed crossword rounds
-#### vocab
-- Expand word lists and compact game layout
 - Add CEFR vocabulary levels
+#### app
+- Start the WordCircle project as a SvelteKit app managed with Bun
+- Build the first WordCircle with DaisyUI, Unplugin Icons, separate German and English word lists, a crossword grid and a swipeable letter wheel
+- Add separate JSON word lists, language and dark-mode settings, haptic feedback, bubbly letters, success animations and confetti for solved rounds
 
 ### Fixed
-#### app
 - Configure Vercel static build output
 - Remove stray puzzle artifacts
-#### settings
 - Keep settings close control accessible
