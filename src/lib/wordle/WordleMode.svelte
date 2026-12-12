@@ -333,7 +333,7 @@ target = candidates.length > 0 ? (candidates[Math.floor(Math.random() * candidat
     {#if practiceActive && tutorialRound}
       <div class="wordle-play">
         <div class="wordle-tray wordle-tray-practice">
-          <WordleGrid rows={2} wordLength={5} {entries} currentGuess={practiceFinished ? '' : guess} {revealRow} ariaLabel={labels.title} playing={!practiceFinished} compact />
+          <WordleGrid rows={2} wordLength={5} {entries} currentGuess={practiceFinished ? '' : guess} {revealRow} ariaLabel={labels.title} playing={!practiceFinished} compact {language} direction={direction} />
         </div>
         {#if practiceFinished}
           <p class="wordle-prompt wordle-prompt-done">{practiceCompleteLabel}</p>
@@ -356,7 +356,7 @@ target = candidates.length > 0 ? (candidates[Math.floor(Math.random() * candidat
           <span class="wordle-reg tr" aria-hidden="true"></span>
           <span class="wordle-reg bl" aria-hidden="true"></span>
           <span class="wordle-reg br" aria-hidden="true"></span>
-          <WordleGrid rows={maxAttempts} {wordLength} {entries} currentGuess={guess} {invalid} {revealRow} {markLabels} playing={!roundOver} ariaLabel={labels.title} explainLabel={(word) => m.wordle_explain({ word }, { locale: settings.interfaceLocale })} onExplain={(word) => (explanationWord = explanationWord === word ? null : word)} />
+          <WordleGrid rows={maxAttempts} {wordLength} {entries} currentGuess={guess} {invalid} {revealRow} {markLabels} playing={!roundOver} ariaLabel={labels.title} explainLabel={(word) => m.wordle_explain({ word }, { locale: settings.interfaceLocale })} onExplain={(word) => (explanationWord = explanationWord === word ? null : word)} {language} direction={direction} />
         </div>
         {#if explanation}<div class="note-play pop-in flex items-start gap-[.45rem] max-w-[min(100%,28rem)] p-[.55rem_.7rem] text-accent text-[.84rem] font-bold leading-[1.35]"><IconHelp class="w-[.9rem] h-[.9rem] flex-none mt-[.05rem]" aria-hidden="true" /><span lang={language} dir={direction}>{explanation.definition ?? noDefinitionLabel}<a class="ms-1 font-extrabold underline underline-offset-2" href={explanation.href} target="_blank" rel="noreferrer">Wiktionary</a></span></div>{/if}
         <p class="wordle-notice" role="status" aria-live="polite">{notice}</p>
@@ -443,6 +443,15 @@ target = candidates.length > 0 ? (candidates[Math.floor(Math.random() * candidat
   .wordle-combo :global(.wordle-combo-icon) { width:1rem;height:1rem;flex:none; }
   :global(html.dark) .wordle-combo { background:rgba(251,191,36,.14);color:#fcd34d;border-color:#f59e0b; }
   @keyframes combo-pop { 0% { opacity:0;transform:scale(.7) translateY(.3rem); } 60% { transform:scale(1.08) translateY(-.05rem); } 100% { opacity:1;transform:scale(1) translateY(0); } }
+
+  /* A desktop sheet is wide enough to put the keyboard beside the board instead of under it;
+     below this width the stacked phone layout stays exactly as it is. */
+  @media (min-width:1200px) {
+    .wordle-inner { grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:clamp(1.5rem,4vw,3rem); }
+    .wordle-head { grid-column:1 / -1; }
+    .wordle-play { grid-column:1;grid-row:2; }
+    .wordle-keys { grid-column:2;grid-row:2;align-content:center; }
+  }
 
   @media (prefers-reduced-motion:reduce) { .wordle-result,.wordle-seal,.wordle-combo,.wordle-dot.used,.wordle-dot.current { animation:none; } }
 </style>

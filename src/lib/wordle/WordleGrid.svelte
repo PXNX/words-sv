@@ -4,7 +4,7 @@
 
   type Entry = { word: string; marks: WordleMark[] };
 
-  let { rows, wordLength = 5, entries, currentGuess = '', ariaLabel, compact = false, invalid = false, revealRow = -1, playing = true, markLabels, explainLabel = (word) => word, onExplain }: { rows: number; wordLength?: number; entries: Entry[]; currentGuess?: string; ariaLabel: string; compact?: boolean; invalid?: boolean; revealRow?: number; playing?: boolean; markLabels?: Record<WordleMark, string>; explainLabel?: (word: string) => string; onExplain?: (word: string) => void } = $props();
+  let { rows, wordLength = 5, entries, currentGuess = '', ariaLabel, compact = false, invalid = false, revealRow = -1, playing = true, markLabels, explainLabel = (word) => word, onExplain, language = '', direction = 'ltr' }: { rows: number; wordLength?: number; entries: Entry[]; currentGuess?: string; ariaLabel: string; compact?: boolean; invalid?: boolean; revealRow?: number; playing?: boolean; markLabels?: Record<WordleMark, string>; explainLabel?: (word: string) => string; onExplain?: (word: string) => void; language?: string; direction?: 'ltr' | 'rtl' } = $props();
 
   /** "TASSE: T in the right place, A …" so a checked row reads as its result, not five bare letters. */
   function describe(entry: Entry): string {
@@ -31,7 +31,7 @@
     {@const entry = entries[row]}
     {@const entryLetters = entry ? Array.from(entry.word) : []}
     {@const won = row === revealRow && !!entry && entry.marks.every((mark) => mark === 'correct')}
-    <div class="wordle-row flex items-center gap-[.35rem]" class:active={playing && !entry && row === entries.length} style:--row={row}>
+    <div class="wordle-row flex items-center gap-[.35rem]" class:active={playing && !entry && row === entries.length} style:--row={row} lang={language || undefined} dir={direction}>
       <div class="grid gap-[clamp(.2rem,1vw,.34rem)]" class:wordle-shake={invalid && row === entries.length} role={entry && markLabels ? 'img' : undefined} aria-label={entry && markLabels ? describe(entry) : undefined} style={`grid-template-columns:repeat(${wordLength},minmax(0,clamp(1.6rem,${Math.min(10, 48 / wordLength)}vw,2.55rem)));`}>
       {#each Array(wordLength) as _, column}
         {@const letter = entry ? entryLetters[column] ?? '' : row === entries.length ? guessLetters[column] ?? '' : ''}

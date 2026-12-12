@@ -163,6 +163,8 @@
     const element = event.target as HTMLElement | null;
     if (element?.closest('input, textarea, select, [contenteditable="true"]')) return;
     if (event.key === 'Enter') {
+      // A focused button (Next) or link (Wiktionary) owns its Enter, especially after a win.
+      if (element?.closest('button, a')) return;
       if (won) { event.preventDefault(); start(); }
       return;
     }

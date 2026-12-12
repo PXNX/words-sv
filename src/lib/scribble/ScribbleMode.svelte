@@ -26,6 +26,7 @@
   import { answerOptions, checkGuess, DIFFICULTIES, drawableWords, pickDifficulty, pickWords, roundPoints, roundTiming, type Difficulty, type ScribbleSpeed, type ScribbleTime } from './scribble';
   import { radioStep } from '#lib/learn/choiceNav.js';
   import { isTypingTarget, quizKeyAction } from '#lib/learn/keyboard.js';
+  import { isModalOpen } from '#lib/app/modal.js';
   import IconCheck from '~icons/material-symbols/check-rounded';
   import IconCross from '~icons/material-symbols/close-rounded';
   import IconTimer from '~icons/material-symbols/timer-rounded';
@@ -186,7 +187,10 @@
     stopTimer();
     choices = pickWords(words, 3);
     target = '';
+    // The previous round's answer list must not answer for this one.
+    options = [];
     lines = 0;
+    resetAnswer();
     view = 'choose';
   }
 
@@ -218,10 +222,11 @@
   }
 
 
-  // On a desktop the guess options answer by number (1-4), like the other quizzes.
+  // On a desktop the numbered options answer by number (1-4), like the other quizzes. Only the
+  // views that actually show numbered buttons take part: the 'choose' grid has none.
   function handleOptionsKeydown(event: KeyboardEvent) {
-    if (finished || spell || event.metaKey || event.ctrlKey || event.altKey || isTypingTarget(event.target)) return;
-    if (view !== 'guess' && view !== 'choose') return;
+    if (isModalOpen() || finished || spell || event.metaKey || event.ctrlKey || event.altKey || isTypingTarget(event.target)) return;
+    if (view !== 'guess' && view !== 'friend') return;
     const action = quizKeyAction(event.key, { choices: options.length, answer: null });
     if (action?.type !== 'choose') return;
     const option = options[action.index];
@@ -402,7 +407,11 @@
     gap: 1rem;
     width: 100%;
     max-width: 64rem;
-    min-height: 100%;
+    /* The shell is a fixed-height, overflow:hidden flex column: fill it and scroll inside, so a
+       short window can still reach the bottom of the draw pad and its Done button. */
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
     margin-inline: auto;
     padding: clamp(1rem, 4vw, 2rem) clamp(.8rem, 3vw, 1.5rem) 2.5rem;
   }

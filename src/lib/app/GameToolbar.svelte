@@ -5,7 +5,7 @@
   tutorial opens by itself, and its start button may begin the game's guided practice round.
 -->
 <script lang="ts">
-  import { onMount, type Snippet } from 'svelte';
+  import { onMount, tick, type Snippet } from 'svelte';
   import { fade, fly } from 'svelte/transition';
   import { cubicOut } from 'svelte/easing';
   import { prefersReducedMotion } from 'svelte/motion';
@@ -14,6 +14,7 @@
   import { settings } from '#lib/state/settings.svelte.js';
   import { haptic } from '#lib/feedback/haptics.js';
   import { markTutorialSeen, tutorialSeen, type TutorialGame } from './tutorials.js';
+  import { FOCUSABLE, inertBehind, trapFocus } from './modal.js';
   import IconHelp from '~icons/material-symbols/question-mark-rounded';
   import IconTune from '~icons/material-symbols/tune-rounded';
   import IconClose from '~icons/material-symbols/close-rounded';
@@ -31,6 +32,12 @@
   let tutorialOpen = $state(false);
   let firstVisit = $state(false);
   let settingsOpen = $state(false);
+  // The overlays are modal: focus moves inside, the page behind turns inert and focus comes back.
+  let tutorialDialog = $state<HTMLElement>();
+  let sheetLayer = $state<HTMLElement>();
+  let sheetDialog = $state<HTMLElement>();
+  let focusReturn: HTMLElement | null = null;
+  let releaseInert: (() => void) | null = null;
   const locale = $derived({ locale: settings.interfaceLocale });
   const direction = $derived(getTextDirection(settings.interfaceLocale));
   const ms = (duration: number) => (prefersReducedMotion.current ? 0 : duration);
@@ -39,12 +46,33 @@
     if (game && tutorial && !tutorialSeen(game)) {
       firstVisit = true;
       tutorialOpen = true;
+      void enterOverlay(() => tutorialOpen, () => tutorialDialog, () => tutorialDialog);
     }
   });
+
+  /** Waits for the overlay to render, then takes the focus and cuts off the page behind it. */
+  async function enterOverlay(isOpen: () => boolean, root: () => HTMLElement | undefined, dialog: () => HTMLElement | undefined) {
+    const active = document.activeElement;
+    focusReturn = active instanceof HTMLElement && active !== document.body ? active : null;
+    await tick();
+    if (!isOpen()) return;
+    const overlay = root();
+    if (!overlay) return;
+    releaseInert = inertBehind(overlay);
+    const inside = dialog();
+    (inside?.querySelector<HTMLElement>(FOCUSABLE) ?? inside)?.focus();
+  }
+  function leaveOverlay() {
+    releaseInert?.();
+    releaseInert = null;
+    if (focusReturn?.isConnected) focusReturn.focus();
+    focusReturn = null;
+  }
 
   function closeTutorial(start: boolean) {
     if (game) markTutorialSeen(game);
     tutorialOpen = false;
+    leaveOverlay();
     // Only the first visit starts anything; opened from the "?" button the round just carries on.
     if (start && firstVisit) onfirststart?.();
     firstVisit = false;
@@ -53,14 +81,20 @@
     haptic('tap');
     firstVisit = false;
     tutorialOpen = true;
+    void enterOverlay(() => tutorialOpen, () => tutorialDialog, () => tutorialDialog);
   }
   function openSettings() {
     haptic('tap');
     settingsOpen = true;
+    void enterOverlay(() => settingsOpen, () => sheetLayer, () => sheetDialog);
+  }
+  function closeSettings() {
+    settingsOpen = false;
+    leaveOverlay();
   }
 </script>
 
-<svelte:window onkeydown={(event) => { if (event.key !== 'Escape') return; if (settingsOpen) settingsOpen = false; else if (tutorialOpen) closeTutorial(false); }} />
+<svelte:window onkeydown={(event) => { if (event.key !== 'Escape') return; if (settingsOpen) closeSettings(); else if (tutorialOpen) closeTutorial(false); }} />
 
 <div class="game-toolbar">
   {#if tutorial}<button type="button" class="btn-play btn-play-round" onclick={openTutorial} aria-label={m.tutorial({}, locale)} aria-haspopup="dialog"><IconHelp aria-hidden="true" /></button>{/if}
@@ -68,20 +102,20 @@
 </div>
 
 {#if tutorialOpen && tutorial}
-  <div class="game-tutorial" role="dialog" aria-modal="true" aria-label={m.tutorial({}, locale)} transition:fade={{ duration: ms(180) }}>
+  <div class="game-tutorial" role="dialog" aria-modal="true" aria-label={m.tutorial({}, locale)} tabindex="-1" bind:this={tutorialDialog} onkeydown={(event) => trapFocus(event, tutorialDialog)} transition:fade={{ duration: ms(180) }}>
     {#if !firstVisit}<button type="button" class="btn-play btn-play-round game-tutorial-close" onclick={() => closeTutorial(false)} aria-label={m.cosmetic_close({}, locale)}><IconClose aria-hidden="true" /></button>{/if}
     {@render tutorial({ start: () => closeTutorial(true), skip: () => closeTutorial(false) })}
   </div>
 {/if}
 
 {#if settingsOpen && gameSettings}
-  <div class="game-sheet-layer" dir={direction} lang={settings.interfaceLocale}>
-    <button type="button" class="game-sheet-backdrop" aria-label={m.cosmetic_close({}, locale)} onclick={() => (settingsOpen = false)} transition:fade={{ duration: ms(160) }}></button>
-    <div class="game-sheet" role="dialog" aria-modal="true" aria-labelledby="game-sheet-title" transition:fly={{ y: 240, duration: ms(260), easing: cubicOut }}>
+  <div class="game-sheet-layer" dir={direction} lang={settings.interfaceLocale} bind:this={sheetLayer}>
+    <button type="button" class="game-sheet-backdrop" aria-label={m.cosmetic_close({}, locale)} onclick={closeSettings} transition:fade={{ duration: ms(160) }}></button>
+    <div class="game-sheet" role="dialog" aria-modal="true" aria-labelledby="game-sheet-title" tabindex="-1" bind:this={sheetDialog} onkeydown={(event) => trapFocus(event, sheetDialog)} transition:fly={{ y: 240, duration: ms(260), easing: cubicOut }}>
       <span class="game-sheet-grip" aria-hidden="true"></span>
       <header>
         <h2 id="game-sheet-title">{m.game_settings({}, locale)}</h2>
-        <button type="button" class="game-sheet-close" onclick={() => (settingsOpen = false)} aria-label={m.cosmetic_close({}, locale)}><IconClose aria-hidden="true" /></button>
+        <button type="button" class="game-sheet-close" onclick={closeSettings} aria-label={m.cosmetic_close({}, locale)}><IconClose aria-hidden="true" /></button>
       </header>
       <div class="game-sheet-body">{@render gameSettings()}</div>
     </div>

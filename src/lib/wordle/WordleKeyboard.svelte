@@ -29,9 +29,45 @@
 
   const layout = $derived(keyboardLayoutFor(language));
   const guided = $derived(typeof expectedLetter === 'string');
+  const REMOVE_KEY = '⌫';
+  // Every rendered key, extras and ⌫ included, so the arrow keys can walk the keyboard as a grid.
+  const rows = $derived.by(() => {
+    const result = layout.rows.map((row) => Array.from(row));
+    const bottom = [...layout.extras, ...(showRemove ? [REMOVE_KEY] : [])];
+    if (bottom.length > 0) result.push(bottom);
+    return result;
+  });
+  // One key is in the tab order (roving tabindex); arrows move it and focus the next key.
+  let activeKey = $state({ row: 0, col: 0 });
+  const active = $derived.by(() => {
+    const row = Math.min(activeKey.row, rows.length - 1);
+    const col = Math.min(activeKey.col, rows[row]!.length - 1);
+    return { row, col };
+  });
+  function isActive(row: number, col: number) {
+    return active.row === row && active.col === col;
+  }
+  function onKeydown(event: KeyboardEvent, row: number, col: number) {
+    const key = event.key;
+    if (key !== 'ArrowLeft' && key !== 'ArrowRight' && key !== 'ArrowUp' && key !== 'ArrowDown' && key !== 'Home' && key !== 'End') return;
+    event.preventDefault();
+    let next: { row: number; col: number };
+    if (key === 'ArrowLeft') next = { row, col: Math.max(0, col - 1) };
+    else if (key === 'ArrowRight') next = { row, col: Math.min(rows[row]!.length - 1, col + 1) };
+    else if (key === 'Home') next = { row, col: 0 };
+    else if (key === 'End') next = { row, col: rows[row]!.length - 1 };
+    else {
+      const targetRow = row + (key === 'ArrowUp' ? -1 : 1);
+      if (targetRow < 0 || targetRow >= rows.length) return;
+      next = { row: targetRow, col: Math.min(col, rows[targetRow]!.length - 1) };
+    }
+    activeKey = next;
+    const keyboard = (event.currentTarget as HTMLElement).closest('[data-wordle-keyboard]');
+    keyboard?.querySelector<HTMLElement>(`[data-key-row="${next.row}"][data-key-col="${next.col}"]`)?.focus();
+  }
 </script>
 
-{#snippet key(letter: string, wide: boolean)}
+{#snippet key(letter: string, wide: boolean, row: number, col: number)}
   {@const expected = guided && expectedLetter === letter}
   <button
     type="button"
@@ -40,25 +76,39 @@
     class:expected
     class:dimmed={guided && !expected}
     data-mark={marks[letter]}
+    data-key-row={row}
+    data-key-col={col}
+    tabindex={isActive(row, col) ? 0 : -1}
     aria-label={markLabels && marks[letter] ? `${letter}, ${markLabels[marks[letter]]}` : undefined}
     onclick={() => onPress(letter)}
+    onfocus={() => (activeKey = { row, col })}
+    onkeydown={(event) => onKeydown(event, row, col)}
     disabled={disabled && !guided}
   >{letter}</button>
 {/snippet}
 
-<div class="@container grid justify-center gap-[clamp(.2rem,1cqw,.36rem)] pt-[.1rem]" aria-label={ariaLabel}>
-  {#each layout.rows as row}
+<div class="wordle-keyboard @container grid justify-center gap-[clamp(.2rem,1cqw,.36rem)] pt-[.1rem]" class:dense={layout.rows.length > 6} role="group" aria-label={ariaLabel} data-wordle-keyboard>
+  {#each layout.rows as row, rowIndex}
     <div class="flex justify-center gap-[clamp(.15rem,.8cqw,.3rem)]">
-      {#each Array.from(row) as letter}{@render key(letter, false)}{/each}
+      {#each Array.from(row) as letter, colIndex}{@render key(letter, false, rowIndex, colIndex)}{/each}
     </div>
   {/each}
   <div class="flex justify-center gap-[clamp(.15rem,.8cqw,.3rem)]">
-    {#each layout.extras as letter}{@render key(letter, true)}{/each}
-    {#if showRemove}<button type="button" class="wordle-key remove" class:dimmed={guided} aria-label={removeLabel} onclick={onRemove} disabled={disabled && !guided}>⌫</button>{/if}
+    {#each layout.extras as letter, colIndex}{@render key(letter, true, layout.rows.length, colIndex)}{/each}
+    {#if showRemove}
+      {@const removeRow = layout.rows.length}
+      {@const removeCol = layout.extras.length}
+      <button type="button" class="wordle-key remove" class:dimmed={guided} aria-label={removeLabel} data-key-row={removeRow} data-key-col={removeCol} tabindex={isActive(removeRow, removeCol) ? 0 : -1} onfocus={() => (activeKey = { row: removeRow, col: removeCol })} onkeydown={(event) => onKeydown(event, removeRow, removeCol)} onclick={onRemove} disabled={disabled && !guided}>{REMOVE_KEY}</button>
+    {/if}
   </div>
 </div>
 
 <style>
+  /* Many-row layouts (16 Japanese kana rows) would run past the sheet: cap the height and scroll,
+     and shrink the keys so more than a few rows stay visible at once. */
+  .wordle-keyboard { max-height: min(44svh, 21rem); overflow-y: auto; overscroll-behavior: contain; padding-block: .1rem; }
+  .wordle-keyboard.dense .wordle-key { height: clamp(1.7rem, 7.6cqw, 2.4rem); font-size: clamp(.6rem, 2.6cqw, .8rem); }
+
   /* Scoped instead of utilities: Tailwind's dark: variants sort after plain utilities, so the
      neutral dark background used to hide the green/orange key marks in dark mode. */
   .wordle-key { position:relative;min-width:clamp(1.65rem,9.2cqw,3.05rem);height:clamp(2.4rem,11.8cqw,3.6rem);border:1.5px solid rgba(23,42,69,.5);border-radius:9px 6px 9px 7px;background:linear-gradient(180deg,#fffefb,#f3ecdd);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -2px 0 rgba(23,42,69,.1),0 3px 0 rgba(23,42,69,.32);color:var(--color-base-content);font-size:clamp(.7rem,3.2cqw,.95rem);font-weight:900;touch-action:manipulation;transition:translate .12s cubic-bezier(.34,1.4,.64,1),scale .12s cubic-bezier(.34,1.4,.64,1),box-shadow .12s ease,background .12s ease,color .12s ease; }

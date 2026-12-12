@@ -16,6 +16,7 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
   import { wiktionaryUrl } from '#lib/vocab/wiktionary.js';
   import { keyboardLayoutFor, type WordleMark } from '#lib/wordle/keyboardLayouts.js';
   import { scriptDirection } from '#lib/script/script.js';
+  import { isModalOpen } from '#lib/app/modal.js';
   import WordleKeyboard from '#lib/wordle/WordleKeyboard.svelte';
   import { recordMissedWord } from '#lib/story/missedWords.js';
   import Companion from '#lib/story/Companion.svelte';
@@ -116,6 +117,8 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
   function removeLetter() {}
 
   function onKeydown(event: KeyboardEvent) {
+    // The tutorial or settings overlay above the round owns the keyboard while it is open.
+    if (isModalOpen()) return;
     if (event.ctrlKey || event.metaKey || event.altKey || event.repeat) return;
     const element = event.target as HTMLElement | null;
     if (element?.closest('input, textarea, select, [contenteditable="true"]')) return;
@@ -636,7 +639,8 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
     display: grid;
     justify-items: center;
     gap: .5rem;
-    width: 14rem;
+    /* The paper caps the wing column well below 14rem, so a fixed width would be clipped. */
+    width: min(14rem, 100%);
     padding: 1.5rem 1rem 1.7rem;
     border: 2px solid var(--play-line, #172a45);
     border-radius: 14px 9px 13px 10px / 10px 13px 9px 14px;
@@ -656,7 +660,7 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
     display: grid;
     justify-items: center;
     gap: .45rem;
-    width: 10.5rem;
+    width: min(10.5rem, 100%);
     padding: 1.4rem 1rem;
     border: 2px solid var(--play-line, #172a45);
     border-radius: 10px;
@@ -674,8 +678,9 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
   .hm-ticket-eye { fill: var(--skill-play); stroke: none; }
   .hm-ticket-smile { stroke: var(--skill-play); }
 
-  /* From a wide desktop the wings appear and the panel keeps its comfortable reading width. */
-  @media (min-width: 900px) {
+  /* The wings only earn their space once the paper is at its widest (it tops out at 900px), so
+     they appear from 1280px rather than at 900px where the column is barely a sliver. */
+  @media (min-width: 1280px) {
     .hm-theatre { grid-template-columns: minmax(0, 1fr) minmax(0, 30rem) minmax(0, 1fr); }
     .hm-wing { display: grid; justify-items: center; align-items: center; }
     .hm-wing-left { justify-items: end; }

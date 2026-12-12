@@ -8,6 +8,7 @@
   import { settings } from '#lib/state/settings.svelte.js';
   import { spokenWord, wordDefinitions, type Language } from '#lib/data/vocabulary.js';
   import { scriptDirection } from '#lib/script/script.js';
+  import { isModalOpen } from '#lib/app/modal.js';
   import { logAnswer } from '#lib/progress/eventLog.js';
   import { recordMissedWord } from '#lib/story/missedWords.js';
   import IconFire from '~icons/fluent-emoji-flat/fire';
@@ -96,6 +97,7 @@
   }
 
   function onkeydown(event: KeyboardEvent) {
+    if (isModalOpen()) return;
     if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') {
       event.preventDefault();
       check();
@@ -111,7 +113,7 @@
   });
 </script>
 
-<svelte:window onkeydown={(event) => { if (event.key === 'Escape' && done) start(); }} />
+<svelte:window onkeydown={(event) => { if (isModalOpen()) return; if (event.key === 'Escape' && done) start(); }} />
 
 <section
   class="taboo-page relative flex-1 min-h-0 grid content-start gap-[clamp(.75rem,2.8vw,1.2rem)] pt-[clamp(1.25rem,7svh,4rem)] px-[clamp(.8rem,3vw,1.25rem)] pb-[clamp(1rem,3vw,1.5rem)] overflow-x-hidden overflow-y-auto"
@@ -772,7 +774,8 @@
     display: grid;
     justify-items: center;
     gap: .55rem;
-    width: 14rem;
+    /* The paper caps the wing column well below 14rem, so a fixed width would be clipped. */
+    width: min(14rem, 100%);
     padding: 1.3rem 1rem 1.5rem;
     border: 2px solid #172a45;
     border-radius: 14px 9px 13px 10px / 10px 13px 9px 14px;
@@ -788,7 +791,7 @@
   .taboo-marquee-kicker { margin: 0; color: #a45e38; font-size: .72rem; font-weight: 900; letter-spacing: .08em; line-height: 1.3; text-align: center; text-transform: uppercase; }
   :global(html.dark) .taboo-marquee-kicker { color: #e6a527; }
 
-  .taboo-prize { width: clamp(9rem, 12vw, 12rem); height: auto; rotate: 1.5deg; filter: drop-shadow(0 10px 10px rgba(23, 42, 69, .12)); }
+  .taboo-prize { width: min(clamp(9rem, 12vw, 12rem), 100%); height: auto; rotate: 1.5deg; filter: drop-shadow(0 10px 10px rgba(23, 42, 69, .12)); }
   .prize-line { fill: none; stroke: #172a45; }
   .prize-base { fill: #e6d9c2; stroke: #172a45; }
   .prize-rim { fill: #fffdf7; stroke: #172a45; }
@@ -803,8 +806,9 @@
   :global(html.dark) .prize-dome { stroke: #0b1626; }
   :global(html.dark) .prize-star { stroke: #0b1626; }
 
-  /* From a wide desktop the wings appear and the panel keeps its comfortable reading width. */
-  @media (min-width: 900px) {
+  /* The wings only earn their space once the paper is at its widest (it tops out at 900px), so
+     they appear from 1280px rather than at 900px where the column is barely a sliver. */
+  @media (min-width: 1280px) {
     .taboo-set { grid-template-columns: minmax(0, 1fr) minmax(0, 30rem) minmax(0, 1fr); align-items: center; }
     .taboo-wing { display: grid; justify-items: center; }
     .taboo-wing-left { justify-items: end; }

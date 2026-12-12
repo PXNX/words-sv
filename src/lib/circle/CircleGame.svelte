@@ -189,10 +189,25 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
     showDefinition: m.circle_cell_definition({}, { locale: settings.interfaceLocale }),
     correct: m.circle_correct({}, { locale: settings.interfaceLocale }),
     wrong: m.circle_wrong({}, { locale: settings.interfaceLocale }),
+    // Reused generic labels: the wheel has no submit/clear texts of its own.
+    submit: m.wordle_submit({}, { locale: settings.interfaceLocale }),
+    clear: m.anagram_clear({}, { locale: settings.interfaceLocale }),
     progress: m.circle_progress({ found: num(solvedWords.length), total: num(currentRound.words.length) }, { locale: settings.interfaceLocale })
   });
 
   const grid = $derived(currentRound.grid);
+  // Definitions cells use a roving tab stop: one cell is in the tab order, the arrow keys move it.
+  let activeCellKey = $state<string | null>(null);
+  const firstCellKey = $derived.by(() => {
+    for (let row = grid.minRow; row <= grid.maxRow; row += 1) {
+      for (let col = grid.minCol; col <= grid.maxCol; col += 1) {
+        const key = cellKey(row, col);
+        if (grid.cells.has(key)) return key;
+      }
+    }
+    return null;
+  });
+  const rovingCellKey = $derived(activeCellKey && grid.cells.has(activeCellKey) ? activeCellKey : firstCellKey);
   const circleLetters = $derived(currentRound.letters);
   const solvedSet = $derived(new Set(solvedWords));
   // Words, chips and definitions follow the learning language's writing direction.
@@ -224,19 +239,20 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
     });
     return keys;
   });
-  // While typing in keyboard mode, highlight the word slot the letters so far are filling —
-  // so the field being typed stays visible on the grid, not just in the readout text above.
-  const typingWord = $derived(
-    showDefinitions && typedWord
-      ? currentRound.words.find((word) => word === typedWord && !solvedSet.has(word)) ?? currentRound.words.find((word) => word.startsWith(typedWord) && !solvedSet.has(word)) ?? null
-      : null
-  );
+  // The letters being built (typed in definitions mode, traced on the wheel otherwise) are
+  // previewed in their grid slot, so the board shows the word before it is submitted.
+  const typingWord = $derived.by(() => {
+    if (!currentInput) return null;
+    return currentRound.words.find((word) => word === currentInput && !solvedSet.has(word))
+      ?? currentRound.words.find((word) => word.startsWith(currentInput) && !solvedSet.has(word))
+      ?? null;
+  });
   const typingCells = $derived.by(() => {
     const cells = new Map<string, string>();
     if (!typingWord) return cells;
     const placement = grid.placements.find((entry) => entry.word === typingWord);
     if (!placement) return cells;
-    placementCells(placement).forEach((point, index) => cells.set(cellKey(point.row, point.col), typedWord[index] ?? ''));
+    placementCells(placement).forEach((point, index) => cells.set(cellKey(point.row, point.col), currentInput[index] ?? ''));
     return cells;
   });
   // The HUD and the cell states only read data the round already carries.
@@ -341,6 +357,7 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
     const next = nextGridCell({ row, col }, event.key, (r, c) => Boolean(inRange(r, c)), { minRow: grid.minRow, maxRow: grid.maxRow, minCol: grid.minCol, maxCol: grid.maxCol });
     if (!next) return;
     event.preventDefault();
+    activeCellKey = cellKey(next.row, next.col);
     const board = (event.currentTarget as HTMLElement).closest('[data-circle-grid]');
     board?.querySelector<HTMLElement>(`[data-row="${next.row}"][data-col="${next.col}"]`)?.focus();
   }
@@ -476,21 +493,35 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
     selectedPath = [...selectedPath, index];
     haptic('tap');
   }
+  // A press that moves is a drag (it submits on release); a press that stays is a click, which only
+  // appends its letter so that clicking G then A builds "GA" instead of losing each one-letter path.
+  let pointerMoved = false;
+  let pointerStart = { x: 0, y: 0 };
+  let clickChain = false;
   function startSwipe(event: PointerEvent, knownIndex = -1) {
     if (celebration) return;
     event.preventDefault();
     (event.currentTarget as Element).setPointerCapture?.(event.pointerId);
     isDragging = true;
-    selectedPath = [];
+    pointerMoved = false;
+    pointerStart = { x: event.clientX, y: event.clientY };
     feedback = null;
     feedbackWord = '';
     explainOpen = false;
     const point = pointFromEvent(event);
     const index = knownIndex >= 0 ? knownIndex : point ? nearestLetter(point) : -1;
+    // A click keeps building the word; a fresh press or a press on empty space starts over.
+    if (!clickChain || index < 0) selectedPath = [];
+    clickChain = false;
     if (index >= 0) chooseLetter(index);
   }
   function extendSwipe(event: PointerEvent) {
     if (!isDragging) return;
+    // Swallow the jitter of a click until the pointer has really travelled.
+    if (!pointerMoved) {
+      if (Math.hypot(event.clientX - pointerStart.x, event.clientY - pointerStart.y) < 6) return;
+      pointerMoved = true;
+    }
     const point = pointFromEvent(event);
     if (!point) return;
     const index = nearestLetter(point);
@@ -506,6 +537,12 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
   function endSwipe() {
     if (!isDragging) return;
     isDragging = false;
+    if (!pointerMoved) {
+      // Keep a clicked word open for more clicks; Enter or Check submits it.
+      clickChain = selectedPath.length > 0;
+      return;
+    }
+    clickChain = false;
     submitSelection();
   }
   function submitSelection() {
@@ -669,8 +706,9 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
             class:is-wrong={wrongCells.has(cellKey(row, col))}
             class:cursor-pointer={showDefinitions}
             role={showDefinitions ? 'button' : undefined}
-            tabindex={showDefinitions ? 0 : undefined}
+            tabindex={showDefinitions ? (rovingCellKey === cellKey(row, col) ? 0 : -1) : undefined}
             onclick={showDefinitions ? () => revealCellDefinition(row, col) : undefined}
+            onfocus={showDefinitions ? () => (activeCellKey = cellKey(row, col)) : undefined}
             data-row={row} data-col={col}
             onkeydown={showDefinitions ? (event) => onCellKeydown(event, row, col) : undefined}
             aria-label={solved ? `${cell.letter}. ${labels.correct}` : showDefinitions ? labels.showDefinition : labels.emptyCell}
@@ -711,7 +749,7 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
       {#key revealedHintWord}
         <span class="clue-stamp" aria-hidden="true">{showDefinitions ? m.mode_definitions({}, { locale: settings.interfaceLocale }) : m.mode_crossword({}, { locale: settings.interfaceLocale })}</span>
         <div
-          class="clue-line min-h-[2.1rem] inline-flex items-center justify-center gap-[.48rem] text-[rgba(23,42,69,.35)] font-['DM_Serif_Display'] text-[clamp(1.35rem,5vw,1.75rem)] tracking-[.16em] leading-none"
+          class="clue-line min-h-[2.1rem] inline-flex items-center justify-center gap-[.48rem] text-base-content/40 font-['DM_Serif_Display'] text-[clamp(1.35rem,5vw,1.75rem)] tracking-[.16em] leading-none"
           class:text-base-content={previewWord.length > 0 && feedback !== 'wrong' && !(feedback === 'correct' && !explainOpen)}
           class:text-error={feedback === 'wrong'}
         >
@@ -729,6 +767,13 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
       {#if hintDefinition && previewWord && !(explainOpen && feedback === 'correct')}<p class="mx-auto mt-[.15rem] max-w-[min(32rem,74vw)] truncate text-accent font-['DM_Sans'] text-[clamp(.58rem,2.2vw,.7rem)] font-bold leading-[1.3]" lang={settings.lang} dir={direction}>{hintDefinition}</p>{/if}
       {#if tutorialPractice}<p class="flex items-center justify-center gap-[.5rem] mt-[.2rem] text-accent font-['DM_Sans'] text-[.8125rem] font-extrabold tracking-[.07em] uppercase"><span>{labels.tutorial}</span><b class="text-base-content text-[.8125rem] tracking-[.11em]">{tutorialHint}</b></p>{/if}
     </div>
+    {#if !showDefinitions && selectedPath.length > 0}
+      <!-- The wheel has no release-to-submit on a click, so the word being built gets explicit controls. -->
+      <div class="mt-[.3rem] flex items-center justify-center gap-[.4rem]">
+        <button type="button" class="btn-play btn-play-go btn-play-sm" onclick={submitSelection}>{labels.submit}</button>
+        <button type="button" class="btn-play btn-play-soft btn-play-sm" onclick={clearInput}>{labels.clear}</button>
+      </div>
+    {/if}
   {/if}
 </div>
 
@@ -745,7 +790,7 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
       {#each circleLetters as letter, index (index)}
         {@const active = selectedPath.includes(index)}
         {@const point = position(index, circleLetters.length, active ? LETTER_BUBBLE_OUTWARD : 0)}
-        <g transform={`translate(${point.x} ${point.y})`} class="[cursor:crosshair] transition-transform duration-[220ms] ease-[cubic-bezier(.34,1.56,.64,1)] motion-reduce:transition-none" role="button" tabindex="0" aria-label={m.circle_letter({ letter }, { locale: settings.interfaceLocale })} onpointerdown={(event) => { event.stopPropagation(); startSwipe(event, index); }} onkeydown={(event) => { if (event.key !== 'Enter' && event.key !== ' ') return; event.preventDefault(); if (event.key === 'Enter' && selectedPath.includes(index)) submitSelection(); else chooseLetter(index); }}>
+        <g transform={`translate(${point.x} ${point.y})`} class="circle-letter [cursor:crosshair] transition-transform duration-[220ms] ease-[cubic-bezier(.34,1.56,.64,1)] motion-reduce:transition-none" role="button" tabindex="0" aria-label={m.circle_letter({ letter }, { locale: settings.interfaceLocale })} onpointerdown={(event) => { event.stopPropagation(); startSwipe(event, index); }} onkeydown={(event) => { if (event.key !== 'Enter' && event.key !== ' ') return; event.preventDefault(); /* Enter submits a started word; Space (or Enter with nothing selected) adds this letter. */ if (event.key === 'Enter' && selectedPath.length > 0) submitSelection(); else chooseLetter(index); }}>
           <circle r="30" class="[transform-box:fill-box] [transform-origin:center] [transition:transform_.18s_cubic-bezier(.34,1.56,.64,1),fill_.18s_ease,stroke_.18s_ease] motion-reduce:transition-none {active ? 'fill-primary stroke-[#c98220] scale-[1.066667] dark:stroke-primary' : 'fill-[#fffdf7] stroke-[#172a45] [stroke-width:2] dark:fill-[#172a45] dark:stroke-[#fffdf7]'}"></circle><text text-anchor="middle" dominant-baseline="central" class="fill-[#172a45] font-['DM_Sans'] text-[20px] font-extrabold pointer-events-none">{letter}</text>
         </g>
       {/each}
@@ -923,6 +968,10 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
   /* A word found a second time pops briefly in the grid; the cell's own transitions ease it back. */
   .found-again { background: #f7e2b0; transform: scale(1.06); }
   @media (prefers-reduced-motion: reduce) { .found-again { transform: scale(.965); } }
+
+  /* Both the definitions cells and the wheel letters are focusable, so keyboard focus needs a ring. */
+  .circle-cell:focus-visible { outline: 3px dashed var(--sun); outline-offset: 2px; }
+  .circle-letter:focus-visible circle { stroke: var(--sun); stroke-width: 4; }
 
   /* ---- Clue slip / index card -------------------------------------------------------- */
   .circle-selection {
