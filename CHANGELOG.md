@@ -13,6 +13,9 @@ translated.
 ## Unreleased
 
 ### Improved
+#### app
+- The first load is about a quarter lighter: overlays that are only needed on demand (toasts, changelog, group scoreboard, background jobs) load after the page is up
+
 #### languages
 - More words in every learning language: French, Italian, Spanish, Portuguese and Ukrainian now have A2 and B1 words, and the newer six got a few more
 - Every learning language has a second reading text

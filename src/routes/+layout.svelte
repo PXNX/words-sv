@@ -15,12 +15,6 @@ import { m } from '#lib/paraglide/messages.js';
 import { settings } from '#lib/state/settings.svelte.js';
 import { playableLanguages, warmLanguage, refreshHintableBaseWords } from '#lib/data/vocabulary.js';
 import StartupLoader from '#lib/app/StartupLoader.svelte';
-import CosmeticUnlockToast from '#lib/profile/CosmeticUnlockToast.svelte';
-import WhatsNewSheet from '#lib/app/WhatsNewSheet.svelte';
-import ChangelogSheet from '#lib/app/ChangelogSheet.svelte';
-import MobileDataDialog from '#lib/offline/MobileDataDialog.svelte';
-import StreakToast from '#lib/streak/StreakToast.svelte';
-import GroupScoreSheet from '#lib/games/GroupScoreSheet.svelte';
 import OfflinePill from '#lib/offline/OfflinePill.svelte';
 import { watchNetwork } from '#lib/offline/network.svelte.js';
 import { groupGame, initGroupGame } from '#lib/games/groupGame.svelte.js';
@@ -30,7 +24,6 @@ import { watchBrowserVoices } from '#lib/voice/browserVoices.js';
 import { webgpu } from '#lib/app/webgpuCheck.svelte.js';
 import { checkAchievementRewards, checkLanguageRewards } from '#lib/profile/cosmetics.svelte.js';
 import { readVocabularyProgressByLanguage } from '#lib/vocab/spacedRepetition.js';
-import BackgroundJobsBadge from '#lib/audio/BackgroundJobsBadge.svelte';
 import { haptic } from '#lib/feedback/haptics.js';
 	import { pwaInstall } from '#lib/pwa/pwaInstall.svelte.js';
 	import { autoUpdateOnStart } from '#lib/pwa/pwaUpdate.js';
@@ -236,14 +229,15 @@ onMount(() => {
 				{#if showDock}<AppDock path={routePath} />{/if}
 			</section>
 		</main>
-		<CosmeticUnlockToast />
-		<StreakToast />
-		<GroupScoreSheet />
+		<!-- Overlays that only matter on demand load after the page is up, so the shell stays small. -->
+		{#await import('#lib/profile/CosmeticUnlockToast.svelte') then { default: CosmeticUnlockToast }}<CosmeticUnlockToast />{/await}
+		{#await import('#lib/streak/StreakToast.svelte') then { default: StreakToast }}<StreakToast />{/await}
+		{#await import('#lib/games/GroupScoreSheet.svelte') then { default: GroupScoreSheet }}<GroupScoreSheet />{/await}
 		<OfflinePill />
-		<WhatsNewSheet />
-		<ChangelogSheet />
-		<MobileDataDialog />
-		<BackgroundJobsBadge />
+		{#await import('#lib/app/WhatsNewSheet.svelte') then { default: WhatsNewSheet }}<WhatsNewSheet />{/await}
+		{#await import('#lib/app/ChangelogSheet.svelte') then { default: ChangelogSheet }}<ChangelogSheet />{/await}
+		{#await import('#lib/offline/MobileDataDialog.svelte') then { default: MobileDataDialog }}<MobileDataDialog />{/await}
+		{#await import('#lib/audio/BackgroundJobsBadge.svelte') then { default: BackgroundJobsBadge }}<BackgroundJobsBadge />{/await}
 	{/if}
 </div>
 
