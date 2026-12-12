@@ -127,7 +127,7 @@
         {:else}
           <div class="profile-name-row">
             <p class="profile-name">{settings.firstName || m.profile_name_empty({}, locale)}</p>
-            <button type="button" class="profile-edit" aria-label={m.profile_name_edit({}, locale)} title={m.profile_name_edit({}, locale)} onclick={startNameEdit}><IconEdit aria-hidden="true" /></button>
+            <button type="button" class="profile-edit" bind:this={editButton} aria-label={m.profile_name_edit({}, locale)} title={m.profile_name_edit({}, locale)} onclick={startNameEdit}><IconEdit aria-hidden="true" /></button>
           </div>
         {/if}
       </div>
@@ -177,15 +177,14 @@
   :global(html.dark) .profile-card.pro { background:linear-gradient(160deg,#4a3a1a,#213a5d 60%); }
   :global(html.dark) .profile-card.pro .profile-kicker { color:#f0c46a; }
   .profile-achievements { display:grid; }
-  @media (min-width:760px) { .profile-achievements { grid-column:1 / -1; } }
   .profile-kicker { margin:0;color:var(--color-accent);font-size:.8125rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase; }
   .profile-head { display:flex;align-items:center;gap:.8rem; }
   .profile-me { display:grid;gap:.15rem;min-width:0; }
   .profile-name-row { display:flex;align-items:center;gap:.35rem;min-width:0; }
   .profile-name { margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text);font-family:var(--font-display);font-size:1.45rem;line-height:1.1; }
   .profile-name-input { min-width:0;flex:1;min-height:2rem;padding:.15rem .5rem;border:2px solid var(--play-line);border-radius:.55rem;background:#fffdf7;color:#172a45;font-size:.95rem;font-weight:800;outline:0; }
-  .profile-edit { display:grid;place-items:center;flex:none;width:1.7rem;height:1.7rem;padding:0;border:1.5px solid var(--play-line);border-radius:999px;background:transparent;color:var(--play-ink,#172a45);cursor:pointer; }
-  .profile-edit :global(svg) { width:1rem;height:1rem; }
+  .profile-edit { display:grid;place-items:center;flex:none;width:2.2rem;height:2.2rem;padding:0;border:1.5px solid var(--play-line);border-radius:999px;background:transparent;color:var(--play-ink,#172a45);cursor:pointer; }
+  .profile-edit :global(svg) { width:1.15rem;height:1.15rem; }
   .profile-edit:focus-visible,.profile-name-input:focus-visible { outline:2px solid #e6a527;outline-offset:2px; }
   :global(html.dark) .profile-name-input { border-color:#0b1626;background:#2b4a70;color:#fffdf7; }
   .profile-editor { margin-top:.2rem; }

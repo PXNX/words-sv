@@ -675,8 +675,10 @@ import { haptic } from '#lib/feedback/haptics.js';
   @media (min-width:900px) and (min-height:560px) {
     .home-view { grid-template-columns:minmax(19rem,23rem) minmax(0,1fr);align-items:start;column-gap:clamp(1.5rem,3.5vw,3rem); }
     /* The sticky column scrolls on its own when it is taller than a short window (1024x768),
-       so the bottom of the mix card can still be reached instead of hanging below the viewport. */
-    .home-side { position:sticky;top:0;display:grid;align-content:start;gap:1.2rem;max-height:100%;overflow-y:auto;overscroll-behavior:contain; }
+       so the bottom of the mix card can still be reached instead of hanging below the viewport.
+       A percentage max-height would resolve against the grid area (as tall as the longest column),
+       not the window, so the cap is the window minus the shell frame and this page's padding. */
+    .home-side { position:sticky;top:0;display:grid;align-content:start;gap:1.2rem;max-height:calc(100svh - 9rem - var(--tg-inset-top,0px) - var(--tg-inset-bottom,0px));overflow-y:auto;overscroll-behavior:contain; }
     .home-main { display:grid;align-content:start;gap:1.2rem; }
     .home-games { grid-template-columns:repeat(auto-fill,minmax(11rem,1fr)); }
   }

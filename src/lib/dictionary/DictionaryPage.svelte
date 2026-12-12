@@ -48,6 +48,8 @@
   let speaking = $state(false);
   // The result the keyboard is on (Arrow keys), -1 while none is.
   let active = $state(-1);
+  // The result under the mouse, kept apart so hovering never moves the keyboard's hit.
+  let hovered = $state(-1);
   // Browsing a level when there is no query: which level, and how many words are shown.
   let browseLevel = $state<VocabularyLevel | null>(null);
   let browseShown = $state(60);
@@ -77,7 +79,7 @@
   const baseOf = (value: string) => lookupReadingWord(settings.lang, value)?.word ?? null;
   const hits = $derived(index && query.trim() ? search(index, query, baseOf) : []);
   // A new query starts the highlight over.
-  $effect(() => { void query; active = -1; });
+  $effect(() => { void query; active = -1; hovered = -1; });
   const recentEntries = $derived(index ? recent.map((word) => index!.byWord.get(word)).filter((entry): entry is DictionaryEntry => Boolean(entry)) : []);
   const info = $derived<ReadingWordInfo | null>(chosen ? lookupReadingWord(settings.lang, chosen.spelling) : null);
   const reading = $derived(chosen ? transliterate(settings.lang, chosen.spelling) : '');
@@ -99,7 +101,8 @@
       return;
     }
     if (event.key === 'Enter') {
-      const entry = hits[active >= 0 ? active : 0]?.entry;
+      // The keyboard's hit wins; a hovered result only counts while no hit is active.
+      const entry = hits[active >= 0 ? active : hovered >= 0 ? hovered : 0]?.entry;
       if (entry) { event.preventDefault(); show(entry); }
       return;
     }
@@ -184,8 +187,8 @@
         <ul>
           {#each hits as hit, position (hit.entry.word)}
             <li in:fly={{ y: 6, duration: ms(160), delay: ms(Math.min(position, 8) * 18), easing: cubicOut }}>
-              <!-- Hover only moves the highlight for a real mouse; a touch must not overwrite the keyboard's hit. -->
-              <button type="button" class="dictionary-hit" class:active={position === active} onclick={() => show(hit.entry)} onpointerenter={(event) => { if (event.pointerType === 'mouse') active = position; }}>
+              <!-- Hover keeps its own index for a real mouse; it never moves the keyboard's hit. -->
+              <button type="button" class="dictionary-hit" class:active={position === active} onclick={() => show(hit.entry)} onpointerenter={(event) => { if (event.pointerType === 'mouse') hovered = position; }} onpointerleave={() => { if (hovered === position) hovered = -1; }}>
                 <span class="dictionary-word" lang={settings.lang} dir={direction}>{headword(hit.entry)}</span>
                 <span class="dictionary-level">{hit.entry.level.toUpperCase()}</span>
                 <small lang={settings.lang} dir={direction}>{hit.match === 'form' ? m.dictionary_form({ form: query.trim() }, locale) : hit.entry.definition}</small>

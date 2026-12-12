@@ -22,7 +22,9 @@
   // Whether the chosen voice runs on Piper, which has a model choice and a download to show.
   const piperVoices = $derived(settings.voiceQuality === 'natural' || settings.voiceQuality === 'recorded');
   const voiceModelOptions = $derived([{ value: 'standard' as const, label: m.voice_model_standard({}, locale) }, { value: 'high' as const, label: m.voice_model_high({}, locale) }]);
-  let voicesSupported = $state(false);
+  // Unknown until mount: rendering the "unavailable" note before the check would flash it on
+  // browsers that do support natural voices.
+  let voicesSupported = $state<boolean | null>(null);
 
   // A short sample in the chosen voice, so the voices can be compared without opening a story.
   const voiceSamples: Record<typeof settings.lang, string> = {
@@ -114,7 +116,7 @@
           {#if voiceTestFailed}<small aria-live="polite">{m.voice_test_failed({}, locale)}</small>{/if}
         </div>
         {#if settings.voiceQuality === 'edge'}<EdgeVoiceSettings />{/if}
-      {:else}
+      {:else if voicesSupported === false}
         <p class="voices-note">{m.learning_speech_unavailable({}, locale)}</p>
       {/if}
     {/snippet}
