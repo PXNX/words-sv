@@ -17,6 +17,7 @@
   import { prefersWithoutAi, setWithoutAi, type AiMode } from '#lib/conversation/aiChoice.svelte.js';
   import { activeModelLabel, checkLocalModel, chooseModel, localModel, modelGpuMB } from '#lib/conversation/localModel.svelte.js';
   import { chatModels, isRecommended, type ChatModelId } from '#lib/conversation/models.js';
+  import { radioStep } from '#lib/learn/choiceNav.js';
 
   let { voice = false, llm = null }: { voice?: boolean; llm?: AiMode | null } = $props();
 
@@ -60,6 +61,35 @@
     setWithoutAi(llm, false);
     if (value !== 'cloud') chooseModel(value as ChatModelId);
   }
+
+  // Each list is one radio group: arrows move (and pick) like in a native radio row, and only the
+  // chosen card stays in the tab order.
+  function focusRadio(from: EventTarget | null, index: number) {
+    const row = (from as HTMLElement | null)?.closest('.ai-list');
+    void Promise.resolve().then(() => row?.querySelectorAll<HTMLButtonElement>('[role="radio"]')[index]?.focus());
+  }
+  function onVoiceKeydown(event: KeyboardEvent, engine: VoiceEngineId) {
+    const next = radioStep(voiceChoices.indexOf(engine), event.key, voiceChoices.length, document.documentElement.dir === 'rtl');
+    if (next === null) return;
+    event.preventDefault();
+    const target = voiceChoices[next];
+    if (!target) return;
+    settings.setVoiceQuality(target);
+    focusRadio(event.currentTarget, next);
+  }
+  // The model cards in the order they render, for arrow-key movement.
+  const llmChoices = $derived<string[]>(localModel.provider === 'cloud'
+    ? [NO_LLM, 'cloud']
+    : [NO_LLM, ...(localModel.status !== 'unsupported' ? chatModels.map((model) => model.id) : [])]);
+  function onLlmKeydown(event: KeyboardEvent, value: string) {
+    const next = radioStep(llmChoices.indexOf(value), event.key, llmChoices.length, document.documentElement.dir === 'rtl');
+    if (next === null) return;
+    event.preventDefault();
+    const target = llmChoices[next];
+    if (!target) return;
+    chooseLlm(target);
+    focusRadio(event.currentTarget, next);
+  }
 </script>
 
 {#if voice}
@@ -69,7 +99,7 @@
     <ul class="ai-list" role="radiogroup" aria-labelledby={`${id}-voice`}>
       {#each voiceChoices as engine (engine)}
         {@const chosen = settings.voiceQuality === engine}
-        <li><button type="button" role="radio" class="ai-card" class:chosen aria-checked={chosen} onclick={() => settings.setVoiceQuality(engine)}>
+        <li><button type="button" role="radio" class="ai-card" class:chosen aria-checked={chosen} tabindex={chosen ? 0 : -1} onclick={() => settings.setVoiceQuality(engine)} onkeydown={(event) => onVoiceKeydown(event, engine)}>
           <span class="ai-name">{engineNames[engine]()}{#if engine === 'standard'}<span class="ai-default">{m.models_default({}, locale)}</span>{/if}</span>
           {#if voiceFacts(engine)}<span class="ai-facts">{voiceFacts(engine)}</span>{/if}
           {#if chosen}<IconCheck class="ai-check" aria-hidden="true" />{/if}
@@ -83,19 +113,19 @@
     <h3 id={`${id}-llm`}>{m.mode_ai_llm({}, locale)}</h3>
     <p class="ai-hint">{localModel.status === 'unsupported' ? m.models_unsupported({}, locale) : llmValue === NO_LLM ? m.models_no_llm_hint({}, locale) : m.mode_ai_llm_active({ model: activeModelLabel() }, locale)}</p>
     <ul class="ai-list" role="radiogroup" aria-labelledby={`${id}-llm`}>
-      <li><button type="button" role="radio" class="ai-card" class:chosen={llmValue === NO_LLM} aria-checked={llmValue === NO_LLM} onclick={() => chooseLlm(NO_LLM)}>
+      <li><button type="button" role="radio" class="ai-card" class:chosen={llmValue === NO_LLM} aria-checked={llmValue === NO_LLM} tabindex={llmValue === NO_LLM ? 0 : -1} onclick={() => chooseLlm(NO_LLM)} onkeydown={(event) => onLlmKeydown(event, NO_LLM)}>
         <span class="ai-name">{m.models_no_llm({}, locale)}<span class="ai-default">{m.models_default({}, locale)}</span></span>
         {#if llmValue === NO_LLM}<IconCheck class="ai-check" aria-hidden="true" />{/if}
       </button></li>
       {#if localModel.provider === 'cloud'}
-        <li><button type="button" role="radio" class="ai-card" class:chosen={llmValue === 'cloud'} aria-checked={llmValue === 'cloud'} onclick={() => chooseLlm('cloud')}>
+        <li><button type="button" role="radio" class="ai-card" class:chosen={llmValue === 'cloud'} aria-checked={llmValue === 'cloud'} tabindex={llmValue === 'cloud' ? 0 : -1} onclick={() => chooseLlm('cloud')} onkeydown={(event) => onLlmKeydown(event, 'cloud')}>
           <span class="ai-name">{activeModelLabel()}</span>
           {#if llmValue === 'cloud'}<IconCheck class="ai-check" aria-hidden="true" />{/if}
         </button></li>
       {:else if localModel.status !== 'unsupported'}
         {#each chatModels as model (model.id)}
           {@const chosen = llmValue === model.id}
-          <li><button type="button" role="radio" class="ai-card" class:chosen aria-checked={chosen} onclick={() => chooseLlm(model.id)}>
+          <li><button type="button" role="radio" class="ai-card" class:chosen aria-checked={chosen} tabindex={chosen ? 0 : -1} onclick={() => chooseLlm(model.id)} onkeydown={(event) => onLlmKeydown(event, model.id)}>
             <span class="ai-name">{model.label}{#if isRecommended(model, settings.lang)}<span class="ai-best"><IconStar aria-hidden="true" /> {m.models_best_for({ language: languageName }, locale)}</span>{/if}</span>
             <span class="ai-facts">{sizeNames[model.size]} · {m.models_facts({ download: mb(model.downloadMB), memory: mb(modelGpuMB(model)) }, locale)}</span>
             <span class="ai-state" class:ok={onDevice(model.id)}>{onDevice(model.id) ? m.models_downloaded({}, locale) : m.mode_ai_not_downloaded({}, locale)}</span>

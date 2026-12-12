@@ -30,7 +30,8 @@
   import IconPause from '~icons/material-symbols/pause-rounded';
   import IconRewind from '~icons/material-symbols/fast-rewind-rounded';
   import IconForward from '~icons/material-symbols/fast-forward-rounded';
-  import IconReplay from '~icons/material-symbols/replay-rounded';
+  import IconSkipPrevious from '~icons/material-symbols/skip-previous-rounded';
+  import IconSkipNext from '~icons/material-symbols/skip-next-rounded';
   import { formatDateTime, formatNumber } from '#lib/format/format.js';
 
   const STORY_TARGETS: Record<string, number> = { a1: 200, a2: 250, b1: 320, b2: 380, c1: 420, c2: 480 };
@@ -116,6 +117,7 @@
     play: m.home_play({}, { locale: settings.interfaceLocale }),
     pause: m.listen_pause({}, { locale: settings.interfaceLocale }),
     previous: m.listen_previous({}, { locale: settings.interfaceLocale }),
+    next: m.story_next({}, { locale: settings.interfaceLocale }),
     back: m.listen_back({}, { locale: settings.interfaceLocale }),
     forward: m.listen_forward({}, { locale: settings.interfaceLocale }),
     again: m.learning_again({}, { locale: settings.interfaceLocale }),
@@ -945,6 +947,17 @@
     }
     seekTo(0);
   }
+  // The mirror of prevTrack: a newer saved session, or the end of this one when there is none.
+  function nextTrack() {
+    if (!duration) return;
+    const index = currentId ? visibleHistory.findIndex((session) => session.id === currentId) : -1;
+    const next = index > 0 ? visibleHistory[index - 1] : undefined;
+    if (next) {
+      void openSession(next);
+      return;
+    }
+    seekTo(duration);
+  }
   function seek(event: Event) {
     const value = Number((event.currentTarget as HTMLInputElement).value);
     seekTo(value);
@@ -1103,10 +1116,11 @@
           <input class="listen-seek" type="range" min="0" max={duration} step="0.1" value={position} oninput={seek} aria-label={labels.listen} />
           <div class="listen-time"><span>{formatTime(position)}</span><span>{formatTime(duration)}</span></div>
           <div class="listen-controls">
-            <button type="button" class="listen-control" onclick={prevTrack} aria-label={labels.previous} title={labels.previous}><IconRewind aria-hidden="true" /></button>
-            <button type="button" class="listen-control" onclick={() => skip(-15)} aria-label={labels.back} title={labels.back}><IconReplay aria-hidden="true" /></button>
+            <button type="button" class="listen-control" onclick={prevTrack} aria-label={labels.previous} title={labels.previous}><IconSkipPrevious aria-hidden="true" /></button>
+            <button type="button" class="listen-control" onclick={() => skip(-15)} aria-label={labels.back} title={labels.back}><IconRewind aria-hidden="true" /></button>
             <button type="button" class="listen-control listen-control-main" onclick={togglePlay} aria-label={playing ? labels.pause : labels.play} title={playing ? labels.pause : labels.play}>{#if playing}<IconPause aria-hidden="true" />{:else}<IconPlay aria-hidden="true" />{/if}</button>
             <button type="button" class="listen-control" onclick={() => skip(15)} aria-label={labels.forward} title={labels.forward}><IconForward aria-hidden="true" /></button>
+            <button type="button" class="listen-control" onclick={nextTrack} aria-label={labels.next} title={labels.next}><IconSkipNext aria-hidden="true" /></button>
           </div>
           <button type="button" class="btn-play btn-play-sm listen-new" onclick={startSession}>{labels.newAudio}</button>
         </div>
@@ -1206,9 +1220,11 @@
   .listen-time { display:flex;justify-content:space-between;width:100%;color:#596477;font-family:'DM Sans',sans-serif;font-size:.8125rem;font-weight:800;font-variant-numeric:tabular-nums; }
   .listen-controls { display:flex;align-items:center;justify-content:center;gap:.55rem;margin-top:.15rem; }
   .listen-control { display:grid;place-items:center;width:2.5rem;height:2.5rem;padding:0;border:1px solid rgba(23,42,69,.25);border-radius:50%;background:transparent;color:#a45e38;cursor:pointer;transition:transform .15s var(--play-ease),background .15s ease; }
+  .listen-control:hover { background:rgba(230,165,39,.16);border-color:rgba(23,42,69,.45); }
   .listen-control:active { transform:scale(.94); }
   .listen-control :global(svg) { width:1.2rem;height:1.2rem; }
   .listen-control-main { width:3.5rem;height:3.5rem;border-color:#172a45;background:#172a45;color:#fffdf7;box-shadow:3px 3px 0 #e6a527; }
+  .listen-control-main:hover { background:#213a5d; }
   .listen-control-main :global(svg) { width:1.7rem;height:1.7rem; }
   .listen-control:focus-visible { outline:2px solid #e6a527;outline-offset:2px; }
   .listen-history { display:grid;gap:.5rem;padding:.1rem 0 .5rem; }
@@ -1217,6 +1233,7 @@
   .listen-new { flex:none; }
   .listen-history ul { display:grid;gap:.4rem;margin:0;padding:0;list-style:none; }
   .listen-history-item { display:flex;align-items:center;gap:.55rem;width:100%;padding:.55rem .65rem;border:1px solid rgba(23,42,69,.2);border-radius:.9rem;background:#fffdf7;text-align:start;cursor:pointer;transition:border-color .15s ease,box-shadow .15s ease,transform .15s var(--play-ease); }
+  .listen-history-item:hover { border-color:rgba(23,42,69,.4);box-shadow:0 3px 10px rgba(23,42,69,.1); }
   .listen-history-item:active { transform:scale(.995); }
   .listen-history-item:focus-visible { outline:2px solid #e6a527;outline-offset:2px; }
   .listen-history li.current .listen-history-item { border-color:#e6a527;box-shadow:2px 2px 0 rgba(230,165,39,.35); }
@@ -1255,4 +1272,12 @@
   :global(html.dark) .listen-mini-wave { background:rgba(23,42,69,.86); }
   :global(html.dark) .listen-history-text strong { color:#fffdf7; }
   :global(html.dark) .listen-history-text small,:global(html.dark) .listen-history-at { color:rgba(255,253,247,.72); }
+  :global(html.dark) .listen-header p { color:#f0b94a; }
+  :global(html.dark) .listen-control:hover { background:rgba(230,165,39,.18);border-color:rgba(255,253,247,.55); }
+  :global(html.dark) .listen-control-main:hover { background:#f0b94a; }
+  :global(html.dark) .listen-history-item:hover { border-color:rgba(255,253,247,.5);box-shadow:0 3px 10px rgba(0,0,0,.3); }
+  /* A desktop sheet has room for a fuller player. */
+  @media (min-width:1024px) {
+    .listen-state,.listen-player { width:min(100%,36rem); }
+  }
 </style>

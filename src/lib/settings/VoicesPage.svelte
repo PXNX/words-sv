@@ -110,9 +110,12 @@
         {/if}
         <div class="voices-test">
           <button type="button" class="btn-play btn-play-sm" disabled={(piperVoices && voiceStatus === 'loading') || (settings.voiceQuality === 'edge' && !settings.edgeKey.trim())} onclick={() => (voiceTesting ? stopVoiceTest() : testVoice())}><IconVolume aria-hidden="true" />{voiceTesting ? m.voice_testing({}, locale) : m.voice_test({}, locale)}</button>
+          {#if settings.voiceQuality === 'edge' && !settings.edgeKey.trim()}<small>{m.edge_key_missing_short({}, locale)}</small>{/if}
           {#if voiceTestFailed}<small aria-live="polite">{m.voice_test_failed({}, locale)}</small>{/if}
         </div>
         {#if settings.voiceQuality === 'edge'}<EdgeVoiceSettings />{/if}
+      {:else}
+        <p class="voices-note">{m.learning_speech_unavailable({}, locale)}</p>
       {/if}
     {/snippet}
   </AiSettings>
@@ -129,4 +132,5 @@
   .voices-test { display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin-top:.55rem; }
   .voices-test :global(svg) { width:.85rem;height:.85rem; }
   .voices-test small { font-size:.8125rem;font-weight:700;opacity:.65; }
+  .voices-note { margin:0;color:color-mix(in srgb,currentColor 68%,transparent);font-size:.9rem;font-weight:700;line-height:1.45; }
 </style>

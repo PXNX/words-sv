@@ -8,6 +8,7 @@
   paper tiles. All of it is decoration - the learning logic stays in the script block untouched.
 -->
 <script lang="ts">
+  import { tick } from 'svelte';
   import { m } from '#lib/paraglide/messages.js';
   import { settings } from '#lib/state/settings.svelte.js';
   import { haptic } from '#lib/feedback/haptics.js';
@@ -28,6 +29,8 @@
   let questions = $state<readonly Question[]>([]);
   let index = $state(0);
   let picked = $state<string | null>(null);
+  // The Continue button of the quiz, focused once an answer is picked.
+  let nextButton = $state<HTMLButtonElement>();
   let known = $state(0);
   let missed = $state<readonly ScriptLetter[]>([]);
 
@@ -83,7 +86,7 @@
     const cards = [...grid.querySelectorAll<HTMLButtonElement>('.script-card')];
     const index = cards.indexOf(document.activeElement as HTMLButtonElement);
     const columns = getComputedStyle(grid).gridTemplateColumns.split(' ').filter(Boolean).length;
-    const next = moveInGrid(index, key as GridKey, columns, cards.length, document.documentElement.dir === 'rtl');
+    const next = moveInGrid(index, key as GridKey, columns, cards.length, getComputedStyle(grid).direction === 'rtl');
     if (next < 0) return;
     event.preventDefault();
     cards[next]?.focus();
@@ -98,9 +101,26 @@
       return;
     }
     const action = quizKeyAction(event.key, { choices: questions[index]?.options.length ?? 0, answer: picked === null ? null : picked === questions[index]?.answer ? 'correct' : 'wrong' });
-    if (action?.type !== 'choose') return;
-    const option = questions[index]?.options[action.index];
-    if (option) { event.preventDefault(); choose(option); }
+    if (action?.type === 'choose') {
+      const option = questions[index]?.options[action.index];
+      if (option) { event.preventDefault(); choose(option); }
+      return;
+    }
+    // Enter moves on once an answer is picked (it rates a right answer and continues a wrong one).
+    if ((action?.type === 'continue' || action?.type === 'rate') && picked !== null) {
+      event.preventDefault();
+      advance();
+    }
+  }
+
+  function advance() {
+    if (picked === null) return;
+    if (index + 1 < questions.length) {
+      index += 1;
+      picked = null;
+    } else {
+      stage = 'result';
+    }
   }
 
   function choose(option: string) {
@@ -115,14 +135,9 @@
       missed = [...missed, question.letter];
       playErrorSound(settings.sound, 'vocab');
     }
-    window.setTimeout(() => {
-      if (index + 1 < questions.length) {
-        index += 1;
-        picked = null;
-      } else {
-        stage = 'result';
-      }
-    }, 650);
+    // The answer stays on screen until the learner moves on; focus follows the Continue button,
+    // because the option that was just pressed becomes disabled.
+    void tick().then(() => nextButton?.focus());
   }
 </script>
 
@@ -284,6 +299,9 @@
                     </button>
                   {/each}
                 </div>
+                {#if picked !== null}
+                  <button type="button" class="btn-play btn-play-go script-next" bind:this={nextButton} onclick={advance}>{m.continue_button({}, locale)}</button>
+                {/if}
                 <p class="script-keys" aria-hidden="true">{m.quiz_keys({ count: questions[index]!.options.length }, locale)}</p>
               </div>
             {/key}
@@ -637,6 +655,7 @@
   .script-wrong .script-option-mark { color: var(--color-error, #b54442); }
 
   .script-keys { margin: .15rem 0 0; text-align: center; color: var(--desk-ink-soft); font-size: .75rem; font-weight: 800; letter-spacing: .04em; }
+  .script-next { justify-self: center; }
   @media (pointer: coarse) { .script-keys { display: none; } }
 
   /* ---- result: the round summary ------------------------------------------------------------ */

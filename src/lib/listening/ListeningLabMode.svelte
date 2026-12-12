@@ -219,7 +219,8 @@
 </section>
 
 <style>
-  .lab { width: min(100%, 52rem); margin: 0 auto; padding: clamp(1rem,3vw,1.5rem); display: grid; gap: .75rem; }
+  /* The paper around it is overflow:hidden with a fixed viewport height, so the lab scrolls itself. */
+  .lab { width: min(100%, 52rem); margin: 0 auto; padding: clamp(1rem,3vw,1.5rem); display: grid; gap: .75rem; min-height: 0; overflow-y: auto; }
   .kicker { margin: 0; font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--clay, #8e4322); }
   .title { margin: 0; font-family: 'DM Serif Display', serif; font-size: clamp(1.5rem,4vw,2.2rem); color: var(--ink, #172a45); }
   .lead { margin: 0; color: color-mix(in oklch, var(--ink, #172a45) 72%, white); }

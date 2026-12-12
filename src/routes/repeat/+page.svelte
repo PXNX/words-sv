@@ -126,6 +126,9 @@
 <style>
   /* Tablets and desktops put the groups side by side; phones keep one card per row. */
   @media (min-width:900px) { .repeat-groups { grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; column-gap:.7rem; } }
-  .repeat-word { display:inline-block;padding:.14rem .45rem;border:1px solid color-mix(in oklch,currentColor 15%,transparent);border-radius:999px;background:color-mix(in oklch,currentColor 6%,transparent);color:color-mix(in oklch,currentColor 70%,transparent);font-size:.8125rem;font-weight:700;text-decoration:none;transition:background-color .15s ease,color .15s ease; }
+  /* At least 24px tall, so a chip is a comfortable target on a phone. */
+  .repeat-word { display:inline-block;padding:.25rem .45rem;border:1px solid color-mix(in oklch,currentColor 15%,transparent);border-radius:999px;background:color-mix(in oklch,currentColor 6%,transparent);color:color-mix(in oklch,currentColor 70%,transparent);font-size:.8125rem;font-weight:700;line-height:1.2;text-decoration:none;transition:background-color .15s ease,color .15s ease; }
   a.repeat-word:hover { background:color-mix(in oklch,currentColor 12%,transparent);color:inherit; }
+  /* Only the linked chips open the dictionary; a plain word drops the button look. */
+  span.repeat-word { border-color:transparent;background:none;padding-inline:.2rem; }
 </style>

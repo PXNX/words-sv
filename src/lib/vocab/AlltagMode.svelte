@@ -697,6 +697,13 @@
     .alltag-keys { display: none; }
   }
 
+  /* On a desktop the play card gets a wider page instead of staying a phone column. */
+  @media (min-width: 1024px) {
+    .alltag-panel { width: min(100%, 40rem); }
+    .alltag-options { grid-template-columns: 1fr 1fr; }
+    .alltag-option { min-height: 3.4rem; }
+  }
+
   @media (max-width: 420px) {
     .alltag-panel { gap: 0.5rem; padding: 0.6rem 0.55rem 0.7rem; }
     .alltag-postcard { min-height: 13rem; padding: 1.35rem 0.8rem 0.7rem; }

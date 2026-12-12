@@ -315,7 +315,8 @@
   .settings-logo b { right:1px;bottom:1px;border-color:var(--color-primary,#e6a527);animation:settings-orbit 6s ease-in-out infinite reverse; }
   .settings-columns { display:grid;gap:.85rem;max-width:36rem;margin:1.2rem auto 0; }
   @media (min-width:900px) {
-    .settings-columns { display:block;max-width:none;columns:20rem 3;column-gap:clamp(1.5rem,3vw,2.5rem); }
+    /* Let the column count follow the width; a fixed count stretched each card to ~590 px at 1920. */
+    .settings-columns { display:block;max-width:none;columns:22rem;column-gap:clamp(1.5rem,3vw,2.5rem); }
     .settings-columns > :global(*) { break-inside:avoid;margin-bottom:.85rem; }
   }
   .settings-me-card { display:grid;gap:.7rem;padding:.7rem .85rem .85rem;animation:settings-me-in .45s cubic-bezier(.2,.9,.3,1.15) both; }

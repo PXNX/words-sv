@@ -1009,8 +1009,9 @@ const firstTry = $derived(interactiveIndices.filter((index) => !wrong[index]?.le
 <style>
   .story-view { flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:.65rem;padding:clamp(.6rem,3vw,1rem) clamp(.7rem,3.4vw,1.2rem) clamp(.7rem,3vw,1rem); }
   .story-header { display:grid;gap:.2rem;padding-top:.35rem;text-align:center; }
-  /* Mirrors the home button in the top-left corner of the paper sheet */
-  .story-auto-read { position:absolute;z-index:105;top:.62rem;inset-inline-end:.62rem; }.story-auto-read :global(svg) { width:1rem;height:1rem; }
+  /* Mirrors the home button in the top-left corner, kept clear of the settings gear in the toolbar
+     (a 2.2rem round button at the same corner) so neither swallows the other's taps. */
+  .story-auto-read { position:absolute;z-index:105;top:.62rem;inset-inline-end:calc(.62rem + 2.2rem + .45rem); }.story-auto-read :global(svg) { width:1rem;height:1rem; }
   .story-header p { margin:0;color:#a45e38;font-family:'DM Sans',sans-serif;font-size:.8125rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase; }
   .story-header h1 { margin:0;color:#172a45;font-family:'DM Serif Display',serif;font-size:clamp(1.55rem,7vw,2.2rem);font-weight:400;letter-spacing:-.03em;line-height:1; }
 

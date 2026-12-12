@@ -39,8 +39,8 @@
   let examLevel = $state<Level>('a1');
   // The answer just given, shown for a moment (right in green, a wrong pick in red) before moving on.
   let reveal = $state<{ chosen: string | null } | null>(null);
-  // The reveal moves on by itself; an Enter that moves on first must cancel it, or the old timer
-  // would skip the next question's reveal.
+  // The reveal moves on by itself after a readable pause; an Enter that moves on first must cancel
+  // it, or the old timer would skip the next question's reveal.
   let revealTimer: number | undefined;
   onDestroy(() => window.clearTimeout(revealTimer));
   let phase = $state<Phase>('loading');
@@ -125,7 +125,9 @@
     haptic(correct ? 'success' : 'tap');
     mood = correct ? 'happy' : chosen === null ? 'curious' : 'sad';
     reveal = { chosen };
-    revealTimer = window.setTimeout(advance, prefersReducedMotion.current ? 450 : 750);
+    // Long enough to read the right answer, and the same with reduced motion: the shorter animation
+    // is already handled by the CSS, so the reveal itself must not flash by. Enter still moves on.
+    revealTimer = window.setTimeout(advance, 2500);
   }
   function advance() {
     window.clearTimeout(revealTimer);
@@ -262,7 +264,7 @@
               {#each examItem.options as option, optionIndex (option)}
                 {@const tone = optionState(option)}
                 <button type="button" class="btn-play btn-play-choice exam-option {tone}" onclick={() => choose(option)} disabled={Boolean(reveal)}>
-                  <span class="exam-option-key" aria-hidden="true">{String.fromCharCode(65 + optionIndex)}</span>
+                  <span class="exam-option-key" aria-hidden="true">{optionIndex + 1}</span>
                   <span class="exam-option-text">{option}</span>
                   {#if tone === 'right'}<span class="exam-option-mark" aria-hidden="true">✓</span>{:else if tone === 'wrong'}<span class="exam-option-mark" aria-hidden="true">✗</span>{/if}
                 </button>
@@ -432,6 +434,12 @@
   @keyframes placement-bar-grow { from { scale:0 1; } }
   .placement-scores li.passed .placement-score-bar i { background:#34824d; }
   .placement-applied { color:#34824d !important;font-weight:900 !important; }
+
+  /* On a desktop the booklet gets a wider page instead of staying a phone column. */
+  @media (min-width: 1024px) {
+    .placement-inner { width:min(100%,40rem); }
+    .exam-options button { min-height:3.1rem; }
+  }
 
   @media (max-width: 420px) {
     .placement-inner { padding-inline:.8rem; }

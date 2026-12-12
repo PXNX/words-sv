@@ -286,6 +286,11 @@
     .worksheet::before { inset-inline-start: 1.15rem; }
   }
 
+  /* The page column is wide on a desktop; let the exercise page use it too. */
+  @media (min-width: 1024px) {
+    .worksheet { width: min(100%, 36rem); }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .worksheet-gap, .worksheet.is-wrong, .worksheet-stamp { animation: none; }
   }

@@ -674,18 +674,19 @@ import { haptic } from '#lib/feedback/haptics.js';
      the left while the exercise cards fill the width on the right. */
   @media (min-width:900px) and (min-height:560px) {
     .home-view { grid-template-columns:minmax(19rem,23rem) minmax(0,1fr);align-items:start;column-gap:clamp(1.5rem,3.5vw,3rem); }
-    .home-side { position:sticky;top:0;display:grid;align-content:start;gap:1.2rem; }
+    /* The sticky column scrolls on its own when it is taller than a short window (1024x768),
+       so the bottom of the mix card can still be reached instead of hanging below the viewport. */
+    .home-side { position:sticky;top:0;display:grid;align-content:start;gap:1.2rem;max-height:100%;overflow-y:auto;overscroll-behavior:contain; }
     .home-main { display:grid;align-content:start;gap:1.2rem; }
     .home-games { grid-template-columns:repeat(auto-fill,minmax(11rem,1fr)); }
   }
-  /* Desktops: the cards flow in two columns beside the sticky day column, so a wide screen shows
-     far more at once than one long strip. */
+  /* Desktops: the cards sit in two columns beside the sticky day column, so a wide screen shows
+     far more at once than one long strip. A grid reads row by row and leaves a tall group whole,
+     where CSS columns filled one column first and could not split a group that was too tall. */
   @media (min-width:1280px) and (min-height:560px) {
     .home-view { grid-template-columns:minmax(21rem,25rem) minmax(0,1fr);column-gap:clamp(1.5rem,3vw,2.6rem); }
-    .home-main { display:block;columns:2;column-gap:1.1rem; }
-    .home-main > * { break-inside:avoid;margin-bottom:1.1rem; }
-    .home-main > :last-child { margin-bottom:0; }
-    .home-chips { column-span:all; }
+    .home-main { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:1.1rem; }
+    .home-chips { grid-column:1 / -1; }
     .home-games { grid-template-columns:repeat(auto-fill,minmax(12.5rem,1fr)); }
   }
 

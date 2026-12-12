@@ -502,7 +502,7 @@
           <div class="mock-options" class:long={item.kind === 'meaning' || item.kind === 'listening' || item.kind === 'comprehension'} lang={language} dir={scriptDirection(language)}>
             {#each item.options as option, optionIndex (option)}
               <button type="button" class="btn-play btn-play-choice mock-option" class:eliminated={option === eliminated} disabled={option === eliminated} onclick={() => choose(option)}>
-                <span class="mock-option-key" aria-hidden="true">{String.fromCharCode(65 + optionIndex)}</span>
+                <span class="mock-option-key" aria-hidden="true">{optionIndex + 1}</span>
                 <span class="mock-option-text">{option}</span>
                 {#if option === eliminated}<span class="mock-option-mark" aria-hidden="true">✕</span>{/if}
               </button>
@@ -620,6 +620,8 @@
   .mock { position:relative;flex:1;min-height:0;overflow-y:auto; }
   .mock-scene { position:absolute;inset:0;pointer-events:none; }
   .mock-inner { position:relative;z-index:1;display:grid;align-content:start;justify-items:center;gap:.9rem;width:min(100%,30rem);margin-inline:auto;padding:clamp(2.9rem,10vw,3.6rem) clamp(1rem,5vw,2rem) 1.5rem;text-align:center; }
+  /* On a desktop the exam paper gets a wider page instead of staying a phone column. */
+  @media (min-width: 1024px) { .mock-inner { width:min(100%,42rem); } }
   .mock-head { display:grid;gap:.45rem;width:100%; }
   .mock-kicker { margin:0;color:#a45e38;font-size:.84rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase; }
   /* Section strip: the parts of the sitting, with the finished ones ticked off. */

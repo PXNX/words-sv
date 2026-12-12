@@ -5,7 +5,7 @@
 -->
 <script lang="ts">
   import { num } from '#lib/format/num.svelte.js';
-  import { onMount } from 'svelte';
+  import { onMount, tick } from 'svelte';
   import { m } from '#lib/paraglide/messages.js';
   import { getTextDirection } from '#lib/paraglide/runtime.js';
   import { settings, FIRST_NAME_MAX_LENGTH } from '#lib/state/settings.svelte.js';
@@ -39,6 +39,12 @@
   // The name is changed here, on the profile page; the progress page only links to it.
   let editingName = $state(false);
   let nameDraft = $state('');
+  let editButton = $state<HTMLButtonElement>();
+  // Saving or cancelling puts focus back on the edit button instead of dropping it on <body>.
+  async function focusEdit() {
+    await tick();
+    editButton?.focus();
+  }
   function startNameEdit() {
     nameDraft = settings.firstName;
     editingName = true;
@@ -50,10 +56,18 @@
     settings.setFirstName(name);
     nameDraft = settings.firstName;
     editingName = false;
+    void focusEdit();
   }
   function cancelNameEdit() {
     editingName = false;
     nameDraft = settings.firstName;
+    void focusEdit();
+  }
+  // Escape leaves the field without saving, like the cancel button.
+  function nameKeys(event: KeyboardEvent) {
+    if (event.key !== 'Escape') return;
+    event.preventDefault();
+    cancelNameEdit();
   }
 
   function refreshTelegram() {
@@ -154,7 +168,7 @@
 <style>
   .profile-view { flex:1 1 auto;min-height:0;display:grid;grid-auto-rows:max-content;align-content:start;gap:1rem;padding:clamp(2.9rem,10vw,3.6rem) clamp(1rem,5vw,2rem) clamp(1.2rem,5vw,2rem);overflow-x:hidden;overflow-y:auto;font-family:var(--font-body); }
   .profile-title { margin:0;text-align:center;color:var(--text);font-family:var(--font-display);font-size:clamp(1.6rem,7vw,2.2rem);font-weight:400;letter-spacing:-.03em;line-height:1; }
-  @media (min-width:760px) { .profile-view { grid-template-columns:repeat(2,minmax(0,1fr));align-items:start; } .profile-title { grid-column:1 / -1; } .profile-card:last-child { grid-column:1 / -1; } }
+  @media (min-width:760px) { .profile-view { grid-template-columns:repeat(2,minmax(0,1fr));align-items:start; } .profile-title { grid-column:1 / -1; } .profile-achievements { grid-column:1 / -1; } }
   .profile-card { position:relative;display:grid;gap:.6rem;padding:.9rem .95rem 1rem; }
   /* Pro members get a warmer, gold-trimmed card; it is only a look, nothing moves. */
   .profile-card.pro { border-color:#e6a527;background:linear-gradient(160deg,#fff8e6,#fffdf7 60%);box-shadow:0 0 0 1.5px rgba(230,165,39,.35); }

@@ -110,6 +110,7 @@ import { page } from '$app/state';
   let highlighted = $state<Highlight | null>(null);
   let markedWords = $state<Set<string>>(new Set());
   let closeButton = $state<HTMLButtonElement | null>(null);
+  let sheetElement = $state<HTMLElement | null>(null);
   let wordTrigger: HTMLButtonElement | null = null;
   let speaking = $state(false);
   let lastAnswered = $state<number | null>(null);
@@ -209,6 +210,60 @@ import { page } from '$app/state';
     wordTrigger = null;
     // Return the reader to the word they tapped, not to the top of the page.
     if (trigger?.isConnected) trigger.focus();
+  }
+
+  // The word sheet is modal, so Tab cycles inside it instead of escaping to the page behind.
+  function trapFocus(event: KeyboardEvent) {
+    if (event.key !== 'Tab' || !sheetElement) return;
+    const focusable = [...sheetElement.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])')]
+      .filter((element) => element.offsetParent !== null);
+    if (!focusable.length) return;
+    const first = focusable[0]!;
+    const last = focusable.at(-1)!;
+    const active = document.activeElement;
+    const inside = active instanceof Node && sheetElement.contains(active);
+    if (event.shiftKey && (active === first || !inside)) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && (active === last || !inside)) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
+
+  // The words of a text are one tab stop, not hundreds: a roving tabindex follows the arrow keys
+  // and the last word focused stays the one Tab lands on.
+  let activeWord: HTMLButtonElement | null = null;
+  $effect(() => {
+    const element = paper;
+    const id = current?.id;
+    if (!element || !id) return;
+    const words = [...element.querySelectorAll<HTMLButtonElement>('.reading-word')];
+    if (!words.length) return;
+    const keep = activeWord && words.includes(activeWord) ? activeWord : words[0]!;
+    for (const word of words) word.tabIndex = word === keep ? 0 : -1;
+  });
+  function handleWordFocus(event: FocusEvent) {
+    const word = event.target instanceof Element ? event.target.closest<HTMLButtonElement>('.reading-word') : null;
+    if (!word || !paper) return;
+    activeWord = word;
+    for (const other of paper.querySelectorAll<HTMLButtonElement>('.reading-word')) other.tabIndex = other === word ? 0 : -1;
+  }
+  function handleWordKeydown(event: KeyboardEvent) {
+    if (!paper || event.altKey || event.metaKey || event.ctrlKey) return;
+    const word = event.target instanceof Element ? event.target.closest<HTMLButtonElement>('.reading-word') : null;
+    if (!word) return;
+    const words = [...paper.querySelectorAll<HTMLButtonElement>('.reading-word')];
+    const index = words.indexOf(word);
+    if (index < 0) return;
+    let next: number | null = null;
+    if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = Math.min(words.length - 1, index + 1);
+    else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = Math.max(0, index - 1);
+    else if (event.key === 'Home') next = 0;
+    else if (event.key === 'End') next = words.length - 1;
+    if (next === null || next === index) return;
+    event.preventDefault();
+    words[next]?.focus();
   }
 
   function isHighlighted(paragraph: number, token: ReadingToken) {
@@ -386,13 +441,13 @@ import { page } from '$app/state';
     {@const info = token.word ? lookupReadingWord(settings.lang, token.text, { text, start: token.start, end: token.end }) : null}
     {@const character = token.word ? matchReadingCharacter(settings.lang, current?.cast ?? [], token.text) : null}
     {#if character}
-      <button type="button" class="reading-word reading-character" class:highlighted={isHighlighted(paragraph, token)} onclick={(event) => void openCharacter(character, event.currentTarget)}>{token.text}</button>
+      <button type="button" tabindex="-1" class="reading-word reading-character" class:highlighted={isHighlighted(paragraph, token)} onclick={(event) => void openCharacter(character, event.currentTarget)}>{token.text}</button>
     {:else if token.word && isReadingArticle(token.text)}
       {@const noun = readingArticleNoun(settings.lang, text, token.start, token.end)}
       {#if noun}
         {@const nounInfo = lookupReadingWord(settings.lang, noun.text, { text, start: noun.start, end: noun.end })}
         {#if nounInfo}
-          <button type="button" class="reading-word reading-article" onclick={(event) => void openArticle(nounInfo, { paragraph, start: noun.start, end: noun.end }, event.currentTarget)}>{token.text}</button>
+          <button type="button" tabindex="-1" class="reading-word reading-article" onclick={(event) => void openArticle(nounInfo, { paragraph, start: noun.start, end: noun.end }, event.currentTarget)}>{token.text}</button>
         {:else}
           {token.text}
         {/if}
@@ -400,7 +455,7 @@ import { page } from '$app/state';
         {token.text}
       {/if}
     {:else if info}
-      <button type="button" class="reading-word" class:marked={markedWords.has(info.word)} class:highlighted={isHighlighted(paragraph, token)} onclick={(event) => void openWord(info, event.currentTarget)}>{token.text}</button>
+      <button type="button" tabindex="-1" class="reading-word" class:marked={markedWords.has(info.word)} class:highlighted={isHighlighted(paragraph, token)} onclick={(event) => void openWord(info, event.currentTarget)}>{token.text}</button>
     {:else}
       {token.text}
     {/if}
@@ -411,7 +466,7 @@ import { page } from '$app/state';
   <title>{current ? `${current.title} · WordCircle` : `${labels.title} · WordCircle`}</title>
 </svelte:head>
 
-<section class="reading-view" aria-label={labels.title} dir={interfaceDirection} lang={settings.interfaceLocale}>
+<section class="reading-view" aria-label={labels.title} dir={interfaceDirection} lang={settings.interfaceLocale} inert={sheet !== null}>
   {#if current}
     <header class="reading-header">
       <p class="reading-kicker">{labels.kicker} · {current.level.toUpperCase()}</p>
@@ -444,7 +499,8 @@ import { page } from '$app/state';
       </ul>
     </details>
 
-    <article class="reading-paper" bind:this={paper} lang={current.language} dir={scriptDirection(current.language)}>
+    <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
+    <article class="reading-paper" bind:this={paper} lang={current.language} dir={scriptDirection(current.language)} onfocusin={handleWordFocus} onkeydown={handleWordKeydown}>
       {#each paragraphs as paragraph, index (index)}
         <p class="reading-paragraph">{@render readingWords(paragraph, index)}</p>
       {/each}
@@ -513,8 +569,8 @@ import { page } from '$app/state';
 
 {#if sheet}
   <div class="word-sheet-layer">
-    <button type="button" class="word-sheet-backdrop" aria-label={labels.close} onclick={closeSheet}></button>
-    <div class="word-sheet" role="dialog" aria-modal="true" aria-labelledby="word-sheet-title">
+    <button type="button" class="word-sheet-backdrop" tabindex="-1" aria-label={labels.close} onclick={closeSheet}></button>
+    <div class="word-sheet" bind:this={sheetElement} role="dialog" aria-modal="true" aria-labelledby="word-sheet-title" tabindex="-1" onkeydown={trapFocus}>
       <header>
         <div class="word-sheet-heading">
           {#if sheet.kind === 'character'}
@@ -677,11 +733,26 @@ import { page } from '$app/state';
   .word-sheet-hint { flex:1 1 100%;margin:0;color:#596477;font-family:'DM Sans',sans-serif;font-size:.8125rem;font-weight:700;line-height:1.35;text-align:center; }
   @keyframes word-sheet-in { from { opacity:0;transform:translateY(1.1rem); } to { opacity:1;transform:none; } }
   @media (prefers-reduced-motion:reduce) { .word-sheet { animation:none; } }
+  /* On a desktop the word sheet is a centred dialog, not a bottom sheet. */
+  @media (min-width:700px) {
+    .word-sheet-layer { align-items:center;padding:1.5rem; }
+    .word-sheet { max-height:calc(100dvh - 3rem);border-bottom:1px solid rgba(23,42,69,.2);border-radius:1.1rem;box-shadow:0 20px 60px rgba(23,42,69,.3); }
+  }
   @media (min-width:640px) {
     .reading-header h1 { font-size:clamp(2rem,5vw,2.6rem); }
     .reading-subtitle { font-size:.95rem; }
     .reading-shelf-title { font-size:.9rem; }
     .reading-paragraph { font-size:1.03rem; }
+  }
+  /* A desktop sheet has room for the text and its questions side by side. */
+  @media (min-width:1024px) {
+    .reading-view { display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);grid-template-areas:'header header' 'shelf shelf' 'paper questions' 'words questions' 'footer footer';align-content:start;align-items:start;gap:.9rem 1.1rem; }
+    .reading-header { grid-area:header; }
+    .reading-shelf { grid-area:shelf; }
+    .reading-paper { grid-area:paper; }
+    .reading-words { grid-area:words; }
+    .reading-questions { grid-area:questions; }
+    .reading-footer { grid-area:footer; }
   }
   :global(html.dark) .reading-header h1,
   :global(html.dark) .reading-shelf summary,

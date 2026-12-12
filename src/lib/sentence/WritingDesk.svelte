@@ -210,6 +210,9 @@
   }
 
   /* ---- scenery ---------------------------------------------------------------------------- */
+  /* The wings are decoration, but the writing sheet is 44rem and the paper column tops out
+     near 900px, so there is never room for them beside it: hidden rather than squeezed to a
+     sliver. */
   .wd-wing { display: none; }
   .wd-art { width: min(100%, 13rem); height: auto; overflow: visible; filter: drop-shadow(0 10px 12px rgba(23, 42, 69, 0.12)); }
   :global(html.dark) .wd-art { filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.35)); }
@@ -271,19 +274,6 @@
   @keyframes wd-pages {
     0%, 100% { rotate: 0deg; }
     50% { rotate: -0.6deg; }
-  }
-
-  @media (min-width: 1080px) {
-    .wd {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 44rem) minmax(0, 1fr);
-      align-items: center;
-      gap: clamp(1rem, 2.5vw, 2rem);
-    }
-    .wd-wing { display: grid; align-items: center; }
-    .wd-wing-start { justify-items: end; }
-    .wd-wing-end { justify-items: start; }
-    .wd-wing-start .wd-art { rotate: -2deg; }
-    .wd-wing-end .wd-art { rotate: 2deg; }
   }
 
   @media (prefers-reduced-motion: reduce) {

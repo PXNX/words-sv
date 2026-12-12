@@ -1,7 +1,8 @@
 <!--
   A sheet that slides up from the bottom over a dimmed page: a grip, a title, a close button and any
   content, scrolling on its own when long. Escape, the backdrop and the close button close it; focus
-  moves into it when it opens.
+  moves into it when it opens, Tab stays inside it, the page behind is inert, and closing hands
+  focus back to whatever opened it.
 -->
 <script lang="ts">
   import type { Snippet } from 'svelte';
@@ -19,17 +20,72 @@
   const locale = $derived({ locale: settings.interfaceLocale });
   const ms = (duration: number) => (prefersReducedMotion.current ? 0 : duration);
   let sheet = $state<HTMLDivElement | null>(null);
+  let layer = $state<HTMLDivElement | null>(null);
+  // Whatever had focus when the sheet opened (usually its trigger), so closing can return there.
+  let returnTo: HTMLElement | null = null;
+  // The elements made inert while the sheet is up, and which of them were inert already.
+  let inerted: HTMLElement[] = [];
+  let alreadyInert: HTMLElement[] = [];
+
+  const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+  function focusables(): HTMLElement[] {
+    if (!sheet) return [];
+    return [...sheet.querySelectorAll<HTMLElement>(FOCUSABLE)].filter((element) => element.offsetParent !== null || element === document.activeElement);
+  }
+  // Tab wraps around the sheet, so neither it nor the page behind can be reached from the keyboard.
+  function onKeydown(event: KeyboardEvent) {
+    if (event.key !== 'Tab') return;
+    const items = focusables();
+    if (items.length === 0) { event.preventDefault(); sheet?.focus(); return; }
+    const first = items[0]!;
+    const last = items[items.length - 1]!;
+    const current = document.activeElement;
+    if (event.shiftKey ? current === first || current === sheet : current === last) {
+      event.preventDefault();
+      (event.shiftKey ? last : first).focus();
+    }
+  }
+  // Everything beside the sheet's own layer (the page behind it) is inert while it is open: the
+  // pointer and the screen reader cannot leave the dialog. The layer is an ancestor of the sheet,
+  // so walking up from it and marking each level's siblings never marks the sheet itself.
+  function setBackgroundInert(inert: boolean) {
+    for (const element of inerted) element.inert = false;
+    for (const element of alreadyInert) element.inert = true;
+    inerted = [];
+    alreadyInert = [];
+    if (!inert || !layer) return;
+    let node: HTMLElement | null = layer;
+    while (node && node.parentElement && node !== document.body) {
+      for (const sibling of node.parentElement.children) {
+        if (sibling === node || !(sibling instanceof HTMLElement)) continue;
+        if (sibling.inert) alreadyInert.push(sibling);
+        else { sibling.inert = true; inerted.push(sibling); }
+      }
+      node = node.parentElement;
+    }
+  }
+
   $effect(() => {
-    if (open) sheet?.focus();
+    if (open) {
+      returnTo = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      setBackgroundInert(true);
+      sheet?.focus();
+      return () => {
+        setBackgroundInert(false);
+        // The trigger can be gone (a result that closed the sheet); then focus just stays put.
+        if (returnTo?.isConnected) returnTo.focus();
+        returnTo = null;
+      };
+    }
   });
 </script>
 
 <svelte:window onkeydown={(event) => { if (open && event.key === 'Escape') open = false; }} />
 
 {#if open}
-  <div class="sheet-layer" dir={getTextDirection(settings.interfaceLocale)} lang={settings.interfaceLocale}>
+  <div class="sheet-layer" bind:this={layer} dir={getTextDirection(settings.interfaceLocale)} lang={settings.interfaceLocale}>
     <button type="button" class="sheet-backdrop" aria-label={m.cosmetic_close({}, locale)} onclick={() => (open = false)} transition:fade={{ duration: ms(160) }}></button>
-    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby={`${id}-title`} tabindex="-1" bind:this={sheet} transition:fly={{ y: 320, duration: ms(300), easing: cubicOut }}>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby={`${id}-title`} tabindex="-1" bind:this={sheet} onkeydown={onKeydown} transition:fly={{ y: 320, duration: ms(300), easing: cubicOut }}>
       <span class="sheet-grip" aria-hidden="true"></span>
       <header>
         <h2 id={`${id}-title`}>{title}</h2>

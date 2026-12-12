@@ -22,6 +22,17 @@ translated.
 #### screens
 - Shadowing, Speaking, Script, Grammar, Sentence, Alltag and the placement and mock tests each have a themed stage, richer cards and animated feedback for every state
 
+### Fixed
+#### app
+- Keyboard and pointer use across the app: dialogs keep focus inside and give it back, the vocabulary quiz still continues with Enter after an answer, and answer tiles stay reachable after they are used
+- One tab stop instead of hundreds where a grid or text is dense: the memory map, the reading words, the Japanese keyboard and the crossword definitions move with arrow keys
+- Long pages scroll instead of clipping on short windows: the writing pages, the listening lab and Scribble
+- Desktop layouts use their width: wider exercise cards, a compact activity heatmap, wrapping avatar tabs, a visible focus ring on the dictionary search and arrow keys in the language menus
+#### games
+- The crossword wheel works with a click as well as a drag, shows the selected letters in the grid with focus rings, and offers Check and Clear
+- Tutorial and settings overlays pause the game behind them; the Hangman and Taboo stage props shrink to fit their column
+- Wordle puts the board beside the keyboard on wide screens, follows the learning language's direction, and its Japanese keyboard is one tab stop with arrow keys instead of 162
+
 ## 2026-12-12
 
 Thirteen learning languages in their own scripts, and a richer look for the word games

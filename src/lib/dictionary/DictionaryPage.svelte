@@ -184,7 +184,8 @@
         <ul>
           {#each hits as hit, position (hit.entry.word)}
             <li in:fly={{ y: 6, duration: ms(160), delay: ms(Math.min(position, 8) * 18), easing: cubicOut }}>
-              <button type="button" class="dictionary-hit" class:active={position === active} onclick={() => show(hit.entry)} onpointerenter={() => (active = position)}>
+              <!-- Hover only moves the highlight for a real mouse; a touch must not overwrite the keyboard's hit. -->
+              <button type="button" class="dictionary-hit" class:active={position === active} onclick={() => show(hit.entry)} onpointerenter={(event) => { if (event.pointerType === 'mouse') active = position; }}>
                 <span class="dictionary-word" lang={settings.lang} dir={direction}>{headword(hit.entry)}</span>
                 <span class="dictionary-level">{hit.entry.level.toUpperCase()}</span>
                 <small lang={settings.lang} dir={direction}>{hit.match === 'form' ? m.dictionary_form({ form: query.trim() }, locale) : hit.entry.definition}</small>
@@ -273,6 +274,8 @@
   .dictionary-search { position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:.5rem;padding:.55rem .8rem; }
   .dictionary-search :global(svg) { flex:none;width:1.2rem;height:1.2rem;opacity:.6; }
   .dictionary-search input { flex:1;min-width:0;border:0;background:none;color:inherit;font:inherit;font-size:1rem;font-weight:800;outline:none; }
+  /* The input draws no outline of its own, so the keyboard gets an explicit one back. */
+  .dictionary-search input:focus-visible { outline:3px dashed var(--sun);outline-offset:2px;border-radius:.35rem; }
   .dictionary-dice { display:grid;place-items:center;flex:none;width:1.9rem;height:1.9rem;padding:0;border:0;border-radius:50%;background:color-mix(in oklch,currentColor 8%,transparent);color:inherit;cursor:pointer;transition:rotate .25s var(--ease-spring), background-color .2s ease; }
   .dictionary-dice:hover { rotate: -18deg; background:color-mix(in oklch,currentColor 14%,transparent); }
   .dictionary-dice:active { rotate: 12deg; }
@@ -320,4 +323,6 @@
     .dictionary { max-width:52rem; }
     .dictionary-results ul { grid-template-columns:repeat(2,minmax(0,1fr));column-gap:.5rem; }
   }
+  /* Very large screens have the room for a wider page and longer result rows. */
+  @media (min-width:1600px) { .dictionary { max-width:64rem; } }
 </style>

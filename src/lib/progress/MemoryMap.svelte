@@ -28,11 +28,45 @@
     leech: m.memory_stage_leech({}, locale), new: m.memory_stage_new({}, locale)
   });
   let selected = $state<MemoryTile | null>(null);
+  let grid = $state<HTMLDivElement | null>(null);
+  // The grid has one tab stop: the tile at this index, moved with the arrow keys.
+  let activeIndex = $state(0);
   // A changed level or language closes the detail card of a word that is no longer on the map.
   $effect(() => {
     void words;
     selected = null;
+    activeIndex = 0;
   });
+
+  // How many tiles fit in a row, read from the layout so the arrows can move up and down.
+  function columns(): number {
+    const tiles = grid?.querySelectorAll<HTMLElement>('.tile');
+    const first = tiles?.[0];
+    if (!first) return 1;
+    const top = first.offsetTop;
+    let count = 0;
+    for (const tile of tiles) {
+      if (tile.offsetTop !== top) break;
+      count += 1;
+    }
+    return Math.max(1, count);
+  }
+  function onTileKeydown(event: KeyboardEvent, index: number) {
+    const total = map.tiles.length;
+    const step = columns();
+    let next = index;
+    if (event.key === 'ArrowRight') next = index + 1;
+    else if (event.key === 'ArrowLeft') next = index - 1;
+    else if (event.key === 'ArrowDown') next = index + step;
+    else if (event.key === 'ArrowUp') next = index - step;
+    else if (event.key === 'Home') next = 0;
+    else if (event.key === 'End') next = total - 1;
+    else return;
+    event.preventDefault();
+    next = Math.max(0, Math.min(total - 1, next));
+    activeIndex = next;
+    grid?.querySelectorAll<HTMLButtonElement>('.tile')[next]?.focus();
+  }
 
   function speak(word: string) {
     if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
@@ -61,8 +95,8 @@
         {#if map.counts[stage] > 0 || stage === 'new'}<li><i class="tile {stage}" aria-hidden="true"></i>{stageNames[stage]} <b>{num(map.counts[stage])}</b></li>{/if}
       {/each}
     </ul>
-    <div class="memory-grid" role="group" aria-label={m.memory_title({}, locale)}>
-      {#each map.tiles as tile (tile.word)}
+    <div class="memory-grid" role="group" aria-label={m.memory_title({}, locale)} bind:this={grid}>
+      {#each map.tiles as tile, index (tile.word)}
         <button
           type="button"
           class="tile {tile.stage}"
@@ -70,7 +104,12 @@
           class:selected={selected?.word === tile.word}
           style={`opacity:${tileOpacity(tile)}`}
           aria-label={`${tile.word}: ${stageNames[tile.stage]}`}
-          onclick={() => (selected = selected?.word === tile.word ? null : tile)}
+          tabindex={index === Math.min(activeIndex, map.tiles.length - 1) ? 0 : -1}
+          onclick={() => {
+            activeIndex = index;
+            selected = selected?.word === tile.word ? null : tile;
+          }}
+          onkeydown={(event) => onTileKeydown(event, index)}
         ></button>
       {/each}
     </div>
@@ -101,7 +140,7 @@
   .memory header strong { color:var(--text);font-family:var(--font-display);font-size:1.35rem;font-weight:400;line-height:1;font-variant-numeric:tabular-nums; }
   .memory-hint { margin:0;color:var(--text-soft);font-size:var(--text-xs);font-weight:600;line-height:1.45; }
   /* At least 20 px per cell with a 4 px gap: the centres sit 24 px apart, the smallest a touch target may be. */
-  .memory-grid { display:grid;grid-template-columns:repeat(auto-fill,minmax(1rem,1fr));gap:3px; }
+  .memory-grid { display:grid;grid-template-columns:repeat(auto-fill,minmax(1.25rem,1fr));gap:4px; }
   .tile { display:block;aspect-ratio:1;width:100%;min-width:0;padding:0;border:1.5px solid color-mix(in oklch,var(--text) 22%,transparent);border-radius:3px;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:scale var(--dur-quick) var(--ease-spring); }
   /* Stage by colour and by shape: learning is a dot, young a rounded square, mature a full square, a leech a diamond. */
   .tile.learning { border-color:transparent;border-radius:50%;background:var(--sun); }

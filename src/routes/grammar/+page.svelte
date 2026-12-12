@@ -5,7 +5,7 @@
   import { playSuccessSound, playErrorSound } from '#lib/feedback/sounds.js';
   import { settings } from '#lib/state/settings.svelte.js';
   import { scriptDirection } from '#lib/script/script.js';
-  import { isTypingTarget } from '#lib/learn/keyboard.js';
+  import { isTypingTarget, quizKeyAction } from '#lib/learn/keyboard.js';
   import { wordPools, wordMetadata } from '#lib/data/vocabulary.js';
   import { m } from '#lib/paraglide/messages.js';
   import { recordMissedWord } from '#lib/story/missedWords.js';
@@ -148,6 +148,8 @@
   // The typed form in the Formen mode and how much credit it earned.
   let typedForm = $state('');
   let formScore = $state<FormScore | null>(null);
+  // The Continue button that takes focus once a verdict lands.
+  let continueButton = $state<HTMLButtonElement | null>(null);
 
   const currentKey = $derived(queue[position] ?? '');
   const currentOrderExercise = $derived(currentKey.startsWith('order:') ? orderPool.find((exercise) => exercise.id === currentKey.slice('order:'.length)) ?? null : null);
@@ -277,14 +279,30 @@
     }
   }
   function resetOrder() { selectedOrder = []; answerStatus = null; orderSolution = null; }
-  // On a desktop: a number picks a word tile, Backspace takes the last one back.
-  function handleOrderKeydown(event: KeyboardEvent) {
-    if (grammarMode !== 'order' || event.metaKey || event.ctrlKey || event.altKey || isTypingTarget(event.target)) return;
-    const action = orderKeyAction(event.key, orderWords.length, selectedOrder, answerStatus !== null);
+  // On a desktop: a number picks a word tile or an answer, Backspace takes the last tile back,
+  // and Enter moves on once the verdict is in.
+  function handleGrammarKeydown(event: KeyboardEvent) {
+    if (event.metaKey || event.ctrlKey || event.altKey || isTypingTarget(event.target)) return;
+    if (grammarMode === 'order') {
+      const action = orderKeyAction(event.key, orderWords.length, selectedOrder, answerStatus !== null);
+      if (!action) return;
+      event.preventDefault();
+      if (action.type === 'pick') chooseOrderWord(action.index);
+      else selectedOrder = selectedOrder.slice(0, -1);
+      return;
+    }
+    // Choices and forms share the quiz keys: digits pick a slip, Enter continues after an answer.
+    const action = quizKeyAction(event.key, { choices: prompt?.choices.length ?? 0, answer: answerStatus });
     if (!action) return;
+    if (action.type === 'choose') {
+      const choice = prompt?.choices[action.index];
+      if (!choice) return;
+      event.preventDefault();
+      chooseAnswer(choice);
+      return;
+    }
     event.preventDefault();
-    if (action.type === 'pick') chooseOrderWord(action.index);
-    else selectedOrder = selectedOrder.slice(0, -1);
+    continueLearning();
   }
   // The words picked so far, read as the start of a sentence, with the target's closing mark so a question shows as one.
   function orderPreview() {
@@ -353,9 +371,14 @@
     choiceKey = nextChoiceKey;
     untrack(() => resetPrompt());
   });
+  $effect(() => {
+    // Answering disables the pressed slip, so focus would fall to <body> and Enter could not
+    // continue; hand it to the Continue button instead.
+    if (answerStatus && continueButton) continueButton.focus();
+  });
 </script>
 
-<svelte:window onkeydown={handleOrderKeydown} />
+<svelte:window onkeydown={handleGrammarKeydown} />
 
 <section class="grammar-stage quiz-stage flex-1 min-h-0 grid justify-items-center overflow-x-hidden overflow-y-auto p-[clamp(1rem,4vw,2rem)]" data-mode={grammarMode} aria-label={labels.title}>
   <GrammarScenery />
@@ -399,10 +422,11 @@
           {/each}
         </div>
 
-        <p class="grammar-keys" aria-hidden="true">{m.order_keys({ count: orderWords.length }, { locale: settings.interfaceLocale })}</p>
+        <!-- The number shortcuts stop at 9, so the hint does too even when the sentence has more tiles. -->
+        <p class="grammar-keys" aria-hidden="true">{m.order_keys({ count: Math.min(orderWords.length, 9) }, { locale: settings.interfaceLocale })}</p>
 
         <!-- The feedback has its own slot, so the word tiles above stay where they are. -->
-        <div class="grammar-feedback grammar-feedback-order">
+        <div class="grammar-feedback grammar-feedback-order" class:is-filled={answerStatus !== null}>
           {#if answerStatus}
             <GrammarFeedback
               status={answerStatus === 'correct' ? 'correct' : 'wrong'}
@@ -414,7 +438,7 @@
               {#if answerStatus === 'wrong'}
                 <button class="btn-play btn-play-soft" onclick={resetOrder}>{labels.orderReset}</button>
               {/if}
-              <button class="btn-play btn-play-ink" onclick={continueLearning}>{labels.continue}</button>
+              <button class="btn-play btn-play-ink" onclick={continueLearning} bind:this={continueButton}>{labels.continue}</button>
             </GrammarFeedback>
           {/if}
         </div>
@@ -446,11 +470,11 @@
                 {:else}<span class="answer-mark answer-mark-wrong" role="img" aria-label={labels.tryAgain}><IconClose aria-hidden="true" /></span>{/if}
               </span>
             </div>
-            <!-- A fixed slot for the verdict and Continue, so nothing above moves when they appear. -->
-            <div class="grammar-feedback grammar-feedback-forms">
+            <!-- The verdict and Continue, with their room reserved once they appear. -->
+            <div class="grammar-feedback grammar-feedback-forms" class:is-filled={answerStatus !== null}>
               {#if answerStatus && formScore && prompt}
                 <GrammarFeedback status={formScore.verdict === 'exact' ? 'correct' : formScore.credit >= 0.75 ? 'partial' : 'wrong'} title={formScore.verdict === 'exact' ? labels.correct : labels.formsVerdict(formScore.verdict, prompt.correct)}>
-                  <button type="button" class="btn-play btn-play-ink" onclick={continueLearning}>{labels.continue}</button>
+                  <button type="button" class="btn-play btn-play-ink" onclick={continueLearning} bind:this={continueButton}>{labels.continue}</button>
                 </GrammarFeedback>
               {/if}
             </div>
@@ -474,8 +498,8 @@
                 />
               {/each}
             </div>
-            <!-- Kept in place (invisible until answered), so the choices above never move. -->
-            <div class="grammar-feedback">
+            <!-- The verdict slot stays below the choices; it only takes height once answered. -->
+            <div class="grammar-feedback" class:is-filled={answerStatus !== null}>
               {#if answerStatus}
                 <GrammarFeedback
                   status={answerStatus === 'correct' ? 'correct' : 'wrong'}
@@ -487,7 +511,7 @@
                   {#if grammarMode === 'fill' && isGerman && prompt.why}
                     <div class="grammar-rule"><RuleChain why={prompt.why} form={prompt.correct} animate={animateRules} /></div>
                   {/if}
-                  <button class="btn-play btn-play-ink" onclick={continueLearning}>{labels.continue}</button>
+                  <button class="btn-play btn-play-ink" onclick={continueLearning} bind:this={continueButton}>{labels.continue}</button>
                 </GrammarFeedback>
               {/if}
             </div>
@@ -732,17 +756,27 @@
     min-height: 6.7rem;
   }
 
-  /* ---- feedback slot: reserved height, so nothing above jumps when the verdict lands ------ */
+  /* A desktop has a paper at least 740px wide, so the play cards can use more than a phone's
+     28rem instead of staying a narrow column in the middle. */
+  @media (min-width: 1024px) {
+    .grammar-choices,
+    .forms-card { width: min(100%, 36rem); }
+  }
+
+  /* ---- feedback slot: room is reserved only once a verdict exists, so an unanswered card
+     stays compact while the verdict still gets its space -------------------------------- */
   .grammar-feedback {
     display: grid;
     align-content: start;
     justify-items: center;
     gap: 0.5rem;
     width: 100%;
-    min-height: 5.4rem;
+    min-height: 0;
+    transition: min-height 0.25s var(--ease-out, ease);
   }
-  .grammar-feedback-order { min-height: 6.4rem; }
-  .grammar-feedback-forms { min-height: 6.6rem; }
+  .grammar-feedback.is-filled { min-height: 5.4rem; }
+  .grammar-feedback-order.is-filled { min-height: 6.4rem; }
+  .grammar-feedback-forms.is-filled { min-height: 6.6rem; }
   .grammar-rule {
     display: grid;
     align-content: center;

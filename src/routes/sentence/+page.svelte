@@ -120,7 +120,10 @@
 </section>
 
 <style>
-  .writing-view { display: grid; gap: 1rem; width: 100%; margin: 0 auto; padding: clamp(0.8rem, 3vw, 1.4rem); }
+  /* The shell is a fixed-height flex column that hides overflow, so the page itself has to
+     scroll: flex:1 fills the paper, and align-content:start keeps tall content from being
+     centered out of reach at both ends. */
+  .writing-view { display: grid; align-content: start; flex: 1; min-height: 0; overflow-y: auto; gap: 1rem; width: 100%; margin: 0 auto; padding: clamp(0.8rem, 3vw, 1.4rem); }
 
   .writing-header { display: grid; gap: 0.25rem; justify-items: center; width: min(100%, 44rem); margin-inline: auto; text-align: center; }
   .writing-kicker {

@@ -40,6 +40,10 @@
   const pictures = $derived(presentationReport(mine, 'image'));
   const animations = $derived(presentationReport(mine, 'animation'));
   const experimentKeys = Object.keys(EXPERIMENTS) as ExperimentKey[];
+  // Readable names for the experiment keys, so the learner never sees the internal id.
+  const experimentNames = $derived<Record<ExperimentKey, string>>({
+    'teaching-animations': m.insights_animations({}, locale)
+  });
   const telemetry = $derived(readLocalTelemetry().filter((b) => b.seconds > 0 || b.rounds > 0));
   const timeByMode = $derived(() => {
     const map = new Map<string, { seconds: number; rounds: number; correct: number; wrong: number }>();
@@ -52,10 +56,11 @@
   });
   const totalSeconds = $derived(timeByMode().reduce((s, r) => s + r.seconds, 0));
   function fmtDuration(sec: number) {
-    const m = Math.floor(sec / 60);
-    if (m < 60) return `${num(m)} min`;
-    const h = Math.floor(m / 60);
-    return `${num(h)} h ${num(m % 60)} min`;
+    const minutes = Math.floor(sec / 60);
+    // The short minutes unit already exists; there is no hour message yet, so "h" stays literal.
+    const min = (count: number) => m.stats_minutes_short({ count: num(count) }, locale);
+    if (minutes < 60) return min(minutes);
+    return `${num(Math.floor(minutes / 60))} h ${min(minutes % 60)}`;
   }
 
   const modeNames = $derived<Partial<Record<EventMode, string>>>({
@@ -170,7 +175,7 @@
     </dl>
     <ul class="insights-variants">
       {#each experimentKeys as key (key)}
-        <li><code>{key}</code><b>{variant(key)}</b></li>
+        <li><span>{experimentNames[key]}</span><b>{variant(key)}</b></li>
       {/each}
     </ul>
   </section>
@@ -212,9 +217,10 @@
   .insights-kicker,.insights h2 { margin:0;color:var(--color-accent);font-size:var(--text-xs);font-weight:900;letter-spacing:.12em;text-transform:uppercase; }
   .insights-lead,.insights-note { margin:0;color:var(--text-soft);font-size:var(--text-xs);font-weight:600;line-height:1.5; }
   .insights section { display:grid;gap:.7rem;padding:.9rem 1rem 1rem; }
-  .heat { display:flex;gap:4px;direction:ltr; }
-  .heat-week { flex:1;display:grid;gap:4px; }
-  .heat i { display:block;aspect-ratio:1;border-radius:4px;background:color-mix(in oklch,var(--go) calc(var(--level) * 100%),var(--surface)); }
+  /* Fixed cells keep this a compact contribution graph instead of stretching to the panel width. */
+  .heat { display:flex;justify-content:start;gap:3px;direction:ltr; }
+  .heat-week { display:grid;gap:3px; }
+  .heat i { display:block;width:14px;height:14px;border-radius:3px;background:color-mix(in oklch,var(--go) calc(var(--level) * 100%),var(--surface)); }
   .heat i.empty { background:transparent;box-shadow:inset 0 0 0 1.5px var(--line-soft); }
   .insights-facts { display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin:0; }
   .insights-facts div { padding:.6rem .7rem;border:2px solid var(--line-soft);border-radius:12px; }

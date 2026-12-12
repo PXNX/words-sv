@@ -8,6 +8,7 @@
   import { m } from '#lib/paraglide/messages.js';
   import { settings } from '#lib/state/settings.svelte.js';
   import { LEARNING_STYLES, type LearningStyle } from '#lib/today/homeModes.js';
+  import { radioStep } from './choiceNav.js';
   import IconMixed from '~icons/material-symbols/auto-awesome-rounded';
   import IconEar from '~icons/material-symbols/hearing';
   import IconEye from '~icons/material-symbols/visibility-rounded';
@@ -22,13 +23,24 @@
   const names = $derived<Record<LearningStyle, string>>({
     mixed: m.style_mixed({}, locale), hear: m.style_hear({}, locale), see: m.style_see({}, locale), write: m.style_write({}, locale), do: m.style_do({}, locale)
   });
+  // The cards are one radio group: arrows move (and pick) like in a native radio row.
+  function onStyleKeydown(event: KeyboardEvent, style: LearningStyle) {
+    const next = radioStep(LEARNING_STYLES.indexOf(style), event.key, LEARNING_STYLES.length, document.documentElement.dir === 'rtl');
+    if (next === null) return;
+    event.preventDefault();
+    const target = LEARNING_STYLES[next];
+    if (!target) return;
+    settings.setLearningStyle(target);
+    const row = (event.currentTarget as HTMLElement).closest('.style-options');
+    void Promise.resolve().then(() => row?.querySelectorAll<HTMLButtonElement>('[role="radio"]')[next]?.focus());
+  }
 </script>
 
 <div class="style-picker">
   <div class="style-options" role="radiogroup" aria-label={m.style_title({}, locale)}>
     {#each LEARNING_STYLES as style (style)}
       {@const Icon = icons[style]}
-      <button type="button" role="radio" aria-checked={settings.learningStyle === style} class:selected={settings.learningStyle === style} style={`--skill:var(--skill-${skills[style]})`} onclick={() => settings.setLearningStyle(style)}>
+      <button type="button" role="radio" aria-checked={settings.learningStyle === style} tabindex={settings.learningStyle === style ? 0 : -1} class:selected={settings.learningStyle === style} style={`--skill:var(--skill-${skills[style]})`} onclick={() => settings.setLearningStyle(style)} onkeydown={(event) => onStyleKeydown(event, style)}>
         <span aria-hidden="true"><Icon /></span>{names[style]}
       </button>
     {/each}

@@ -13,6 +13,7 @@
   import { playSoundEffect } from '#lib/feedback/sounds.js';
   import StoryCharacter from '#lib/story/StoryCharacter.svelte';
   import type { Mood } from '#lib/story/stories.js';
+  import { radioStep } from '#lib/learn/choiceNav.js';
   import { avatarChoices, avatarParts, randomAvatar, type Avatar, type AvatarPart } from './avatar.js';
   import { cosmetics, cosmeticState, isLocked, rewardFor, type CosmeticMode, type RewardId } from './cosmetics.svelte.js';
   import type { AchievementId } from '#lib/progress/achievements.js';
@@ -27,6 +28,8 @@
   import StoreSignIn from '#lib/store/StoreSignIn.svelte';
 
   let { value, onchange, shop = false }: { value: Avatar; onchange: (next: Avatar) => void; shop?: boolean } = $props();
+  // Unique per instance, so several editors on one page never share tab and panel ids.
+  const uid = $props.id();
 
   const locale = $derived({ locale: settings.interfaceLocale });
   const partLabels = $derived<Record<AvatarPart, string>>({
@@ -113,6 +116,15 @@
     return id !== null && cosmetics[id].source.kind === 'shop';
   }
   const owns = (entry: Product) => entry.unlocks.every((id) => cosmeticState.unlocked.includes(id));
+  // A set counts as picked when it is being tried on, or when every piece it unlocks is worn.
+  function setPicked(entry: Product): boolean {
+    if (trying?.id === entry.id) return true;
+    if (!owns(entry)) return false;
+    return entry.unlocks.every((id) => {
+      const item = SHOP_ITEMS.find((shopItem) => shopItem.id === id)!;
+      return value[item.part] === item.choice;
+    });
+  }
   function tryProduct(entry: Product) {
     lockedHint = null;
     notice = '';
@@ -181,6 +193,46 @@
     requestAnimationFrame(() => (rolling = true));
     react('laughing');
   }
+
+  // --- keyboard ------------------------------------------------------------------------------------
+  // The part tabs and the choice rows follow the ARIA patterns: arrows move (and pick), and only one
+  // item of each is in the tab order.
+  function selectPart(next: AvatarPart | 'sets') {
+    part = next;
+    lockedHint = null;
+  }
+  function tabKeys(event: KeyboardEvent) {
+    const tabs = Array.from((event.currentTarget as HTMLElement).querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    const current = tabs.indexOf(document.activeElement as HTMLButtonElement);
+    if (current < 0) return;
+    let next: number | null;
+    if (event.key === 'Home') next = 0;
+    else if (event.key === 'End') next = tabs.length - 1;
+    else next = radioStep(current, event.key, tabs.length, getComputedStyle(event.currentTarget as Element).direction === 'rtl');
+    if (next === null) return;
+    event.preventDefault();
+    tabs[next]?.focus();
+    tabs[next]?.click();
+  }
+  function choiceKeys(event: KeyboardEvent) {
+    const radios = Array.from((event.currentTarget as HTMLElement).querySelectorAll<HTMLButtonElement>('[role="radio"]'));
+    const current = radios.indexOf(document.activeElement as HTMLButtonElement);
+    if (current < 0) return;
+    let next: number | null;
+    if (event.key === 'Home') next = 0;
+    else if (event.key === 'End') next = radios.length - 1;
+    else next = radioStep(current, event.key, radios.length, getComputedStyle(event.currentTarget as Element).direction === 'rtl');
+    if (next === null) return;
+    event.preventDefault();
+    radios[next]?.focus();
+    radios[next]?.click();
+  }
+  // Which radio gets the single tab stop: the picked one, or the first when nothing is picked.
+  const firstChoice = $derived.by(() => {
+    const key = part;
+    return key === 'sets' ? 0 : Math.max(0, avatarChoices[key].findIndex((choice) => stage[key] === choice));
+  });
+  const firstSet = $derived(Math.max(0, sets.findIndex((entry) => setPicked(entry))));
 </script>
 
 <div class="avatar-editor">
@@ -189,41 +241,44 @@
     {#key bump}<span class="avatar-preview" aria-hidden="true"><StoryCharacter id="kumar" avatar={stage} {mood} /></span>{/key}
     <button type="button" class="btn-play btn-play-round avatar-roll" class:rolling onanimationend={() => (rolling = false)} onclick={roll} aria-label={randomLabel} title={randomLabel}><IconCasino aria-hidden="true" /></button>
   </div>
-  <div class="avatar-parts" role="tablist">
+  <div class="avatar-parts" role="tablist" tabindex="-1" onkeydown={tabKeys}>
     {#each avatarParts as key (key)}
-      <button type="button" role="tab" class="avatar-part" class:active={part === key} aria-selected={part === key} onclick={() => { part = key; lockedHint = null; }}>{partLabels[key]}</button>
+      {@const selected = part === key}
+      <button type="button" role="tab" id={`avatar-tab-${uid}-${key}`} aria-controls={`avatar-panel-${uid}`} class="avatar-part" class:active={selected} aria-selected={selected} tabindex={selected ? 0 : -1} onclick={() => selectPart(key)}>{partLabels[key]}</button>
     {/each}
-    {#if shop}<button type="button" role="tab" class="avatar-part" class:active={part === 'sets'} aria-selected={part === 'sets'} onclick={() => { part = 'sets'; lockedHint = null; }}>{m.store_sets({}, locale)}</button>{/if}
+    {#if shop}<button type="button" role="tab" id={`avatar-tab-${uid}-sets`} aria-controls={`avatar-panel-${uid}`} class="avatar-part" class:active={part === 'sets'} aria-selected={part === 'sets'} tabindex={part === 'sets' ? 0 : -1} onclick={() => selectPart('sets')}>{m.store_sets({}, locale)}</button>{/if}
   </div>
-  {#if part === 'sets'}
-    <div class="avatar-choices avatar-sets" role="radiogroup" aria-label={m.store_sets({}, locale)}>
-      {#each sets as entry (entry.id)}
-        {@const mine = owns(entry)}
-        {@const picked = trying?.id === entry.id || (mine && entry.unlocks.every((id) => { const item = SHOP_ITEMS.find((shopItem) => shopItem.id === id)!; return value[item.part] === item.choice; }))}
-        <button type="button" role="radio" class="avatar-tile avatar-set" class:picked class:locked={!mine} aria-checked={picked} aria-label={mine ? productName(entry) : `${productName(entry)}: ${m.store_buy_label({ stars: num(entry.stars) }, locale)}`} onclick={() => tryProduct(entry)}>
-          <StoryCharacter id="kumar" avatar={withProduct(value, entry)} still />
-          <span class="avatar-set-name">{productName(entry)}</span>
-          {#if !mine}<img class="avatar-star" src="/telegram-star.svg" alt="" />{/if}
-        </button>
-      {/each}
-    </div>
-  {:else}
-    <div class="avatar-choices" class:swatches={colourParts.includes(part)} role="radiogroup" aria-label={partLabels[part]}>
-      {#each avatarChoices[part] as choice, index (choice)}
-        {@const picked = stage[part] === choice}
-        {@const locked = isLocked(part, choice, cosmeticState.unlocked)}
-        {@const sale = locked && forSale(part, choice)}
-        {#if colourParts.includes(part)}
-          <button type="button" role="radio" class="avatar-swatch" class:picked class:locked class:sale aria-checked={picked} aria-label={locked ? `${partLabels[part]} ${index + 1}: ${sale ? m.store_buy_label({ stars: num(findProduct(rewardFor(part, choice)!)!.stars) }, locale) : lockedLabel}` : `${partLabels[part]} ${index + 1}`} style:--swatch={choice} onclick={() => choose(choice)}>{#if sale}<img class="avatar-star" src="/telegram-star.svg" alt="" />{:else if locked}<IconLock class="avatar-lock" aria-hidden="true" />{/if}</button>
-        {:else}
-          <button type="button" role="radio" class="avatar-tile" class:picked class:locked class:zoom={!bodyParts.includes(part)} aria-checked={picked} aria-label={locked ? `${partLabels[part]} ${index + 1}: ${lockedLabel}` : `${partLabels[part]} ${index + 1}`} onclick={() => choose(choice)}>
-            <StoryCharacter id="kumar" avatar={{ ...value, [part]: choice }} still />
-            {#if sale}<img class="avatar-star" src="/telegram-star.svg" alt="" />{:else if locked}<IconLock class="avatar-lock" aria-hidden="true" />{/if}
+  <div class="avatar-panel" id={`avatar-panel-${uid}`} role="tabpanel" aria-labelledby={part === 'sets' ? `avatar-tab-${uid}-sets` : `avatar-tab-${uid}-${part}`}>
+    {#if part === 'sets'}
+      <div class="avatar-choices avatar-sets" role="radiogroup" tabindex="-1" aria-label={m.store_sets({}, locale)} onkeydown={choiceKeys}>
+        {#each sets as entry, index (entry.id)}
+          {@const mine = owns(entry)}
+          {@const picked = setPicked(entry)}
+          <button type="button" role="radio" class="avatar-tile avatar-set" class:picked class:locked={!mine} aria-checked={picked} tabindex={index === firstSet ? 0 : -1} aria-label={mine ? productName(entry) : `${productName(entry)}: ${m.store_buy_label({ stars: num(entry.stars) }, locale)}`} onclick={() => tryProduct(entry)}>
+            <StoryCharacter id="kumar" avatar={withProduct(value, entry)} still />
+            <span class="avatar-set-name">{productName(entry)}</span>
+            {#if !mine}<img class="avatar-star" src="/telegram-star.svg" alt="" />{/if}
           </button>
-        {/if}
-      {/each}
-    </div>
-  {/if}
+        {/each}
+      </div>
+    {:else}
+      <div class="avatar-choices" class:swatches={colourParts.includes(part)} role="radiogroup" tabindex="-1" aria-label={partLabels[part]} onkeydown={choiceKeys}>
+        {#each avatarChoices[part] as choice, index (choice)}
+          {@const picked = stage[part] === choice}
+          {@const locked = isLocked(part, choice, cosmeticState.unlocked)}
+          {@const sale = locked && forSale(part, choice)}
+          {#if colourParts.includes(part)}
+            <button type="button" role="radio" class="avatar-swatch" class:picked class:locked class:sale aria-checked={picked} tabindex={index === firstChoice ? 0 : -1} aria-label={locked ? `${partLabels[part]} ${index + 1}: ${sale ? m.store_buy_label({ stars: num(findProduct(rewardFor(part, choice)!)!.stars) }, locale) : lockedLabel}` : `${partLabels[part]} ${index + 1}`} style:--swatch={choice} onclick={() => choose(choice)}>{#if sale}<img class="avatar-star" src="/telegram-star.svg" alt="" />{:else if locked}<IconLock class="avatar-lock" aria-hidden="true" />{/if}</button>
+          {:else}
+            <button type="button" role="radio" class="avatar-tile" class:picked class:locked class:zoom={!bodyParts.includes(part)} aria-checked={picked} tabindex={index === firstChoice ? 0 : -1} aria-label={locked ? `${partLabels[part]} ${index + 1}: ${lockedLabel}` : `${partLabels[part]} ${index + 1}`} onclick={() => choose(choice)}>
+              <StoryCharacter id="kumar" avatar={{ ...value, [part]: choice }} still />
+              {#if sale}<img class="avatar-star" src="/telegram-star.svg" alt="" />{:else if locked}<IconLock class="avatar-lock" aria-hidden="true" />{/if}
+            </button>
+          {/if}
+        {/each}
+      </div>
+    {/if}
+  </div>
   {#if trying}
     <div class="avatar-locked-hint avatar-sale" role="status">
       <img class="avatar-sale-star" src="/telegram-star.svg" alt="" />
@@ -246,9 +301,12 @@
   .avatar-roll.rolling :global(svg) { animation:avatar-roll .5s cubic-bezier(.34,1.56,.64,1); }
   .avatar-parts { display:flex;gap:.35rem;overflow-x:auto;padding:.1rem .1rem .3rem;scrollbar-width:none; }
   .avatar-parts::-webkit-scrollbar { display:none; }
+  /* On a phone the parts swipe sideways; a mouse cannot swipe, so wide screens wrap them instead. */
+  @media (min-width:640px) { .avatar-parts { flex-wrap:wrap;overflow-x:visible; } }
   .avatar-part { flex:none;min-height:1.9rem;padding:0 .7rem;border:2px solid #172a45;border-radius:999px;background:#fffdf7;color:#172a45;font-family:'DM Sans',sans-serif;font-size:.84rem;font-weight:900;letter-spacing:.05em;text-transform:uppercase;cursor:pointer;transition:transform .15s ease,background .15s ease; }
   .avatar-part.active { background:#172a45;color:#fffdf7; }
   .avatar-part:active { transform:scale(.94); }
+  .avatar-panel { display:grid;min-width:0; }
   .avatar-choices { display:grid;grid-template-columns:repeat(auto-fill,minmax(3.6rem,1fr));gap:.45rem; }
   .avatar-choices.swatches { grid-template-columns:repeat(auto-fill,minmax(2.5rem,1fr));justify-items:center; }
   .avatar-tile { position:relative;overflow:hidden;aspect-ratio:1;padding:0;border:2px solid rgba(23,42,69,.22);border-radius:14px 10px 13px 11px;background:#fffdf7;cursor:pointer;transition:transform .15s cubic-bezier(.34,1.56,.64,1),border-color .15s ease; }

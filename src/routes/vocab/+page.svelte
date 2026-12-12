@@ -2,7 +2,7 @@
   import { reportGroupScore } from '#lib/games/groupGame.svelte.js';
   import { vocabScore } from '#lib/games/groupGameRules.js';
   import { recordAnswer } from '#lib/profile/cosmetics.svelte.js';
-  import { onMount, untrack } from 'svelte';
+  import { onMount, tick, untrack } from 'svelte';
   import { playSuccessSound, playErrorSound } from '#lib/feedback/sounds.js';
   import { settings } from '#lib/state/settings.svelte.js';
   import { spokenWord, wordPools, wordDefinitions } from '#lib/data/vocabulary.js';
@@ -116,6 +116,8 @@
   let firstKinds: Record<string, PromptKind> = {};
   let answerStatus = $state<AnswerStatus>(null);
   let selectedChoice = $state<string | null>(null);
+  // The verdict's main button, so a submitted typed answer can hand focus over from its readonly field.
+  let answerControl = $state<HTMLButtonElement | null>(null);
   let sourceKey = $state('');
   let choiceKey = $state('');
   let reviewProgress = $state<Record<string, ReviewProgress>>({});
@@ -309,7 +311,13 @@
   }
   // On a desktop the quiz is playable without the pointer: 1-4 answer, Enter rates or continues.
   function handleKeydown(event: KeyboardEvent) {
-    if (event.metaKey || event.ctrlKey || event.altKey || isTypingTarget(event.target)) return;
+    if (event.metaKey || event.ctrlKey || event.altKey) return;
+    // A settings or flag sheet is open over the quiz: its keys win, the quiz must not answer behind it.
+    if (document.querySelector('[role="dialog"]')) return;
+    // A submitted typed answer leaves its input focused but readonly; Enter still has to continue.
+    const field = event.target as HTMLInputElement | null;
+    const lockedAnswer = field?.tagName === 'INPUT' && field.readOnly === true;
+    if (isTypingTarget(event.target) && !lockedAnswer) return;
     const action = quizKeyAction(event.key, { choices: choiceWords.length, answer: answerStatus });
     if (!action) return;
     event.preventDefault();
@@ -323,12 +331,15 @@
     }
   }
   // Typed answers: capitals and the article do not matter, one slip in a longer word still counts.
-  function checkTypedAnswer(event?: Event) {
+  async function checkTypedAnswer(event?: Event) {
     event?.preventDefault();
     if (answerStatus || !currentWord || sessionDone || !typed.trim()) return;
     const result = checkTyped(currentSpelling, typed, settings.lang);
     typedClose = result === 'close';
     resolveAnswer(result !== 'wrong', result === 'close' || hintLetters > 0);
+    // The field is readonly now; hand focus to the verdict's button so Enter and Tab keep working.
+    await tick();
+    answerControl?.focus();
   }
   function showHint() {
     if (answerStatus) return;
@@ -485,13 +496,12 @@
   });
   import GameToolbar from '#lib/app/GameToolbar.svelte';
   import AiModeSettings from '#lib/app/AiModeSettings.svelte';
-  import GameSetting from '#lib/app/GameSetting.svelte';
   import LearningStylePicker from '#lib/learn/LearningStylePicker.svelte';
   import FlagButton from '#lib/content/FlagButton.svelte';
 </script>
 
 <GameToolbar>
-  {#snippet gameSettings()}<GameSetting label={m.style_title({}, { locale: settings.interfaceLocale })}><span></span></GameSetting><LearningStylePicker /><AiModeSettings voice />{/snippet}
+  {#snippet gameSettings()}<LearningStylePicker /><AiModeSettings voice />{/snippet}
 </GameToolbar>
 
 <svelte:window onkeydown={handleKeydown} />
@@ -628,8 +638,10 @@
         <p class="quiz-solution" class:invisible={answerStatus !== 'wrong'} aria-hidden={answerStatus !== 'wrong'}>{labels.answerWas} <strong lang={settings.lang} dir={direction}>{currentSpelling}</strong></p>
         <!-- The tiles stay where they are after the answer; the last one turns into the verdict. -->
         <div class="quiz-tiles">
+          <!-- Placed tiles stay focusable (disabled would drop keyboard focus to the page top);
+               placeTile ignores a second press on one. -->
           {#each tiles as letter, index (index)}
-            <button type="button" class="quiz-tile" class:used={placed.includes(index) || answerStatus !== null} disabled={placed.includes(index) || answerStatus !== null} onclick={() => placeTile(index)}>{letter}</button>
+            <button type="button" class="quiz-tile" class:used={placed.includes(index) || answerStatus !== null} aria-disabled={placed.includes(index) || answerStatus !== null} onclick={() => placeTile(index)}>{letter}</button>
           {/each}
           {#if answerStatus === null}<button type="button" class="quiz-tile back" onclick={removeTile} disabled={!placed.length} aria-label={labels.removeLetter}><IconBackspace aria-hidden="true" /></button>
           {:else if answerStatus === 'correct'}<span class="answer-mark answer-mark-right" role="img" aria-label={labels.correct}><IconCheck aria-hidden="true" /></span>
@@ -659,12 +671,12 @@
           <div class="flex flex-wrap justify-center gap-[.5rem]">
             <button class="btn-play btn-play-soft" onclick={() => rateAnswer('again')}>{labels.again}</button>
             <button class="btn-play btn-play-soft" onclick={() => rateAnswer('hard')}>{labels.hard}</button>
-            <button class="btn-play btn-play-ink" onclick={() => rateAnswer('good')}>{labels.known}</button>
+            <button class="btn-play btn-play-ink" bind:this={answerControl} onclick={() => rateAnswer('good')}>{labels.known}</button>
           </div>
         </div>
       {:else if answerStatus === 'wrong'}
         <div class="flex justify-center">
-          <button class="btn-play btn-play-ink" onclick={continueLearning}>{labels.continue}</button>
+          <button class="btn-play btn-play-ink" bind:this={answerControl} onclick={continueLearning}>{labels.continue}</button>
         </div>
       {/if}
       </div>
@@ -725,7 +737,7 @@
   .quiz-tiles { display:flex;flex-wrap:wrap;justify-content:center;gap:.45rem; }
   .quiz-tile { display:grid;place-items:center;width:2.9rem;height:2.9rem;border:2px solid var(--ink);border-radius:12px 8px 11px 9px / 9px 11px 8px 12px;background:var(--paper);box-shadow:var(--play-shadow);color:var(--ink);font-family:var(--font-display);font-size:1.5rem;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:translate var(--dur-move) var(--ease-spring),scale var(--dur-move) var(--ease-spring),opacity var(--dur-quick) ease,box-shadow var(--dur-move) var(--ease-spring); }
   .quiz-tile:nth-child(odd) { rotate:-2deg; } .quiz-tile:nth-child(3n) { rotate:2.5deg; }
-  .quiz-tile:not(:disabled):active { translate:2px 2px;scale:.94;box-shadow:var(--play-shadow-press); }
+  .quiz-tile:not(.used):active { translate:2px 2px;scale:.94;box-shadow:var(--play-shadow-press); }
   .quiz-tile.used { opacity:.18;box-shadow:none;scale:.9; }
   .quiz-tile.back { background:var(--paper-3);rotate:0deg; }
   .quiz-tile.back:disabled { opacity:.35; }

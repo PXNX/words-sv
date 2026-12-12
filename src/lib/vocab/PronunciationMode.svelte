@@ -411,6 +411,8 @@
   // On a desktop: L or Space hears the sample, M toggles the mic, N is the next word, D the meaning.
   function handleKeydown(event: KeyboardEvent) {
     if (event.metaKey || event.ctrlKey || event.altKey || isTypingTarget(event.target)) return;
+    // A focused button or link already handles Space itself; the shortcut must not swallow that.
+    if (event.key === ' ' && event.target instanceof Element && event.target.closest('button, a, [role="button"]')) return;
     const action = pronunciationKeyAction(event.key, { speaking, micSupported });
     if (!action) return;
     event.preventDefault();
@@ -427,7 +429,7 @@
 <section class="flex-1 min-h-0 grid content-center justify-items-center gap-4 p-[clamp(1rem,4vw,2rem)] overflow-y-auto bg-[color:#ede4d5] dark:bg-[color:#213a5d]" aria-label={m.pronunciation_practice({}, { locale: settings.interfaceLocale })}>
   {#if currentWord}
     <h1 class="m-0 text-center text-base-content font-['DM_Serif_Display'] text-[clamp(1.4rem,6vw,2rem)] font-normal leading-none">{m.pronunciation_title({}, { locale: settings.interfaceLocale })}</h1>
-    <article class="w-[min(100%,26rem)] grid justify-items-center gap-5 p-[clamp(1.4rem,7vw,2.2rem)] rounded-2xl border border-neutral bg-neutral-content shadow-[0_12px_30px_rgba(23,42,69,.12)]">
+    <article class="w-[min(100%,26rem)] lg:w-[min(100%,40rem)] grid justify-items-center gap-5 p-[clamp(1.4rem,7vw,2.2rem)] rounded-2xl border border-neutral bg-neutral-content shadow-[0_12px_30px_rgba(23,42,69,.12)]">
       <div class="grid justify-items-center gap-1 text-center">
         <div class="flex items-center gap-[.5rem]">
           <p class="m-0 text-base-content font-['DM_Serif_Display'] text-[clamp(2rem,10vw,3.3rem)] tracking-[.05em] leading-tight" lang={settings.lang} dir={scriptDirection(settings.lang)}>{spelling}</p>

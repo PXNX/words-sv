@@ -810,17 +810,19 @@
   .talk-error-btn { padding:.3rem .7rem;border:2px solid #172a45;border-radius:.7rem;background:#fffdf7;color:#172a45;font-family:inherit;font-size:.85rem;font-weight:900;text-decoration:none;cursor:pointer; }
   .talk-error-btn:hover { background:#fbe6b5; }
   .talk-error-btn:focus-visible { outline:3px dashed #172a45;outline-offset:2px; }
-  .talk-replay { flex:none;display:grid;place-items:center;width:1.9rem;height:1.9rem;padding:0;border:2px solid #172a45;border-radius:50%;background:#fffdf7;color:#172a45;cursor:pointer;transition:transform .15s ease; }
+  .talk-replay { flex:none;display:grid;place-items:center;width:2.4rem;height:2.4rem;padding:0;border:2px solid #172a45;border-radius:50%;background:#fffdf7;color:#172a45;cursor:pointer;transition:transform .15s ease; }
   .talk-replay:active { transform:scale(.9); }
   .talk-replay.playing { background:#e6a527; }
-  .talk-replay :global(svg) { width:.95rem;height:.95rem; }
+  .talk-replay :global(svg) { width:1.05rem;height:1.05rem; }
   .talk-dots { display:flex;gap:.25rem;padding:.3rem 0; }
   .talk-dots span { width:.45rem;height:.45rem;border-radius:50%;background:#172a45;opacity:.4;animation:talk-dot 1s ease-in-out infinite; }
   .talk-dots span:nth-child(2) { animation-delay:.15s; }
   .talk-dots span:nth-child(3) { animation-delay:.3s; }
   .talk-end { height:1px; }
 
-  .talk-controls { position:sticky;bottom:0;width:min(100%,40rem);margin:0 auto;display:grid;gap:.55rem;justify-items:center;padding:.5rem 0 .2rem;background:inherit; }
+  /* A solid colour matching the foot of the page gradient, so the sticky bar doesn't repaint it. */
+  .talk-controls { position:sticky;bottom:0;width:min(100%,40rem);margin:0 auto;display:grid;gap:.55rem;justify-items:center;padding:.5rem 0 .2rem;background:#ede4d5; }
+  :global(html.dark) .talk-controls { background:#172a45; }
   .talk-buttons { display:flex;align-items:center;justify-content:center;gap:1rem; }
   .talk-mic { position:relative;display:grid;place-items:center;width:4.4rem;height:4.4rem;padding:0;border:3px solid #172a45;border-radius:50%;background:#e6a527;color:#172a45;box-shadow:3px 3px 0 #172a45;cursor:pointer;transition:transform .15s ease,background .2s ease; }
   .talk-mic :global(svg) { width:2rem;height:2rem; }

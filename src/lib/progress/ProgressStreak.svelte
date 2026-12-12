@@ -76,7 +76,7 @@
           </svg>
           <IconFlame class={`w-[2.4rem] h-[2.4rem] ${settings.streak.qualified ? 'text-[#e8622c]' : 'text-base-content/30'}`} />
         </span>
-        <strong class="font-['DM_Serif_Display',serif] text-[2.8rem] font-normal leading-none text-base-content">{settings.streak.streakCount}</strong>
+        <strong class="font-['DM_Serif_Display',serif] text-[2.8rem] font-normal leading-none text-base-content">{num(settings.streak.streakCount)}</strong>
       </div>
     </div>
     <span class="progress-lilith" class:loving={lilith === 'loving'}><Companion id="lilith" mood={streakMood} />{#if lilith === 'loving'}<span class="progress-lilith-hearts" aria-hidden="true"><span>♥</span><span>♥</span></span>{/if}</span>
@@ -87,11 +87,11 @@
       <span>{labels.dailyGoal}</span>
       <span class="tabular-nums">{num(Math.min(settings.streak.vocabCorrect, settings.streak.vocabularyGoal))}/{num(settings.streak.vocabularyGoal)}</span>
     </div>
-    <ol class="m-0 mt-[.35rem] p-0 list-none flex gap-[.3rem]" role="progressbar" aria-valuenow={settings.streak.vocabCorrect} aria-valuemin="0" aria-valuemax={settings.streak.vocabularyGoal} aria-label={labels.dailyGoal}>
+    <div class="m-0 mt-[.35rem] flex gap-[.3rem]" role="progressbar" aria-valuenow={Math.min(settings.streak.vocabCorrect, settings.streak.vocabularyGoal)} aria-valuemin="0" aria-valuemax={settings.streak.vocabularyGoal} aria-label={labels.dailyGoal}>
       {#each Array.from({ length: settings.streak.vocabularyGoal }) as _, index (index)}
-        <li class={`pip flex-1 h-[.6rem] ${index < settings.streak.vocabCorrect ? 'bg-[#34824d]' : 'bg-base-content/10'}`}></li>
+        <span class={`pip flex-1 h-[.6rem] ${index < settings.streak.vocabCorrect ? 'bg-[#34824d]' : 'bg-base-content/10'}`} aria-hidden="true"></span>
       {/each}
-    </ol>
+    </div>
     <p class="m-0 mt-[.45rem] text-[.84rem] font-extrabold text-base-content/70">
       {#if settings.streak.qualified}{labels.streakDone}{:else}{labels.streakTimeLeft}: {formatMinutes(settings.streak.minutesRemaining)}{/if}
     </p>
@@ -115,8 +115,8 @@
   <div class="mt-[.7rem] grid gap-[.6rem]"><ProCard showSignIn={false} />{#if !linked}<StoreSignIn />{/if}</div>
 
   <dl class="m-0 mt-[.8rem] pt-[.7rem] grid grid-cols-2 border-t border-base-content/[.14] dark:border-base-content/[.22]">
-    <div class="grid gap-[.1rem] text-center"><dd class="m-0 order-1 font-['DM_Serif_Display',serif] text-[1.4rem] leading-none text-base-content">{settings.streak.bestStreak}</dd><dt class="order-2 text-base-content/60 text-[.8125rem] font-extrabold tracking-[.06em] uppercase">{labels.streakBest}</dt></div>
-    <div class="grid gap-[.1rem] text-center border-s border-base-content/[.14] dark:border-base-content/[.22]"><dd class="m-0 order-1 font-['DM_Serif_Display',serif] text-[1.4rem] leading-none text-base-content">{settings.completedRounds}</dd><dt class="order-2 text-base-content/60 text-[.8125rem] font-extrabold tracking-[.06em] uppercase">{labels.completed}</dt></div>
+    <div class="grid gap-[.1rem] text-center"><dd class="m-0 order-1 font-['DM_Serif_Display',serif] text-[1.4rem] leading-none text-base-content">{num(settings.streak.bestStreak)}</dd><dt class="order-2 text-base-content/60 text-[.8125rem] font-extrabold tracking-[.06em] uppercase">{labels.streakBest}</dt></div>
+    <div class="grid gap-[.1rem] text-center border-s border-base-content/[.14] dark:border-base-content/[.22]"><dd class="m-0 order-1 font-['DM_Serif_Display',serif] text-[1.4rem] leading-none text-base-content">{num(settings.completedRounds)}</dd><dt class="order-2 text-base-content/60 text-[.8125rem] font-extrabold tracking-[.06em] uppercase">{labels.completed}</dt></div>
   </dl>
 </section>
 

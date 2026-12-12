@@ -140,6 +140,8 @@
   // On a desktop: L or Space hears the sentence, M toggles the mic, N is the next sentence.
   function handleKeydown(event: KeyboardEvent) {
     if (event.metaKey || event.ctrlKey || event.altKey || isTypingTarget(event.target)) return;
+    // A focused button or link already handles Space itself; the shortcut must not swallow that.
+    if (event.key === ' ' && event.target instanceof Element && event.target.closest('button, a, [role="button"]')) return;
     const action = shadowingKeyAction(event.key, { supported });
     if (!action) return;
     event.preventDefault();
@@ -666,9 +668,12 @@
   :global(html.dark) .hp-ear { stroke: rgba(255, 253, 247, .5); }
   .studio-tag { font-size: .68rem; font-weight: 800; text-align: center; line-height: 1.3; color: var(--text-soft); }
 
-  /* From a wide desktop the wings appear and the panel keeps its reading width. */
+  /* From a desktop the play panel widens; the wings only join once there is room for them. */
+  @media (min-width: 1024px) {
+    .oral-panel { width: min(100%, 40rem); }
+  }
   @media (min-width: 1280px) {
-    .oral-stage { grid-template-columns: minmax(0, 1fr) minmax(0, 30rem) minmax(0, 1fr); gap: 1rem; }
+    .oral-stage { grid-template-columns: minmax(0, 1fr) minmax(0, 40rem) minmax(0, 1fr); gap: 1rem; }
     .oral-wing { display: grid; align-items: center; }
   }
 

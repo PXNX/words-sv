@@ -5,7 +5,7 @@
   existed start at the name step; the character step is skipped when they already have one.
 -->
 <script lang="ts">
-  import { onMount } from 'svelte';
+  import { onMount, tick } from 'svelte';
   import { fly, scale, fade } from 'svelte/transition';
   import { backOut, cubicOut } from 'svelte/easing';
   import { prefersReducedMotion } from 'svelte/motion';
@@ -32,6 +32,8 @@
 
   // svelte-ignore state_referenced_locally
   let step = $state<Step>(start);
+  // The step's wrapper, so a step change can move focus into the new content.
+  let stepEl = $state<HTMLElement | null>(null);
   let castIndex = $state(0);
   let nameDraft = $state(settings.firstName);
   let lookDraft = $state<Avatar>(randomAvatar());
@@ -65,6 +67,20 @@
     haptic('tap');
     step = next;
   }
+  // Each step is remounted by {#key step}, so without this focus would fall to the page body.
+  // The heading is announced by a screen reader; a control that autofocuses itself keeps focus.
+  $effect(() => {
+    step;
+    void tick().then(() => {
+      if (!stepEl || stepEl.contains(document.activeElement)) return;
+      const heading = stepEl.querySelector<HTMLElement>('h1');
+      const target = heading ?? stepEl.querySelector<HTMLElement>('input, button, select');
+      if (!target) return;
+      // A heading is not focusable by itself: -1 makes it a focus target without a tab stop.
+      if (target === heading) heading.setAttribute('tabindex', '-1');
+      target.focus();
+    });
+  });
   function nextFriend() {
     if (castIndex < cast.length - 1) {
       castIndex += 1;
@@ -112,7 +128,7 @@
   {/if}
 
   {#key step}
-    <div class="welcome-step" in:fly={{ x: 40, duration: ms(380), delay: ms(120), easing: cubicOut }} out:fly={{ x: -40, duration: ms(180) }}>
+    <div class="welcome-step" bind:this={stepEl} in:fly={{ x: 40, duration: ms(380), delay: ms(120), easing: cubicOut }} out:fly={{ x: -40, duration: ms(180) }}>
       {#if step === 'hello'}
         <label class="welcome-locale">
           <span class="sr-only">{m.interface_language({}, locale)}</span>
