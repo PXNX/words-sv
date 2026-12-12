@@ -12,16 +12,18 @@ translated.
 
 ## Unreleased
 
+## 2026-12-12
+
+A visual pass over the learning screens, sturdier desktop input, and a lighter first load
+
 ### Improved
 #### app
 - The first load is about a quarter lighter: overlays that are only needed on demand (toasts, changelog, group scoreboard, background jobs) load after the page is up
-
 #### languages
 - More words in every learning language: French, Italian, Spanish, Portuguese and Ukrainian now have A2 and B1 words, and the newer six got a few more
 - Every learning language has a second reading text
 - Japanese reads the small っ correctly (がっこう reads gakkou) and offers the voiced kana (が, ざ, だ, ば, ぱ) on its keyboard
 - Definitions that gave their own word away were rewritten, and CJK or Arabic definitions ending in their own full stop count as complete
-
 #### screens
 - Shadowing, Speaking, Script, Grammar, Sentence, Alltag and the placement and mock tests each have a themed stage, richer cards and animated feedback for every state
 
@@ -36,9 +38,9 @@ translated.
 - Tutorial and settings overlays pause the game behind them; the Hangman and Taboo stage props shrink to fit their column
 - Wordle puts the board beside the keyboard on wide screens, follows the learning language's direction, and its Japanese keyboard is one tab stop with arrow keys instead of 162
 
-## 2026-12-12
+## 2026-12-11
 
-Thirteen learning languages in their own scripts, and a richer look for the word games
+Thirteen languages in their own scripts, a richer look for the word games, and Chinese can play them
 
 ### New
 #### languages
@@ -49,22 +51,32 @@ Thirteen learning languages in their own scripts, and a richer look for the word
 - Reading gets its first texts in the six new learning languages
 - False friends has a set for every learning language, with English meanings where the interface language has none
 
-#### friends
-- Tap a face at a Scribble table or a name on a group game's scoreboard to see that player's card: character, streak, level and finished achievements
-- Add the people you play with as friends; they appear on your profile, where you can open their card or remove them
-- A separate friend link on your profile: whoever opens it taps Add friend, and you both end up on each other's friends list
-
-#### invite
-- Invite links open a page that shows who invites you, with their character and name, and the welcome gift: friends who join get 3 days of Pro
-
-#### grammar
-- A German topic on the two-way prepositions (Akkusativ for direction, Dativ for place)
-
 ### Improved
 #### games
 - Circle, Wordle, Hangman, Anagram, Pairs, Taboo and Scribble each have a themed stage, richer pieces, animated feedback and a fuller end-of-round card
 - Chinese can play Wordle, Hangman, Anagram, Pairs and Definitions too: its keyboard offers the characters it is learning, and two-character words are a valid Wordle round
 
+## 2026-12-10
+
+Each page links a destination once
+
+### Improved
+#### app
+- A page links each destination once: the repeated links on home, settings and the legal pages are gone; links that open different content (like a ready-made review round) stay separate
+
+## 2026-12-09
+
+Settings, profile, friends, legal pages and the AI page get their finished shape
+
+### New
+#### friends
+- Tap a face at a Scribble table or a name on a group game's scoreboard to see that player's card: character, streak, level and finished achievements
+- Add the people you play with as friends; they appear on your profile, where you can open their card or remove them
+- A separate friend link on your profile: whoever opens it taps Add friend, and you both end up on each other's friends list
+#### invite
+- Invite links open a page that shows who invites you, with their character and name, and the welcome gift: friends who join get 3 days of Pro
+
+### Improved
 #### settings
 - Settings are grouped plainly into Learning, Reminders, App behavior, Privacy and data, and About and support; nothing has to be unfolded any more
 - Voices and AI models keep their own page, now linked from App behavior together with the date and number formats
@@ -72,88 +84,72 @@ Thirteen learning languages in their own scripts, and a richer look for the word
 - One switch turns streak reminders on: in Telegram when you are signed in there, otherwise as a notification on the device
 - Switching the level shows a smooth comet spinner and a soft glowing ring on the level you picked, then switches once its stories and texts are there; the language pickers spin too
 - The GitHub link is gone
-- The shop link and the "show the tutorials again" entry are gone
-
 #### legal
-- The legal pages now live at English URLs (`/privacy`, `/imprint`, `/terms`, `/withdrawal`); old links redirect
 - The legal pages are written in English, and the terms cover Pro, the other Stars purchases and donations; the payment screen states the waiver of the right of withdrawal
-
 #### home
 - The day card leads with your next step; the five-minute goal and the second "review due" row are gone, the tricky words sit next to "Surprise me"
 - Only modes added after your first visit carry the "new" badge, and finished ones lose it
-
 #### progress
 - One Telegram sign-in under the freeze and Pro offers instead of one per card
 - The memory map has smaller tiles, its legend on top and a word card that stays in view while you tap through a long level
 - The exam coach gives its heading the full width on phones
 - The memory map now lives on the Insights page, linked from the Levels and tests card
 - The weekly recap can no longer be shared, and the one-time streak shield is no longer sold next to the streak
-
 #### profile
-- Your name and your look are changed on the profile page; the profile card on the progress page links there
-- The profile page is just your name and your look now: the round previews, the hint, the duplicate name with its share button and the level badges are gone
 - A Pro member's profile card is gold-trimmed with a shining Pro badge, on the profile and on the progress page
 - The public profile page and the separate shop page are gone; a profile you shared earlier is unpublished on your next visit
 - The invite page is gone; your invite link, your friends count and the reward progress stay on the profile page
-
 #### store
 - Prices in Stars show Telegram's star and the amount, without a second emoji star
 - The Pro button shows the price and the period together: 75 Stars / 30 days
-
 #### ai
 - The AI page is a stack of cards - device check first, then stories' voices, your chat partner, an optional cloud AI and the space used - written for everyone
 - The device card runs a quick benchmark and says plainly whether the bigger chat models are likely to run
 - Edge voices now use your own Microsoft Azure Speech key and region instead of the free read-aloud endpoint, so they actually speak
 - A note on the voice list explains that a download brings the voice model, while every line is still generated on the device
 - Qwen4 35B is a suggested cloud model for OpenRouter, with a plain note that it is far too big for a phone or a browser
-
 #### privacy
 - The privacy policy describes the anonymous usage statistics, and a switch under "Share and more" turns them off; stored usage rows are deleted after 13 months
-
 #### admin
 - The usage dashboard moved to `/admin` and opens only for devices linked to a Telegram account with the admin role; the shared key is gone
-
-#### app
-- A page links each destination once: the repeated links on home, settings and the legal pages are gone; links that open different content (like a ready-made review round) stay separate
 
 ### Fixed
 #### app
 - Opening or reloading the app shows the loading circle on the right background at once instead of a blank page
 - After an update or newer progress from another device, the page no longer reloads while you are using it; the reload waits until the app is in the background
-
 #### repeat
 - Home, Repeat, the exam coach, the memory map and the due session now count the same due words
 - Words marked while reading open the word quiz; grammar items show in their spelling, and the count no longer appears twice
-
 #### dictionary
 - Links to a word (from Repeat or the word of the day) open that word, also from the dictionary itself
 - The word of the day is written in its spelling, and missed words come first
-
 #### games
 - Grammar topics and speaking prompts appear in the language you learn, with a gloss in yours
 - Listening lab, speaking, shadowing and the mock test score each attempt once and grade near misses fairly
 - Number keys answer what is shown in reading, the mock test and Scribble; timers and speech stop when you leave a game
 - Conversation keeps listening after it filtered its own echo, and its settings button is back
-
 #### settings
 - The accepted terms stay ticked, and the consent sentence follows the interface language
-
 #### friends
 - A player's card opens from a group scoreboard for 30 days after the game was started, not only for 24 hours
 - The local mock server answers the friends endpoint, with a demo friend to open
-
 #### vocabulary
 - Switching the learning language really loads that language's words; the warm-up no longer stays on the first language
-
 #### audio
 - The voice download screens say they download the voice model, and that the audio is generated on the device afterwards
-
 #### stats
 - Usage totals are sent once per day and never shrink on the server
 
-#### dark mode
-- Kickers, speaker names, hints and status colors stay readable on the dark background
-- The muted hints are a shade darker in light mode, so they read better on the paper
+## 2026-12-08
+
+The profile page and the shop are trimmed to what is left
+
+### Improved
+#### settings
+- The shop link and the "show the tutorials again" entry are gone
+#### profile
+- Your name and your look are changed on the profile page; the profile card on the progress page links there
+- The profile page is just your name and your look now: the round previews, the hint, the duplicate name with its share button and the level badges are gone
 
 ## 2026-12-07
 
@@ -162,7 +158,6 @@ A profile page, timed mock exams and audio-to-audio conversations
 ### New
 #### conversation
 - Audio to audio: the partner's replies are spoken, the mic stays open, and speaking interrupts the reply like on a phone call; the audio mode is remembered
-
 #### profile
 - A dedicated profile page: your character with its look editor, your streak, friends and inviting, the Pro gift, and a way to your progress
 - Share your profile with friends: publish it (opt-in) and send the /profile/<code> link – only name, character, languages and levels are shown, never your Telegram id
@@ -170,69 +165,54 @@ A profile page, timed mock exams and audio-to-audio conversations
 - A Widerruf page: how to unlink your account, object to processing and get an accidental donation back
 - Your language levels on your identity card – the level you reached in every language you practised – and a button to share the card
 - An invite page with your shared profile, invite link, friends count and the reward progress
-
 #### settings
 - The legal links (imprint, privacy, terms, credits) moved into Settings → About
 - Backup and restore: your settings, streak, progress and reviews as one file you can keep and load back
 - "Show the tutorials again" reopens the guided first round of every game on your next visit
-
 #### store
 - A shop page gathers Pro, the streak shield, the Pro gift and the way to your character items
-
 #### home
 - Word of the day: one word you have not learned yet or keep getting wrong, with its article, type and pronunciation – tap the card to flip it and check the meaning
-
 #### app
 - More room on tablets and desktops: every page's sheet grows with the screen, the home cards flow in two columns on wide screens, and tablets pair the day card with the word of the day
 - The mock exam intro shows your recent attempts and whether you are improving
-
 #### grammar
 - Two more German topics: Konjunktiv II for wishes and polite requests, and the passive with werden + Partizip II
 - Three more English topics: present perfect vs past simple, conditionals type 1 and 2, and comparatives
-
+- A German topic on the two-way prepositions (Akkusativ for direction, Dativ for place)
 #### mock
 - A quick version of the mock exam (about half the questions), chosen on the intro, for a short daily practice
-
 #### dictionary
 - Browse the dictionary by level when you are not searching, with a word list and "load more"
 
 ### Improved
 #### changelog
 - The version history is kept by day, and a folded entry still shows its date and summary
-
 #### rtl
 - Right-to-left fixes for alignment and spacing in grammar topics, the listening lab and shadowing
-
 #### reading
 - Answer the questions from the keyboard on a desktop: 1–4 solve the next open question
 - The text shelf shows how far you got in each text, with a check when every question is solved
 - A right answer settles and a wrong one shakes in reading and in stories, like the other quizzes
-
 #### app
 - The cards on the store, profile and invite pages settle in one after another
 - The voice engine registry loads only when a voice is really used, cutting about 11 KB from the first visit
-
 #### settings
 - The section with sharing and about links is called "Share and more", since the friends block lives on the profile page
 - The sections rise in one after another
 - The voice and conversation model lists work with the arrow keys (Enter or Space picks), with one card in the tab order
 - Each voice engine now says what it can speak: "all languages" or the few it covers
-
 #### speaking
 - Shortcuts for the speaking prompts on a desktop: L hears the prompt, M starts or stops the mic, N moves on
-
 #### listen
 - Shortcuts in the listening lab on a desktop: Space plays, S slowly, N next, R shows the answer, Enter checks
-
 #### story
 - Play a story from the keyboard on a desktop: Enter continues, 1–3 answer a question
 - Finishing a story for the first time is celebrated with a little confetti
-
 #### conversation
 - The voice model is prepared when the partner first speaks, not when the page opens
 - Pick who you talk to from the cast instead of only drawing a random partner
 - Keyboard on a desktop: Enter starts the conversation, Escape stops the partner's voice or the microphone
-
 #### profile
 - A newly reached language level is celebrated with a short confetti and a badge
 - The invite page links to your shared profile and celebrates when the friend reward is reached
@@ -241,19 +221,15 @@ A profile page, timed mock exams and audio-to-audio conversations
 - The achievements fill the whole width on a tablet or desktop instead of one half column
 - Achievements now live on your profile, and the daily streak only on your progress page
 - The profile is no longer published from the app, and the invite page no longer previews how others see you
-
 #### script
 - Walk the letter cards with the arrow keys on a desktop and hear the focused letter with Enter
 - Learn the script from the keyboard on a desktop: Enter starts the quiz, 1–4 answer
 - When your language has no script trainer yet, the page says so in a card with a way to the language settings
-
 #### pronunciation
 - Every label and status line speaks your interface language, not a hardcoded English
 - Shortcuts on a desktop: L or Space hears the sample, M toggles the mic, N is the next word, D the meaning
-
 #### placement
 - Answer the placement exam from the keyboard on a desktop (1–5 to choose, Enter to move on)
-
 #### mock
 - The result tells you how ready you are: ready, almost, or worth more practice
 - Take the mock exam from the keyboard on a desktop: Enter starts a section, 1–5 answer
@@ -261,12 +237,10 @@ A profile page, timed mock exams and audio-to-audio conversations
 - The result bars grow in one after another and the score badge pops in, with a reduced-motion fallback
 - The level buttons behave like a real radio group: arrow keys move between them, one is in the tab order
 - The Full/Quick choice is remembered for the next visit
-
 #### store
 - Pro shows how many days are left, not just the end date
 - The shop cards lift under the pointer with a springy shadow, or a badge tilt, and settle on press
 - The shop asks you to sign in once at the top instead of repeating the same prompt in every card
-
 #### dictionary
 - The word of the day prefers words that are due for review, and says when one is
 - The word of the day can go straight into your review queue
@@ -275,63 +249,55 @@ A profile page, timed mock exams and audio-to-audio conversations
 - On a desktop the dictionary spreads out and shows its hits in two columns
 - The word of the day steps aside while you search
 - The level chips also move with the arrow keys
-
 #### grammar
 - Order sentence words from the keyboard on a desktop: a number picks a tile, Backspace takes it back
 - The answer choices of a grammar topic come in a fresh order, so the right one is not always first
 - Practise a grammar topic from the keyboard on a desktop: 1–3 answer, Enter continues
 - The topic cards settle in one after another
-
 #### alltag
 - Play the everyday drill from the keyboard on a desktop: 1–4 answer, Enter moves on
 - The drill's title, lead and prompts speak your interface language
-
 #### circle
 - Walk the board with the arrow keys in definitions mode and open a cell with Enter
-
 #### pairs
 - Walk the card board with the arrow keys on a desktop, following the reading direction
-
 #### vocab
 - Play the quiz from the keyboard on a desktop: 1–4 pick an answer, Enter rates or continues
 - A right answer settles with a spring and a wrong one shakes, like the learning cards elsewhere
-
 #### home
 - Lilith still purrs when you tap or hold her, even with reduced motion – only the automatic motion stops
 - The channel chips behave like a real radio group: arrow keys move between them, and only the chosen one is in the tab order
 - The dictionary card left the home page: the bottom navigation opens it
-
 #### repeat
 - The due words show their article and gender colour, like everywhere else
 - A due word opens in the dictionary with one tap, with its article and meaning
 - The review groups settle in one after another
-
 #### progress
 - The achievement badges cascade in one after another
 - The week's bars grow in one after another, with a reduced-motion fallback
-
 #### insights
 - On a desktop the panels sit in two columns instead of one long strip
 - A flagged word opens in the dictionary, and the flags cascade in
-
 #### scribble
 - Guess from the keyboard on a desktop: 1–4 pick an answer
 - The round length and speed choices work like a real radio group: arrow keys change them
 - In a group round the time choices work like a radio group with the arrow keys, and 1–n picks a word on a desktop
 - The colour and pen size rows of the drawing pad work with the arrow keys, one item in the tab order
-
 #### sentence
 - Submit a text with Ctrl/⌘ + Enter from the writing field, with a hint next to the word count
-
 #### shadowing
 - Shortcuts on a desktop: L or Space hears the sentence, M toggles the mic, N is the next sentence
+#### legal
+- The legal pages now live at English URLs (`/privacy`, `/imprint`, `/terms`, `/withdrawal`); old links redirect
 
 ### Fixed
 #### progress
 - The memory map's little cells are big enough to hit on a phone
-
 #### settings
 - The sections rise in their real order again (the backup card no longer waits longer than the ones after it)
+#### dark mode
+- Kickers, speaker names, hints and status colors stay readable on the dark background
+- The muted hints are a shade darker in light mode, so they read better on the paper
 
 ## 2026-12-06
 
@@ -503,10 +469,6 @@ A new Anagram game and more joyful win celebrations.
 
 A steadier Scribble lobby, more forgiving word order, a Telegram login you can try without a bot, and a grouped version history.
 
-### New
-#### telegram
-- Try the Telegram login without a bot, token or database: `TELEGRAM_MOCK=1 bun server/main.ts` answers the Telegram endpoints from an in-memory fake database and links the device straight away, and `VITE_TELEGRAM_MOCK=1 bun run dev` lets the app talk to that server
-
 ### Improved
 #### changelog
 - Group a release's entries by type and scope in the version history, with the scope as a subheading, and keep the whole changelog in English
@@ -517,6 +479,14 @@ A steadier Scribble lobby, more forgiving word order, a Telegram login you can t
 - Drop a closed page out of a live game the same way, so the other side never waits on an absent player; the last player leaving resets the table
 #### grammar
 - Accept more correct word orders, such as a dass/weil/because clause in front and the natural alternatives of hand-checked sentences; when an answer is rejected, show a correct sentence and a Continue button that always advances
+
+## 2026-11-17
+
+A Telegram login you can try without a bot or a database
+
+### New
+#### telegram
+- Try the Telegram login without a bot, token or database: `TELEGRAM_MOCK=1 bun server/main.ts` answers the Telegram endpoints from an in-memory fake database and links the device straight away, and `VITE_TELEGRAM_MOCK=1 bun run dev` lets the app talk to that server
 
 ## 2026-11-16
 
@@ -544,8 +514,6 @@ Group games from the bot, a group page for Scribble, and fixes across the app.
 - Open Wordle, Hangman and vocabulary from the bot's `/games` inline results with real Play buttons and leaderboards; an unregistered game is skipped quietly, a game opened from Play has no home button, `/start` answers in groups and long emoji names can play
 
 ### Fixed
-#### telegram
-- Speak in Telegram's Mini App again: its webview lists no voices of its own, so the browser voice was silent; the app now hears that and speaks with its rendered voices instead
 #### wordle
 - Keep the round on a reload when the current row is a rejected guess
 #### script
@@ -594,6 +562,8 @@ Learn the Ukrainian script, navigate faster, and get more from OpenRouter.
 - Stop treating a dropped letter as a plainly typed umlaut
 #### offline
 - Stop reading a downloaded model loading into memory as downloading
+#### telegram
+- Speak in Telegram's Mini App again: its webview lists no voices of its own, so the browser voice was silent; the app now hears that and speaks with its rendered voices instead
 
 ## 2026-11-13
 
@@ -617,10 +587,7 @@ Scribble drawing and Telegram groups, English definitions, and a wider layout.
 - Widen the pages on tablets and desktops: the framed sheet grows, the home screen shows its two columns earlier, and the progress panels and repeat groups sit side by side instead of trailing down one phone column (phones unchanged)
 #### settings
 - Put the learning language and the interface language together in one box in the settings, each with its own name, hint and dropdown, so it is clear which language is being learnt and which one the app speaks
-- Rework the model cards in the settings: a radio, the name, size, memory and one line about it, and beneath them the model's state with the one action that fits it (its download with the size, in use, or delete)
 - Show the version history in a sheet over the settings instead of its own page, without links out to GitHub; links to `/changelog` now open the sheet on the settings
-#### models
-- A voice or model that is not on the device yet stays chosen and says so on its card instead of falling back to "no language model"; downloading a model also chooses it
 #### onboarding
 - Give the first run's introduction the sheet to itself: no dock under it, and an update waits until it is done
 #### changelog
@@ -649,6 +616,8 @@ Loads about half as much up front, shows insights from the learner's own activit
 - Keep tutorial cards at one height across their steps and answered reading options in place, the right one green and wrong picks red
 - Give the home screen more room at the top and between the blocks, fewer loose tiles, and the mix's hint only before the first step
 - Add 119 tense gaps for Futur I and II, Konjunktiv I, Perfekt, Präteritum, Konjunktiv II, passive and genitive from A2, and fifty more word-order sentences weighted towards B2 and C2
+- Rework the model cards in the settings: a radio, the name, size, memory and one line about it, and beneath them the model's state with the one action that fits it (its download with the size, in use, or delete)
+- A voice or model that is not on the device yet stays chosen and says so on its card instead of falling back to "no language model"; downloading a model also chooses it
 
 ### Fixed
 - Replace the duplicate library story with a film night; ask the learner for advice in the job application story
