@@ -53,10 +53,13 @@
 </div>
 
 <style>
-  .grader-gate { display:grid;gap:.5rem;padding:.7rem .85rem;border:1px dashed rgba(23,42,69,.25);border-radius:.8rem;color:#596477; }
+  .grader-gate { position:relative;display:grid;gap:.5rem;padding:.75rem .9rem;border:1.5px dashed rgba(23,42,69,.3);border-radius:4px 10px 5px 9px;background:linear-gradient(180deg,rgba(255,253,247,.6),rgba(245,240,230,.35));color:#596477; }
+  /* A scrap of tape on the corner: the gate reads as a note left on the desk. */
+  .grader-gate::before { content:'';position:absolute;inset-inline-start:.7rem;top:-.32rem;width:1.1rem;height:.5rem;background:var(--sun-soft);rotate:-3deg;opacity:.85; }
   .grader-gate p { margin:0;font-family:'DM Sans',sans-serif;font-size:.875rem;font-weight:700;line-height:1.45; }
   .grader-gate button { justify-self:start; }
   .grader-gate button :global(svg) { width:1rem;height:1rem; }
   .grader-warn { color:var(--color-accent); }
-  :global(html.dark) .grader-gate { border-color:rgba(255,253,247,.28);color:rgba(255,253,247,.72); }
+  :global(html.dark) .grader-gate { border-color:rgba(255,253,247,.28);background:linear-gradient(180deg,rgba(255,253,247,.05),rgba(255,253,247,.02));color:rgba(255,253,247,.72); }
+  :global(html.dark) .grader-gate::before { background:rgba(230,165,39,.4); }
 </style>

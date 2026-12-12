@@ -2,7 +2,7 @@
   import { num } from '#lib/format/num.svelte.js';
   import { m } from '#lib/paraglide/messages.js';
   import { settings } from '#lib/state/settings.svelte.js';
-  import type { GradeFactor, GradeResult } from './grading.js';
+  import type { GradeFactor, GradeFactorKey, GradeResult } from './grading.js';
 
   let { result }: { result: GradeResult } = $props();
 
@@ -18,6 +18,20 @@
       ? m.grade_source_llm({}, { locale: settings.interfaceLocale })
       : m.grade_source_rules({}, { locale: settings.interfaceLocale })
   );
+  const verdictMark = $derived(result.verdict === 'high' ? '★' : result.verdict === 'ok' ? '✎' : '!');
+
+  // A factor is either a strength, a thing to fix, or a neutral remark; the colour and the mark
+  // of its slip follow that, never the other way round.
+  const goodKeys = new Set<GradeFactorKey>(['lengthGood', 'sentenceCountGood', 'varietyGood', 'paragraphGood', 'allGood', 'llmNoIssues']);
+  function factorTone(key: GradeFactorKey): 'good' | 'fix' | 'note' {
+    if (goodKeys.has(key)) return 'good';
+    if (key === 'llmVariety' || key === 'llmStructure') return 'note';
+    return 'fix';
+  }
+  function toneMark(key: GradeFactorKey): string {
+    const tone = factorTone(key);
+    return tone === 'good' ? '✓' : tone === 'fix' ? '✕' : '·';
+  }
 
   function factorLabel(factor: GradeFactor): string {
     const locale = settings.interfaceLocale;
@@ -54,59 +68,216 @@
   }
 </script>
 
-<section class="grade-card" aria-live="polite">
-  <div class="grade-score" data-verdict={result.verdict}>
-    <span class="grade-number">{Math.round(result.score * 100)}<small>%</small></span>
-    <span class="grade-verdict">{verdictLabel}</span>
-  </div>
+<section class="grade-card" data-verdict={result.verdict} aria-live="polite">
+  <span class="grade-clip" aria-hidden="true"></span>
+
+  <header class="grade-head">
+    <span class="grade-stamp" aria-hidden="true">
+      <span class="grade-number">{Math.round(result.score * 100)}<small>%</small></span>
+    </span>
+    <div class="grade-head-text">
+      <span class="grade-mark" aria-hidden="true">{verdictMark}</span>
+      <span class="grade-verdict">{verdictLabel}</span>
+    </div>
+  </header>
+
   <p class="grade-stats">
-    {m.sentence_words({ count: num(result.words) }, { locale: settings.interfaceLocale })}
+    <span class="grade-stat">{m.sentence_words({ count: num(result.words) }, { locale: settings.interfaceLocale })}</span>
     {#if result.paragraphs > 1}
-      · {m.full_text_paragraphs({ count: num(result.paragraphs) }, { locale: settings.interfaceLocale })}
+      <span class="grade-stat">{m.full_text_paragraphs({ count: num(result.paragraphs) }, { locale: settings.interfaceLocale })}</span>
     {/if}
-    · <span class="grade-source">{sourceLabel}</span>
+    <span class="grade-stat grade-source">{sourceLabel}</span>
   </p>
+
   {#if result.comment}
     <p class="grade-comment">{result.comment}</p>
   {/if}
+
   {#if result.factors.length}
     <ul class="grade-factors">
-      {#each result.factors as factor (factor.key + (factor.value ?? ''))}
-        <li class="grade-factor" data-key={factor.key}>{factorLabel(factor)}</li>
+      {#each result.factors as factor, index (factor.key + (factor.value ?? ''))}
+        <li class="grade-factor" data-key={factor.key} data-tone={factorTone(factor.key)} style="--i: {index}">
+          <span class="grade-factor-dot" aria-hidden="true">{toneMark(factor.key)}</span>
+          <span class="grade-factor-text">{factorLabel(factor)}</span>
+        </li>
       {/each}
     </ul>
   {/if}
 </section>
 
 <style>
-  .grade-card { display: grid; gap: 0.65rem; padding: 1rem 1.1rem; border: 1px solid rgba(23, 42, 69, 0.16); border-radius: 1rem; background: #fffdf7; box-shadow: 0 8px 22px rgba(23, 42, 69, 0.07); }
-  .grade-score { display: flex; align-items: baseline; gap: 0.6rem; }
-  .grade-number { color: #172a45; font-family: 'DM Serif Display', serif; font-size: 2.4rem; line-height: 1; }
-  .grade-number small { font-size: 1rem; }
-  .grade-score[data-verdict='high'] .grade-number { color: #34824d; }
-  .grade-score[data-verdict='ok'] .grade-number { color: #c9862b; }
-  .grade-score[data-verdict='low'] .grade-number { color: #c9604e; }
-  .grade-verdict { color: #596477; font-family: 'DM Sans', sans-serif; font-size: .9rem; font-weight: 900; letter-spacing: 0.04em; text-transform: uppercase; }
-  .grade-stats { margin: 0; color: #5d6878; font-family: 'DM Sans', sans-serif; font-size: .875rem; font-weight: 700; }
-  .grade-source { color: #a45e38; }
-  .grade-comment { margin: 0; padding: 0.5rem 0.65rem; border-radius: 0.55rem; background: rgba(247, 226, 176, 0.45); color: #243449; font-family: 'DM Sans', sans-serif; font-size: .95rem; font-weight: 600; line-height: 1.5; }
-  .grade-factors { display: grid; gap: 0.3rem; margin: 0; padding: 0; list-style: none; }
-  .grade-factor { padding: 0.4rem 0.6rem; border-radius: 0.55rem; background: #fbf7ee; color: #243449; font-family: 'DM Sans', sans-serif; font-size: .9rem; font-weight: 600; line-height: 1.4; }
-  .grade-factor[data-key='lengthGood'],
-  .grade-factor[data-key='sentenceCountGood'],
-  .grade-factor[data-key='varietyGood'],
-  .grade-factor[data-key='paragraphGood'],
-  .grade-factor[data-key='allGood'],
-  .grade-factor[data-key='llmNoIssues'] { background: #e9f3ec; color: #2f6f45; }
-  :global(html.dark) .grade-card { border-color: rgba(255, 253, 247, 0.24); background: #152b47; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3); }
-  :global(html.dark) .grade-number { color: #fffdf7; }
-  :global(html.dark) .grade-comment { background: rgba(230, 165, 39, 0.16); color: rgba(255, 253, 247, 0.9); }
-  :global(html.dark) .grade-factor { background: rgba(255, 253, 247, 0.06); color: rgba(255, 253, 247, 0.9); }
-  :global(html.dark) .grade-factor[data-key='lengthGood'],
-  :global(html.dark) .grade-factor[data-key='sentenceCountGood'],
-  :global(html.dark) .grade-factor[data-key='varietyGood'],
-  :global(html.dark) .grade-factor[data-key='paragraphGood'],
-  :global(html.dark) .grade-factor[data-key='allGood'],
-  :global(html.dark) .grade-factor[data-key='llmNoIssues'] { background: rgba(52, 130, 77, 0.28); color: #b6e3c4; }
-  :global(html.dark) .grade-stats { color:rgba(255,253,247,.72); }
+  .grade-card {
+    position: relative;
+    display: grid;
+    gap: 0.75rem;
+    padding: 1.1rem 1.1rem 1rem;
+    overflow: hidden;
+    border: 2px solid rgba(23, 42, 69, 0.6);
+    border-radius: 6px 16px 8px 14px / 14px 7px 16px 8px;
+    background: linear-gradient(180deg, #fffdf7, #fbf4e6);
+    box-shadow: 4px 5px 0 rgba(23, 42, 69, 0.14), inset 0 0 30px rgba(164, 94, 56, 0.05);
+    animation: grade-in 0.5s var(--ease-spring) both;
+  }
+  /* A stitched edge along the bottom, like a page torn from a notebook. */
+  .grade-card::before {
+    content: '';
+    position: absolute;
+    inset-inline: 1rem;
+    bottom: 0.35rem;
+    border-bottom: 2px dashed rgba(23, 42, 69, 0.14);
+    pointer-events: none;
+  }
+  .grade-clip {
+    position: absolute;
+    top: -0.5rem;
+    inset-inline-end: 1.4rem;
+    width: 0.6rem;
+    height: 1.8rem;
+    border: 2px solid var(--ink-soft, #596477);
+    border-radius: 999px;
+    rotate: 8deg;
+    opacity: 0.55;
+  }
+
+  .grade-head { display: flex; align-items: center; gap: 0.85rem; }
+
+  /* The score as an ink stamp: a double ring, slightly off the straight, pressed onto the page. */
+  .grade-stamp {
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 4.6rem;
+    height: 4.6rem;
+    border: 2.5px solid currentColor;
+    border-radius: 50%;
+    rotate: -9deg;
+    background: radial-gradient(circle at 40% 35%, rgba(255, 255, 255, 0.9), rgba(255, 253, 247, 0.4));
+    box-shadow: inset 0 0 0 4px rgba(255, 253, 247, 0.7), inset 0 0 0 6px currentColor;
+    animation: grade-stamp 0.55s cubic-bezier(0.34, 1.5, 0.64, 1) both;
+  }
+  .grade-stamp::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1px dashed currentColor;
+    border-radius: 50%;
+    opacity: 0.35;
+  }
+  .grade-number { font-family: 'DM Serif Display', serif; font-size: 1.75rem; line-height: 1; }
+  .grade-number small { font-size: 0.8rem; }
+
+  .grade-card[data-verdict='high'] .grade-stamp { color: #34824d; }
+  .grade-card[data-verdict='ok'] .grade-stamp { color: #c9862b; }
+  .grade-card[data-verdict='low'] .grade-stamp { color: #c9604e; }
+
+  .grade-head-text { display: grid; gap: 0.1rem; min-width: 0; }
+  .grade-mark { font-size: 1.1rem; line-height: 1; }
+  .grade-card[data-verdict='high'] .grade-mark { color: #34824d; }
+  .grade-card[data-verdict='ok'] .grade-mark { color: #c9862b; }
+  .grade-card[data-verdict='low'] .grade-mark { color: #c9604e; }
+  .grade-verdict { color: #172a45; font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 900; letter-spacing: 0.04em; text-transform: uppercase; }
+
+  /* Stats as small letterpress chips. */
+  .grade-stats { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0; }
+  .grade-stat {
+    padding: 0.16rem 0.48rem;
+    border: 1.5px solid rgba(23, 42, 69, 0.28);
+    border-radius: 6px 4px 6px 5px;
+    background: rgba(255, 253, 247, 0.7);
+    box-shadow: 0 1px 0 rgba(23, 42, 69, 0.1);
+    color: #4c586b;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 800;
+  }
+  .grade-source { color: #a45e38; border-color: rgba(164, 94, 56, 0.35); }
+
+  /* The model's remark as a pinned sticky note. */
+  .grade-comment {
+    position: relative;
+    margin: 0;
+    padding: 0.6rem 0.7rem 0.6rem 0.9rem;
+    border: 1.5px solid rgba(164, 94, 56, 0.35);
+    border-radius: 3px 8px 4px 7px;
+    background: linear-gradient(180deg, #fff7dd, #fbecc4);
+    color: #243449;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.5;
+    rotate: -0.3deg;
+  }
+  .grade-comment::before {
+    content: '';
+    position: absolute;
+    top: -0.35rem;
+    left: 1rem;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #ff9d8a, #c0392b 60%, #7d231b);
+    box-shadow: 0 2px 0 rgba(125, 35, 27, 0.3);
+  }
+
+  /* One letterpress slip per factor, settling in one after another. */
+  .grade-factors { display: grid; gap: 0.35rem; margin: 0; padding: 0; list-style: none; }
+  .grade-factor {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.45rem;
+    padding: 0.4rem 0.55rem;
+    border: 1.5px solid rgba(23, 42, 69, 0.22);
+    border-radius: 6px 4px 7px 5px;
+    background: linear-gradient(180deg, #fffdf7, #f7f0e1);
+    box-shadow: 0 2px 0 rgba(23, 42, 69, 0.1);
+    color: #243449;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 600;
+    line-height: 1.4;
+    animation: grade-slip 0.4s var(--ease-spring) both;
+    animation-delay: calc(var(--i, 0) * 55ms + 120ms);
+  }
+  .grade-factor-dot {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 1.1rem;
+    height: 1.1rem;
+    margin-top: 0.05rem;
+    border-radius: 50%;
+    color: #fffdf7;
+    font-size: 0.72rem;
+    font-weight: 900;
+  }
+  .grade-factor[data-tone='good'] { border-color: rgba(52, 130, 77, 0.35); background: linear-gradient(180deg, #f2faf4, #e9f3ec); }
+  .grade-factor[data-tone='good'] .grade-factor-dot { background: #34824d; }
+  .grade-factor[data-tone='fix'] .grade-factor-dot { background: #c9604e; }
+  .grade-factor[data-tone='note'] .grade-factor-dot { background: #c9862b; }
+
+  :global(html.dark) .grade-card {
+    border-color: rgba(255, 253, 247, 0.32);
+    background: linear-gradient(180deg, #213a5d, #1b3354);
+    box-shadow: 4px 5px 0 rgba(0, 0, 0, 0.3), inset 0 0 30px rgba(0, 0, 0, 0.16);
+  }
+  :global(html.dark) .grade-stamp { background: radial-gradient(circle at 40% 35%, rgba(255, 253, 247, 0.14), rgba(23, 42, 69, 0.2)); box-shadow: inset 0 0 0 4px rgba(23, 42, 69, 0.4), inset 0 0 0 6px currentColor; }
+  :global(html.dark) .grade-verdict { color: #fffdf7; }
+  :global(html.dark) .grade-stat { border-color: rgba(255, 253, 247, 0.24); background: rgba(255, 253, 247, 0.06); color: rgba(255, 253, 247, 0.72); }
+  :global(html.dark) .grade-source { color: #f0b877; border-color: rgba(240, 184, 119, 0.35); }
+  :global(html.dark) .grade-comment { background: linear-gradient(180deg, #2b3d57, #25364e); color: rgba(255, 253, 247, 0.9); border-color: rgba(230, 165, 39, 0.4); }
+  :global(html.dark) .grade-factor { border-color: rgba(255, 253, 247, 0.2); background: linear-gradient(180deg, #2b4a73, #213a5d); color: rgba(255, 253, 247, 0.9); box-shadow: 0 2px 0 rgba(0, 0, 0, 0.2); }
+  :global(html.dark) .grade-factor[data-tone='good'] { border-color: rgba(127, 192, 143, 0.4); background: linear-gradient(180deg, rgba(52, 130, 77, 0.32), rgba(52, 130, 77, 0.18)); }
+
+  @keyframes grade-in { from { opacity: 0; translate: 0 0.8rem; scale: 0.97; } }
+  @keyframes grade-stamp {
+    0% { scale: 1.8; rotate: -20deg; opacity: 0; }
+    70% { scale: 0.95; opacity: 1; }
+    100% { scale: 1; rotate: -9deg; }
+  }
+  @keyframes grade-slip { from { opacity: 0; translate: 0 0.35rem; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .grade-card, .grade-stamp, .grade-factor { animation: none; }
+  }
 </style>

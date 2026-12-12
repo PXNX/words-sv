@@ -12,6 +12,10 @@ translated.
 
 ## Unreleased
 
+### Improved
+#### screens
+- Shadowing, Speaking, Script, Grammar, Sentence, Alltag and the placement and mock tests each have a themed stage, richer cards and animated feedback for every state
+
 ## 2026-12-12
 
 Thirteen learning languages in their own scripts, and a richer look for the word games

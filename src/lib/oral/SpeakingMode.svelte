@@ -8,10 +8,13 @@
   import { promptsForLang } from './speakingPrompts';
   import { speakingKeyAction } from './speakingKeys.js';
   import { isTypingTarget } from '#lib/learn/keyboard.js';
+  import VoiceStudio from './VoiceStudio.svelte';
+  import WaveMeter from './WaveMeter.svelte';
   import IconVolume from '~icons/material-symbols/volume-up-rounded';
   import IconMic from '~icons/material-symbols/mic-rounded';
   import IconStop from '~icons/material-symbols/stop-rounded';
   import IconSkipNext from '~icons/material-symbols/skip-next-rounded';
+  import IconFire from '~icons/fluent-emoji-flat/fire';
 
   type RecognitionResult = ArrayLike<{ transcript: string }> & { isFinal: boolean };
   type Recognition = { lang: string; continuous: boolean; interimResults: boolean; maxAlternatives: number; start: () => void; abort: () => void; stop: () => void; onresult: ((e: { results: ArrayLike<RecognitionResult> }) => void) | null; onerror: (() => void) | null; onend: (() => void) | null; };
@@ -38,6 +41,14 @@
   const promptText = $derived(current ? current.prompt[promptLang] : '');
   const promptGloss = $derived(current && locale !== promptLang ? current.prompt[promptLang === 'de' ? 'en' : 'de'] : '');
   const hintText = $derived(current ? current.hint[promptLang] : '');
+
+  // Read-only numbers for the HUD and the feedback meter; the exercise keeps its own state.
+  const roundNumber = $derived((index % Math.max(pool.length, 1)) + 1);
+  const totalPrompts = $derived(pool.length);
+  const streakDays = $derived(settings.streak.streakCount);
+  const keywordTotal = $derived(current?.keywords.length ?? 0);
+  const hitShare = $derived(keywordTotal ? Math.round((matched.length / keywordTotal) * 100) : 0);
+  const waveTone = $derived<'idle' | 'live' | 'good' | 'retry'>(listening ? 'live' : heard ? (matched.length > 0 ? 'good' : 'retry') : 'idle');
 
   onMount(() => {
     const w = window as unknown as { SpeechRecognition?: RecognitionCtor; webkitSpeechRecognition?: RecognitionCtor };
@@ -120,75 +131,589 @@
 
 <svelte:window onkeydown={handleKeydown} />
 
-<section class="speaking panel-play" aria-label={m.speaking_prompts_title({}, { locale })}>
+<section class="oral-page speaking" aria-label={m.speaking_prompts_title({}, { locale })}>
   <h1 class="sr-only">{m.speaking_prompts_title({}, { locale })}</h1>
-  <p class="kicker">{m.speaking_prompts_kicker({}, { locale })}</p>
-  <h2 class="title">{m.speaking_prompts_title({}, { locale })}</h2>
-  <p class="lead">{m.speaking_prompts_lead({}, { locale })}</p>
 
-  {#if !current}
-    <div class="note-play p-4 text-center">{m.speaking_prompts_empty({}, { locale })}</div>
-  {:else}
-    <div class="card pop-in">
-      <p class="prompt-label">{m.speaking_prompts_prompt({}, { locale })}</p>
-      <p class="prompt" lang={promptLang}>{promptText}</p>
-      {#if promptGloss}<p class="gloss">{promptGloss}</p>{/if}
-      <p class="hint">{m.speaking_prompts_hint({}, { locale })}: {hintText}</p>
-      <div class="actions">
-        <button class="btn-play" onclick={speakPrompt}><IconVolume /> {m.shadowing_listen({}, { locale })}</button>
-        {#if supported}
-          {#if listening}
-            <button class="btn-play btn-play-go listening" onclick={stopListening}><IconStop /> {m.shadowing_stop({}, { locale })}</button>
-          {:else}
-            <button class="btn-play btn-play-go" onclick={startListening}><IconMic /> {m.shadowing_speak({}, { locale })}</button>
-          {/if}
-        {/if}
-        <button class="btn-play" onclick={next}><IconSkipNext /> {m.shadowing_next({}, { locale })}</button>
+  <div class="oral-stage">
+    <VoiceStudio accent="speak" active={listening} />
+
+    <!-- Left wing: the stack of prompt cards by the studio door. Set dressing only. -->
+    <aside class="oral-wing oral-wing-left" aria-hidden="true">
+      <div class="studio-stack">
+        <span class="studio-stack-card studio-stack-back"></span>
+        <span class="studio-stack-card studio-stack-mid"></span>
+        <figure class="studio-stack-card studio-stack-top">
+          <svg class="studio-bubble-art" viewBox="0 0 80 80" focusable="false">
+            <path d="M12 18h56v38H38L24 68V56H12Z" class="bubble-shape" />
+            <path d="M22 30h36M22 38h28M22 46h18" class="bubble-line" />
+            <path d="M58 8l3 6 6 3-6 3-3 6-3-6-6-3 6-3Z" class="bubble-spark" />
+          </svg>
+          <figcaption class="studio-stack-title">{m.speaking_prompts_title({}, { locale })}</figcaption>
+        </figure>
       </div>
-      <p class="speaking-keys" aria-hidden="true">{m.speaking_keys({}, { locale })}</p>
-      {#if !supported}<p class="note-play p-3 text-sm">{m.shadowing_no_mic({}, { locale })}</p>{/if}
-      {#if heard || interim}
-        <div class="heard pop-in"><p class="heard-label">{m.shadowing_heard({}, { locale })}</p><p class="heard-text">{heard || interim}</p></div>
-      {/if}
-      {#if heard}
-        <div class="feedback pop-in" role="status">
-          <p class="heard-label">{m.speaking_prompts_keywords({}, { locale })}</p>
-          <div class="chips">
-            {#each current.keywords as k}
-              <span class="chip" class:hit={matched.includes(k)}>{k}</span>
-            {/each}
+    </aside>
+
+    <div class="oral-panel panel-play">
+      <header class="oral-head">
+        <p class="kicker">{m.speaking_prompts_kicker({}, { locale })}</p>
+        <h2 class="title">{m.speaking_prompts_title({}, { locale })}</h2>
+        <p class="lead">{m.speaking_prompts_lead({}, { locale })}</p>
+      </header>
+
+      {#if !current}
+        <div class="oral-empty pop-in">
+          <svg class="oral-empty-art" viewBox="0 0 160 120" aria-hidden="true" focusable="false">
+            <ellipse cx="80" cy="104" rx="46" ry="6" class="empty-shadow" />
+            <path d="M32 30h96v52H74L56 98V82H32Z" class="empty-bubble" />
+            <path d="M50 48h60M50 58h44M50 68h28" class="empty-line" />
+            <path d="M112 40q8 6 0 14M120 34q13 11 0 26" class="empty-wave" />
+          </svg>
+          <p class="note-play oral-note">{m.speaking_prompts_empty({}, { locale })}</p>
+        </div>
+      {:else}
+        <!-- The HUD reads only what the round already knows: streak, prompt number, level, words. -->
+        <div class="oral-hud" role="group" aria-label={m.speaking_prompts_title({}, { locale })}>
+          {#if streakDays > 0}
+            <span class="oral-chip oral-chip-streak" role="img" aria-label={`${m.streak({}, { locale })}: ${streakDays}`}>
+              <IconFire class="oral-chip-icon" aria-hidden="true" />
+              <b aria-hidden="true">{streakDays}</b>
+            </span>
+          {/if}
+          <span class="oral-chip" role="img" aria-label={`${m.speaking_prompts_title({}, { locale })}: ${roundNumber} / ${totalPrompts}`}>
+            <svg class="oral-chip-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="4" y="5" width="16" height="15" rx="2.4" stroke="currentColor" stroke-width="1.8" />
+              <path d="M4 9h16M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+            <b aria-hidden="true">{roundNumber}<span class="oral-chip-sep">/</span>{totalPrompts}</b>
+          </span>
+          <span class="oral-chip oral-chip-level" role="img" aria-label={`${m.mock_level_label({}, { locale })}: ${current.level}`}>
+            <span class="oral-chip-dot" aria-hidden="true"></span>
+            <b aria-hidden="true">{current.level}</b>
+          </span>
+          <span class="oral-chip" role="img" aria-label={`${m.speaking_prompts_keywords({}, { locale })}: ${matched.length} / ${keywordTotal}`}>
+            <svg class="oral-chip-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 6h16M4 12h10M4 18h13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+            <b aria-hidden="true">{matched.length}<span class="oral-chip-sep">/</span>{keywordTotal}</b>
+          </span>
+        </div>
+
+        <div class="oral-card pop-in">
+          <div class="oral-card-top">
+            <p class="prompt-label">{m.speaking_prompts_prompt({}, { locale })}</p>
+            <span class="oral-card-tag" aria-hidden="true">{current.level}</span>
           </div>
-          <p class="feedback-text">{matched.length > 0 ? m.speaking_prompts_good({ count: String(matched.length) }, { locale }) : m.speaking_prompts_try({}, { locale })}</p>
+
+          <!-- The prompt sits in a speech bubble with a hand-drawn tail. -->
+          <div class="oral-bubble">
+            <p class="prompt" lang={promptLang}>{promptText}</p>
+            {#if promptGloss}<p class="gloss">{promptGloss}</p>{/if}
+            <span class="oral-bubble-tail" aria-hidden="true"></span>
+          </div>
+
+          <p class="oral-hint">
+            <span class="oral-hint-mark" aria-hidden="true">✎</span>
+            <b>{m.speaking_prompts_hint({}, { locale })}:</b> {hintText}
+          </p>
+
+          <div class="oral-mic-stage" class:is-live={listening}>
+            <span class="oral-wave oral-wave-a"><WaveMeter active={listening} tone={waveTone} bars={6} /></span>
+            {#if supported}
+              <button
+                type="button"
+                class="oral-mic"
+                class:is-live={listening}
+                onclick={listening ? stopListening : startListening}
+                aria-pressed={listening}
+                aria-label={listening ? m.shadowing_stop({}, { locale }) : m.shadowing_speak({}, { locale })}
+              >
+                <span class="oral-mic-halo" aria-hidden="true"></span>
+                <span class="oral-mic-ring" aria-hidden="true"></span>
+                {#if listening}<IconStop aria-hidden="true" />{:else}<IconMic aria-hidden="true" />{/if}
+              </button>
+            {:else}
+              <span class="oral-mic is-off" aria-hidden="true"><IconMic /></span>
+            {/if}
+            <span class="oral-wave oral-wave-b"><WaveMeter active={listening} tone={waveTone} bars={6} /></span>
+          </div>
+
+          <p class="oral-mic-caption" class:is-live={listening}>
+            {#if listening}<span class="oral-live-dot" aria-hidden="true"></span>{m.shadowing_speak({}, { locale })}{:else}{m.speaking_prompts_prompt({}, { locale })}{/if}
+          </p>
+
+          <div class="actions">
+            <button class="btn-play" onclick={speakPrompt}><IconVolume aria-hidden="true" /> {m.shadowing_listen({}, { locale })}</button>
+            {#if supported && listening}
+              <button class="btn-play btn-play-go listening" onclick={stopListening}><IconStop aria-hidden="true" /> {m.shadowing_stop({}, { locale })}</button>
+            {/if}
+            <button class="btn-play" onclick={next}><IconSkipNext aria-hidden="true" /> {m.shadowing_next({}, { locale })}</button>
+          </div>
+          <p class="speaking-keys" aria-hidden="true">{m.speaking_keys({}, { locale })}</p>
+
+          {#if !supported}
+            <p class="note-play oral-note">{m.shadowing_no_mic({}, { locale })}</p>
+          {/if}
+
+          {#if heard || interim}
+            <div class="oral-heard pop-in" class:is-final={!!heard} aria-live={heard ? 'polite' : 'off'}>
+              <p class="heard-label"><span class="oral-live-dot" aria-hidden="true"></span>{m.shadowing_heard({}, { locale })}</p>
+              <p class="heard-text">{heard || interim}</p>
+            </div>
+          {/if}
+
+          {#if heard}
+            <div class="oral-feedback pop-in" class:hit={matched.length > 0} role="status">
+              <div class="oral-feedback-head">
+                <p class="heard-label">{m.speaking_prompts_keywords({}, { locale })}</p>
+                <span class="oral-feedback-count" aria-hidden="true">{matched.length}<span class="oral-chip-sep">/</span>{current.keywords.length}</span>
+              </div>
+              <div class="chips">
+                {#each current.keywords as k, i}
+                  <span class="chip" class:hit={matched.includes(k)} style="--i: {i}">{k}</span>
+                {/each}
+              </div>
+              <div
+                class="oral-feedback-meter"
+                role="progressbar"
+                aria-valuemin="0"
+                aria-valuemax={current.keywords.length}
+                aria-valuenow={matched.length}
+                aria-label={m.speaking_prompts_keywords({}, { locale })}
+              >
+                <span class="oral-feedback-fill" style="width: {hitShare}%"></span>
+              </div>
+              <p class="feedback-text">{matched.length > 0 ? m.speaking_prompts_good({ count: String(matched.length) }, { locale }) : m.speaking_prompts_try({}, { locale })}</p>
+            </div>
+          {/if}
         </div>
       {/if}
     </div>
-  {/if}
+
+    <!-- Right wing: a record sleeve labelled with the keyword theme. Set dressing only. -->
+    <aside class="oral-wing oral-wing-right" aria-hidden="true">
+      <figure class="studio-vinyl">
+        <svg class="studio-vinyl-art" viewBox="0 0 120 120" focusable="false">
+          <circle cx="60" cy="60" r="44" class="vinyl-disc" />
+          <circle cx="60" cy="60" r="31" class="vinyl-groove" />
+          <circle cx="60" cy="60" r="13" class="vinyl-label" />
+          <circle cx="60" cy="60" r="3" class="vinyl-hole" />
+        </svg>
+        <figcaption class="studio-tag">{m.speaking_prompts_keywords({}, { locale })}</figcaption>
+      </figure>
+    </aside>
+  </div>
 </section>
 
 <style>
-  .speaking { width: min(100%, 46rem); margin: 0 auto; padding: clamp(1rem,3vw,1.5rem); display: grid; gap: .75rem; }
+  /* ---- the page and its stage ----------------------------------------------------------------
+     Same paper studio as shadowing, but the accent is the speaking colour, and the prompt is the
+     hero of the card. Dark mode repaints the shapes instead of inverting them. */
+  .oral-page {
+    --oral-accent: var(--skill-speak);
+    --oral-accent-soft: color-mix(in oklch, var(--oral-accent) 14%, #fffdf7);
+    position: relative;
+    z-index: 0;
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    align-content: start;
+    width: 100%;
+    padding: clamp(.9rem, 3vw, 1.5rem);
+    overflow-x: hidden;
+    overflow-y: auto;
+    background:
+      radial-gradient(120% 80% at 50% 0%, color-mix(in oklch, var(--oral-accent) 8%, transparent), transparent 60%),
+      linear-gradient(180deg, rgba(237, 228, 213, .82), rgba(255, 253, 247, .66));
+  }
+  :global(html.dark) .oral-page { background: linear-gradient(180deg, #213a5d, #172a45); }
+
+  .oral-stage {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    align-items: center;
+    gap: clamp(1rem, 3vw, 2rem);
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-block: clamp(.4rem, 2vw, 1rem);
+  }
+
+  .oral-wing { display: none; position: relative; z-index: 1; }
+  .oral-wing-left { justify-items: end; }
+  .oral-wing-right { justify-items: start; }
+
+  .oral-panel {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    gap: .8rem;
+    width: min(100%, 30rem);
+    padding: clamp(.9rem, 3.5vw, 1.25rem);
+    justify-self: center;
+  }
+  .oral-panel::before {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border: 1px dashed color-mix(in oklch, var(--ink) 13%, transparent);
+    border-radius: 15px 9px 14px 10px;
+    pointer-events: none;
+  }
+  :global(html.dark) .oral-panel::before { border-color: rgba(255, 253, 247, .14); }
+
+  .oral-head { display: grid; gap: .25rem; }
   .kicker { margin: 0; font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--clay, #8e4322); }
-  .title { margin: 0; font-family: 'DM Serif Display', serif; font-size: clamp(1.5rem,4vw,2.2rem); color: var(--ink, #172a45); }
-  .gloss { margin: -.35rem 0 0; font-size: .84rem; font-weight: 700; color: var(--text-soft); }
-  .lead, .prompt-label, .hint, .heard-label { margin: 0; color: color-mix(in oklch, var(--ink,#172a45) 72%, white); }
-  .card { display: grid; gap: .85rem; padding: 1rem; border: 2px solid rgba(23,42,69,.12); border-radius: 16px; background: color-mix(in oklch, #fffdf7 92%, var(--sun, #e6a527)); }
-  .prompt { margin: 0; font-size: clamp(1.2rem,3.5vw,1.7rem); font-weight: 800; color: var(--ink,#172a45); }
-  .hint { font-size: .85rem; }
-  .actions { display: flex; flex-wrap: wrap; gap: .5rem; }
-  .speaking-keys { margin:.1rem 0 0;text-align:center;color:var(--text-soft);font-size:.75rem;font-weight:800;letter-spacing:.04em; }
-  @media (pointer: coarse) { .speaking-keys { display:none; } }
+  .title { margin: 0; font-family: 'DM Serif Display', serif; font-size: clamp(1.5rem, 4vw, 2.2rem); color: var(--ink, #172a45); line-height: 1.1; }
+  .lead, .prompt-label, .heard-label { margin: 0; color: color-mix(in oklch, var(--ink, #172a45) 72%, white); }
+
+  /* ---- HUD chips --------------------------------------------------------------------------- */
+  .oral-hud { display: flex; flex-wrap: wrap; justify-content: center; gap: .35rem; }
+  .oral-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: .3rem;
+    padding: .2rem .55rem;
+    border: 1.5px solid color-mix(in oklch, var(--ink) 30%, transparent);
+    border-radius: 999px;
+    background: #fffdf7;
+    color: #172a45;
+    box-shadow: 1.5px 1.5px 0 color-mix(in oklch, var(--ink) 16%, transparent);
+    font-size: .74rem;
+    font-weight: 900;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  .oral-chip b { font-size: .8rem; font-variant-numeric: tabular-nums; }
+  .oral-chip-icon { width: .95rem; height: .95rem; flex: none; color: var(--oral-accent); }
+  .oral-chip-sep { margin: 0 .08em; opacity: .45; }
+  .oral-chip-streak { border-color: color-mix(in oklch, #e8622c 45%, transparent); }
+  .oral-chip-level { padding-inline-start: .42rem; }
+  .oral-chip-dot { width: .5rem; height: .5rem; border-radius: 50%; background: var(--oral-accent); box-shadow: 0 0 0 3px color-mix(in oklch, var(--oral-accent) 20%, transparent); }
+
+  /* ---- the prompt card ---------------------------------------------------------------------- */
+  .oral-card {
+    display: grid;
+    gap: .7rem;
+    padding: clamp(.75rem, 3vw, 1rem);
+    border: 2px dashed color-mix(in oklch, var(--ink) 22%, transparent);
+    border-radius: 14px 9px 13px 10px / 10px 13px 9px 14px;
+    background:
+      repeating-linear-gradient(0deg, transparent 0 1.65rem, color-mix(in oklch, var(--ink) 4%, transparent) 1.65rem calc(1.65rem + 1px)),
+      linear-gradient(180deg, #fffdf7, color-mix(in oklch, var(--oral-accent) 5%, #fffdf7));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7);
+  }
+  :global(html.dark) .oral-card {
+    background:
+      repeating-linear-gradient(0deg, transparent 0 1.65rem, rgba(255, 253, 247, .035) 1.65rem calc(1.65rem + 1px)),
+      linear-gradient(180deg, #213a5d, #1b3050);
+    border-color: rgba(255, 253, 247, .2);
+    box-shadow: none;
+  }
+  .oral-card-top { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+  .oral-card-tag {
+    flex: none;
+    padding: .12rem .45rem;
+    border: 1.5px solid color-mix(in oklch, var(--oral-accent) 45%, transparent);
+    border-radius: 999px;
+    background: var(--oral-accent-soft);
+    color: color-mix(in oklch, var(--oral-accent) 70%, var(--ink));
+    font-size: .68rem;
+    font-weight: 900;
+  }
+  :global(html.dark) .oral-card-tag { background: color-mix(in oklch, var(--oral-accent) 24%, #213a5d); color: #fffdf7; }
+
+  .oral-bubble {
+    position: relative;
+    padding: .55rem .8rem .65rem;
+    border: 2px solid color-mix(in oklch, var(--oral-accent) 45%, var(--ink));
+    border-radius: 14px 14px 14px 3px;
+    background: #fffdf7;
+    box-shadow: 2px 2px 0 color-mix(in oklch, var(--oral-accent) 18%, transparent);
+  }
+  :global(html.dark) .oral-bubble { background: #172a45; border-color: color-mix(in oklch, var(--oral-accent) 55%, rgba(255, 253, 247, .4)); }
+  .oral-bubble-tail {
+    position: absolute;
+    bottom: -0.6rem;
+    left: .4rem;
+    width: 1rem;
+    height: 1rem;
+    border-inline-start: 2px solid color-mix(in oklch, var(--oral-accent) 45%, var(--ink));
+    border-bottom: 2px solid color-mix(in oklch, var(--oral-accent) 45%, var(--ink));
+    background: inherit;
+    clip-path: polygon(0 0, 100% 0, 0 100%);
+    rotate: 8deg;
+  }
+  .prompt { margin: 0; font-family: 'DM Serif Display', serif; font-size: clamp(1.2rem, 3.6vw, 1.7rem); color: var(--ink, #172a45); line-height: 1.25; }
+  .gloss { margin: .2rem 0 0; font-size: .84rem; font-weight: 700; color: var(--text-soft); }
+
+  .oral-hint {
+    display: flex;
+    align-items: baseline;
+    gap: .35rem;
+    margin: 0;
+    padding: .45rem .6rem;
+    border: 1.5px dashed color-mix(in oklch, var(--sun) 55%, transparent);
+    border-radius: 9px 6px 8px 7px;
+    background: color-mix(in oklch, var(--sun) 10%, #fffdf7);
+    font-size: .84rem;
+    color: color-mix(in oklch, var(--ink) 78%, white);
+  }
+  :global(html.dark) .oral-hint { background: rgba(230, 165, 39, .1); color: rgba(255, 253, 247, .78); }
+  .oral-hint-mark { flex: none; color: var(--clay); font-size: .95rem; }
+  .oral-hint b { color: var(--ink); }
+  :global(html.dark) .oral-hint b { color: #fffdf7; }
+
+  /* ---- the mic stage ------------------------------------------------------------------------ */
+  .oral-mic-stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: .5rem;
+    padding-block: .2rem;
+  }
+  .oral-wave { display: flex; min-width: 0; }
+  .oral-wave-a { justify-content: flex-end; }
+  .oral-wave-b { justify-content: flex-start; }
+  .oral-wave :global(.wave-meter) { --wave-accent: var(--oral-accent); }
+
+  .oral-mic {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: clamp(4.4rem, 14vw, 5.4rem);
+    height: clamp(4.4rem, 14vw, 5.4rem);
+    padding: 0;
+    border: 2px solid var(--play-line, #172a45);
+    border-radius: 48% 52% 50% 50% / 52% 48% 50% 50%;
+    background: radial-gradient(circle at 34% 28%, #fffdf7, color-mix(in oklch, var(--sun) 24%, #fffdf7));
+    color: #172a45;
+    box-shadow: 3px 3px 0 var(--play-line, #172a45);
+    cursor: pointer;
+    transition: scale .18s var(--play-ease, ease), box-shadow .18s ease, background .25s ease, color .25s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .oral-mic :global(svg) { width: 2rem; height: 2rem; }
+  @media (hover: hover) {
+    .oral-mic:hover { scale: 1.03; }
+  }
+  .oral-mic:active { scale: .96; box-shadow: 1px 1px 0 var(--play-line, #172a45); }
+  .oral-mic:focus-visible { outline: 3px dashed var(--sun, #e6a527); outline-offset: 5px; }
+  .oral-mic.is-off { cursor: default; opacity: .55; box-shadow: none; }
+  .oral-mic.is-live {
+    background: radial-gradient(circle at 34% 28%, color-mix(in oklch, var(--oral-accent) 40%, #fffdf7), color-mix(in oklch, var(--oral-accent) 85%, #fffdf7));
+    color: #fffdf7;
+  }
+  :global(html.dark) .oral-mic { background: radial-gradient(circle at 34% 28%, #2b4a73, #213a5d); color: #fffdf7; border-color: rgba(255, 253, 247, .45); box-shadow: 3px 3px 0 #0b1626; }
+  :global(html.dark) .oral-mic.is-live { background: radial-gradient(circle at 34% 28%, color-mix(in oklch, var(--oral-accent) 55%, #213a5d), color-mix(in oklch, var(--oral-accent) 85%, #213a5d)); }
+
+  .oral-mic-halo,
+  .oral-mic-ring { position: absolute; border-radius: 50%; pointer-events: none; }
+  .oral-mic-halo {
+    inset: -1.1rem;
+    background: radial-gradient(closest-side, color-mix(in oklch, var(--oral-accent) 24%, transparent), transparent 72%);
+    opacity: 0;
+    transition: opacity .3s ease;
+  }
+  .oral-mic-ring { inset: -.55rem; border: 2px solid color-mix(in oklch, var(--oral-accent) 55%, transparent); opacity: 0; }
+  .oral-mic.is-live .oral-mic-halo { opacity: 1; animation: halo-breathe 1.8s ease-in-out infinite; }
+  .oral-mic.is-live .oral-mic-ring { animation: mic-ring 1.7s ease-out infinite; }
+
+  @keyframes halo-breathe { 50% { opacity: .55; scale: 1.08; } }
+  @keyframes mic-ring { 0% { opacity: .8; scale: .85; } 100% { opacity: 0; scale: 1.35; } }
+
+  .oral-mic-caption {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .4rem;
+    margin: 0;
+    min-height: 1.1rem;
+    text-align: center;
+    font-size: .74rem;
+    font-weight: 800;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    color: var(--text-soft);
+  }
+  .oral-mic-caption.is-live { color: color-mix(in oklch, var(--oral-accent) 75%, var(--ink)); }
+  .oral-live-dot {
+    width: .5rem;
+    height: .5rem;
+    flex: none;
+    border-radius: 50%;
+    background: var(--oral-accent);
+    box-shadow: 0 0 0 0 color-mix(in oklch, var(--oral-accent) 45%, transparent);
+    animation: live-blink 1.4s ease-out infinite;
+  }
+  @keyframes live-blink { 0% { box-shadow: 0 0 0 0 color-mix(in oklch, var(--oral-accent) 45%, transparent); } 70%, 100% { box-shadow: 0 0 0 .5rem transparent; } }
+
+  /* ---- actions and feedback ----------------------------------------------------------------- */
+  .actions { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; }
+  .actions :global(svg) { margin-inline-end: .25rem; }
+  .speaking-keys { margin: .1rem 0 0; text-align: center; color: var(--text-soft); font-size: .75rem; font-weight: 800; letter-spacing: .04em; }
+  @media (pointer: coarse) { .speaking-keys { display: none; } }
   .listening { animation: pulse 1.2s ease-in-out infinite; }
-  @keyframes pulse { 50% { box-shadow: 0 0 0 6px color-mix(in oklch, var(--clay, #8e4322) 20%, transparent); } }
-  .heard, .feedback { padding: .75rem; border-radius: 10px; background: rgba(23,42,69,.04); display: grid; gap: .4rem; }
-  .heard-text, .feedback-text { margin: 0; font-weight: 700; color: var(--ink,#172a45); }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 6px color-mix(in oklch, var(--oral-accent) 22%, transparent); } }
+
+  .oral-note { padding: .6rem .75rem; font-size: .85rem; }
+
+  .oral-heard {
+    display: grid;
+    gap: .2rem;
+    padding: .6rem .75rem .7rem 1rem;
+    border-inline-start: 4px solid var(--oral-accent);
+    border-radius: 4px 10px 10px 4px;
+    background: color-mix(in oklch, var(--oral-accent) 8%, #fffdf7);
+  }
+  .oral-heard.is-final { background: color-mix(in oklch, var(--oral-accent) 12%, #fffdf7); }
+  .heard-label { display: flex; align-items: center; gap: .4rem; font-size: .78rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; }
+  .heard-text { margin: 0; font-weight: 700; color: var(--ink, #172a45); }
+
+  .oral-feedback {
+    display: grid;
+    gap: .45rem;
+    padding: .7rem .8rem;
+    border: 2px solid color-mix(in oklch, var(--oral-accent) 30%, transparent);
+    border-radius: 12px 8px 11px 9px / 8px 11px 9px 12px;
+    background: color-mix(in oklch, var(--oral-accent) 6%, #fffdf7);
+    animation: feedback-in .42s var(--ease-spring, cubic-bezier(.34, 1.4, .64, 1)) both;
+  }
+  .oral-feedback.hit { border-color: color-mix(in oklch, var(--color-success, #34824d) 50%, transparent); background: color-mix(in oklch, var(--color-success, #34824d) 8%, #fffdf7); }
+  @keyframes feedback-in { from { opacity: 0; translate: 0 .35rem; scale: .97; } }
+  .oral-feedback-head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+  .oral-feedback-count { font-size: .82rem; font-weight: 900; font-variant-numeric: tabular-nums; color: var(--oral-accent); }
+  .oral-feedback.hit .oral-feedback-count { color: var(--color-success, #34824d); }
+
   .chips { display: flex; flex-wrap: wrap; gap: .35rem; }
-  .chip { padding: .2rem .55rem; border-radius: 999px; font-size: .78rem; font-weight: 700; background: rgba(23,42,69,.08); color: var(--ink,#172a45); transition: transform .15s ease, background-color .2s ease, color .2s ease; }
-  .chip.hit { background: color-mix(in oklch, var(--color-success,#3f8a5a) 20%, #fffdf7); color: #1f5a35; transform: scale(1.04); }
-  :global(html.dark) .title, :global(html.dark) .prompt, :global(html.dark) .heard-text, :global(html.dark) .feedback-text, :global(html.dark) .chip { color: #fffdf7; }
-  :global(html.dark) .lead, :global(html.dark) .prompt-label, :global(html.dark) .hint, :global(html.dark) .heard-label { color: rgba(255,253,247,.72); }
-  :global(html.dark) .card { background: #213a5d; border-color: rgba(255,253,247,.18); }
-  :global(html.dark) .heard, :global(html.dark) .feedback { background: rgba(255,253,247,.06); }
-  :global(html.dark) .chip { background: rgba(255,253,247,.12); }
-  :global(html.dark) .chip.hit { background: color-mix(in oklch, var(--color-success,#3f8a5a) 28%, #213a5d); color: #b7e4c2; }
-  @media (prefers-reduced-motion: reduce) { .listening { animation: none; } }
+  .chip {
+    padding: .2rem .55rem;
+    border: 1.5px solid color-mix(in oklch, var(--ink) 18%, transparent);
+    border-radius: 999px;
+    font-size: .78rem;
+    font-weight: 700;
+    background: rgba(23, 42, 69, .06);
+    color: var(--ink, #172a45);
+    transition: transform .15s ease, background-color .2s ease, color .2s ease, border-color .2s ease;
+  }
+  .chip.hit {
+    border-color: color-mix(in oklch, var(--color-success, #34824d) 50%, transparent);
+    background: color-mix(in oklch, var(--color-success, #34824d) 20%, #fffdf7);
+    color: #1f5a35;
+    transform: scale(1.04);
+    animation: chip-hit .4s var(--ease-spring, cubic-bezier(.34, 1.4, .64, 1)) both;
+  }
+  @keyframes chip-hit { 0% { scale: .8; } 60% { scale: 1.12; } 100% { scale: 1.04; } }
+  :global(html.dark) .chip { background: rgba(255, 253, 247, .1); color: #fffdf7; }
+  :global(html.dark) .chip.hit { background: color-mix(in oklch, var(--color-success, #34824d) 28%, #213a5d); color: #b7e4c2; }
+
+  .oral-feedback-meter { height: .5rem; overflow: hidden; border: 1.5px solid color-mix(in oklch, var(--ink) 22%, transparent); border-radius: 999px; background: rgba(23, 42, 69, .06); }
+  .oral-feedback-fill { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, var(--oral-accent), color-mix(in oklch, var(--oral-accent) 60%, var(--sun))); transition: width .5s var(--ease-out, ease); }
+  .oral-feedback.hit .oral-feedback-fill { background: linear-gradient(90deg, var(--color-success, #34824d), color-mix(in oklch, var(--color-success, #34824d) 60%, var(--sun))); }
+  .feedback-text { margin: 0; font-weight: 700; color: var(--ink, #172a45); }
+
+  :global(html.dark) .title,
+  :global(html.dark) .prompt,
+  :global(html.dark) .heard-text,
+  :global(html.dark) .feedback-text { color: #fffdf7; }
+  :global(html.dark) .lead,
+  :global(html.dark) .prompt-label,
+  :global(html.dark) .heard-label,
+  :global(html.dark) .gloss { color: rgba(255, 253, 247, .72); }
+  :global(html.dark) .oral-chip { background: #172a45; color: #fffdf7; border-color: rgba(255, 253, 247, .3); box-shadow: 1.5px 1.5px 0 rgba(0, 0, 0, .3); }
+  :global(html.dark) .oral-heard { background: rgba(255, 253, 247, .06); }
+  :global(html.dark) .oral-feedback { background: rgba(255, 253, 247, .05); }
+  :global(html.dark) .oral-feedback.hit { background: color-mix(in oklch, var(--color-success, #34824d) 16%, #213a5d); }
+  :global(html.dark) .oral-feedback-meter { background: rgba(255, 253, 247, .08); border-color: rgba(255, 253, 247, .22); }
+
+  /* ---- the empty studio --------------------------------------------------------------------- */
+  .oral-empty { display: grid; justify-items: center; gap: .75rem; padding-block: .5rem; }
+  .oral-empty-art { width: min(9rem, 46vw); height: auto; }
+  .empty-shadow { fill: color-mix(in oklch, var(--ink) 12%, transparent); }
+  .empty-bubble { fill: #fffdf7; stroke: color-mix(in oklch, var(--ink) 40%, transparent); stroke-width: 2; stroke-linejoin: round; }
+  .empty-line { fill: none; stroke: color-mix(in oklch, var(--ink) 30%, transparent); stroke-width: 2; stroke-linecap: round; }
+  .empty-wave { fill: none; stroke: var(--oral-accent); stroke-width: 2.4; stroke-linecap: round; opacity: .6; }
+  :global(html.dark) .empty-bubble { fill: #213a5d; stroke: rgba(255, 253, 247, .45); }
+  :global(html.dark) .empty-line { stroke: rgba(255, 253, 247, .35); }
+  :global(html.dark) .empty-shadow { fill: rgba(0, 0, 0, .3); }
+
+  /* ---- wings: set dressing only, hidden until the paper is wide enough ---------------------- */
+  .studio-stack { position: relative; width: 8rem; height: 9rem; }
+  .studio-stack-card {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: .45rem;
+    margin: 0;
+    padding: .8rem .7rem;
+    border: 2px solid var(--play-line, #172a45);
+    border-radius: 10px 7px 9px 8px;
+    background: #fffdf7;
+    box-shadow: 3px 4px 0 rgba(23, 42, 69, .13);
+  }
+  :global(html.dark) .studio-stack-card { background: #213a5d; border-color: rgba(255, 253, 247, .4); box-shadow: 3px 4px 0 rgba(0, 0, 0, .3); }
+  .studio-stack-back { rotate: -7deg; translate: -6px 6px; background: color-mix(in oklch, var(--sun) 12%, #fffdf7); }
+  .studio-stack-mid { rotate: 4deg; translate: 6px 3px; background: color-mix(in oklch, var(--oral-accent) 8%, #fffdf7); }
+  :global(html.dark) .studio-stack-back { background: #1b3050; }
+  :global(html.dark) .studio-stack-mid { background: #1b3050; }
+  .studio-stack-top { rotate: -1.5deg; }
+  .studio-bubble-art { width: 4.6rem; height: auto; }
+  .bubble-shape { fill: color-mix(in oklch, var(--oral-accent) 10%, #fffdf7); stroke: color-mix(in oklch, var(--ink) 50%, transparent); stroke-width: 2.2; stroke-linejoin: round; }
+  .bubble-line { fill: none; stroke: color-mix(in oklch, var(--ink) 45%, transparent); stroke-width: 2; stroke-linecap: round; }
+  .bubble-spark { fill: none; stroke: var(--sun); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  :global(html.dark) .bubble-shape { fill: #172a45; stroke: rgba(255, 253, 247, .5); }
+  :global(html.dark) .bubble-line { stroke: rgba(255, 253, 247, .5); }
+  .studio-stack-title { font-family: 'DM Serif Display', serif; font-size: 1rem; line-height: 1.1; text-align: center; color: var(--ink, #172a45); }
+  :global(html.dark) .studio-stack-title { color: #fffdf7; }
+
+  .studio-vinyl {
+    display: grid;
+    justify-items: center;
+    gap: .5rem;
+    width: 8rem;
+    margin: 0;
+    padding: 1rem .7rem;
+    border: 2px dashed color-mix(in oklch, var(--ink) 30%, transparent);
+    border-radius: 8px;
+    background: color-mix(in oklch, var(--oral-accent) 6%, #fffdf7);
+    rotate: 2deg;
+  }
+  :global(html.dark) .studio-vinyl { background: rgba(255, 253, 247, .05); border-color: rgba(255, 253, 247, .25); }
+  .studio-vinyl-art { width: 5.2rem; height: auto; }
+  .vinyl-disc { fill: color-mix(in oklch, var(--ink) 88%, #172a45); }
+  .vinyl-groove { fill: none; stroke: rgba(255, 253, 247, .22); stroke-width: 1.4; stroke-dasharray: 2 3; }
+  .vinyl-label { fill: var(--oral-accent); }
+  .vinyl-hole { fill: #fffdf7; }
+  :global(html.dark) .vinyl-disc { fill: #0b1626; }
+  :global(html.dark) .vinyl-hole { fill: #213a5d; }
+  .studio-tag { font-size: .68rem; font-weight: 800; text-align: center; line-height: 1.3; color: var(--text-soft); }
+
+  /* From a wide desktop the wings appear and the panel keeps its reading width. */
+  @media (min-width: 1280px) {
+    .oral-stage { grid-template-columns: minmax(0, 1fr) minmax(0, 30rem) minmax(0, 1fr); gap: 1rem; }
+    .oral-wing { display: grid; align-items: center; }
+  }
+
+  @media (max-width: 480px) {
+    .oral-page { padding: .7rem; }
+    .oral-panel { padding: .8rem .7rem .9rem; }
+    .oral-mic { width: 4rem; height: 4rem; }
+    .oral-mic :global(svg) { width: 1.7rem; height: 1.7rem; }
+    .oral-chip { font-size: .7rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .listening,
+    .oral-mic.is-live .oral-mic-halo,
+    .oral-mic.is-live .oral-mic-ring,
+    .oral-live-dot,
+    .oral-feedback,
+    .chip.hit { animation: none; }
+    .oral-feedback-fill,
+    .oral-mic,
+    .chip { transition: none; }
+  }
 </style>

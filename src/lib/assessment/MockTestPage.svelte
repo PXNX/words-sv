@@ -30,6 +30,7 @@
   import type { Level } from '#lib/domain/types.js';
   import type { ReadingBlock } from '#lib/story/readingTexts.js';
   import { supportsExam, type ExamAnswer, type ExamEntry, type ExamItem } from './examItems.js';
+  import ExamHall from './ExamHall.svelte';
   import { PLACEMENT_LEVELS, seededRandom } from './placement.js';
   import { appendMockResult, bestMockResult, buildMockTest, eliminateWrongOption, formatClock, mockBand, mockMistakes, mockSections, mockTrend, recentMockResults, sectionGuide, sectionSeconds, weakMockSections, writingStarter, type MockMistake, type MockText, MOCK_PASS, MOCK_RESULTS_KEY, MOCK_SECTION_MIN, parseMockResults, scoreMockTest, type MockResult, type MockSection, type MockTest, MOCK_LENGTH_SIZES, parseMockLength, type MockLength } from './mockTest.js';
   import { weakSpotWeights } from '#lib/story/weakSpots.js';
@@ -392,13 +393,25 @@
 <svelte:window onkeydown={handleKeydown} />
 
 <section class="mock" dir={getTextDirection(settings.interfaceLocale)} lang={settings.interfaceLocale}>
-  <header>
+  <div class="mock-scene" aria-hidden="true"><ExamHall tone="ink" /></div>
+  <div class="mock-inner">
+  <header class="mock-head">
     <p class="mock-kicker">{m.mock_title({ level: level.toUpperCase() }, locale)}</p>
+    {#if sections.length}
+      <div class="mock-track" role="progressbar" aria-label={m.mock_title({ level: level.toUpperCase() }, locale)} aria-valuemin={0} aria-valuemax={sections.length} aria-valuenow={Math.min(sectionIndex + 1, sections.length)}>
+        {#each sections as key, index (key)}
+          {@const state = index < sectionIndex ? 'done' : index === sectionIndex ? 'current' : 'next'}
+          <span class="mock-track-step {state}" aria-hidden="true"><b>{sectionName(key)}</b></span>
+        {/each}
+      </div>
+    {/if}
     <!-- Always there, so nothing below moves when the test starts -->
     <span class="mock-bar" aria-hidden="true" class:hidden={phase !== 'questions' && phase !== 'writing'}><i style={`width:${progress * 100}%`}></i></span>
     {#if phase === 'questions' || phase === 'writing' || phase === 'speaking'}
-      <span class="mock-clock" class:low={clockLow} aria-label={`${m.mock_time({}, locale)}: ${formatClock(remaining)}`}><IconTimer aria-hidden="true" />{formatClock(remaining)}</span>
-      <span class="mock-clock-bar" aria-hidden="true"><i class:low={clockLow} style={`width:${Math.round(clockShare * 100)}%`}></i></span>
+      <div class="mock-clock-row">
+        <span class="mock-clock" class:low={clockLow} role="timer" aria-label={`${m.mock_time({}, locale)}: ${formatClock(remaining)}`}><IconTimer aria-hidden="true" />{formatClock(remaining)}</span>
+        <span class="mock-clock-bar" aria-hidden="true"><i class:low={clockLow} style={`width:${Math.round(clockShare * 100)}%`}></i></span>
+      </div>
     {/if}
   </header>
 
@@ -434,7 +447,8 @@
       <button type="button" class="btn-play btn-play-ink mock-cta" onclick={start} disabled={starting}>{m.mock_start({ level: level.toUpperCase() }, locale)}</button>
     </div>
   {:else if phase === 'section-intro'}
-    <div class="mock-panel" in:fly={{ y: 16, duration: ms(280) }}>
+    <div class="mock-panel mock-section-card" in:fly={{ y: 16, duration: ms(280) }}>
+      <span class="mock-section-seal" aria-hidden="true"><b>{num(sectionIndex + 1)}</b><small>/{num(sections.length)}</small></span>
       <p class="mock-section">{sectionName(sections[sectionIndex] ?? 'reading')} · {m.mock_section_intro({}, locale)}</p>
       <h1 class="mock-section-title">{sectionName(sections[sectionIndex] ?? 'reading')}</h1>
       <p class="mock-guide">{settings.interfaceLocale === 'de' ? currentGuide.de : currentGuide.en}</p>
@@ -443,7 +457,11 @@
       <button type="button" class="btn-play btn-play-ink mock-cta" onclick={beginSection}>{m.mock_section_start({}, locale)}</button>
     </div>
   {:else if phase === 'questions' && item && section}
-    <p class="mock-section">{sectionName(section)} · {m.placement_question({ current: num(itemIndex + 1), total: num(questions.length) }, locale)}</p>
+    <div class="mock-hud">
+      <span class="mock-stamp">{level.toUpperCase()}</span>
+      <span class="mock-chip">{sectionName(section)}</span>
+      <span class="mock-chip">{m.placement_question({ current: num(itemIndex + 1), total: num(questions.length) }, locale)}</span>
+    </div>
     {#if section === 'text' && test?.text}
       <!-- The text stays above the questions for the whole part, in its own scroll box. -->
       <article class="mock-text-box" lang={language} dir={scriptDirection(language)} aria-label={test.text.title}>
@@ -454,84 +472,110 @@
       </article>
     {/if}
     {#key item.id}
-      <div class="mock-card" in:fly={{ x: 24, duration: ms(220) }}>
-        <p class="mock-prompt">{prompt}</p>
-        {#if item.kind === 'listening'}
-          <button type="button" class="btn-play btn-play-ink btn-play-round mock-listen" onclick={() => speak(item!.word ?? '')} aria-label={m.dictionary_listen({}, locale)}><IconVolume aria-hidden="true" /></button>
-        {:else if item.kind === 'article'}
-          <p class="mock-sentence" lang={language} dir="ltr"><span class="mock-gap">___</span> {item.word}</p>
-        {:else if item.kind === 'grammar'}
-          <p class="mock-sentence" lang={language} dir="ltr">{item.before}<span class="mock-gap">___</span>{item.after ? ` ${item.after}`.replace(/^ ([.,!?])/u, '$1') : ''}</p>
-        {/if}
-        <div class="mock-help">
-          <button type="button" class="mock-help-btn" onclick={() => (showHint = !showHint)}>{showHint ? m.mock_hint_hide({}, locale) : m.mock_hint({}, locale)}</button>
-          {#if showHint}
-            <div class="mock-help-panel" in:fly={{ y: 8, duration: ms(180) }}>
-              <p>{settings.interfaceLocale === 'de' ? sectionGuide(section).tipDe : sectionGuide(section).tipEn}</p>
-              {#if !eliminated}
-                <button type="button" class="mock-help-action" onclick={() => (eliminated = eliminateWrongOption(item!, Math.random))}>{m.mock_eliminate({}, locale)}</button>
-              {:else}
-                <p class="mock-eliminated">{m.mock_eliminated({}, locale)}</p>
-              {/if}
-            </div>
+      <div class="mock-card mock-sheet" in:fly={{ x: 24, duration: ms(220) }}>
+        <div class="mock-sheet-head" aria-hidden="true">
+          <span class="mock-sheet-number">{num(itemIndex + 1)}</span>
+          <span class="mock-sheet-dots">• • •</span>
+        </div>
+        <div class="mock-sheet-body">
+          <p class="mock-prompt">{prompt}</p>
+          {#if item.kind === 'listening'}
+            <button type="button" class="btn-play btn-play-ink btn-play-round mock-listen" onclick={() => speak(item!.word ?? '')} aria-label={m.dictionary_listen({}, locale)}><IconVolume aria-hidden="true" /></button>
+          {:else if item.kind === 'article'}
+            <p class="mock-sentence" lang={language} dir="ltr"><span class="mock-gap">___</span> {item.word}</p>
+          {:else if item.kind === 'grammar'}
+            <p class="mock-sentence" lang={language} dir="ltr">{item.before}<span class="mock-gap">___</span>{item.after ? ` ${item.after}`.replace(/^ ([.,!?])/u, '$1') : ''}</p>
           {/if}
+          <div class="mock-help">
+            <button type="button" class="mock-help-btn" onclick={() => (showHint = !showHint)}>{showHint ? m.mock_hint_hide({}, locale) : m.mock_hint({}, locale)}</button>
+            {#if showHint}
+              <div class="mock-help-panel" in:fly={{ y: 8, duration: ms(180) }}>
+                <p>{settings.interfaceLocale === 'de' ? sectionGuide(section).tipDe : sectionGuide(section).tipEn}</p>
+                {#if !eliminated}
+                  <button type="button" class="mock-help-action" onclick={() => (eliminated = eliminateWrongOption(item!, Math.random))}>{m.mock_eliminate({}, locale)}</button>
+                {:else}
+                  <p class="mock-eliminated">{m.mock_eliminated({}, locale)}</p>
+                {/if}
+              </div>
+            {/if}
+          </div>
+          <div class="mock-options" class:long={item.kind === 'meaning' || item.kind === 'listening' || item.kind === 'comprehension'} lang={language} dir={scriptDirection(language)}>
+            {#each item.options as option, optionIndex (option)}
+              <button type="button" class="btn-play btn-play-choice mock-option" class:eliminated={option === eliminated} disabled={option === eliminated} onclick={() => choose(option)}>
+                <span class="mock-option-key" aria-hidden="true">{String.fromCharCode(65 + optionIndex)}</span>
+                <span class="mock-option-text">{option}</span>
+                {#if option === eliminated}<span class="mock-option-mark" aria-hidden="true">✕</span>{/if}
+              </button>
+            {/each}
+          </div>
+          <p class="mock-keys" aria-hidden="true">{m.quiz_keys({ count: item.options.length }, locale)}</p>
+          <button type="button" class="mock-skip" onclick={() => choose(null)}>{m.placement_skip({}, locale)}</button>
         </div>
-        <div class="mock-options" class:long={item.kind === 'meaning' || item.kind === 'listening' || item.kind === 'comprehension'} lang={language} dir={scriptDirection(language)}>
-          {#each item.options as option (option)}
-            <button type="button" class="btn-play btn-play-choice" class:eliminated={option === eliminated} disabled={option === eliminated} onclick={() => choose(option)}>{option}</button>
-          {/each}
-        </div>
-        <p class="mock-keys" aria-hidden="true">{m.quiz_keys({ count: item.options.length }, locale)}</p>
-        <button type="button" class="mock-skip" onclick={() => choose(null)}>{m.placement_skip({}, locale)}</button>
       </div>
     {/key}
   {:else if phase === 'writing' && test}
-    <div class="mock-card" in:fly={{ x: 24, duration: ms(220) }}>
-      <p class="mock-section">{sectionName('writing')}</p>
-      <p class="mock-prompt">{settings.interfaceLocale === 'de' ? test.writing.de : test.writing.en}</p>
-      <div class="mock-help">
-        <button type="button" class="mock-help-btn" onclick={() => (showStarter = !showStarter)}>{showStarter ? m.mock_starter_hide({}, locale) : m.mock_starter({}, locale)}</button>
-        {#if showStarter}
-          <p class="mock-help-panel" in:fly={{ y: 8, duration: ms(180) }}>{writingStarter(level, language)}</p>
-        {/if}
+    <div class="mock-card mock-sheet" in:fly={{ x: 24, duration: ms(220) }}>
+      <div class="mock-sheet-head" aria-hidden="true">
+        <span class="mock-sheet-number">{num(sections.indexOf('writing') + 1)}</span>
+        <span class="mock-section">{sectionName('writing')}</span>
       </div>
-      <textarea class="mock-text" bind:value={text} rows={10} lang={language} dir={scriptDirection(language)} placeholder={m.full_text_placeholder({}, locale)}></textarea>
-      <p class="mock-words">{m.sentence_words({ count: num(words) }, locale)}</p>
-      <button type="button" class="btn-play btn-play-ink mock-cta" onclick={handIn}>{sections.includes('speaking') ? m.mock_next({}, locale) : m.mock_finish({}, locale)}</button>
+      <div class="mock-sheet-body">
+        <p class="mock-prompt">{settings.interfaceLocale === 'de' ? test.writing.de : test.writing.en}</p>
+        <div class="mock-help">
+          <button type="button" class="mock-help-btn" onclick={() => (showStarter = !showStarter)}>{showStarter ? m.mock_starter_hide({}, locale) : m.mock_starter({}, locale)}</button>
+          {#if showStarter}
+            <p class="mock-help-panel" in:fly={{ y: 8, duration: ms(180) }}>{writingStarter(level, language)}</p>
+          {/if}
+        </div>
+        <textarea class="mock-text" bind:value={text} rows={10} lang={language} dir={scriptDirection(language)} placeholder={m.full_text_placeholder({}, locale)}></textarea>
+        <p class="mock-words">{m.sentence_words({ count: num(words) }, locale)}</p>
+        <button type="button" class="btn-play btn-play-ink mock-cta" onclick={handIn}>{sections.includes('speaking') ? m.mock_next({}, locale) : m.mock_finish({}, locale)}</button>
+      </div>
     </div>
   {:else if phase === 'speaking' && test}
-    <div class="mock-card" in:fly={{ x: 24, duration: ms(220) }}>
-      <p class="mock-section">{sectionName('speaking')}</p>
-      <p class="mock-prompt">{settings.interfaceLocale === 'de' ? test.speaking.de : test.speaking.en}</p>
-      <p class="mock-hint">{m.mock_speaking_hint({}, locale)}</p>
-      <div class="mock-help">
-        <button type="button" class="mock-help-btn" onclick={() => (showStarter = !showStarter)}>{showStarter ? m.mock_starter_hide({}, locale) : m.mock_starter({}, locale)}</button>
-        {#if showStarter}
-          <p class="mock-help-panel" in:fly={{ y: 8, duration: ms(180) }}>{writingStarter(level, language)}</p>
-        {/if}
+    <div class="mock-card mock-sheet" in:fly={{ x: 24, duration: ms(220) }}>
+      <div class="mock-sheet-head" aria-hidden="true">
+        <span class="mock-sheet-number">{num(sections.indexOf('speaking') + 1)}</span>
+        <span class="mock-section">{sectionName('speaking')}</span>
       </div>
-      <button type="button" class="btn-play btn-play-round mock-mic {listening ? 'btn-play-ink listening' : 'btn-play-soft'}" onclick={() => (listening ? stopListening() : startListening())} aria-pressed={listening} aria-label={listening ? m.mock_speaking_stop({}, locale) : m.mock_speaking_start({}, locale)}>
-        {#if listening}<IconStop aria-hidden="true" />{:else}<IconMic aria-hidden="true" />{/if}
-      </button>
-      <p class="mock-transcript" lang={language} dir={scriptDirection(language)} aria-live="polite">{spoken}{#if hearing} <span>{hearing}</span>{/if}{#if !spoken && !hearing}<span>{m.mock_speaking_empty({}, locale)}</span>{/if}</p>
-      <p class="mock-words">{m.sentence_words({ count: num(spokenWords) }, locale)}</p>
-      <button type="button" class="btn-play btn-play-ink mock-cta" onclick={finish} disabled={!spoken && !hearing}>{m.mock_finish({}, locale)}</button>
-      <button type="button" class="mock-skip" onclick={skipSpeaking}>{m.mock_speaking_skip({}, locale)}</button>
+      <div class="mock-sheet-body">
+        <p class="mock-prompt">{settings.interfaceLocale === 'de' ? test.speaking.de : test.speaking.en}</p>
+        <p class="mock-hint">{m.mock_speaking_hint({}, locale)}</p>
+        <div class="mock-help">
+          <button type="button" class="mock-help-btn" onclick={() => (showStarter = !showStarter)}>{showStarter ? m.mock_starter_hide({}, locale) : m.mock_starter({}, locale)}</button>
+          {#if showStarter}
+            <p class="mock-help-panel" in:fly={{ y: 8, duration: ms(180) }}>{writingStarter(level, language)}</p>
+          {/if}
+        </div>
+        <button type="button" class="btn-play btn-play-round mock-mic {listening ? 'btn-play-ink listening' : 'btn-play-soft'}" onclick={() => (listening ? stopListening() : startListening())} aria-pressed={listening} aria-label={listening ? m.mock_speaking_stop({}, locale) : m.mock_speaking_start({}, locale)}>
+          {#if listening}<IconStop aria-hidden="true" />{:else}<IconMic aria-hidden="true" />{/if}
+        </button>
+        <p class="mock-transcript" class:listening lang={language} dir={scriptDirection(language)} aria-live="polite">{spoken}{#if hearing} <span>{hearing}</span>{/if}{#if !spoken && !hearing}<span>{m.mock_speaking_empty({}, locale)}</span>{/if}</p>
+        <p class="mock-words">{m.sentence_words({ count: num(spokenWords) }, locale)}</p>
+        <button type="button" class="btn-play btn-play-ink mock-cta" onclick={finish} disabled={!spoken && !hearing}>{m.mock_finish({}, locale)}</button>
+        <button type="button" class="mock-skip" onclick={skipSpeaking}>{m.mock_speaking_skip({}, locale)}</button>
+      </div>
     </div>
   {:else if phase === 'result' && result}
     {@const band = mockBand(result.total)}
-    <div class="mock-panel" in:scale={{ start: 0.88, duration: ms(380), easing: backOut }}>
+    <div class="mock-panel mock-certificate" in:scale={{ start: 0.88, duration: ms(380), easing: backOut }}>
       <span class="mock-lilith" aria-hidden="true"><StoryCharacter id="lilith" mood={result.passed ? 'happy' : 'curious'} /></span>
       <ConfettiBurst active={result.passed} />
-      <p class="mock-badge" class:passed={result.passed}>{percent(result.total)}</p>
+      <span class="mock-verdict" class:passed={result.passed} aria-hidden="true">{result.passed ? '✓' : '✗'}</span>
+      <span class="mock-seal" class:passed={result.passed} aria-hidden="true"><b>{level.toUpperCase()}</b></span>
       <h1>{result.passed ? m.mock_passed({ level: level.toUpperCase() }, locale) : m.mock_not_passed({ level: level.toUpperCase() }, locale)}</h1>
       <p class="mock-band {band}">{band === 'ready' ? m.mock_band_ready({}, locale) : band === 'close' ? m.mock_band_close({}, locale) : m.mock_band_practice({}, locale)}</p>
-      <ol class="mock-scores">
-        {#each sections as key (key)}
-          {@const value = result.sections[key] ?? 0}
-          <li class:low={value < MOCK_SECTION_MIN}><span>{sectionName(key)}</span><span class="mock-score-bar"><i style={`width:${value * 100}%`}></i></span><b>{percent(value)}</b>{#if usedSeconds[key] !== undefined}<small class="mock-score-time">{formatClock(usedSeconds[key]!)}</small>{/if}</li>
-        {/each}
-      </ol>
+      <div class="mock-summary">
+        <span class="mock-ring" style={`--value:${Math.max(0, result.total)}`} role="img" aria-label={percent(result.total)}>
+          <b aria-hidden="true">{percent(result.total)}</b>
+        </span>
+        <ol class="mock-scores">
+          {#each sections as key (key)}
+            {@const value = result.sections[key] ?? 0}
+            <li class:low={value < MOCK_SECTION_MIN}><span>{sectionName(key)}</span><span class="mock-score-bar"><i style={`width:${value * 100}%`}></i></span><b>{percent(value)}</b>{#if usedSeconds[key] !== undefined}<small class="mock-score-time">{formatClock(usedSeconds[key]!)}</small>{/if}</li>
+          {/each}
+        </ol>
+      </div>
       <p class="mock-kind-note">{m.mock_kind_note({}, locale)}</p>
       {#if weakSections.length}
         <div class="mock-practice">
@@ -569,16 +613,28 @@
   {:else}
     <div class="mock-panel"><p>{m.mock_unavailable({}, locale)}</p></div>
   {/if}
+  </div>
 </section>
 
 <style>
-  .mock { flex:1;min-height:0;overflow-y:auto;display:grid;align-content:start;justify-items:center;gap:.9rem;width:min(100%,30rem);margin-inline:auto;padding:clamp(2.9rem,10vw,3.6rem) clamp(1rem,5vw,2rem) 1.5rem;text-align:center; }
-  header { display:grid;gap:.45rem;width:100%; }
+  .mock { position:relative;flex:1;min-height:0;overflow-y:auto; }
+  .mock-scene { position:absolute;inset:0;pointer-events:none; }
+  .mock-inner { position:relative;z-index:1;display:grid;align-content:start;justify-items:center;gap:.9rem;width:min(100%,30rem);margin-inline:auto;padding:clamp(2.9rem,10vw,3.6rem) clamp(1rem,5vw,2rem) 1.5rem;text-align:center; }
+  .mock-head { display:grid;gap:.45rem;width:100%; }
   .mock-kicker { margin:0;color:#a45e38;font-size:.84rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase; }
+  /* Section strip: the parts of the sitting, with the finished ones ticked off. */
+  .mock-track { display:flex;flex-wrap:wrap;justify-content:center;gap:.3rem;width:100%; }
+  .mock-track-step { display:inline-flex;align-items:center;gap:.3rem;padding:.12rem .45rem;border:1.5px dashed rgba(23,42,69,.25);border-radius:999px;color:rgba(23,42,69,.45);font-size:.66rem;font-weight:900;letter-spacing:.04em;transition:color .25s ease,border-color .25s ease,background .25s ease; }
+  .mock-track-step::before { content:'';width:.4rem;height:.4rem;border-radius:50%;background:currentColor;opacity:.5; }
+  .mock-track-step.done { color:#34824d;border-color:rgba(52,130,77,.4);background:rgba(52,130,77,.08); }
+  .mock-track-step.current { color:#a45e38;border-color:rgba(164,94,56,.5);background:rgba(230,165,39,.14);animation:mock-track-pulse 2.2s ease-in-out infinite; }
+  .mock-track-step.current::before { opacity:1; }
+  @keyframes mock-track-pulse { 50% { box-shadow:0 0 0 3px rgba(230,165,39,.16); } }
   .mock-bar { height:.4rem;border-radius:999px;background:rgba(23,42,69,.12);overflow:hidden; }
   .mock-bar.hidden { visibility:hidden; }
   .mock-bar i { display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#e6a527,#34824d);transition:width .35s cubic-bezier(.23,1,.32,1); }
   .mock-loading { margin-top:4rem; }
+  .mock-clock-row { display:grid;gap:.3rem;justify-items:center; }
   .mock-clock { justify-self:center; display:inline-flex; align-items:center; gap:.25rem; padding:.12rem .55rem; border-radius:999px; background:rgba(23,42,69,.08); color:#243449; font-size:.875rem; font-weight:900; font-variant-numeric:tabular-nums; }
   .mock-clock :global(svg) { width:1rem;height:1rem; }
   .mock-clock.low { background:rgba(192,57,43,.12); color:#b24a3b; animation:mock-clock-pulse 1.4s ease-in-out infinite; }
@@ -622,6 +678,18 @@
   .mock-cta { width:100%;min-height:2.8rem;justify-content:center; }
   .mock-section { margin:0;justify-self:center;padding:.15rem .6rem;border-radius:999px;background:rgba(230,165,39,.18);color:#a45e38;font-size:.875rem;font-weight:900;letter-spacing:.08em; }
   .mock-card { display:grid;gap:.7rem;width:100%; }
+
+  /* HUD: a stamped level tag and paper chips for the part and the question count. */
+  .mock-hud { display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.45rem; }
+  .mock-stamp { display:inline-grid;place-items:center;min-width:2.5rem;padding:.16rem .55rem;border:2px dashed rgba(23,42,69,.45);border-radius:.4rem;background:rgba(23,42,69,.06);color:#243449;font-size:.8rem;font-weight:900;letter-spacing:.14em;rotate:-3deg; }
+  .mock-chip { padding:.18rem .6rem;border-radius:999px;background:rgba(230,165,39,.18);color:#a45e38;font-size:.8rem;font-weight:900;letter-spacing:.04em; }
+
+  /* Each question is a sheet from the exam booklet. */
+  .mock-sheet { position:relative;gap:.25rem;padding:.75rem .85rem .85rem;border:2px solid rgba(23,42,69,.32);border-radius:15px 10px 14px 11px/11px 14px 10px 15px;background:repeating-linear-gradient(0deg,transparent 0 2.1rem,rgba(23,42,69,.045) 2.1rem calc(2.1rem + 1px)),linear-gradient(180deg,#fffdf7,rgba(255,250,238,.96));box-shadow:3px 3px 0 rgba(23,42,69,.14);text-align:start; }
+  .mock-sheet-head { display:flex;align-items:center;justify-content:space-between;gap:.5rem;min-height:1.7rem; }
+  .mock-sheet-number { display:grid;place-items:center;width:1.5rem;height:1.5rem;border:1.5px solid rgba(23,42,69,.35);border-radius:50%;color:#596477;font-size:.72rem;font-weight:900; }
+  .mock-sheet-dots { margin-inline-start:auto;color:rgba(23,42,69,.25);font-size:.8rem;letter-spacing:.2em; }
+  .mock-sheet-body { display:grid;gap:.7rem; }
   .mock-prompt { margin:0;color:#172a45;font-family:'DM Serif Display',serif;font-size:clamp(1.2rem,5.6vw,1.5rem);line-height:1.2; }
   .mock-sentence { margin:0;padding:.7rem .8rem;border-radius:.8rem;background:rgba(230,165,39,.1);color:#172a45;font-size:1rem;font-weight:800;line-height:1.5; }
   .mock-gap { display:inline-block;min-width:2.6rem;padding:0 .3rem;border-bottom:2px solid #a45e38;color:#a45e38; }
@@ -631,6 +699,10 @@
   .mock-options.long { grid-template-columns:1fr; }
   .mock-options button { min-height:2.9rem;justify-content:center;text-align:center;text-transform:none;font-size:.95rem;line-height:1.35;white-space:normal; }
   .mock-options.long button { justify-content:flex-start;text-align:start;padding-block:.55rem; }
+  .mock-option { display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.5rem;justify-content:flex-start;text-align:start; }
+  .mock-option-key { display:grid;place-items:center;width:1.35rem;height:1.35rem;border:1.5px solid currentColor;border-radius:.35rem;font-size:.68rem;font-weight:900;opacity:.55; }
+  .mock-option-text { min-width:0; }
+  .mock-option-mark { color:#b24a3b;font-weight:900; }
   .mock-skip { justify-self:center;padding:.3rem .5rem;border:0;background:none;color:#596477;font:inherit;font-size:.9rem;font-weight:800;text-decoration:underline;text-underline-offset:2px;cursor:pointer; }
   .mock-keys { margin:0;text-align:center;color:#5d6878;font-size:.75rem;font-weight:800;letter-spacing:.04em; }
   @media (pointer: coarse) { .mock-keys { display:none; } }
@@ -672,8 +744,26 @@
   .mock-transcript { margin:0;min-height:7rem;padding:.7rem .8rem;border-radius:.8rem;background:rgba(230,165,39,.1);color:#172a45;font-size:1rem;font-weight:700;line-height:1.55;text-align:start; }
   .mock-transcript span { color:#5d6878; }
   .mock-words { margin:0;justify-self:end;color:#5d6878;font-size:.875rem;font-weight:800; }
-  .mock-badge { justify-self:center;margin:0;padding:.4rem 1rem;border-radius:1rem;background:#c9604e;color:#fffdf7 !important;font-size:1.5rem !important;font-weight:900 !important; }
-  .mock-badge.passed { background:#34824d; }
+  .mock-certificate { position:relative;gap:.7rem;padding:1.15rem 1rem 1rem;border:2px solid rgba(23,42,69,.32);border-radius:18px 12px 17px 13px/13px 17px 12px 18px;background:linear-gradient(180deg,#fffdf7,rgba(255,247,221,.92));box-shadow:4px 4px 0 rgba(23,42,69,.14); }
+  .mock-certificate::before { content:'';position:absolute;inset:7px;border:1.5px dashed rgba(164,94,56,.3);border-radius:14px 9px 13px 10px;pointer-events:none; }
+  .mock-seal { justify-self:center;display:grid;place-items:center;width:4.1rem;height:4.1rem;border:2px solid color-mix(in oklch,#c9604e 70%,#172a45);border-radius:50%;background:radial-gradient(circle at 35% 30%,#f3c7b8,#d98f6a 60%,#a45e38);color:#4b2e13;box-shadow:0 0 0 4px rgba(164,94,56,.18),inset 0 0 0 3px rgba(255,253,247,.45);rotate:-7deg;animation:mock-seal-in .55s cubic-bezier(.34,1.56,.64,1) both; }
+  .mock-seal.passed { border-color:color-mix(in oklch,#34824d 70%,#172a45);background:radial-gradient(circle at 35% 30%,#cfe9d4,#7fc08f 60%,#34824d);color:#173a24; }
+  .mock-seal b { font-family:'DM Serif Display',serif;font-size:1.15rem;font-weight:400;letter-spacing:.02em; }
+  @keyframes mock-seal-in { from { scale:.3;opacity:0;rotate:-30deg; } }
+  .mock-verdict { position:absolute;top:.6rem;inset-inline-end:.8rem;display:grid;place-items:center;width:2.2rem;height:2.2rem;border:3px solid #c0392b;border-radius:50%;color:#c0392b;font-size:1.2rem;font-weight:900;rotate:12deg;animation:mock-stamp-in .45s cubic-bezier(.34,1.56,.64,1) both .25s; }
+  .mock-verdict.passed { border-color:#34824d;color:#34824d; }
+  @keyframes mock-stamp-in { from { scale:1.8;opacity:0;rotate:-8deg; } }
+  .mock-summary { display:grid;justify-items:center;gap:.6rem;text-align:start; }
+  @media (min-width:420px) { .mock-summary { grid-template-columns:auto minmax(0,1fr);align-items:center;gap:.8rem; } }
+  .mock-ring { --value:0; position:relative;display:grid;place-items:center;width:4.6rem;aspect-ratio:1;border-radius:50%;background:conic-gradient(#34824d calc(var(--value) * 360deg),rgba(23,42,69,.12) 0);animation:mock-ring-in .7s cubic-bezier(.34,1.4,.64,1) both .15s; }
+  .mock-ring::before { content:'';position:absolute;inset:6px;border-radius:50%;background:#fffdf7;box-shadow:inset 0 0 0 1px rgba(23,42,69,.08); }
+  .mock-ring b { position:relative;font-size:.82rem;font-weight:900;font-variant-numeric:tabular-nums; }
+  @keyframes mock-ring-in { from { scale:.7;opacity:0; } }
+  .mock-section-card { position:relative;padding:1.1rem 1rem 1rem;border:2px solid rgba(23,42,69,.28);border-radius:16px 11px 15px 12px/12px 15px 11px 16px;background:linear-gradient(180deg,rgba(255,253,247,.94),rgba(255,247,221,.92));box-shadow:3px 3px 0 rgba(23,42,69,.14); }
+  .mock-section-card::before { content:'';position:absolute;inset:6px;border:1px dashed rgba(23,42,69,.16);border-radius:12px 8px 11px 9px;pointer-events:none; }
+  .mock-section-seal { justify-self:center;display:grid;grid-template-columns:auto auto;align-items:baseline;place-items:center;gap:.05rem;width:3.2rem;height:3.2rem;border:2px solid color-mix(in oklch,var(--skill-grammar,#34824d) 65%,#172a45);border-radius:50%;background:color-mix(in oklch,var(--skill-grammar,#34824d) 14%,#fffdf7);color:color-mix(in oklch,var(--skill-grammar,#34824d) 70%,#172a45);rotate:-6deg;animation:mock-seal-in .5s cubic-bezier(.34,1.56,.64,1) both; }
+  .mock-section-seal b { font-family:'DM Serif Display',serif;font-size:1.05rem;font-weight:400;line-height:1; }
+  .mock-section-seal small { font-size:.62rem;font-weight:900;opacity:.7; }
   .mock-band { margin:0;padding:.2rem .65rem;border-radius:999px;font-size:.84rem;font-weight:900; }
   .mock-band.ready { background:rgba(52,130,77,.16);color:#2f7a4b; }
   .mock-band.close { background:rgba(230,165,39,.2);color:#8a5a00; }
@@ -693,9 +783,12 @@
   .mock-scores li:nth-child(4) .mock-score-bar i { animation-delay: .24s; }
   .mock-scores li:nth-child(5) .mock-score-bar i { animation-delay: .32s; }
   .mock-scores li:nth-child(6) .mock-score-bar i { animation-delay: .4s; }
-  .mock-badge { animation: mock-badge-in .5s cubic-bezier(.34,1.56,.64,1) both; }
-  @keyframes mock-badge-in { from { opacity:0; scale:.6; } }
-  @media (prefers-reduced-motion: reduce) { .mock-score-bar i, .mock-badge { animation:none; } }
+  /* Inside the certificate the section names are shorter, so the bars keep their room. */
+  .mock-scores li { grid-template-columns:minmax(0,5.4rem) minmax(0,1fr) 3rem; font-size:.82rem; }
+  .mock-transcript.listening::after { content:'▌'; margin-inline-start:.15rem; color:#a45e38; animation:mock-caret 1s steps(1) infinite; }
+  @keyframes mock-caret { 50% { opacity:0; } }
+  .mock-help-btn:focus-visible,.mock-skip:focus-visible,.mock-help-action:focus-visible,.mock-levels button:focus-visible,.mock-practice-link:focus-visible { outline:3px dashed #e6a527;outline-offset:3px;border-radius:.4rem; }
+  @media (prefers-reduced-motion: reduce) { .mock-score-bar i,.mock-seal,.mock-verdict,.mock-ring,.mock-section-seal,.mock-track-step.current,.mock-transcript.listening::after { animation:none; } }
   .mock-scores li.low .mock-score-bar i { background:#c0392b; }
   :global(html.dark) .mock h1,:global(html.dark) .mock-prompt,:global(html.dark) .mock-sentence,:global(html.dark) .mock-scores li { color:#fffdf7; }
   :global(html.dark) .mock-panel > p { color:rgba(255,253,247,.72); }
@@ -720,4 +813,20 @@
   :global(html.dark) .mock-trend { color:#86efac; }
   :global(html.dark) .mock-trend.down { color:#ffc2b8; }
   :global(html.dark) .mock-timed-note,:global(html.dark) .mock-score-time { color:rgba(255,253,247,.72); }
+  :global(html.dark) .mock-track-step { color:rgba(255,253,247,.5);border-color:rgba(255,253,247,.22); }
+  :global(html.dark) .mock-track-step.done { color:#9edbb6;border-color:rgba(126,217,163,.35);background:rgba(126,217,163,.1); }
+  :global(html.dark) .mock-track-step.current { color:#f0c06a;border-color:rgba(240,192,106,.45);background:rgba(230,165,39,.14); }
+  :global(html.dark) .mock-stamp { color:#fffdf7;border-color:rgba(255,253,247,.4);background:rgba(255,253,247,.08); }
+  :global(html.dark) .mock-chip { background:rgba(230,165,39,.2);color:#f0c06a; }
+  :global(html.dark) .mock-sheet { border-color:rgba(255,253,247,.35);background:repeating-linear-gradient(0deg,transparent 0 2.1rem,rgba(255,253,247,.035) 2.1rem calc(2.1rem + 1px)),linear-gradient(180deg,#213a5d,#172a45);box-shadow:3px 3px 0 rgba(0,0,0,.3); }
+  :global(html.dark) .mock-sheet-number { border-color:rgba(255,253,247,.35);color:rgba(255,253,247,.6); }
+  :global(html.dark) .mock-sheet-dots { color:rgba(255,253,247,.25); }
+  :global(html.dark) .mock-section-card { border-color:rgba(255,253,247,.32);background:linear-gradient(180deg,rgba(33,58,93,.96),rgba(23,42,69,.94));box-shadow:3px 3px 0 rgba(0,0,0,.3); }
+  :global(html.dark) .mock-section-card::before { border-color:rgba(255,253,247,.16); }
+  :global(html.dark) .mock-section-seal { background:color-mix(in oklch,var(--skill-grammar,#7ed9a3) 16%,#172a45);color:var(--skill-grammar,#7ed9a3);border-color:var(--skill-grammar,#7ed9a3); }
+  :global(html.dark) .mock-certificate { border-color:rgba(255,253,247,.32);background:linear-gradient(180deg,#213a5d,#172a45);box-shadow:4px 4px 0 rgba(0,0,0,.3); }
+  :global(html.dark) .mock-certificate::before { border-color:rgba(240,184,119,.25); }
+  :global(html.dark) .mock-ring::before { background:#213a5d; }
+  :global(html.dark) .mock-verdict { color:#f2a09a;border-color:#f2a09a; }
+  :global(html.dark) .mock-verdict.passed { color:#9edbb6;border-color:#9edbb6; }
 </style>

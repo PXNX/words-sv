@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { num } from '#lib/format/num.svelte.js';
   import { recordAnswer } from '#lib/profile/cosmetics.svelte.js';
   import { untrack } from 'svelte';
   import { page } from '$app/state';
@@ -18,6 +17,12 @@
   import { adjectiveStem, buildAdjectivePrompt, isEligibleAdjective } from '#lib/grammar/adjectives.js';
   import { fittingNouns } from '#lib/grammar/nounClasses.js';
   import RuleChain from '#lib/grammar/RuleChain.svelte';
+  import GrammarScenery from '#lib/grammar/GrammarScenery.svelte';
+  import GrammarHud from '#lib/grammar/GrammarHud.svelte';
+  import GrammarWorksheet from '#lib/grammar/GrammarWorksheet.svelte';
+  import GrammarSlip from '#lib/grammar/GrammarSlip.svelte';
+  import GrammarFeedback from '#lib/grammar/GrammarFeedback.svelte';
+  import GrammarNotice from '#lib/grammar/GrammarNotice.svelte';
   import { variant } from '#lib/experiments/experiments.svelte.js';
   // Half of the devices see the rule chain build itself, the other half see it standing still.
   const animateRules = typeof window !== 'undefined' && variant('teaching-animations') === 'on';
@@ -146,6 +151,9 @@
 
   const currentKey = $derived(queue[position] ?? '');
   const currentOrderExercise = $derived(currentKey.startsWith('order:') ? orderPool.find((exercise) => exercise.id === currentKey.slice('order:'.length)) ?? null : null);
+  // The task stamped on the exercise page: the generator's own task line when it has one,
+  // otherwise the name of the mode (some generators, like the adjective drill, have no line).
+  const worksheetTag = $derived(prompt?.question ? questionText(prompt.question) : modeTitle);
 
   function random() { return Math.random(); }
   function persistProgress() {
@@ -286,9 +294,8 @@
     const mark = selectedOrder.length === orderWords.length ? (currentOrderExercise?.answers[0]?.slice(-1) ?? '') : ' …';
     return `${text.charAt(0).toLocaleUpperCase()}${text.slice(1)}${mark}`;
   }
-  function chooseAnswer(event: MouseEvent) {
+  function chooseAnswer(chosen: string) {
     if (answerStatus || !prompt) return;
-    const chosen = (event.currentTarget as HTMLButtonElement).value;
     if (!chosen) return;
     const correct = chosen === prompt.correct;
     selectedChoice = chosen;
@@ -317,12 +324,18 @@
     if (queue[next] === currentKey && next === position) resetPrompt();
     position = next;
   }
-  function optionStateClasses(choice: string) {
-    if (!prompt) return '';
-    if (answerStatus === 'wrong' && choice === prompt.correct) return 'bg-success text-[#fffdf7] !opacity-100 learn-reveal';
-    if (answerStatus !== null && choice === prompt.correct) return 'bg-success text-[#fffdf7] !opacity-100';
-    if (answerStatus === 'wrong' && choice === selectedChoice) return 'border-[#c0392b] bg-[#fdecea] text-[#b03224] shadow-none !opacity-100 dark:border-[#f08a7e] dark:bg-[#5a2420] dark:text-[#ffc2b8]';
-    return '';
+  // The slips' ink and flag, read from the same answer state the old button classes used.
+  function slipState(choice: string): 'correct' | 'wrong' | 'muted' | 'idle' {
+    if (!prompt || answerStatus === null) return 'idle';
+    if (choice === prompt.correct) return 'correct';
+    if (answerStatus === 'wrong' && choice === selectedChoice) return 'wrong';
+    return 'muted';
+  }
+  function slipFlag(choice: string): 'check' | 'cross' | null {
+    if (!prompt || answerStatus === null) return null;
+    if (choice === prompt.correct) return 'check';
+    if (answerStatus === 'wrong' && choice === selectedChoice) return 'cross';
+    return null;
   }
 
   $effect(() => {
@@ -344,95 +357,404 @@
 
 <svelte:window onkeydown={handleOrderKeydown} />
 
-<section
-  class="quiz-stage flex-1 min-h-0 grid justify-items-center gap-4 p-[clamp(1rem,4vw,2rem)] overflow-x-hidden overflow-y-auto bg-[color:#ede4d5] dark:bg-[color:#213a5d] bg-[image:radial-gradient(circle_at_50%_15%,rgba(230,165,39,.18),transparent_34%),linear-gradient(rgba(23,42,69,.018)_1px,transparent_1px),linear-gradient(90deg,rgba(23,42,69,.018)_1px,transparent_1px)] bg-[length:auto,24px_24px,24px_24px]"
-  aria-label={labels.title}
->
-  <header class="flex items-end justify-center gap-[.6rem]">
-    <div class="text-center">
-      <span class="text-accent text-[.8125rem] font-extrabold tracking-[.14em] uppercase">{labels.title} · {settings.vocabularyLevel.toUpperCase()}</span>
-      <h1 class="my-[.16rem] text-base-content font-['DM_Serif_Display'] text-[clamp(1.7rem,7vw,2.65rem)] font-normal leading-none">{modeTitle}</h1>
-      <p class="m-0 text-base-content/60 text-[.84rem] font-extrabold">{num(Math.min(position + 1, queue.length))} / {num(queue.length || 6)}</p>
-    </div>
-    <Companion id="tom" mood={answerStatus === 'correct' ? 'happy' : answerStatus === 'wrong' ? 'sad' : 'curious'} size="sm" />
-  </header>
-  {#if !isSupported}
-    <div class="max-w-[24rem] m-0 p-[1.2rem] border border-accent/42 bg-[rgba(255,253,247,.8)] text-accent text-[.9rem] font-bold leading-[1.45] text-center">{grammarMode === 'falsefriends' ? m.grammar_false_friends_unsupported({}, { locale: settings.interfaceLocale }) : grammarMode === 'order' ? labels.orderUnsupported : grammarMode === 'forms' ? labels.formsUnsupported : labels.unsupported}</div>
-  {:else if !prompt}
-    <div class="max-w-[24rem] m-0 p-[1.2rem] border border-accent/42 bg-[rgba(255,253,247,.8)] text-accent text-[.9rem] font-bold leading-[1.45] text-center">{labels.unavailable}</div>
-  {:else}
-    {#if grammarMode === 'order'}
-      {#key position}<article class="learn-card-in w-[min(100%,28rem)] min-h-[11.5rem] grid content-center justify-items-center gap-4 p-[clamp(1.2rem,6vw,2rem)] panel-play text-center" class:learn-correct={answerStatus === 'correct'} class:learn-wrong={answerStatus === 'wrong'}>
-        <p class="m-0 text-accent text-[.84rem] font-black tracking-[.08em] uppercase">{labels.orderPrompt}</p>
-        <p class="m-0 min-h-[2.6em] text-base-content font-['DM_Serif_Display'] text-[clamp(1.35rem,6vw,2.1rem)] leading-[1.3]" lang={settings.lang} dir={scriptDirection(settings.lang)}>{orderPreview()}</p>
-      </article>{/key}
-      <div class="w-[min(100%,28rem)] flex flex-wrap justify-center gap-[.45rem]" lang={settings.lang} dir={scriptDirection(settings.lang)}>{#each orderWords as word, index}<button type="button" class="btn-play btn-play-choice min-h-[2.55rem] px-[.75rem] text-[.9rem] {selectedOrder.includes(index) ? 'border-neutral/30 bg-neutral/20 text-base-content/35 shadow-none' : ''}" onclick={() => chooseOrderWord(index)} disabled={selectedOrder.includes(index) || answerStatus !== null}>{word}</button>{/each}</div>
-      <p class="mt-[.35rem] mb-0 text-center text-base-content/60 text-[.75rem] font-extrabold tracking-[.04em] pointer-coarse:hidden" aria-hidden="true">{m.order_keys({ count: orderWords.length }, { locale: settings.interfaceLocale })}</p>
-      <!-- The feedback has its own slot, so the word tiles above stay where they are. -->
-      <div class="grid justify-items-center content-start gap-[.5rem] min-h-[6.4rem]">
-      {#if answerStatus === 'wrong'}
-        <span class="answer-mark answer-mark-wrong" role="img" aria-label={labels.tryAgain}><IconClose aria-hidden="true" /></span>
-        <!-- A rejected order shows a correct one and still lets the learner move on. -->
-        {#if currentOrderExercise}<p class="learn-reveal m-0 max-w-[28rem] text-center text-success font-bold leading-[1.4]" lang={settings.lang} dir={scriptDirection(settings.lang)}>{currentOrderExercise.answers[0]}</p>{/if}
-        <div class="flex flex-wrap justify-center gap-[.5rem]">
-          <button class="btn-play btn-play-soft" onclick={resetOrder}>{labels.orderReset}</button>
-          <button class="btn-play btn-play-ink" onclick={continueLearning}>{labels.continue}</button>
-        </div>
-      {:else if answerStatus === 'correct'}
-        <span class="answer-mark answer-mark-right" role="img" aria-label={labels.correct}><IconCheck aria-hidden="true" /></span>
-        <button class="btn-play btn-play-ink" onclick={continueLearning}>{labels.continue}</button>
-      {/if}
+<section class="grammar-stage quiz-stage flex-1 min-h-0 grid justify-items-center overflow-x-hidden overflow-y-auto p-[clamp(1rem,4vw,2rem)]" data-mode={grammarMode} aria-label={labels.title}>
+  <GrammarScenery />
+
+  <div class="grammar-play">
+    <header class="grammar-head">
+      <div class="grammar-head-text">
+        <span class="grammar-kicker">{labels.title} · {settings.vocabularyLevel.toLocaleUpperCase()}</span>
+        <h1 class="grammar-title">{modeTitle}</h1>
       </div>
+      <Companion id="tom" mood={answerStatus === 'correct' ? 'happy' : answerStatus === 'wrong' ? 'sad' : 'curious'} size="sm" />
+    </header>
+
+    <GrammarHud mode={modeTitle} level={settings.vocabularyLevel} done={Math.min(position + 1, queue.length)} total={queue.length || 6} />
+
+    {#if !isSupported}
+      <GrammarNotice text={grammarMode === 'falsefriends' ? m.grammar_false_friends_unsupported({}, { locale: settings.interfaceLocale }) : grammarMode === 'order' ? labels.orderUnsupported : grammarMode === 'forms' ? labels.formsUnsupported : labels.unsupported} tone="unsupported" />
+    {:else if !prompt}
+      <GrammarNotice text={labels.unavailable} tone="waiting" />
     {:else}
-    {#key position}<article class="learn-card-in w-[min(100%,28rem)] min-h-[11.5rem] grid content-center justify-items-center gap-4 p-[clamp(1.2rem,6vw,2rem)] panel-play text-center" class:learn-correct={answerStatus === 'correct'} class:learn-wrong={answerStatus === 'wrong'}>
-            {#if prompt.question}<p class="m-0 text-accent text-[.84rem] font-black tracking-[.08em] uppercase">{questionText(prompt.question)}</p>{/if}
-            <p class="m-0 text-base-content font-['DM_Serif_Display'] text-[clamp(1.55rem,7vw,2.6rem)] font-normal tracking-[.04em] leading-[1.3]" lang={settings.lang} dir={scriptDirection(settings.lang)}>{#if prompt.before}{prompt.before}{/if}{#if prompt.question}{#if prompt.highlight && prompt.after.includes(prompt.highlight)}{@const highlightIndex = prompt.after.indexOf(prompt.highlight)}{prompt.after.slice(0, highlightIndex)}<mark class="bg-primary/25 text-accent px-[.15rem]">{prompt.highlight}</mark>{prompt.after.slice(highlightIndex + prompt.highlight.length)}{:else}{prompt.after}{/if}{:else}<span class="inline-block border-b-4 border-dotted border-accent text-accent px-[.3rem]">___</span>{(/^[.,!?]/u).test(prompt.after) ? '' : ' '}{prompt.after}{/if}</p>
-    </article>{/key}
-    {#if grammarMode === 'forms'}
-      <form class="w-[min(100%,28rem)] grid gap-[.55rem]" onsubmit={checkForm} aria-label={labels.formsPrompt}>
-        <p class="m-0 text-accent text-[.8125rem] font-black tracking-[.1em] text-center uppercase">{labels.formsPrompt} · <span class="normal-case tracking-normal" lang={settings.lang} dir={scriptDirection(settings.lang)}>{formLemma(currentKey)}</span></p>
-        <div class="flex gap-[.45rem]">
-          <!-- svelte-ignore a11y_autofocus -->
-          <input class="input input-bordered flex-1 min-w-0 text-[1rem] font-bold" bind:value={typedForm} lang={settings.lang} dir={scriptDirection(settings.lang)} autocomplete="off" autocapitalize="off" spellcheck="false" readonly={answerStatus !== null} aria-label={labels.formsPrompt} autofocus />
-          <span class="grid justify-items-end min-w-[5.6rem]">
-            {#if answerStatus === null || !formScore}<button type="submit" class="btn-play btn-play-ink" disabled={answerStatus !== null || !typedForm.trim()}>{labels.formsCheck}</button>
-            {:else if formScore.credit >= 0.75}<span class="answer-mark answer-mark-right" role="img" aria-label={labels.correct}><IconCheck aria-hidden="true" /></span>
-            {:else}<span class="answer-mark answer-mark-wrong" role="img" aria-label={labels.tryAgain}><IconClose aria-hidden="true" /></span>{/if}
-          </span>
+      {#if grammarMode === 'order'}
+        <div class="grammar-card-wrap">
+          {#key position}<GrammarWorksheet
+            class="learn-card-in"
+            mode="order"
+            tag={worksheetTag}
+            after={orderPreview()}
+            question
+            lang={settings.lang}
+            direction={scriptDirection(settings.lang)}
+            status={answerStatus}
+          />{/key}
         </div>
-        <!-- A fixed slot for the verdict and Continue, so nothing above moves when they appear. -->
-        <div class="grid justify-items-center content-start gap-[.45rem] min-h-[6.6rem] {answerStatus ? '' : 'invisible'}" aria-live="polite">
-          {#if formScore && prompt}
-            <p class="m-0 min-h-[2.6em] flex items-center gap-[.35rem] text-center text-[.9rem] font-extrabold leading-[1.3] {formScore.verdict === 'exact' ? 'text-success' : formScore.credit >= 0.75 ? 'text-accent' : 'text-error'}">
-              {#if formScore.verdict === 'exact'}<IconCheck class="w-[1rem] h-[1rem]" aria-hidden="true" />{labels.correct}{:else}{#if formScore.credit < 0.75}<IconClose class="w-[1rem] h-[1rem]" aria-hidden="true" />{/if}<span lang={settings.lang} dir={scriptDirection(settings.lang)}>{labels.formsVerdict(formScore.verdict, prompt.correct)}</span>{/if}
-            </p>
-          {/if}
-          <button type="button" class="btn-play btn-play-ink" onclick={continueLearning} tabindex={answerStatus ? 0 : -1}>{labels.continue}</button>
-        </div>
-      </form>
-    {:else if prompt.choices.length >= 2}
-      <section class="w-[min(100%,28rem)] grid gap-[.55rem]" aria-label={labels.chooseArticle}>
-        <p class="m-0 text-accent text-[.8125rem] font-black tracking-[.1em] text-center uppercase">{labels.chooseArticle}</p>
-        <!-- Room for two rows of answers on every card, so the button below keeps its place. -->
-        <div class="grid content-start gap-[.45rem] min-h-[6.7rem]" style={`grid-template-columns:repeat(${grammarMode === 'determine' ? 2 : Math.min(prompt.choices.length, 3)},minmax(0,1fr));`}>
-          {#each prompt.choices as choice}
-            <button
-              type="button"
-              value={choice}
-              lang={grammarMode === 'falsefriends' ? falseFriends?.source : undefined}
-              onclick={chooseAnswer}
-              disabled={answerStatus !== null}
-              class="btn-play btn-play-choice has-flag text-[.95rem] touch-manipulation disabled:opacity-100 {optionStateClasses(choice)}"
-            >{choice}<span class="choice-flag">{#if answerStatus !== null && choice === prompt.correct}<IconCheck class="text-[#fffdf7]" aria-label={labels.correct} />{:else if answerStatus === 'wrong' && choice === selectedChoice}<IconClose class="text-[#c0392b] dark:text-[#ffc2b8]" aria-label={labels.tryAgain} />{/if}</span></button>
+
+        <div class="order-tiles" class:is-correct={answerStatus === 'correct'} class:is-wrong={answerStatus === 'wrong'} lang={settings.lang} dir={scriptDirection(settings.lang)} role="group" aria-label={labels.orderPrompt}>
+          {#each orderWords as word, index}
+            <button type="button" class="order-tile" class:picked={selectedOrder.includes(index)} onclick={() => chooseOrderWord(index)} disabled={selectedOrder.includes(index) || answerStatus !== null} aria-pressed={selectedOrder.includes(index)}>
+              <span class="order-tile-num" aria-hidden="true">{index + 1}</span>
+              {word}
+            </button>
           {/each}
         </div>
-        <!-- Kept in place (invisible until answered), so the choices above never move. -->
-        <div class="grid justify-items-center gap-[.6rem] {answerStatus ? '' : 'invisible'}" aria-hidden={!answerStatus}>
-          {#if grammarMode === 'fill' && isGerman}<div class="min-h-[3.3rem] grid content-center">{#if answerStatus && prompt.why}<RuleChain why={prompt.why} form={prompt.correct} animate={animateRules} />{/if}</div>{/if}
-          <button class="btn-play btn-play-ink" onclick={continueLearning} tabindex={answerStatus ? 0 : -1}>{labels.continue}</button>
+
+        <p class="grammar-keys" aria-hidden="true">{m.order_keys({ count: orderWords.length }, { locale: settings.interfaceLocale })}</p>
+
+        <!-- The feedback has its own slot, so the word tiles above stay where they are. -->
+        <div class="grammar-feedback grammar-feedback-order">
+          {#if answerStatus}
+            <GrammarFeedback
+              status={answerStatus === 'correct' ? 'correct' : 'wrong'}
+              title={answerStatus === 'correct' ? labels.correct : labels.tryAgain}
+              answer={answerStatus === 'wrong' ? currentOrderExercise?.answers[0] ?? null : null}
+              answerLang={settings.lang}
+              answerDir={scriptDirection(settings.lang)}
+            >
+              {#if answerStatus === 'wrong'}
+                <button class="btn-play btn-play-soft" onclick={resetOrder}>{labels.orderReset}</button>
+              {/if}
+              <button class="btn-play btn-play-ink" onclick={continueLearning}>{labels.continue}</button>
+            </GrammarFeedback>
+          {/if}
         </div>
-      </section>
+      {:else}
+        <div class="grammar-card-wrap">
+          {#key position}<GrammarWorksheet
+            class="learn-card-in"
+            mode={grammarMode}
+            tag={worksheetTag}
+            before={prompt.before}
+            after={prompt.after}
+            highlight={prompt.highlight ?? null}
+            question={Boolean(prompt.question)}
+            lang={settings.lang}
+            direction={scriptDirection(settings.lang)}
+            status={answerStatus}
+          />{/key}
+        </div>
+
+        {#if grammarMode === 'forms'}
+          <form class="forms-card" onsubmit={checkForm} aria-label={labels.formsPrompt}>
+            <p class="forms-prompt">{labels.formsPrompt} · <span class="forms-lemma" lang={settings.lang} dir={scriptDirection(settings.lang)}>{formLemma(currentKey)}</span></p>
+            <div class="forms-row">
+              <!-- svelte-ignore a11y_autofocus -->
+              <input class="forms-input" bind:value={typedForm} lang={settings.lang} dir={scriptDirection(settings.lang)} autocomplete="off" autocapitalize="off" spellcheck="false" readonly={answerStatus !== null} aria-label={labels.formsPrompt} autofocus />
+              <span class="forms-check">
+                {#if answerStatus === null || !formScore}<button type="submit" class="btn-play btn-play-ink" disabled={answerStatus !== null || !typedForm.trim()}>{labels.formsCheck}</button>
+                {:else if formScore.credit >= 0.75}<span class="answer-mark answer-mark-right" role="img" aria-label={labels.correct}><IconCheck aria-hidden="true" /></span>
+                {:else}<span class="answer-mark answer-mark-wrong" role="img" aria-label={labels.tryAgain}><IconClose aria-hidden="true" /></span>{/if}
+              </span>
+            </div>
+            <!-- A fixed slot for the verdict and Continue, so nothing above moves when they appear. -->
+            <div class="grammar-feedback grammar-feedback-forms">
+              {#if answerStatus && formScore && prompt}
+                <GrammarFeedback status={formScore.verdict === 'exact' ? 'correct' : formScore.credit >= 0.75 ? 'partial' : 'wrong'} title={formScore.verdict === 'exact' ? labels.correct : labels.formsVerdict(formScore.verdict, prompt.correct)}>
+                  <button type="button" class="btn-play btn-play-ink" onclick={continueLearning}>{labels.continue}</button>
+                </GrammarFeedback>
+              {/if}
+            </div>
+          </form>
+        {:else if prompt.choices.length >= 2}
+          <section class="grammar-choices" aria-label={labels.chooseArticle}>
+            <p class="grammar-choices-kicker">{labels.chooseArticle}</p>
+            <!-- Room for two rows of answers on every card, so the button below keeps its place. -->
+            <div class="grammar-choices-grid" style={`grid-template-columns:repeat(${grammarMode === 'determine' ? 2 : Math.min(prompt.choices.length, 3)},minmax(0,1fr));`}>
+              {#each prompt.choices as choice, index}
+                {@const flag = slipFlag(choice)}
+                <GrammarSlip
+                  choice={choice}
+                  state={slipState(choice)}
+                  {flag}
+                  disabled={answerStatus !== null}
+                  lang={grammarMode === 'falsefriends' ? falseFriends?.source : undefined}
+                  index={index}
+                  verdictLabel={flag === 'check' ? labels.correct : labels.tryAgain}
+                  onpick={() => chooseAnswer(choice)}
+                />
+              {/each}
+            </div>
+            <!-- Kept in place (invisible until answered), so the choices above never move. -->
+            <div class="grammar-feedback">
+              {#if answerStatus}
+                <GrammarFeedback
+                  status={answerStatus === 'correct' ? 'correct' : 'wrong'}
+                  title={answerStatus === 'correct' ? labels.correct : labels.tryAgain}
+                  answer={answerStatus === 'wrong' && !prompt.why ? prompt.correct : null}
+                  answerLang={settings.lang}
+                  answerDir={scriptDirection(settings.lang)}
+                >
+                  {#if grammarMode === 'fill' && isGerman && prompt.why}
+                    <div class="grammar-rule"><RuleChain why={prompt.why} form={prompt.correct} animate={animateRules} /></div>
+                  {/if}
+                  <button class="btn-play btn-play-ink" onclick={continueLearning}>{labels.continue}</button>
+                </GrammarFeedback>
+              {/if}
+            </div>
+          </section>
+        {/if}
+      {/if}
     {/if}
-    {/if}
-  {/if}
+  </div>
 </section>
+
+<style>
+  /* The stage: the scenery paints the wall, this keeps the page above it and sets the accent. */
+  .grammar-stage {
+    position: relative;
+    isolation: isolate;
+    /* The scenery paints the wall; this is the same colour underneath, so a page taller than
+       the viewport never shows the body's paper through in dark mode. */
+    background-color: #f1e8d8;
+    --mode-accent: var(--skill-grammar);
+  }
+  :global(html.dark) .grammar-stage { background-color: #172a45; }
+  .grammar-stage[data-mode='determine'] { --mode-accent: var(--skill-read); }
+  .grammar-stage[data-mode='order'] { --mode-accent: var(--skill-hear); }
+  .grammar-stage[data-mode='forms'] { --mode-accent: var(--skill-write); }
+  .grammar-stage[data-mode='falsefriends'] { --mode-accent: var(--skill-speak); }
+
+  .grammar-play {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    gap: clamp(0.7rem, 2.4vw, 1rem);
+    width: 100%;
+    max-width: 64rem;
+    justify-self: center;
+  }
+
+  /* ---- header ------------------------------------------------------------------------- */
+  .grammar-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 0.6rem;
+  }
+  .grammar-head-text {
+    display: grid;
+    justify-items: center;
+    gap: 0.08rem;
+    text-align: center;
+  }
+  .grammar-kicker {
+    color: var(--mode-accent);
+    font-size: 0.8125rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .grammar-title {
+    margin: 0.16rem 0 0.1rem;
+    color: var(--color-base-content);
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.7rem, 7vw, 2.65rem);
+    font-weight: 400;
+    line-height: 1;
+  }
+
+  /* ---- exercise page and answer slips -------------------------------------------------- */
+  .grammar-card-wrap {
+    display: grid;
+    justify-items: center;
+    width: 100%;
+  }
+
+  .order-tiles {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.45rem;
+    width: min(100%, 28rem);
+  }
+  .order-tile {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 2.55rem;
+    padding: 0.4rem 0.8rem;
+    border: 2px solid var(--play-line, #172a45);
+    border-radius: 9px 5px 8px 6px / 6px 8px 5px 9px;
+    background: #fffdf7;
+    color: #172a45;
+    box-shadow: 2px 2px 0 var(--play-line, #172a45);
+    font-size: 0.9rem;
+    font-weight: 800;
+    line-height: 1.2;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition: translate 0.16s var(--ease-spring), box-shadow 0.16s var(--ease-spring), background-color 0.16s ease, border-color 0.16s ease, opacity 0.16s ease;
+  }
+  :global(html.dark) .order-tile {
+    background: #213a5d;
+    color: #fffdf7;
+    border-color: #0b1626;
+    box-shadow: 2px 2px 0 #0b1626;
+  }
+  @media (hover: hover) {
+    .order-tile:not(:disabled):hover {
+      translate: 0 -2px;
+      box-shadow: 3px 4px 0 var(--play-line, #172a45);
+      background-color: color-mix(in oklch, var(--mode-accent) 8%, #fffdf7);
+    }
+  }
+  .order-tile:not(:disabled):active {
+    translate: 1px 1px;
+    box-shadow: 1px 1px 0 var(--play-line, #172a45);
+  }
+  .order-tile:focus-visible {
+    outline: 3px dashed var(--sun, #e6a527);
+    outline-offset: 3px;
+  }
+  .order-tile-num {
+    display: inline-grid;
+    place-items: center;
+    width: 1.05rem;
+    height: 1.05rem;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    font-size: 0.62rem;
+    font-weight: 900;
+    opacity: 0.55;
+  }
+  /* A picked word is spent: it stays in place, faded and flat, so the sentence above can grow. */
+  .order-tile.picked {
+    opacity: 0.35;
+    translate: 0 1px;
+    border-style: dashed;
+    box-shadow: none;
+  }
+  .order-tiles.is-correct .order-tile.picked {
+    opacity: 0.9;
+    border-style: solid;
+    border-color: var(--go);
+    background: color-mix(in oklch, var(--go) 14%, #fffdf7);
+    color: color-mix(in oklch, var(--go) 75%, #172a45);
+    box-shadow: 2px 2px 0 color-mix(in oklch, var(--go) 45%, #172a45);
+  }
+  .order-tiles.is-wrong .order-tile.picked {
+    opacity: 0.9;
+    border-style: solid;
+    border-color: var(--no);
+    background: color-mix(in oklch, var(--no) 12%, #fffdf7);
+    color: color-mix(in oklch, var(--no) 75%, #172a45);
+    box-shadow: 2px 2px 0 color-mix(in oklch, var(--no) 40%, #172a45);
+  }
+  :global(html.dark) .order-tiles.is-correct .order-tile.picked { background: color-mix(in oklch, var(--go) 28%, #213a5d); color: #d8f0dd; }
+  :global(html.dark) .order-tiles.is-wrong .order-tile.picked { background: color-mix(in oklch, var(--no) 28%, #213a5d); color: #ffc2b8; }
+
+  .grammar-keys {
+    margin: 0.35rem 0 0;
+    color: color-mix(in oklch, var(--color-base-content) 60%, transparent);
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-align: center;
+  }
+  @media (pointer: coarse) {
+    .grammar-keys { display: none; }
+  }
+
+  /* ---- forms -------------------------------------------------------------------------- */
+  .forms-card {
+    display: grid;
+    gap: 0.55rem;
+    width: min(100%, 28rem);
+  }
+  .forms-prompt {
+    margin: 0;
+    color: var(--mode-accent);
+    font-size: 0.8125rem;
+    font-weight: 900;
+    letter-spacing: 0.1em;
+    text-align: center;
+    text-transform: uppercase;
+  }
+  .forms-lemma {
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .forms-row {
+    display: flex;
+    align-items: stretch;
+    gap: 0.45rem;
+  }
+  .forms-input {
+    flex: 1;
+    min-width: 0;
+    min-height: 2.9rem;
+    padding: 0.35rem 0.7rem;
+    border: 2px solid rgba(23, 42, 69, 0.5);
+    border-radius: 9px 6px 9px 7px;
+    background: #fffdf7;
+    color: #172a45;
+    font-size: 1rem;
+    font-weight: 800;
+  }
+  .forms-input:focus-visible {
+    outline: 3px dashed #e6a527;
+    outline-offset: 2px;
+  }
+  :global(html.dark) .forms-input {
+    background: #213a5d;
+    color: #fffdf7;
+    border-color: rgba(255, 253, 247, 0.4);
+  }
+  .forms-check {
+    display: grid;
+    justify-items: end;
+    min-width: 5.6rem;
+  }
+
+  /* ---- choices ------------------------------------------------------------------------ */
+  .grammar-choices {
+    display: grid;
+    gap: 0.55rem;
+    width: min(100%, 28rem);
+  }
+  .grammar-choices-kicker {
+    margin: 0;
+    color: var(--mode-accent);
+    font-size: 0.8125rem;
+    font-weight: 900;
+    letter-spacing: 0.1em;
+    text-align: center;
+    text-transform: uppercase;
+  }
+  .grammar-choices-grid {
+    display: grid;
+    align-content: start;
+    gap: 0.45rem;
+    min-height: 6.7rem;
+  }
+
+  /* ---- feedback slot: reserved height, so nothing above jumps when the verdict lands ------ */
+  .grammar-feedback {
+    display: grid;
+    align-content: start;
+    justify-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    min-height: 5.4rem;
+  }
+  .grammar-feedback-order { min-height: 6.4rem; }
+  .grammar-feedback-forms { min-height: 6.6rem; }
+  .grammar-rule {
+    display: grid;
+    align-content: center;
+    min-height: 3.3rem;
+  }
+
+  @media (max-width: 420px) {
+    .grammar-head { gap: 0.3rem; }
+    .order-tile { font-size: 0.84rem; padding-inline: 0.65rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .order-tile { transition: none; }
+  }
+</style>
