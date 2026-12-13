@@ -1,9 +1,38 @@
 import { LEARNING_STYLES, type LearningStyle } from '#lib/today/homeModes.js';
 import { requiresCumulativePool } from '#lib/circle/engine.js';
 import { chatModel, DEFAULT_CHAT_MODEL, type ChatModelId } from '#lib/conversation/models.js';
-import { engineFor, ownsClipKey, setBrowserVoicesUsable, storedVoiceEngine, voiceEngineIds, voiceEngines, type VoiceEngineId } from '#lib/voice/engines.js';
-import { wordPools, isLanguage, isVocabularyLevel, type Language, type VocabularyLevel, warmLanguage, refreshHintableBaseWords } from '#lib/data/vocabulary.js';
-import { normalizeVocabularyGoal, dateKey, readStreak, repairCandidate, repairStreak as repairStoredStreak, applyLocalEvent, pushStreak, syncStreak, syncStreakGoal, type ClientStreak, type StreakRepair, type StreakEvent } from '#lib/streak/clientStreak.js';
+import {
+  engineFor,
+  ownsClipKey,
+  setBrowserVoicesUsable,
+  storedVoiceEngine,
+  voiceEngineIds,
+  voiceEngines,
+  type VoiceEngineId,
+} from '#lib/voice/engines.js';
+import {
+  wordPools,
+  isLanguage,
+  isVocabularyLevel,
+  type Language,
+  type VocabularyLevel,
+  warmLanguage,
+  refreshHintableBaseWords,
+} from '#lib/data/vocabulary.js';
+import {
+  normalizeVocabularyGoal,
+  dateKey,
+  readStreak,
+  repairCandidate,
+  repairStreak as repairStoredStreak,
+  applyLocalEvent,
+  pushStreak,
+  syncStreak,
+  syncStreakGoal,
+  type ClientStreak,
+  type StreakRepair,
+  type StreakEvent,
+} from '#lib/streak/clientStreak.js';
 import { recordActivity, type ActivityKind } from '#lib/progress/activity.js';
 import { logAnswer } from '#lib/progress/eventLog.js';
 import type { EventMode } from '#lib/progress/events.js';
@@ -13,7 +42,13 @@ import type { Locale } from '#lib/paraglide/runtime.js';
 import { loadLocaleMessages, learnLocale } from '#lib/i18n/messages.js';
 import { parseAvatar, type Avatar } from '#lib/profile/avatar.js';
 import { setKumarStandIn } from '#lib/story/standIn.js';
-import { resolveFormatContext, type FormatCalendar, type FormatContext, type FormatDigits, type FormatSource } from '#lib/format/format.js';
+import {
+  resolveFormatContext,
+  type FormatCalendar,
+  type FormatContext,
+  type FormatDigits,
+  type FormatSource,
+} from '#lib/format/format.js';
 
 // Completions logged here; answers in vocab, grammar, reading, hangman and writing are logged
 // where they happen (with the word or the score).
@@ -23,7 +58,7 @@ const EVENT_MODE_BY_STREAK: Partial<Record<StreakEvent, EventMode>> = {
   wordle_completed: 'wordle',
   alltag_correct: 'alltag',
   story_completed: 'story',
-  listen_completed: 'listen'
+  listen_completed: 'listen',
 };
 
 const ACTIVITY_BY_EVENT: Partial<Record<StreakEvent, ActivityKind>> = {
@@ -36,7 +71,7 @@ const ACTIVITY_BY_EVENT: Partial<Record<StreakEvent, ActivityKind>> = {
   anagram_completed: 'anagram',
   pairs_completed: 'pairs',
   taboo_completed: 'taboo',
-  alltag_correct: 'alltag'
+  alltag_correct: 'alltag',
 };
 
 export type Theme = 'light' | 'dark';
@@ -60,7 +95,7 @@ export const interfaceLocales = [
   { code: 'ml', label: 'മലയാളം' },
   { code: 'el', label: 'Ελληνικά' },
   { code: 'ja', label: '日本語' },
-  { code: 'zh', label: '中文' }
+  { code: 'zh', label: '中文' },
 ] as const satisfies ReadonlyArray<{ code: InterfaceLocale; label: string }>;
 
 const THEME_KEY = 'wordcircle-theme';
@@ -139,7 +174,7 @@ function readNaturalModel(): NaturalModel {
 function readWordleLength(): WordleLength {
   if (typeof localStorage === 'undefined') return 5;
   const value = Number(localStorage.getItem(WORDLE_LENGTH_KEY));
-  return Number.isInteger(value) && value >= 2 && value <= 7 ? value as WordleLength : 5;
+  return Number.isInteger(value) && value >= 2 && value <= 7 ? (value as WordleLength) : 5;
 }
 
 function readStored<T extends string>(key: string, values: readonly T[], fallback: T): T {
@@ -149,52 +184,62 @@ function readStored<T extends string>(key: string, values: readonly T[], fallbac
 }
 
 class SettingsStore {
-    theme = $state<Theme>(typeof localStorage !== 'undefined' && localStorage.getItem(THEME_KEY) === 'dark' ? 'dark' : 'light');
-    vibration = $state(typeof localStorage === 'undefined' || localStorage.getItem(VIBRATION_KEY) !== 'off');
-    sound = $state(typeof localStorage === 'undefined' || localStorage.getItem(SOUND_KEY) !== 'off');
-    // How the learner likes to take things in (today/homeModes.ts); weights the daily mix and the word quiz.
-    learningStyle = $state<LearningStyle>(readStored(LEARNING_STYLE_KEY, LEARNING_STYLES, 'mixed'));
-    voiceQuality = $state<VoiceQuality>(readVoiceQuality());
-    // Microsoft's neural voices (the Edge engine) run through the learner's own Azure Speech key.
-    edgeKey = $state(typeof localStorage === 'undefined' ? '' : localStorage.getItem(EDGE_SPEECH_KEY) ?? '');
-    edgeRegion = $state((typeof localStorage === 'undefined' ? '' : localStorage.getItem(EDGE_SPEECH_REGION_KEY)) || 'westeurope');
-    naturalModel = $state<NaturalModel>(readNaturalModel());
-    // Whether the browser's own voices can speak at all (voice/browserVoices.ts reports it once at
-    // startup); without them the `standard` engine hands over to a rendered one. Optimistic until
-    // then, so a slow voice list never pulls a model download.
-    browserVoices = $state(true);
-    dialects = $state(typeof localStorage === 'undefined' || localStorage.getItem(DIALECTS_KEY) !== 'off');
-    lang = $state<Language>(readLanguage());
-    chatModel = $state<ChatModelId>(readChatModel(this.lang));
-    interfaceLocale = $state<InterfaceLocale>(readInterfaceLocale());
-    vocabularyLevel = $state<VocabularyLevel>(readVocabularyLevel());
-    includeLowerVocabulary = $state(typeof localStorage !== 'undefined' && localStorage.getItem(INCLUDE_LOWER_VOCABULARY_KEY) === 'on');
-    allowBackwardWords = $state(typeof localStorage !== 'undefined' && localStorage.getItem(BACKWARD_WORDS_KEY) === 'on');
-    completedRounds = $state(readCompletedRounds());
-    wordleLength = $state<WordleLength>(readWordleLength());
-    streak = $state<ClientStreak>(readStreak());
-    firstName = $state(typeof localStorage === 'undefined' ? '' : localStorage.getItem(FIRST_NAME_KEY) ?? '');
-    // The learner's own story character; null until they have made one in the intro or on the profile page.
-    avatar = $state<Avatar | null>(parseAvatar(typeof localStorage === 'undefined' ? null : localStorage.getItem(AVATAR_KEY)));
-    // Dates, times and numbers follow the learned language unless the learner picks the app language.
-    formatSource = $state<FormatSource>(readStored(FORMAT_SOURCE_KEY, ['learning', 'interface'], 'learning'));
-    interfaceCalendar = $state<FormatCalendar>(readStored(INTERFACE_CALENDAR_KEY, ['gregory', 'persian'], 'gregory'));
-    interfaceDigits = $state<FormatDigits>(readStored(INTERFACE_DIGITS_KEY, ['latn', 'native'], 'latn'));
-    // The exam the learner prepares for; drives the weighted readiness on /progress.
-    formatContext = $derived<FormatContext>(resolveFormatContext({
+  theme = $state<Theme>(
+    typeof localStorage !== 'undefined' && localStorage.getItem(THEME_KEY) === 'dark' ? 'dark' : 'light',
+  );
+  vibration = $state(typeof localStorage === 'undefined' || localStorage.getItem(VIBRATION_KEY) !== 'off');
+  sound = $state(typeof localStorage === 'undefined' || localStorage.getItem(SOUND_KEY) !== 'off');
+  // How the learner likes to take things in (today/homeModes.ts); weights the daily mix and the word quiz.
+  learningStyle = $state<LearningStyle>(readStored(LEARNING_STYLE_KEY, LEARNING_STYLES, 'mixed'));
+  voiceQuality = $state<VoiceQuality>(readVoiceQuality());
+  // Microsoft's neural voices (the Edge engine) run through the learner's own Azure Speech key.
+  edgeKey = $state(typeof localStorage === 'undefined' ? '' : (localStorage.getItem(EDGE_SPEECH_KEY) ?? ''));
+  edgeRegion = $state(
+    (typeof localStorage === 'undefined' ? '' : localStorage.getItem(EDGE_SPEECH_REGION_KEY)) || 'westeurope',
+  );
+  naturalModel = $state<NaturalModel>(readNaturalModel());
+  // Whether the browser's own voices can speak at all (voice/browserVoices.ts reports it once at
+  // startup); without them the `standard` engine hands over to a rendered one. Optimistic until
+  // then, so a slow voice list never pulls a model download.
+  browserVoices = $state(true);
+  dialects = $state(typeof localStorage === 'undefined' || localStorage.getItem(DIALECTS_KEY) !== 'off');
+  lang = $state<Language>(readLanguage());
+  chatModel = $state<ChatModelId>(readChatModel(this.lang));
+  interfaceLocale = $state<InterfaceLocale>(readInterfaceLocale());
+  vocabularyLevel = $state<VocabularyLevel>(readVocabularyLevel());
+  includeLowerVocabulary = $state(
+    typeof localStorage !== 'undefined' && localStorage.getItem(INCLUDE_LOWER_VOCABULARY_KEY) === 'on',
+  );
+  allowBackwardWords = $state(typeof localStorage !== 'undefined' && localStorage.getItem(BACKWARD_WORDS_KEY) === 'on');
+  completedRounds = $state(readCompletedRounds());
+  wordleLength = $state<WordleLength>(readWordleLength());
+  streak = $state<ClientStreak>(readStreak());
+  firstName = $state(typeof localStorage === 'undefined' ? '' : (localStorage.getItem(FIRST_NAME_KEY) ?? ''));
+  // The learner's own story character; null until they have made one in the intro or on the profile page.
+  avatar = $state<Avatar | null>(
+    parseAvatar(typeof localStorage === 'undefined' ? null : localStorage.getItem(AVATAR_KEY)),
+  );
+  // Dates, times and numbers follow the learned language unless the learner picks the app language.
+  formatSource = $state<FormatSource>(readStored(FORMAT_SOURCE_KEY, ['learning', 'interface'], 'learning'));
+  interfaceCalendar = $state<FormatCalendar>(readStored(INTERFACE_CALENDAR_KEY, ['gregory', 'persian'], 'gregory'));
+  interfaceDigits = $state<FormatDigits>(readStored(INTERFACE_DIGITS_KEY, ['latn', 'native'], 'latn'));
+  // The exam the learner prepares for; drives the weighted readiness on /progress.
+  formatContext = $derived<FormatContext>(
+    resolveFormatContext({
       learningLanguage: this.lang,
       interfaceLocale: this.interfaceLocale,
       source: this.formatSource,
       interfaceCalendar: this.interfaceCalendar,
-      interfaceDigits: this.interfaceDigits
-    }));
+      interfaceDigits: this.interfaceDigits,
+    }),
+  );
 
-    constructor() {
-      // Fetch the learner's vocabulary in the background so game modes that need it don't
-      // block on the first render. Other languages stay out of the initial bundle entirely.
-      void warmLanguage(this.lang).then(refreshHintableBaseWords, () => undefined);
-      this.castLearner();
-    }
+  constructor() {
+    // Fetch the learner's vocabulary in the background so game modes that need it don't
+    // block on the first render. Other languages stay out of the initial bundle entirely.
+    void warmLanguage(this.lang).then(refreshHintableBaseWords, () => undefined);
+    this.castLearner();
+  }
 
   hasStoredInterfaceLocale() {
     return typeof localStorage !== 'undefined' && Boolean(localStorage.getItem(INTERFACE_LOCALE_KEY));
@@ -328,7 +373,10 @@ class SettingsStore {
     localStorage.setItem(WORDLE_LENGTH_KEY, String(next));
   }
   private normalizeVocabulary() {
-    if ((this.vocabularyLevel === 'a1' || requiresCumulativePool(wordPools[this.lang], this.vocabularyLevel)) && !this.includeLowerVocabulary) {
+    if (
+      (this.vocabularyLevel === 'a1' || requiresCumulativePool(wordPools[this.lang], this.vocabularyLevel)) &&
+      !this.includeLowerVocabulary
+    ) {
       this.setIncludeLowerVocabulary(this.vocabularyLevel !== 'a1');
     }
   }
@@ -338,25 +386,30 @@ class SettingsStore {
   }
   async recordStreak(event: Exclude<StreakEvent, 'sync'>) {
     // Boolean modes only need one request per day; counters always add to today's total.
-    if (this.streak.dateKey === dateKey() && (
-      (event === 'circle_completed' && this.streak.circleCompleted) ||
-      (event === 'definitions_completed' && this.streak.definitionsCompleted) ||
-      (event === 'wordle_completed' && this.streak.wordleCompleted) ||
-      (event === 'reading_completed' && this.streak.readingCompleted) ||
-      (event === 'story_completed' && this.streak.storyCompleted) ||
-      (event === 'listen_completed' && this.streak.listenCompleted) ||
-      (event === 'hangman_completed' && this.streak.hangmanCompleted) ||
-      (event === 'anagram_completed' && this.streak.anagramCompleted) ||
-      (event === 'pairs_completed' && this.streak.pairsCompleted) ||
-      (event === 'taboo_completed' && this.streak.tabooCompleted) ||
-      (event === 'sentence_completed' && this.streak.sentenceCompleted)
-    )) return;
+    if (
+      this.streak.dateKey === dateKey() &&
+      ((event === 'circle_completed' && this.streak.circleCompleted) ||
+        (event === 'definitions_completed' && this.streak.definitionsCompleted) ||
+        (event === 'wordle_completed' && this.streak.wordleCompleted) ||
+        (event === 'reading_completed' && this.streak.readingCompleted) ||
+        (event === 'story_completed' && this.streak.storyCompleted) ||
+        (event === 'listen_completed' && this.streak.listenCompleted) ||
+        (event === 'hangman_completed' && this.streak.hangmanCompleted) ||
+        (event === 'anagram_completed' && this.streak.anagramCompleted) ||
+        (event === 'pairs_completed' && this.streak.pairsCompleted) ||
+        (event === 'taboo_completed' && this.streak.tabooCompleted) ||
+        (event === 'sentence_completed' && this.streak.sentenceCompleted))
+    )
+      return;
     // Counters drop one timestamp per answer, so the weekly recap can measure real time spent.
     // Reading, story and listening completions are logged where their ids are known.
     const kind = ACTIVITY_BY_EVENT[event];
     if (kind) recordActivity(kind);
     const mode = EVENT_MODE_BY_STREAK[event];
-    if (mode) logAnswer(this.lang, mode, `${event.toUpperCase()}:${dateKey()}`, mode === 'alltag' ? true : null, { level: this.vocabularyLevel });
+    if (mode)
+      logAnswer(this.lang, mode, `${event.toUpperCase()}:${dateKey()}`, mode === 'alltag' ? true : null, {
+        level: this.vocabularyLevel,
+      });
     // Counted on the device at once: an answer given while an earlier request is still on its way
     // must build on this one, and a slow connection must not hold the day's progress back.
     this.streak = applyLocalEvent(this.streak, event);
@@ -376,7 +429,10 @@ class SettingsStore {
   }
   // The reminder worker can only read IndexedDB, so due words and the unfinished text travel along.
   publishReminderState() {
-    void publishReminderState(this.streak, reminderExtras(this.lang, this.vocabularyLevel, this.includeLowerVocabulary, this.firstName || 'du'));
+    void publishReminderState(
+      this.streak,
+      reminderExtras(this.lang, this.vocabularyLevel, this.includeLowerVocabulary, this.firstName || 'du'),
+    );
   }
   repairCandidate(): StreakRepair | null {
     return repairCandidate();

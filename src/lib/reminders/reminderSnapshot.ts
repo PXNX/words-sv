@@ -22,7 +22,11 @@ export function isWeeklyRecapDay(now = new Date()): boolean {
   return now.getDay() === 1;
 }
 
-export function unfinishedReadingTitle(language: Language, level: VocabularyLevel, includeLower: boolean): string | null {
+export function unfinishedReadingTitle(
+  language: Language,
+  level: VocabularyLevel,
+  includeLower: boolean,
+): string | null {
   if (typeof localStorage === 'undefined') return null;
   try {
     const fingerprint = `${language}|${level}|${includeLower}`;
@@ -35,10 +39,16 @@ export function unfinishedReadingTitle(language: Language, level: VocabularyLeve
   }
 }
 
-export function reminderExtras(language: Language, level: VocabularyLevel, includeLower: boolean, _name = '', now = new Date()): ReminderExtras {
+export function reminderExtras(
+  language: Language,
+  level: VocabularyLevel,
+  includeLower: boolean,
+  _name = '',
+  now = new Date(),
+): ReminderExtras {
   return {
     dueWords: dueReviewCount(language),
     readingTitle: unfinishedReadingTitle(language, level, includeLower),
-    weeklyReady: isWeeklyRecapDay(now)
+    weeklyReady: isWeeklyRecapDay(now),
   };
 }

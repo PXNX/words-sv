@@ -8,7 +8,11 @@
   import { articleFor, wordMetadata, type Language } from '#lib/data/vocabulary.js';
   import { scriptFor, transliterate } from '#lib/script/script.js';
 
-  let { word, language, withTransliteration = false }: { word: string; language: Language; withTransliteration?: boolean } = $props();
+  let {
+    word,
+    language,
+    withTransliteration = false,
+  }: { word: string; language: Language; withTransliteration?: boolean } = $props();
 
   const entry = $derived(wordMetadata[language]?.[word]);
   const article = $derived(articleFor(language, word));
@@ -17,4 +21,14 @@
   const reading = $derived(withTransliteration ? transliterate(language, spelling) : '');
 </script>
 
-<span class={gender ? `gender-${gender}` : ''} class:has-transliteration={Boolean(reading)} lang={language} dir={scriptFor(language)?.direction ?? 'auto'}><span class="word-row">{#if gender && article}<span class="gender-shape" aria-hidden="true"></span>{/if}{#if article}<span class="gender-article">{article}</span>{' '}{/if}<span class:gender-word={Boolean(gender)}>{spelling}</span></span>{#if reading}<span class="word-transliteration" lang={language}>{reading}</span>{/if}</span>
+<span
+  class={gender ? `gender-${gender}` : ''}
+  class:has-transliteration={Boolean(reading)}
+  lang={language}
+  dir={scriptFor(language)?.direction ?? 'auto'}
+  ><span class="word-row"
+    >{#if gender && article}<span class="gender-shape" aria-hidden="true"></span>{/if}{#if article}<span
+        class="gender-article">{article}</span
+      >{' '}{/if}<span class:gender-word={Boolean(gender)}>{spelling}</span></span
+  >{#if reading}<span class="word-transliteration" lang={language}>{reading}</span>{/if}</span
+>

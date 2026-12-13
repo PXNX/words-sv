@@ -3,8 +3,21 @@ import { isStreakMilestone, streakNudge, streakWeek } from '../src/lib/streak/st
 
 describe('streak week', () => {
   it('marks the current run as done and today as open until it qualifies', () => {
-    const week = streakWeek({ dateKey: '2026-11-05', qualified: false, streakCount: 3, lastQualifiedDay: '2026-11-04' });
-    expect(week.map((day) => day.dateKey)).toEqual(['2026-10-30', '2026-10-31', '2026-11-01', '2026-11-02', '2026-11-03', '2026-11-04', '2026-11-05']);
+    const week = streakWeek({
+      dateKey: '2026-11-05',
+      qualified: false,
+      streakCount: 3,
+      lastQualifiedDay: '2026-11-04',
+    });
+    expect(week.map((day) => day.dateKey)).toEqual([
+      '2026-10-30',
+      '2026-10-31',
+      '2026-11-01',
+      '2026-11-02',
+      '2026-11-03',
+      '2026-11-04',
+      '2026-11-05',
+    ]);
     expect(week.map((day) => day.status)).toEqual(['missed', 'missed', 'missed', 'done', 'done', 'done', 'today-open']);
     // 2026-11-05 is a Thursday.
     expect(week[6]!.weekday).toBe(4);
@@ -16,7 +29,12 @@ describe('streak week', () => {
   });
 
   it('shows no run without a streak', () => {
-    const week = streakWeek({ dateKey: '2026-11-05', qualified: false, streakCount: 0, lastQualifiedDay: '2026-10-01' });
+    const week = streakWeek({
+      dateKey: '2026-11-05',
+      qualified: false,
+      streakCount: 0,
+      lastQualifiedDay: '2026-10-01',
+    });
     expect(week.slice(0, 6).every((day) => day.status === 'missed')).toBe(true);
   });
 });

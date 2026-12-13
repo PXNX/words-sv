@@ -12,7 +12,10 @@ export function readScribbleWins(storage: Pick<Storage, 'getItem'> | undefined =
   }
 }
 
-export function recordScribbleWins(wins: number, storage: Pick<Storage, 'getItem' | 'setItem'> | undefined = globalThis.localStorage) {
+export function recordScribbleWins(
+  wins: number,
+  storage: Pick<Storage, 'getItem' | 'setItem'> | undefined = globalThis.localStorage,
+) {
   if (!Number.isSafeInteger(wins) || wins <= readScribbleWins(storage)) return;
   try {
     storage?.setItem(SCRIBBLE_WINS_KEY, String(wins));

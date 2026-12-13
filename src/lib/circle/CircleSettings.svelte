@@ -8,5 +8,11 @@
 </script>
 
 <GameSetting label={m.backwards({}, locale)} hint={m.backwards_explain({}, locale)}>
-  <input aria-label={m.backwards({}, locale)} type="checkbox" class="toggle toggle-sm toggle-primary" checked={settings.allowBackwardWords} onchange={(event) => settings.setAllowBackwardWords((event.currentTarget as HTMLInputElement).checked)} />
+  <input
+    aria-label={m.backwards({}, locale)}
+    type="checkbox"
+    class="toggle toggle-sm toggle-primary"
+    checked={settings.allowBackwardWords}
+    onchange={(event) => settings.setAllowBackwardWords((event.currentTarget as HTMLInputElement).checked)}
+  />
 </GameSetting>

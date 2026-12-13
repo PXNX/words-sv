@@ -106,7 +106,7 @@ export async function updateAudioSessionPosition(id: string, position: number): 
   const updated: SavedAudio = {
     ...existing,
     position: Math.max(0, Math.min(position, existing.duration)),
-    updatedAt: Date.now()
+    updatedAt: Date.now(),
   };
   await withDb(async (db) => {
     const transaction = db.transaction(SESSIONS, 'readwrite');

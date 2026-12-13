@@ -43,7 +43,7 @@ export function createLazyMessages<Locale extends string>(options: {
         // A failed download (offline, a build that has gone) can be tried again.
         pending.delete(locale);
         throw error;
-      }
+      },
     );
     pending.set(locale, request);
     return request;
@@ -56,14 +56,15 @@ export function createLazyMessages<Locale extends string>(options: {
       let message = functions.get(key);
       if (!message) {
         message = (inputs = {}, call = {}) => {
-          const catalog = (call.locale ? loaded.get(call.locale) : undefined) ?? loaded.get(options.currentLocale()) ?? latest;
+          const catalog =
+            (call.locale ? loaded.get(call.locale) : undefined) ?? loaded.get(options.currentLocale()) ?? latest;
           const render = catalog?.[key];
           return typeof render === 'function' ? (render as MessageFunction)(inputs) : '';
         };
         functions.set(key, message);
       }
       return message;
-    }
+    },
   });
 
   return { m, load, isLoaded: (locale) => loaded.has(locale) };

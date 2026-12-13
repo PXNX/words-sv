@@ -14,7 +14,9 @@ function loadJson<T>(file: string): T {
 describe('merged vocabulary catalogs', () => {
   for (const language of languages) {
     it(`${language}: has a merged catalog file`, () => {
-      const catalog = loadJson<Record<string, { levels: string[]; definition?: string; type?: string; article?: string }>>(`catalog.${language}.json`);
+      const catalog = loadJson<
+        Record<string, { levels: string[]; definition?: string; type?: string; article?: string }>
+      >(`catalog.${language}.json`);
       expect(Object.keys(catalog).length).toBeGreaterThan(0);
     });
   }
@@ -22,12 +24,16 @@ describe('merged vocabulary catalogs', () => {
 
 describe('merged vocabulary catalogs against level files', () => {
   for (const language of languages) {
-    const catalog = loadJson<Record<string, { levels: string[]; definition?: string; type?: string; article?: string }>>(`catalog.${language}.json`);
+    const catalog = loadJson<
+      Record<string, { levels: string[]; definition?: string; type?: string; article?: string }>
+    >(`catalog.${language}.json`);
 
     // Collect every uppercase word across all levels
     const allWords: Record<string, Set<string>> = {};
     for (const level of levels) {
-      const levelData = loadJson<Record<string, { definition?: string; type?: string; genus?: string; article?: string }>>(`${language}.${level}.json`);
+      const levelData = loadJson<
+        Record<string, { definition?: string; type?: string; genus?: string; article?: string }>
+      >(`${language}.${level}.json`);
       for (const word of Object.keys(levelData)) {
         const key = word.toUpperCase();
         if (!allWords[key]) allWords[key] = new Set();

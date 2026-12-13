@@ -20,7 +20,12 @@
   import IconClose from '~icons/material-symbols/close-rounded';
 
   type TutorialControls = { start: () => void; skip: () => void };
-  let { game = null, tutorial, gameSettings, onfirststart }: {
+  let {
+    game = null,
+    tutorial,
+    gameSettings,
+    onfirststart,
+  }: {
     /** Which tutorial this game has, for the "seen on first visit" flag. */
     game?: TutorialGame | null;
     tutorial?: Snippet<[TutorialControls]>;
@@ -46,12 +51,20 @@
     if (game && tutorial && !tutorialSeen(game)) {
       firstVisit = true;
       tutorialOpen = true;
-      void enterOverlay(() => tutorialOpen, () => tutorialDialog, () => tutorialDialog);
+      void enterOverlay(
+        () => tutorialOpen,
+        () => tutorialDialog,
+        () => tutorialDialog,
+      );
     }
   });
 
   /** Waits for the overlay to render, then takes the focus and cuts off the page behind it. */
-  async function enterOverlay(isOpen: () => boolean, root: () => HTMLElement | undefined, dialog: () => HTMLElement | undefined) {
+  async function enterOverlay(
+    isOpen: () => boolean,
+    root: () => HTMLElement | undefined,
+    dialog: () => HTMLElement | undefined,
+  ) {
     const active = document.activeElement;
     focusReturn = active instanceof HTMLElement && active !== document.body ? active : null;
     await tick();
@@ -81,12 +94,20 @@
     haptic('tap');
     firstVisit = false;
     tutorialOpen = true;
-    void enterOverlay(() => tutorialOpen, () => tutorialDialog, () => tutorialDialog);
+    void enterOverlay(
+      () => tutorialOpen,
+      () => tutorialDialog,
+      () => tutorialDialog,
+    );
   }
   function openSettings() {
     haptic('tap');
     settingsOpen = true;
-    void enterOverlay(() => settingsOpen, () => sheetLayer, () => sheetDialog);
+    void enterOverlay(
+      () => settingsOpen,
+      () => sheetLayer,
+      () => sheetDialog,
+    );
   }
   function closeSettings() {
     settingsOpen = false;
@@ -94,28 +115,77 @@
   }
 </script>
 
-<svelte:window onkeydown={(event) => { if (event.key !== 'Escape') return; if (settingsOpen) closeSettings(); else if (tutorialOpen) closeTutorial(false); }} />
+<svelte:window
+  onkeydown={(event) => {
+    if (event.key !== 'Escape') return;
+    if (settingsOpen) closeSettings();
+    else if (tutorialOpen) closeTutorial(false);
+  }}
+/>
 
 <div class="game-toolbar">
-  {#if tutorial}<button type="button" class="btn-play btn-play-round" onclick={openTutorial} aria-label={m.tutorial({}, locale)} aria-haspopup="dialog"><IconHelp aria-hidden="true" /></button>{/if}
-  {#if gameSettings}<button type="button" class="btn-play btn-play-round" onclick={openSettings} aria-label={m.game_settings({}, locale)} aria-haspopup="dialog"><IconTune aria-hidden="true" /></button>{/if}
+  {#if tutorial}<button
+      type="button"
+      class="btn-play btn-play-round"
+      onclick={openTutorial}
+      aria-label={m.tutorial({}, locale)}
+      aria-haspopup="dialog"><IconHelp aria-hidden="true" /></button
+    >{/if}
+  {#if gameSettings}<button
+      type="button"
+      class="btn-play btn-play-round"
+      onclick={openSettings}
+      aria-label={m.game_settings({}, locale)}
+      aria-haspopup="dialog"><IconTune aria-hidden="true" /></button
+    >{/if}
 </div>
 
 {#if tutorialOpen && tutorial}
-  <div class="game-tutorial" role="dialog" aria-modal="true" aria-label={m.tutorial({}, locale)} tabindex="-1" bind:this={tutorialDialog} onkeydown={(event) => trapFocus(event, tutorialDialog)} transition:fade={{ duration: ms(180) }}>
-    {#if !firstVisit}<button type="button" class="btn-play btn-play-round game-tutorial-close" onclick={() => closeTutorial(false)} aria-label={m.cosmetic_close({}, locale)}><IconClose aria-hidden="true" /></button>{/if}
+  <div
+    class="game-tutorial"
+    role="dialog"
+    aria-modal="true"
+    aria-label={m.tutorial({}, locale)}
+    tabindex="-1"
+    bind:this={tutorialDialog}
+    onkeydown={(event) => trapFocus(event, tutorialDialog)}
+    transition:fade={{ duration: ms(180) }}
+  >
+    {#if !firstVisit}<button
+        type="button"
+        class="btn-play btn-play-round game-tutorial-close"
+        onclick={() => closeTutorial(false)}
+        aria-label={m.cosmetic_close({}, locale)}><IconClose aria-hidden="true" /></button
+      >{/if}
     {@render tutorial({ start: () => closeTutorial(true), skip: () => closeTutorial(false) })}
   </div>
 {/if}
 
 {#if settingsOpen && gameSettings}
   <div class="game-sheet-layer" dir={direction} lang={settings.interfaceLocale} bind:this={sheetLayer}>
-    <button type="button" class="game-sheet-backdrop" aria-label={m.cosmetic_close({}, locale)} onclick={closeSettings} transition:fade={{ duration: ms(160) }}></button>
-    <div class="game-sheet" role="dialog" aria-modal="true" aria-labelledby="game-sheet-title" tabindex="-1" bind:this={sheetDialog} onkeydown={(event) => trapFocus(event, sheetDialog)} transition:fly={{ y: 240, duration: ms(260), easing: cubicOut }}>
+    <button
+      type="button"
+      class="game-sheet-backdrop"
+      aria-label={m.cosmetic_close({}, locale)}
+      onclick={closeSettings}
+      transition:fade={{ duration: ms(160) }}
+    ></button>
+    <div
+      class="game-sheet"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="game-sheet-title"
+      tabindex="-1"
+      bind:this={sheetDialog}
+      onkeydown={(event) => trapFocus(event, sheetDialog)}
+      transition:fly={{ y: 240, duration: ms(260), easing: cubicOut }}
+    >
       <span class="game-sheet-grip" aria-hidden="true"></span>
       <header>
         <h2 id="game-sheet-title">{m.game_settings({}, locale)}</h2>
-        <button type="button" class="game-sheet-close" onclick={closeSettings} aria-label={m.cosmetic_close({}, locale)}><IconClose aria-hidden="true" /></button>
+        <button type="button" class="game-sheet-close" onclick={closeSettings} aria-label={m.cosmetic_close({}, locale)}
+          ><IconClose aria-hidden="true" /></button
+        >
       </header>
       <div class="game-sheet-body">{@render gameSettings()}</div>
     </div>
@@ -125,22 +195,118 @@
 <style>
   /* The top bar, opposite the home button. The paper itself starts below Telegram's status bar and
      header buttons (see +layout.svelte), so the corner is never covered in the Mini App. */
-  .game-toolbar { position:absolute;z-index:105;top:.62rem;inset-inline-end:.62rem;display:flex;gap:.4rem; }
-  .game-toolbar :global(svg) { width:1rem;height:1rem; }
-  .game-tutorial { position:absolute;inset:0;z-index:110;display:flex;flex-direction:column;overflow:auto; }
-  .game-tutorial-close { position:absolute;z-index:2;bottom:max(1rem, env(safe-area-inset-bottom));left:50%;translate:-50% 0; }
-  .game-tutorial-close :global(svg) { width:1rem;height:1rem; }
+  .game-toolbar {
+    position: absolute;
+    z-index: 105;
+    top: 0.62rem;
+    inset-inline-end: 0.62rem;
+    display: flex;
+    gap: 0.4rem;
+  }
+  .game-toolbar :global(svg) {
+    width: 1rem;
+    height: 1rem;
+  }
+  .game-tutorial {
+    position: absolute;
+    inset: 0;
+    z-index: 110;
+    display: flex;
+    flex-direction: column;
+    overflow: auto;
+  }
+  .game-tutorial-close {
+    position: absolute;
+    z-index: 2;
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    left: 50%;
+    translate: -50% 0;
+  }
+  .game-tutorial-close :global(svg) {
+    width: 1rem;
+    height: 1rem;
+  }
 
-  .game-sheet-layer { position:fixed;inset:0;z-index:120;display:flex;align-items:flex-end;justify-content:center; }
-  .game-sheet-backdrop { position:absolute;inset:0;border:0;background:rgba(12,24,40,.5);cursor:pointer; }
-  .game-sheet { position:relative;display:grid;gap:.6rem;width:min(100%,32rem);max-height:calc(100dvh - 3rem);overflow-y:auto;padding:.55rem 1rem calc(1.1rem + env(safe-area-inset-bottom));border:1px solid rgba(23,42,69,.2);border-bottom:0;border-radius:1.2rem 1.2rem 0 0;background:#fffdf7;color:#172a45;box-shadow:0 -12px 34px rgba(23,42,69,.22); }
-  .game-sheet-grip { justify-self:center;width:2.4rem;height:.25rem;border-radius:999px;background:rgba(23,42,69,.2); }
-  .game-sheet header { display:flex;align-items:center;justify-content:space-between;gap:.6rem; }
-  .game-sheet h2 { margin:0;color:#a45e38;font-size:.84rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase; }
-  .game-sheet-close { display:grid;place-items:center;width:2rem;height:2rem;padding:0;border:0;border-radius:50%;background:transparent;color:inherit;cursor:pointer; }
-  .game-sheet-close :global(svg) { width:1.1rem;height:1.1rem; }
-  .game-sheet-body { display:grid;gap:.8rem; }
-  :global(html.dark) .game-sheet { border-color:rgba(255,253,247,.24);background:#152b47;color:#fffdf7; }
-  :global(html.dark) .game-sheet h2 { color:#e6a527; }
-  :global(html.dark) .game-sheet-grip { background:rgba(255,253,247,.3); }
+  .game-sheet-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .game-sheet-backdrop {
+    position: absolute;
+    inset: 0;
+    border: 0;
+    background: rgba(12, 24, 40, 0.5);
+    cursor: pointer;
+  }
+  .game-sheet {
+    position: relative;
+    display: grid;
+    gap: 0.6rem;
+    width: min(100%, 32rem);
+    max-height: calc(100dvh - 3rem);
+    overflow-y: auto;
+    padding: 0.55rem 1rem calc(1.1rem + env(safe-area-inset-bottom));
+    border: 1px solid rgba(23, 42, 69, 0.2);
+    border-bottom: 0;
+    border-radius: 1.2rem 1.2rem 0 0;
+    background: #fffdf7;
+    color: #172a45;
+    box-shadow: 0 -12px 34px rgba(23, 42, 69, 0.22);
+  }
+  .game-sheet-grip {
+    justify-self: center;
+    width: 2.4rem;
+    height: 0.25rem;
+    border-radius: 999px;
+    background: rgba(23, 42, 69, 0.2);
+  }
+  .game-sheet header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+  }
+  .game-sheet h2 {
+    margin: 0;
+    color: #a45e38;
+    font-size: 0.84rem;
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .game-sheet-close {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+  }
+  .game-sheet-close :global(svg) {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+  .game-sheet-body {
+    display: grid;
+    gap: 0.8rem;
+  }
+  :global(html.dark) .game-sheet {
+    border-color: rgba(255, 253, 247, 0.24);
+    background: #152b47;
+    color: #fffdf7;
+  }
+  :global(html.dark) .game-sheet h2 {
+    color: #e6a527;
+  }
+  :global(html.dark) .game-sheet-grip {
+    background: rgba(255, 253, 247, 0.3);
+  }
 </style>

@@ -82,26 +82,29 @@
     inset: 0;
     background-color: #f3ebdb;
     background-image:
-      radial-gradient(circle at 50% 22%, rgba(255, 255, 255, .55), transparent 62%),
-      radial-gradient(circle at 0 0, rgba(23, 42, 69, .05) 1.4px, transparent 2px),
-      repeating-linear-gradient(90deg, transparent 0 5.5rem, rgba(23, 42, 69, .035) 5.5rem calc(5.5rem + 1px));
-    background-size: auto, 1.6rem 1.6rem, auto;
+      radial-gradient(circle at 50% 22%, rgba(255, 255, 255, 0.55), transparent 62%),
+      radial-gradient(circle at 0 0, rgba(23, 42, 69, 0.05) 1.4px, transparent 2px),
+      repeating-linear-gradient(90deg, transparent 0 5.5rem, rgba(23, 42, 69, 0.035) 5.5rem calc(5.5rem + 1px));
+    background-size:
+      auto,
+      1.6rem 1.6rem,
+      auto;
   }
   .taboo-wall::after {
     content: '';
     position: absolute;
     inset: 0;
-    box-shadow: inset 0 0 11rem rgba(23, 42, 69, .12);
+    box-shadow: inset 0 0 11rem rgba(23, 42, 69, 0.12);
   }
   :global(html.dark) .taboo-wall {
     background-color: #172a45;
     background-image:
-      radial-gradient(circle at 50% 20%, rgba(230, 165, 39, .12), transparent 62%),
-      radial-gradient(circle at 0 0, rgba(255, 253, 247, .05) 1.4px, transparent 2px),
-      repeating-linear-gradient(90deg, transparent 0 5.5rem, rgba(255, 253, 247, .04) 5.5rem calc(5.5rem + 1px));
+      radial-gradient(circle at 50% 20%, rgba(230, 165, 39, 0.12), transparent 62%),
+      radial-gradient(circle at 0 0, rgba(255, 253, 247, 0.05) 1.4px, transparent 2px),
+      repeating-linear-gradient(90deg, transparent 0 5.5rem, rgba(255, 253, 247, 0.04) 5.5rem calc(5.5rem + 1px));
   }
   :global(html.dark) .taboo-wall::after {
-    box-shadow: inset 0 0 13rem rgba(0, 0, 0, .45);
+    box-shadow: inset 0 0 13rem rgba(0, 0, 0, 0.45);
   }
 
   /* Warm house light from above, a cooler spill from the stage front below. */
@@ -114,19 +117,45 @@
     animation: taboo-glow-breathe 9s ease-in-out infinite;
   }
   @keyframes taboo-glow-breathe {
-    50% { opacity: .72; }
+    50% {
+      opacity: 0.72;
+    }
   }
 
   /* ---- cloth ------------------------------------------------------------------------------ */
-  .val-cloth { fill: #b5643c; opacity: .95; }
-  .val-trim { fill: none; stroke: #8a4527; stroke-width: 2; }
-  .bunt-string { fill: none; stroke: rgba(23, 42, 69, .45); stroke-width: 2; }
-  .bunt-flag { stroke: rgba(23, 42, 69, .35); stroke-width: 1; }
-  .f-sun { fill: #e6a527; }
-  .f-clay { fill: #c07a4d; }
-  .f-go { fill: #4f9a65; }
-  .f-play { fill: var(--skill-play); }
-  .f-paper { fill: #fffdf7; }
+  .val-cloth {
+    fill: #b5643c;
+    opacity: 0.95;
+  }
+  .val-trim {
+    fill: none;
+    stroke: #8a4527;
+    stroke-width: 2;
+  }
+  .bunt-string {
+    fill: none;
+    stroke: rgba(23, 42, 69, 0.45);
+    stroke-width: 2;
+  }
+  .bunt-flag {
+    stroke: rgba(23, 42, 69, 0.35);
+    stroke-width: 1;
+  }
+  .f-sun {
+    fill: #e6a527;
+  }
+  .f-clay {
+    fill: #c07a4d;
+  }
+  .f-go {
+    fill: #4f9a65;
+  }
+  .f-play {
+    fill: var(--skill-play);
+  }
+  .f-paper {
+    fill: #fffdf7;
+  }
 
   .taboo-valance {
     position: absolute;
@@ -142,13 +171,29 @@
     bottom: 0;
     width: clamp(2.6rem, 7vw, 6rem);
     height: 100%;
-    opacity: .9;
+    opacity: 0.9;
   }
-  .taboo-curtain-left { left: 0; }
-  .taboo-curtain-right { right: 0; }
-  .curtain-cloth { fill: #b5643c; }
-  .curtain-fold { fill: none; stroke: #8a4527; stroke-width: 3; opacity: .5; }
-  .curtain-tie { fill: none; stroke: var(--skill-play); stroke-width: 4; stroke-linecap: round; }
+  .taboo-curtain-left {
+    left: 0;
+  }
+  .taboo-curtain-right {
+    right: 0;
+  }
+  .curtain-cloth {
+    fill: #b5643c;
+  }
+  .curtain-fold {
+    fill: none;
+    stroke: #8a4527;
+    stroke-width: 3;
+    opacity: 0.5;
+  }
+  .curtain-tie {
+    fill: none;
+    stroke: var(--skill-play);
+    stroke-width: 4;
+    stroke-linecap: round;
+  }
 
   /* The rounded front edge of the stage, lifted a little below the viewport. */
   .taboo-apron {
@@ -158,17 +203,21 @@
     bottom: -2.6rem;
     height: clamp(4.5rem, 14vh, 7.5rem);
     border-radius: 50% 50% 0 0 / clamp(1.6rem, 4vw, 3rem) clamp(1.6rem, 4vw, 3rem) 0 0;
-    background: linear-gradient(180deg, color-mix(in oklch, var(--clay) 10%, var(--paper-2)), color-mix(in oklch, var(--clay) 34%, var(--paper-3)));
+    background: linear-gradient(
+      180deg,
+      color-mix(in oklch, var(--clay) 10%, var(--paper-2)),
+      color-mix(in oklch, var(--clay) 34%, var(--paper-3))
+    );
     box-shadow:
       inset 0 4px 0 color-mix(in oklch, var(--clay) 35%, var(--paper)),
-      inset 0 12px 20px rgba(23, 42, 69, .08);
+      inset 0 12px 20px rgba(23, 42, 69, 0.08);
   }
   .taboo-apron::before {
     content: '';
     position: absolute;
     left: 9%;
     right: 9%;
-    top: .6rem;
+    top: 0.6rem;
     border-top: 2px dashed color-mix(in oklch, var(--clay) 35%, transparent);
     border-radius: 50%;
   }
@@ -181,24 +230,46 @@
     width: 100%;
     height: auto;
   }
-  .aud { fill: #172a45; opacity: .12; }
+  .aud {
+    fill: #172a45;
+    opacity: 0.12;
+  }
 
   :global(html.dark) .val-cloth,
-  :global(html.dark) .curtain-cloth { fill: #8a4527; }
-  :global(html.dark) .val-trim,
-  :global(html.dark) .curtain-fold { stroke: #5f2f1b; }
-  :global(html.dark) .bunt-string { stroke: rgba(255, 253, 247, .35); }
-  :global(html.dark) .bunt-flag { stroke: rgba(23, 42, 69, .55); }
-  :global(html.dark) .f-paper { fill: #213a5d; }
-  :global(html.dark) .taboo-apron {
-    background: linear-gradient(180deg, color-mix(in oklch, var(--clay) 16%, #213a5d), color-mix(in oklch, var(--clay) 30%, #172a45));
-    box-shadow:
-      inset 0 4px 0 rgba(255, 253, 247, .08),
-      inset 0 12px 20px rgba(0, 0, 0, .3);
+  :global(html.dark) .curtain-cloth {
+    fill: #8a4527;
   }
-  :global(html.dark) .aud { fill: #fffdf7; opacity: .07; }
+  :global(html.dark) .val-trim,
+  :global(html.dark) .curtain-fold {
+    stroke: #5f2f1b;
+  }
+  :global(html.dark) .bunt-string {
+    stroke: rgba(255, 253, 247, 0.35);
+  }
+  :global(html.dark) .bunt-flag {
+    stroke: rgba(23, 42, 69, 0.55);
+  }
+  :global(html.dark) .f-paper {
+    fill: #213a5d;
+  }
+  :global(html.dark) .taboo-apron {
+    background: linear-gradient(
+      180deg,
+      color-mix(in oklch, var(--clay) 16%, #213a5d),
+      color-mix(in oklch, var(--clay) 30%, #172a45)
+    );
+    box-shadow:
+      inset 0 4px 0 rgba(255, 253, 247, 0.08),
+      inset 0 12px 20px rgba(0, 0, 0, 0.3);
+  }
+  :global(html.dark) .aud {
+    fill: #fffdf7;
+    opacity: 0.07;
+  }
 
   @media (prefers-reduced-motion: reduce) {
-    .taboo-glow { animation: none; }
+    .taboo-glow {
+      animation: none;
+    }
   }
 </style>

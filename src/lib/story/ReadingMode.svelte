@@ -3,7 +3,7 @@
   import { logAnswer } from '#lib/progress/eventLog.js';
   import { unlockCosmetic } from '#lib/profile/cosmetics.svelte.js';
   import { onMount, tick } from 'svelte';
-import { page } from '$app/state';
+  import { page } from '$app/state';
   import { goto } from '$app/navigation';
   import { m } from '#lib/paraglide/messages.js';
   import { getTextDirection } from '#lib/paraglide/runtime.js';
@@ -21,7 +21,7 @@ import { page } from '$app/state';
     readingArticleNoun,
     tokenizeReadingText,
     type ReadingToken,
-    type ReadingWordInfo
+    type ReadingWordInfo,
   } from './readingWords';
   import { characterNames } from './storyKit';
   import { textIn, type CharacterId } from './stories';
@@ -89,16 +89,16 @@ import { page } from '$app/state';
     character: m.reading_character({}, { locale: settings.interfaceLocale }),
     recapMark: m.reading_recap_mark({}, { locale: settings.interfaceLocale }),
     recapNext: m.reading_recap_next({}, { locale: settings.interfaceLocale }),
-    allSolved: m.reading_all_solved({}, { locale: settings.interfaceLocale })
+    allSolved: m.reading_all_solved({}, { locale: settings.interfaceLocale }),
   });
   const interfaceDirection = $derived(getTextDirection(settings.interfaceLocale));
   const name = $derived(settings.firstName);
   const fingerprint = $derived(`${settings.lang}|${settings.vocabularyLevel}|${settings.includeLowerVocabulary}`);
-  const catalog = $derived(readingCatalog(settings.lang, settings.vocabularyLevel, settings.includeLowerVocabulary, name));
+  const catalog = $derived(
+    readingCatalog(settings.lang, settings.vocabularyLevel, settings.includeLowerVocabulary, name),
+  );
 
-  type Sheet =
-    | { kind: 'word'; info: ReadingWordInfo }
-    | { kind: 'character'; id: CharacterId; name: string };
+  type Sheet = { kind: 'word'; info: ReadingWordInfo } | { kind: 'character'; id: CharacterId; name: string };
   type Highlight = { paragraph: number; start: number; end: number };
 
   let currentId = $state<string | null>(null);
@@ -120,7 +120,10 @@ import { page } from '$app/state';
   function shuffled<T>(items: readonly T[], salt: number): T[] {
     const order = [...items];
     let seed = (sessionSeed + salt) >>> 0;
-    const random = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 2 ** 32; };
+    const random = () => {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      return seed / 2 ** 32;
+    };
     for (let index = order.length - 1; index > 0; index -= 1) {
       const swap = Math.floor(random() * (index + 1));
       [order[index], order[swap]] = [order[swap]!, order[index]!];
@@ -133,12 +136,14 @@ import { page } from '$app/state';
   const current = $derived(catalog.find((item) => item.id === currentId) ?? catalog[0] ?? null);
   const paragraphs = $derived(current ? readingParagraphs(current.blocks, current.language, name) : []);
   const currentIndex = $derived(current ? catalog.findIndex((item) => item.id === current.id) : -1);
-  const previousItem = $derived(currentIndex > 0 ? catalog[currentIndex - 1] : catalog.at(-1) ?? null);
-  const nextItem = $derived(currentIndex >= 0 ? catalog[currentIndex + 1] ?? catalog[0] ?? null : null);
-  const currentSolved = $derived<Record<number, true>>(current ? solved[current.id] ?? {} : {});
-  const currentWrong = $derived<Record<number, string[]>>(current ? wrong[current.id] ?? {} : {});
+  const previousItem = $derived(currentIndex > 0 ? catalog[currentIndex - 1] : (catalog.at(-1) ?? null));
+  const nextItem = $derived(currentIndex >= 0 ? (catalog[currentIndex + 1] ?? catalog[0] ?? null) : null);
+  const currentSolved = $derived<Record<number, true>>(current ? (solved[current.id] ?? {}) : {});
+  const currentWrong = $derived<Record<number, string[]>>(current ? (wrong[current.id] ?? {}) : {});
   const answered = $derived(current ? current.questions.filter((_, index) => currentSolved[index]).length : 0);
-  const firstTry = $derived(current ? current.questions.filter((_, index) => currentSolved[index] && !currentWrong[index]?.length).length : 0);
+  const firstTry = $derived(
+    current ? current.questions.filter((_, index) => currentSolved[index] && !currentWrong[index]?.length).length : 0,
+  );
 
   function readSaved(): SavedReading | null {
     try {
@@ -148,7 +153,7 @@ import { page } from '$app/state';
         fingerprint: parsed.fingerprint,
         id: parsed.id,
         solved: parsed.solved ?? {},
-        wrong: parsed.wrong ?? {}
+        wrong: parsed.wrong ?? {},
       };
     } catch {
       return null;
@@ -215,8 +220,11 @@ import { page } from '$app/state';
   // The word sheet is modal, so Tab cycles inside it instead of escaping to the page behind.
   function trapFocus(event: KeyboardEvent) {
     if (event.key !== 'Tab' || !sheetElement) return;
-    const focusable = [...sheetElement.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])')]
-      .filter((element) => element.offsetParent !== null);
+    const focusable = [
+      ...sheetElement.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])',
+      ),
+    ].filter((element) => element.offsetParent !== null);
     if (!focusable.length) return;
     const first = focusable[0]!;
     const last = focusable.at(-1)!;
@@ -247,7 +255,8 @@ import { page } from '$app/state';
     const word = event.target instanceof Element ? event.target.closest<HTMLButtonElement>('.reading-word') : null;
     if (!word || !paper) return;
     activeWord = word;
-    for (const other of paper.querySelectorAll<HTMLButtonElement>('.reading-word')) other.tabIndex = other === word ? 0 : -1;
+    for (const other of paper.querySelectorAll<HTMLButtonElement>('.reading-word'))
+      other.tabIndex = other === word ? 0 : -1;
   }
   function handleWordKeydown(event: KeyboardEvent) {
     if (!paper || event.altKey || event.metaKey || event.ctrlKey) return;
@@ -298,7 +307,25 @@ import { page } from '$app/state';
   }
 
   function speechLocale() {
-    return ({ de: 'de-DE', en: 'en-US', fr: 'fr-FR', it: 'it-IT', es: 'es-ES', pt: 'pt-PT', uk: 'uk-UA', ru: 'ru-RU', el: 'el-GR', ar: 'ar-SA', fa: 'fa-IR', ja: 'ja-JP', zh: 'zh-CN' } as Record<string, string>)[settings.lang] ?? settings.lang;
+    return (
+      (
+        {
+          de: 'de-DE',
+          en: 'en-US',
+          fr: 'fr-FR',
+          it: 'it-IT',
+          es: 'es-ES',
+          pt: 'pt-PT',
+          uk: 'uk-UA',
+          ru: 'ru-RU',
+          el: 'el-GR',
+          ar: 'ar-SA',
+          fa: 'fa-IR',
+          ja: 'ja-JP',
+          zh: 'zh-CN',
+        } as Record<string, string>
+      )[settings.lang] ?? settings.lang
+    );
   }
 
   // Reads the tapped word aloud in the word sheet: the natural clip when the learner chose the
@@ -318,7 +345,10 @@ import { page } from '$app/state';
       const utterance = new SpeechSynthesisUtterance(word);
       utterance.lang = speechLocale();
       utterance.rate = 0.84;
-      utterance.voice = voices.find((voice) => voice.lang.toLowerCase().startsWith(settings.lang)) ?? voices.find((voice) => voice.default) ?? null;
+      utterance.voice =
+        voices.find((voice) => voice.lang.toLowerCase().startsWith(settings.lang)) ??
+        voices.find((voice) => voice.default) ??
+        null;
       await new Promise<void>((resolve) => {
         utterance.onend = () => resolve();
         utterance.onerror = () => resolve();
@@ -330,13 +360,23 @@ import { page } from '$app/state';
   }
 
   function handleKeydown(event: KeyboardEvent) {
-    if (event.key === 'Escape' && sheet) { closeSheet(); return; }
+    if (event.key === 'Escape' && sheet) {
+      closeSheet();
+      return;
+    }
     if (sheet || event.metaKey || event.ctrlKey || event.altKey) return;
-    if (event.target instanceof Element && event.target.closest('input, textarea, select, [contenteditable="true"], dialog')) return;
+    if (
+      event.target instanceof Element &&
+      event.target.closest('input, textarea, select, [contenteditable="true"], dialog')
+    )
+      return;
     // On a desktop the next open question answers by number, like the other quizzes.
     if (!current) return;
     // Same order as on screen: the questions and their options are shuffled the same way there.
-    const shown = shuffled(current.questions.map((question, index) => ({ question, index })), 0);
+    const shown = shuffled(
+      current.questions.map((question, index) => ({ question, index })),
+      0,
+    );
     const next = shown.find(({ index }) => !currentSolved[index]);
     if (!next) return;
     const options = shuffled(next.question.options, next.index + 1);
@@ -419,7 +459,7 @@ import { page } from '$app/state';
         solved: answers,
         wrong: misses,
         title: item.title,
-        remaining: Math.max(0, item.questions.length - answered)
+        remaining: Math.max(0, item.questions.length - answered),
       };
       localStorage.setItem(PROGRESS_KEY, JSON.stringify(snapshot));
     } catch {
@@ -438,16 +478,31 @@ import { page } from '$app/state';
 
 {#snippet readingWords(text: string, paragraph: number)}
   {#each tokenizeReadingText(text) as token, index (index)}
-    {@const info = token.word ? lookupReadingWord(settings.lang, token.text, { text, start: token.start, end: token.end }) : null}
+    {@const info = token.word
+      ? lookupReadingWord(settings.lang, token.text, { text, start: token.start, end: token.end })
+      : null}
     {@const character = token.word ? matchReadingCharacter(settings.lang, current?.cast ?? [], token.text) : null}
     {#if character}
-      <button type="button" tabindex="-1" class="reading-word reading-character" class:highlighted={isHighlighted(paragraph, token)} onclick={(event) => void openCharacter(character, event.currentTarget)}>{token.text}</button>
+      <button
+        type="button"
+        tabindex="-1"
+        class="reading-word reading-character"
+        class:highlighted={isHighlighted(paragraph, token)}
+        onclick={(event) => void openCharacter(character, event.currentTarget)}>{token.text}</button
+      >
     {:else if token.word && isReadingArticle(token.text)}
       {@const noun = readingArticleNoun(settings.lang, text, token.start, token.end)}
       {#if noun}
         {@const nounInfo = lookupReadingWord(settings.lang, noun.text, { text, start: noun.start, end: noun.end })}
         {#if nounInfo}
-          <button type="button" tabindex="-1" class="reading-word reading-article" onclick={(event) => void openArticle(nounInfo, { paragraph, start: noun.start, end: noun.end }, event.currentTarget)}>{token.text}</button>
+          <button
+            type="button"
+            tabindex="-1"
+            class="reading-word reading-article"
+            onclick={(event) =>
+              void openArticle(nounInfo, { paragraph, start: noun.start, end: noun.end }, event.currentTarget)}
+            >{token.text}</button
+          >
         {:else}
           {token.text}
         {/if}
@@ -455,7 +510,14 @@ import { page } from '$app/state';
         {token.text}
       {/if}
     {:else if info}
-      <button type="button" tabindex="-1" class="reading-word" class:marked={markedWords.has(info.word)} class:highlighted={isHighlighted(paragraph, token)} onclick={(event) => void openWord(info, event.currentTarget)}>{token.text}</button>
+      <button
+        type="button"
+        tabindex="-1"
+        class="reading-word"
+        class:marked={markedWords.has(info.word)}
+        class:highlighted={isHighlighted(paragraph, token)}
+        onclick={(event) => void openWord(info, event.currentTarget)}>{token.text}</button
+      >
     {:else}
       {token.text}
     {/if}
@@ -466,7 +528,13 @@ import { page } from '$app/state';
   <title>{current ? `${current.title} · WordCircle` : `${labels.title} · WordCircle`}</title>
 </svelte:head>
 
-<section class="reading-view" aria-label={labels.title} dir={interfaceDirection} lang={settings.interfaceLocale} inert={sheet !== null}>
+<section
+  class="reading-view"
+  aria-label={labels.title}
+  dir={interfaceDirection}
+  lang={settings.interfaceLocale}
+  inert={sheet !== null}
+>
   {#if current}
     <header class="reading-header">
       <p class="reading-kicker">{labels.kicker} · {current.level.toUpperCase()}</p>
@@ -486,7 +554,9 @@ import { page } from '$app/state';
           <li>
             <button type="button" class:active={item.id === current.id} onclick={() => select(item.id)}>
               <span class="reading-shelf-level">{item.level.toUpperCase()}</span>
-              <span class="reading-shelf-title" lang={item.language} dir={scriptDirection(item.language)}>{item.title}</span>
+              <span class="reading-shelf-title" lang={item.language} dir={scriptDirection(item.language)}
+                >{item.title}</span
+              >
               <span class="reading-shelf-kind">{item.kind === 'text' ? labels.textKind : labels.storyKind}</span>
               {#if shelf.done}
                 <span class="reading-shelf-done" aria-label={labels.allSolved}><IconCheck /></span>
@@ -500,7 +570,14 @@ import { page } from '$app/state';
     </details>
 
     <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-    <article class="reading-paper" bind:this={paper} lang={current.language} dir={scriptDirection(current.language)} onfocusin={handleWordFocus} onkeydown={handleWordKeydown}>
+    <article
+      class="reading-paper"
+      bind:this={paper}
+      lang={current.language}
+      dir={scriptDirection(current.language)}
+      onfocusin={handleWordFocus}
+      onkeydown={handleWordKeydown}
+    >
       {#each paragraphs as paragraph, index (index)}
         <p class="reading-paragraph">{@render readingWords(paragraph, index)}</p>
       {/each}
@@ -509,18 +586,31 @@ import { page } from '$app/state';
     {#if current.keyWords.length}
       <details class="reading-words">
         <summary>{labels.words} <small>{num(current.keyWords.length)}</small></summary>
-        <ul>{#each current.keyWords as word (word)}<li>{word}</li>{/each}</ul>
+        <ul>
+          {#each current.keyWords as word (word)}<li>{word}</li>{/each}
+        </ul>
       </details>
     {/if}
 
     {#if current.questions.length}
       <section class="reading-questions" aria-label={labels.questions}>
         <h2>{labels.questions}</h2>
-        <p class="reading-keys" aria-hidden="true">{m.reading_keys({ count: current.questions.find((_, index) => !currentSolved[index])?.options.length ?? current.questions[0]!.options.length }, { locale: settings.interfaceLocale })}</p>
+        <p class="reading-keys" aria-hidden="true">
+          {m.reading_keys(
+            {
+              count:
+                current.questions.find((_, index) => !currentSolved[index])?.options.length ??
+                current.questions[0]!.options.length,
+            },
+            { locale: settings.interfaceLocale },
+          )}
+        </p>
         <ol>
-          {#each shuffled(current.questions.map((question, index) => ({ question, index })), 0) as { question, index } (index)}
+          {#each shuffled( current.questions.map( (question, index) => ({ question, index }) ), 0 ) as { question, index } (index)}
             <li class:solved={currentSolved[index]}>
-              <span class="reading-question-badge" aria-hidden="true">{#if currentSolved[index]}<IconCheck />{:else}<IconQuestion />{/if}</span>
+              <span class="reading-question-badge" aria-hidden="true"
+                >{#if currentSolved[index]}<IconCheck />{:else}<IconQuestion />{/if}</span
+              >
               <div>
                 <p>{question.prompt}</p>
                 <!-- The options stay in place after the answer: the right one turns green with a check,
@@ -529,7 +619,21 @@ import { page } from '$app/state';
                   {#each shuffled(question.options, index + 1) as option (option)}
                     {@const missed = currentWrong[index]?.includes(option)}
                     {@const right = Boolean(currentSolved[index]) && isCorrectAnswer(question, option)}
-                    <button type="button" class="btn-play btn-play-choice" class:missed class:right class:learn-correct={lastAnswered === index && right} class:learn-wrong={lastAnswered === index && missed} disabled={missed || Boolean(currentSolved[index])} onclick={() => choose(option, index)}><span>{option}</span><span class="reading-mark">{#if right}<IconCheck aria-hidden="true" />{:else if missed}<IconClose aria-hidden="true" />{/if}</span></button>
+                    <button
+                      type="button"
+                      class="btn-play btn-play-choice"
+                      class:missed
+                      class:right
+                      class:learn-correct={lastAnswered === index && right}
+                      class:learn-wrong={lastAnswered === index && missed}
+                      disabled={missed || Boolean(currentSolved[index])}
+                      onclick={() => choose(option, index)}
+                      ><span>{option}</span><span class="reading-mark"
+                        >{#if right}<IconCheck aria-hidden="true" />{:else if missed}<IconClose
+                            aria-hidden="true"
+                          />{/if}</span
+                      ></button
+                    >
                   {/each}
                 </div>
               </div>
@@ -538,28 +642,46 @@ import { page } from '$app/state';
         </ol>
         {#if answered === current.questions.length}
           <div class="reading-recap">
-            <p class="reading-score">{m.story_score({ correct: num(firstTry), total: num(current.questions.length) }, { locale: settings.interfaceLocale })}</p>
+            <p class="reading-score">
+              {m.story_score(
+                { correct: num(firstTry), total: num(current.questions.length) },
+                { locale: settings.interfaceLocale },
+              )}
+            </p>
             <div class="reading-recap-actions">
               {#if current.keyWords.length}
-                <button type="button" class="btn-play btn-play-soft reading-nav" onclick={markKeyWords}>{labels.recapMark}</button>
+                <button type="button" class="btn-play btn-play-soft reading-nav" onclick={markKeyWords}
+                  >{labels.recapMark}</button
+                >
               {/if}
               {#if nextItem}
-                <button type="button" class="btn-play btn-play-ink reading-nav" onclick={() => void select(nextItem.id)}>{labels.recapNext}</button>
+                <button type="button" class="btn-play btn-play-ink reading-nav" onclick={() => void select(nextItem.id)}
+                  >{labels.recapNext}</button
+                >
               {/if}
             </div>
           </div>
         {:else}
-          <p class="reading-score">{m.story_reading_progress({ answered: num(answered), total: num(current.questions.length) }, { locale: settings.interfaceLocale })}</p>
+          <p class="reading-score">
+            {m.story_reading_progress(
+              { answered: num(answered), total: num(current.questions.length) },
+              { locale: settings.interfaceLocale },
+            )}
+          </p>
         {/if}
       </section>
     {/if}
 
     <footer class="reading-footer">
       {#if previousItem}
-        <button type="button" class="btn-play btn-play-soft reading-nav" onclick={() => void select(previousItem.id)}><IconChevronLeft aria-hidden="true" class="rtl:rotate-180" /><span>{labels.previous}</span></button>
+        <button type="button" class="btn-play btn-play-soft reading-nav" onclick={() => void select(previousItem.id)}
+          ><IconChevronLeft aria-hidden="true" class="rtl:rotate-180" /><span>{labels.previous}</span></button
+        >
       {/if}
       {#if nextItem}
-        <button type="button" class="btn-play btn-play-ink reading-nav" onclick={() => void select(nextItem.id)}><span>{labels.next}</span><IconChevronRight aria-hidden="true" class="rtl:rotate-180" /></button>
+        <button type="button" class="btn-play btn-play-ink reading-nav" onclick={() => void select(nextItem.id)}
+          ><span>{labels.next}</span><IconChevronRight aria-hidden="true" class="rtl:rotate-180" /></button
+        >
       {/if}
     </footer>
   {:else}
@@ -569,19 +691,40 @@ import { page } from '$app/state';
 
 {#if sheet}
   <div class="word-sheet-layer">
-    <button type="button" class="word-sheet-backdrop" tabindex="-1" aria-label={labels.close} onclick={closeSheet}></button>
-    <div class="word-sheet" bind:this={sheetElement} role="dialog" aria-modal="true" aria-labelledby="word-sheet-title" tabindex="-1" onkeydown={trapFocus}>
+    <button type="button" class="word-sheet-backdrop" tabindex="-1" aria-label={labels.close} onclick={closeSheet}
+    ></button>
+    <div
+      class="word-sheet"
+      bind:this={sheetElement}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="word-sheet-title"
+      tabindex="-1"
+      onkeydown={trapFocus}
+    >
       <header>
         <div class="word-sheet-heading">
           {#if sheet.kind === 'character'}
             <p>{labels.character}</p>
             <h2 id="word-sheet-title" lang={current?.language}>{sheet.name}</h2>
           {:else}
-            <p>{typeLabel(sheet.info.type)}{#if genderLabel(sheet.info.gender)} · {genderLabel(sheet.info.gender)}{/if}{#if sheet.info.type === 'noun'} · {sheet.info.number === 'plural' ? labels.plural : labels.singular}{/if}</p>
-            <h2 id="word-sheet-title" lang={settings.lang} dir={scriptDirection(settings.lang)}>{sheet.info.display}</h2>
+            <p>
+              {typeLabel(sheet.info.type)}{#if genderLabel(sheet.info.gender)}
+                · {genderLabel(sheet.info.gender)}{/if}{#if sheet.info.type === 'noun'}
+                · {sheet.info.number === 'plural' ? labels.plural : labels.singular}{/if}
+            </p>
+            <h2 id="word-sheet-title" lang={settings.lang} dir={scriptDirection(settings.lang)}>
+              {sheet.info.display}
+            </h2>
           {/if}
         </div>
-        <button type="button" class="word-sheet-close" bind:this={closeButton} aria-label={labels.close} onclick={closeSheet}><IconClose aria-hidden="true" /></button>
+        <button
+          type="button"
+          class="word-sheet-close"
+          bind:this={closeButton}
+          aria-label={labels.close}
+          onclick={closeSheet}><IconClose aria-hidden="true" /></button
+        >
       </header>
 
       {#if sheet.kind === 'character'}
@@ -613,14 +756,32 @@ import { page } from '$app/state';
         {/if}
 
         <div class="word-sheet-actions">
-          <button type="button" class="btn-play btn-play-soft word-sheet-speak" onclick={() => void speakWord(info.spelling)} disabled={speaking} aria-label={labels.speak}>
+          <button
+            type="button"
+            class="btn-play btn-play-soft word-sheet-speak"
+            onclick={() => void speakWord(info.spelling)}
+            disabled={speaking}
+            aria-label={labels.speak}
+          >
             <IconVolume aria-hidden="true" /><span>{labels.speak}</span>
           </button>
-          <button type="button" class="btn-play btn-play-soft word-sheet-mark" class:active={markedWords.has(sheet.info.word)} onclick={toggleMark}>
+          <button
+            type="button"
+            class="btn-play btn-play-soft word-sheet-mark"
+            class:active={markedWords.has(sheet.info.word)}
+            onclick={toggleMark}
+          >
             {markedWords.has(sheet.info.word) ? labels.unmark : labels.mark}
           </button>
-          <a class="word-sheet-link" href={`/dictionary?word=${encodeURIComponent(sheet.info.word)}`}>{m.dictionary_title({}, { locale: settings.interfaceLocale })}</a>
-          <a class="word-sheet-link" href={wiktionaryUrl(settings.lang, sheet.info.spelling)} target="_blank" rel="noreferrer">{labels.explain}</a>
+          <a class="word-sheet-link" href={`/dictionary?word=${encodeURIComponent(sheet.info.word)}`}
+            >{m.dictionary_title({}, { locale: settings.interfaceLocale })}</a
+          >
+          <a
+            class="word-sheet-link"
+            href={wiktionaryUrl(settings.lang, sheet.info.spelling)}
+            target="_blank"
+            rel="noreferrer">{labels.explain}</a
+          >
           <p class="word-sheet-hint">{labels.markHint}</p>
         </div>
       {/if}
@@ -629,168 +790,880 @@ import { page } from '$app/state';
 {/if}
 
 <style>
-  .reading-view { flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:.8rem;padding:clamp(.65rem,3vw,1.1rem) clamp(.7rem,3.4vw,1.35rem) clamp(1rem,3vw,1.3rem);overflow-y:auto; }
-  .reading-header { display:grid;justify-items:center;gap:.28rem;padding-top:.3rem;text-align:center; }
-  .reading-kicker { margin:0;color:#a45e38;font-family:'DM Sans',sans-serif;font-size:.8125rem;font-weight:900;letter-spacing:.16em;text-transform:uppercase; }
-  .reading-header h1 { margin:0;color:#172a45;font-family:'DM Serif Display',serif;font-size:clamp(1.6rem,7vw,2.3rem);font-weight:400;letter-spacing:-.03em;line-height:1.02; }
-  .reading-subtitle { max-width:34rem;color:#596477;font-family:'DM Sans',sans-serif;font-size:.9rem;font-weight:700;letter-spacing:0;line-height:1.45; }
-  .reading-hint { margin:.2rem 0 0;color:#5d6878;font-family:'DM Sans',sans-serif;font-size:.8125rem;font-weight:600;letter-spacing:0;line-height:1.4; }
-  .reading-shelf { width:min(100%,44rem);margin:0 auto;border:1px solid rgba(23,42,69,.16);border-radius:.9rem;background:rgba(255,253,247,.82); }
-  .reading-shelf summary { display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.5rem .72rem;cursor:pointer;color:#172a45;font-family:'DM Sans',sans-serif;font-size:.84rem;font-weight:900;letter-spacing:.03em;list-style:none; }
-  .reading-shelf summary::-webkit-details-marker { display:none; }
-  .reading-shelf summary span { display:inline-flex;align-items:center;gap:.4rem; }
-  .reading-shelf summary :global(svg) { width:1rem;height:1rem;color:#a45e38; }
-  .reading-shelf summary small { color:#a45e38;font-size:.8125rem;font-weight:900; }
-  .reading-shelf ul { display:grid;gap:.25rem;margin:0;padding:0 .45rem .55rem;list-style:none;max-height:16rem;overflow-y:auto; }
-  .reading-shelf button { display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.5rem;width:100%;padding:.42rem .5rem;border:1px solid transparent;border-radius:.55rem;background:transparent;color:#172a45;text-align:start;cursor:pointer; }
-  .reading-shelf button:hover { background:rgba(247,226,176,.45); }
-  .reading-shelf button.active { border-color:rgba(23,42,69,.3);background:#f7e2b0; }
-  .reading-shelf button:focus-visible { outline:2px solid #e6a527;outline-offset:2px; }
-  .reading-shelf-level { min-width:1.5rem;color:#a45e38;font-family:'DM Sans',sans-serif;font-size:.8125rem;font-weight:900;letter-spacing:.06em; }
-  .reading-shelf-title { overflow:hidden;font-family:'DM Sans',sans-serif;font-size:.9rem;font-weight:800;text-overflow:ellipsis;white-space:nowrap; }
-  .reading-shelf-kind { color:#596477;font-family:'DM Sans',sans-serif;font-size:.8125rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase; }
-  .reading-shelf-count { margin-inline-start:auto;color:#5d6878;font-size:.75rem;font-weight:900;font-variant-numeric:tabular-nums; }
-  .reading-shelf-done { margin-inline-start:auto;display:grid;place-items:center;width:1.1rem;height:1.1rem;border-radius:50%;background:#34824d;color:#fffdf7; }
-  .reading-shelf-done :global(svg) { width:.75rem;height:.75rem; }
-  .reading-paper { width:min(100%,44rem);margin:0 auto;padding:clamp(1.15rem,5.4vw,2.2rem) clamp(.95rem,5vw,2.2rem);border:1px solid rgba(23,42,69,.16);border-radius:1.1rem;background:#fffdf7;box-shadow:0 8px 22px rgba(23,42,69,.07);scroll-margin-top:.8rem; }
-  .reading-paragraph { margin:0 0 .95em;color:#243449;font-family:'DM Sans',sans-serif;font-size:clamp(.94rem,3.8vw,1.02rem);font-weight:500;line-height:1.85;overflow-wrap:break-word;text-wrap:pretty; }
-  .reading-paragraph:last-child { margin-bottom:0; }
-  .reading-word { display:inline;margin:0;padding:0 .02em;border:0;border-radius:.22rem;background:transparent;color:inherit;font:inherit;line-height:inherit;text-align:inherit;text-decoration-line:underline;text-decoration-style:dotted;text-decoration-color:transparent;text-underline-offset:.18em;cursor:pointer; }
-  .reading-word:hover { background:rgba(247,226,176,.55);text-decoration-color:#e6a527; }
-  .reading-word:focus-visible { outline:2px solid #e6a527;outline-offset:1px; }
-  .reading-word.marked { background:rgba(217,123,108,.2);text-decoration-color:#c9604e; }
-  .reading-word.marked:hover { background:rgba(217,123,108,.3); }
-  .reading-word.highlighted { background:#f7e2b0;text-decoration-color:#c9862b; }
-  .reading-character { text-decoration-line:none; }
-  .reading-character:hover { background:rgba(164,94,56,.14); }
-  .reading-article { text-decoration-color:rgba(164,94,56,.32); }
-  .reading-words { width:min(100%,44rem);margin:0 auto;border:1px dashed rgba(23,42,69,.24);border-radius:.9rem;background:rgba(255,253,247,.7); }
-  .reading-words summary { padding:.55rem .8rem;cursor:pointer;color:#172a45;font-family:'DM Sans',sans-serif;font-size:.875rem;font-weight:900;list-style:none; }
-  .reading-words summary::-webkit-details-marker { display:none; }
-  .reading-words summary small { color:#a45e38;font-size:.8125rem;font-weight:900; }
-  .reading-words ul { display:flex;flex-wrap:wrap;gap:.3rem;margin:0;padding:0 .65rem .7rem;list-style:none; }
-  .reading-words li { padding:.22rem .5rem;border:1px solid rgba(23,42,69,.18);border-radius:999px;background:#f7e2b0;color:#172a45;font-family:'DM Sans',sans-serif;font-size:.8125rem;font-weight:800; }
-  .reading-questions { width:min(100%,44rem);margin:0 auto;display:grid;gap:.55rem;padding:clamp(.85rem,4vw,1.2rem);border:1px solid rgba(23,42,69,.2);border-radius:1.15rem;background:#fffdf7;box-shadow:0 8px 20px rgba(23,42,69,.07); }
-  .reading-questions h2 { margin:0;color:#172a45;font-family:'DM Serif Display',serif;font-size:1.15rem;font-weight:400; }
-  .reading-questions ol { display:grid;gap:.55rem;margin:0;padding:0;list-style:none; }
-  .reading-questions li { display:grid;grid-template-columns:auto minmax(0,1fr);gap:.5rem;padding:.6rem .65rem;border:1px solid rgba(23,42,69,.14);border-radius:.75rem;background:#fbf7ee; }
-  .reading-question-badge { display:grid;place-items:center;width:1.5rem;height:1.5rem;border-radius:50%;background:#f7e2b0;color:#a45e38; }
-  .reading-question-badge :global(svg) { width:.9rem;height:.9rem; }
-  .reading-questions li.solved .reading-question-badge { background:#cfe6d4;color:#34824d; }
-  .reading-questions li p { margin:0;color:#172a45;font-family:'DM Sans',sans-serif;font-size:.9rem;font-weight:800;line-height:1.4; }
-  .reading-options { display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.45rem; }
-  .reading-keys { margin:-.15rem 0 0;color:#5d6878;font-size:.75rem;font-weight:800;letter-spacing:.04em; }
-  @media (pointer: coarse) { .reading-keys { display:none; } }
-  .reading-options button { flex:1 1 10rem; }
-  /* a wrong pick turns red and stays readable (not greyed out like a disabled button) */
-  .reading-options button { justify-content:space-between;gap:.5rem;text-align:start; }
-  .reading-mark { flex:none;display:grid;place-items:center;width:1.2rem;height:1.2rem; }
-  .reading-mark :global(svg) { width:1.2rem;height:1.2rem; }
-  .reading-options button:disabled:not(.missed):not(.right) { opacity:.45;box-shadow:var(--play-shadow-press); }
-  .reading-options button.right { opacity:1;border-color:var(--play-line);background:#34824d;color:#fffdf7;animation:play-pop .38s var(--play-ease) both; }
-  .reading-options button.missed { opacity:1;border-color:#c0392b;background:#fdecea;color:#b03224;box-shadow:none;animation:reading-shake .3s ease; }
-  .reading-options button.missed :global(svg) { color:#c0392b; }
-  @keyframes reading-shake { 0%,100% { translate:0 0; } 25% { translate:-4px 0; } 60% { translate:3px 0; } }
-  :global(html.dark) .reading-options button.missed { border-color:#f08a7e;background:rgba(192,57,43,.22);color:#ffc2b8; }
-  @media (prefers-reduced-motion:reduce) { .reading-options button.missed,.reading-options button.right { animation:none; } }
-  .reading-score { margin:0;padding-top:.15rem;text-align:center;color:#596477;font-family:'DM Sans',sans-serif;font-size:.84rem;font-weight:800; }
-  .reading-recap { display:grid;gap:.5rem;padding:.35rem 0 .1rem;border-top:1px dashed rgba(23,42,69,.2); }
-  .reading-recap-actions { display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem; }
-  .reading-footer { display:flex;flex-wrap:wrap;justify-content:center;gap:.45rem;width:min(100%,44rem);margin:0 auto;padding-bottom:.4rem; }
-  .reading-nav { display:inline-flex;align-items:center;gap:.3rem;min-height:2.4rem;font-size:.875rem; }
-  .reading-nav :global(svg) { width:1rem;height:1rem; }
-  .reading-empty { margin:auto;max-width:24rem;text-align:center;color:#596477;font-family:'DM Sans',sans-serif;font-size:.95rem;font-weight:800; }
-  .word-sheet-layer { position:fixed;inset:0;z-index:70;display:flex;align-items:flex-end;justify-content:center; }
-  .word-sheet-backdrop { position:absolute;inset:0;border:0;background:rgba(12,24,40,.52);cursor:pointer; }
-  .word-sheet { position:relative;z-index:1;display:grid;gap:.75rem;width:min(100%,34rem);max-height:calc(100dvh - 2.5rem);overflow-y:auto;padding:.95rem 1rem calc(1rem + env(safe-area-inset-bottom));border:1px solid rgba(23,42,69,.2);border-bottom:0;border-radius:1.1rem 1.1rem 0 0;background:#fffdf7;box-shadow:0 -12px 34px rgba(23,42,69,.22);animation:word-sheet-in .17s ease-out; }
-  .word-sheet header { display:flex;align-items:flex-start;justify-content:space-between;gap:.6rem; }
-  .word-sheet-heading p { margin:0;color:#a45e38;font-family:'DM Sans',sans-serif;font-size:.8125rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase; }
-  .word-sheet-heading h2 { margin:.12rem 0 0;color:#172a45;font-family:'DM Serif Display',serif;font-size:clamp(1.4rem,6vw,1.8rem);font-weight:400;letter-spacing:-.02em;line-height:1.1; }
-  .word-sheet-close { display:grid;place-items:center;flex:0 0 auto;width:2rem;height:2rem;border:1px solid rgba(23,42,69,.2);border-radius:50%;background:#fbf7ee;color:#172a45;cursor:pointer; }
-  .word-sheet-close:hover { background:#f7e2b0; }
-  .word-sheet-close:focus-visible { outline:2px solid #e6a527;outline-offset:2px; }
-  .word-sheet-close :global(svg) { width:1.1rem;height:1.1rem; }
-  .character-portrait { display:grid;place-items:center;width:min(11.5rem,48vw);aspect-ratio:120/150;margin:.15rem auto .35rem;padding:.5rem;border:1px solid rgba(23,42,69,.14);border-radius:.9rem;background:radial-gradient(circle at 50% 34%,#f7e2b0 0%,#fffdf7 72%); }
-  .character-portrait :global(svg) { width:100%;height:100%; }
-  .word-sheet-block { display:grid;gap:.25rem; }
-  .word-sheet-block h3 { margin:0;color:#596477;font-family:'DM Sans',sans-serif;font-size:.8125rem;font-weight:900;letter-spacing:.13em;text-transform:uppercase; }
-  .word-sheet-block p { margin:0;color:#243449;font-family:'DM Sans',sans-serif;font-size:.95rem;font-weight:500;line-height:1.6; }
-  .word-sheet-cases { display:grid;gap:.28rem;margin:0; }
-  .word-sheet-cases div { display:flex;align-items:baseline;justify-content:space-between;gap:.6rem;padding:.34rem .55rem;border:1px solid rgba(23,42,69,.13);border-radius:.5rem;background:#fbf7ee; }
-  .word-sheet-cases div.current { border-color:#e6a527;background:#f7e2b0; }
-  .word-sheet-cases dt { display:flex;align-items:center;gap:.35rem;color:#596477;font-family:'DM Sans',sans-serif;font-size:.875rem;font-weight:800; }
-  .word-sheet-cases div.current dt { color:#172a45;font-weight:900; }
-  .word-sheet-cases dt small { padding:.12rem .34rem;border-radius:999px;background:#e6a527;color:#172a45;font-size:.8125rem;font-weight:900;letter-spacing:.01em; }
-  .word-sheet-cases dd { margin:0;color:#172a45;font-family:'DM Sans',sans-serif;font-size:.9rem;font-weight:900; }
-  .word-sheet-actions { display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;padding-top:.15rem; }
-  .word-sheet-speak { display:inline-flex;align-items:center;justify-content:center;gap:.3rem;flex:0 1 auto;min-height:2.4rem;font-size:.875rem; }
-  .word-sheet-speak :global(svg) { width:1rem;height:1rem; }
-  .word-sheet-speak[disabled] { opacity:.55;cursor:progress; }
-  .word-sheet-mark { flex:1 1 12rem;min-height:2.4rem;font-size:.875rem; }
-  .word-sheet-mark.active { border-color:rgba(201,96,78,.5);background:rgba(217,123,108,.22); }
-  .word-sheet-link { flex:1 1 10rem;padding:.5rem .6rem;border-radius:.65rem;color:#a45e38;font-family:'DM Sans',sans-serif;font-size:.84rem;font-weight:900;text-align:center;text-decoration:underline;text-underline-offset:.16em; }
-  .word-sheet-link:hover { background:rgba(247,226,176,.5); }
-  .word-sheet-hint { flex:1 1 100%;margin:0;color:#596477;font-family:'DM Sans',sans-serif;font-size:.8125rem;font-weight:700;line-height:1.35;text-align:center; }
-  @keyframes word-sheet-in { from { opacity:0;transform:translateY(1.1rem); } to { opacity:1;transform:none; } }
-  @media (prefers-reduced-motion:reduce) { .word-sheet { animation:none; } }
-  /* On a desktop the word sheet is a centred dialog, not a bottom sheet. */
-  @media (min-width:700px) {
-    .word-sheet-layer { align-items:center;padding:1.5rem; }
-    .word-sheet { max-height:calc(100dvh - 3rem);border-bottom:1px solid rgba(23,42,69,.2);border-radius:1.1rem;box-shadow:0 20px 60px rgba(23,42,69,.3); }
+  .reading-view {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    padding: clamp(0.65rem, 3vw, 1.1rem) clamp(0.7rem, 3.4vw, 1.35rem) clamp(1rem, 3vw, 1.3rem);
+    overflow-y: auto;
   }
-  @media (min-width:640px) {
-    .reading-header h1 { font-size:clamp(2rem,5vw,2.6rem); }
-    .reading-subtitle { font-size:.95rem; }
-    .reading-shelf-title { font-size:.9rem; }
-    .reading-paragraph { font-size:1.03rem; }
+  .reading-header {
+    display: grid;
+    justify-items: center;
+    gap: 0.28rem;
+    padding-top: 0.3rem;
+    text-align: center;
+  }
+  .reading-kicker {
+    margin: 0;
+    color: #a45e38;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8125rem;
+    font-weight: 900;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .reading-header h1 {
+    margin: 0;
+    color: #172a45;
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.6rem, 7vw, 2.3rem);
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    line-height: 1.02;
+  }
+  .reading-subtitle {
+    max-width: 34rem;
+    color: #596477;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0;
+    line-height: 1.45;
+  }
+  .reading-hint {
+    margin: 0.2rem 0 0;
+    color: #5d6878;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    line-height: 1.4;
+  }
+  .reading-shelf {
+    width: min(100%, 44rem);
+    margin: 0 auto;
+    border: 1px solid rgba(23, 42, 69, 0.16);
+    border-radius: 0.9rem;
+    background: rgba(255, 253, 247, 0.82);
+  }
+  .reading-shelf summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.5rem 0.72rem;
+    cursor: pointer;
+    color: #172a45;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.84rem;
+    font-weight: 900;
+    letter-spacing: 0.03em;
+    list-style: none;
+  }
+  .reading-shelf summary::-webkit-details-marker {
+    display: none;
+  }
+  .reading-shelf summary span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .reading-shelf summary :global(svg) {
+    width: 1rem;
+    height: 1rem;
+    color: #a45e38;
+  }
+  .reading-shelf summary small {
+    color: #a45e38;
+    font-size: 0.8125rem;
+    font-weight: 900;
+  }
+  .reading-shelf ul {
+    display: grid;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0 0.45rem 0.55rem;
+    list-style: none;
+    max-height: 16rem;
+    overflow-y: auto;
+  }
+  .reading-shelf button {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0.42rem 0.5rem;
+    border: 1px solid transparent;
+    border-radius: 0.55rem;
+    background: transparent;
+    color: #172a45;
+    text-align: start;
+    cursor: pointer;
+  }
+  .reading-shelf button:hover {
+    background: rgba(247, 226, 176, 0.45);
+  }
+  .reading-shelf button.active {
+    border-color: rgba(23, 42, 69, 0.3);
+    background: #f7e2b0;
+  }
+  .reading-shelf button:focus-visible {
+    outline: 2px solid #e6a527;
+    outline-offset: 2px;
+  }
+  .reading-shelf-level {
+    min-width: 1.5rem;
+    color: #a45e38;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8125rem;
+    font-weight: 900;
+    letter-spacing: 0.06em;
+  }
+  .reading-shelf-title {
+    overflow: hidden;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 800;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .reading-shelf-kind {
+    color: #596477;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8125rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .reading-shelf-count {
+    margin-inline-start: auto;
+    color: #5d6878;
+    font-size: 0.75rem;
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+  }
+  .reading-shelf-done {
+    margin-inline-start: auto;
+    display: grid;
+    place-items: center;
+    width: 1.1rem;
+    height: 1.1rem;
+    border-radius: 50%;
+    background: #34824d;
+    color: #fffdf7;
+  }
+  .reading-shelf-done :global(svg) {
+    width: 0.75rem;
+    height: 0.75rem;
+  }
+  .reading-paper {
+    width: min(100%, 44rem);
+    margin: 0 auto;
+    padding: clamp(1.15rem, 5.4vw, 2.2rem) clamp(0.95rem, 5vw, 2.2rem);
+    border: 1px solid rgba(23, 42, 69, 0.16);
+    border-radius: 1.1rem;
+    background: #fffdf7;
+    box-shadow: 0 8px 22px rgba(23, 42, 69, 0.07);
+    scroll-margin-top: 0.8rem;
+  }
+  .reading-paragraph {
+    margin: 0 0 0.95em;
+    color: #243449;
+    font-family: 'DM Sans', sans-serif;
+    font-size: clamp(0.94rem, 3.8vw, 1.02rem);
+    font-weight: 500;
+    line-height: 1.85;
+    overflow-wrap: break-word;
+    text-wrap: pretty;
+  }
+  .reading-paragraph:last-child {
+    margin-bottom: 0;
+  }
+  .reading-word {
+    display: inline;
+    margin: 0;
+    padding: 0 0.02em;
+    border: 0;
+    border-radius: 0.22rem;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    line-height: inherit;
+    text-align: inherit;
+    text-decoration-line: underline;
+    text-decoration-style: dotted;
+    text-decoration-color: transparent;
+    text-underline-offset: 0.18em;
+    cursor: pointer;
+  }
+  .reading-word:hover {
+    background: rgba(247, 226, 176, 0.55);
+    text-decoration-color: #e6a527;
+  }
+  .reading-word:focus-visible {
+    outline: 2px solid #e6a527;
+    outline-offset: 1px;
+  }
+  .reading-word.marked {
+    background: rgba(217, 123, 108, 0.2);
+    text-decoration-color: #c9604e;
+  }
+  .reading-word.marked:hover {
+    background: rgba(217, 123, 108, 0.3);
+  }
+  .reading-word.highlighted {
+    background: #f7e2b0;
+    text-decoration-color: #c9862b;
+  }
+  .reading-character {
+    text-decoration-line: none;
+  }
+  .reading-character:hover {
+    background: rgba(164, 94, 56, 0.14);
+  }
+  .reading-article {
+    text-decoration-color: rgba(164, 94, 56, 0.32);
+  }
+  .reading-words {
+    width: min(100%, 44rem);
+    margin: 0 auto;
+    border: 1px dashed rgba(23, 42, 69, 0.24);
+    border-radius: 0.9rem;
+    background: rgba(255, 253, 247, 0.7);
+  }
+  .reading-words summary {
+    padding: 0.55rem 0.8rem;
+    cursor: pointer;
+    color: #172a45;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.875rem;
+    font-weight: 900;
+    list-style: none;
+  }
+  .reading-words summary::-webkit-details-marker {
+    display: none;
+  }
+  .reading-words summary small {
+    color: #a45e38;
+    font-size: 0.8125rem;
+    font-weight: 900;
+  }
+  .reading-words ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    margin: 0;
+    padding: 0 0.65rem 0.7rem;
+    list-style: none;
+  }
+  .reading-words li {
+    padding: 0.22rem 0.5rem;
+    border: 1px solid rgba(23, 42, 69, 0.18);
+    border-radius: 999px;
+    background: #f7e2b0;
+    color: #172a45;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8125rem;
+    font-weight: 800;
+  }
+  .reading-questions {
+    width: min(100%, 44rem);
+    margin: 0 auto;
+    display: grid;
+    gap: 0.55rem;
+    padding: clamp(0.85rem, 4vw, 1.2rem);
+    border: 1px solid rgba(23, 42, 69, 0.2);
+    border-radius: 1.15rem;
+    background: #fffdf7;
+    box-shadow: 0 8px 20px rgba(23, 42, 69, 0.07);
+  }
+  .reading-questions h2 {
+    margin: 0;
+    color: #172a45;
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.15rem;
+    font-weight: 400;
+  }
+  .reading-questions ol {
+    display: grid;
+    gap: 0.55rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .reading-questions li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.5rem;
+    padding: 0.6rem 0.65rem;
+    border: 1px solid rgba(23, 42, 69, 0.14);
+    border-radius: 0.75rem;
+    background: #fbf7ee;
+  }
+  .reading-question-badge {
+    display: grid;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    background: #f7e2b0;
+    color: #a45e38;
+  }
+  .reading-question-badge :global(svg) {
+    width: 0.9rem;
+    height: 0.9rem;
+  }
+  .reading-questions li.solved .reading-question-badge {
+    background: #cfe6d4;
+    color: #34824d;
+  }
+  .reading-questions li p {
+    margin: 0;
+    color: #172a45;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 800;
+    line-height: 1.4;
+  }
+  .reading-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-top: 0.45rem;
+  }
+  .reading-keys {
+    margin: -0.15rem 0 0;
+    color: #5d6878;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+  }
+  @media (pointer: coarse) {
+    .reading-keys {
+      display: none;
+    }
+  }
+  .reading-options button {
+    flex: 1 1 10rem;
+  }
+  /* a wrong pick turns red and stays readable (not greyed out like a disabled button) */
+  .reading-options button {
+    justify-content: space-between;
+    gap: 0.5rem;
+    text-align: start;
+  }
+  .reading-mark {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+  .reading-mark :global(svg) {
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+  .reading-options button:disabled:not(.missed):not(.right) {
+    opacity: 0.45;
+    box-shadow: var(--play-shadow-press);
+  }
+  .reading-options button.right {
+    opacity: 1;
+    border-color: var(--play-line);
+    background: #34824d;
+    color: #fffdf7;
+    animation: play-pop 0.38s var(--play-ease) both;
+  }
+  .reading-options button.missed {
+    opacity: 1;
+    border-color: #c0392b;
+    background: #fdecea;
+    color: #b03224;
+    box-shadow: none;
+    animation: reading-shake 0.3s ease;
+  }
+  .reading-options button.missed :global(svg) {
+    color: #c0392b;
+  }
+  @keyframes reading-shake {
+    0%,
+    100% {
+      translate: 0 0;
+    }
+    25% {
+      translate: -4px 0;
+    }
+    60% {
+      translate: 3px 0;
+    }
+  }
+  :global(html.dark) .reading-options button.missed {
+    border-color: #f08a7e;
+    background: rgba(192, 57, 43, 0.22);
+    color: #ffc2b8;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reading-options button.missed,
+    .reading-options button.right {
+      animation: none;
+    }
+  }
+  .reading-score {
+    margin: 0;
+    padding-top: 0.15rem;
+    text-align: center;
+    color: #596477;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.84rem;
+    font-weight: 800;
+  }
+  .reading-recap {
+    display: grid;
+    gap: 0.5rem;
+    padding: 0.35rem 0 0.1rem;
+    border-top: 1px dashed rgba(23, 42, 69, 0.2);
+  }
+  .reading-recap-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.4rem;
+  }
+  .reading-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.45rem;
+    width: min(100%, 44rem);
+    margin: 0 auto;
+    padding-bottom: 0.4rem;
+  }
+  .reading-nav {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    min-height: 2.4rem;
+    font-size: 0.875rem;
+  }
+  .reading-nav :global(svg) {
+    width: 1rem;
+    height: 1rem;
+  }
+  .reading-empty {
+    margin: auto;
+    max-width: 24rem;
+    text-align: center;
+    color: #596477;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 800;
+  }
+  .word-sheet-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .word-sheet-backdrop {
+    position: absolute;
+    inset: 0;
+    border: 0;
+    background: rgba(12, 24, 40, 0.52);
+    cursor: pointer;
+  }
+  .word-sheet {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: 0.75rem;
+    width: min(100%, 34rem);
+    max-height: calc(100dvh - 2.5rem);
+    overflow-y: auto;
+    padding: 0.95rem 1rem calc(1rem + env(safe-area-inset-bottom));
+    border: 1px solid rgba(23, 42, 69, 0.2);
+    border-bottom: 0;
+    border-radius: 1.1rem 1.1rem 0 0;
+    background: #fffdf7;
+    box-shadow: 0 -12px 34px rgba(23, 42, 69, 0.22);
+    animation: word-sheet-in 0.17s ease-out;
+  }
+  .word-sheet header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.6rem;
+  }
+  .word-sheet-heading p {
+    margin: 0;
+    color: #a45e38;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8125rem;
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .word-sheet-heading h2 {
+    margin: 0.12rem 0 0;
+    color: #172a45;
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.4rem, 6vw, 1.8rem);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  .word-sheet-close {
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    width: 2rem;
+    height: 2rem;
+    border: 1px solid rgba(23, 42, 69, 0.2);
+    border-radius: 50%;
+    background: #fbf7ee;
+    color: #172a45;
+    cursor: pointer;
+  }
+  .word-sheet-close:hover {
+    background: #f7e2b0;
+  }
+  .word-sheet-close:focus-visible {
+    outline: 2px solid #e6a527;
+    outline-offset: 2px;
+  }
+  .word-sheet-close :global(svg) {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+  .character-portrait {
+    display: grid;
+    place-items: center;
+    width: min(11.5rem, 48vw);
+    aspect-ratio: 120/150;
+    margin: 0.15rem auto 0.35rem;
+    padding: 0.5rem;
+    border: 1px solid rgba(23, 42, 69, 0.14);
+    border-radius: 0.9rem;
+    background: radial-gradient(circle at 50% 34%, #f7e2b0 0%, #fffdf7 72%);
+  }
+  .character-portrait :global(svg) {
+    width: 100%;
+    height: 100%;
+  }
+  .word-sheet-block {
+    display: grid;
+    gap: 0.25rem;
+  }
+  .word-sheet-block h3 {
+    margin: 0;
+    color: #596477;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8125rem;
+    font-weight: 900;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+  }
+  .word-sheet-block p {
+    margin: 0;
+    color: #243449;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    line-height: 1.6;
+  }
+  .word-sheet-cases {
+    display: grid;
+    gap: 0.28rem;
+    margin: 0;
+  }
+  .word-sheet-cases div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.6rem;
+    padding: 0.34rem 0.55rem;
+    border: 1px solid rgba(23, 42, 69, 0.13);
+    border-radius: 0.5rem;
+    background: #fbf7ee;
+  }
+  .word-sheet-cases div.current {
+    border-color: #e6a527;
+    background: #f7e2b0;
+  }
+  .word-sheet-cases dt {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: #596477;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.875rem;
+    font-weight: 800;
+  }
+  .word-sheet-cases div.current dt {
+    color: #172a45;
+    font-weight: 900;
+  }
+  .word-sheet-cases dt small {
+    padding: 0.12rem 0.34rem;
+    border-radius: 999px;
+    background: #e6a527;
+    color: #172a45;
+    font-size: 0.8125rem;
+    font-weight: 900;
+    letter-spacing: 0.01em;
+  }
+  .word-sheet-cases dd {
+    margin: 0;
+    color: #172a45;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 900;
+  }
+  .word-sheet-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    padding-top: 0.15rem;
+  }
+  .word-sheet-speak {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+    flex: 0 1 auto;
+    min-height: 2.4rem;
+    font-size: 0.875rem;
+  }
+  .word-sheet-speak :global(svg) {
+    width: 1rem;
+    height: 1rem;
+  }
+  .word-sheet-speak[disabled] {
+    opacity: 0.55;
+    cursor: progress;
+  }
+  .word-sheet-mark {
+    flex: 1 1 12rem;
+    min-height: 2.4rem;
+    font-size: 0.875rem;
+  }
+  .word-sheet-mark.active {
+    border-color: rgba(201, 96, 78, 0.5);
+    background: rgba(217, 123, 108, 0.22);
+  }
+  .word-sheet-link {
+    flex: 1 1 10rem;
+    padding: 0.5rem 0.6rem;
+    border-radius: 0.65rem;
+    color: #a45e38;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.84rem;
+    font-weight: 900;
+    text-align: center;
+    text-decoration: underline;
+    text-underline-offset: 0.16em;
+  }
+  .word-sheet-link:hover {
+    background: rgba(247, 226, 176, 0.5);
+  }
+  .word-sheet-hint {
+    flex: 1 1 100%;
+    margin: 0;
+    color: #596477;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    line-height: 1.35;
+    text-align: center;
+  }
+  @keyframes word-sheet-in {
+    from {
+      opacity: 0;
+      transform: translateY(1.1rem);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .word-sheet {
+      animation: none;
+    }
+  }
+  /* On a desktop the word sheet is a centred dialog, not a bottom sheet. */
+  @media (min-width: 700px) {
+    .word-sheet-layer {
+      align-items: center;
+      padding: 1.5rem;
+    }
+    .word-sheet {
+      max-height: calc(100dvh - 3rem);
+      border-bottom: 1px solid rgba(23, 42, 69, 0.2);
+      border-radius: 1.1rem;
+      box-shadow: 0 20px 60px rgba(23, 42, 69, 0.3);
+    }
+  }
+  @media (min-width: 640px) {
+    .reading-header h1 {
+      font-size: clamp(2rem, 5vw, 2.6rem);
+    }
+    .reading-subtitle {
+      font-size: 0.95rem;
+    }
+    .reading-shelf-title {
+      font-size: 0.9rem;
+    }
+    .reading-paragraph {
+      font-size: 1.03rem;
+    }
   }
   /* A desktop sheet has room for the text and its questions side by side. */
-  @media (min-width:1024px) {
-    .reading-view { display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);grid-template-areas:'header header' 'shelf shelf' 'paper questions' 'words questions' 'footer footer';align-content:start;align-items:start;gap:.9rem 1.1rem; }
-    .reading-header { grid-area:header; }
-    .reading-shelf { grid-area:shelf; }
-    .reading-paper { grid-area:paper; }
-    .reading-words { grid-area:words; }
-    .reading-questions { grid-area:questions; }
-    .reading-footer { grid-area:footer; }
+  @media (min-width: 1024px) {
+    .reading-view {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      grid-template-areas: 'header header' 'shelf shelf' 'paper questions' 'words questions' 'footer footer';
+      align-content: start;
+      align-items: start;
+      gap: 0.9rem 1.1rem;
+    }
+    .reading-header {
+      grid-area: header;
+    }
+    .reading-shelf {
+      grid-area: shelf;
+    }
+    .reading-paper {
+      grid-area: paper;
+    }
+    .reading-words {
+      grid-area: words;
+    }
+    .reading-questions {
+      grid-area: questions;
+    }
+    .reading-footer {
+      grid-area: footer;
+    }
   }
   :global(html.dark) .reading-header h1,
   :global(html.dark) .reading-shelf summary,
   :global(html.dark) .reading-shelf button,
   :global(html.dark) .reading-questions h2,
   :global(html.dark) .reading-questions li p,
-  :global(html.dark) .reading-words summary { color:#fffdf7; }
+  :global(html.dark) .reading-words summary {
+    color: #fffdf7;
+  }
   :global(html.dark) .reading-subtitle,
   :global(html.dark) .reading-shelf-kind,
-  :global(html.dark) .reading-score { color:rgba(255,253,247,.68) !important; }
+  :global(html.dark) .reading-score {
+    color: rgba(255, 253, 247, 0.68) !important;
+  }
   :global(html.dark) .reading-shelf,
-  :global(html.dark) .reading-words { border-color:rgba(255,253,247,.24);background:rgba(15,30,50,.7); }
-  :global(html.dark) .reading-shelf button:hover { background:rgba(230,165,39,.16); }
-  :global(html.dark) .reading-shelf button.active { border-color:#e6a527;background:#2b4a73; }
+  :global(html.dark) .reading-words {
+    border-color: rgba(255, 253, 247, 0.24);
+    background: rgba(15, 30, 50, 0.7);
+  }
+  :global(html.dark) .reading-shelf button:hover {
+    background: rgba(230, 165, 39, 0.16);
+  }
+  :global(html.dark) .reading-shelf button.active {
+    border-color: #e6a527;
+    background: #2b4a73;
+  }
   :global(html.dark) .reading-paper,
-  :global(html.dark) .reading-questions { border-color:rgba(255,253,247,.24);background:#152b47;box-shadow:0 10px 28px rgba(0,0,0,.3); }
-  :global(html.dark) .reading-paragraph { color:rgba(255,253,247,.9); }
-  :global(html.dark) .reading-questions li { border-color:rgba(255,253,247,.14);background:rgba(255,253,247,.05); }
-  :global(html.dark) .reading-recap { border-color:rgba(255,253,247,.24); }
-  :global(html.dark) .reading-words li { border-color:rgba(255,253,247,.2);background:#2b4a73;color:#fffdf7; }
-  :global(html.dark) .reading-hint { color:rgba(255,253,247,.6); }
-  :global(html.dark) .reading-kicker { color:#e9b07d; }
-  :global(html.dark) .reading-word:hover { background:rgba(230,165,39,.2); }
-  :global(html.dark) .reading-word.marked { background:rgba(217,123,108,.28); }
-  :global(html.dark) .reading-word.highlighted { background:rgba(230,165,39,.34);text-decoration-color:#e9b07d; }
-  :global(html.dark) .reading-character:hover { background:rgba(233,176,125,.2); }
-  :global(html.dark) .word-sheet { border-color:rgba(255,253,247,.24);background:#152b47;box-shadow:0 -12px 34px rgba(0,0,0,.45); }
+  :global(html.dark) .reading-questions {
+    border-color: rgba(255, 253, 247, 0.24);
+    background: #152b47;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);
+  }
+  :global(html.dark) .reading-paragraph {
+    color: rgba(255, 253, 247, 0.9);
+  }
+  :global(html.dark) .reading-questions li {
+    border-color: rgba(255, 253, 247, 0.14);
+    background: rgba(255, 253, 247, 0.05);
+  }
+  :global(html.dark) .reading-recap {
+    border-color: rgba(255, 253, 247, 0.24);
+  }
+  :global(html.dark) .reading-words li {
+    border-color: rgba(255, 253, 247, 0.2);
+    background: #2b4a73;
+    color: #fffdf7;
+  }
+  :global(html.dark) .reading-hint {
+    color: rgba(255, 253, 247, 0.6);
+  }
+  :global(html.dark) .reading-kicker {
+    color: #e9b07d;
+  }
+  :global(html.dark) .reading-word:hover {
+    background: rgba(230, 165, 39, 0.2);
+  }
+  :global(html.dark) .reading-word.marked {
+    background: rgba(217, 123, 108, 0.28);
+  }
+  :global(html.dark) .reading-word.highlighted {
+    background: rgba(230, 165, 39, 0.34);
+    text-decoration-color: #e9b07d;
+  }
+  :global(html.dark) .reading-character:hover {
+    background: rgba(233, 176, 125, 0.2);
+  }
+  :global(html.dark) .word-sheet {
+    border-color: rgba(255, 253, 247, 0.24);
+    background: #152b47;
+    box-shadow: 0 -12px 34px rgba(0, 0, 0, 0.45);
+  }
   :global(html.dark) .word-sheet-heading h2,
-  :global(html.dark) .word-sheet-cases dd { color:#fffdf7; }
+  :global(html.dark) .word-sheet-cases dd {
+    color: #fffdf7;
+  }
   :global(html.dark) .word-sheet-block h3,
-  :global(html.dark) .word-sheet-cases dt { color:rgba(255,253,247,.7); }
-  :global(html.dark) .word-sheet-block p { color:rgba(255,253,247,.9); }
-  :global(html.dark) .word-sheet-close { border-color:rgba(255,253,247,.24);background:rgba(255,253,247,.08);color:#fffdf7; }
-  :global(html.dark) .word-sheet-cases div { border-color:rgba(255,253,247,.14);background:rgba(255,253,247,.06); }
-  :global(html.dark) .word-sheet-cases div.current { border-color:#e6a527;background:rgba(230,165,39,.18); }
-  :global(html.dark) .word-sheet-cases div.current dt { color:#fffdf7; }
-  :global(html.dark) .word-sheet-cases dt small { background:#e6a527;color:#152b47; }
-  :global(html.dark) .word-sheet-hint { color:rgba(255,253,247,.62); }
-  :global(html.dark) .character-portrait { border-color:rgba(255,253,247,.2);background:radial-gradient(circle at 50% 34%,#2b4a73 0%,#152b47 72%); }
-  :global(html.dark) .reading-shelf-count,:global(html.dark) .reading-keys,:global(html.dark) .reading-hint { color:rgba(255,253,247,.72); }
+  :global(html.dark) .word-sheet-cases dt {
+    color: rgba(255, 253, 247, 0.7);
+  }
+  :global(html.dark) .word-sheet-block p {
+    color: rgba(255, 253, 247, 0.9);
+  }
+  :global(html.dark) .word-sheet-close {
+    border-color: rgba(255, 253, 247, 0.24);
+    background: rgba(255, 253, 247, 0.08);
+    color: #fffdf7;
+  }
+  :global(html.dark) .word-sheet-cases div {
+    border-color: rgba(255, 253, 247, 0.14);
+    background: rgba(255, 253, 247, 0.06);
+  }
+  :global(html.dark) .word-sheet-cases div.current {
+    border-color: #e6a527;
+    background: rgba(230, 165, 39, 0.18);
+  }
+  :global(html.dark) .word-sheet-cases div.current dt {
+    color: #fffdf7;
+  }
+  :global(html.dark) .word-sheet-cases dt small {
+    background: #e6a527;
+    color: #152b47;
+  }
+  :global(html.dark) .word-sheet-hint {
+    color: rgba(255, 253, 247, 0.62);
+  }
+  :global(html.dark) .character-portrait {
+    border-color: rgba(255, 253, 247, 0.2);
+    background: radial-gradient(circle at 50% 34%, #2b4a73 0%, #152b47 72%);
+  }
+  :global(html.dark) .reading-shelf-count,
+  :global(html.dark) .reading-keys,
+  :global(html.dark) .reading-hint {
+    color: rgba(255, 253, 247, 0.72);
+  }
 </style>

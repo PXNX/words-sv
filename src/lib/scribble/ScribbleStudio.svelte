@@ -68,7 +68,11 @@
     <path class="art-highlight" d="M64 232q-4 24 0 44" stroke-width="3" stroke-linecap="round" />
 
     <!-- palette leaning against the jar -->
-    <path class="art-paper" d="M14 250c-8-22 8-44 32-44 20 0 28 10 24 22-2 8-12 8-14 14-3 8 6 10 2 18-4 8-38 8-44-10Z" stroke-width="3" />
+    <path
+      class="art-paper"
+      d="M14 250c-8-22 8-44 32-44 20 0 28 10 24 22-2 8-12 8-14 14-3 8 6 10 2 18-4 8-38 8-44-10Z"
+      stroke-width="3"
+    />
     <circle class="art-clay" cx="38" cy="226" r="6" stroke-width="2" />
     <circle class="art-sun" cx="58" cy="232" r="5" stroke-width="2" />
     <circle class="art-accent" cx="52" cy="248" r="5" stroke-width="2" />
@@ -95,7 +99,10 @@
       radial-gradient(circle at 50% 16%, rgba(255, 255, 255, 0.55), transparent 62%),
       radial-gradient(circle at 0 0, rgba(23, 42, 69, 0.055) 1.3px, transparent 1.9px),
       repeating-linear-gradient(0deg, transparent 0 3.4rem, rgba(23, 42, 69, 0.03) 3.4rem calc(3.4rem + 1px));
-    background-size: auto, 1.5rem 1.5rem, auto;
+    background-size:
+      auto,
+      1.5rem 1.5rem,
+      auto;
   }
   .studio-wall::after {
     content: '';
@@ -124,7 +131,9 @@
     animation: studio-breathe 9s ease-in-out infinite;
   }
   @keyframes studio-breathe {
-    50% { opacity: 0.72; }
+    50% {
+      opacity: 0.72;
+    }
   }
 
   /* The rounded front edge of the work table. */
@@ -135,7 +144,11 @@
     bottom: -2.5rem;
     height: clamp(5rem, 15vh, 8rem);
     border-radius: 50% 50% 0 0 / clamp(1.6rem, 4vw, 3.2rem) clamp(1.6rem, 4vw, 3.2rem) 0 0;
-    background: linear-gradient(180deg, color-mix(in oklch, var(--clay) 8%, var(--paper-2)), color-mix(in oklch, var(--clay) 30%, var(--paper-3)));
+    background: linear-gradient(
+      180deg,
+      color-mix(in oklch, var(--clay) 8%, var(--paper-2)),
+      color-mix(in oklch, var(--clay) 30%, var(--paper-3))
+    );
     box-shadow:
       inset 0 4px 0 color-mix(in oklch, var(--clay) 35%, var(--paper)),
       inset 0 12px 20px rgba(23, 42, 69, 0.08);
@@ -154,46 +167,154 @@
     opacity: 0.4;
     filter: blur(0.2px);
   }
-  .splash-clay { top: 16%; left: 9%; width: 2.2rem; height: 1.6rem; background: var(--clay); transform: rotate(18deg); box-shadow: 1.4rem -1rem 0 -0.5rem var(--clay), 2.6rem 0.4rem 0 -0.6rem var(--clay); }
-  .splash-sun { top: 30%; right: 7%; width: 1.8rem; height: 1.4rem; background: var(--sun); transform: rotate(-12deg); box-shadow: -1.2rem 1.1rem 0 -0.45rem var(--sun); }
-  .splash-play { top: 62%; left: 7%; width: 1.5rem; height: 1.2rem; background: var(--skill-play); transform: rotate(32deg); box-shadow: 1rem -0.7rem 0 -0.4rem var(--skill-play); }
-  .splash-ink { top: 74%; right: 9%; width: 1.2rem; height: 1rem; background: var(--ink); opacity: 0.22; transform: rotate(-24deg); }
+  .splash-clay {
+    top: 16%;
+    left: 9%;
+    width: 2.2rem;
+    height: 1.6rem;
+    background: var(--clay);
+    transform: rotate(18deg);
+    box-shadow:
+      1.4rem -1rem 0 -0.5rem var(--clay),
+      2.6rem 0.4rem 0 -0.6rem var(--clay);
+  }
+  .splash-sun {
+    top: 30%;
+    right: 7%;
+    width: 1.8rem;
+    height: 1.4rem;
+    background: var(--sun);
+    transform: rotate(-12deg);
+    box-shadow: -1.2rem 1.1rem 0 -0.45rem var(--sun);
+  }
+  .splash-play {
+    top: 62%;
+    left: 7%;
+    width: 1.5rem;
+    height: 1.2rem;
+    background: var(--skill-play);
+    transform: rotate(32deg);
+    box-shadow: 1rem -0.7rem 0 -0.4rem var(--skill-play);
+  }
+  .splash-ink {
+    top: 74%;
+    right: 9%;
+    width: 1.2rem;
+    height: 1rem;
+    background: var(--ink);
+    opacity: 0.22;
+    transform: rotate(-24deg);
+  }
 
   /* Side props: hidden until the screen is wide enough to leave room beside the panel. */
-  .studio-side { display: none; position: absolute; bottom: 2.2rem; width: clamp(9rem, 15vw, 13rem); height: auto; }
-  .studio-easel { left: clamp(1rem, 4vw, 4rem); }
-  .studio-brushes { right: clamp(1rem, 4vw, 4rem); width: clamp(8rem, 13vw, 11rem); }
+  .studio-side {
+    display: none;
+    position: absolute;
+    bottom: 2.2rem;
+    width: clamp(9rem, 15vw, 13rem);
+    height: auto;
+  }
+  .studio-easel {
+    left: clamp(1rem, 4vw, 4rem);
+  }
+  .studio-brushes {
+    right: clamp(1rem, 4vw, 4rem);
+    width: clamp(8rem, 13vw, 11rem);
+  }
 
   /* Shared ink-and-paper palette for the props. Dark mode repaints the same shapes. */
-  .art-shadow { fill: rgba(23, 42, 69, 0.14); }
-  .art-line { stroke: #172a45; fill: none; }
-  .art-grain { stroke: #172a45; fill: none; opacity: 0.35; }
-  .art-paper { fill: #fffdf7; stroke: #172a45; }
-  .art-inset { fill: color-mix(in oklch, var(--paper-2) 62%, #fffdf7); stroke: rgba(23, 42, 69, 0.35); }
-  .art-highlight { stroke: rgba(255, 255, 255, 0.85); fill: none; }
-  .art-accent { stroke: var(--skill-play); fill: none; }
-  .art-accent-soft { fill: color-mix(in oklch, var(--skill-play) 34%, #fffdf7); stroke: #172a45; }
-  .art-wood { fill: #d9b483; stroke: #172a45; }
-  .art-tape { fill: rgba(230, 165, 39, 0.55); stroke: rgba(164, 94, 56, 0.35); }
-  .art-clay { fill: var(--clay); stroke: #172a45; }
-  .art-sun { fill: var(--sun); stroke: #172a45; }
-  .art-go { fill: var(--go); stroke: #172a45; }
+  .art-shadow {
+    fill: rgba(23, 42, 69, 0.14);
+  }
+  .art-line {
+    stroke: #172a45;
+    fill: none;
+  }
+  .art-grain {
+    stroke: #172a45;
+    fill: none;
+    opacity: 0.35;
+  }
+  .art-paper {
+    fill: #fffdf7;
+    stroke: #172a45;
+  }
+  .art-inset {
+    fill: color-mix(in oklch, var(--paper-2) 62%, #fffdf7);
+    stroke: rgba(23, 42, 69, 0.35);
+  }
+  .art-highlight {
+    stroke: rgba(255, 255, 255, 0.85);
+    fill: none;
+  }
+  .art-accent {
+    stroke: var(--skill-play);
+    fill: none;
+  }
+  .art-accent-soft {
+    fill: color-mix(in oklch, var(--skill-play) 34%, #fffdf7);
+    stroke: #172a45;
+  }
+  .art-wood {
+    fill: #d9b483;
+    stroke: #172a45;
+  }
+  .art-tape {
+    fill: rgba(230, 165, 39, 0.55);
+    stroke: rgba(164, 94, 56, 0.35);
+  }
+  .art-clay {
+    fill: var(--clay);
+    stroke: #172a45;
+  }
+  .art-sun {
+    fill: var(--sun);
+    stroke: #172a45;
+  }
+  .art-go {
+    fill: var(--go);
+    stroke: #172a45;
+  }
 
-  :global(html.dark) .art-shadow { fill: rgba(0, 0, 0, 0.28); }
-  :global(html.dark) .art-line { stroke: #fffdf7; }
-  :global(html.dark) .art-grain { stroke: #fffdf7; }
-  :global(html.dark) .art-paper { fill: #213a5d; stroke: #fffdf7; }
-  :global(html.dark) .art-inset { fill: #172a45; stroke: rgba(255, 253, 247, 0.3); }
-  :global(html.dark) .art-wood { fill: #b98a54; stroke: #fffdf7; }
-  :global(html.dark) .art-tape { fill: rgba(230, 165, 39, 0.4); stroke: rgba(230, 165, 39, 0.3); }
+  :global(html.dark) .art-shadow {
+    fill: rgba(0, 0, 0, 0.28);
+  }
+  :global(html.dark) .art-line {
+    stroke: #fffdf7;
+  }
+  :global(html.dark) .art-grain {
+    stroke: #fffdf7;
+  }
+  :global(html.dark) .art-paper {
+    fill: #213a5d;
+    stroke: #fffdf7;
+  }
+  :global(html.dark) .art-inset {
+    fill: #172a45;
+    stroke: rgba(255, 253, 247, 0.3);
+  }
+  :global(html.dark) .art-wood {
+    fill: #b98a54;
+    stroke: #fffdf7;
+  }
+  :global(html.dark) .art-tape {
+    fill: rgba(230, 165, 39, 0.4);
+    stroke: rgba(230, 165, 39, 0.3);
+  }
 
   @media (min-width: 60rem) {
-    .studio-side { display: block; }
+    .studio-side {
+      display: block;
+    }
   }
   @media (max-height: 34rem) {
-    .studio-side { display: none; }
+    .studio-side {
+      display: none;
+    }
   }
   @media (prefers-reduced-motion: reduce) {
-    .studio-glow { animation: none; }
+    .studio-glow {
+      animation: none;
+    }
   }
 </style>

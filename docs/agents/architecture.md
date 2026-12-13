@@ -54,13 +54,13 @@ A separate Rust process (tokio + reqwest + teloxide) that long-polls Telegram, f
 
 ## Where a change usually belongs
 
-| You change ... | Touch |
-| --- | --- |
-| What a mode shows or does | the feature component in `src/lib/<feature>/` |
-| Something shared (card, button, sound) | `src/app.css`, `src/lib/feedback/`, the owning feature |
-| Text the learner reads | `messages/de.json` + `messages/en.json` |
-| A page's metadata | `src/lib/seo.ts` and the route list in `vercel.json` |
-| A new hub page | `src/routes/<page>/+page.svelte` (thin wrapper) + the feature component |
-| Streak, sync, Telegram, games on the server | `server/` (+ `database-schema.sql`) |
-| The bot | `bot/` |
-| A release | `CHANGELOG.md` (by UTC day), `bun scripts/release.ts` |
+| You change ...                              | Touch                                                                   |
+| ------------------------------------------- | ----------------------------------------------------------------------- |
+| What a mode shows or does                   | the feature component in `src/lib/<feature>/`                           |
+| Something shared (card, button, sound)      | `src/app.css`, `src/lib/feedback/`, the owning feature                  |
+| Text the learner reads                      | `messages/de.json` + `messages/en.json`                                 |
+| A page's metadata                           | `src/lib/seo.ts` and the route list in `vercel.json`                    |
+| A new hub page                              | `src/routes/<page>/+page.svelte` (thin wrapper) + the feature component |
+| Streak, sync, Telegram, games on the server | `server/` (+ `database-schema.sql`)                                     |
+| The bot                                     | `bot/`                                                                  |
+| A release                                   | `CHANGELOG.md` (by UTC day), `bun scripts/release.ts`                   |

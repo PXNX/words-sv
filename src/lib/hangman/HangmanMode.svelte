@@ -3,7 +3,7 @@
   import { logAnswer } from '#lib/progress/eventLog.js';
   import { untrack } from 'svelte';
   import { haptic } from '#lib/feedback/haptics.js';
-import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
+  import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
   import { playErrorSound, playSuccessSound } from '#lib/feedback/sounds.js';
   import { recordHangmanResult, unlockCosmetic } from '#lib/profile/cosmetics.svelte.js';
   import { reportGroupScore } from '#lib/games/groupGame.svelte.js';
@@ -21,7 +21,17 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
   import { recordMissedWord } from '#lib/story/missedWords.js';
   import Companion from '#lib/story/Companion.svelte';
   import type { Mood } from '#lib/story/stories.js';
-  import { HANGMAN_LIVES, HANGMAN_STATE_KEY, hangmanCandidates, isHangmanLost, isHangmanWon, letterFromKey, readHangmanState, writeHangmanState, wrongLetters } from './hangman';
+  import {
+    HANGMAN_LIVES,
+    HANGMAN_STATE_KEY,
+    hangmanCandidates,
+    isHangmanLost,
+    isHangmanWon,
+    letterFromKey,
+    readHangmanState,
+    writeHangmanState,
+    wrongLetters,
+  } from './hangman';
 
   let { words, language, level }: { words: string[]; language: string; level: string } = $props();
   let target = $state('');
@@ -50,23 +60,61 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
     for (const letter of guessed) marks[letter] = target.includes(letter) ? 'correct' : 'absent';
     return marks;
   });
-  const wordLabel = $derived(m.hangman_word_label({ count: num(letters.length), pattern: letters.map((letter) => (guessedSet.has(letter) || finished ? letter : m.hangman_blank({}, { locale: learn }))).join(', ') }, { locale: learn }));
+  const wordLabel = $derived(
+    m.hangman_word_label(
+      {
+        count: num(letters.length),
+        pattern: letters
+          .map((letter) => (guessedSet.has(letter) || finished ? letter : m.hangman_blank({}, { locale: learn })))
+          .join(', '),
+      },
+      { locale: learn },
+    ),
+  );
   // The reveal: the word as it is written (with its article) and what it means.
   const revealSpelling = $derived(finished ? spokenWord(language as Language, target) : '');
-  const revealDefinition = $derived(finished ? wordDefinitions[language as Language]?.[target] ?? null : null);
-  const revealHref = $derived(finished ? wiktionaryUrl(language as Language, wordMetadata[language as Language]?.[target]?.spelling ?? target) : '#');
-  const resultText = $derived(won ? (wrongGuesses === 0 ? m.hangman_win_perfect({}, { locale: learn }) : m.hangman_win({}, { locale: learn })) : lost ? m.hangman_lost({}, { locale: learn }) : '');
+  const revealDefinition = $derived(finished ? (wordDefinitions[language as Language]?.[target] ?? null) : null);
+  const revealHref = $derived(
+    finished
+      ? wiktionaryUrl(language as Language, wordMetadata[language as Language]?.[target]?.spelling ?? target)
+      : '#',
+  );
+  const resultText = $derived(
+    won
+      ? wrongGuesses === 0
+        ? m.hangman_win_perfect({}, { locale: learn })
+        : m.hangman_win({}, { locale: learn })
+      : lost
+        ? m.hangman_lost({}, { locale: learn })
+        : '',
+  );
   // Lilith watches the letters: pleased by a hit, startled by a miss, worried when the figure is nearly done.
   const lastGuess = $derived(guessed.at(-1));
-  const lilithMood = $derived<Mood>(won ? 'happy' : lost ? 'sad' : !lastGuess ? 'curious' : !target.includes(lastGuess) ? (wrongGuesses >= 4 ? 'sad' : 'surprised') : 'happy');
-  const lilithLine = $derived(won ? m.hangman_lilith_win({}, { locale: learn }) : lost ? m.hangman_lilith_lost({}, { locale: learn }) : '');
+  const lilithMood = $derived<Mood>(
+    won
+      ? 'happy'
+      : lost
+        ? 'sad'
+        : !lastGuess
+          ? 'curious'
+          : !target.includes(lastGuess)
+            ? wrongGuesses >= 4
+              ? 'sad'
+              : 'surprised'
+            : 'happy',
+  );
+  const lilithLine = $derived(
+    won ? m.hangman_lilith_win({}, { locale: learn }) : lost ? m.hangman_lilith_lost({}, { locale: learn }) : '',
+  );
   // How often a guessed letter occurs in the word, for the spoken label of its chip.
   function hitCount(letter: string): number {
     return letters.filter((candidate) => candidate === letter).length;
   }
   function chipLabel(letter: string): string {
     const count = hitCount(letter);
-    return count > 0 ? m.hangman_hit({ letter, count: num(count) }, { locale: learn }) : m.hangman_miss({ letter }, { locale: learn });
+    return count > 0
+      ? m.hangman_hit({ letter, count: num(count) }, { locale: learn })
+      : m.hangman_miss({ letter }, { locale: learn });
   }
   // The figure's face is only a mood: worried when few tries are left, crossed out on a loss.
   const figureMood = $derived<'calm' | 'worried' | 'lost'>(lost ? 'lost' : triesLeft <= 2 ? 'worried' : 'calm');
@@ -74,7 +122,7 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
   let recordedCompletion = '';
   function start() {
     // `candidates` always has at least one word.
-    target = candidates.length > 0 ? (candidates[Math.floor(Math.random() * candidates.length)]!) : '';
+    target = candidates.length > 0 ? candidates[Math.floor(Math.random() * candidates.length)]! : '';
     guessed = [];
     notice = null;
     recordedCompletion = '';
@@ -82,7 +130,10 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
 
   // A reload or a trip to another mode picks the unfinished word back up instead of drawing a new one.
   function restoreOrStart() {
-    const saved = typeof localStorage === 'undefined' ? null : readHangmanState(localStorage.getItem(HANGMAN_STATE_KEY), { language, level, candidates, layout });
+    const saved =
+      typeof localStorage === 'undefined'
+        ? null
+        : readHangmanState(localStorage.getItem(HANGMAN_STATE_KEY), { language, level, candidates, layout });
     if (!saved) return start();
     target = saved.target;
     guessed = saved.guessed;
@@ -91,8 +142,18 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
   }
 
   function shakeFigure() {
-    if (!figure || typeof window === 'undefined' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    figure.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-5px) rotate(-2deg)' }, { transform: 'translateX(4px) rotate(1.5deg)' }, { transform: 'translateX(-2px)' }, { transform: 'translateX(0)' }], { duration: 340, easing: 'ease-out' });
+    if (!figure || typeof window === 'undefined' || window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+      return;
+    figure.animate(
+      [
+        { transform: 'translateX(0)' },
+        { transform: 'translateX(-5px) rotate(-2deg)' },
+        { transform: 'translateX(4px) rotate(1.5deg)' },
+        { transform: 'translateX(-2px)' },
+        { transform: 'translateX(0)' },
+      ],
+      { duration: 340, easing: 'ease-out' },
+    );
   }
 
   function press(letter: string) {
@@ -148,7 +209,8 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
     if (!finished || !target || recordedCompletion === target) return;
     recordedCompletion = target;
     logAnswer(language, 'hangman', `HANGMAN:${target}`, won);
-    if (won) winCombo += 1; else winCombo = 0;
+    if (won) winCombo += 1;
+    else winCombo = 0;
     void settings.recordStreak('hangman_completed');
     if (won) playSuccessSound(settings.sound, 'pronunciation');
     haptic(won ? 'win' : 'error');
@@ -175,13 +237,20 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
 
 <svelte:window onkeydown={onKeydown} />
 
-<section class="hm-stage flex-1 min-h-0 grid grid-rows-[1fr_auto] content-stretch gap-[clamp(.75rem,2.8vw,1.2rem)] pt-[clamp(1.25rem,7svh,4rem)] px-[clamp(.8rem,3vw,1.25rem)] pb-[clamp(1rem,3vw,1.5rem)] overflow-x-hidden overflow-y-auto bg-[linear-gradient(180deg,rgba(237,228,213,.8),rgba(255,253,247,.65))] dark:bg-[linear-gradient(180deg,#213a5d,#172a45)]" aria-label={m.mode_hangman({}, { locale })}>
+<section
+  class="hm-stage flex-1 min-h-0 grid grid-rows-[1fr_auto] content-stretch gap-[clamp(.75rem,2.8vw,1.2rem)] pt-[clamp(1.25rem,7svh,4rem)] px-[clamp(.8rem,3vw,1.25rem)] pb-[clamp(1rem,3vw,1.5rem)] overflow-x-hidden overflow-y-auto bg-[linear-gradient(180deg,rgba(237,228,213,.8),rgba(255,253,247,.65))] dark:bg-[linear-gradient(180deg,#213a5d,#172a45)]"
+  aria-label={m.mode_hangman({}, { locale })}
+>
   <h1 class="sr-only">{m.mode_hangman({}, { locale })}</h1>
 
   {#if candidates.length === 0}
-    <div class="note-play p-[1.25rem] text-accent text-[.9rem] font-extrabold text-center">{m.hangman_empty({}, { locale })}</div>
+    <div class="note-play p-[1.25rem] text-accent text-[.9rem] font-extrabold text-center">
+      {m.hangman_empty({}, { locale })}
+    </div>
   {:else}
-    <div class="hm-theatre grid grid-cols-1 justify-items-center items-center w-full max-w-5xl justify-self-center gap-[clamp(1rem,3vw,2rem)]">
+    <div
+      class="hm-theatre grid grid-cols-1 justify-items-center items-center w-full max-w-5xl justify-self-center gap-[clamp(1rem,3vw,2rem)]"
+    >
       <!-- The wings are set dressing: a playbill on one side, a ticket and a spotlight on the other. -->
       <aside class="hm-wing hm-wing-left" aria-hidden="true">
         <div class="hm-playbill">
@@ -192,8 +261,14 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
         </div>
       </aside>
 
-      <div class="hm-panel panel-play w-[min(100%,30rem)] grid justify-items-center gap-3 pt-[.7rem] px-[.7rem] pb-[.9rem]">
-        <div class="hm-proscenium relative isolate grid justify-items-center items-end w-full min-h-[clamp(10.5rem,27vh,13.5rem)] overflow-hidden" class:hm-proscenium-won={won} class:hm-proscenium-lost={lost}>
+      <div
+        class="hm-panel panel-play w-[min(100%,30rem)] grid justify-items-center gap-3 pt-[.7rem] px-[.7rem] pb-[.9rem]"
+      >
+        <div
+          class="hm-proscenium relative isolate grid justify-items-center items-end w-full min-h-[clamp(10.5rem,27vh,13.5rem)] overflow-hidden"
+          class:hm-proscenium-won={won}
+          class:hm-proscenium-lost={lost}
+        >
           <svg class="hm-backdrop" viewBox="0 0 320 220" preserveAspectRatio="none" aria-hidden="true">
             <!-- back wall and the pool of spotlight on it -->
             <rect width="320" height="220" class="hm-wall" />
@@ -223,11 +298,24 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
 
           <!-- One flash per guess: warm for a hit, red for a miss. -->
           {#key guessed.length}
-            <span class="hm-flash" class:hm-flash-hit={notice?.tone === 'hit'} class:hm-flash-miss={notice?.tone === 'miss'} aria-hidden="true"></span>
+            <span
+              class="hm-flash"
+              class:hm-flash-hit={notice?.tone === 'hit'}
+              class:hm-flash-miss={notice?.tone === 'miss'}
+              aria-hidden="true"
+            ></span>
           {/key}
 
-          <div class="hm-actors relative z-[2] flex items-end justify-center gap-[clamp(.2rem,2vw,.8rem)] w-full pt-[clamp(.5rem,2vw,.9rem)] px-[clamp(.5rem,2vw,1rem)] pb-[1.35rem]">
-            <svg bind:this={figure} viewBox="0 0 120 140" class="hm-figure w-[clamp(6.4rem,26vw,8rem)] h-auto flex-none" fill="none" aria-hidden="true">
+          <div
+            class="hm-actors relative z-[2] flex items-end justify-center gap-[clamp(.2rem,2vw,.8rem)] w-full pt-[clamp(.5rem,2vw,.9rem)] px-[clamp(.5rem,2vw,1rem)] pb-[1.35rem]"
+          >
+            <svg
+              bind:this={figure}
+              viewBox="0 0 120 140"
+              class="hm-figure w-[clamp(6.4rem,26vw,8rem)] h-auto flex-none"
+              fill="none"
+              aria-hidden="true"
+            >
               <ellipse cx="54" cy="134" rx="46" ry="4" class="hm-ground" />
               <!-- gallows: inked wood with a little grain -->
               <g class="hm-gallows">
@@ -260,14 +348,59 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
                   </g>
                 {/if}
                 {#if wrongGuesses >= 2}
-                  <line class="hm-part stroke-error" x1="86" y1="51" x2="86" y2="90" stroke-width="4.5" stroke-linecap="round" pathLength="1" />
+                  <line
+                    class="hm-part stroke-error"
+                    x1="86"
+                    y1="51"
+                    x2="86"
+                    y2="90"
+                    stroke-width="4.5"
+                    stroke-linecap="round"
+                    pathLength="1"
+                  />
                   <!-- a puppet's bow tie at the neck -->
                   <path d="M86 55l-5-3v6Zm0 0l5-3v6Z" class="hm-bow" />
                 {/if}
-                {#if wrongGuesses >= 3}<line class="hm-part stroke-error" x1="86" y1="62" x2="66" y2="78" stroke-width="4.5" stroke-linecap="round" pathLength="1" />{/if}
-                {#if wrongGuesses >= 4}<line class="hm-part stroke-error" x1="86" y1="62" x2="106" y2="78" stroke-width="4.5" stroke-linecap="round" pathLength="1" />{/if}
-                {#if wrongGuesses >= 5}<line class="hm-part stroke-error" x1="86" y1="90" x2="68" y2="118" stroke-width="4.5" stroke-linecap="round" pathLength="1" />{/if}
-                {#if wrongGuesses >= 6}<line class="hm-part stroke-error" x1="86" y1="90" x2="104" y2="118" stroke-width="4.5" stroke-linecap="round" pathLength="1" />{/if}
+                {#if wrongGuesses >= 3}<line
+                    class="hm-part stroke-error"
+                    x1="86"
+                    y1="62"
+                    x2="66"
+                    y2="78"
+                    stroke-width="4.5"
+                    stroke-linecap="round"
+                    pathLength="1"
+                  />{/if}
+                {#if wrongGuesses >= 4}<line
+                    class="hm-part stroke-error"
+                    x1="86"
+                    y1="62"
+                    x2="106"
+                    y2="78"
+                    stroke-width="4.5"
+                    stroke-linecap="round"
+                    pathLength="1"
+                  />{/if}
+                {#if wrongGuesses >= 5}<line
+                    class="hm-part stroke-error"
+                    x1="86"
+                    y1="90"
+                    x2="68"
+                    y2="118"
+                    stroke-width="4.5"
+                    stroke-linecap="round"
+                    pathLength="1"
+                  />{/if}
+                {#if wrongGuesses >= 6}<line
+                    class="hm-part stroke-error"
+                    x1="86"
+                    y1="90"
+                    x2="104"
+                    y2="118"
+                    stroke-width="4.5"
+                    stroke-linecap="round"
+                    pathLength="1"
+                  />{/if}
                 <!-- paper joints, only where a limb already is -->
                 {#if wrongGuesses >= 2}<circle cx="86" cy="62" r="2.4" class="hm-joint" />{/if}
                 {#if wrongGuesses >= 5}<circle cx="68" cy="118" r="2.4" class="hm-joint" />{/if}
@@ -280,7 +413,10 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
           </div>
 
           <!-- footlights: one goes dark for every wrong letter -->
-          <div class="hm-footlights absolute bottom-[.42rem] left-1/2 z-[2] flex gap-[.45rem] -translate-x-1/2" aria-hidden="true">
+          <div
+            class="hm-footlights absolute bottom-[.42rem] left-1/2 z-[2] flex gap-[.45rem] -translate-x-1/2"
+            aria-hidden="true"
+          >
             {#each Array(HANGMAN_LIVES) as _, index}
               <span class="hm-footlight" class:hm-footlight-out={index >= triesLeft}></span>
             {/each}
@@ -288,7 +424,13 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
         </div>
 
         <div class="hm-board grid justify-items-center gap-[.6rem] w-full px-[clamp(.15rem,1.5vw,.5rem)]">
-          <div class="hm-slots flex flex-wrap justify-center gap-[clamp(.22rem,1.2vw,.38rem)] text-[clamp(1.35rem,7vw,2.15rem)]" role="img" aria-label={wordLabel} lang={language} dir={direction}>
+          <div
+            class="hm-slots flex flex-wrap justify-center gap-[clamp(.22rem,1.2vw,.38rem)] text-[clamp(1.35rem,7vw,2.15rem)]"
+            role="img"
+            aria-label={wordLabel}
+            lang={language}
+            dir={direction}
+          >
             {#each letters as letter, index (index)}
               {@const shown = guessedSet.has(letter)}
               <span class="hm-slot" class:hm-slot-missed={lost && !shown} class:hm-slot-won={won}>
@@ -305,19 +447,31 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
 
           <div class="hm-hud flex flex-wrap items-center justify-center gap-[.4rem] w-full">
             <span class="hm-hud-cell hm-hud-tries" role="img" aria-label={triesLabel}>
-              <svg class="hm-hud-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.2S3.8 15.4 2.2 10.6C1.1 7.4 3.2 4.6 6.2 4.6c1.8 0 3.2 1 3.8 2.2.6-1.2 2-2.2 3.8-2.2 3 0 5.1 2.8 4 6-1.6 4.8-9.8 9.6-9.8 9.6Z" /></svg>
+              <svg class="hm-hud-icon" viewBox="0 0 24 24" aria-hidden="true"
+                ><path
+                  d="M12 20.2S3.8 15.4 2.2 10.6C1.1 7.4 3.2 4.6 6.2 4.6c1.8 0 3.2 1 3.8 2.2.6-1.2 2-2.2 3.8-2.2 3 0 5.1 2.8 4 6-1.6 4.8-9.8 9.6-9.8 9.6Z"
+                /></svg
+              >
               <b class="hm-hud-count" aria-hidden="true">{triesLeft}</b>
             </span>
             <span class="hm-hud-cell hm-hud-guesses">
               {#each guessed as letter (letter)}
-                <span class="hm-chip" class:hm-chip-hit={target.includes(letter)} role="img" aria-label={chipLabel(letter)}>{letter}</span>
+                <span
+                  class="hm-chip"
+                  class:hm-chip-hit={target.includes(letter)}
+                  role="img"
+                  aria-label={chipLabel(letter)}>{letter}</span
+                >
               {:else}
                 <span class="hm-hud-idle" aria-hidden="true">· · ·</span>
               {/each}
             </span>
             {#if winCombo >= 2}
               {#key winCombo}
-                <p class="hm-combo" aria-live="polite"><IconFire class="hm-combo-icon" aria-hidden="true" /> {m.game_combo({ count: String(winCombo) }, { locale: settings.interfaceLocale })}</p>
+                <p class="hm-combo" aria-live="polite">
+                  <IconFire class="hm-combo-icon" aria-hidden="true" />
+                  {m.game_combo({ count: String(winCombo) }, { locale: settings.interfaceLocale })}
+                </p>
               {/key}
             {/if}
           </div>
@@ -342,14 +496,31 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
           <span class="hm-ticket-hole"></span>
           <span class="hm-ticket-star">★</span>
           <span class="hm-ticket-rule"></span>
-          <svg class="hm-ticket-mask" viewBox="0 0 64 64"><path d="M10 20c0-4 3-7 7-7h30c4 0 7 3 7 7v10c-4 0-6 2-6 5s2 5 6 5v10c0 4-3 7-7 7H17c-4 0-7-3-7-7V40c4 0 6-2 6-5s-2-5-6-5Z" /><circle cx="24" cy="27" r="2.6" class="hm-ticket-eye" /><circle cx="40" cy="27" r="2.6" class="hm-ticket-eye" /><path d="M24 39q8 6 16 0" class="hm-ticket-smile" /></svg>
+          <svg class="hm-ticket-mask" viewBox="0 0 64 64"
+            ><path
+              d="M10 20c0-4 3-7 7-7h30c4 0 7 3 7 7v10c-4 0-6 2-6 5s2 5 6 5v10c0 4-3 7-7 7H17c-4 0-7-3-7-7V40c4 0 6-2 6-5s-2-5-6-5Z"
+            /><circle cx="24" cy="27" r="2.6" class="hm-ticket-eye" /><circle
+              cx="40"
+              cy="27"
+              r="2.6"
+              class="hm-ticket-eye"
+            /><path d="M24 39q8 6 16 0" class="hm-ticket-smile" /></svg
+          >
           <span class="hm-ticket-rule"></span>
           <span class="hm-ticket-star hm-ticket-star-small">★</span>
         </div>
       </aside>
     </div>
 
-    <WordleKeyboard {language} marks={keyboardMarks} disabled={finished} ariaLabel={m.hangman_keyboard({}, { locale })} onPress={press} onRemove={removeLetter} showRemove={false} />
+    <WordleKeyboard
+      {language}
+      marks={keyboardMarks}
+      disabled={finished}
+      ariaLabel={m.hangman_keyboard({}, { locale })}
+      onPress={press}
+      onRemove={removeLetter}
+      showRemove={false}
+    />
   {/if}
 </section>
 
@@ -383,31 +554,93 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
 
   /* ---- the three-part stage: wings, play panel, wings --------------------------------------- */
   /* Below a wide desktop there is no room for the wings; the panel takes the whole width. */
-  .hm-wing { display: none; }
+  .hm-wing {
+    display: none;
+  }
 
   /* ---- proscenium: the framed stage the figure plays on ------------------------------------- */
   .hm-proscenium {
     border: 2px solid var(--hm-arch);
     border-radius: 18px 11px 16px 12px / 12px 16px 11px 18px;
     background: linear-gradient(180deg, var(--hm-wall), var(--hm-wall-2));
-    box-shadow: inset 0 0 0 3px rgba(255, 253, 247, .45), inset 0 -14px 24px rgba(23, 42, 69, .12);
+    box-shadow:
+      inset 0 0 0 3px rgba(255, 253, 247, 0.45),
+      inset 0 -14px 24px rgba(23, 42, 69, 0.12);
   }
-  :global(html.dark) .hm-proscenium { box-shadow: inset 0 0 0 3px rgba(255, 253, 247, .08), inset 0 -14px 24px rgba(0, 0, 0, .3); }
-  .hm-backdrop { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; }
-  .hm-wall { fill: var(--hm-wall); }
-  .hm-glow { fill: var(--hm-glow); }
-  .hm-arch { fill: none; stroke: var(--hm-arch); stroke-width: 3; opacity: .55; }
-  .hm-arch-inner { fill: none; stroke: var(--hm-arch); stroke-width: 1; opacity: .22; }
-  .hm-curtain { fill: var(--hm-curtain); }
-  .hm-curtain-fold { fill: none; stroke: var(--hm-curtain-dark); stroke-width: 3; opacity: .45; }
-  .hm-tieback { fill: none; stroke: var(--skill-play); stroke-width: 4; stroke-linecap: round; }
-  .hm-swag { fill: var(--hm-curtain); opacity: .92; }
-  .hm-swag-trim { fill: none; stroke: var(--hm-curtain-dark); stroke-width: 2; stroke-linecap: round; }
-  .hm-floor { fill: var(--hm-floor); }
-  .hm-floor-edge { stroke: var(--hm-floor-edge); stroke-width: 2; }
-  .hm-plank { stroke: var(--hm-arch); stroke-width: 1.4; opacity: .25; }
-  .hm-star { fill: var(--hm-star); opacity: .8; }
-  .hm-star-small { opacity: .5; }
+  :global(html.dark) .hm-proscenium {
+    box-shadow:
+      inset 0 0 0 3px rgba(255, 253, 247, 0.08),
+      inset 0 -14px 24px rgba(0, 0, 0, 0.3);
+  }
+  .hm-backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+  }
+  .hm-wall {
+    fill: var(--hm-wall);
+  }
+  .hm-glow {
+    fill: var(--hm-glow);
+  }
+  .hm-arch {
+    fill: none;
+    stroke: var(--hm-arch);
+    stroke-width: 3;
+    opacity: 0.55;
+  }
+  .hm-arch-inner {
+    fill: none;
+    stroke: var(--hm-arch);
+    stroke-width: 1;
+    opacity: 0.22;
+  }
+  .hm-curtain {
+    fill: var(--hm-curtain);
+  }
+  .hm-curtain-fold {
+    fill: none;
+    stroke: var(--hm-curtain-dark);
+    stroke-width: 3;
+    opacity: 0.45;
+  }
+  .hm-tieback {
+    fill: none;
+    stroke: var(--skill-play);
+    stroke-width: 4;
+    stroke-linecap: round;
+  }
+  .hm-swag {
+    fill: var(--hm-curtain);
+    opacity: 0.92;
+  }
+  .hm-swag-trim {
+    fill: none;
+    stroke: var(--hm-curtain-dark);
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+  .hm-floor {
+    fill: var(--hm-floor);
+  }
+  .hm-floor-edge {
+    stroke: var(--hm-floor-edge);
+    stroke-width: 2;
+  }
+  .hm-plank {
+    stroke: var(--hm-arch);
+    stroke-width: 1.4;
+    opacity: 0.25;
+  }
+  .hm-star {
+    fill: var(--hm-star);
+    opacity: 0.8;
+  }
+  .hm-star-small {
+    opacity: 0.5;
+  }
 
   /* A warm cone from above, so the actors stand in a pool of light. */
   .hm-spotlight {
@@ -415,60 +648,178 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
     inset: -8% -10% auto;
     z-index: -1;
     height: 78%;
-    background: radial-gradient(50% 70% at 50% 0%, rgba(255, 232, 160, .55), rgba(255, 232, 160, .12) 55%, transparent 75%);
+    background: radial-gradient(
+      50% 70% at 50% 0%,
+      rgba(255, 232, 160, 0.55),
+      rgba(255, 232, 160, 0.12) 55%,
+      transparent 75%
+    );
     clip-path: polygon(42% 0, 58% 0, 86% 100%, 14% 100%);
     mix-blend-mode: screen;
     pointer-events: none;
-    transition: opacity .4s ease, filter .4s ease;
+    transition:
+      opacity 0.4s ease,
+      filter 0.4s ease;
   }
-  :global(html.dark) .hm-spotlight { background: radial-gradient(50% 70% at 50% 0%, rgba(255, 232, 160, .34), rgba(255, 232, 160, .07) 55%, transparent 75%); }
+  :global(html.dark) .hm-spotlight {
+    background: radial-gradient(
+      50% 70% at 50% 0%,
+      rgba(255, 232, 160, 0.34),
+      rgba(255, 232, 160, 0.07) 55%,
+      transparent 75%
+    );
+  }
   /* The light comes up on a win and drops on a loss - a small piece of stage drama. */
-  .hm-proscenium-won .hm-spotlight { opacity: 1; filter: saturate(1.2); }
-  .hm-proscenium-lost .hm-spotlight { opacity: .35; filter: grayscale(.4); }
-
-  .hm-flash { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: 0; }
-  .hm-flash-hit { background: radial-gradient(circle at 50% 32%, rgba(230, 165, 39, .55), transparent 68%); animation: hm-flash .55s ease-out both; }
-  .hm-flash-miss { background: radial-gradient(circle at 50% 55%, rgba(181, 68, 66, .45), transparent 70%); animation: hm-flash .45s ease-out both; }
-  @keyframes hm-flash { 0% { opacity: 0; } 22% { opacity: 1; } 100% { opacity: 0; } }
-
-  .hm-audience { min-width: 0; padding-bottom: .2rem; }
-  /* Lilith shares the small stage, so her bubble may not run into the curtains. */
-  .hm-audience :global(.companion) { min-width: 0; }
-  .hm-audience :global(.companion-bubble) { max-width: min(11rem, 40vw); }
-  @media (max-width: 420px) {
-    .hm-audience :global(.companion-character) { width: 2.6rem; height: 3.2rem; }
+  .hm-proscenium-won .hm-spotlight {
+    opacity: 1;
+    filter: saturate(1.2);
+  }
+  .hm-proscenium-lost .hm-spotlight {
+    opacity: 0.35;
+    filter: grayscale(0.4);
   }
 
-  .hm-ground { fill: rgba(23, 42, 69, .16); }
-  :global(html.dark) .hm-ground { fill: rgba(0, 0, 0, .28); }
-  .hm-gallows line { stroke: var(--hm-wood); }
-  .hm-grain { stroke: var(--hm-wood); stroke-width: 1.2; stroke-linecap: round; opacity: .35; }
-  .hm-rope { stroke: #a4752b; }
-  .hm-rope-knot { fill: #a4752b; }
-  :global(html.dark) .hm-rope { stroke: #d9a24a; }
-  :global(html.dark) .hm-rope-knot { fill: #d9a24a; }
-  .hm-swing { transform-origin: 86px 10px; animation: hm-sway 5.5s ease-in-out infinite alternate; }
-  @keyframes hm-sway { from { transform: rotate(-.8deg); } to { transform: rotate(.9deg); } }
-  .hm-bow { fill: var(--color-primary); }
-  .hm-joint { fill: #fffdf7; stroke: var(--hm-arch); stroke-width: 1.4; }
-  .hm-face-dot { fill: var(--hm-arch); }
-  .hm-face-mark { stroke: var(--hm-arch); stroke-width: 1.6; stroke-linecap: round; fill: none; }
-  :global(html.dark) .hm-joint { fill: #213a5d; }
+  .hm-flash {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0;
+  }
+  .hm-flash-hit {
+    background: radial-gradient(circle at 50% 32%, rgba(230, 165, 39, 0.55), transparent 68%);
+    animation: hm-flash 0.55s ease-out both;
+  }
+  .hm-flash-miss {
+    background: radial-gradient(circle at 50% 55%, rgba(181, 68, 66, 0.45), transparent 70%);
+    animation: hm-flash 0.45s ease-out both;
+  }
+  @keyframes hm-flash {
+    0% {
+      opacity: 0;
+    }
+    22% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+
+  .hm-audience {
+    min-width: 0;
+    padding-bottom: 0.2rem;
+  }
+  /* Lilith shares the small stage, so her bubble may not run into the curtains. */
+  .hm-audience :global(.companion) {
+    min-width: 0;
+  }
+  .hm-audience :global(.companion-bubble) {
+    max-width: min(11rem, 40vw);
+  }
+  @media (max-width: 420px) {
+    .hm-audience :global(.companion-character) {
+      width: 2.6rem;
+      height: 3.2rem;
+    }
+  }
+
+  .hm-ground {
+    fill: rgba(23, 42, 69, 0.16);
+  }
+  :global(html.dark) .hm-ground {
+    fill: rgba(0, 0, 0, 0.28);
+  }
+  .hm-gallows line {
+    stroke: var(--hm-wood);
+  }
+  .hm-grain {
+    stroke: var(--hm-wood);
+    stroke-width: 1.2;
+    stroke-linecap: round;
+    opacity: 0.35;
+  }
+  .hm-rope {
+    stroke: #a4752b;
+  }
+  .hm-rope-knot {
+    fill: #a4752b;
+  }
+  :global(html.dark) .hm-rope {
+    stroke: #d9a24a;
+  }
+  :global(html.dark) .hm-rope-knot {
+    fill: #d9a24a;
+  }
+  .hm-swing {
+    transform-origin: 86px 10px;
+    animation: hm-sway 5.5s ease-in-out infinite alternate;
+  }
+  @keyframes hm-sway {
+    from {
+      transform: rotate(-0.8deg);
+    }
+    to {
+      transform: rotate(0.9deg);
+    }
+  }
+  .hm-bow {
+    fill: var(--color-primary);
+  }
+  .hm-joint {
+    fill: #fffdf7;
+    stroke: var(--hm-arch);
+    stroke-width: 1.4;
+  }
+  .hm-face-dot {
+    fill: var(--hm-arch);
+  }
+  .hm-face-mark {
+    stroke: var(--hm-arch);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    fill: none;
+  }
+  :global(html.dark) .hm-joint {
+    fill: #213a5d;
+  }
 
   /* Each new stroke of the figure is drawn in, rather than popping up. */
-  .hm-part { stroke-dasharray: 1; stroke-dashoffset: 0; animation: hm-draw .38s cubic-bezier(.4, 0, .2, 1) both; }
-  @keyframes hm-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  .hm-part {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+    animation: hm-draw 0.38s cubic-bezier(0.4, 0, 0.2, 1) both;
+  }
+  @keyframes hm-draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
 
   .hm-footlight {
-    width: .5rem;
-    height: .5rem;
+    width: 0.5rem;
+    height: 0.5rem;
     border-radius: 50% 50% 40% 40%;
     background: radial-gradient(circle at 50% 35%, #fff2c4, var(--sun) 55%, #b8791a);
-    box-shadow: 0 0 7px 2px rgba(230, 165, 39, .5);
-    transition: opacity .3s ease, box-shadow .3s ease, background .3s ease, transform .3s ease;
+    box-shadow: 0 0 7px 2px rgba(230, 165, 39, 0.5);
+    transition:
+      opacity 0.3s ease,
+      box-shadow 0.3s ease,
+      background 0.3s ease,
+      transform 0.3s ease;
   }
-  .hm-footlight-out { background: rgba(23, 42, 69, .28); box-shadow: none; opacity: .7; transform: scale(.78); }
-  :global(html.dark) .hm-footlight-out { background: rgba(255, 253, 247, .22); }
+  .hm-footlight-out {
+    background: rgba(23, 42, 69, 0.28);
+    box-shadow: none;
+    opacity: 0.7;
+    transform: scale(0.78);
+  }
+  :global(html.dark) .hm-footlight-out {
+    background: rgba(255, 253, 247, 0.22);
+  }
 
   /* ---- board: slots, notice, HUD, reveal ---------------------------------------------------- */
   /* Carved tiles rather than bare underlines: paper, a bevel and a nail at the top corner. */
@@ -478,59 +829,180 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
     place-items: end center;
     width: 1.12em;
     height: 1.34em;
-    padding-bottom: .07em;
-    border: 1.5px solid rgba(23, 42, 69, .38);
-    border-bottom: 3px solid rgba(23, 42, 69, .62);
-    border-radius: .18em .14em .16em .12em;
+    padding-bottom: 0.07em;
+    border: 1.5px solid rgba(23, 42, 69, 0.38);
+    border-bottom: 3px solid rgba(23, 42, 69, 0.62);
+    border-radius: 0.18em 0.14em 0.16em 0.12em;
     background: linear-gradient(180deg, #fffdf7, color-mix(in oklch, var(--paper-2) 72%, #fffdf7));
-    box-shadow: inset 0 2px 0 rgba(255, 255, 255, .85), inset 0 -3px 5px rgba(23, 42, 69, .1), 0 2px 0 rgba(23, 42, 69, .12);
+    box-shadow:
+      inset 0 2px 0 rgba(255, 255, 255, 0.85),
+      inset 0 -3px 5px rgba(23, 42, 69, 0.1),
+      0 2px 0 rgba(23, 42, 69, 0.12);
     color: #172a45;
     font-family: 'DM Serif Display', serif;
     line-height: 1;
-    transition: border-color .2s ease, box-shadow .2s ease, transform .2s var(--ease-spring);
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease,
+      transform 0.2s var(--ease-spring);
   }
-  .hm-slot::before { content: ''; position: absolute; top: .16em; left: .2em; width: .16em; height: .16em; border-radius: 50%; background: rgba(23, 42, 69, .2); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5); }
-  .hm-letter { display: block; animation: hm-pop .26s cubic-bezier(.34, 1.4, .64, 1) both; }
-  .hm-slot-won { border-color: var(--color-success); border-bottom-color: var(--color-success); box-shadow: inset 0 2px 0 rgba(255, 255, 255, .7), 0 0 0 2px color-mix(in oklch, var(--color-success) 20%, transparent), 0 2px 0 rgba(52, 130, 77, .2); }
-  .hm-slot-won .hm-letter { animation: hm-stamp .4s var(--ease-spring) both; }
-  .hm-slot-missed { color: var(--color-error); border-color: var(--color-error); border-bottom-color: var(--color-error); }
-  @keyframes hm-pop { from { transform: translateY(.25em) scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }
-  @keyframes hm-stamp { 0% { transform: scale(1.35) rotate(-4deg); } 60% { transform: scale(.94) rotate(1deg); } 100% { transform: none; } }
+  .hm-slot::before {
+    content: '';
+    position: absolute;
+    top: 0.16em;
+    left: 0.2em;
+    width: 0.16em;
+    height: 0.16em;
+    border-radius: 50%;
+    background: rgba(23, 42, 69, 0.2);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  }
+  .hm-letter {
+    display: block;
+    animation: hm-pop 0.26s cubic-bezier(0.34, 1.4, 0.64, 1) both;
+  }
+  .hm-slot-won {
+    border-color: var(--color-success);
+    border-bottom-color: var(--color-success);
+    box-shadow:
+      inset 0 2px 0 rgba(255, 255, 255, 0.7),
+      0 0 0 2px color-mix(in oklch, var(--color-success) 20%, transparent),
+      0 2px 0 rgba(52, 130, 77, 0.2);
+  }
+  .hm-slot-won .hm-letter {
+    animation: hm-stamp 0.4s var(--ease-spring) both;
+  }
+  .hm-slot-missed {
+    color: var(--color-error);
+    border-color: var(--color-error);
+    border-bottom-color: var(--color-error);
+  }
+  @keyframes hm-pop {
+    from {
+      transform: translateY(0.25em) scale(0.6);
+      opacity: 0;
+    }
+    to {
+      transform: none;
+      opacity: 1;
+    }
+  }
+  @keyframes hm-stamp {
+    0% {
+      transform: scale(1.35) rotate(-4deg);
+    }
+    60% {
+      transform: scale(0.94) rotate(1deg);
+    }
+    100% {
+      transform: none;
+    }
+  }
   /* On the dark stage the tiles turn into dark ivory instead of glaring paper. */
-  :global(html.dark) .hm-slot { background: linear-gradient(180deg, #2b4a73, #213a5d); border-color: rgba(255, 253, 247, .35); border-bottom-color: rgba(255, 253, 247, .6); box-shadow: inset 0 2px 0 rgba(255, 255, 255, .12), inset 0 -3px 5px rgba(0, 0, 0, .3), 0 2px 0 rgba(0, 0, 0, .25); color: #fffdf7; }
-  :global(html.dark) .hm-slot::before { background: rgba(255, 253, 247, .25); }
-  :global(html.dark) .hm-slot-won { border-color: #7fc08f; border-bottom-color: #7fc08f; }
-  :global(html.dark) .hm-slot-missed { color: #f08a80; border-color: #f08a80; border-bottom-color: #f08a80; }
-  :global(html.dark) .hm-notice-hit { color: #7fc08f; }
-  :global(html.dark) .hm-notice-miss { color: #f08a80; }
-  :global(html.dark) .hm-hud-tries { color: #f08a80; }
+  :global(html.dark) .hm-slot {
+    background: linear-gradient(180deg, #2b4a73, #213a5d);
+    border-color: rgba(255, 253, 247, 0.35);
+    border-bottom-color: rgba(255, 253, 247, 0.6);
+    box-shadow:
+      inset 0 2px 0 rgba(255, 255, 255, 0.12),
+      inset 0 -3px 5px rgba(0, 0, 0, 0.3),
+      0 2px 0 rgba(0, 0, 0, 0.25);
+    color: #fffdf7;
+  }
+  :global(html.dark) .hm-slot::before {
+    background: rgba(255, 253, 247, 0.25);
+  }
+  :global(html.dark) .hm-slot-won {
+    border-color: #7fc08f;
+    border-bottom-color: #7fc08f;
+  }
+  :global(html.dark) .hm-slot-missed {
+    color: #f08a80;
+    border-color: #f08a80;
+    border-bottom-color: #f08a80;
+  }
+  :global(html.dark) .hm-notice-hit {
+    color: #7fc08f;
+  }
+  :global(html.dark) .hm-notice-miss {
+    color: #f08a80;
+  }
+  :global(html.dark) .hm-hud-tries {
+    color: #f08a80;
+  }
 
-  .hm-notice-text { display: inline-block; }
-  .hm-notice-hit { color: var(--color-success); animation: hm-notice-hit .38s var(--ease-spring) both; }
-  .hm-notice-miss { color: var(--color-error); animation: hm-notice-miss .38s ease both; }
-  .hm-notice-info { color: var(--color-base-content); }
-  @keyframes hm-notice-hit { from { transform: translateY(.25rem) scale(.86); opacity: 0; } }
-  @keyframes hm-notice-miss { 20% { transform: translateX(-4px); } 50% { transform: translateX(3px); } 80% { transform: translateX(-1px); } }
+  .hm-notice-text {
+    display: inline-block;
+  }
+  .hm-notice-hit {
+    color: var(--color-success);
+    animation: hm-notice-hit 0.38s var(--ease-spring) both;
+  }
+  .hm-notice-miss {
+    color: var(--color-error);
+    animation: hm-notice-miss 0.38s ease both;
+  }
+  .hm-notice-info {
+    color: var(--color-base-content);
+  }
+  @keyframes hm-notice-hit {
+    from {
+      transform: translateY(0.25rem) scale(0.86);
+      opacity: 0;
+    }
+  }
+  @keyframes hm-notice-miss {
+    20% {
+      transform: translateX(-4px);
+    }
+    50% {
+      transform: translateX(3px);
+    }
+    80% {
+      transform: translateX(-1px);
+    }
+  }
 
   .hm-hud-cell {
     display: inline-flex;
     align-items: center;
-    gap: .3rem;
+    gap: 0.3rem;
     min-height: 1.65rem;
-    padding: .15rem .5rem;
+    padding: 0.15rem 0.5rem;
     border: 1.5px solid color-mix(in oklch, var(--hm-arch) 28%, transparent);
     border-radius: 999px;
     background: color-mix(in oklch, var(--hm-wall) 70%, transparent);
     color: var(--color-base-content);
-    font-size: .78rem;
+    font-size: 0.78rem;
     font-weight: 900;
   }
-  :global(html.dark) .hm-hud-cell { background: rgba(255, 253, 247, .06); border-color: rgba(255, 253, 247, .2); }
-  .hm-hud-tries { color: var(--color-error); }
-  .hm-hud-icon { width: 1rem; height: 1rem; flex: none; fill: currentColor; }
-  .hm-hud-count { font-size: .9rem; line-height: 1; }
-  .hm-hud-guesses { flex-wrap: wrap; gap: .18rem; padding: .18rem .35rem; border-style: dashed; }
-  .hm-hud-idle { color: color-mix(in oklch, var(--color-base-content) 35%, transparent); letter-spacing: .1em; }
+  :global(html.dark) .hm-hud-cell {
+    background: rgba(255, 253, 247, 0.06);
+    border-color: rgba(255, 253, 247, 0.2);
+  }
+  .hm-hud-tries {
+    color: var(--color-error);
+  }
+  .hm-hud-icon {
+    width: 1rem;
+    height: 1rem;
+    flex: none;
+    fill: currentColor;
+  }
+  .hm-hud-count {
+    font-size: 0.9rem;
+    line-height: 1;
+  }
+  .hm-hud-guesses {
+    flex-wrap: wrap;
+    gap: 0.18rem;
+    padding: 0.18rem 0.35rem;
+    border-style: dashed;
+  }
+  .hm-hud-idle {
+    color: color-mix(in oklch, var(--color-base-content) 35%, transparent);
+    letter-spacing: 0.1em;
+  }
   .hm-chip {
     display: grid;
     place-items: center;
@@ -539,118 +1011,287 @@ import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
     border-radius: 6px 4px 6px 5px;
     background: #69727a;
     color: #fffdf7;
-    font-size: .74rem;
+    font-size: 0.74rem;
     font-weight: 900;
     line-height: 1;
-    animation: hm-chip-in .3s var(--ease-spring) both;
+    animation: hm-chip-in 0.3s var(--ease-spring) both;
   }
-  .hm-chip-hit { background: var(--color-success); }
-  @keyframes hm-chip-in { from { transform: scale(.4); opacity: 0; } }
+  .hm-chip-hit {
+    background: var(--color-success);
+  }
+  @keyframes hm-chip-in {
+    from {
+      transform: scale(0.4);
+      opacity: 0;
+    }
+  }
 
-  .hm-combo { margin: 0; display: inline-flex; align-items: center; gap: .35rem; padding: .28rem .75rem; border: 2px solid #d97706; border-radius: 999px; background: rgba(251, 191, 36, .18); color: #92400e; font-size: .8rem; font-weight: 900; letter-spacing: .02em; box-shadow: 2px 2px 0 rgba(146, 64, 14, .18); animation: hm-combo-pop .38s cubic-bezier(.34, 1.56, .64, 1) both; }
-  .hm-combo :global(.hm-combo-icon) { width: 1rem; height: 1rem; flex: none; }
-  :global(html.dark) .hm-combo { background: rgba(251, 191, 36, .14); color: #fcd34d; border-color: #f59e0b; }
-  @keyframes hm-combo-pop { 0% { opacity: 0; transform: scale(.7) translateY(.3rem); } 60% { transform: scale(1.08) translateY(-.05rem); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
+  .hm-combo {
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.28rem 0.75rem;
+    border: 2px solid #d97706;
+    border-radius: 999px;
+    background: rgba(251, 191, 36, 0.18);
+    color: #92400e;
+    font-size: 0.8rem;
+    font-weight: 900;
+    letter-spacing: 0.02em;
+    box-shadow: 2px 2px 0 rgba(146, 64, 14, 0.18);
+    animation: hm-combo-pop 0.38s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+  .hm-combo :global(.hm-combo-icon) {
+    width: 1rem;
+    height: 1rem;
+    flex: none;
+  }
+  :global(html.dark) .hm-combo {
+    background: rgba(251, 191, 36, 0.14);
+    color: #fcd34d;
+    border-color: #f59e0b;
+  }
+  @keyframes hm-combo-pop {
+    0% {
+      opacity: 0;
+      transform: scale(0.7) translateY(0.3rem);
+    }
+    60% {
+      transform: scale(1.08) translateY(-0.05rem);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+  }
 
   /* ---- curtain call: the round-end card ---------------------------------------------------- */
   .hm-reveal {
     position: relative;
     display: grid;
     justify-items: center;
-    gap: .35rem;
+    gap: 0.35rem;
     width: 100%;
-    margin-top: .15rem;
-    padding: .8rem .7rem .75rem;
+    margin-top: 0.15rem;
+    padding: 0.8rem 0.7rem 0.75rem;
     overflow: visible;
     border: 2px dashed color-mix(in oklch, var(--hm-arch) 30%, transparent);
     border-radius: 14px 10px 14px 10px / 10px 14px 10px 14px;
-    background: linear-gradient(180deg, rgba(230, 165, 39, .1), rgba(255, 253, 247, .55));
+    background: linear-gradient(180deg, rgba(230, 165, 39, 0.1), rgba(255, 253, 247, 0.55));
     text-align: center;
-    animation: hm-curtain-call .5s var(--ease-spring) both;
+    animation: hm-curtain-call 0.5s var(--ease-spring) both;
   }
-  :global(html.dark) .hm-reveal { background: linear-gradient(180deg, rgba(230, 165, 39, .12), rgba(23, 42, 69, .35)); }
-  .hm-reveal-won { border-color: color-mix(in oklch, var(--color-success) 45%, transparent); }
-  .hm-reveal-lost { border-color: color-mix(in oklch, var(--color-error) 40%, transparent); }
-  @keyframes hm-curtain-call { from { transform: translateY(.6rem) scale(.96); opacity: 0; } }
+  :global(html.dark) .hm-reveal {
+    background: linear-gradient(180deg, rgba(230, 165, 39, 0.12), rgba(23, 42, 69, 0.35));
+  }
+  .hm-reveal-won {
+    border-color: color-mix(in oklch, var(--color-success) 45%, transparent);
+  }
+  .hm-reveal-lost {
+    border-color: color-mix(in oklch, var(--color-error) 40%, transparent);
+  }
+  @keyframes hm-curtain-call {
+    from {
+      transform: translateY(0.6rem) scale(0.96);
+      opacity: 0;
+    }
+  }
 
   .hm-reveal-result {
     margin: 0;
     display: inline-block;
-    padding: .16rem .8rem;
+    padding: 0.16rem 0.8rem;
     border: 2px solid currentColor;
     border-radius: 999px;
     background: #fffdf7;
-    font-size: .9rem;
+    font-size: 0.9rem;
     font-weight: 900;
     transform: rotate(-1.4deg);
   }
-  :global(html.dark) .hm-reveal-result { background: #213a5d; }
-  .hm-reveal-word { margin: 0; color: var(--color-base-content); font-family: 'DM Serif Display', serif; font-size: 1.4rem; line-height: 1.15; }
-  .hm-reveal-def { margin: 0; max-width: 22rem; color: color-mix(in oklch, var(--color-base-content) 72%, transparent); font-size: .875rem; font-weight: 700; line-height: 1.4; }
-  .hm-reveal-link { color: var(--color-accent); font-size: .84rem; font-weight: 800; text-underline-offset: 2px; }
-  .hm-reveal-link:focus-visible { outline: 3px dashed #e6a527; outline-offset: 3px; border-radius: 4px; }
+  :global(html.dark) .hm-reveal-result {
+    background: #213a5d;
+  }
+  .hm-reveal-word {
+    margin: 0;
+    color: var(--color-base-content);
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.4rem;
+    line-height: 1.15;
+  }
+  .hm-reveal-def {
+    margin: 0;
+    max-width: 22rem;
+    color: color-mix(in oklch, var(--color-base-content) 72%, transparent);
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+  .hm-reveal-link {
+    color: var(--color-accent);
+    font-size: 0.84rem;
+    font-weight: 800;
+    text-underline-offset: 2px;
+  }
+  .hm-reveal-link:focus-visible {
+    outline: 3px dashed #e6a527;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
 
   /* ---- wings -------------------------------------------------------------------------------- */
   .hm-playbill {
     display: grid;
     justify-items: center;
-    gap: .5rem;
+    gap: 0.5rem;
     /* The paper caps the wing column well below 14rem, so a fixed width would be clipped. */
     width: min(14rem, 100%);
     padding: 1.5rem 1rem 1.7rem;
     border: 2px solid var(--play-line, #172a45);
     border-radius: 14px 9px 13px 10px / 10px 13px 9px 14px;
     background: #fffdf7;
-    box-shadow: 5px 6px 0 rgba(23, 42, 69, .16);
+    box-shadow: 5px 6px 0 rgba(23, 42, 69, 0.16);
     color: #172a45;
     transform: rotate(-2.5deg);
   }
-  :global(html.dark) .hm-playbill { background: #213a5d; color: #fffdf7; border-color: rgba(255, 253, 247, .4); box-shadow: 5px 6px 0 rgba(0, 0, 0, .28); }
-  .hm-playbill-stars { color: var(--sun); font-size: .9rem; letter-spacing: .35em; }
-  .hm-playbill-title { margin: 0; font-family: 'DM Serif Display', serif; font-size: 1.5rem; line-height: 1.1; text-align: center; }
-  .hm-playbill-rule { width: 80%; height: 2px; background: currentColor; opacity: .35; }
-  .hm-playbill-ornament { color: var(--skill-play); font-size: 1.2rem; }
+  :global(html.dark) .hm-playbill {
+    background: #213a5d;
+    color: #fffdf7;
+    border-color: rgba(255, 253, 247, 0.4);
+    box-shadow: 5px 6px 0 rgba(0, 0, 0, 0.28);
+  }
+  .hm-playbill-stars {
+    color: var(--sun);
+    font-size: 0.9rem;
+    letter-spacing: 0.35em;
+  }
+  .hm-playbill-title {
+    margin: 0;
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.5rem;
+    line-height: 1.1;
+    text-align: center;
+  }
+  .hm-playbill-rule {
+    width: 80%;
+    height: 2px;
+    background: currentColor;
+    opacity: 0.35;
+  }
+  .hm-playbill-ornament {
+    color: var(--skill-play);
+    font-size: 1.2rem;
+  }
 
   .hm-ticket {
     position: relative;
     display: grid;
     justify-items: center;
-    gap: .45rem;
+    gap: 0.45rem;
     width: min(10.5rem, 100%);
     padding: 1.4rem 1rem;
     border: 2px solid var(--play-line, #172a45);
     border-radius: 10px;
     background: linear-gradient(180deg, #fff7dd, #fffdf7);
-    box-shadow: 5px 6px 0 rgba(23, 42, 69, .16);
+    box-shadow: 5px 6px 0 rgba(23, 42, 69, 0.16);
     color: #172a45;
     transform: rotate(2.5deg);
   }
-  :global(html.dark) .hm-ticket { background: linear-gradient(180deg, #2b3d57, #213a5d); color: #fffdf7; border-color: rgba(255, 253, 247, .4); box-shadow: 5px 6px 0 rgba(0, 0, 0, .28); }
-  .hm-ticket-hole { position: absolute; top: 50%; left: -.5rem; width: 1rem; height: 1rem; border: 2px solid currentColor; border-radius: 50%; background: var(--surface-2); transform: translateY(-50%); }
-  .hm-ticket-star { color: var(--sun); font-size: 1.1rem; }
-  .hm-ticket-star-small { font-size: .8rem; opacity: .7; }
-  .hm-ticket-rule { width: 70%; height: 1.5px; background: currentColor; opacity: .3; }
-  .hm-ticket-mask { width: 3.6rem; height: 3.6rem; fill: none; stroke: var(--skill-play); stroke-width: 2.4; stroke-linejoin: round; }
-  .hm-ticket-eye { fill: var(--skill-play); stroke: none; }
-  .hm-ticket-smile { stroke: var(--skill-play); }
+  :global(html.dark) .hm-ticket {
+    background: linear-gradient(180deg, #2b3d57, #213a5d);
+    color: #fffdf7;
+    border-color: rgba(255, 253, 247, 0.4);
+    box-shadow: 5px 6px 0 rgba(0, 0, 0, 0.28);
+  }
+  .hm-ticket-hole {
+    position: absolute;
+    top: 50%;
+    left: -0.5rem;
+    width: 1rem;
+    height: 1rem;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+    background: var(--surface-2);
+    transform: translateY(-50%);
+  }
+  .hm-ticket-star {
+    color: var(--sun);
+    font-size: 1.1rem;
+  }
+  .hm-ticket-star-small {
+    font-size: 0.8rem;
+    opacity: 0.7;
+  }
+  .hm-ticket-rule {
+    width: 70%;
+    height: 1.5px;
+    background: currentColor;
+    opacity: 0.3;
+  }
+  .hm-ticket-mask {
+    width: 3.6rem;
+    height: 3.6rem;
+    fill: none;
+    stroke: var(--skill-play);
+    stroke-width: 2.4;
+    stroke-linejoin: round;
+  }
+  .hm-ticket-eye {
+    fill: var(--skill-play);
+    stroke: none;
+  }
+  .hm-ticket-smile {
+    stroke: var(--skill-play);
+  }
 
   /* The wings only earn their space once the paper is at its widest (it tops out at 900px), so
      they appear from 1280px rather than at 900px where the column is barely a sliver. */
   @media (min-width: 1280px) {
-    .hm-theatre { grid-template-columns: minmax(0, 1fr) minmax(0, 30rem) minmax(0, 1fr); }
-    .hm-wing { display: grid; justify-items: center; align-items: center; }
-    .hm-wing-left { justify-items: end; }
-    .hm-wing-right { justify-items: start; }
+    .hm-theatre {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 30rem) minmax(0, 1fr);
+    }
+    .hm-wing {
+      display: grid;
+      justify-items: center;
+      align-items: center;
+    }
+    .hm-wing-left {
+      justify-items: end;
+    }
+    .hm-wing-right {
+      justify-items: start;
+    }
   }
   @media (max-width: 420px) {
-    .hm-panel { padding: .55rem .5rem .75rem; }
-    .hm-actors { gap: .1rem; padding-inline: .3rem; }
-    .hm-figure { width: 6rem; }
-    .hm-hud-cell { font-size: .72rem; }
+    .hm-panel {
+      padding: 0.55rem 0.5rem 0.75rem;
+    }
+    .hm-actors {
+      gap: 0.1rem;
+      padding-inline: 0.3rem;
+    }
+    .hm-figure {
+      width: 6rem;
+    }
+    .hm-hud-cell {
+      font-size: 0.72rem;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .hm-part, .hm-letter, .hm-reveal, .hm-combo, .hm-flash, .hm-notice-text, .hm-chip, .hm-swing { animation: none; }
-    .hm-footlight, .hm-spotlight { transition: none; }
+    .hm-part,
+    .hm-letter,
+    .hm-reveal,
+    .hm-combo,
+    .hm-flash,
+    .hm-notice-text,
+    .hm-chip,
+    .hm-swing {
+      animation: none;
+    }
+    .hm-footlight,
+    .hm-spotlight {
+      transition: none;
+    }
   }
 </style>

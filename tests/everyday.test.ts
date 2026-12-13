@@ -3,7 +3,7 @@ import { dateItem, everydayRound, numberItem, priceItem, timeItem } from '../src
 
 function seeded(seed: number) {
   let state = seed;
-  return () => ((state = (state * 1_103_515_245 + 12_345) % 2_147_483_648) / 2_147_483_648);
+  return () => (state = (state * 1_103_515_245 + 12_345) % 2_147_483_648) / 2_147_483_648;
 }
 
 describe('everyday drills', () => {
@@ -22,13 +22,25 @@ describe('everyday drills', () => {
   });
 
   it('writes the expected forms', () => {
-    const fixed = (values: number[]) => { let index = 0; return () => values[index++ % values.length]!; };
+    const fixed = (values: number[]) => {
+      let index = 0;
+      return () => values[index++ % values.length]!;
+    };
     // 14:30 → halb drei.
     expect(timeItem('de', fixed([14 / 24 + 0.001, 0.2 + 0.001, 0.5])).correct).toBe('halb drei');
     expect(priceItem('de', fixed([2 / 49 + 0.001, 1 / 6 + 0.001, 0.5])).correct).toMatch(/^(zwei|drei) Euro fünfzig$/u);
   });
 
   it('cycles through the four kinds', () => {
-    expect(everydayRound('en', 8, seeded(1)).map((item) => item.kind)).toEqual(['time', 'date', 'number', 'price', 'time', 'date', 'number', 'price']);
+    expect(everydayRound('en', 8, seeded(1)).map((item) => item.kind)).toEqual([
+      'time',
+      'date',
+      'number',
+      'price',
+      'time',
+      'date',
+      'number',
+      'price',
+    ]);
   });
 });

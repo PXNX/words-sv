@@ -55,7 +55,7 @@ Things that cost time before. Check the list when a failure looks unrelated to y
 
 ## Budgets
 
-- Every locale chunk carries the German fallback, so one new German message grows *all* of them.
+- Every locale chunk carries the German fallback, so one new German message grows _all_ of them.
   The largest (`fa`) sits at ~59 of its 60 KB budget: a handful more messages may need a budget
   decision (`scripts/bundle-budget.ts`) rather than a silent failure in CI.
 - The shell budget is the other tight one; heavy registries (voice engines, models) belong behind a

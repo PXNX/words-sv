@@ -85,9 +85,16 @@ function analyze(text: string): Analysis {
   const trimmed = text.trim();
   const words = trimmed.split(/\s+/u).filter(Boolean);
   // Sentence boundaries: terminal punctuation, keeping the mark with the sentence.
-  const sentences = trimmed.match(/[^.!?…]+[.!?…]+["“”»«„'’)]*|[^.!?…]+$/gu)?.map((s) => s.trim()).filter(Boolean) ?? [];
+  const sentences =
+    trimmed
+      .match(/[^.!?…]+[.!?…]+["“”»«„'’)]*|[^.!?…]+$/gu)
+      ?.map((s) => s.trim())
+      .filter(Boolean) ?? [];
   // Paragraphs are separated by one or more blank lines.
-  const paragraphs = trimmed.split(/\n\s*\n/u).map((p) => p.trim()).filter(Boolean);
+  const paragraphs = trimmed
+    .split(/\n\s*\n/u)
+    .map((p) => p.trim())
+    .filter(Boolean);
   const commas = (trimmed.match(/,/gu) ?? []).length;
   const unique = new Set(words.map((word) => word.toLocaleLowerCase()));
   const uniqueRatio = words.length ? unique.size / words.length : 0;
@@ -112,7 +119,8 @@ function capitalizedNouns(words: string[], sentences: string[]): number {
     const bare = word.replace(/[^A-Za-zÄÖÜäöüß]/gu, '');
     if (bare.length < 2) continue;
     if (initial.has(word)) continue;
-    if (bare.charAt(0).toLocaleUpperCase() === bare.charAt(0) && bare.charAt(0).toLocaleLowerCase() !== bare.charAt(0)) nouns += 1;
+    if (bare.charAt(0).toLocaleUpperCase() === bare.charAt(0) && bare.charAt(0).toLocaleLowerCase() !== bare.charAt(0))
+      nouns += 1;
   }
   return nouns;
 }
@@ -206,7 +214,15 @@ export function grade(text: string, lang: Language, mode: GradeMode = 'short'): 
   if (factors.length === 0) factors.push({ key: 'allGood' });
 
   const verdict: GradeResult['verdict'] = score >= 0.75 ? 'high' : score >= 0.5 ? 'ok' : 'low';
-  return { score, factors, verdict, words: words.length, sentences: sentences.length, paragraphs: paragraphs.length, source: 'rules' };
+  return {
+    score,
+    factors,
+    verdict,
+    words: words.length,
+    sentences: sentences.length,
+    paragraphs: paragraphs.length,
+    source: 'rules',
+  };
 }
 
 function clamp(value: number, lo: number, hi: number): number {

@@ -14,7 +14,8 @@ function fakeDatabase({ links = {}, snapshots = {} }: Fakes = {}) {
     snapshots,
     async execute(sql: string, params: any[] = []) {
       if (/^\s*(CREATE|ALTER)/.test(sql)) return [{}];
-      if (sql.startsWith('SELECT telegram_user_id FROM wordcircle_telegram_links')) return [links[params[0]] ? [{ telegram_user_id: links[params[0]] }] : []];
+      if (sql.startsWith('SELECT telegram_user_id FROM wordcircle_telegram_links'))
+        return [links[params[0]] ? [{ telegram_user_id: links[params[0]] }] : []];
       if (sql.startsWith('SELECT revision, snapshot')) return [snapshots[params[0]] ? [snapshots[params[0]]] : []];
       if (sql.startsWith('INSERT INTO wordcircle_progress_snapshots')) {
         if (snapshots[params[0]]) return [{ affectedRows: 0 }];
@@ -28,7 +29,7 @@ function fakeDatabase({ links = {}, snapshots = {} }: Fakes = {}) {
         return [{ affectedRows: 1 }];
       }
       throw new Error(`unexpected sql: ${sql}`);
-    }
+    },
   };
 }
 
@@ -49,8 +50,17 @@ describe('progress sync', () => {
 
   it('takes the first snapshot of an account and returns it to every linked device', async () => {
     const db = fakeDatabase({ links: { [DEVICE]: 42, [OTHER]: 42 } });
-    expect((await call(db, { deviceId: DEVICE, action: 'pull' })).body).toMatchObject({ linked: true, revision: 0, snapshot: null });
-    const pushed = await call(db, { deviceId: DEVICE, action: 'push', baseRevision: 0, snapshot: { 'wordcircle-first-name-v1': 'Ana' } });
+    expect((await call(db, { deviceId: DEVICE, action: 'pull' })).body).toMatchObject({
+      linked: true,
+      revision: 0,
+      snapshot: null,
+    });
+    const pushed = await call(db, {
+      deviceId: DEVICE,
+      action: 'push',
+      baseRevision: 0,
+      snapshot: { 'wordcircle-first-name-v1': 'Ana' },
+    });
     expect(pushed.body).toMatchObject({ ok: true, revision: 1 });
     const pulled = await call(db, { deviceId: OTHER, action: 'pull' });
     expect(pulled.body).toMatchObject({ linked: true, revision: 1, snapshot: { 'wordcircle-first-name-v1': 'Ana' } });
@@ -68,6 +78,9 @@ describe('progress sync', () => {
     const db = fakeDatabase({ links: { [DEVICE]: 42 } });
     expect((await call(db, { deviceId: 'short', action: 'pull' })).statusCode).toBe(400);
     expect((await call(db, { deviceId: DEVICE, action: 'push', baseRevision: 0, snapshot: [] })).statusCode).toBe(400);
-    expect((await call(db, { deviceId: DEVICE, action: 'push', baseRevision: 0, snapshot: { big: 'x'.repeat(2_100_000) } })).statusCode).toBe(413);
+    expect(
+      (await call(db, { deviceId: DEVICE, action: 'push', baseRevision: 0, snapshot: { big: 'x'.repeat(2_100_000) } }))
+        .statusCode,
+    ).toBe(413);
   });
 });

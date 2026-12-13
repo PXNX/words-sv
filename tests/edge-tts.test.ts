@@ -3,7 +3,10 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 // Fresh module registry per test, so the voice cache and the settings start empty.
 async function fresh({ key = 'test-key', region = 'westeurope' } = {}) {
   vi.resetModules();
-  const [{ settings }, edge] = await Promise.all([import('../src/lib/state/settings.svelte.js'), import('../src/lib/voice/edgeTts.js')]);
+  const [{ settings }, edge] = await Promise.all([
+    import('../src/lib/state/settings.svelte.js'),
+    import('../src/lib/voice/edgeTts.js'),
+  ]);
   settings.edgeKey = key;
   settings.edgeRegion = region;
   return edge;
@@ -14,15 +17,21 @@ afterEach(() => vi.unstubAllGlobals());
 
 describe('Edge voices', () => {
   it('lists and caches the voices from the Azure endpoint', async () => {
-    const fetcher = vi.fn(async () => new Response(JSON.stringify([
-      { ShortName: 'de-DE-KatjaNeural', Gender: 'Female', Locale: 'de-DE' },
-      { ShortName: 'de-DE-ConradNeural', Gender: 'Male', Locale: 'de-DE' }
-    ]), { status: 200 }));
+    const fetcher = vi.fn(
+      async () =>
+        new Response(
+          JSON.stringify([
+            { ShortName: 'de-DE-KatjaNeural', Gender: 'Female', Locale: 'de-DE' },
+            { ShortName: 'de-DE-ConradNeural', Gender: 'Male', Locale: 'de-DE' },
+          ]),
+          { status: 200 },
+        ),
+    );
     vi.stubGlobal('fetch', fetcher);
     const { listEdgeVoices } = await fresh();
     await expect(listEdgeVoices()).resolves.toEqual([
       { voiceId: 'de-DE-KatjaNeural', locale: 'de-DE', gender: 'female' },
-      { voiceId: 'de-DE-ConradNeural', locale: 'de-DE', gender: 'male' }
+      { voiceId: 'de-DE-ConradNeural', locale: 'de-DE', gender: 'male' },
     ]);
     await listEdgeVoices();
     expect(fetcher).toHaveBeenCalledTimes(1);
@@ -32,7 +41,10 @@ describe('Edge voices', () => {
   });
 
   it('reports a refused key', async () => {
-    vi.stubGlobal('fetch', vi.fn(async () => new Response('nope', { status: 403 })));
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => new Response('nope', { status: 403 })),
+    );
     const { listEdgeVoices } = await fresh();
     await expect(listEdgeVoices()).rejects.toThrow('refused');
   });
@@ -63,7 +75,10 @@ describe('speaking through Edge', () => {
   });
 
   it('reports a refused key and needs one', async () => {
-    vi.stubGlobal('fetch', vi.fn(async () => new Response('nope', { status: 401 })));
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => new Response('nope', { status: 401 })),
+    );
     const { speakEdge } = await fresh();
     await expect(speakEdge('Hallo', voice)).rejects.toThrow('refused');
 
@@ -72,7 +87,9 @@ describe('speaking through Edge', () => {
   });
 
   it('never builds a URL out of a wild region', async () => {
-    const fetcher = vi.fn(async (_url: string, _init?: RequestInit) => new Response(new Uint8Array([1]), { status: 200 }));
+    const fetcher = vi.fn(
+      async (_url: string, _init?: RequestInit) => new Response(new Uint8Array([1]), { status: 200 }),
+    );
     vi.stubGlobal('fetch', fetcher);
     const { speakEdge } = await fresh({ region: 'evil.example/x' });
     await speakEdge('Hallo', voice);

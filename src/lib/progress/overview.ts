@@ -10,7 +10,15 @@
 import { LEVELS, SKILLS, type Level, type Skill } from '#lib/domain/types.js';
 import type { SchedulerState } from '#lib/review/scheduler.js';
 import { featureErrorProfile, type LearningEvent } from './events.js';
-import { levelCoverage, levelReadiness, readiness, retainedAccuracy, rubricAverage, type LevelCoverage, type ReadinessRange } from './skillState.js';
+import {
+  levelCoverage,
+  levelReadiness,
+  readiness,
+  retainedAccuracy,
+  rubricAverage,
+  type LevelCoverage,
+  type ReadinessRange,
+} from './skillState.js';
 
 export interface ProgressOverview {
   ladder: Array<LevelCoverage & { level: Level }>;
@@ -32,16 +40,30 @@ export function buildOverview(input: {
     return data && data.total > 0 ? [{ level, ...levelCoverage(data.states, data.total, input.now) }] : [];
   });
   const coverageAt = (level: Level) => ladder.find((rung) => rung.level === level)?.coverage ?? 0;
-  const skillAt = (level: Level) => Object.fromEntries(SKILLS.map((skill) => {
-    const { accuracy, attempts } = retainedAccuracy(input.events, input.now, { skill });
-    return [skill, { ...readiness(skill, { coverage: coverageAt(level), accuracy, attempts, rubric: rubricAverage(input.events, skill) }), attempts }];
-  })) as ProgressOverview['skills'];
+  const skillAt = (level: Level) =>
+    Object.fromEntries(
+      SKILLS.map((skill) => {
+        const { accuracy, attempts } = retainedAccuracy(input.events, input.now, { skill });
+        return [
+          skill,
+          {
+            ...readiness(skill, {
+              coverage: coverageAt(level),
+              accuracy,
+              attempts,
+              rubric: rubricAverage(input.events, skill),
+            }),
+            attempts,
+          },
+        ];
+      }),
+    ) as ProgressOverview['skills'];
   const skills = skillAt(input.level);
   return {
     ladder,
     skills,
     knownWords: ladder.reduce((sum, rung) => sum + rung.known, 0),
     readiness: levelReadiness(skills),
-    errors: featureErrorProfile(input.events, input.now - 30 * 24 * 60 * 60 * 1000).slice(0, 5)
+    errors: featureErrorProfile(input.events, input.now - 30 * 24 * 60 * 60 * 1000).slice(0, 5),
   };
 }

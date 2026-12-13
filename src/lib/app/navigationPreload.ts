@@ -26,7 +26,9 @@ function pageLinks(): string[] {
  */
 export function preloadDestinationsOfPage(currentPath: string): () => void {
   let cancelled = false;
-  const cancel = () => { cancelled = true; };
+  const cancel = () => {
+    cancelled = true;
+  };
   if (typeof document === 'undefined' || !navigator.onLine || document.visibilityState !== 'visible') return cancel;
   const budget = preloadBudget(connection());
   if (budget === 0) return cancel;
@@ -38,7 +40,7 @@ export function preloadDestinationsOfPage(currentPath: string): () => void {
     await preloadDestinations(targets, {
       load: (href) => preloadData(href),
       idle: whenIdle,
-      isCancelled: () => cancelled || !navigator.onLine
+      isCancelled: () => cancelled || !navigator.onLine,
     });
   })();
   return cancel;

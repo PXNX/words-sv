@@ -36,16 +36,27 @@
 
   // The sheet's look follows the round: dry, inked, being graded, or stamped with a verdict.
   const fieldState = $derived(
-    grader.busy ? 'grading'
-      : result ? (result.verdict === 'high' ? 'graded-high' : result.verdict === 'ok' ? 'graded-ok' : 'graded-low')
-        : answer.trim() ? 'typing' : 'empty'
+    grader.busy
+      ? 'grading'
+      : result
+        ? result.verdict === 'high'
+          ? 'graded-high'
+          : result.verdict === 'ok'
+            ? 'graded-ok'
+            : 'graded-low'
+        : answer.trim()
+          ? 'typing'
+          : 'empty',
   );
 
   async function submit() {
     if (!canSubmit || grader.busy) return;
     result = await runGrade(answer, settings.lang, 'short', prompt.topic);
     // The rubric score feeds the writing readiness on /progress.
-    logAnswer(settings.lang, 'write', `WRITE:SHORT:${prompt.topic}`, null, { level: settings.vocabularyLevel, score: result.score });
+    logAnswer(settings.lang, 'write', `WRITE:SHORT:${prompt.topic}`, null, {
+      level: settings.vocabularyLevel,
+      score: result.score,
+    });
     void settings.recordStreak('sentence_completed');
   }
 
@@ -93,11 +104,18 @@
       dir={scriptDirection(settings.lang)}
       state={fieldState}
       label={labels.title}
-      onkeydown={(event) => { if (isSubmitKey(event)) { event.preventDefault(); void submit(); } }}
+      onkeydown={(event) => {
+        if (isSubmitKey(event)) {
+          event.preventDefault();
+          void submit();
+        }
+      }}
     />
 
     <div class="writing-meta">
-      <span class="writing-count">{m.sentence_words({ count: num(wordCount) }, { locale: settings.interfaceLocale })}</span>
+      <span class="writing-count"
+        >{m.sentence_words({ count: num(wordCount) }, { locale: settings.interfaceLocale })}</span
+      >
       <span class="writing-keys">{m.sentence_submit_hint({}, { locale: settings.interfaceLocale })}</span>
     </div>
 
@@ -123,9 +141,26 @@
   /* The shell is a fixed-height flex column that hides overflow, so the page itself has to
      scroll: flex:1 fills the paper, and align-content:start keeps tall content from being
      centered out of reach at both ends. */
-  .writing-view { display: grid; align-content: start; flex: 1; min-height: 0; overflow-y: auto; gap: 1rem; width: 100%; margin: 0 auto; padding: clamp(0.8rem, 3vw, 1.4rem); }
+  .writing-view {
+    display: grid;
+    align-content: start;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    gap: 1rem;
+    width: 100%;
+    margin: 0 auto;
+    padding: clamp(0.8rem, 3vw, 1.4rem);
+  }
 
-  .writing-header { display: grid; gap: 0.25rem; justify-items: center; width: min(100%, 44rem); margin-inline: auto; text-align: center; }
+  .writing-header {
+    display: grid;
+    gap: 0.25rem;
+    justify-items: center;
+    width: min(100%, 44rem);
+    margin-inline: auto;
+    text-align: center;
+  }
   .writing-kicker {
     display: flex;
     align-items: center;
@@ -138,11 +173,45 @@
     letter-spacing: 0.16em;
     text-transform: uppercase;
   }
-  .writing-kicker::before, .writing-kicker::after { content: ''; width: 2.2rem; height: 2px; border-radius: 999px; background: currentColor; opacity: 0.45; }
-  .writing-header h1 { margin: 0; color: #172a45; font-family: 'DM Serif Display', serif; font-size: clamp(1.6rem, 7vw, 2.3rem); font-weight: 400; letter-spacing: -0.03em; line-height: 1.02; }
-  .writing-intro { max-width: 34rem; margin: 0 auto; color: #596477; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 700; line-height: 1.45; }
+  .writing-kicker::before,
+  .writing-kicker::after {
+    content: '';
+    width: 2.2rem;
+    height: 2px;
+    border-radius: 999px;
+    background: currentColor;
+    opacity: 0.45;
+  }
+  .writing-header h1 {
+    margin: 0;
+    color: #172a45;
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.6rem, 7vw, 2.3rem);
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    line-height: 1.02;
+  }
+  .writing-intro {
+    max-width: 34rem;
+    margin: 0 auto;
+    color: #596477;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    line-height: 1.45;
+  }
 
-  .writing-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; justify-content: flex-end; color: #5d6878; font-family: 'DM Sans', sans-serif; font-size: 0.82rem; font-weight: 800; }
+  .writing-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    justify-content: flex-end;
+    color: #5d6878;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 800;
+  }
   .writing-count {
     padding: 0.12rem 0.5rem;
     border: 1.5px solid rgba(23, 42, 69, 0.3);
@@ -150,32 +219,66 @@
     background: rgba(255, 253, 247, 0.7);
     box-shadow: 0 1px 0 rgba(23, 42, 69, 0.12);
   }
-  .writing-keys { @media (pointer: coarse) { display: none; } }
+  .writing-keys {
+    @media (pointer: coarse) {
+      display: none;
+    }
+  }
 
   /* The action row is the envelope: a stitched top edge, the buttons, and a wax seal once graded. */
-  .writing-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; padding-top: 0.7rem; border-top: 2px dashed rgba(23, 42, 69, 0.18); }
+  .writing-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    padding-top: 0.7rem;
+    border-top: 2px dashed rgba(23, 42, 69, 0.18);
+  }
   .writing-seal {
     margin-inline-start: auto;
     width: 1.1rem;
     height: 1.1rem;
     border-radius: 50%;
     background: radial-gradient(circle at 35% 30%, #d97b6b, #a4453a 65%, #7d231b);
-    box-shadow: inset 0 0 0 2px rgba(255, 253, 247, 0.25), 0 2px 0 rgba(125, 35, 27, 0.3);
+    box-shadow:
+      inset 0 0 0 2px rgba(255, 253, 247, 0.25),
+      0 2px 0 rgba(125, 35, 27, 0.3);
     animation: seal-press 0.45s cubic-bezier(0.34, 1.5, 0.64, 1) both;
   }
 
-  :global(html.dark) .writing-header h1 { color: #fffdf7; }
-  :global(html.dark) .writing-intro { color: rgba(255, 253, 247, 0.68); }
-  :global(html.dark) .writing-meta { color: rgba(255, 253, 247, 0.72); }
-  :global(html.dark) .writing-count { border-color: rgba(255, 253, 247, 0.24); background: rgba(255, 253, 247, 0.06); }
-  :global(html.dark) .writing-actions { border-color: rgba(255, 253, 247, 0.2); }
+  :global(html.dark) .writing-header h1 {
+    color: #fffdf7;
+  }
+  :global(html.dark) .writing-intro {
+    color: rgba(255, 253, 247, 0.68);
+  }
+  :global(html.dark) .writing-meta {
+    color: rgba(255, 253, 247, 0.72);
+  }
+  :global(html.dark) .writing-count {
+    border-color: rgba(255, 253, 247, 0.24);
+    background: rgba(255, 253, 247, 0.06);
+  }
+  :global(html.dark) .writing-actions {
+    border-color: rgba(255, 253, 247, 0.2);
+  }
 
   @keyframes seal-press {
-    from { scale: 1.8; rotate: -16deg; opacity: 0; }
-    to { scale: 1; rotate: 0deg; opacity: 1; }
+    from {
+      scale: 1.8;
+      rotate: -16deg;
+      opacity: 0;
+    }
+    to {
+      scale: 1;
+      rotate: 0deg;
+      opacity: 1;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .writing-seal { animation: none; }
+    .writing-seal {
+      animation: none;
+    }
   }
 </style>

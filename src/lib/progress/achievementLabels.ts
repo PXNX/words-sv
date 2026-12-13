@@ -26,7 +26,7 @@ const LABELS: Record<AchievementId, (locale: Locale) => string> = {
   mastered_200: (locale) => m.achievement_mastered_200({}, locale),
   streak_30: (locale) => m.achievement_streak_30({}, locale),
   scribble_champion: (locale) => m.achievement_scribble_champion({}, locale),
-  scribble_legend: (locale) => m.achievement_scribble_legend({}, locale)
+  scribble_legend: (locale) => m.achievement_scribble_legend({}, locale),
 };
 
 export const isAchievementId = (id: string): id is AchievementId => Object.hasOwn(LABELS, id);

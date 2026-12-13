@@ -6,7 +6,7 @@ import { wordsOf } from '../src/lib/story/speech';
 function stubWindow() {
   vi.stubGlobal('window', {
     setTimeout: (fn: () => void, ms: number) => setTimeout(fn, ms),
-    clearTimeout: (id: ReturnType<typeof setTimeout>) => clearTimeout(id)
+    clearTimeout: (id: ReturnType<typeof setTimeout>) => clearTimeout(id),
   });
 }
 
@@ -43,7 +43,11 @@ describe('word marks', () => {
     // No requestAnimationFrame in node: the first tick runs directly, and at the end of the clip
     // it does not ask for another one.
     marks.follow(0, 0, 'Hallo Welt.', 0.001, () => 1);
-    expect(marks.current).toEqual({ beat: 0, start: wordsOf('Hallo Welt.').at(-1)!.start, end: wordsOf('Hallo Welt.').at(-1)!.end });
+    expect(marks.current).toEqual({
+      beat: 0,
+      start: wordsOf('Hallo Welt.').at(-1)!.start,
+      end: wordsOf('Hallo Welt.').at(-1)!.end,
+    });
 
     vi.useFakeTimers();
     stubWindow();
@@ -54,7 +58,7 @@ describe('word marks', () => {
     expect(marks.current?.start).toBe(0);
   });
 
-    it('clears the highlight and its timers', () => {
+  it('clears the highlight and its timers', () => {
     vi.useFakeTimers();
     stubWindow();
     const marks = new WordMarks();

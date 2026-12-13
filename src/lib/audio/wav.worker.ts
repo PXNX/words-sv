@@ -11,5 +11,5 @@ serveWorker<WavProtocol>(self, {
     const bytes = encodeWav(samples, sampleRate);
     transfer(bytes);
     return bytes;
-  }
+  },
 });

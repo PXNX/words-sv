@@ -4,15 +4,25 @@
 import { readFileSync } from 'node:fs';
 import { beforeEach, describe, expect, test } from 'vitest';
 
-const fixture = JSON.parse(readFileSync(new URL('./fixtures/v1.0.0/local-storage.json', import.meta.url), 'utf8')) as Record<string, string>;
+const fixture = JSON.parse(
+  readFileSync(new URL('./fixtures/v1.0.0/local-storage.json', import.meta.url), 'utf8'),
+) as Record<string, string>;
 const store = new Map<string, string>();
 globalThis.localStorage = {
   getItem: (key: string) => store.get(key) ?? null,
-  setItem: (key: string, value: string) => { store.set(key, String(value)); },
-  removeItem: (key: string) => { store.delete(key); },
-  clear: () => { store.clear(); },
+  setItem: (key: string, value: string) => {
+    store.set(key, String(value));
+  },
+  removeItem: (key: string) => {
+    store.delete(key);
+  },
+  clear: () => {
+    store.clear();
+  },
   key: (index: number) => [...store.keys()][index] ?? null,
-  get length() { return store.size; }
+  get length() {
+    return store.size;
+  },
 } as Storage;
 
 const { readReviewLedger, dueReviewEntries } = await import('../src/lib/review/ledger.js');
@@ -35,18 +45,32 @@ beforeEach(() => {
 
 describe('v1.0.0 local data', () => {
   test('the fixture covers the learner state worth protecting', () => {
-    expect(Object.keys(fixture)).toEqual(expect.arrayContaining([
-      'wordcircle-review-ledger-v1', 'wordcircle-activity-v1', 'wordcircle-streak-state-v1',
-      'wordcircle-vocabulary-review-v2:de:a1', 'wordcircle-avatar-v1', 'wordcircle-first-name-v1'
-    ]));
+    expect(Object.keys(fixture)).toEqual(
+      expect.arrayContaining([
+        'wordcircle-review-ledger-v1',
+        'wordcircle-activity-v1',
+        'wordcircle-streak-state-v1',
+        'wordcircle-vocabulary-review-v2:de:a1',
+        'wordcircle-avatar-v1',
+        'wordcircle-first-name-v1',
+      ]),
+    );
   });
 
   test('the review ledger keeps every item with its schedule', () => {
     const ledger = readReviewLedger();
-    const raw = JSON.parse(fixture['wordcircle-review-ledger-v1']!) as Record<string, { dueAt: number; repetitions: number; lapses: number; source: string }>;
+    const raw = JSON.parse(fixture['wordcircle-review-ledger-v1']!) as Record<
+      string,
+      { dueAt: number; repetitions: number; lapses: number; source: string }
+    >;
     expect(Object.keys(ledger).sort()).toEqual(Object.keys(raw).sort());
     for (const [key, entry] of Object.entries(raw)) {
-      expect(ledger[key]).toMatchObject({ dueAt: entry.dueAt, repetitions: entry.repetitions, lapses: entry.lapses, source: entry.source });
+      expect(ledger[key]).toMatchObject({
+        dueAt: entry.dueAt,
+        repetitions: entry.repetitions,
+        lapses: entry.lapses,
+        source: entry.source,
+      });
     }
     expect(ledger['de:FENSTER']?.source).toBe('reading');
     const due = dueReviewEntries('de', Date.parse('2026-11-30T00:00:00Z'), ledger);
@@ -80,7 +104,13 @@ describe('v1.0.0 local data', () => {
 
   test('profile: name, character and words to repeat', () => {
     expect(localStorage.getItem('wordcircle-first-name-v1')).toBe('Alex');
-    expect(parseAvatar(localStorage.getItem('wordcircle-avatar-v1'))).toEqual(JSON.parse(fixture['wordcircle-avatar-v1']!));
-    expect(readMissedWords('de').map((entry) => entry.word).sort()).toEqual(['FENSTER', 'TÜR']);
+    expect(parseAvatar(localStorage.getItem('wordcircle-avatar-v1'))).toEqual(
+      JSON.parse(fixture['wordcircle-avatar-v1']!),
+    );
+    expect(
+      readMissedWords('de')
+        .map((entry) => entry.word)
+        .sort(),
+    ).toEqual(['FENSTER', 'TÜR']);
   });
 });

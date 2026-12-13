@@ -12,15 +12,27 @@ import type { Story } from './stories';
 
 // Bumped whenever a level arrives, so reactive readers run again.
 let arrivals = $state(0);
-const stories = createLevelPacks(storyLoaders, () => { arrivals += 1; });
-const readingTexts = createLevelPacks(readingTextLoaders, () => { arrivals += 1; });
+const stories = createLevelPacks(storyLoaders, () => {
+  arrivals += 1;
+});
+const readingTexts = createLevelPacks(readingTextLoaders, () => {
+  arrivals += 1;
+});
 
 /** Resolves once the stories and reading texts for this choice are loaded. */
-export async function ensureStoryPacks(language: Language, level: VocabularyLevel, includeLower: boolean): Promise<void> {
+export async function ensureStoryPacks(
+  language: Language,
+  level: VocabularyLevel,
+  includeLower: boolean,
+): Promise<void> {
   const levels = levelsNeeded(level, includeLower);
   await Promise.all([stories.load(levels), readingTexts.load(levels)]);
   // A level without a story for this language falls back to the nearest lower one that has some.
-  for (let rank = vocabularyLevels.indexOf(level) - 1; rank >= 0 && selectStories(stories.items(), language, level, includeLower).length === 0; rank -= 1) {
+  for (
+    let rank = vocabularyLevels.indexOf(level) - 1;
+    rank >= 0 && selectStories(stories.items(), language, level, includeLower).length === 0;
+    rank -= 1
+  ) {
     await stories.load([vocabularyLevels[rank]!]);
   }
 }
@@ -37,17 +49,36 @@ export function storiesFor(language: Language, level: VocabularyLevel, includeLo
   const pool = stories.items();
   const chosen = selectStories(pool, language, level, includeLower);
   // While the level is still on its way, any loaded story of the language is better than none.
-  return chosen.length ? chosen : pool.filter((story) => (!story.languages || story.languages.includes(language)) && Boolean(story.title[language]));
+  return chosen.length
+    ? chosen
+    : pool.filter(
+        (story) => (!story.languages || story.languages.includes(language)) && Boolean(story.title[language]),
+      );
 }
 
 /** All texts available at the current level: the written texts first, then the stories as prose. */
-export function readingCatalog(language: Language, level: VocabularyLevel, includeLower: boolean, name: string): ReadingItem[] {
+export function readingCatalog(
+  language: Language,
+  level: VocabularyLevel,
+  includeLower: boolean,
+  name: string,
+): ReadingItem[] {
   const levelStories = storiesFor(language, level, includeLower);
-  return catalogOf(selectReadingTexts(readingTexts.items(), language, level, includeLower), levelStories, language, name);
+  return catalogOf(
+    selectReadingTexts(readingTexts.items(), language, level, includeLower),
+    levelStories,
+    language,
+    name,
+  );
 }
 
 /** The reading catalog once its levels are loaded, for pages that do not wait in a route load. */
-export async function loadReadingCatalog(language: Language, level: VocabularyLevel, includeLower: boolean, name: string): Promise<ReadingItem[]> {
+export async function loadReadingCatalog(
+  language: Language,
+  level: VocabularyLevel,
+  includeLower: boolean,
+  name: string,
+): Promise<ReadingItem[]> {
   await ensureStoryPacks(language, level, includeLower);
   return readingCatalog(language, level, includeLower, name);
 }

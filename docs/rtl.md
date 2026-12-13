@@ -16,14 +16,14 @@ Persian (`fa`) and Arabic (`ar`) run the interface right to left. How it is wire
 
 ## Checked
 
-| Area | Result |
-|---|---|
-| App shell, home button, toolbars, offline pill, background jobs badge | Logical insets |
-| Settings (rows, select menus, links), model list | Logical, chevrons mirrored |
-| Progress, coach steps, store link | Arrows mirrored |
-| Story narration bar, auto-read button, avatar editor | Logical borders and insets |
-| Reading navigation (previous/next) | Chevrons mirrored |
-| Writing, mock test, placement | `text-align: start`, learnt text with its own `dir` |
+| Area                                                                  | Result                                              |
+| --------------------------------------------------------------------- | --------------------------------------------------- |
+| App shell, home button, toolbars, offline pill, background jobs badge | Logical insets                                      |
+| Settings (rows, select menus, links), model list                      | Logical, chevrons mirrored                          |
+| Progress, coach steps, store link                                     | Arrows mirrored                                     |
+| Story narration bar, auto-read button, avatar editor                  | Logical borders and insets                          |
+| Reading navigation (previous/next)                                    | Chevrons mirrored                                   |
+| Writing, mock test, placement                                         | `text-align: start`, learnt text with its own `dir` |
 
 ## Open
 

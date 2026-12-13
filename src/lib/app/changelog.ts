@@ -6,11 +6,19 @@ export const CHANGE_TYPES = ['new', 'improved', 'fixed', 'migration', 'known'] a
 export type ChangeType = (typeof CHANGE_TYPES)[number];
 
 const HEADINGS: Record<string, ChangeType> = {
-  new: 'new', added: 'new', neu: 'new',
-  improved: 'improved', changed: 'improved', verbessert: 'improved',
-  fixed: 'fixed', behoben: 'fixed',
-  migration: 'migration', breaking: 'migration', 'migration / breaking': 'migration',
-  'known issues': 'known', 'bekannte probleme': 'known'
+  new: 'new',
+  added: 'new',
+  neu: 'new',
+  improved: 'improved',
+  changed: 'improved',
+  verbessert: 'improved',
+  fixed: 'fixed',
+  behoben: 'fixed',
+  migration: 'migration',
+  breaking: 'migration',
+  'migration / breaking': 'migration',
+  'known issues': 'known',
+  'bekannte probleme': 'known',
 };
 
 /** A single bullet, tagged with the Conventional Commit scope it came from (null when unscoped). */
@@ -81,7 +89,8 @@ export function parseChangelog(markdown: string): ChangelogRelease[] {
         continue;
       }
       const match = DAY_HEADING.exec(line);
-      if (!match || !isChangelogDay(match[1]!)) throw new ChangelogError(`${at}: expected "## YYYY-MM-DD", got "${line}"`);
+      if (!match || !isChangelogDay(match[1]!))
+        throw new ChangelogError(`${at}: expected "## YYYY-MM-DD", got "${line}"`);
       skipping = false;
       current = { date: match[1]!, summary: '', entries: {} };
       releases.push(current);
@@ -125,7 +134,10 @@ export function commitEntries(subjects: readonly string[]): ChangeEntries {
     const type: ChangeType | null = breaking ? 'migration' : kind === 'feat' ? 'new' : kind === 'fix' ? 'fixed' : null;
     if (!type) continue;
     const scope = commitScope?.trim() || null;
-    const entry: ChangeEntry = { scope, text: text!.charAt(0).toLocaleUpperCase('en') + text!.slice(1).replace(/\.$/u, '') };
+    const entry: ChangeEntry = {
+      scope,
+      text: text!.charAt(0).toLocaleUpperCase('en') + text!.slice(1).replace(/\.$/u, ''),
+    };
     const list = (entries[type] ??= []);
     if (!list.some((existing) => existing.scope === entry.scope && existing.text === entry.text)) list.push(entry);
   }
@@ -134,11 +146,20 @@ export function commitEntries(subjects: readonly string[]): ChangeEntries {
 
 /** Markdown sections (### New, #### scribble …) for entries, in the canonical order. */
 export function entriesMarkdown(entries: ChangeEntries): string {
-  const headings: Record<ChangeType, string> = { new: 'New', improved: 'Improved', fixed: 'Fixed', migration: 'Migration', known: 'Known issues' };
+  const headings: Record<ChangeType, string> = {
+    new: 'New',
+    improved: 'Improved',
+    fixed: 'Fixed',
+    migration: 'Migration',
+    known: 'Known issues',
+  };
   return CHANGE_TYPES.filter((type) => entries[type]?.length)
     .map((type) => {
       const body = groupByScope(entries[type]!)
-        .map(({ scope, entries: texts }) => `${scope ? `#### ${scope}\n` : ''}${texts.map((text) => `- ${text}`).join('\n')}`)
+        .map(
+          ({ scope, entries: texts }) =>
+            `${scope ? `#### ${scope}\n` : ''}${texts.map((text) => `- ${text}`).join('\n')}`,
+        )
         .join('\n\n');
       return `### ${headings[type]}\n${body}`;
     })

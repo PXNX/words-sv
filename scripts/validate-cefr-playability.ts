@@ -21,7 +21,12 @@ function validPool(words: string[]): string[] {
 }
 
 function viableBaseCount(pool: string[]): number {
-  return pool.filter((word) => word.length >= 5 && word.length <= 8 && pool.filter((candidate) => candidate !== word && canSpell(candidate, [...word])).length >= 5).length;
+  return pool.filter(
+    (word) =>
+      word.length >= 5 &&
+      word.length <= 8 &&
+      pool.filter((candidate) => candidate !== word && canSpell(candidate, [...word])).length >= 5,
+  ).length;
 }
 
 function needsCumulativePool(level: string, words: string[]): boolean {
@@ -33,7 +38,9 @@ for (const language of ['de', 'en']) {
   const pools: Record<string, string[]> = {};
   for (const level of levels) {
     pools[level] = validPool(
-      JSON.parse(await readFile(resolve(projectRoot, 'src', 'lib', 'data', `words.${language}.${level}.json`), 'utf8')) as string[]
+      JSON.parse(
+        await readFile(resolve(projectRoot, 'src', 'lib', 'data', `words.${language}.${level}.json`), 'utf8'),
+      ) as string[],
     );
   }
   for (const level of levels) {
@@ -42,7 +49,12 @@ for (const language of ['de', 'en']) {
     const pool = needsCumulativePool(level, own)
       ? validPool(levels.slice(0, index + 1).flatMap((entry) => pools[entry] ?? []))
       : own;
-    const viableBases = pool.filter((word) => word.length >= 5 && word.length <= 8 && pool.filter((candidate) => candidate !== word && canSpell(candidate, [...word])).length >= 5);
+    const viableBases = pool.filter(
+      (word) =>
+        word.length >= 5 &&
+        word.length <= 8 &&
+        pool.filter((candidate) => candidate !== word && canSpell(candidate, [...word])).length >= 5,
+    );
     console.log(`${language}.${level}: effectivePool=${pool.length} viableBases=${viableBases.length}`);
     if (viableBases.length === 0) valid = false;
   }

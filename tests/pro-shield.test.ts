@@ -6,13 +6,17 @@ const PRO = Date.UTC(2026, 11, 31);
 
 describe('Pro streak shield', () => {
   it('numbers ISO weeks the same way on the device and on the server', () => {
-    for (const day of ['2026-11-09', '2026-11-15', '2021-01-03', '2024-12-30', '2026-01-01']) expect(isoWeek(day)).toBe(serverIsoWeek(day));
+    for (const day of ['2026-11-09', '2026-11-15', '2021-01-03', '2024-12-30', '2026-01-01'])
+      expect(isoWeek(day)).toBe(serverIsoWeek(day));
     expect(isoWeek('2026-11-16')).toBe('2026-W47');
     expect(isoWeek('2024-12-30')).toBe('2025-W01');
   });
 
   it('bridges one missed day per week while Pro runs', () => {
-    expect(useProShield('2026-11-11', PRO, null)).toEqual({ lastQualifiedDay: '2026-11-11', proShieldWeek: '2026-W46' });
+    expect(useProShield('2026-11-11', PRO, null)).toEqual({
+      lastQualifiedDay: '2026-11-11',
+      proShieldWeek: '2026-W46',
+    });
     expect(useProShield('2026-11-12', PRO, '2026-W46')).toBeNull();
     expect(useProShield('2026-11-17', PRO, '2026-W46')).not.toBeNull();
     expect(useProShield('2026-11-11', null, null)).toBeNull();
@@ -24,7 +28,12 @@ describe('Pro streak shield', () => {
     // Today is the 12th: the 11th was missed.
     const now = new Date('2026-11-12T10:00:00Z');
     const withPro = stateForToday(stored, 'UTC', now, PRO);
-    expect(withPro).toMatchObject({ streakCount: 12, lastQualifiedDay: '2026-11-11', freezes: 1, proShieldWeek: '2026-W46' });
+    expect(withPro).toMatchObject({
+      streakCount: 12,
+      lastQualifiedDay: '2026-11-11',
+      freezes: 1,
+      proShieldWeek: '2026-W46',
+    });
     const without = stateForToday(stored, 'UTC', now);
     expect(without).toMatchObject({ streakCount: 12, freezes: 0, proShieldWeek: null });
     const shieldUsed = stateForToday({ ...stored, pro_shield_week: '2026-W46' }, 'UTC', now, PRO);

@@ -14,7 +14,9 @@ test.describe('navigation', () => {
 
   test('settings page shows settings content', async ({ page }) => {
     await page.goto('/settings');
-    await expect(page.locator('body')).toContainText(/Settings|Einstellungen|Impostazioni|Configuración|Paramètres|Configurações/i);
+    await expect(page.locator('body')).toContainText(
+      /Settings|Einstellungen|Impostazioni|Configuración|Paramètres|Configurações/i,
+    );
   });
 
   test('progress page shows progress content', async ({ page }) => {

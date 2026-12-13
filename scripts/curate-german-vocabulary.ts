@@ -17,32 +17,230 @@ const quotas: Record<Level, { nouns: number; verbs: number }> = {
   b1: { nouns: 180, verbs: 25 },
   b2: { nouns: 220, verbs: 25 },
   c1: { nouns: 260, verbs: 25 },
-  c2: { nouns: 300, verbs: 23 }
+  c2: { nouns: 300, verbs: 23 },
 };
 const excludedExistingForms = new Set([
-  'ANALY', 'ANSPRU', 'ANNE', 'ANAL', 'ANALY', 'AUS', 'BEDINGT', 'BLAU', 'CANE',
-  'EINFLU', 'FREI', 'GRAU', 'HEUL', 'LASE', 'LERNE', 'LIEß', 'LISS', 'LYSE',
-  'MISE', 'MUTE', 'NUAN', 'ORDA', 'PARA', 'PAX', 'PRÄM', 'RATE', 'RISK', 'ROTE',
-  'MUSS', 'SAMMEN', 'SEN', 'SIR', 'SUD', 'SUCH', 'TAN', 'THEOR', 'URTE', 'VERLASS', 'WIRK', 'WURDE', 'ZUSAM', 'HEUL', 'STRASS'
+  'ANALY',
+  'ANSPRU',
+  'ANNE',
+  'ANAL',
+  'ANALY',
+  'AUS',
+  'BEDINGT',
+  'BLAU',
+  'CANE',
+  'EINFLU',
+  'FREI',
+  'GRAU',
+  'HEUL',
+  'LASE',
+  'LERNE',
+  'LIEß',
+  'LISS',
+  'LYSE',
+  'MISE',
+  'MUTE',
+  'NUAN',
+  'ORDA',
+  'PARA',
+  'PAX',
+  'PRÄM',
+  'RATE',
+  'RISK',
+  'ROTE',
+  'MUSS',
+  'SAMMEN',
+  'SEN',
+  'SIR',
+  'SUD',
+  'SUCH',
+  'TAN',
+  'THEOR',
+  'URTE',
+  'VERLASS',
+  'WIRK',
+  'WURDE',
+  'ZUSAM',
+  'HEUL',
+  'STRASS',
 ]);
 const legacySharpSReplacements = new Map([
   ['FUSS', 'FUẞ'],
   ['MASS', 'MAẞ'],
   ['RUSS', 'RUẞ'],
   ['SCHOSS', 'SCHOẞ'],
-  ['SPASS', 'SPAẞ']
+  ['SPASS', 'SPAẞ'],
 ]);
 const lowercaseSharpSReplacements = new Map(
-  [...legacySharpSReplacements].map(([legacy, corrected]) => [legacy.toLocaleLowerCase('de-DE'), corrected.toLocaleLowerCase('de-DE')])
+  [...legacySharpSReplacements].map(([legacy, corrected]) => [
+    legacy.toLocaleLowerCase('de-DE'),
+    corrected.toLocaleLowerCase('de-DE'),
+  ]),
 );
 const puzzleWord = /^[a-zäöüß]{3,8}$/iu;
 const coreInfinitives = [
-  'sein', 'haben', 'heißen', 'kommen', 'gehen', 'wohnen', 'lernen', 'spielen', 'machen', 'arbeiten', 'lesen', 'schreiben', 'hören', 'sehen', 'sprechen', 'essen', 'trinken', 'kaufen', 'brauchen', 'können',
-  'dürfen', 'müssen', 'wollen', 'sollen', 'bleiben', 'beginnen', 'bekommen', 'bringen', 'denken', 'fahren', 'finden', 'folgen', 'fragen', 'geben', 'helfen', 'kennen', 'leben', 'lieben', 'nehmen', 'öffnen', 'reisen', 'sagen', 'schlafen', 'suchen', 'tanzen',
-  'antworten', 'aufhören', 'aussehen', 'auswählen', 'bedeuten', 'besuchen', 'bezahlen', 'bestehen', 'bewegen', 'erklären', 'erfahren', 'erlauben', 'erzählen', 'gewinnen', 'glauben', 'genießen', 'geschehen', 'handeln', 'hoffen', 'lachen', 'meinen', 'merken', 'planen', 'probieren', 'reagieren', 'scheinen', 'senden', 'sparen', 'steigen', 'stellen',
-  'ablehnen', 'anbieten', 'annehmen', 'anpassen', 'auftreten', 'bedecken', 'beeilen', 'befassen', 'behalten', 'behandeln', 'beweisen', 'dienen', 'drohen', 'drucken', 'erkennen', 'erwarten', 'fördern', 'gelten', 'geraten', 'gehören', 'gründen', 'heben', 'leiten', 'meiden', 'nennen', 'nutzen', 'prüfen', 'retten', 'rufen', 'wirken',
-  'abschaffen', 'abwarten', 'angeben', 'anregen', 'anrufen', 'anziehen', 'aufgeben', 'auslösen', 'beitragen', 'betreffen', 'einführen', 'einhalten', 'einsehen', 'entstehen', 'ergeben', 'erheben', 'erleiden', 'erfolgen', 'erfassen', 'fordern', 'gewähren', 'klären', 'leiden', 'leisten', 'mindern', 'prägen', 'raten', 'rechnen', 'regeln', 'sichern', 'stärken', 'steigern',
-  'abdecken', 'ablegen', 'abrufen', 'abwägen', 'aneignen', 'anstoßen', 'aufbauen', 'aufweisen', 'ausbauen', 'ausführen', 'ausgehen', 'auslegen', 'auswerten', 'bedingen', 'beheben', 'belegen', 'beruhen', 'betreten', 'bewahren', 'bewirken', 'beziehen', 'einordnen', 'erörtern', 'verfügen', 'verweisen'
+  'sein',
+  'haben',
+  'heißen',
+  'kommen',
+  'gehen',
+  'wohnen',
+  'lernen',
+  'spielen',
+  'machen',
+  'arbeiten',
+  'lesen',
+  'schreiben',
+  'hören',
+  'sehen',
+  'sprechen',
+  'essen',
+  'trinken',
+  'kaufen',
+  'brauchen',
+  'können',
+  'dürfen',
+  'müssen',
+  'wollen',
+  'sollen',
+  'bleiben',
+  'beginnen',
+  'bekommen',
+  'bringen',
+  'denken',
+  'fahren',
+  'finden',
+  'folgen',
+  'fragen',
+  'geben',
+  'helfen',
+  'kennen',
+  'leben',
+  'lieben',
+  'nehmen',
+  'öffnen',
+  'reisen',
+  'sagen',
+  'schlafen',
+  'suchen',
+  'tanzen',
+  'antworten',
+  'aufhören',
+  'aussehen',
+  'auswählen',
+  'bedeuten',
+  'besuchen',
+  'bezahlen',
+  'bestehen',
+  'bewegen',
+  'erklären',
+  'erfahren',
+  'erlauben',
+  'erzählen',
+  'gewinnen',
+  'glauben',
+  'genießen',
+  'geschehen',
+  'handeln',
+  'hoffen',
+  'lachen',
+  'meinen',
+  'merken',
+  'planen',
+  'probieren',
+  'reagieren',
+  'scheinen',
+  'senden',
+  'sparen',
+  'steigen',
+  'stellen',
+  'ablehnen',
+  'anbieten',
+  'annehmen',
+  'anpassen',
+  'auftreten',
+  'bedecken',
+  'beeilen',
+  'befassen',
+  'behalten',
+  'behandeln',
+  'beweisen',
+  'dienen',
+  'drohen',
+  'drucken',
+  'erkennen',
+  'erwarten',
+  'fördern',
+  'gelten',
+  'geraten',
+  'gehören',
+  'gründen',
+  'heben',
+  'leiten',
+  'meiden',
+  'nennen',
+  'nutzen',
+  'prüfen',
+  'retten',
+  'rufen',
+  'wirken',
+  'abschaffen',
+  'abwarten',
+  'angeben',
+  'anregen',
+  'anrufen',
+  'anziehen',
+  'aufgeben',
+  'auslösen',
+  'beitragen',
+  'betreffen',
+  'einführen',
+  'einhalten',
+  'einsehen',
+  'entstehen',
+  'ergeben',
+  'erheben',
+  'erleiden',
+  'erfolgen',
+  'erfassen',
+  'fordern',
+  'gewähren',
+  'klären',
+  'leiden',
+  'leisten',
+  'mindern',
+  'prägen',
+  'raten',
+  'rechnen',
+  'regeln',
+  'sichern',
+  'stärken',
+  'steigern',
+  'abdecken',
+  'ablegen',
+  'abrufen',
+  'abwägen',
+  'aneignen',
+  'anstoßen',
+  'aufbauen',
+  'aufweisen',
+  'ausbauen',
+  'ausführen',
+  'ausgehen',
+  'auslegen',
+  'auswerten',
+  'bedingen',
+  'beheben',
+  'belegen',
+  'beruhen',
+  'betreten',
+  'bewahren',
+  'bewirken',
+  'beziehen',
+  'einordnen',
+  'erörtern',
+  'verfügen',
+  'verweisen',
 ];
 
 function parseNoun(line: string): { lemma: string; pos: string } {
@@ -74,7 +272,7 @@ function isPuzzleForm(word: string): boolean {
 const [nounsRaw, frequencyRaw, verbsRaw] = await Promise.all([
   readFile(resolve(sourceRoot, 'german-nouns.csv'), 'utf8'),
   readFile(resolve(sourceRoot, 'german-word-frequencies.csv'), 'utf8'),
-  readFile(resolve(sourceRoot, 'german-infinitive-verbs.txt'), 'utf8')
+  readFile(resolve(sourceRoot, 'german-infinitive-verbs.txt'), 'utf8'),
 ]);
 
 const frequencies = new Map<string, number>();
@@ -102,29 +300,34 @@ for (const entry of verbsRaw.split(/\r?\n/)) {
   infinitiveCandidates.set(word, frequencies.get(word) ?? 0);
 }
 
-const ranked = (candidates: Map<string, number>): string[] => [...candidates.entries()]
-  .sort(([, leftFrequency], [, rightFrequency]) => rightFrequency - leftFrequency)
-  .map(([word]) => toPuzzleForm(word));
+const ranked = (candidates: Map<string, number>): string[] =>
+  [...candidates.entries()]
+    .sort(([, leftFrequency], [, rightFrequency]) => rightFrequency - leftFrequency)
+    .map(([word]) => toPuzzleForm(word));
 
 const rankedNouns = ranked(nounCandidates);
 const rankedVerbs = [...new Set(coreInfinitives.map(normalize))]
   .filter((word) => isPuzzleWord(word) && isPuzzleForm(word))
   .map(toPuzzleForm);
 const transliteratedSharpSForms = new Set(
-  [...rankedNouns, ...rankedVerbs]
-    .filter((word) => word.includes('ẞ'))
-    .map((word) => word.replaceAll('ẞ', 'SS'))
+  [...rankedNouns, ...rankedVerbs].filter((word) => word.includes('ẞ')).map((word) => word.replaceAll('ẞ', 'SS')),
 );
 let nounCursor = 0;
 let verbCursor = 0;
-const summary: Record<Level, { total: number; nounsAdded: number; infinitiveVerbsAdded: number }> = {} as Record<Level, { total: number; nounsAdded: number; infinitiveVerbsAdded: number }>;
+const summary: Record<Level, { total: number; nounsAdded: number; infinitiveVerbsAdded: number }> = {} as Record<
+  Level,
+  { total: number; nounsAdded: number; infinitiveVerbsAdded: number }
+>;
 
 for (const level of levels) {
   const filePath = resolve(projectRoot, 'src', 'lib', 'data', `words.de.${level}.json`);
   const existing = JSON.parse(await readFile(filePath, 'utf8')) as string[];
   const retained = existing
     .map((word) => legacySharpSReplacements.get(word) ?? word)
-    .filter((word) => !excludedExistingForms.has(word) && isPuzzleWord(normalize(word)) && !transliteratedSharpSForms.has(word));
+    .filter(
+      (word) =>
+        !excludedExistingForms.has(word) && isPuzzleWord(normalize(word)) && !transliteratedSharpSForms.has(word),
+    );
   const nouns = rankedNouns.slice(nounCursor, nounCursor + quotas[level].nouns);
   const verbs = rankedVerbs.slice(verbCursor, verbCursor + quotas[level].verbs);
   nounCursor += quotas[level].nouns;
@@ -134,9 +337,22 @@ for (const level of levels) {
   summary[level] = { total: merged.length, nounsAdded: nouns.length, infinitiveVerbsAdded: verbs.length };
 }
 
-await writeFile(resolve(projectRoot, 'vocabulary-curation-report.json'), `${JSON.stringify({
-  sourceCandidates: { nouns: rankedNouns.length, infinitiveVerbs: rankedVerbs.length },
-  summary
-}, null, 2)}\n`);
+await writeFile(
+  resolve(projectRoot, 'vocabulary-curation-report.json'),
+  `${JSON.stringify(
+    {
+      sourceCandidates: { nouns: rankedNouns.length, infinitiveVerbs: rankedVerbs.length },
+      summary,
+    },
+    null,
+    2,
+  )}\n`,
+);
 
-console.log(JSON.stringify({ sourceCandidates: { nouns: rankedNouns.length, infinitiveVerbs: rankedVerbs.length }, summary }, null, 2));
+console.log(
+  JSON.stringify(
+    { sourceCandidates: { nouns: rankedNouns.length, infinitiveVerbs: rankedVerbs.length }, summary },
+    null,
+    2,
+  ),
+);

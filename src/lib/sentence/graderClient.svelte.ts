@@ -20,7 +20,7 @@ export const grader = $state({
   /** A grade is being produced. */
   busy: false,
   /** Set when the model should have graded but did not, so the rules did. */
-  notice: '' as GraderNotice
+  notice: '' as GraderNotice,
 });
 
 /** What the model can do here; grading itself never waits for it (see `runGrade`). */

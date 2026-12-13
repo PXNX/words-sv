@@ -11,11 +11,22 @@ const KEY = 'wordcircle-group-game-v1';
 export const LeaderboardSchema = v.object({
   ok: v.literal(true),
   newBest: v.boolean(),
-  leaderboard: v.array(v.object({ position: v.number(), name: v.string(), score: v.number(), me: v.boolean(), player: v.optional(v.number(), 0) }))
+  leaderboard: v.array(
+    v.object({
+      position: v.number(),
+      name: v.string(),
+      score: v.number(),
+      me: v.boolean(),
+      player: v.optional(v.number(), 0),
+    }),
+  ),
 });
 export type GroupScoreResult = v.InferOutput<typeof LeaderboardSchema> & { score: number };
 
-export const groupGame = $state<{ session: GroupGameSession | null; last: GroupScoreResult | null }>({ session: null, last: null });
+export const groupGame = $state<{ session: GroupGameSession | null; last: GroupScoreResult | null }>({
+  session: null,
+  last: null,
+});
 
 /** Reads the session from the page's URL (or the tab's memory) once at start. */
 export function initGroupGame(url: URL) {
@@ -25,7 +36,13 @@ export function initGroupGame(url: URL) {
     else {
       const saved = JSON.parse(sessionStorage.getItem(KEY) ?? 'null') as Partial<GroupGameSession> | null;
       // Checked like a fresh link, so a tampered value is simply ignored.
-      if (saved) session = sessionFromUrl(new URL(`/?game=${encodeURIComponent(String(saved.game))}&game_session=${encodeURIComponent(String(saved.session))}`, url));
+      if (saved)
+        session = sessionFromUrl(
+          new URL(
+            `/?game=${encodeURIComponent(String(saved.game))}&game_session=${encodeURIComponent(String(saved.session))}`,
+            url,
+          ),
+        );
     }
   } catch {}
   groupGame.session = session;
@@ -44,7 +61,9 @@ export async function reportGroupScore(game: GroupGame, score: number): Promise<
   const session = groupGame.session;
   if (!session || session.game !== game || score <= 0) return;
   try {
-    const result = await callApi('/api/games/score', LeaderboardSchema, { body: { session: session.session, game, score } });
+    const result = await callApi('/api/games/score', LeaderboardSchema, {
+      body: { session: session.session, game, score },
+    });
     groupGame.last = { ...result, score };
     void publishMyCard({ session: session.session });
   } catch {

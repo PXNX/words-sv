@@ -11,7 +11,11 @@
   import { atRest, step, type Body, type World } from './physics.js';
   import { haptic } from '#lib/feedback/haptics.js';
 
-  let { letters, mode = 'float', size = 28 }: { letters: readonly string[]; mode?: 'float' | 'rain'; size?: number } = $props();
+  let {
+    letters,
+    mode = 'float',
+    size = 28,
+  }: { letters: readonly string[]; mode?: 'float' | 'rain'; size?: number } = $props();
 
   let layer = $state<HTMLElement | null>(null);
   let tiles = $state<HTMLElement[]>([]);
@@ -31,14 +35,33 @@
   function layout() {
     if (!layer) return;
     const rect = layer.getBoundingClientRect();
-    world = mode === 'rain'
-      ? { width: rect.width, height: rect.height, gravity: 1500, drag: 0.35, bounce: 0.42 }
-      : { width: rect.width, height: rect.height, gravity: 0, drag: 0.55, bounce: 0.85 };
+    world =
+      mode === 'rain'
+        ? { width: rect.width, height: rect.height, gravity: 1500, drag: 0.35, bounce: 0.42 }
+        : { width: rect.width, height: rect.height, gravity: 0, drag: 0.55, bounce: 0.85 };
     const radius = size / 2;
     if (bodies.length !== letters.length) {
-      bodies = letters.map((_, index) => mode === 'rain'
-        ? { x: radius + spread(index, 1) * Math.max(1, rect.width - size), y: -radius - spread(index, 2) * rect.height * 0.8 - index * 6, vx: (spread(index, 3) - 0.5) * 160, vy: 0, r: radius, angle: (spread(index, 4) - 0.5) * 50, spin: (spread(index, 5) - 0.5) * 240 }
-        : { x: radius + spread(index, 1) * Math.max(1, rect.width - size), y: radius + spread(index, 2) * Math.max(1, rect.height - size), vx: (spread(index, 3) - 0.5) * 26, vy: (spread(index, 4) - 0.5) * 26, r: radius, angle: (spread(index, 5) - 0.5) * 28, spin: 0 });
+      bodies = letters.map((_, index) =>
+        mode === 'rain'
+          ? {
+              x: radius + spread(index, 1) * Math.max(1, rect.width - size),
+              y: -radius - spread(index, 2) * rect.height * 0.8 - index * 6,
+              vx: (spread(index, 3) - 0.5) * 160,
+              vy: 0,
+              r: radius,
+              angle: (spread(index, 4) - 0.5) * 50,
+              spin: (spread(index, 5) - 0.5) * 240,
+            }
+          : {
+              x: radius + spread(index, 1) * Math.max(1, rect.width - size),
+              y: radius + spread(index, 2) * Math.max(1, rect.height - size),
+              vx: (spread(index, 3) - 0.5) * 26,
+              vy: (spread(index, 4) - 0.5) * 26,
+              r: radius,
+              angle: (spread(index, 5) - 0.5) * 28,
+              spin: 0,
+            },
+      );
     }
     paint();
   }
@@ -47,7 +70,8 @@
     for (let index = 0; index < bodies.length; index += 1) {
       const body = bodies[index]!;
       const tile = tiles[index];
-      if (tile) tile.style.transform = `translate3d(${(body.x - body.r).toFixed(1)}px,${(body.y - body.r).toFixed(1)}px,0) rotate(${body.angle.toFixed(1)}deg)`;
+      if (tile)
+        tile.style.transform = `translate3d(${(body.x - body.r).toFixed(1)}px,${(body.y - body.r).toFixed(1)}px,0) rotate(${body.angle.toFixed(1)}deg)`;
     }
   }
 
@@ -98,7 +122,10 @@
     body.held = false;
     const speed = Math.hypot(body.vx, body.vy);
     const limit = 1400;
-    if (speed > limit) { body.vx *= limit / speed; body.vy *= limit / speed; }
+    if (speed > limit) {
+      body.vx *= limit / speed;
+      body.vy *= limit / speed;
+    }
     body.spin = body.vx * 0.5;
     drag = null;
     wake();
@@ -106,7 +133,10 @@
 
   onMount(() => {
     layout();
-    const resize = new ResizeObserver(() => { layout(); wake(); });
+    const resize = new ResizeObserver(() => {
+      layout();
+      wake();
+    });
     if (layer) resize.observe(layer);
     // Off screen (scrolled away, another tab) the loop stops and resumes when the tiles are back.
     const watch = new IntersectionObserver((entries) => {
@@ -131,25 +161,90 @@
       onpointerdown={(event) => grab(event, index)}
       onpointermove={move}
       onpointerup={release}
-      onpointercancel={release}
-    ><b>{letter}</b></i>
+      onpointercancel={release}><b>{letter}</b></i
+    >
   {/each}
 </span>
 
 <style>
-  .physics-tiles { position:absolute;inset:0;overflow:hidden;pointer-events:none; }
-  .physics-tiles i { position:absolute;top:0;left:0;display:grid;place-items:center;width:var(--tile);height:var(--tile);border:2px solid var(--ink);border-radius:22%;background:var(--paper);box-shadow:2px 2px 0 var(--ink);color:var(--ink);font-family:var(--font-display);font-size:calc(var(--tile) * .56);font-style:normal;line-height:1;will-change:transform;pointer-events:auto;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none; }
-  .physics-tiles i:active { cursor:grabbing; }
-  .physics-tiles b { font-weight:inherit; }
+  .physics-tiles {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .physics-tiles i {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: grid;
+    place-items: center;
+    width: var(--tile);
+    height: var(--tile);
+    border: 2px solid var(--ink);
+    border-radius: 22%;
+    background: var(--paper);
+    box-shadow: 2px 2px 0 var(--ink);
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: calc(var(--tile) * 0.56);
+    font-style: normal;
+    line-height: 1;
+    will-change: transform;
+    pointer-events: auto;
+    touch-action: none;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .physics-tiles i:active {
+    cursor: grabbing;
+  }
+  .physics-tiles b {
+    font-weight: inherit;
+  }
   /* Resting tiles keep bobbing a little; the physics moves the tile, the bob moves the letter's plate with it. */
-  .physics-tiles.float i { animation:tile-bob 6s ease-in-out infinite; }
-  .physics-tiles.float i:nth-child(2n) { animation-duration:7.5s;animation-delay:-2s; }
-  .physics-tiles.float i:nth-child(3n) { animation-duration:9s;animation-delay:-4s; }
-  @keyframes tile-bob { 0%,100% { translate:0 0; } 50% { translate:0 -.4rem; } }
-  @media (prefers-reduced-motion:reduce) { .physics-tiles.float i { animation:none; } }
-  .physics-tiles.float i { opacity:.72; }
-  .physics-tiles.rain i:nth-child(3n) { background:var(--sun); }
-  .physics-tiles.rain i:nth-child(3n+1) { background:var(--go);color:var(--paper); }
-  :global(html.dark) .physics-tiles i { border-color:var(--ink-deep);box-shadow:2px 2px 0 var(--ink-deep); }
-  :global(html.dark) .physics-tiles.float i { background:var(--surface);color:var(--paper); }
+  .physics-tiles.float i {
+    animation: tile-bob 6s ease-in-out infinite;
+  }
+  .physics-tiles.float i:nth-child(2n) {
+    animation-duration: 7.5s;
+    animation-delay: -2s;
+  }
+  .physics-tiles.float i:nth-child(3n) {
+    animation-duration: 9s;
+    animation-delay: -4s;
+  }
+  @keyframes tile-bob {
+    0%,
+    100% {
+      translate: 0 0;
+    }
+    50% {
+      translate: 0 -0.4rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .physics-tiles.float i {
+      animation: none;
+    }
+  }
+  .physics-tiles.float i {
+    opacity: 0.72;
+  }
+  .physics-tiles.rain i:nth-child(3n) {
+    background: var(--sun);
+  }
+  .physics-tiles.rain i:nth-child(3n + 1) {
+    background: var(--go);
+    color: var(--paper);
+  }
+  :global(html.dark) .physics-tiles i {
+    border-color: var(--ink-deep);
+    box-shadow: 2px 2px 0 var(--ink-deep);
+  }
+  :global(html.dark) .physics-tiles.float i {
+    background: var(--surface);
+    color: var(--paper);
+  }
 </style>

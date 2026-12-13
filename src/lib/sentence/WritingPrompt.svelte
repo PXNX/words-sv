@@ -29,7 +29,9 @@
     border: 2px solid rgba(164, 94, 56, 0.45);
     border-radius: 3px 12px 4px 10px / 10px 4px 12px 3px;
     background: linear-gradient(180deg, #fff7dd, #fbecc4);
-    box-shadow: 3px 4px 0 rgba(164, 94, 56, 0.18), inset 0 -10px 18px rgba(164, 94, 56, 0.05);
+    box-shadow:
+      3px 4px 0 rgba(164, 94, 56, 0.18),
+      inset 0 -10px 18px rgba(164, 94, 56, 0.05);
     rotate: -0.45deg;
     animation: wp-in 0.45s var(--ease-spring) both;
   }
@@ -51,7 +53,9 @@
     translate: -50% 0;
     border-radius: 50%;
     background: radial-gradient(circle at 35% 30%, #ff9d8a, #c0392b 60%, #7d231b);
-    box-shadow: 0 3px 0 rgba(125, 35, 27, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+    box-shadow:
+      0 3px 0 rgba(125, 35, 27, 0.35),
+      inset 0 1px 1px rgba(255, 255, 255, 0.6);
   }
   .wp-pin::after {
     content: '';
@@ -65,23 +69,52 @@
     clip-path: polygon(0 0, 100% 0, 50% 100%);
     opacity: 0.55;
   }
-  .wp-topic { margin: 0; color: #172a45; font-family: 'DM Sans', sans-serif; font-size: 1.02rem; font-weight: 800; line-height: 1.4; }
-  .wp-hint { margin: 0; color: #596477; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 600; line-height: 1.45; }
-  .wp-extra { display: grid; gap: 0.4rem; justify-items: start; }
+  .wp-topic {
+    margin: 0;
+    color: #172a45;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1.02rem;
+    font-weight: 800;
+    line-height: 1.4;
+  }
+  .wp-hint {
+    margin: 0;
+    color: #596477;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+  .wp-extra {
+    display: grid;
+    gap: 0.4rem;
+    justify-items: start;
+  }
 
   :global(html.dark) .wp {
     border-color: rgba(230, 165, 39, 0.5);
     background: linear-gradient(180deg, #2b3d57, #25364e);
-    box-shadow: 3px 4px 0 rgba(0, 0, 0, 0.28), inset 0 -10px 18px rgba(0, 0, 0, 0.12);
+    box-shadow:
+      3px 4px 0 rgba(0, 0, 0, 0.28),
+      inset 0 -10px 18px rgba(0, 0, 0, 0.12);
   }
-  :global(html.dark) .wp-topic { color: #fffdf7; }
-  :global(html.dark) .wp-hint { color: rgba(255, 253, 247, 0.72); }
+  :global(html.dark) .wp-topic {
+    color: #fffdf7;
+  }
+  :global(html.dark) .wp-hint {
+    color: rgba(255, 253, 247, 0.72);
+  }
 
   @keyframes wp-in {
-    from { opacity: 0; translate: 0 -0.5rem; }
+    from {
+      opacity: 0;
+      translate: 0 -0.5rem;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .wp { animation: none; }
+    .wp {
+      animation: none;
+    }
   }
 </style>

@@ -5,7 +5,8 @@
  */
 
 /** Every element a Tab can land on inside a dialog. */
-export const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+export const FOCUSABLE =
+  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 /** True while a modal dialog is open anywhere on the page. */
 export function isModalOpen(): boolean {
@@ -34,7 +35,9 @@ export function inertBehind(overlay: HTMLElement): () => void {
 /** Keeps Tab and Shift+Tab cycling inside the open dialog. */
 export function trapFocus(event: KeyboardEvent, container: HTMLElement | undefined): void {
   if (event.key !== 'Tab' || !container) return;
-  const items = Array.from(container.querySelectorAll<HTMLElement>(FOCUSABLE)).filter((element) => element.getClientRects().length > 0);
+  const items = Array.from(container.querySelectorAll<HTMLElement>(FOCUSABLE)).filter(
+    (element) => element.getClientRects().length > 0,
+  );
   if (items.length === 0) {
     event.preventDefault();
     container.focus();

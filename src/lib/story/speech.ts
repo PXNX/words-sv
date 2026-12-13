@@ -21,13 +21,15 @@ const sounds: Record<Language, string> = {
   ar: 'طرق|مياو|هوهو|دينغ[- ]دونغ',
   fa: 'تق|میو|واق|دینگ[- ]دونگ',
   ja: 'にゃあ|わん|こんこん|ちりん',
-  zh: '喵|汪|咚咚|叮咚'
+  zh: '喵|汪|咚咚|叮咚',
 };
-const patterns = Object.fromEntries(Object.entries(sounds).map(([language, words]) => [
-  language,
-  // The word with its own exclamation marks, commas or dots, and an opening "¡" in Spanish.
-  new RegExp(`¡?(?<!\\p{L})(?:${words})(?!\\p{L})[\\s!.,…]*`, 'giu')
-])) as Record<Language, RegExp>;
+const patterns = Object.fromEntries(
+  Object.entries(sounds).map(([language, words]) => [
+    language,
+    // The word with its own exclamation marks, commas or dots, and an opening "¡" in Spanish.
+    new RegExp(`¡?(?<!\\p{L})(?:${words})(?!\\p{L})[\\s!.,…]*`, 'giu'),
+  ]),
+) as Record<Language, RegExp>;
 
 // Dashes, commas and spaces left dangling where a sound was cut out.
 function tidy(text: string) {
@@ -63,31 +65,90 @@ export function intonationOf(sentence: string): Intonation {
 // Sentences end in . ! ? or … followed by a space (or the end). Each one is spoken on its own, with
 // its own melody and a breath before the next.
 export function sentences(text: string): string[] {
-  return text.match(/.+?(?:[.!?…]+["“”»«„'’)]*(?=\s|$)|$)/gsu)?.map((sentence) => sentence.trim()).filter(Boolean) ?? [];
+  return (
+    text
+      .match(/.+?(?:[.!?…]+["“”»«„'’)]*(?=\s|$)|$)/gsu)
+      ?.map((sentence) => sentence.trim())
+      .filter(Boolean) ?? []
+  );
 }
 
 // A spaced dash is a thinking break, not a sentence end: both sides are spoken as their own phrase,
 // with a short silence between them.
 export function speechChunks(text: string): string[] {
-  return text.split(/\s+[—–]\s+/u).map(tidy).filter((chunk) => /\p{L}/u.test(chunk));
+  return text
+    .split(/\s+[—–]\s+/u)
+    .map(tidy)
+    .filter((chunk) => /\p{L}/u.test(chunk));
 }
 
 // German letter names, so "ICE" is read "Ih Zeh Eh" and not with the English "I C E" the voices
 // fall back to. Abbreviations spoken as a word go in `germanWords`, as does Berlin dialect that the
 // voices would otherwise spell out letter by letter ("Ick" → "I C K").
 const germanLetters: Record<string, string> = {
-  A: 'Ah', B: 'Beh', C: 'Zeh', D: 'Deh', E: 'Eh', F: 'Eff', G: 'Geh', H: 'Hah', I: 'Ih', J: 'Jott', K: 'Kah', L: 'Ell', M: 'Emm',
-  N: 'Enn', O: 'Oh', P: 'Peh', Q: 'Kuh', R: 'Err', S: 'Ess', T: 'Teh', U: 'Uh', V: 'Fau', W: 'Weh', X: 'Ix', Y: 'Üpsilon', Z: 'Zett',
-  Ä: 'Äh', Ö: 'Öh', Ü: 'Üh'
+  A: 'Ah',
+  B: 'Beh',
+  C: 'Zeh',
+  D: 'Deh',
+  E: 'Eh',
+  F: 'Eff',
+  G: 'Geh',
+  H: 'Hah',
+  I: 'Ih',
+  J: 'Jott',
+  K: 'Kah',
+  L: 'Ell',
+  M: 'Emm',
+  N: 'Enn',
+  O: 'Oh',
+  P: 'Peh',
+  Q: 'Kuh',
+  R: 'Err',
+  S: 'Ess',
+  T: 'Teh',
+  U: 'Uh',
+  V: 'Fau',
+  W: 'Weh',
+  X: 'Ix',
+  Y: 'Üpsilon',
+  Z: 'Zett',
+  Ä: 'Äh',
+  Ö: 'Öh',
+  Ü: 'Üh',
 };
 const germanWords: Record<string, string> = {
-  WLAN: 'Weh-Lahn', Ick: 'Ik', ick: 'ik',
+  WLAN: 'Weh-Lahn',
+  Ick: 'Ik',
+  ick: 'ik',
   // "Röschen" is the diminutive of "Rose": Rös-chen, not Rö-schen. The hyphen keeps the s and ch
   // apart, so the voice does not turn them into the "sch" sound.
-  Röschen: 'Rös-chen', Dornröschen: 'Dornrös-chen', Dornröschenschloss: 'Dornrös-chenschloss'
+  Röschen: 'Rös-chen',
+  Dornröschen: 'Dornrös-chen',
+  Dornröschenschloss: 'Dornrös-chenschloss',
 };
 
-const germanUnits = ['null', 'eins', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun', 'zehn', 'elf', 'zwölf', 'dreizehn', 'vierzehn', 'fünfzehn', 'sechzehn', 'siebzehn', 'achtzehn', 'neunzehn'];
+const germanUnits = [
+  'null',
+  'eins',
+  'zwei',
+  'drei',
+  'vier',
+  'fünf',
+  'sechs',
+  'sieben',
+  'acht',
+  'neun',
+  'zehn',
+  'elf',
+  'zwölf',
+  'dreizehn',
+  'vierzehn',
+  'fünfzehn',
+  'sechzehn',
+  'siebzehn',
+  'achtzehn',
+  'neunzehn',
+];
 const germanStems = ['', 'ein', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun'];
 const germanTens = ['', '', 'zwanzig', 'dreißig', 'vierzig', 'fünfzig', 'sechzig', 'siebzig', 'achtzig', 'neunzig'];
 
@@ -119,7 +180,10 @@ function germanNumber(value: number): string {
 
 const countedNumber = (value: number) => (value === 1 ? 'ein' : germanNumber(value));
 
-export function pronounceable(sentence: string, language: Language): { text: string; written: (spoken: number) => number } {
+export function pronounceable(
+  sentence: string,
+  language: Language,
+): { text: string; written: (spoken: number) => number } {
   if (language === 'en') {
     return { text: sentence.replace(/(\d)\.(\d{3})/g, '$1,$2'), written: (spoken) => spoken };
   }
@@ -128,7 +192,8 @@ export function pronounceable(sentence: string, language: Language): { text: str
   // ("3 800", "240.000") become words, so no voice can read the separator as "Punkt" or split them.
   // Clock times ("14:30 Uhr" → "vierzehn Uhr dreißig") and euro prices ("3,50 €" → "drei Euro
   // fünfzig") are said the way announcements and shops say them, before the plain numbers.
-  const tokenPattern = /(?<!\p{L})(?:\d{1,3},\d{2}\s?€|\d{1,6}\s?€|(?:[01]?\d|2[0-3]):[0-5]\d(?:\s?Uhr)?|\d{1,3}(?:[.\s\u00A0\u202F]\d{3})+(?!\d)|\d{4,}|\p{L}+)(?!\p{L})/gu;
+  const tokenPattern =
+    /(?<!\p{L})(?:\d{1,3},\d{2}\s?€|\d{1,6}\s?€|(?:[01]?\d|2[0-3]):[0-5]\d(?:\s?Uhr)?|\d{1,3}(?:[.\s\u00A0\u202F]\d{3})+(?!\d)|\d{4,}|\p{L}+)(?!\p{L})/gu;
   const swaps: { spoken: number; said: number; written: number; length: number }[] = [];
   let text = '';
   let last = 0;
@@ -151,7 +216,9 @@ export function pronounceable(sentence: string, language: Language): { text: str
       const value = Number(digits);
       if (Number.isSafeInteger(value) && value >= 1000) said = germanNumber(value);
     } else {
-      said = germanWords[original] ?? (/^[A-ZÄÖÜ]{2,}$/u.test(original) ? [...original].map((letter) => germanLetters[letter]).join(' ') : original);
+      said =
+        germanWords[original] ??
+        (/^[A-ZÄÖÜ]{2,}$/u.test(original) ? [...original].map((letter) => germanLetters[letter]).join(' ') : original);
     }
     if (said !== original) {
       swaps.push({ spoken: text.length, said: said.length, written: at, length: original.length });
@@ -171,14 +238,22 @@ export function pronounceable(sentence: string, language: Language): { text: str
         offset = swap.written + swap.length - (swap.spoken + swap.said);
       }
       return spoken + offset;
-    }
+    },
   };
 }
 
 export type Word = { start: number; end: number };
 // The words of a text with their positions; numbers and contractions ("geht’s") count as one word.
 export function wordsOf(text: string): Word[] {
-  return [...text.matchAll(/[\p{L}\p{N}](?:[\p{L}\p{N}’'-]*[\p{L}\p{N}])?/gu)].map((match) => ({ start: match.index, end: match.index + match[0].length }));
+  return [...text.matchAll(/[\p{L}\p{N}](?:[\p{L}\p{N}’'-]*[\p{L}\p{N}])?/gu)].map((match) => ({
+    start: match.index,
+    end: match.index + match[0].length,
+  }));
 }
 
-export const pauseAfter: Record<Intonation, number> = { statement: 520, question: 620, exclamation: 580, trailing: 750 };
+export const pauseAfter: Record<Intonation, number> = {
+  statement: 520,
+  question: 620,
+  exclamation: 580,
+  trailing: 750,
+};

@@ -4,7 +4,12 @@ import { readFileSync } from 'node:fs';
 // German is the base locale; English is kept complete; the other locales may fall back to German
 // for missing keys but must never carry keys German does not have, or different placeholders.
 const LOCALES = ['de', 'en', 'fa', 'pt', 'ru', 'ar', 'uk', 'hi', 'ml', 'fr', 'it', 'es', 'el', 'ja', 'zh'] as const;
-const messages = Object.fromEntries(LOCALES.map((locale) => [locale, JSON.parse(readFileSync(new URL(`../messages/${locale}.json`, import.meta.url), 'utf8')) as Record<string, string>]));
+const messages = Object.fromEntries(
+  LOCALES.map((locale) => [
+    locale,
+    JSON.parse(readFileSync(new URL(`../messages/${locale}.json`, import.meta.url), 'utf8')) as Record<string, string>,
+  ]),
+);
 const base = messages.de!;
 const placeholders = (text: string) => [...text.matchAll(/\{(\w+)\}/gu)].map((match) => match[1]).sort();
 
@@ -17,7 +22,11 @@ describe('interface messages', () => {
     it(`${locale}: has no keys missing from German and the same placeholders`, () => {
       const entries = Object.entries(messages[locale]!).filter(([key]) => key !== '$schema');
       expect(entries.filter(([key]) => !(key in base)).map(([key]) => key)).toEqual([]);
-      expect(entries.filter(([key, text]) => key in base && placeholders(text).join() !== placeholders(base[key]!).join()).map(([key]) => key)).toEqual([]);
+      expect(
+        entries
+          .filter(([key, text]) => key in base && placeholders(text).join() !== placeholders(base[key]!).join())
+          .map(([key]) => key),
+      ).toEqual([]);
       expect(entries.filter(([, text]) => typeof text !== 'string' || !text.trim()).map(([key]) => key)).toEqual([]);
     });
   }
@@ -37,9 +46,16 @@ it('uses only message keys paraglide leaves alone, so the lazy messages can find
 describe('names in Persian and Arabic', () => {
   for (const locale of ['fa', 'ar']) {
     it(`${locale} spells the cast in its own script and Telegram in Latin`, () => {
-      const messages = JSON.parse(readFileSync(new URL(`../messages/${locale}.json`, import.meta.url), 'utf8')) as Record<string, unknown>;
+      const messages = JSON.parse(
+        readFileSync(new URL(`../messages/${locale}.json`, import.meta.url), 'utf8'),
+      ) as Record<string, unknown>;
       const offenders = Object.entries(messages)
-        .filter(([, text]) => typeof text === 'string' && (/(?<![A-Za-z@/_.])(Mia|Tom|Lilith|Kumar)(?![A-Za-z_])/u.test(text) || /تلگرام|تيليجرام|تلغرام|تليغرام/u.test(text)))
+        .filter(
+          ([, text]) =>
+            typeof text === 'string' &&
+            (/(?<![A-Za-z@/_.])(Mia|Tom|Lilith|Kumar)(?![A-Za-z_])/u.test(text) ||
+              /تلگرام|تيليجرام|تلغرام|تليغرام/u.test(text)),
+        )
         .map(([key]) => key);
       expect(offenders).toEqual([]);
     });

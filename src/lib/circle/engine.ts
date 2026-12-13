@@ -3,7 +3,14 @@ import { vocabularyLevels, type VocabularyLevel } from '#lib/data/vocabulary.js'
 export type Orientation = 'across' | 'down';
 export type Placement = { word: string; row: number; col: number; orientation: Orientation; reversed?: boolean };
 export type BoardCell = { letter: string; words: string[] };
-export type Grid = { cells: Map<string, BoardCell>; placements: Placement[]; minRow: number; maxRow: number; minCol: number; maxCol: number };
+export type Grid = {
+  cells: Map<string, BoardCell>;
+  placements: Placement[];
+  minRow: number;
+  maxRow: number;
+  minCol: number;
+  maxCol: number;
+};
 export type Round = { words: string[]; letters: string[]; grid: Grid };
 export type StoredGame<Language extends string> = {
   version: 1;
@@ -43,7 +50,10 @@ export function shuffle<T>(values: T[], rng: () => number) {
   return result;
 }
 export function inventory(word: string) {
-  return [...word].reduce<Record<string, number>>((counts, letter) => ({ ...counts, [letter]: (counts[letter] ?? 0) + 1 }), {});
+  return [...word].reduce<Record<string, number>>(
+    (counts, letter) => ({ ...counts, [letter]: (counts[letter] ?? 0) + 1 }),
+    {},
+  );
 }
 export function canSpell(word: string, letters: string[]) {
   const available = inventory(letters.join(''));
@@ -60,7 +70,7 @@ export function placementCells(entry: Placement) {
   return entry.word.split('').map((_letter, index) => ({
     row: entry.row + (entry.orientation === 'down' ? index : 0),
     col: entry.col + (entry.orientation === 'across' ? index : 0),
-    index
+    index,
   }));
 }
 function refreshBounds(grid: Grid) {
@@ -105,7 +115,12 @@ function canPlace(grid: Grid, entry: Placement, crossing: { row: number; col: nu
     const key = cellKey(point.row, point.col);
     const existing = grid.cells.get(key);
     if (existing) {
-      if (existing.letter !== placementLetters(entry)[point.index] || key !== cellKey(crossing.row, crossing.col) || existing.words.length !== 1) return false;
+      if (
+        existing.letter !== placementLetters(entry)[point.index] ||
+        key !== cellKey(crossing.row, crossing.col) ||
+        existing.words.length !== 1
+      )
+        return false;
       crossings += 1;
       continue;
     }
@@ -113,7 +128,7 @@ function canPlace(grid: Grid, entry: Placement, crossing: { row: number; col: nu
       [1, 0],
       [-1, 0],
       [0, 1],
-      [0, -1]
+      [0, -1],
     ] as const) {
       const neighbourKey = cellKey(point.row + rowDelta, point.col + colDelta);
       const neighbour = grid.cells.get(neighbourKey);
@@ -123,12 +138,21 @@ function canPlace(grid: Grid, entry: Placement, crossing: { row: number; col: nu
     }
   }
   if (crossings !== 1) return false;
-  const allRows = [...grid.cells.keys()].map(coordinate).map((point) => point.row).concat(points.map((point) => point.row));
-  const allCols = [...grid.cells.keys()].map(coordinate).map((point) => point.col).concat(points.map((point) => point.col));
+  const allRows = [...grid.cells.keys()]
+    .map(coordinate)
+    .map((point) => point.row)
+    .concat(points.map((point) => point.row));
+  const allCols = [...grid.cells.keys()]
+    .map(coordinate)
+    .map((point) => point.col)
+    .concat(points.map((point) => point.col));
   return Math.max(...allRows) - Math.min(...allRows) <= 12 && Math.max(...allCols) - Math.min(...allCols) <= 12;
 }
 function findPlacement(grid: Grid, word: string, rng: () => number, allowBackward = false) {
-  const openCells = shuffle([...grid.cells.entries()].filter(([, cell]) => cell.words.length === 1), rng);
+  const openCells = shuffle(
+    [...grid.cells.entries()].filter(([, cell]) => cell.words.length === 1),
+    rng,
+  );
   for (const reversed of allowBackward ? [false, true] : [false]) {
     for (const [key, cell] of openCells) {
       const crossing = coordinate(key);
@@ -139,14 +163,14 @@ function findPlacement(grid: Grid, word: string, rng: () => number, allowBackwar
       const renderedLetters = reversed ? [...word].reverse() : [...word];
       for (const wordIndex of shuffle(
         renderedLetters.map((_letter, index) => index).filter((index) => renderedLetters[index] === cell.letter),
-        rng
+        rng,
       )) {
         const entry: Placement = {
           word,
           reversed,
           orientation,
           row: orientation === 'down' ? crossing.row - wordIndex : crossing.row,
-          col: orientation === 'across' ? crossing.col - wordIndex : crossing.col
+          col: orientation === 'across' ? crossing.col - wordIndex : crossing.col,
         };
         if (canPlace(grid, entry, crossing)) return entry;
       }
@@ -155,15 +179,31 @@ function findPlacement(grid: Grid, word: string, rng: () => number, allowBackwar
   return null;
 }
 export function viableBaseCount(pool: string[]) {
-  const normalized = [...new Set(pool.map((word) => word.trim().normalize('NFC').toUpperCase()).filter((word) => /^\p{L}+$/u.test(word) && [...word].length >= 3 && [...word].length <= 8))];
-  return normalized.filter((word) => [...word].length >= 5 && [...word].length <= 8 && normalized.filter((candidate) => candidate !== word && canSpell(candidate, [...word])).length >= 5).length;
+  const normalized = [
+    ...new Set(
+      pool
+        .map((word) => word.trim().normalize('NFC').toUpperCase())
+        .filter((word) => /^\p{L}+$/u.test(word) && [...word].length >= 3 && [...word].length <= 8),
+    ),
+  ];
+  return normalized.filter(
+    (word) =>
+      [...word].length >= 5 &&
+      [...word].length <= 8 &&
+      normalized.filter((candidate) => candidate !== word && canSpell(candidate, [...word])).length >= 5,
+  ).length;
 }
 export function requiresCumulativePool(poolsByLevel: Record<VocabularyLevel, string[]>, level: VocabularyLevel) {
   return level !== 'a1' && viableBaseCount(poolsByLevel[level]) === 0;
 }
-export function selectedPool(poolsByLevel: Record<VocabularyLevel, string[]>, level: VocabularyLevel, includeLower = false) {
+export function selectedPool(
+  poolsByLevel: Record<VocabularyLevel, string[]>,
+  level: VocabularyLevel,
+  includeLower = false,
+) {
   const end = vocabularyLevels.indexOf(level);
-  const levels = includeLower || requiresCumulativePool(poolsByLevel, level) ? vocabularyLevels.slice(0, end + 1) : [level];
+  const levels =
+    includeLower || requiresCumulativePool(poolsByLevel, level) ? vocabularyLevels.slice(0, end + 1) : [level];
   return levels.flatMap((entry) => poolsByLevel[entry]);
 }
 export function randomSeed() {
@@ -174,20 +214,51 @@ export function randomSeed() {
   }
   return Math.floor(Math.random() * 2147483647) ^ Date.now();
 }
-export function buildRound(pool: string[], seed: number, excludedBases: string[] = [], allowBackward = false, hintableBaseWords: ReadonlySet<string> = new Set(), extraWords = 0): Round {
+export function buildRound(
+  pool: string[],
+  seed: number,
+  excludedBases: string[] = [],
+  allowBackward = false,
+  hintableBaseWords: ReadonlySet<string> = new Set(),
+  extraWords = 0,
+): Round {
   const rng = makeRng(seed);
-  const normalized = [...new Set(pool.map((word) => word.trim().normalize('NFC').toUpperCase()).filter((word) => /^\p{L}+$/u.test(word) && [...word].length >= 3 && [...word].length <= 8))];
-  const bases = shuffle(normalized.filter((word) => [...word].length >= 5 && [...word].length <= 8 && normalized.filter((candidate) => candidate !== word && canSpell(candidate, [...word])).length >= 5), rng);
+  const normalized = [
+    ...new Set(
+      pool
+        .map((word) => word.trim().normalize('NFC').toUpperCase())
+        .filter((word) => /^\p{L}+$/u.test(word) && [...word].length >= 3 && [...word].length <= 8),
+    ),
+  ];
+  const bases = shuffle(
+    normalized.filter(
+      (word) =>
+        [...word].length >= 5 &&
+        [...word].length <= 8 &&
+        normalized.filter((candidate) => candidate !== word && canSpell(candidate, [...word])).length >= 5,
+    ),
+    rng,
+  );
   const freshBases = bases.filter((word) => !excludedBases.includes(word));
   const preferredBases = bases.filter((word) => hintableBaseWords.has(word));
   const freshPreferredBases = preferredBases.filter((word) => !excludedBases.includes(word));
-  const candidatesForBase = freshPreferredBases.length > 0 ? freshPreferredBases : preferredBases.length > 0 ? preferredBases : freshBases.length > 0 ? freshBases : bases;
+  const candidatesForBase =
+    freshPreferredBases.length > 0
+      ? freshPreferredBases
+      : preferredBases.length > 0
+        ? preferredBases
+        : freshBases.length > 0
+          ? freshBases
+          : bases;
   for (const base of candidatesForBase) {
     const grid = emptyGrid();
     writePlacement(grid, { word: base, row: 0, col: 0, orientation: 'across' });
     const selected = [base];
     const target = 6 + extraWords + Math.floor(rng() * 3);
-    const candidates = shuffle(normalized.filter((word) => word !== base && [...word].length >= 3 && canSpell(word, [...base])), rng);
+    const candidates = shuffle(
+      normalized.filter((word) => word !== base && [...word].length >= 3 && canSpell(word, [...base])),
+      rng,
+    );
     while (selected.length < target) {
       let placed = false;
       for (const candidate of candidates) {
@@ -203,7 +274,8 @@ export function buildRound(pool: string[], seed: number, excludedBases: string[]
     }
     if (selected.length >= 6) return { words: selected, letters: [...base], grid };
   }
-  const fallback = preferredBases[0] ?? freshBases[0] ?? bases[0] ?? normalized.find((word) => [...word].length >= 5) ?? 'WORT';
+  const fallback =
+    preferredBases[0] ?? freshBases[0] ?? bases[0] ?? normalized.find((word) => [...word].length >= 5) ?? 'WORT';
   const grid = emptyGrid();
   writePlacement(grid, { word: fallback, row: 0, col: 0, orientation: 'across' });
   return { words: [fallback], letters: [...fallback], grid };

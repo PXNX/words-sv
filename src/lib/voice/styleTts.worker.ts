@@ -13,7 +13,13 @@
  * Files download once from Hugging Face and stay in the browser's cache (the voice files in
  * transformers.js's cache, so the settings count and delete them with the model).
  */
-import { AutoTokenizer, StyleTextToSpeech2Model, Tensor, type PreTrainedTokenizer, type ProgressInfo } from '@huggingface/transformers';
+import {
+  AutoTokenizer,
+  StyleTextToSpeech2Model,
+  Tensor,
+  type PreTrainedTokenizer,
+  type ProgressInfo,
+} from '@huggingface/transformers';
 import { phonemize } from 'phonemizer';
 import { serveWorker, type Call } from '#lib/workers/protocol.js';
 import { englishPhonemes, type EnglishAccent } from './phonemes.js';
@@ -24,16 +30,23 @@ const STYLE_DIM = 256;
 const SAMPLE_RATE = 24_000;
 const VOICE_CACHE = 'transformers-cache';
 
-const MODELS: Record<StyleTtsModel, { repo: string; webgpu: string | null; wasm: string; styles: 'per-length' | 'single'; trim: number }> = {
+const MODELS: Record<
+  StyleTtsModel,
+  { repo: string; webgpu: string | null; wasm: string; styles: 'per-length' | 'single'; trim: number }
+> = {
   kokoro: { repo: 'onnx-community/Kokoro-82M-v1.0-ONNX', webgpu: 'fp32', wasm: 'q8', styles: 'per-length', trim: 0 },
-  kitten: { repo: 'onnx-community/kitten-tts-nano-0.1-ONNX', webgpu: null, wasm: 'q8', styles: 'single', trim: 2000 }
+  kitten: { repo: 'onnx-community/kitten-tts-nano-0.1-ONNX', webgpu: null, wasm: 'q8', styles: 'single', trim: 2000 },
 };
 
 export type LoadProgress = { loaded: number; total: number };
 export type StyleTtsProtocol = {
   /** `webgpu`: whether the app's WebGPU check passed; without it the model runs on WebAssembly. */
   load: Call<{ model: StyleTtsModel; webgpu?: boolean }, void, LoadProgress>;
-  speak: Call<{ model: StyleTtsModel; text: string; voice: string; accent: EnglishAccent; speed: number }, { pcm: Float32Array; sampleRate: number }, LoadProgress>;
+  speak: Call<
+    { model: StyleTtsModel; text: string; voice: string; accent: EnglishAccent; speed: number },
+    { pcm: Float32Array; sampleRate: number },
+    LoadProgress
+  >;
 };
 
 type Loaded = { model: StyleTextToSpeech2Model; tokenizer: PreTrainedTokenizer };
@@ -51,7 +64,10 @@ function hasWebGpu() {
 
 // from_pretrained's option types are wider than what this needs; this is the shape used here.
 type LoadOptions = { device: string; dtype: string; progress_callback: (info: ProgressInfo) => void };
-const loadModel = StyleTextToSpeech2Model.from_pretrained.bind(StyleTextToSpeech2Model) as unknown as (repo: string, options: LoadOptions) => Promise<StyleTextToSpeech2Model>;
+const loadModel = StyleTextToSpeech2Model.from_pretrained.bind(StyleTextToSpeech2Model) as unknown as (
+  repo: string,
+  options: LoadOptions,
+) => Promise<StyleTextToSpeech2Model>;
 
 function load(name: StyleTtsModel, onProgress: (progress: LoadProgress) => void): Promise<Loaded> {
   let task = loaded.get(name);
@@ -62,7 +78,10 @@ function load(name: StyleTtsModel, onProgress: (progress: LoadProgress) => void)
     files.set(info.file, { loaded: info.loaded, total: info.total });
     let done = 0;
     let total = 0;
-    for (const file of files.values()) { done += file.loaded; total += file.total; }
+    for (const file of files.values()) {
+      done += file.loaded;
+      total += file.total;
+    }
     onProgress({ loaded: done, total });
   };
   task = (async () => {
@@ -70,7 +89,7 @@ function load(name: StyleTtsModel, onProgress: (progress: LoadProgress) => void)
     const gpuUsable = webgpu !== null && (await hasWebGpu());
     const [model, tokenizer] = await Promise.all([
       loadModel(repo, { device: gpuUsable ? 'webgpu' : 'wasm', dtype: gpuUsable ? webgpu! : wasm, progress_callback }),
-      AutoTokenizer.from_pretrained(repo, { progress_callback })
+      AutoTokenizer.from_pretrained(repo, { progress_callback }),
     ]);
     return { model, tokenizer };
   })();
@@ -100,7 +119,14 @@ function voiceStyles(name: StyleTtsModel, voice: string): Promise<Float32Array> 
   return task;
 }
 
-async function speak(name: StyleTtsModel, text: string, voice: string, accent: EnglishAccent, speed: number, onProgress: (progress: LoadProgress) => void): Promise<Float32Array> {
+async function speak(
+  name: StyleTtsModel,
+  text: string,
+  voice: string,
+  accent: EnglishAccent,
+  speed: number,
+  onProgress: (progress: LoadProgress) => void,
+): Promise<Float32Array> {
   const [{ model, tokenizer }, styles] = await Promise.all([load(name, onProgress), voiceStyles(name, voice)]);
   const phonemes = await englishPhonemes(text, accent, phonemize);
   const { input_ids } = tokenizer(phonemes, { truncation: true }) as { input_ids: Tensor };
@@ -109,7 +135,9 @@ async function speak(name: StyleTtsModel, text: string, voice: string, accent: E
   const tokens = Math.min(Math.max((input_ids.dims.at(-1) ?? 2) - 2, 0), 509);
   const offset = layout === 'per-length' ? tokens * STYLE_DIM : 0;
   const style = new Tensor('float32', styles.slice(offset, offset + STYLE_DIM), [1, STYLE_DIM]);
-  const { waveform } = (await model({ input_ids, style, speed: new Tensor('float32', [speed], [1]) })) as { waveform: Tensor };
+  const { waveform } = (await model({ input_ids, style, speed: new Tensor('float32', [speed], [1]) })) as {
+    waveform: Tensor;
+  };
   const samples = waveform.data as Float32Array;
   return trim && samples.length > trim * 4 ? samples.slice(trim, -trim) : samples.slice();
 }
@@ -123,5 +151,5 @@ serveWorker<StyleTtsProtocol>(self, {
     const pcm = await speak(model, text, voice, accent, speed, update);
     transfer(pcm.buffer);
     return { pcm, sampleRate: SAMPLE_RATE };
-  }
+  },
 });

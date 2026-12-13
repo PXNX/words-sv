@@ -9,8 +9,10 @@ const h = vi.hoisted(() => ({
       h.requests.push({ type, params });
       return new Int16Array([1, 2, 3]);
     }),
-    restart: vi.fn(() => { h.restarts += 1; })
-  }
+    restart: vi.fn(() => {
+      h.restarts += 1;
+    }),
+  },
 }));
 vi.mock('#lib/workers/protocol.js', () => ({ createWorkerClient: () => h.client }));
 vi.mock('#lib/app/webgpuCheck.svelte.js', () => ({ webgpuUsable: vi.fn(async () => true) }));
@@ -37,7 +39,13 @@ describe('the English style voices', () => {
   it('speaks with the voice and its accent from the engine list', async () => {
     await speakStyleTts('kokoro', 'Hello there.', 'bf_emma', 1);
     const speak = h.requests.find((entry) => entry.type === 'speak')!;
-    expect(speak.params).toMatchObject({ model: 'kokoro', text: 'Hello there.', voice: 'bf_emma', accent: 'en-gb', speed: 1 });
+    expect(speak.params).toMatchObject({
+      model: 'kokoro',
+      text: 'Hello there.',
+      voice: 'bf_emma',
+      accent: 'en-gb',
+      speed: 1,
+    });
     await speakStyleTts('kokoro', 'Hi.', 'af_heart', 1);
     expect(h.requests.filter((entry) => entry.type === 'speak').at(-1)!.params).toMatchObject({ accent: 'en-us' });
   });

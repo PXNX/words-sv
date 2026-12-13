@@ -5,9 +5,21 @@ import type { LearningEvent } from '../src/lib/progress/events';
 
 const DAY = 24 * 60 * 60 * 1000;
 const now = new Date(2026, 10, 20, 15, 0, 0).getTime();
-const event = (daysAgo: number, correct: boolean | null, mode: LearningEvent['mode'] = 'vocab', latencyMs?: number): LearningEvent => ({
-  id: `${daysAgo}-${Math.random()}`, ts: now - daysAgo * DAY, lang: 'de', mode, skill: 'vocabulary' as LearningEvent['skill'], itemId: 'de:X' as LearningEvent['itemId'], correct,
-  sessionId: 's' as LearningEvent['sessionId'], ...(latencyMs === undefined ? {} : { latencyMs })
+const event = (
+  daysAgo: number,
+  correct: boolean | null,
+  mode: LearningEvent['mode'] = 'vocab',
+  latencyMs?: number,
+): LearningEvent => ({
+  id: `${daysAgo}-${Math.random()}`,
+  ts: now - daysAgo * DAY,
+  lang: 'de',
+  mode,
+  skill: 'vocabulary' as LearningEvent['skill'],
+  itemId: 'de:X' as LearningEvent['itemId'],
+  correct,
+  sessionId: 's' as LearningEvent['sessionId'],
+  ...(latencyMs === undefined ? {} : { latencyMs }),
 });
 
 describe('insights', () => {
@@ -29,7 +41,13 @@ describe('insights', () => {
   });
 
   it('compares the modes by right answers and typical time', () => {
-    const report = modeAccuracy([event(0, true, 'vocab', 2000), event(0, false, 'vocab', 4000), event(0, true, 'vocab', 3000), event(0, true, 'grammar'), event(0, null, 'story')]);
+    const report = modeAccuracy([
+      event(0, true, 'vocab', 2000),
+      event(0, false, 'vocab', 4000),
+      event(0, true, 'vocab', 3000),
+      event(0, true, 'grammar'),
+      event(0, null, 'story'),
+    ]);
     expect(report.map((row) => row.mode)).toEqual(['vocab', 'grammar']);
     expect(report[0]).toMatchObject({ answers: 3, medianSeconds: 3 });
     expect(report[0]!.accuracy).toBeCloseTo(2 / 3);
@@ -38,7 +56,14 @@ describe('insights', () => {
 });
 
 describe('content flags', () => {
-  const flag = (item: string, note = ''): ContentFlag => ({ item, kind: 'word', language: 'de', text: 'das Haus', note, ts: 1 });
+  const flag = (item: string, note = ''): ContentFlag => ({
+    item,
+    kind: 'word',
+    language: 'de',
+    text: 'das Haus',
+    note,
+    ts: 1,
+  });
 
   it('keeps one flag per item, newest first', () => {
     const flags = addFlag(addFlag([flag('de:HAUS')], flag('de:BAUM')), flag('de:HAUS', '  wrong article  '));
@@ -48,7 +73,9 @@ describe('content flags', () => {
   });
 
   it('drops broken entries and writes a readable report', () => {
-    expect(normalizeFlags([flag('de:HAUS'), { item: '' }, null, { item: 'x', kind: 'nope', language: 'de', ts: 1 }])).toHaveLength(1);
+    expect(
+      normalizeFlags([flag('de:HAUS'), { item: '' }, null, { item: 'x', kind: 'nope', language: 'de', ts: 1 }]),
+    ).toHaveLength(1);
     expect(normalizeFlags('nonsense')).toEqual([]);
     expect(flagsAsText([flag('de:HAUS', 'wrong article')])).toBe('[word · de] de:HAUS\ndas Haus\n→ wrong article');
   });

@@ -94,7 +94,11 @@
       <ellipse class="art-shadow" cx="110" cy="331" rx="88" ry="7" />
       <path class="art-line" d="M64 308 56 330M156 308 164 330" stroke-width="6" stroke-linecap="round" />
 
-      <path class="art-wood-deep" d="M32 74h156q10 0 10 10v214q0 10-10 10H32q-10 0-10-10V84q0-10 10-10Z" stroke-width="3" />
+      <path
+        class="art-wood-deep"
+        d="M32 74h156q10 0 10 10v214q0 10-10 10H32q-10 0-10-10V84q0-10 10-10Z"
+        stroke-width="3"
+      />
       <rect class="art-inset" x="32" y="84" width="156" height="204" rx="4" />
       <path class="art-line" d="M32 136h156M32 188h156M32 240h156" stroke-width="3" />
       <path class="art-line" d="M84 84v204M136 84v204" stroke-width="3" />
@@ -176,7 +180,10 @@
       radial-gradient(circle at 50% 26%, rgba(255, 255, 255, 0.5), transparent 62%),
       radial-gradient(circle at 0 0, rgba(23, 42, 69, 0.05) 1.3px, transparent 2px),
       repeating-linear-gradient(90deg, transparent 0 5.5rem, rgba(23, 42, 69, 0.03) 5.5rem calc(5.5rem + 1px));
-    background-size: auto, 1.5rem 1.5rem, auto;
+    background-size:
+      auto,
+      1.5rem 1.5rem,
+      auto;
   }
   .is-library .stage-wall {
     background-color: #f1e7d4;
@@ -212,7 +219,9 @@
     animation: stage-glow-breathe 9s ease-in-out infinite;
   }
   @keyframes stage-glow-breathe {
-    50% { opacity: 0.74; }
+    50% {
+      opacity: 0.74;
+    }
   }
 
   /* The rounded front edge of the press bench / reading table. */
@@ -223,7 +232,11 @@
     bottom: -2.5rem;
     height: clamp(6rem, 18vh, 9.5rem);
     border-radius: 50% 50% 0 0 / clamp(1.6rem, 4vw, 3.2rem) clamp(1.6rem, 4vw, 3.2rem) 0 0;
-    background: linear-gradient(180deg, color-mix(in oklch, var(--clay) 8%, var(--paper-2)), color-mix(in oklch, var(--clay) 30%, var(--paper-3)));
+    background: linear-gradient(
+      180deg,
+      color-mix(in oklch, var(--clay) 8%, var(--paper-2)),
+      color-mix(in oklch, var(--clay) 30%, var(--paper-3))
+    );
     box-shadow:
       inset 0 4px 0 color-mix(in oklch, var(--clay) 32%, var(--paper)),
       inset 0 12px 20px rgba(23, 42, 69, 0.08);
@@ -238,7 +251,11 @@
     border-radius: 50%;
   }
   :global(html.dark) .stage-desk {
-    background: linear-gradient(180deg, color-mix(in oklch, var(--clay) 16%, #213a5d), color-mix(in oklch, var(--clay) 28%, #172a45));
+    background: linear-gradient(
+      180deg,
+      color-mix(in oklch, var(--clay) 16%, #213a5d),
+      color-mix(in oklch, var(--clay) 28%, #172a45)
+    );
     box-shadow:
       inset 0 4px 0 rgba(255, 253, 247, 0.08),
       inset 0 12px 20px rgba(0, 0, 0, 0.3);
@@ -252,14 +269,24 @@
     background-image:
       radial-gradient(circle, rgba(255, 252, 240, 0.9) 0 1px, transparent 1.5px),
       radial-gradient(circle, rgba(255, 252, 240, 0.7) 0 1px, transparent 1.5px);
-    background-size: 9rem 11rem, 13rem 8rem;
-    background-position: 2rem 3rem, 6rem 1rem;
+    background-size:
+      9rem 11rem,
+      13rem 8rem;
+    background-position:
+      2rem 3rem,
+      6rem 1rem;
     animation: stage-motes-drift 16s ease-in-out infinite alternate;
   }
   @keyframes stage-motes-drift {
-    to { background-position: 2.6rem 2rem, 5.4rem 2rem; }
+    to {
+      background-position:
+        2.6rem 2rem,
+        5.4rem 2rem;
+    }
   }
-  :global(html.dark) .stage-motes { opacity: 0.22; }
+  :global(html.dark) .stage-motes {
+    opacity: 0.22;
+  }
 
   /* The wings sit beside the board, so they only appear when there is room. */
   /* The wings sit beside the board (not down by the keyboard), so they align with the play panel. */
@@ -283,7 +310,9 @@
     filter: drop-shadow(0 10px 12px rgba(23, 42, 69, 0.12));
   }
   @media (max-width: 1199px) {
-    .stage-side { display: none; }
+    .stage-side {
+      display: none;
+    }
   }
 
   /* One little palette for the hand-drawn pieces, swapped as a whole in dark mode. */
@@ -300,20 +329,57 @@
     --art-wood: color-mix(in oklch, var(--clay) 30%, #172a45);
     --art-wood-deep: color-mix(in oklch, var(--clay) 46%, #172a45);
   }
-  .stage-side :global(.art-line) { fill: none; stroke: var(--art-ink); }
-  .stage-side :global(.art-paper) { fill: var(--art-paper); stroke: var(--art-ink); }
-  .stage-side :global(.art-wood) { fill: var(--art-wood); stroke: var(--art-ink); }
-  .stage-side :global(.art-wood-deep) { fill: var(--art-wood-deep); stroke: var(--art-ink); }
-  .stage-side :global(.art-card) { fill: color-mix(in oklch, var(--art-accent) 18%, var(--art-paper)); stroke: var(--art-ink); }
-  .stage-side :global(.art-type) { fill: color-mix(in oklch, var(--art-ink) 22%, var(--art-paper)); stroke: var(--art-ink); }
-  .stage-side :global(.art-accent) { fill: var(--art-accent); stroke: var(--art-ink); }
-  .stage-side :global(.art-accent-soft) { fill: color-mix(in oklch, var(--art-accent) 45%, var(--art-paper)); stroke: var(--art-ink); }
-  .stage-side :global(.art-inset) { fill: color-mix(in oklch, var(--art-wood) 40%, var(--art-paper)); }
-  .stage-side :global(.art-shadow) { fill: color-mix(in oklch, var(--ink) 16%, transparent); }
-  .stage-side :global(.art-shade) { fill: color-mix(in oklch, var(--art-accent) 55%, var(--art-paper)); stroke: var(--art-ink); }
-  .stage-side :global(.art-spark) { fill: var(--sun); opacity: 0.55; }
+  .stage-side :global(.art-line) {
+    fill: none;
+    stroke: var(--art-ink);
+  }
+  .stage-side :global(.art-paper) {
+    fill: var(--art-paper);
+    stroke: var(--art-ink);
+  }
+  .stage-side :global(.art-wood) {
+    fill: var(--art-wood);
+    stroke: var(--art-ink);
+  }
+  .stage-side :global(.art-wood-deep) {
+    fill: var(--art-wood-deep);
+    stroke: var(--art-ink);
+  }
+  .stage-side :global(.art-card) {
+    fill: color-mix(in oklch, var(--art-accent) 18%, var(--art-paper));
+    stroke: var(--art-ink);
+  }
+  .stage-side :global(.art-type) {
+    fill: color-mix(in oklch, var(--art-ink) 22%, var(--art-paper));
+    stroke: var(--art-ink);
+  }
+  .stage-side :global(.art-accent) {
+    fill: var(--art-accent);
+    stroke: var(--art-ink);
+  }
+  .stage-side :global(.art-accent-soft) {
+    fill: color-mix(in oklch, var(--art-accent) 45%, var(--art-paper));
+    stroke: var(--art-ink);
+  }
+  .stage-side :global(.art-inset) {
+    fill: color-mix(in oklch, var(--art-wood) 40%, var(--art-paper));
+  }
+  .stage-side :global(.art-shadow) {
+    fill: color-mix(in oklch, var(--ink) 16%, transparent);
+  }
+  .stage-side :global(.art-shade) {
+    fill: color-mix(in oklch, var(--art-accent) 55%, var(--art-paper));
+    stroke: var(--art-ink);
+  }
+  .stage-side :global(.art-spark) {
+    fill: var(--sun);
+    opacity: 0.55;
+  }
 
   @media (prefers-reduced-motion: reduce) {
-    .stage-glow, .stage-motes { animation: none; }
+    .stage-glow,
+    .stage-motes {
+      animation: none;
+    }
   }
 </style>

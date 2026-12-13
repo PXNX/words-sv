@@ -1,7 +1,12 @@
 export type Language = 'de' | 'en' | 'fr' | 'it' | 'es' | 'pt' | 'uk' | 'ru' | 'fa' | 'ar' | 'ja' | 'zh' | 'el';
 export type VocabularyLevel = 'a1' | 'a2' | 'b1' | 'b2' | 'c1' | 'c2';
 export type VocabularyGender = 'masculine' | 'feminine' | 'neuter';
-export type VocabularyMetadata = { spelling: string; type: string; gender?: VocabularyGender | undefined; article?: string | undefined };
+export type VocabularyMetadata = {
+  spelling: string;
+  type: string;
+  gender?: VocabularyGender | undefined;
+  article?: string | undefined;
+};
 export type VocabularyEntry = { definition?: string; type?: string; genus?: VocabularyGender; article?: string };
 
 export const vocabularyLevels: VocabularyLevel[] = ['a1', 'a2', 'b1', 'b2', 'c1', 'c2'];
@@ -19,7 +24,7 @@ export const playableLanguages: ReadonlyArray<{ code: Language; label: string }>
   { code: 'ar', label: 'العربية' },
   { code: 'fa', label: 'فارسی' },
   { code: 'ja', label: '日本語' },
-  { code: 'zh', label: '中文' }
+  { code: 'zh', label: '中文' },
 ];
 
 export function isLanguage(value: unknown): value is Language {
@@ -38,7 +43,10 @@ export function isVocabularyLevel(value: unknown): value is VocabularyLevel {
 // The files are fetched from the CDN at runtime (see `loadLevel`) instead of being bundled
 // into the JavaScript. That keeps the initial bundle small and lets the browser cache the
 // vocabulary across visits; only the language the learner actually uses is ever fetched.
-const levelFiles = import.meta.glob('./??.??.json') as Record<string, () => Promise<{ default: Record<string, VocabularyEntry> }>>;
+const levelFiles = import.meta.glob('./??.??.json') as Record<
+  string,
+  () => Promise<{ default: Record<string, VocabularyEntry> }>
+>;
 
 const cache = new Map<string, Record<string, VocabularyEntry>>();
 const warmPromises = new Map<Language, Promise<void>>();
@@ -48,7 +56,7 @@ export async function loadLevel(language: Language, level: VocabularyLevel): Pro
   const cached = cache.get(key);
   if (cached) return cached;
   const loader = levelFiles[`./${language}.${level}.json`];
-  const data: Record<string, VocabularyEntry> = loader ? (await loader()).default ?? {} : {};
+  const data: Record<string, VocabularyEntry> = loader ? ((await loader()).default ?? {}) : {};
   cache.set(key, data);
   return data;
 }
@@ -88,10 +96,10 @@ export const wordPools: Record<Language, Record<VocabularyLevel, string[]>> = ne
           if (typeof p !== 'string') return undefined;
           const level = p as VocabularyLevel;
           return Object.keys(entriesFor(language, level)).map((word) => word.toLocaleUpperCase());
-        }
+        },
       });
-    }
-  }
+    },
+  },
 );
 
 export const wordDefinitions: Record<Language, Record<string, string>> = new Proxy(
@@ -107,8 +115,8 @@ export const wordDefinitions: Record<Language, Record<string, string>> = new Pro
         }
       }
       return result;
-    }
-  }
+    },
+  },
 );
 
 export const wordMetadata: Record<Language, Record<string, VocabularyMetadata>> = new Proxy(
@@ -120,12 +128,17 @@ export const wordMetadata: Record<Language, Record<string, VocabularyMetadata>> 
       const result: Record<string, VocabularyMetadata> = {};
       for (const level of vocabularyLevels) {
         for (const [word, entry] of Object.entries(entriesFor(language, level))) {
-          result[word.toLocaleUpperCase()] = { spelling: word, type: entry.type ?? '', gender: entry.genus, article: entry.article };
+          result[word.toLocaleUpperCase()] = {
+            spelling: word,
+            type: entry.type ?? '',
+            gender: entry.genus,
+            article: entry.article,
+          };
         }
       }
       return result;
-    }
-  }
+    },
+  },
 );
 
 // All words that have a definition anywhere — used to decide which words are hintable.
@@ -145,7 +158,7 @@ export function refreshHintableBaseWords(): void {
 
 // German nouns take their article from the entry (or, for older entries, from the gender).
 const articlesByGender: Partial<Record<Language, Record<string, string>>> = {
-  de: { masculine: 'der', feminine: 'die', neuter: 'das' }
+  de: { masculine: 'der', feminine: 'die', neuter: 'das' },
 };
 
 /** The article a word is shown with, e.g. "die" for "Abfahrt"; empty when it takes none. */
@@ -153,7 +166,7 @@ export function articleFor(language: Language, word: string) {
   const entry = wordMetadata[language]?.[word];
   if (!entry || entry.type !== 'noun') return '';
   if (entry.article) return entry.article;
-  return entry.gender ? articlesByGender[language]?.[entry.gender] ?? '' : '';
+  return entry.gender ? (articlesByGender[language]?.[entry.gender] ?? '') : '';
 }
 
 /** The properly cased word as a learner should hear it, with the article for nouns. */

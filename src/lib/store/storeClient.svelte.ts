@@ -11,10 +11,26 @@ import { ownedItems, type ProductId } from './catalog.js';
 
 export type GiftLink = { code: string; days: number; url: string };
 const GiftSchema = v.object({ code: v.string(), days: v.number(), url: v.string() });
-const StatusSchema = v.object({ ok: v.literal(true), linked: v.boolean(), bought: v.array(v.string()), proUntil: v.nullable(v.number()), freezes: v.optional(v.number(), 0), gifts: v.optional(v.array(GiftSchema), []) });
+const StatusSchema = v.object({
+  ok: v.literal(true),
+  linked: v.boolean(),
+  bought: v.array(v.string()),
+  proUntil: v.nullable(v.number()),
+  freezes: v.optional(v.number(), 0),
+  gifts: v.optional(v.array(GiftSchema), []),
+});
 const InvoiceSchema = v.object({ ok: v.literal(true), url: v.optional(v.string()), linked: v.optional(v.boolean()) });
 
-export const storeState = $state<{ linked: boolean | null; bought: string[]; proUntil: number | null; freezes: number; gifts: GiftLink[]; loading: boolean; buying: ProductId | null; failed: boolean }>({
+export const storeState = $state<{
+  linked: boolean | null;
+  bought: string[];
+  proUntil: number | null;
+  freezes: number;
+  gifts: GiftLink[];
+  loading: boolean;
+  buying: ProductId | null;
+  failed: boolean;
+}>({
   linked: null,
   bought: [],
   proUntil: typeof localStorage === 'undefined' ? null : readProUntil(),
@@ -22,7 +38,7 @@ export const storeState = $state<{ linked: boolean | null; bought: string[]; pro
   gifts: [],
   loading: false,
   buying: null,
-  failed: false
+  failed: false,
 });
 
 /** Whether WordCircle Pro runs right now for the signed-in account. */
@@ -52,7 +68,9 @@ export async function refreshStore(): Promise<void> {
   }
 }
 
-type WebAppInvoice = { openInvoice?: (url: string, callback: (status: 'paid' | 'cancelled' | 'failed' | 'pending') => void) => void };
+type WebAppInvoice = {
+  openInvoice?: (url: string, callback: (status: 'paid' | 'cancelled' | 'failed' | 'pending') => void) => void;
+};
 
 const CHECK_EVERY_MS = 3000;
 const CHECK_FOR_MS = 3 * 60 * 1000;
@@ -61,7 +79,9 @@ const CHECK_FOR_MS = 3 * 60 * 1000;
 export async function buy(product: ProductId): Promise<boolean> {
   storeState.buying = product;
   try {
-    const invoice = await callApi('/api/store', InvoiceSchema, { body: { deviceId: deviceId(), action: 'invoice', product, locale: settings.interfaceLocale } });
+    const invoice = await callApi('/api/store', InvoiceSchema, {
+      body: { deviceId: deviceId(), action: 'invoice', product, locale: settings.interfaceLocale },
+    });
     if (!invoice.url) {
       storeState.linked = false;
       return false;
@@ -79,7 +99,8 @@ export async function buy(product: ProductId): Promise<boolean> {
       await new Promise((resolve) => setTimeout(resolve, CHECK_EVERY_MS));
       if (document.visibilityState === 'hidden') continue;
       await refreshStore();
-      if (JSON.stringify([storeState.bought, storeState.proUntil, storeState.freezes, storeState.gifts]) !== before) return true;
+      if (JSON.stringify([storeState.bought, storeState.proUntil, storeState.freezes, storeState.gifts]) !== before)
+        return true;
     }
     return false;
   } catch {

@@ -31,7 +31,9 @@ describe('haptic feedback', () => {
     const notificationOccurred = vi.fn();
     const selectionChanged = vi.fn();
     const vibrate = vi.fn();
-    vi.stubGlobal('window', { Telegram: { WebApp: { HapticFeedback: { impactOccurred, notificationOccurred, selectionChanged } } } });
+    vi.stubGlobal('window', {
+      Telegram: { WebApp: { HapticFeedback: { impactOccurred, notificationOccurred, selectionChanged } } },
+    });
     vi.stubGlobal('navigator', { vibrate, userAgent: 'Android' });
     haptic('tap', true);
     haptic('select', true);

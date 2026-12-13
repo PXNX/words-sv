@@ -12,7 +12,7 @@ const session = (id: string, overrides: Record<string, unknown> = {}) => ({
   storyCount: 1,
   stories: [{ at: 0, title: 'Ein Tag in der Stadt' }],
   sounds: [],
-  ...overrides
+  ...overrides,
 });
 
 // A fresh module and database per test, so the library starts empty.

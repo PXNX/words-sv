@@ -5,7 +5,7 @@ import { withStorage } from './support/storage';
 
 const meta = {
   lilith: { model: 'piper', speaker: 0, rate: 1, text: 'Hallo Welt!', bytes: 10 },
-  mia: { model: 'piper', speaker: 1, rate: 1, text: 'Guten Morgen.', bytes: 10 }
+  mia: { model: 'piper', speaker: 1, rate: 1, text: 'Guten Morgen.', bytes: 10 },
 };
 
 function stubBrowser({ withAudio = true, fetchOk = true } = {}) {
@@ -13,8 +13,12 @@ function stubBrowser({ withAudio = true, fetchOk = true } = {}) {
     state = 'running';
     destination = {};
     currentTime = 0;
-    resume() { return Promise.resolve(); }
-    decodeAudioData() { return Promise.resolve({ duration: 1 } as AudioBuffer); }
+    resume() {
+      return Promise.resolve();
+    }
+    decodeAudioData() {
+      return Promise.resolve({ duration: 1 } as AudioBuffer);
+    }
   }
   vi.stubGlobal('window', withAudio ? { AudioContext: FakeAudioContext } : {});
   if (withAudio) vi.stubGlobal('AudioContext', FakeAudioContext);

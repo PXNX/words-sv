@@ -17,8 +17,18 @@ import type { Language } from '#lib/data/vocabulary.js';
 import { SHOP_ITEMS, type ShopItemId } from '#lib/store/catalog.js';
 
 export type CosmeticMode =
-  | 'vocab' | 'circle' | 'definitions' | 'wordle' | 'hangman' | 'pronunciation' | 'alltag'
-  | 'grammar' | 'story' | 'reading' | 'listen' | 'conversation';
+  | 'vocab'
+  | 'circle'
+  | 'definitions'
+  | 'wordle'
+  | 'hangman'
+  | 'pronunciation'
+  | 'alltag'
+  | 'grammar'
+  | 'story'
+  | 'reading'
+  | 'listen'
+  | 'conversation';
 export type ScoreId = 'wordle_two' | 'hangman_five' | 'vocab_forty';
 export type AchievementReward = `achievement_${AchievementId}`;
 export type ScoreReward = `score_${ScoreId}`;
@@ -27,19 +37,45 @@ export type InviteReward = 'invite_ten';
 // Mode rewards keep their plain mode id, so what was unlocked before stays unlocked.
 export type RewardId = CosmeticMode | AchievementReward | ScoreReward | LanguageReward | InviteReward | ShopItemId;
 
-export type RewardSource = { kind: 'mode'; mode: CosmeticMode } | { kind: 'achievement'; achievement: AchievementId } | { kind: 'score'; score: ScoreId } | { kind: 'language'; language: Language; target: number } | { kind: 'invite'; target: number } | { kind: 'shop' };
+export type RewardSource =
+  | { kind: 'mode'; mode: CosmeticMode }
+  | { kind: 'achievement'; achievement: AchievementId }
+  | { kind: 'score'; score: ScoreId }
+  | { kind: 'language'; language: Language; target: number }
+  | { kind: 'invite'; target: number }
+  | { kind: 'shop' };
 export type Cosmetic = { id: RewardId; part: AvatarPart; choice: string; source: RewardSource };
 
 // One reward may hand out several items at once (a bundle). The first reward wins a choice,
 // so the catalog keeps one record per part:choice but every reward id maps to its own list.
 export type Bundle = Record<RewardId, Cosmetic[]>;
 
-const mode = (id: CosmeticMode, part: AvatarPart, choice: string): Cosmetic => ({ id, part, choice, source: { kind: 'mode', mode: id } });
-const badge = (achievement: AchievementId, part: AvatarPart, choice: string): Cosmetic => ({ id: `achievement_${achievement}`, part, choice, source: { kind: 'achievement', achievement } });
-const score = (id: ScoreId, part: AvatarPart, choice: string): Cosmetic => ({ id: `score_${id}`, part, choice, source: { kind: 'score', score: id } });
+const mode = (id: CosmeticMode, part: AvatarPart, choice: string): Cosmetic => ({
+  id,
+  part,
+  choice,
+  source: { kind: 'mode', mode: id },
+});
+const badge = (achievement: AchievementId, part: AvatarPart, choice: string): Cosmetic => ({
+  id: `achievement_${achievement}`,
+  part,
+  choice,
+  source: { kind: 'achievement', achievement },
+});
+const score = (id: ScoreId, part: AvatarPart, choice: string): Cosmetic => ({
+  id: `score_${id}`,
+  part,
+  choice,
+  source: { kind: 'score', score: id },
+});
 // Words practised in one learning language that unlock its item.
 export const LANGUAGE_REWARD_TARGET = 50;
-const language = (code: Language, part: AvatarPart, choice: string): Cosmetic => ({ id: `language_${code}`, part, choice, source: { kind: 'language', language: code, target: LANGUAGE_REWARD_TARGET } });
+const language = (code: Language, part: AvatarPart, choice: string): Cosmetic => ({
+  id: `language_${code}`,
+  part,
+  choice,
+  source: { kind: 'language', language: code, target: LANGUAGE_REWARD_TARGET },
+});
 
 // Friends who joined through the invite link (counted by the server) that unlock the invite item.
 export const INVITE_REWARD_TARGET = 10;
@@ -93,7 +129,12 @@ const catalog: Cosmetic[] = [
   language('it', 'eyes', 'starry'),
   language('es', 'nose', 'freckles'),
   { id: 'invite_ten', part: 'top', choice: '#2aabee', source: { kind: 'invite', target: INVITE_REWARD_TARGET } },
-  ...SHOP_ITEMS.map((item): Cosmetic => ({ id: item.id, part: item.part, choice: item.choice, source: { kind: 'shop' } })),
+  ...SHOP_ITEMS.map((item): Cosmetic => ({
+    id: item.id,
+    part: item.part,
+    choice: item.choice,
+    source: { kind: 'shop' },
+  })),
   // Bundles: one reward id hands out several items. The badge rewards repeat
   // their achievement id with the extra choices of the long road.
   badge('streak_30', 'shirt', 'hoodie'),
@@ -126,9 +167,16 @@ export const cosmeticModeIds = [...new Set(cosmeticModes)];
 
 // Runs of first-try answers that count as "really well" in the answer-by-answer modes. The other
 // modes unlock from a single flawless round (see each mode's call to unlockCosmetic).
-export const RUN_TARGETS: Partial<Record<CosmeticMode, number>> = { vocab: 15, grammar: 15, alltag: 20, pronunciation: 10 };
+export const RUN_TARGETS: Partial<Record<CosmeticMode, number>> = {
+  vocab: 15,
+  grammar: 15,
+  alltag: 20,
+  pronunciation: 10,
+};
 // Longer runs that count as a high score, with the reward they bring.
-export const SCORE_RUNS: Partial<Record<CosmeticMode, { target: number; reward: ScoreReward }>> = { vocab: { target: 40, reward: 'score_vocab_forty' } };
+export const SCORE_RUNS: Partial<Record<CosmeticMode, { target: number; reward: ScoreReward }>> = {
+  vocab: { target: 40, reward: 'score_vocab_forty' },
+};
 // Full listening sessions, since listening has no wrong answers to avoid.
 export const LISTEN_TARGET = 3;
 // Wordle solved in this many tries or fewer; Hangman words won in a row.
@@ -158,13 +206,28 @@ export function achievementReward(achievement: AchievementId): AchievementReward
 }
 
 /** Rewards of achievements that are done but not unlocked yet. */
-export function earnedAchievementRewards(achievements: readonly Achievement[], unlocked: readonly RewardId[]): AchievementReward[] {
-  return achievements.filter((achievement) => achievement.done).map((achievement) => achievementReward(achievement.id)).filter((id) => id in cosmetics && !unlocked.includes(id));
+export function earnedAchievementRewards(
+  achievements: readonly Achievement[],
+  unlocked: readonly RewardId[],
+): AchievementReward[] {
+  return achievements
+    .filter((achievement) => achievement.done)
+    .map((achievement) => achievementReward(achievement.id))
+    .filter((id) => id in cosmetics && !unlocked.includes(id));
 }
 
 /** Language rewards whose language has reached its practice target but are not unlocked yet. */
-export function earnedLanguageRewards(wordsPracticed: Partial<Record<Language, number>>, unlocked: readonly RewardId[]): LanguageReward[] {
-  return catalog.flatMap((item) => item.source.kind === 'language' && (wordsPracticed[item.source.language] ?? 0) >= item.source.target && !unlocked.includes(item.id) ? [item.id as LanguageReward] : []);
+export function earnedLanguageRewards(
+  wordsPracticed: Partial<Record<Language, number>>,
+  unlocked: readonly RewardId[],
+): LanguageReward[] {
+  return catalog.flatMap((item) =>
+    item.source.kind === 'language' &&
+    (wordsPracticed[item.source.language] ?? 0) >= item.source.target &&
+    !unlocked.includes(item.id)
+      ? [item.id as LanguageReward]
+      : [],
+  );
 }
 
 /** The invite reward once enough friends joined, unless it is unlocked already. */
@@ -183,11 +246,19 @@ export function avatarAllowed(avatar: Avatar, unlocked: readonly RewardId[]): bo
 }
 
 /** The next length of a run of first-try answers, and which rewards it reaches. */
-export function nextRun(mode: CosmeticMode, run: number, correctFirstTry: boolean): { run: number; reached: boolean; score?: ScoreReward } {
+export function nextRun(
+  mode: CosmeticMode,
+  run: number,
+  correctFirstTry: boolean,
+): { run: number; reached: boolean; score?: ScoreReward } {
   const target = RUN_TARGETS[mode];
   const next = correctFirstTry ? run + 1 : 0;
   const high = SCORE_RUNS[mode];
-  return { run: next, reached: Boolean(target) && next >= (target ?? Infinity), ...(high && next >= high.target ? { score: high.reward } : {}) };
+  return {
+    run: next,
+    reached: Boolean(target) && next >= (target ?? Infinity),
+    ...(high && next >= high.target ? { score: high.reward } : {}),
+  };
 }
 
 /** The next count of Hangman words won in a row, and whether it is a high score. */

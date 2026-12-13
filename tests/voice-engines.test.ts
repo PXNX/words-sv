@@ -1,5 +1,19 @@
 import { describe, expect, it } from 'vitest';
-import { castEngineVoices, deviceAbilities, engineFootprint, engineFor, ownsClipKey, retiredVoiceEngines, setBrowserVoicesUsable, setWebGpuUsable, speaksLanguage, storedVoiceEngine, voiceEngineIds, voiceEngines, type EngineVoice } from '../src/lib/voice/engines.js';
+import {
+  castEngineVoices,
+  deviceAbilities,
+  engineFootprint,
+  engineFor,
+  ownsClipKey,
+  retiredVoiceEngines,
+  setBrowserVoicesUsable,
+  setWebGpuUsable,
+  speaksLanguage,
+  storedVoiceEngine,
+  voiceEngineIds,
+  voiceEngines,
+  type EngineVoice,
+} from '../src/lib/voice/engines.js';
 import { createPriorityQueue } from '../src/lib/audio/priorityQueue.js';
 
 describe('voice engines', () => {
@@ -38,7 +52,8 @@ describe('voice engines', () => {
   });
 
   it('speaks every app language with Supertonic 3, on WebAssembly too', () => {
-    for (const language of ['de', 'en', 'fr', 'it', 'es', 'pt', 'uk'] as const) expect(engineFor('supertonic3', language, { webgpu: false })).toBe('supertonic3');
+    for (const language of ['de', 'en', 'fr', 'it', 'es', 'pt', 'uk'] as const)
+      expect(engineFor('supertonic3', language, { webgpu: false })).toBe('supertonic3');
     expect(voiceEngines.supertonic3.voices?.filter((voice) => voice.gender === 'female')).toHaveLength(5);
     expect(voiceEngines.supertonic3.voices?.filter((voice) => voice.gender === 'male')).toHaveLength(5);
     expect(engineFootprint('supertonic3', { webgpu: false })).toEqual(voiceEngines.supertonic3.wasm);
@@ -60,7 +75,12 @@ describe('voice engines', () => {
     }
     const kokoro = voiceEngines.kokoro.voices ?? [];
     expect(kokoro).toHaveLength(28);
-    expect(kokoro.find((voice) => voice.id === 'bm_george')).toEqual({ id: 'bm_george', name: 'George', gender: 'male', accent: 'en-gb' });
+    expect(kokoro.find((voice) => voice.id === 'bm_george')).toEqual({
+      id: 'bm_george',
+      name: 'George',
+      gender: 'male',
+      accent: 'en-gb',
+    });
     expect(kokoro[0]?.id).toBe('af_heart');
   });
 
@@ -119,28 +139,49 @@ describe('voice engine registry', () => {
 
 describe('casting model voices', () => {
   const voices: EngineVoice[] = [
-    { id: 'f1', name: 'F1', gender: 'female' }, { id: 'f2', name: 'F2', gender: 'female' },
-    { id: 'm1', name: 'M1', gender: 'male' }
+    { id: 'f1', name: 'F1', gender: 'female' },
+    { id: 'f2', name: 'F2', gender: 'female' },
+    { id: 'm1', name: 'M1', gender: 'male' },
   ];
 
   it('gives each speaker the next unused voice of their gender, best first', () => {
-    const casting = castEngineVoices([{ id: 'narrator', gender: 'female' }, { id: 'tom', gender: 'male' }, { id: 'mia', gender: 'female' }], voices);
-    expect([...casting]).toEqual([['narrator', 'f1'], ['tom', 'm1'], ['mia', 'f2']]);
+    const casting = castEngineVoices(
+      [
+        { id: 'narrator', gender: 'female' },
+        { id: 'tom', gender: 'male' },
+        { id: 'mia', gender: 'female' },
+      ],
+      voices,
+    );
+    expect([...casting]).toEqual([
+      ['narrator', 'f1'],
+      ['tom', 'm1'],
+      ['mia', 'f2'],
+    ]);
   });
 
   it('shares voices only once the pool runs out', () => {
-    const casting = castEngineVoices([{ id: 'a', gender: 'male' }, { id: 'b', gender: 'male' }], voices);
+    const casting = castEngineVoices(
+      [
+        { id: 'a', gender: 'male' },
+        { id: 'b', gender: 'male' },
+      ],
+      voices,
+    );
     expect([...casting.values()]).toEqual(['m1', 'm1']);
   });
 
-  it('borrows from the other gender when the model has none of a speaker\'s', () => {
+  it("borrows from the other gender when the model has none of a speaker's", () => {
     const female = voices.filter((voice) => voice.gender === 'female');
     expect(castEngineVoices([{ id: 'paul', gender: 'male' }], female).get('paul')).toBe('f1');
     expect(castEngineVoices([{ id: 'paul', gender: 'male' }], []).size).toBe(0);
   });
 
-  it('casts Supertonic\'s ten voices without sharing for ten speakers', () => {
-    const speakers = Array.from({ length: 10 }, (_, index) => ({ id: index, gender: index % 2 ? 'male' as const : 'female' as const }));
+  it("casts Supertonic's ten voices without sharing for ten speakers", () => {
+    const speakers = Array.from({ length: 10 }, (_, index) => ({
+      id: index,
+      gender: index % 2 ? ('male' as const) : ('female' as const),
+    }));
     expect(new Set(castEngineVoices(speakers, voiceEngines.supertonic.voices ?? []).values()).size).toBe(10);
   });
 });
@@ -149,7 +190,9 @@ describe('priority queue', () => {
   it('runs one task at a time, foreground before background', async () => {
     const queue = createPriorityQueue();
     const order: string[] = [];
-    const task = (name: string) => async () => { order.push(name); };
+    const task = (name: string) => async () => {
+      order.push(name);
+    };
     const first = queue.push(task('first'), 'background');
     const later = [queue.push(task('bg'), 'background'), queue.push(task('fg'), 'foreground')];
     await Promise.all([first, ...later]);

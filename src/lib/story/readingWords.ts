@@ -35,7 +35,7 @@ const READING_ARTICLES: Record<ReadingGrammarCase, Record<VocabularyGender, stri
   nominative: definiteArticlesByCase.nominative,
   genitive: { masculine: 'des', feminine: 'der', neuter: 'des' },
   dative: definiteArticlesByCase.dative,
-  accusative: definiteArticlesByCase.accusative
+  accusative: definiteArticlesByCase.accusative,
 };
 
 // Words that only exist in the plural. Their definitions often describe the group instead of
@@ -65,7 +65,7 @@ const NOUN_OVERRIDES: Record<string, NounOverride> = {
   GEDANKE: { genitive: 'Gedankens', oblique: 'Gedanken', plural: 'Gedanken' },
   GLAUBE: { genitive: 'Glaubens', oblique: 'Glauben', plural: 'Glauben' },
   WILLE: { genitive: 'Willens', oblique: 'Willen', plural: 'Willen' },
-  FRIEDE: { genitive: 'Friedens', oblique: 'Frieden', plural: 'Frieden' }
+  FRIEDE: { genitive: 'Friedens', oblique: 'Frieden', plural: 'Frieden' },
 };
 
 // Inflected weak/mixed forms that the suffix rules cannot reach, mapped back to the dictionary
@@ -96,73 +96,260 @@ const NOUN_FORM_BASES: Record<string, string> = {
   WILLEN: 'WILLE',
   WILLENS: 'WILLE',
   FRIEDEN: 'FRIEDE',
-  FRIEDENS: 'FRIEDE'
+  FRIEDENS: 'FRIEDE',
 };
 
 // Determiners that force or strongly suggest a plural, and number words that do the same.
 const PLURAL_DETERMINERS = new Set([
-  'die', 'diese', 'jene', 'welche', 'alle', 'beide', 'einige', 'viele', 'manche', 'wenige',
-  'keine', 'meine', 'deine', 'seine', 'ihre', 'unsere', 'eure', 'sämtliche', 'zahlreiche'
+  'die',
+  'diese',
+  'jene',
+  'welche',
+  'alle',
+  'beide',
+  'einige',
+  'viele',
+  'manche',
+  'wenige',
+  'keine',
+  'meine',
+  'deine',
+  'seine',
+  'ihre',
+  'unsere',
+  'eure',
+  'sämtliche',
+  'zahlreiche',
 ]);
 const NUMBER_WORDS = new Set([
-  'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun', 'zehn', 'elf', 'zwölf',
-  'hundert', 'tausend', 'beide', 'einige', 'mehrere', 'viele', 'wenige', 'manche', 'alle'
+  'zwei',
+  'drei',
+  'vier',
+  'fünf',
+  'sechs',
+  'sieben',
+  'acht',
+  'neun',
+  'zehn',
+  'elf',
+  'zwölf',
+  'hundert',
+  'tausend',
+  'beide',
+  'einige',
+  'mehrere',
+  'viele',
+  'wenige',
+  'manche',
+  'alle',
 ]);
 
 // Case sets for the words that stand in front of a noun. Ambiguous forms (die, das, ein ...) are
 // resolved from the sentence afterwards.
 const GENITIVE_DETERMINERS = new Set([
-  'des', 'eines', 'keines', 'meines', 'deines', 'seines', 'ihres', 'unseres', 'eures',
-  'dieses', 'jenes', 'welches', 'alles', 'manches', 'vieles', 'jedes', 'solches'
+  'des',
+  'eines',
+  'keines',
+  'meines',
+  'deines',
+  'seines',
+  'ihres',
+  'unseres',
+  'eures',
+  'dieses',
+  'jenes',
+  'welches',
+  'alles',
+  'manches',
+  'vieles',
+  'jedes',
+  'solches',
 ]);
 const DATIVE_DETERMINERS = new Set([
-  'dem', 'einem', 'keinem', 'meinem', 'deinem', 'seinem', 'ihrem', 'unserem', 'eurem',
-  'diesem', 'jenem', 'welchem', 'allem', 'manchem', 'vielem', 'jedem', 'solchem',
-  'einer', 'keiner', 'meiner', 'deiner', 'seiner', 'ihrer', 'unserer', 'eurer',
-  'dieser', 'jener', 'welcher', 'aller', 'mancher', 'vieler', 'jeder', 'solcher',
-  'beiden', 'einigen', 'mehreren', 'deren'
+  'dem',
+  'einem',
+  'keinem',
+  'meinem',
+  'deinem',
+  'seinem',
+  'ihrem',
+  'unserem',
+  'eurem',
+  'diesem',
+  'jenem',
+  'welchem',
+  'allem',
+  'manchem',
+  'vielem',
+  'jedem',
+  'solchem',
+  'einer',
+  'keiner',
+  'meiner',
+  'deiner',
+  'seiner',
+  'ihrer',
+  'unserer',
+  'eurer',
+  'dieser',
+  'jener',
+  'welcher',
+  'aller',
+  'mancher',
+  'vieler',
+  'jeder',
+  'solcher',
+  'beiden',
+  'einigen',
+  'mehreren',
+  'deren',
 ]);
 const ACCUSATIVE_DETERMINERS = new Set([
-  'den', 'einen', 'keinen', 'meinen', 'deinen', 'seinen', 'ihren', 'unseren', 'euren',
-  'diesen', 'jenen', 'welchen', 'allen', 'manchen', 'vielen', 'jeden', 'solchen'
+  'den',
+  'einen',
+  'keinen',
+  'meinen',
+  'deinen',
+  'seinen',
+  'ihren',
+  'unseren',
+  'euren',
+  'diesen',
+  'jenen',
+  'welchen',
+  'allen',
+  'manchen',
+  'vielen',
+  'jeden',
+  'solchen',
 ]);
 const GENITIVE_PLURAL_DETERMINERS = new Set([
-  'der', 'dieser', 'jener', 'welcher', 'aller', 'mancher', 'vieler', 'jeder', 'solcher',
-  'meiner', 'deiner', 'seiner', 'ihrer', 'unserer', 'eurer', 'beider', 'einiger', 'mehrerer'
+  'der',
+  'dieser',
+  'jener',
+  'welcher',
+  'aller',
+  'mancher',
+  'vieler',
+  'jeder',
+  'solcher',
+  'meiner',
+  'deiner',
+  'seiner',
+  'ihrer',
+  'unserer',
+  'eurer',
+  'beider',
+  'einiger',
+  'mehrerer',
 ]);
 const DATIVE_PLURAL_DETERMINERS = new Set([
-  'den', 'diesen', 'jenen', 'welchen', 'allen', 'manchen', 'vielen', 'jeden', 'solchen',
-  'meinen', 'deinen', 'seinen', 'ihren', 'unseren', 'euren', 'beiden', 'einigen', 'mehreren'
+  'den',
+  'diesen',
+  'jenen',
+  'welchen',
+  'allen',
+  'manchen',
+  'vielen',
+  'jeden',
+  'solchen',
+  'meinen',
+  'deinen',
+  'seinen',
+  'ihren',
+  'unseren',
+  'euren',
+  'beiden',
+  'einigen',
+  'mehreren',
 ]);
 const AMBIGUOUS_NOM_ACC = new Set([
-  'die', 'das', 'ein', 'eine', 'kein', 'keine', 'mein', 'meine', 'dein', 'deine', 'sein',
-  'seine', 'ihr', 'ihre', 'unser', 'unsere', 'euer', 'eure', 'diese', 'jene', 'welche',
-  'alle', 'manche', 'viele', 'jede', 'solche', 'beide', 'einige', 'mehrere'
+  'die',
+  'das',
+  'ein',
+  'eine',
+  'kein',
+  'keine',
+  'mein',
+  'meine',
+  'dein',
+  'deine',
+  'sein',
+  'seine',
+  'ihr',
+  'ihre',
+  'unser',
+  'unsere',
+  'euer',
+  'eure',
+  'diese',
+  'jene',
+  'welche',
+  'alle',
+  'manche',
+  'viele',
+  'jede',
+  'solche',
+  'beide',
+  'einige',
+  'mehrere',
 ]);
 const DETERMINER_WORDS = new Set([
   ...GENITIVE_DETERMINERS,
   ...DATIVE_DETERMINERS,
   ...ACCUSATIVE_DETERMINERS,
   ...AMBIGUOUS_NOM_ACC,
-  'der'
+  'der',
 ]);
 
 // Only the words that genuinely introduce a noun phrase. Demonstratives and quantity words are
 // left out on purpose: they are also vocabulary entries a reader may want explained themselves.
 const ARTICLE_WORDS = new Set([
-  'der', 'die', 'das', 'den', 'dem', 'des',
-  'ein', 'eine', 'einen', 'einem', 'einer', 'eines',
-  'kein', 'keine', 'keinen', 'keinem', 'keiner', 'keines'
+  'der',
+  'die',
+  'das',
+  'den',
+  'dem',
+  'des',
+  'ein',
+  'eine',
+  'einen',
+  'einem',
+  'einer',
+  'eines',
+  'kein',
+  'keine',
+  'keinen',
+  'keinem',
+  'keiner',
+  'keines',
 ]);
 
 const FIXED_PREPOSITION_CASES: Record<string, ReadingGrammarCase> = {
-  durch: 'accusative', für: 'accusative', gegen: 'accusative', ohne: 'accusative',
-  um: 'accusative', bis: 'accusative',
-  aus: 'dative', bei: 'dative', mit: 'dative', nach: 'dative', seit: 'dative',
-  von: 'dative', zu: 'dative', gegenüber: 'dative', ab: 'dative',
-  wegen: 'genitive', trotz: 'genitive', während: 'genitive', statt: 'genitive',
-  anstatt: 'genitive', innerhalb: 'genitive', außerhalb: 'genitive',
-  diesseits: 'genitive', jenseits: 'genitive'
+  durch: 'accusative',
+  für: 'accusative',
+  gegen: 'accusative',
+  ohne: 'accusative',
+  um: 'accusative',
+  bis: 'accusative',
+  aus: 'dative',
+  bei: 'dative',
+  mit: 'dative',
+  nach: 'dative',
+  seit: 'dative',
+  von: 'dative',
+  zu: 'dative',
+  gegenüber: 'dative',
+  ab: 'dative',
+  wegen: 'genitive',
+  trotz: 'genitive',
+  während: 'genitive',
+  statt: 'genitive',
+  anstatt: 'genitive',
+  innerhalb: 'genitive',
+  außerhalb: 'genitive',
+  diesseits: 'genitive',
+  jenseits: 'genitive',
 };
 const TWO_WAY_PREPOSITIONS = new Set(['an', 'auf', 'hinter', 'in', 'neben', 'über', 'unter', 'vor', 'zwischen']);
 
@@ -183,12 +370,29 @@ const CONTRACTIONS: Record<string, { article: string; preposition: string }> = {
   hinters: { article: 'das', preposition: 'hinter' },
   unters: { article: 'das', preposition: 'unter' },
   übers: { article: 'das', preposition: 'über' },
-  vors: { article: 'das', preposition: 'vor' }
+  vors: { article: 'das', preposition: 'vor' },
 };
 
 const PREDICATE_VERBS = new Set([
-  'ist', 'sind', 'war', 'waren', 'bin', 'bist', 'seid', 'wird', 'werden', 'wurde', 'wurden',
-  'bleibt', 'bleiben', 'scheint', 'scheinen', 'wirkt', 'wirken', 'heißt', 'heißen'
+  'ist',
+  'sind',
+  'war',
+  'waren',
+  'bin',
+  'bist',
+  'seid',
+  'wird',
+  'werden',
+  'wurde',
+  'wurden',
+  'bleibt',
+  'bleiben',
+  'scheint',
+  'scheinen',
+  'wirkt',
+  'wirken',
+  'heißt',
+  'heißen',
 ]);
 
 /**
@@ -211,55 +415,125 @@ export function tokenizeReadingText(text: string): ReadingToken[] {
 // "fährt" find their infinitive without a second conjugation table in the reading route.
 const presentForms: Record<string, string> = Object.fromEntries(
   Object.entries(verbConjugations).flatMap(([infinitive, entry]) =>
-    entry.forms.filter(Boolean).map((form) => [form.toLocaleUpperCase(), infinitive] as const)
-  )
+    entry.forms.filter(Boolean).map((form) => [form.toLocaleUpperCase(), infinitive] as const),
+  ),
 );
 
 // Past and perfect forms that suffix rules cannot derive. Only common verbs; unknown forms simply
 // stay plain text instead of opening a wrong entry.
 const irregularForms: Record<string, string> = {
-  WAR: 'SEIN', WAREN: 'SEIN', GEWESEN: 'SEIN',
-  HATTE: 'HABEN', HATTEN: 'HABEN', GEHABT: 'HABEN',
-  WURDE: 'WERDEN', WURDEN: 'WERDEN', GEWORDEN: 'WERDEN',
-  GING: 'GEHEN', GINGEN: 'GEHEN', GEGANGEN: 'GEHEN',
-  KAM: 'KOMMEN', KAMEN: 'KOMMEN', GEKOMMEN: 'KOMMEN',
-  GAB: 'GEBEN', GABEN: 'GEBEN', GEGEBEN: 'GEBEN',
-  NAHM: 'NEHMEN', NAHMEN: 'NEHMEN', GENOMMEN: 'NEHMEN',
-  SAH: 'SEHEN', SAHEN: 'SEHEN', GESEHEN: 'SEHEN',
-  LAS: 'LESEN', LASEN: 'LESEN', GELESEN: 'LESEN',
-  SPRACH: 'SPRECHEN', SPRACHEN: 'SPRECHEN', GESPROCHEN: 'SPRECHEN',
-  ASS: 'ESSEN', ASSEN: 'ESSEN', GEGESSEN: 'ESSEN',
-  FUHR: 'FAHREN', FUHREN: 'FAHREN', GEFAHREN: 'FAHREN',
-  SCHLIEF: 'SCHLAFEN', SCHLIEFEN: 'SCHLAFEN', GESCHLAFEN: 'SCHLAFEN',
-  LIEF: 'LAUFEN', LIEFEN: 'LAUFEN', GELAUFEN: 'LAUFEN',
-  FIEL: 'FALLEN', FIELEN: 'FALLEN', GEFALLEN: 'FALLEN',
-  FING: 'FANGEN', FINGEN: 'FANGEN', GEFANGEN: 'FANGEN',
-  HIELT: 'HALTEN', HIELTEN: 'HALTEN', GEHALTEN: 'HALTEN',
-  LIESS: 'LASSEN', LIESSEN: 'LASSEN', GELASSEN: 'LASSEN',
-  RIEF: 'RUFEN', RIEFEN: 'RUFEN', GERUFEN: 'RUFEN',
-  STAND: 'STEHEN', STANDEN: 'STEHEN', GESTANDEN: 'STEHEN',
-  SASS: 'SITZEN', SASSEN: 'SITZEN', GESESSEN: 'SITZEN',
-  LAG: 'LIEGEN', LAGEN: 'LIEGEN', GELEGEN: 'LIEGEN',
-  TRUG: 'TRAGEN', TRUGEN: 'TRAGEN', GETRAGEN: 'TRAGEN',
-  DACHTE: 'DENKEN', DACHTEN: 'DENKEN', GEDACHT: 'DENKEN',
-  BRACHTE: 'BRINGEN', BRACHTEN: 'BRINGEN', GEBRACHT: 'BRINGEN',
-  WUSSTE: 'WISSEN', WUSSTEN: 'WISSEN', GEWUSST: 'WISSEN',
-  KONNTE: 'KÖNNEN', KONNTEN: 'KÖNNEN', GEKONNT: 'KÖNNEN',
-  MUSSTE: 'MÜSSEN', MUSSTEN: 'MÜSSEN', GEMUSST: 'MÜSSEN',
-  DURFTE: 'DÜRFEN', DURFTEN: 'DÜRFEN', GEDURFT: 'DÜRFEN',
-  SOLLTE: 'SOLLEN', SOLLTEN: 'SOLLEN', GESOLLT: 'SOLLEN',
-  WOLLTE: 'WOLLEN', WOLLTEN: 'WOLLEN', GEWOLLT: 'WOLLEN',
-  MOCHTE: 'MÖGEN', MOCHTEN: 'MÖGEN', GEMOCHT: 'MÖGEN',
-  BOT: 'BIETEN', BOTEN: 'BIETEN', GEBOTEN: 'BIETEN',
-  BAT: 'BITTEN', BATEN: 'BITTEN', GEBETEN: 'BITTEN',
-  VERLOR: 'VERLIEREN', VERLOREN: 'VERLIEREN',
-  GEWANN: 'GEWINNEN', GEWONNEN: 'GEWINNEN'
+  WAR: 'SEIN',
+  WAREN: 'SEIN',
+  GEWESEN: 'SEIN',
+  HATTE: 'HABEN',
+  HATTEN: 'HABEN',
+  GEHABT: 'HABEN',
+  WURDE: 'WERDEN',
+  WURDEN: 'WERDEN',
+  GEWORDEN: 'WERDEN',
+  GING: 'GEHEN',
+  GINGEN: 'GEHEN',
+  GEGANGEN: 'GEHEN',
+  KAM: 'KOMMEN',
+  KAMEN: 'KOMMEN',
+  GEKOMMEN: 'KOMMEN',
+  GAB: 'GEBEN',
+  GABEN: 'GEBEN',
+  GEGEBEN: 'GEBEN',
+  NAHM: 'NEHMEN',
+  NAHMEN: 'NEHMEN',
+  GENOMMEN: 'NEHMEN',
+  SAH: 'SEHEN',
+  SAHEN: 'SEHEN',
+  GESEHEN: 'SEHEN',
+  LAS: 'LESEN',
+  LASEN: 'LESEN',
+  GELESEN: 'LESEN',
+  SPRACH: 'SPRECHEN',
+  SPRACHEN: 'SPRECHEN',
+  GESPROCHEN: 'SPRECHEN',
+  ASS: 'ESSEN',
+  ASSEN: 'ESSEN',
+  GEGESSEN: 'ESSEN',
+  FUHR: 'FAHREN',
+  FUHREN: 'FAHREN',
+  GEFAHREN: 'FAHREN',
+  SCHLIEF: 'SCHLAFEN',
+  SCHLIEFEN: 'SCHLAFEN',
+  GESCHLAFEN: 'SCHLAFEN',
+  LIEF: 'LAUFEN',
+  LIEFEN: 'LAUFEN',
+  GELAUFEN: 'LAUFEN',
+  FIEL: 'FALLEN',
+  FIELEN: 'FALLEN',
+  GEFALLEN: 'FALLEN',
+  FING: 'FANGEN',
+  FINGEN: 'FANGEN',
+  GEFANGEN: 'FANGEN',
+  HIELT: 'HALTEN',
+  HIELTEN: 'HALTEN',
+  GEHALTEN: 'HALTEN',
+  LIESS: 'LASSEN',
+  LIESSEN: 'LASSEN',
+  GELASSEN: 'LASSEN',
+  RIEF: 'RUFEN',
+  RIEFEN: 'RUFEN',
+  GERUFEN: 'RUFEN',
+  STAND: 'STEHEN',
+  STANDEN: 'STEHEN',
+  GESTANDEN: 'STEHEN',
+  SASS: 'SITZEN',
+  SASSEN: 'SITZEN',
+  GESESSEN: 'SITZEN',
+  LAG: 'LIEGEN',
+  LAGEN: 'LIEGEN',
+  GELEGEN: 'LIEGEN',
+  TRUG: 'TRAGEN',
+  TRUGEN: 'TRAGEN',
+  GETRAGEN: 'TRAGEN',
+  DACHTE: 'DENKEN',
+  DACHTEN: 'DENKEN',
+  GEDACHT: 'DENKEN',
+  BRACHTE: 'BRINGEN',
+  BRACHTEN: 'BRINGEN',
+  GEBRACHT: 'BRINGEN',
+  WUSSTE: 'WISSEN',
+  WUSSTEN: 'WISSEN',
+  GEWUSST: 'WISSEN',
+  KONNTE: 'KÖNNEN',
+  KONNTEN: 'KÖNNEN',
+  GEKONNT: 'KÖNNEN',
+  MUSSTE: 'MÜSSEN',
+  MUSSTEN: 'MÜSSEN',
+  GEMUSST: 'MÜSSEN',
+  DURFTE: 'DÜRFEN',
+  DURFTEN: 'DÜRFEN',
+  GEDURFT: 'DÜRFEN',
+  SOLLTE: 'SOLLEN',
+  SOLLTEN: 'SOLLEN',
+  GESOLLT: 'SOLLEN',
+  WOLLTE: 'WOLLEN',
+  WOLLTEN: 'WOLLEN',
+  GEWOLLT: 'WOLLEN',
+  MOCHTE: 'MÖGEN',
+  MOCHTEN: 'MÖGEN',
+  GEMOCHT: 'MÖGEN',
+  BOT: 'BIETEN',
+  BOTEN: 'BIETEN',
+  GEBOTEN: 'BIETEN',
+  BAT: 'BITTEN',
+  BATEN: 'BITTEN',
+  GEBETEN: 'BITTEN',
+  VERLOR: 'VERLIEREN',
+  VERLOREN: 'VERLIEREN',
+  GEWANN: 'GEWINNEN',
+  GEWONNEN: 'GEWINNEN',
 };
 
 const FINITE_FORMS = new Set([
   ...Object.keys(presentForms).map((form) => form.toLocaleLowerCase()),
   ...Object.keys(irregularForms).map((form) => form.toLocaleLowerCase()),
-  ...PREDICATE_VERBS
+  ...PREDICATE_VERBS,
 ]);
 
 // German adjectives whose stem loses an e in front of the ending: dunkel -> dunkle, teuer -> teure.
@@ -336,7 +610,23 @@ function germanCandidates(value: string): string[] {
 function englishCandidates(value: string): string[] {
   const upper = value.toLocaleUpperCase();
   const found = new Set<string>([upper]);
-  const irregular: Record<string, string> = { AM: 'BE', IS: 'BE', ARE: 'BE', WAS: 'BE', WERE: 'BE', BEEN: 'BE', HAS: 'HAVE', HAD: 'HAVE', DOES: 'DO', DID: 'DO', GOES: 'GO', WENT: 'GO', GONE: 'GO', SAYS: 'SAY', SAID: 'SAY' };
+  const irregular: Record<string, string> = {
+    AM: 'BE',
+    IS: 'BE',
+    ARE: 'BE',
+    WAS: 'BE',
+    WERE: 'BE',
+    BEEN: 'BE',
+    HAS: 'HAVE',
+    HAD: 'HAVE',
+    DOES: 'DO',
+    DID: 'DO',
+    GOES: 'GO',
+    WENT: 'GO',
+    GONE: 'GO',
+    SAYS: 'SAY',
+    SAID: 'SAY',
+  };
   const known = irregular[upper];
   if (known) found.add(known);
   for (const [ending, replacement] of Object.entries(ENGLISH_ENDINGS)) {
@@ -458,7 +748,7 @@ function pluralOf(
   token: string,
   tokenUpper: string,
   gender: VocabularyGender | undefined,
-  wordUpper: string
+  wordUpper: string,
 ): string {
   const override = NOUN_OVERRIDES[wordUpper];
   if (override?.plural) return override.plural;
@@ -476,7 +766,7 @@ function detectNumber(
   definition: string,
   tokenUpper: string,
   wordUpper: string,
-  previous: string[]
+  previous: string[],
 ): ReadingNumber {
   if (isPluralOnly(wordUpper, definition)) return 'plural';
 
@@ -517,7 +807,7 @@ function caseFromDeterminer(
   preposition: string | undefined,
   beforeWord: ContextWord | undefined,
   nounBefore: boolean,
-  next: ContextWord[]
+  next: ContextWord[],
 ): ReadingGrammarCase | undefined {
   const plural = info.number === 'plural';
 
@@ -554,7 +844,7 @@ function detectCurrentCase(
   start: number,
   end: number,
   info: ReadingWordInfo,
-  tokenUpper: string
+  tokenUpper: string,
 ): ReadingGrammarCase | undefined {
   const before = wordsBefore(text, start, 4);
   const after = wordsAfter(text, end, 2);
@@ -572,9 +862,7 @@ function detectCurrentCase(
     }
   }
 
-  const preposition = previous.find(
-    (word) => Boolean(FIXED_PREPOSITION_CASES[word]) || TWO_WAY_PREPOSITIONS.has(word)
-  );
+  const preposition = previous.find((word) => Boolean(FIXED_PREPOSITION_CASES[word]) || TWO_WAY_PREPOSITIONS.has(word));
   if (preposition) {
     const fixed = FIXED_PREPOSITION_CASES[preposition];
     if (fixed) return fixed;
@@ -590,7 +878,7 @@ function nounCases(
   gender: VocabularyGender,
   number: ReadingNumber,
   plural: string | undefined,
-  wordUpper: string
+  wordUpper: string,
 ): ReadingWordCase[] {
   if (number === 'plural') {
     const base = plural ?? spelling;
@@ -599,7 +887,7 @@ function nounCases(
       { grammarCase: 'nominative', article: 'die', form: base },
       { grammarCase: 'genitive', article: 'der', form: base },
       { grammarCase: 'dative', article: 'den', form: dative },
-      { grammarCase: 'accusative', article: 'die', form: base }
+      { grammarCase: 'accusative', article: 'die', form: base },
     ];
   }
 
@@ -610,7 +898,11 @@ function nounCases(
     { grammarCase: 'nominative', article: READING_ARTICLES.nominative[gender], form: spelling },
     { grammarCase: 'genitive', article: READING_ARTICLES.genitive[gender], form: genitive },
     { grammarCase: 'dative', article: READING_ARTICLES.dative[gender], form: oblique },
-    { grammarCase: 'accusative', article: READING_ARTICLES.accusative[gender], form: gender === 'masculine' ? oblique : spelling }
+    {
+      grammarCase: 'accusative',
+      article: READING_ARTICLES.accusative[gender],
+      form: gender === 'masculine' ? oblique : spelling,
+    },
   ];
 }
 
@@ -618,7 +910,7 @@ function nounCases(
 export function lookupReadingWord(
   language: Language,
   value: string,
-  context?: ReadingWordContext
+  context?: ReadingWordContext,
 ): ReadingWordInfo | null {
   const metadata = wordMetadata[language] ?? {};
   const tokenUpper = value.toLocaleUpperCase();
@@ -631,20 +923,24 @@ export function lookupReadingWord(
     if (!entry) continue;
 
     const definition = wordDefinitions[language]?.[candidate] ?? '';
-    const number = language === 'de' && entry.gender
-      ? detectNumber(entry.spelling, entry.gender, definition, tokenUpper, candidate, previous)
-      : 'singular';
+    const number =
+      language === 'de' && entry.gender
+        ? detectNumber(entry.spelling, entry.gender, definition, tokenUpper, candidate, previous)
+        : 'singular';
     const pluralOnly = isPluralOnly(candidate, definition);
-    const plural = number === 'plural'
-      ? (pluralOnly ? entry.spelling : pluralOf(entry.spelling, value, tokenUpper, entry.gender, candidate))
-      : undefined;
-    const article = number === 'plural'
-      ? 'die'
-      : entry.article ?? (language === 'de' && entry.gender ? READING_ARTICLES.nominative[entry.gender] : '');
+    const plural =
+      number === 'plural'
+        ? pluralOnly
+          ? entry.spelling
+          : pluralOf(entry.spelling, value, tokenUpper, entry.gender, candidate)
+        : undefined;
+    const article =
+      number === 'plural'
+        ? 'die'
+        : (entry.article ?? (language === 'de' && entry.gender ? READING_ARTICLES.nominative[entry.gender] : ''));
     const displayForm = number === 'plural' && plural ? plural : entry.spelling;
-    const cases = language === 'de' && entry.gender
-      ? nounCases(entry.spelling, entry.gender, number, plural, candidate)
-      : [];
+    const cases =
+      language === 'de' && entry.gender ? nounCases(entry.spelling, entry.gender, number, plural, candidate) : [];
 
     const info: ReadingWordInfo = {
       word: candidate,
@@ -656,7 +952,7 @@ export function lookupReadingWord(
       gender: entry.gender,
       type: entry.type,
       definition,
-      cases
+      cases,
     };
 
     if (context && cases.length > 0) {
@@ -676,13 +972,17 @@ export function lookupReadingWord(
 export function matchReadingCharacter(
   language: Language,
   cast: readonly CharacterId[],
-  value: string
+  value: string,
 ): CharacterId | null {
   const lower = value.toLocaleLowerCase();
   for (const id of cast) {
     const full = characterNames[id]?.[language];
     if (!full) continue;
-    const last = full.split(/[\s'’]+/u).filter(Boolean).at(-1)?.toLocaleLowerCase();
+    const last = full
+      .split(/[\s'’]+/u)
+      .filter(Boolean)
+      .at(-1)
+      ?.toLocaleLowerCase();
     if (!last) continue;
     if (lower === last || lower === `${last}s`) return id;
   }
@@ -700,12 +1000,7 @@ export function isReadingArticle(value: string): boolean {
  * adjectives. The search stops at the end of the sentence, so an article without a noun in its
  * own clause stays plain text.
  */
-export function readingArticleNoun(
-  language: Language,
-  text: string,
-  start: number,
-  end: number
-): ReadingToken | null {
+export function readingArticleNoun(language: Language, text: string, start: number, end: number): ReadingToken | null {
   if (language !== 'de') return null;
   const tokens = tokenizeReadingText(text);
   const index = tokens.findIndex((token) => token.start === start && token.end === end);

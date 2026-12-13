@@ -1,5 +1,12 @@
 import { describe, expect, it, vi } from 'vitest';
-import { createWorkerClient, serveWorker, type Call, type Port, type ReplyMessage, type RequestMessage } from '../src/lib/workers/protocol';
+import {
+  createWorkerClient,
+  serveWorker,
+  type Call,
+  type Port,
+  type ReplyMessage,
+  type RequestMessage,
+} from '../src/lib/workers/protocol';
 
 type Echo = {
   add: Call<{ a: number; b: number }, number>;
@@ -19,17 +26,24 @@ function pair() {
   let terminated = 0;
   const page = {
     postMessage: (data: unknown) => queueMicrotask(() => toWorker.forEach((listener) => listener({ data }))),
-    addEventListener: (type: string, listener: Listener) => void (type === 'message' ? toPage : pageErrors).push(listener),
-    terminate: () => void (terminated += 1)
+    addEventListener: (type: string, listener: Listener) =>
+      void (type === 'message' ? toPage : pageErrors).push(listener),
+    terminate: () => void (terminated += 1),
   } as unknown as Port<ReplyMessage<Echo>, RequestMessage<Echo>>;
   const worker = {
     postMessage: (data: unknown, transfer: Transferable[] = []) => {
       transfers.push(transfer);
       queueMicrotask(() => toPage.forEach((listener) => listener({ data })));
     },
-    addEventListener: (type: string, listener: Listener) => void (type === 'message' && toWorker.push(listener))
+    addEventListener: (type: string, listener: Listener) => void (type === 'message' && toWorker.push(listener)),
   } as unknown as Port<RequestMessage<Echo>, ReplyMessage<Echo>>;
-  return { page, worker, transfers, crash: (message: string) => pageErrors.forEach((listener) => listener({ data: null, message })), terminated: () => terminated };
+  return {
+    page,
+    worker,
+    transfers,
+    crash: (message: string) => pageErrors.forEach((listener) => listener({ data: null, message })),
+    terminated: () => terminated,
+  };
 }
 
 function setup(onRestart?: (reason: string) => void) {
@@ -42,8 +56,10 @@ function setup(onRestart?: (reason: string) => void) {
       transfer(buffer);
       return `counted ${to}`;
     },
-    fail: () => { throw new Error('nope'); },
-    hang: () => new Promise<void>(() => {})
+    fail: () => {
+      throw new Error('nope');
+    },
+    hang: () => new Promise<void>(() => {}),
   });
   const spawn = vi.fn(() => ports.page);
   return { client: createWorkerClient<Echo>(spawn, { onRestart }), spawn, ports };
@@ -58,7 +74,9 @@ describe('worker protocol', () => {
   it('streams updates before the result and moves transferables with it', async () => {
     const { client, ports } = setup();
     const updates: number[] = [];
-    await expect(client.request('count', { to: 3 }, { onUpdate: (step) => updates.push(step) })).resolves.toBe('counted 3');
+    await expect(client.request('count', { to: 3 }, { onUpdate: (step) => updates.push(step) })).resolves.toBe(
+      'counted 3',
+    );
     expect(updates).toEqual([1, 2, 3]);
     expect(ports.transfers.at(-1)).toHaveLength(1);
   });

@@ -20,7 +20,15 @@ import { gzipSync } from 'node:zlib';
 // the real mistake, all languages ending up in one statically imported chunk (checked below).
 export const BUDGETS_KB = { shell: 180, route: 380, pack: 60, story: 50, locale: 64 } as const;
 
-type Chunk = { file: string; src?: string; name?: string; isEntry?: boolean; isDynamicEntry?: boolean; imports?: string[]; css?: string[] };
+type Chunk = {
+  file: string;
+  src?: string;
+  name?: string;
+  isEntry?: boolean;
+  isDynamicEntry?: boolean;
+  imports?: string[];
+  css?: string[];
+};
 type Manifest = Record<string, Chunk>;
 
 const root = join(import.meta.dirname, '..');
@@ -49,7 +57,8 @@ function closure(key: string, seen = new Set<string>()): Set<string> {
 const total = (files: Iterable<string>) => [...files].reduce((sum, file) => sum + gzipped(file), 0);
 const kb = (bytes: number) => Math.round(bytes / 102.4) / 10;
 
-const nodeKey = (index: number) => Object.keys(manifest).find((key) => key.endsWith(`/nodes/${index}.js`) && manifest[key]!.isEntry);
+const nodeKey = (index: number) =>
+  Object.keys(manifest).find((key) => key.endsWith(`/nodes/${index}.js`) && manifest[key]!.isEntry);
 const appKey = Object.keys(manifest).find((key) => key.endsWith('/app.js') && manifest[key]!.isEntry);
 const layoutKey = nodeKey(0);
 if (!appKey || !layoutKey) throw new Error('No app entry or root layout in the manifest; run `bun run build` first.');
@@ -66,32 +75,67 @@ const packs = Object.entries(manifest)
   .sort((a, b) => b.size - a.size);
 const storyPacks = Object.entries(manifest)
   .filter(([key]) => /^src\/lib\/story\/\w+\.ts\?level=[a-c][12]$/u.test(key))
-  .map(([key, chunk]) => ({ pack: key.slice('src/lib/story/'.length).replace('.ts?level=', '.'), size: gzipped(chunk.file) }))
+  .map(([key, chunk]) => ({
+    pack: key.slice('src/lib/story/'.length).replace('.ts?level=', '.'),
+    size: gzipped(chunk.file),
+  }))
   .sort((a, b) => b.size - a.size);
 const locales = Object.keys(manifest)
   .filter((key) => /^src\/lib\/paraglide\/messages\/[a-z-]+\.js$/iu.test(key) && manifest[key]!.isDynamicEntry)
-  .map((key) => ({ locale: key.slice(key.lastIndexOf('/') + 1, -'.js'.length), size: total([...closure(key)].filter((file) => !shellFiles.has(file))) }))
+  .map((key) => ({
+    locale: key.slice(key.lastIndexOf('/') + 1, -'.js'.length),
+    size: total([...closure(key)].filter((file) => !shellFiles.has(file))),
+  }))
   .sort((a, b) => b.size - a.size);
 
 const over = [
   ...(kb(shell) > BUDGETS_KB.shell ? [`shell ${kb(shell)} KB > ${BUDGETS_KB.shell} KB`] : []),
-  ...routes.filter((route) => kb(route.size) > BUDGETS_KB.route).map((route) => `route ${route.node} ${kb(route.size)} KB > ${BUDGETS_KB.route} KB`),
-  ...packs.filter((pack) => kb(pack.size) > BUDGETS_KB.pack).map((pack) => `pack ${pack.pack} ${kb(pack.size)} KB > ${BUDGETS_KB.pack} KB`),
-  ...storyPacks.filter((pack) => kb(pack.size) > BUDGETS_KB.story).map((pack) => `stories ${pack.pack} ${kb(pack.size)} KB > ${BUDGETS_KB.story} KB`),
-  ...(storyPacks.length ? [] : ['no per-level story chunks found: the story corpus is no longer loaded one level at a time']),
-  ...locales.filter((entry) => kb(entry.size) > BUDGETS_KB.locale).map((entry) => `locale ${entry.locale} ${kb(entry.size)} KB > ${BUDGETS_KB.locale} KB`),
+  ...routes
+    .filter((route) => kb(route.size) > BUDGETS_KB.route)
+    .map((route) => `route ${route.node} ${kb(route.size)} KB > ${BUDGETS_KB.route} KB`),
+  ...packs
+    .filter((pack) => kb(pack.size) > BUDGETS_KB.pack)
+    .map((pack) => `pack ${pack.pack} ${kb(pack.size)} KB > ${BUDGETS_KB.pack} KB`),
+  ...storyPacks
+    .filter((pack) => kb(pack.size) > BUDGETS_KB.story)
+    .map((pack) => `stories ${pack.pack} ${kb(pack.size)} KB > ${BUDGETS_KB.story} KB`),
+  ...(storyPacks.length
+    ? []
+    : ['no per-level story chunks found: the story corpus is no longer loaded one level at a time']),
+  ...locales
+    .filter((entry) => kb(entry.size) > BUDGETS_KB.locale)
+    .map((entry) => `locale ${entry.locale} ${kb(entry.size)} KB > ${BUDGETS_KB.locale} KB`),
   // Every locale in one piece would mean the messages are back in a statically imported chunk.
-  ...(locales.length ? [] : ['no per-locale message chunks found: the interface languages are no longer loaded one at a time'])
+  ...(locales.length
+    ? []
+    : ['no per-locale message chunks found: the interface languages are no longer loaded one at a time']),
 ];
 
 if (process.argv.includes('--json')) {
   console.log(JSON.stringify({ shell, routes, packs, storyPacks, locales, budgetsKb: BUDGETS_KB, over }, null, 2));
 } else {
   console.log(`shell (entry + layout): ${kb(shell)} KB gzip (budget ${BUDGETS_KB.shell})`);
-  console.log(`largest routes: ${routes.slice(0, 5).map((route) => `${route.node} ${kb(route.size)}`).join(', ')} KB (budget ${BUDGETS_KB.route})`);
-  console.log(`packs: ${packs.length}, total ${kb(packs.reduce((sum, pack) => sum + pack.size, 0))} KB; largest ${packs.slice(0, 5).map((pack) => `${pack.pack} ${kb(pack.size)}`).join(', ')} KB (budget ${BUDGETS_KB.pack})`);
-  console.log(`stories: ${storyPacks.length} level chunks, total ${kb(storyPacks.reduce((sum, pack) => sum + pack.size, 0))} KB; largest ${storyPacks.slice(0, 5).map((pack) => `${pack.pack} ${kb(pack.size)}`).join(', ')} KB (budget ${BUDGETS_KB.story})`);
-  console.log(`locales (with the German fallback): ${locales.map((entry) => `${entry.locale} ${kb(entry.size)}`).join(', ')} KB (budget ${BUDGETS_KB.locale})`);
+  console.log(
+    `largest routes: ${routes
+      .slice(0, 5)
+      .map((route) => `${route.node} ${kb(route.size)}`)
+      .join(', ')} KB (budget ${BUDGETS_KB.route})`,
+  );
+  console.log(
+    `packs: ${packs.length}, total ${kb(packs.reduce((sum, pack) => sum + pack.size, 0))} KB; largest ${packs
+      .slice(0, 5)
+      .map((pack) => `${pack.pack} ${kb(pack.size)}`)
+      .join(', ')} KB (budget ${BUDGETS_KB.pack})`,
+  );
+  console.log(
+    `stories: ${storyPacks.length} level chunks, total ${kb(storyPacks.reduce((sum, pack) => sum + pack.size, 0))} KB; largest ${storyPacks
+      .slice(0, 5)
+      .map((pack) => `${pack.pack} ${kb(pack.size)}`)
+      .join(', ')} KB (budget ${BUDGETS_KB.story})`,
+  );
+  console.log(
+    `locales (with the German fallback): ${locales.map((entry) => `${entry.locale} ${kb(entry.size)}`).join(', ')} KB (budget ${BUDGETS_KB.locale})`,
+  );
 }
 if (over.length) {
   console.error(`Over budget:\n  ${over.join('\n  ')}`);

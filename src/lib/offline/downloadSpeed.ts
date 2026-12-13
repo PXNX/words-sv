@@ -26,7 +26,7 @@ export function createSpeedMeter(windowMs = WINDOW_MS): SpeedMeter {
     },
     reset() {
       samples = [];
-    }
+    },
   };
 }
 

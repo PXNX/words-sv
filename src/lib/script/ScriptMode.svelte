@@ -43,7 +43,21 @@
   const progressPercent = $derived(questions.length ? Math.round(((index + 1) / questions.length) * 100) : 0);
   const resultPercent = $derived(questions.length ? Math.round((known / questions.length) * 100) : 0);
 
-  const SPEECH_LOCALE: Record<string, string> = { de: 'de-DE', en: 'en-US', fr: 'fr-FR', it: 'it-IT', es: 'es-ES', pt: 'pt-PT', uk: 'uk-UA', ru: 'ru-RU', el: 'el-GR', ar: 'ar-SA', fa: 'fa-IR', ja: 'ja-JP', zh: 'zh-CN' };
+  const SPEECH_LOCALE: Record<string, string> = {
+    de: 'de-DE',
+    en: 'en-US',
+    fr: 'fr-FR',
+    it: 'it-IT',
+    es: 'es-ES',
+    pt: 'pt-PT',
+    uk: 'uk-UA',
+    ru: 'ru-RU',
+    el: 'el-GR',
+    ar: 'ar-SA',
+    fa: 'fa-IR',
+    ja: 'ja-JP',
+    zh: 'zh-CN',
+  };
 
   function speak(text: string) {
     if (!('speechSynthesis' in window)) return;
@@ -63,11 +77,20 @@
       const askScript = Math.random() < 0.5;
       // Two letters can share a Latin reading (И and Й are both "y"): such a twin is never offered
       // next to the asked letter, or a right answer would be marked wrong.
-      const others = shuffled(letters.filter((other) => other.letter !== letter.letter && other.latin !== letter.latin), Math.random).slice(0, 3);
+      const others = shuffled(
+        letters.filter((other) => other.letter !== letter.letter && other.latin !== letter.latin),
+        Math.random,
+      ).slice(0, 3);
       const options = askScript
         ? shuffled([letter, ...others], Math.random).map((option) => option.letter)
         : shuffled([letter, ...others], Math.random).map((option) => option.latin);
-      return { cue: askScript ? letter.latin : letter.letter, options, answer: askScript ? letter.letter : letter.latin, letter, askScript };
+      return {
+        cue: askScript ? letter.latin : letter.letter,
+        options,
+        answer: askScript ? letter.letter : letter.latin,
+        letter,
+        askScript,
+      };
     });
     index = 0;
     picked = null;
@@ -97,13 +120,22 @@
     if (stage !== 'quiz') {
       // Enter on a focused card or button belongs to that control.
       const onControl = event.target instanceof Element && event.target.closest('button');
-      if (event.key === 'Enter' && !onControl) { event.preventDefault(); startQuiz(); }
+      if (event.key === 'Enter' && !onControl) {
+        event.preventDefault();
+        startQuiz();
+      }
       return;
     }
-    const action = quizKeyAction(event.key, { choices: questions[index]?.options.length ?? 0, answer: picked === null ? null : picked === questions[index]?.answer ? 'correct' : 'wrong' });
+    const action = quizKeyAction(event.key, {
+      choices: questions[index]?.options.length ?? 0,
+      answer: picked === null ? null : picked === questions[index]?.answer ? 'correct' : 'wrong',
+    });
     if (action?.type === 'choose') {
       const option = questions[index]?.options[action.index];
-      if (option) { event.preventDefault(); choose(option); }
+      if (option) {
+        event.preventDefault();
+        choose(option);
+      }
       return;
     }
     // Enter moves on once an answer is picked (it rates a right answer and continues a wrong one).
@@ -143,9 +175,17 @@
 
 <svelte:window onkeydown={handleKeydown} />
 
-<main class="script relative isolate flex-1 min-h-0 overflow-y-auto w-full pt-[clamp(3.2rem,10vw,3.8rem)] px-[clamp(1rem,5vw,2rem)] pb-8" dir={info?.direction ?? 'auto'} lang={language} data-script={language}>
+<main
+  class="script relative isolate flex-1 min-h-0 overflow-y-auto w-full pt-[clamp(3.2rem,10vw,3.8rem)] px-[clamp(1rem,5vw,2rem)] pb-8"
+  dir={info?.direction ?? 'auto'}
+  lang={language}
+  data-script={language}
+>
   <!-- The desk: an open copybook, an inkwell and a brush drawn in the app palette. -->
-  <div class="script-desk absolute inset-x-0 top-0 z-[-1] h-[clamp(12rem,34vw,20rem)] overflow-hidden opacity-50 pointer-events-none" aria-hidden="true">
+  <div
+    class="script-desk absolute inset-x-0 top-0 z-[-1] h-[clamp(12rem,34vw,20rem)] overflow-hidden opacity-50 pointer-events-none"
+    aria-hidden="true"
+  >
     <svg viewBox="0 0 720 320" preserveAspectRatio="xMidYMin slice" focusable="false">
       <path d="M0 306H720" class="desk-edge" />
       <g class="desk-book">
@@ -180,21 +220,33 @@
   </div>
 
   {#if !info?.letters.length}
-    <div class="script-theatre relative grid grid-cols-[minmax(0,1fr)] justify-items-center gap-[clamp(1rem,3vw,1.6rem)] w-full max-w-[58rem] mx-auto">
+    <div
+      class="script-theatre relative grid grid-cols-[minmax(0,1fr)] justify-items-center gap-[clamp(1rem,3vw,1.6rem)] w-full max-w-[58rem] mx-auto"
+    >
       <div class="script-panel grid content-start gap-[0.9rem] w-full max-w-[40rem] min-w-0">
-        <div class="script-empty-card panel-play grid justify-items-start gap-[0.8rem] max-w-[34rem] p-[clamp(1rem,4vw,1.4rem)]">
+        <div
+          class="script-empty-card panel-play grid justify-items-start gap-[0.8rem] max-w-[34rem] p-[clamp(1rem,4vw,1.4rem)]"
+        >
           <span class="script-empty-mark text-[1.2rem]" aria-hidden="true">✦</span>
-          <p class="script-empty m-0 text-[0.95rem] font-bold leading-[1.45] opacity-75">{m.script_unavailable({}, locale)}</p>
+          <p class="script-empty m-0 text-[0.95rem] font-bold leading-[1.45] opacity-75">
+            {m.script_unavailable({}, locale)}
+          </p>
           <a class="btn-play btn-play-soft btn-play-sm" href="/settings">{m.settings({}, locale)}</a>
         </div>
       </div>
     </div>
   {:else}
-    <div class="script-theatre relative grid grid-cols-[minmax(0,1fr)] justify-items-center gap-[clamp(1rem,3vw,1.6rem)] w-full max-w-[58rem] mx-auto">
+    <div
+      class="script-theatre relative grid grid-cols-[minmax(0,1fr)] justify-items-center gap-[clamp(1rem,3vw,1.6rem)] w-full max-w-[58rem] mx-auto"
+    >
       <!-- The wings are set dressing: a copybook on one side, an inkwell and brush on the other. -->
       <aside class="script-wing hidden" aria-hidden="true">
-        <div class="script-wing-card script-book w-full grid gap-2 px-[0.55rem] pt-[0.65rem] pb-[0.8rem] rotate-[-2.5deg]">
-          <span class="script-wing-stamp text-[0.55rem] font-black tracking-[0.12em] text-center uppercase">{m.script_kicker({}, locale)}</span>
+        <div
+          class="script-wing-card script-book w-full grid gap-2 px-[0.55rem] pt-[0.65rem] pb-[0.8rem] rotate-[-2.5deg]"
+        >
+          <span class="script-wing-stamp text-[0.55rem] font-black tracking-[0.12em] text-center uppercase"
+            >{m.script_kicker({}, locale)}</span
+          >
           <ul class="script-book-rows grid gap-[0.3rem] m-0 p-0 list-none">
             {#each info.letters.slice(0, 5) as letter (letter.letter)}
               <li class="script-book-row flex items-baseline justify-between gap-[0.2rem] pb-[0.12rem]">
@@ -210,8 +262,14 @@
         {#if stage === 'learn'}
           <header class="script-header relative flex flex-wrap items-end justify-between gap-[0.8rem] pb-[0.55rem]">
             <div class="script-heading grid gap-[0.15rem] min-w-0">
-              <p class="script-kicker flex items-center gap-[0.45rem] m-0 text-[var(--desk-accent)] text-[0.8125rem] font-black tracking-[0.12em] uppercase">{m.script_kicker({}, locale)}</p>
-              <h1 class="m-0 text-[clamp(1.8rem,5vw,2.35rem)] font-normal leading-[1.02]">{m.script_learn({}, locale)}</h1>
+              <p
+                class="script-kicker flex items-center gap-[0.45rem] m-0 text-[var(--desk-accent)] text-[0.8125rem] font-black tracking-[0.12em] uppercase"
+              >
+                {m.script_kicker({}, locale)}
+              </p>
+              <h1 class="m-0 text-[clamp(1.8rem,5vw,2.35rem)] font-normal leading-[1.02]">
+                {m.script_learn({}, locale)}
+              </h1>
               <p class="script-sample flex gap-2 text-[1rem] opacity-[0.35]" aria-hidden="true">
                 {#each info.letters.slice(0, 6) as letter (letter.letter)}
                   <span dir={info.direction}>{letter.letter}</span>
@@ -219,7 +277,15 @@
               </p>
             </div>
             <button type="button" class="btn-play script-start flex-none" onclick={startQuiz}>
-              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16l-1 4Z" /><path d="M14 5l3 3" /></svg>
+              <svg
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16l-1 4Z" /><path d="M14 5l3 3" /></svg
+              >
               {m.script_quiz({}, locale)}
             </button>
           </header>
@@ -237,11 +303,25 @@
                 onkeydown={onCardGridKeydown}
               >
                 {#if !tapped.has(letter.letter)}<span class="sr-only">{m.script_new({}, locale)}</span>{/if}
-                <span class="script-letter text-[clamp(1.8rem,6vw,2.2rem)] font-normal leading-[1.05]" dir={info.direction}>{letter.letter}</span>
+                <span
+                  class="script-letter text-[clamp(1.8rem,6vw,2.2rem)] font-normal leading-[1.05]"
+                  dir={info.direction}>{letter.letter}</span
+                >
                 <span class="script-latin text-[0.84rem] font-extrabold opacity-70">{letter.latin}</span>
                 {#if letter.name}
-                  <span class="script-name inline-flex items-center gap-[0.18rem] max-w-full overflow-hidden text-[0.7rem] font-semibold opacity-50 text-ellipsis whitespace-nowrap">
-                    <svg class="script-speaker w-[0.7rem] h-[0.7rem] flex-none" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4Z" /><path d="M16 8.5a5 5 0 0 1 0 7" /></svg>
+                  <span
+                    class="script-name inline-flex items-center gap-[0.18rem] max-w-full overflow-hidden text-[0.7rem] font-semibold opacity-50 text-ellipsis whitespace-nowrap"
+                  >
+                    <svg
+                      class="script-speaker w-[0.7rem] h-[0.7rem] flex-none"
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4Z" /><path d="M16 8.5a5 5 0 0 1 0 7" /></svg
+                    >
                     {letter.name}
                   </span>
                 {/if}
@@ -262,17 +342,35 @@
               >
                 <svg class="script-ring" viewBox="0 0 40 40" aria-hidden="true">
                   <circle class="script-ring-track" cx="20" cy="20" r="16" pathLength="100" />
-                  <circle class="script-ring-fill" cx="20" cy="20" r="16" pathLength="100" stroke-dasharray="100" stroke-dashoffset={100 - progressPercent} />
+                  <circle
+                    class="script-ring-fill"
+                    cx="20"
+                    cy="20"
+                    r="16"
+                    pathLength="100"
+                    stroke-dasharray="100"
+                    stroke-dashoffset={100 - progressPercent}
+                  />
                 </svg>
-                <span class="script-progress-num text-[0.76rem] font-black leading-none" aria-hidden="true">{index + 1}<small class="text-[0.55rem] opacity-[0.55]">/{questions.length}</small></span>
+                <span class="script-progress-num text-[0.76rem] font-black leading-none" aria-hidden="true"
+                  >{index + 1}<small class="text-[0.55rem] opacity-[0.55]">/{questions.length}</small></span
+                >
               </div>
             </div>
 
             {#key index}
               <div class="script-question grid gap-[0.8rem]">
-                <div class="script-cue-card relative grid place-items-center min-h-[clamp(6.5rem,22vw,8.5rem)] px-4 pt-[1.2rem] pb-4 overflow-hidden" aria-hidden="true">
-                  <span class="script-tape absolute top-[0.45rem] inset-x-0 z-[2] w-[4.2rem] h-[1.05rem] mx-auto rotate-[-2deg] opacity-75"></span>
-                  <span class="script-cue-glyph relative z-[1] text-[clamp(2.6rem,13vw,3.8rem)] leading-none" dir={questions[index]!.askScript ? 'auto' : info.direction}>{questions[index]!.cue}</span>
+                <div
+                  class="script-cue-card relative grid place-items-center min-h-[clamp(6.5rem,22vw,8.5rem)] px-4 pt-[1.2rem] pb-4 overflow-hidden"
+                  aria-hidden="true"
+                >
+                  <span
+                    class="script-tape absolute top-[0.45rem] inset-x-0 z-[2] w-[4.2rem] h-[1.05rem] mx-auto rotate-[-2deg] opacity-75"
+                  ></span>
+                  <span
+                    class="script-cue-glyph relative z-[1] text-[clamp(2.6rem,13vw,3.8rem)] leading-none"
+                    dir={questions[index]!.askScript ? 'auto' : info.direction}>{questions[index]!.cue}</span
+                  >
                 </div>
                 <p class="script-cue m-0 text-center text-[1rem] font-extrabold leading-[1.35]">
                   {questions[index]!.askScript
@@ -289,42 +387,112 @@
                       disabled={picked !== null}
                       onclick={() => choose(option)}
                     >
-                      <span class="script-option-key absolute top-[0.35rem] start-[0.45rem] grid place-items-center w-[1.05rem] h-[1.05rem] rounded-[50%] text-[0.58rem] font-black opacity-[0.55]" aria-hidden="true">{optionIndex + 1}</span>
-                      <span class="script-option-text text-[clamp(1.15rem,4.5vw,1.5rem)] leading-[1.1]" dir={questions[index]!.askScript ? info.direction : 'auto'}>{option}</span>
+                      <span
+                        class="script-option-key absolute top-[0.35rem] start-[0.45rem] grid place-items-center w-[1.05rem] h-[1.05rem] rounded-[50%] text-[0.58rem] font-black opacity-[0.55]"
+                        aria-hidden="true">{optionIndex + 1}</span
+                      >
+                      <span
+                        class="script-option-text text-[clamp(1.15rem,4.5vw,1.5rem)] leading-[1.1]"
+                        dir={questions[index]!.askScript ? info.direction : 'auto'}>{option}</span
+                      >
                       {#if picked !== null && option === questions[index]!.answer}
-                        <span class="script-option-mark absolute end-2 top-1/2 -translate-y-1/2 w-[1.15rem] h-[1.15rem]" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span>
+                        <span
+                          class="script-option-mark absolute end-2 top-1/2 -translate-y-1/2 w-[1.15rem] h-[1.15rem]"
+                          aria-hidden="true"
+                          ><svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg
+                          ></span
+                        >
                       {:else if picked === option}
-                        <span class="script-option-mark absolute end-2 top-1/2 -translate-y-1/2 w-[1.15rem] h-[1.15rem]" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18" /></svg></span>
+                        <span
+                          class="script-option-mark absolute end-2 top-1/2 -translate-y-1/2 w-[1.15rem] h-[1.15rem]"
+                          aria-hidden="true"
+                          ><svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18" /></svg
+                          ></span
+                        >
                       {/if}
                     </button>
                   {/each}
                 </div>
                 {#if picked !== null}
-                  <button type="button" class="btn-play btn-play-go script-next justify-self-center" bind:this={nextButton} onclick={advance}>{m.continue_button({}, locale)}</button>
+                  <button
+                    type="button"
+                    class="btn-play btn-play-go script-next justify-self-center"
+                    bind:this={nextButton}
+                    onclick={advance}>{m.continue_button({}, locale)}</button
+                  >
                 {/if}
-                <p class="script-keys text-center text-[0.75rem] font-extrabold tracking-[0.04em]" aria-hidden="true">{m.quiz_keys({ count: questions[index]!.options.length }, locale)}</p>
+                <p class="script-keys text-center text-[0.75rem] font-extrabold tracking-[0.04em]" aria-hidden="true">
+                  {m.quiz_keys({ count: questions[index]!.options.length }, locale)}
+                </p>
               </div>
             {/key}
           </div>
         {:else}
-          <div class="script-result-card panel-play relative grid justify-items-center gap-3 py-[clamp(1.3rem,5vw,2rem)] px-[clamp(1rem,4vw,1.6rem)] text-center" class:script-perfect={questions.length > 0 && known === questions.length} class:script-medal-low={resultPercent < 50}>
-            <span class="script-tape absolute top-[0.45rem] inset-x-0 z-[2] w-[4.2rem] h-[1.05rem] mx-auto rotate-[-2deg] opacity-75" aria-hidden="true"></span>
-            <div class="script-medal relative grid place-items-center w-[clamp(7.2rem,30vw,9rem)] aspect-[1]" aria-hidden="true">
+          <div
+            class="script-result-card panel-play relative grid justify-items-center gap-3 py-[clamp(1.3rem,5vw,2rem)] px-[clamp(1rem,4vw,1.6rem)] text-center"
+            class:script-perfect={questions.length > 0 && known === questions.length}
+            class:script-medal-low={resultPercent < 50}
+          >
+            <span
+              class="script-tape absolute top-[0.45rem] inset-x-0 z-[2] w-[4.2rem] h-[1.05rem] mx-auto rotate-[-2deg] opacity-75"
+              aria-hidden="true"
+            ></span>
+            <div
+              class="script-medal relative grid place-items-center w-[clamp(7.2rem,30vw,9rem)] aspect-[1]"
+              aria-hidden="true"
+            >
               <svg viewBox="0 0 120 120">
                 <circle class="script-medal-track" cx="60" cy="60" r="50" pathLength="100" />
-                <circle class="script-medal-fill" cx="60" cy="60" r="50" pathLength="100" stroke-dasharray="100" style="--offset: {100 - resultPercent}" />
+                <circle
+                  class="script-medal-fill"
+                  cx="60"
+                  cy="60"
+                  r="50"
+                  pathLength="100"
+                  stroke-dasharray="100"
+                  style="--offset: {100 - resultPercent}"
+                />
               </svg>
-              <span class="script-medal-score text-[clamp(2rem,9vw,2.6rem)] leading-none">{known}<small class="ms-[0.1em] text-[0.42em] opacity-50">/{questions.length}</small></span>
+              <span class="script-medal-score text-[clamp(2rem,9vw,2.6rem)] leading-none"
+                >{known}<small class="ms-[0.1em] text-[0.42em] opacity-50">/{questions.length}</small></span
+              >
             </div>
-            <p class="script-result m-0 text-[clamp(1.25rem,4.5vw,1.6rem)] font-normal leading-[1.15]" role="status">{m.script_result({ known, total: questions.length }, locale)}</p>
+            <p class="script-result m-0 text-[clamp(1.25rem,4.5vw,1.6rem)] font-normal leading-[1.15]" role="status">
+              {m.script_result({ known, total: questions.length }, locale)}
+            </p>
             {#if missed.length}
-              <p class="script-missed-label text-[0.75rem] font-black tracking-[0.1em] uppercase">{m.script_missed({}, locale)}</p>
+              <p class="script-missed-label text-[0.75rem] font-black tracking-[0.1em] uppercase">
+                {m.script_missed({}, locale)}
+              </p>
               <div class="script-missed flex flex-wrap justify-center gap-[0.4rem]">
-                {#each missed as letter (letter.letter)}<span class="script-chip inline-flex items-baseline gap-1 px-[0.65rem] py-[0.3rem] rounded-[0.8rem_0.5rem_0.75rem_0.55rem] text-[1.05rem] leading-[1.1]" dir={info.direction}>{letter.letter}<small class="text-[0.62rem] font-extrabold opacity-[0.55]">{letter.latin}</small></span>{/each}
+                {#each missed as letter (letter.letter)}<span
+                    class="script-chip inline-flex items-baseline gap-1 px-[0.65rem] py-[0.3rem] rounded-[0.8rem_0.5rem_0.75rem_0.55rem] text-[1.05rem] leading-[1.1]"
+                    dir={info.direction}
+                    >{letter.letter}<small class="text-[0.62rem] font-extrabold opacity-[0.55]">{letter.latin}</small
+                    ></span
+                  >{/each}
               </div>
             {/if}
             <button type="button" class="btn-play btn-play-ink script-replay mt-[0.2rem]" onclick={startQuiz}>
-              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7" /><path d="M4 4v4h4" /></svg>
+              <svg
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7" /><path d="M4 4v4h4" /></svg
+              >
               {m.script_again({}, locale)}
             </button>
           </div>
@@ -332,7 +500,9 @@
       </div>
 
       <aside class="script-wing hidden" aria-hidden="true">
-        <div class="script-wing-card script-ink w-full grid justify-items-center gap-[0.4rem] px-2 py-[0.8rem] rotate-[2.5deg]">
+        <div
+          class="script-wing-card script-ink w-full grid justify-items-center gap-[0.4rem] px-2 py-[0.8rem] rotate-[2.5deg]"
+        >
           <svg viewBox="0 0 80 80" focusable="false">
             <path d="M38 22h20v8q0 22-10 22t-10-22Z" class="desk-glass" />
             <path d="M34 40q14-5 28 0v6q0 12-14 12t-14-12Z" class="desk-inkfill" />
@@ -380,28 +550,103 @@
     -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent);
     mask-image: linear-gradient(180deg, #000 55%, transparent);
   }
-  :global(html.dark) .script-desk { opacity: .42; }
-  .script-desk svg { width: 100%; height: 100%; }
-  .desk-edge { stroke: var(--desk-rule); stroke-width: 2; }
-  .desk-paper { fill: var(--desk-paper); stroke: var(--desk-ink); stroke-width: 2; stroke-linejoin: round; }
-  .desk-paper-2 { fill: var(--desk-paper-2); }
-  .desk-spine { stroke: var(--desk-ink-soft); stroke-width: 1.5; }
-  .desk-rule { fill: none; stroke: var(--desk-rule); stroke-width: 1.3; }
-  .desk-stroke { fill: none; stroke: var(--desk-ink); stroke-width: 2.4; stroke-linecap: round; opacity: .5; }
-  .desk-stroke-accent { stroke: var(--desk-accent); opacity: .7; }
-  .desk-stroke-soft { opacity: .25; }
-  .desk-glass { fill: color-mix(in oklch, var(--desk-paper) 70%, transparent); stroke: var(--desk-ink); stroke-width: 2; }
-  .desk-glass-top { fill: var(--desk-paper); stroke: var(--desk-ink); stroke-width: 1.6; }
-  .desk-glass-glint { stroke: var(--desk-paper); stroke-width: 2; stroke-linecap: round; opacity: .8; }
-  .desk-inkfill { fill: var(--desk-ink); opacity: .82; }
-  .desk-cork { fill: var(--desk-accent); stroke: var(--desk-ink); stroke-width: 1.6; }
-  .desk-handle { stroke: var(--desk-ink); stroke-width: 5; stroke-linecap: round; }
-  .desk-ferrule { fill: var(--desk-sun); stroke: var(--desk-ink); stroke-width: 1.6; stroke-linejoin: round; }
-  .desk-bristle { fill: var(--desk-ink); opacity: .8; }
-  .desk-drop { fill: var(--desk-ink); opacity: .55; }
-  .desk-drop-soft { opacity: .28; }
-  .desk-spark { fill: var(--desk-sun); opacity: .8; }
-  .desk-spark-soft { opacity: .45; }
+  :global(html.dark) .script-desk {
+    opacity: 0.42;
+  }
+  .script-desk svg {
+    width: 100%;
+    height: 100%;
+  }
+  .desk-edge {
+    stroke: var(--desk-rule);
+    stroke-width: 2;
+  }
+  .desk-paper {
+    fill: var(--desk-paper);
+    stroke: var(--desk-ink);
+    stroke-width: 2;
+    stroke-linejoin: round;
+  }
+  .desk-paper-2 {
+    fill: var(--desk-paper-2);
+  }
+  .desk-spine {
+    stroke: var(--desk-ink-soft);
+    stroke-width: 1.5;
+  }
+  .desk-rule {
+    fill: none;
+    stroke: var(--desk-rule);
+    stroke-width: 1.3;
+  }
+  .desk-stroke {
+    fill: none;
+    stroke: var(--desk-ink);
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    opacity: 0.5;
+  }
+  .desk-stroke-accent {
+    stroke: var(--desk-accent);
+    opacity: 0.7;
+  }
+  .desk-stroke-soft {
+    opacity: 0.25;
+  }
+  .desk-glass {
+    fill: color-mix(in oklch, var(--desk-paper) 70%, transparent);
+    stroke: var(--desk-ink);
+    stroke-width: 2;
+  }
+  .desk-glass-top {
+    fill: var(--desk-paper);
+    stroke: var(--desk-ink);
+    stroke-width: 1.6;
+  }
+  .desk-glass-glint {
+    stroke: var(--desk-paper);
+    stroke-width: 2;
+    stroke-linecap: round;
+    opacity: 0.8;
+  }
+  .desk-inkfill {
+    fill: var(--desk-ink);
+    opacity: 0.82;
+  }
+  .desk-cork {
+    fill: var(--desk-accent);
+    stroke: var(--desk-ink);
+    stroke-width: 1.6;
+  }
+  .desk-handle {
+    stroke: var(--desk-ink);
+    stroke-width: 5;
+    stroke-linecap: round;
+  }
+  .desk-ferrule {
+    fill: var(--desk-sun);
+    stroke: var(--desk-ink);
+    stroke-width: 1.6;
+    stroke-linejoin: round;
+  }
+  .desk-bristle {
+    fill: var(--desk-ink);
+    opacity: 0.8;
+  }
+  .desk-drop {
+    fill: var(--desk-ink);
+    opacity: 0.55;
+  }
+  .desk-drop-soft {
+    opacity: 0.28;
+  }
+  .desk-spark {
+    fill: var(--desk-sun);
+    opacity: 0.8;
+  }
+  .desk-spark-soft {
+    opacity: 0.45;
+  }
 
   /* ---- the three-part stage: wings, content, wings ------------------------------------------- */
 
@@ -413,12 +658,24 @@
     bottom: 0;
     height: 2px;
     background: linear-gradient(90deg, var(--desk-ink), transparent 75%);
-    opacity: .16;
+    opacity: 0.16;
   }
-  .script-kicker::before { content: ''; width: 1.3rem; height: 2px; background: currentColor; }
-  :global(html.dark) .script-kicker { color: var(--desk-sun); }
-  .script-header h1 { font-family: var(--font-display, 'DM Serif Display', serif); }
-  .script-sample { margin: .15rem 0 0; font-family: var(--font-display, 'DM Serif Display', serif); }
+  .script-kicker::before {
+    content: '';
+    width: 1.3rem;
+    height: 2px;
+    background: currentColor;
+  }
+  :global(html.dark) .script-kicker {
+    color: var(--desk-sun);
+  }
+  .script-header h1 {
+    font-family: var(--font-display, 'DM Serif Display', serif);
+  }
+  .script-sample {
+    margin: 0.15rem 0 0;
+    font-family: var(--font-display, 'DM Serif Display', serif);
+  }
 
   /* ---- letter cards: paper tiles with an ink wash ------------------------------------------- */
   .script-card {
@@ -426,16 +683,30 @@
     border-bottom-width: 3px;
     border-radius: 14px 10px 13px 11px / 11px 13px 10px 14px;
     background: linear-gradient(180deg, var(--desk-paper), var(--desk-paper-2));
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), 0 2px 0 var(--desk-shadow);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.7),
+      0 2px 0 var(--desk-shadow);
     color: inherit;
     font: inherit;
     rotate: var(--tilt, 0deg);
-    transition: translate .18s var(--ease-spring, ease), rotate .18s var(--ease-spring, ease), border-color .15s, box-shadow .18s;
+    transition:
+      translate 0.18s var(--ease-spring, ease),
+      rotate 0.18s var(--ease-spring, ease),
+      border-color 0.15s,
+      box-shadow 0.18s;
   }
-  :global(html.dark) .script-card { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 2px 0 var(--desk-shadow); }
+  :global(html.dark) .script-card {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.08),
+      0 2px 0 var(--desk-shadow);
+  }
   /* A hair of tilt makes the grid look laid by hand; the third card has none so rows stay calm. */
-  .script-card:nth-child(3n + 1) { --tilt: -.4deg; }
-  .script-card:nth-child(3n + 2) { --tilt: .35deg; }
+  .script-card:nth-child(3n + 1) {
+    --tilt: -.4deg;
+  }
+  .script-card:nth-child(3n + 2) {
+    --tilt: .35deg;
+  }
   .script-card::before {
     content: '';
     position: absolute;
@@ -443,43 +714,90 @@
     border-radius: 50%;
     background: radial-gradient(closest-side, color-mix(in oklch, var(--desk-sun) 18%, transparent), transparent);
     opacity: 0;
-    transition: opacity .18s;
+    transition: opacity 0.18s;
   }
   @media (hover: hover) {
-    .script-card:hover { translate: 0 -3px; rotate: 0deg; border-color: color-mix(in oklch, var(--desk-sun) 60%, var(--desk-ink)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), 0 5px 0 var(--desk-shadow), 0 8px 18px color-mix(in oklch, var(--desk-sun) 22%, transparent); }
-    .script-card:hover::before { opacity: 1; }
+    .script-card:hover {
+      translate: 0 -3px;
+      rotate: 0deg;
+      border-color: color-mix(in oklch, var(--desk-sun) 60%, var(--desk-ink));
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.7),
+        0 5px 0 var(--desk-shadow),
+        0 8px 18px color-mix(in oklch, var(--desk-sun) 22%, transparent);
+    }
+    .script-card:hover::before {
+      opacity: 1;
+    }
   }
-  .script-card:focus-visible { rotate: 0deg; outline: 3px dashed var(--desk-sun); outline-offset: 3px; }
-  .script-card:focus-visible::before { opacity: 1; }
-  .script-card:active { translate: 1px 1px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), 0 1px 0 var(--desk-shadow); }
-  .script-letter { font-family: var(--font-display, 'DM Serif Display', serif); }
+  .script-card:focus-visible {
+    rotate: 0deg;
+    outline: 3px dashed var(--desk-sun);
+    outline-offset: 3px;
+  }
+  .script-card:focus-visible::before {
+    opacity: 1;
+  }
+  .script-card:active {
+    translate: 1px 1px;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.7),
+      0 1px 0 var(--desk-shadow);
+  }
+  .script-letter {
+    font-family: var(--font-display, 'DM Serif Display', serif);
+  }
   /* Script-specific type: kana pair up tightly, Arabic letters need the extra height to read. */
-  .script[data-script='ja'] .script-letter { font-size: clamp(1.5rem, 5vw, 1.9rem); }
+  .script[data-script='ja'] .script-letter {
+    font-size: clamp(1.5rem, 5vw, 1.9rem);
+  }
   .script[data-script='ar'] .script-letter,
-  .script[data-script='fa'] .script-letter { font-size: clamp(2rem, 7vw, 2.5rem); }
+  .script[data-script='fa'] .script-letter {
+    font-size: clamp(2rem, 7vw, 2.5rem);
+  }
   .script-new::after {
     content: '';
     position: absolute;
-    top: .45rem;
-    inset-inline-end: .45rem;
-    width: .5rem;
-    height: .5rem;
+    top: 0.45rem;
+    inset-inline-end: 0.45rem;
+    width: 0.5rem;
+    height: 0.5rem;
     border-radius: 50%;
     background: var(--desk-sun);
     box-shadow: 0 0 0 3px color-mix(in oklch, var(--desk-sun) 22%, transparent);
   }
 
   /* ---- quiz: the cue card and the four answer tiles ------------------------------------------ */
-  .script-quiz-title { font-family: var(--font-display, 'DM Serif Display', serif); }
-  .script-ring { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
-  .script-ring-track { fill: none; stroke: color-mix(in oklch, currentColor 14%, transparent); stroke-width: 4; }
-  .script-ring-fill { fill: none; stroke: var(--desk-sun); stroke-width: 4; stroke-linecap: round; transition: stroke-dashoffset .4s var(--ease-out, ease); }
+  .script-quiz-title {
+    font-family: var(--font-display, 'DM Serif Display', serif);
+  }
+  .script-ring {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+  }
+  .script-ring-track {
+    fill: none;
+    stroke: color-mix(in oklch, currentColor 14%, transparent);
+    stroke-width: 4;
+  }
+  .script-ring-fill {
+    fill: none;
+    stroke: var(--desk-sun);
+    stroke-width: 4;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 0.4s var(--ease-out, ease);
+  }
 
   .script-cue-card {
     border: 2px solid color-mix(in oklch, var(--desk-ink) 30%, transparent);
     border-radius: 16px 11px 15px 12px / 12px 15px 11px 16px;
     background: linear-gradient(180deg, var(--desk-paper), var(--desk-paper-2));
-    box-shadow: inset 0 0 0 3px color-mix(in oklch, var(--desk-paper) 60%, transparent), 0 3px 0 var(--desk-shadow);
+    box-shadow:
+      inset 0 0 0 3px color-mix(in oklch, var(--desk-paper) 60%, transparent),
+      0 3px 0 var(--desk-shadow);
   }
   /* Ruled copybook lines, then a warm ink wash under the big cue glyph. */
   .script-cue-card::before {
@@ -487,17 +805,26 @@
     position: absolute;
     inset: 0;
     background: repeating-linear-gradient(0deg, transparent 0 1.6rem, var(--desk-rule) 1.6rem calc(1.6rem + 1px));
-    opacity: .5;
+    opacity: 0.5;
   }
   .script-cue-card::after {
     content: '';
     position: absolute;
     inset: 18% 12% auto;
     height: 68%;
-    background: radial-gradient(55% 60% at 50% 55%, color-mix(in oklch, var(--desk-sun) 20%, transparent), transparent 72%);
+    background: radial-gradient(
+      55% 60% at 50% 55%,
+      color-mix(in oklch, var(--desk-sun) 20%, transparent),
+      transparent 72%
+    );
   }
-  .script-cue-glyph { font-family: var(--font-display, 'DM Serif Display', serif); animation: script-ink-in .4s var(--ease-out, ease) both; }
-  .script-cue-glyph[dir='rtl'] { font-size: clamp(3rem, 15vw, 4.2rem); }
+  .script-cue-glyph {
+    font-family: var(--font-display, 'DM Serif Display', serif);
+    animation: script-ink-in 0.4s var(--ease-out, ease) both;
+  }
+  .script-cue-glyph[dir='rtl'] {
+    font-size: clamp(3rem, 15vw, 4.2rem);
+  }
   /* A strip of washi tape holding the paper down. */
   .script-tape {
     background: color-mix(in oklch, var(--desk-sun) 42%, transparent);
@@ -511,106 +838,294 @@
     box-shadow: 0 2px 0 var(--desk-shadow);
     color: inherit;
     font: inherit;
-    transition: translate .15s, border-color .15s, box-shadow .15s, background-color .15s;
+    transition:
+      translate 0.15s,
+      border-color 0.15s,
+      box-shadow 0.15s,
+      background-color 0.15s;
   }
   @media (hover: hover) {
-    .script-option:hover:not(:disabled) { translate: 0 -2px; border-color: var(--desk-sun); box-shadow: 0 4px 0 var(--desk-shadow); }
+    .script-option:hover:not(:disabled) {
+      translate: 0 -2px;
+      border-color: var(--desk-sun);
+      box-shadow: 0 4px 0 var(--desk-shadow);
+    }
   }
-  .script-option:focus-visible { outline: 3px dashed var(--desk-sun); outline-offset: 3px; }
-  .script-option:disabled { cursor: default; }
+  .script-option:focus-visible {
+    outline: 3px dashed var(--desk-sun);
+    outline-offset: 3px;
+  }
+  .script-option:disabled {
+    cursor: default;
+  }
   .script-option-key {
     border: 1px solid color-mix(in oklch, var(--desk-ink) 30%, transparent);
   }
-  .script-option-text { font-family: var(--font-display, 'DM Serif Display', serif); }
-  .script-option-mark svg { width: 100%; height: 100%; stroke-width: 3.2; }
+  .script-option-text {
+    font-family: var(--font-display, 'DM Serif Display', serif);
+  }
+  .script-option-mark svg {
+    width: 100%;
+    height: 100%;
+    stroke-width: 3.2;
+  }
   .script-right {
     border-color: var(--color-success, #34824d) !important;
     background: color-mix(in oklch, var(--color-success, #34824d) 18%, var(--desk-paper)) !important;
     box-shadow: 0 2px 0 color-mix(in oklch, var(--color-success, #34824d) 45%, transparent);
-    animation: script-settle .4s var(--ease-spring, ease) both;
+    animation: script-settle 0.4s var(--ease-spring, ease) both;
   }
-  .script-right .script-option-mark { color: var(--color-success, #34824d); }
+  .script-right .script-option-mark {
+    color: var(--color-success, #34824d);
+  }
   .script-wrong {
     border-color: var(--color-error, #b54442) !important;
     background: color-mix(in oklch, var(--color-error, #b54442) 16%, var(--desk-paper)) !important;
     box-shadow: 0 2px 0 color-mix(in oklch, var(--color-error, #b54442) 45%, transparent);
-    animation: script-shake .32s ease both;
+    animation: script-shake 0.32s ease both;
   }
-  .script-wrong .script-option-mark { color: var(--color-error, #b54442); }
+  .script-wrong .script-option-mark {
+    color: var(--color-error, #b54442);
+  }
 
-  .script-keys { margin: .15rem 0 0; color: var(--desk-ink-soft); }
-  @media (pointer: coarse) { .script-keys { display: none; } }
+  .script-keys {
+    margin: 0.15rem 0 0;
+    color: var(--desk-ink-soft);
+  }
+  @media (pointer: coarse) {
+    .script-keys {
+      display: none;
+    }
+  }
 
   /* ---- result: the round summary ------------------------------------------------------------ */
-  .script-result-card .script-tape { top: -.5rem; }
-  .script-medal { animation: script-pop .5s var(--ease-spring, ease) both; }
-  .script-medal svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); overflow: visible; }
-  .script-medal-track { fill: none; stroke: color-mix(in oklch, currentColor 13%, transparent); stroke-width: 7; }
-  .script-medal-fill { fill: none; stroke: var(--skill-grammar, #34824d); stroke-width: 7; stroke-linecap: round; stroke-dashoffset: var(--offset, 0); animation: script-ring-draw .8s var(--ease-out, ease) both; }
-  .script-medal-low .script-medal-fill { stroke: var(--color-error, #b54442); }
-  .script-medal-score { font-family: var(--font-display, 'DM Serif Display', serif); }
+  .script-result-card .script-tape {
+    top: -0.5rem;
+  }
+  .script-medal {
+    animation: script-pop 0.5s var(--ease-spring, ease) both;
+  }
+  .script-medal svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+    overflow: visible;
+  }
+  .script-medal-track {
+    fill: none;
+    stroke: color-mix(in oklch, currentColor 13%, transparent);
+    stroke-width: 7;
+  }
+  .script-medal-fill {
+    fill: none;
+    stroke: var(--skill-grammar, #34824d);
+    stroke-width: 7;
+    stroke-linecap: round;
+    stroke-dashoffset: var(--offset, 0);
+    animation: script-ring-draw 0.8s var(--ease-out, ease) both;
+  }
+  .script-medal-low .script-medal-fill {
+    stroke: var(--color-error, #b54442);
+  }
+  .script-medal-score {
+    font-family: var(--font-display, 'DM Serif Display', serif);
+  }
   /* A perfect round gets a small twinkle at the medal's corner. */
-  .script-perfect .script-medal::after { content: '✦'; position: absolute; top: -.2rem; inset-inline-end: -.1rem; color: var(--desk-sun); font-size: 1.2rem; animation: script-twinkle 1.6s ease-in-out infinite alternate; }
-  .script-result { font-family: var(--font-display, 'DM Serif Display', serif); }
-  .script-missed-label { margin: .1rem 0 0; color: var(--desk-accent); }
-  :global(html.dark) .script-missed-label { color: var(--desk-sun); }
+  .script-perfect .script-medal::after {
+    content: '✦';
+    position: absolute;
+    top: -0.2rem;
+    inset-inline-end: -0.1rem;
+    color: var(--desk-sun);
+    font-size: 1.2rem;
+    animation: script-twinkle 1.6s ease-in-out infinite alternate;
+  }
+  .script-result {
+    font-family: var(--font-display, 'DM Serif Display', serif);
+  }
+  .script-missed-label {
+    margin: 0.1rem 0 0;
+    color: var(--desk-accent);
+  }
+  :global(html.dark) .script-missed-label {
+    color: var(--desk-sun);
+  }
   .script-chip {
     border: 1.5px solid color-mix(in oklch, var(--desk-ink) 22%, transparent);
     border-bottom-width: 2.5px;
-    border-radius: .8rem .5rem .75rem .55rem;
+    border-radius: 0.8rem 0.5rem 0.75rem 0.55rem;
     background: linear-gradient(180deg, var(--desk-paper), var(--desk-paper-2));
     box-shadow: 0 1px 0 var(--desk-shadow);
     font-family: var(--font-display, 'DM Serif Display', serif);
-    animation: script-chip-in .35s var(--ease-spring, ease) both;
+    animation: script-chip-in 0.35s var(--ease-spring, ease) both;
   }
-  .script-chip small { font-family: var(--font-body, 'DM Sans', sans-serif); }
-  .script-replay svg { width: 1rem; height: 1rem; }
+  .script-chip small {
+    font-family: var(--font-body, 'DM Sans', sans-serif);
+  }
+  .script-replay svg {
+    width: 1rem;
+    height: 1rem;
+  }
 
   /* ---- empty state ------------------------------------------------------------------------- */
-  .script-empty-mark { color: var(--desk-sun); }
+  .script-empty-mark {
+    color: var(--desk-sun);
+  }
 
   /* ---- wings: the copybook and the inkwell -------------------------------------------------- */
-  .script-wing-card { border: 2px solid var(--play-line, #172a45); background: var(--desk-paper); box-shadow: 4px 4px 0 var(--desk-shadow); color: var(--desk-ink); }
-  :global(html.dark) .script-wing-card { border-color: rgba(255, 253, 247, .45); }
-  .script-book { border-radius: 12px 8px 12px 9px / 9px 12px 8px 12px; }
-  .script-wing-stamp { color: var(--desk-accent); }
-  :global(html.dark) .script-wing-stamp { color: var(--desk-sun); }
-  .script-book-row { border-bottom: 1px dashed var(--desk-rule); }
-  .script-book-letter { font-family: var(--font-display, 'DM Serif Display', serif); }
-  .script-ink { border-radius: 10px 14px 9px 13px / 13px 9px 14px 10px; }
-  .script-ink svg { width: 4.2rem; height: auto; }
+  .script-wing-card {
+    border: 2px solid var(--play-line, #172a45);
+    background: var(--desk-paper);
+    box-shadow: 4px 4px 0 var(--desk-shadow);
+    color: var(--desk-ink);
+  }
+  :global(html.dark) .script-wing-card {
+    border-color: rgba(255, 253, 247, 0.45);
+  }
+  .script-book {
+    border-radius: 12px 8px 12px 9px / 9px 12px 8px 12px;
+  }
+  .script-wing-stamp {
+    color: var(--desk-accent);
+  }
+  :global(html.dark) .script-wing-stamp {
+    color: var(--desk-sun);
+  }
+  .script-book-row {
+    border-bottom: 1px dashed var(--desk-rule);
+  }
+  .script-book-letter {
+    font-family: var(--font-display, 'DM Serif Display', serif);
+  }
+  .script-ink {
+    border-radius: 10px 14px 9px 13px / 13px 9px 14px 10px;
+  }
+  .script-ink svg {
+    width: 4.2rem;
+    height: auto;
+  }
 
   /* ---- motion ------------------------------------------------------------------------------- */
-  @keyframes script-ink-in { from { opacity: 0; scale: .82; rotate: -2deg; } }
-  @keyframes script-settle { 0% { scale: 1; } 45% { scale: 1.03; } 100% { scale: 1; } }
-  @keyframes script-shake { 20% { translate: -5px 0; } 45% { translate: 4px 0; } 70% { translate: -2px 0; } }
-  @keyframes script-pop { from { opacity: 0; scale: .8; } }
-  @keyframes script-ring-draw { from { stroke-dashoffset: 100; } }
-  @keyframes script-chip-in { from { opacity: 0; translate: 0 .4rem; scale: .9; } }
-  @keyframes script-twinkle { to { opacity: .35; scale: .8; } }
+  @keyframes script-ink-in {
+    from {
+      opacity: 0;
+      scale: 0.82;
+      rotate: -2deg;
+    }
+  }
+  @keyframes script-settle {
+    0% {
+      scale: 1;
+    }
+    45% {
+      scale: 1.03;
+    }
+    100% {
+      scale: 1;
+    }
+  }
+  @keyframes script-shake {
+    20% {
+      translate: -5px 0;
+    }
+    45% {
+      translate: 4px 0;
+    }
+    70% {
+      translate: -2px 0;
+    }
+  }
+  @keyframes script-pop {
+    from {
+      opacity: 0;
+      scale: 0.8;
+    }
+  }
+  @keyframes script-ring-draw {
+    from {
+      stroke-dashoffset: 100;
+    }
+  }
+  @keyframes script-chip-in {
+    from {
+      opacity: 0;
+      translate: 0 0.4rem;
+      scale: 0.9;
+    }
+  }
+  @keyframes script-twinkle {
+    to {
+      opacity: 0.35;
+      scale: 0.8;
+    }
+  }
 
   /* ---- wide screens: the wings appear ------------------------------------------------------- */
   @media (min-width: 1024px) {
-    .script-theatre { grid-template-columns: 7rem minmax(0, 1fr) 7rem; align-items: start; }
-    .script-wing { position: sticky; top: .5rem; display: grid; justify-items: center; }
-    .script-panel { justify-self: center; }
+    .script-theatre {
+      grid-template-columns: 7rem minmax(0, 1fr) 7rem;
+      align-items: start;
+    }
+    .script-wing {
+      position: sticky;
+      top: 0.5rem;
+      display: grid;
+      justify-items: center;
+    }
+    .script-panel {
+      justify-self: center;
+    }
   }
-  @media (min-width: 900px) { .script-grid { grid-template-columns: repeat(auto-fill, minmax(6.4rem, 1fr)); } }
+  @media (min-width: 900px) {
+    .script-grid {
+      grid-template-columns: repeat(auto-fill, minmax(6.4rem, 1fr));
+    }
+  }
 
   @media (max-width: 420px) {
-    .script { padding-inline: .8rem; }
-    .script-header { align-items: start; }
-    .script-start { width: 100%; }
-    .script-options { gap: .45rem; }
-    .script-option { min-height: 3.1rem; padding-inline: 1.2rem; }
-    .script-cue-card { min-height: 5.8rem; }
+    .script {
+      padding-inline: 0.8rem;
+    }
+    .script-header {
+      align-items: start;
+    }
+    .script-start {
+      width: 100%;
+    }
+    .script-options {
+      gap: 0.45rem;
+    }
+    .script-option {
+      min-height: 3.1rem;
+      padding-inline: 1.2rem;
+    }
+    .script-cue-card {
+      min-height: 5.8rem;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .script-card, .script-option, .script-ring-fill { transition: none; }
-    .script-cue-glyph, .script-right, .script-wrong, .script-medal, .script-medal-fill, .script-chip, .script-perfect .script-medal::after { animation: none; }
+    .script-card,
+    .script-option,
+    .script-ring-fill {
+      transition: none;
+    }
+    .script-cue-glyph,
+    .script-right,
+    .script-wrong,
+    .script-medal,
+    .script-medal-fill,
+    .script-chip,
+    .script-perfect .script-medal::after {
+      animation: none;
+    }
   }
   @media (prefers-reduced-motion: reduce) and (hover: hover) {
-    .script-card:hover, .script-option:hover:not(:disabled) { translate: none; }
+    .script-card:hover,
+    .script-option:hover:not(:disabled) {
+      translate: none;
+    }
   }
 </style>

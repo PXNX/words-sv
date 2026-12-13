@@ -104,7 +104,10 @@
       radial-gradient(circle at 50% 28%, rgba(255, 255, 255, 0.55), transparent 62%),
       radial-gradient(circle at 0 0, rgba(23, 42, 69, 0.05) 1.4px, transparent 2px),
       repeating-linear-gradient(90deg, transparent 0 5.5rem, rgba(23, 42, 69, 0.035) 5.5rem calc(5.5rem + 1px));
-    background-size: auto, 1.6rem 1.6rem, auto;
+    background-size:
+      auto,
+      1.6rem 1.6rem,
+      auto;
   }
   .pairs-wall::after {
     content: '';
@@ -133,7 +136,9 @@
     animation: pairs-glow-breathe 9s ease-in-out infinite;
   }
   @keyframes pairs-glow-breathe {
-    50% { opacity: 0.72; }
+    50% {
+      opacity: 0.72;
+    }
   }
 
   /* The rounded front edge of the card table. */
@@ -144,7 +149,11 @@
     bottom: -2.5rem;
     height: clamp(6rem, 18vh, 9.5rem);
     border-radius: 50% 50% 0 0 / clamp(1.6rem, 4vw, 3.2rem) clamp(1.6rem, 4vw, 3.2rem) 0 0;
-    background: linear-gradient(180deg, color-mix(in oklch, var(--clay) 8%, var(--paper-2)), color-mix(in oklch, var(--clay) 30%, var(--paper-3)));
+    background: linear-gradient(
+      180deg,
+      color-mix(in oklch, var(--clay) 8%, var(--paper-2)),
+      color-mix(in oklch, var(--clay) 30%, var(--paper-3))
+    );
     box-shadow:
       inset 0 4px 0 color-mix(in oklch, var(--clay) 35%, var(--paper)),
       inset 0 12px 20px rgba(23, 42, 69, 0.08);
@@ -159,7 +168,11 @@
     border-radius: 50%;
   }
   :global(html.dark) .pairs-table {
-    background: linear-gradient(180deg, color-mix(in oklch, var(--clay) 16%, #213a5d), color-mix(in oklch, var(--clay) 28%, #172a45));
+    background: linear-gradient(
+      180deg,
+      color-mix(in oklch, var(--clay) 16%, #213a5d),
+      color-mix(in oklch, var(--clay) 28%, #172a45)
+    );
     box-shadow:
       inset 0 4px 0 rgba(255, 253, 247, 0.08),
       inset 0 12px 20px rgba(0, 0, 0, 0.3);
@@ -185,7 +198,9 @@
     filter: drop-shadow(0 10px 12px rgba(23, 42, 69, 0.12));
   }
   @media (max-width: 900px) {
-    .pairs-side { display: none; }
+    .pairs-side {
+      display: none;
+    }
   }
 
   /* One little palette for the hand-drawn pieces, swapped as a whole in dark mode. */
@@ -205,20 +220,56 @@
     --art-wood-deep: color-mix(in oklch, var(--clay) 46%, #172a45);
   }
 
-  .pairs-side :global(.art-line) { fill: none; stroke: var(--art-ink); }
-  .pairs-side :global(.art-paper) { fill: var(--art-paper); stroke: var(--art-ink); }
-  .pairs-side :global(.art-wood) { fill: var(--art-wood); stroke: var(--art-ink); }
-  .pairs-side :global(.art-wood-deep) { fill: var(--art-wood-deep); stroke: var(--art-ink); }
-  .pairs-side :global(.art-card) { fill: color-mix(in oklch, var(--art-accent) 18%, var(--art-paper)); stroke: var(--art-ink); }
-  .pairs-side :global(.art-accent) { fill: var(--art-accent); stroke: var(--art-ink); }
-  .pairs-side :global(.art-accent-soft) { fill: color-mix(in oklch, var(--art-accent) 45%, var(--art-paper)); stroke: var(--art-ink); }
-  .pairs-side :global(.art-inset) { fill: color-mix(in oklch, var(--art-wood) 40%, var(--art-paper)); }
-  .pairs-side :global(.art-shadow) { fill: color-mix(in oklch, var(--ink) 16%, transparent); }
-  .pairs-side :global(.art-shade) { fill: color-mix(in oklch, var(--art-accent) 55%, var(--art-paper)); stroke: var(--art-ink); }
-  .pairs-side :global(.art-flame) { fill: var(--sun); opacity: 0.8; }
-  .pairs-side :global(.art-spark) { fill: var(--sun); opacity: 0.55; }
+  .pairs-side :global(.art-line) {
+    fill: none;
+    stroke: var(--art-ink);
+  }
+  .pairs-side :global(.art-paper) {
+    fill: var(--art-paper);
+    stroke: var(--art-ink);
+  }
+  .pairs-side :global(.art-wood) {
+    fill: var(--art-wood);
+    stroke: var(--art-ink);
+  }
+  .pairs-side :global(.art-wood-deep) {
+    fill: var(--art-wood-deep);
+    stroke: var(--art-ink);
+  }
+  .pairs-side :global(.art-card) {
+    fill: color-mix(in oklch, var(--art-accent) 18%, var(--art-paper));
+    stroke: var(--art-ink);
+  }
+  .pairs-side :global(.art-accent) {
+    fill: var(--art-accent);
+    stroke: var(--art-ink);
+  }
+  .pairs-side :global(.art-accent-soft) {
+    fill: color-mix(in oklch, var(--art-accent) 45%, var(--art-paper));
+    stroke: var(--art-ink);
+  }
+  .pairs-side :global(.art-inset) {
+    fill: color-mix(in oklch, var(--art-wood) 40%, var(--art-paper));
+  }
+  .pairs-side :global(.art-shadow) {
+    fill: color-mix(in oklch, var(--ink) 16%, transparent);
+  }
+  .pairs-side :global(.art-shade) {
+    fill: color-mix(in oklch, var(--art-accent) 55%, var(--art-paper));
+    stroke: var(--art-ink);
+  }
+  .pairs-side :global(.art-flame) {
+    fill: var(--sun);
+    opacity: 0.8;
+  }
+  .pairs-side :global(.art-spark) {
+    fill: var(--sun);
+    opacity: 0.55;
+  }
 
   @media (prefers-reduced-motion: reduce) {
-    .pairs-glow { animation: none; }
+    .pairs-glow {
+      animation: none;
+    }
   }
 </style>

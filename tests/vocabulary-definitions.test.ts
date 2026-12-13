@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 /** @param {string} name */
-const load = (name: string): any => JSON.parse(readFileSync(new URL(`../src/lib/data/${name}`, import.meta.url), 'utf8'));
+const load = (name: string): any =>
+  JSON.parse(readFileSync(new URL(`../src/lib/data/${name}`, import.meta.url), 'utf8'));
 
 const a1 = load('de.a1.json') as Record<string, any>;
 
@@ -24,7 +25,19 @@ test('German A1 definitions read as short, complete sentences', () => {
 });
 
 test('German A1 entries use a known word type', () => {
-  const types = new Set(['noun', 'verb', 'adjective', 'adverb', 'preposition', 'pronoun', 'conjunction', 'article', 'numeral', 'interjection', 'particle']);
+  const types = new Set([
+    'noun',
+    'verb',
+    'adjective',
+    'adverb',
+    'preposition',
+    'pronoun',
+    'conjunction',
+    'article',
+    'numeral',
+    'interjection',
+    'particle',
+  ]);
   for (const [word, entry] of Object.entries(a1)) {
     assert.ok(types.has(entry.type), `${word}: unknown type ${entry.type}`);
   }

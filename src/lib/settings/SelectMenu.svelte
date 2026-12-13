@@ -11,7 +11,7 @@
     onchange,
     align = 'end',
     busy = false,
-    class: className = ''
+    class: className = '',
   }: {
     value: string;
     options: Option[];
@@ -73,7 +73,10 @@
   $effect(() => {
     if (!open) return;
     void tick().then(() => {
-      const index = Math.max(0, options.findIndex((option) => option.value === value));
+      const index = Math.max(
+        0,
+        options.findIndex((option) => option.value === value),
+      );
       root?.querySelectorAll<HTMLButtonElement>('.select-option')[index]?.focus();
     });
   });
@@ -97,7 +100,12 @@
     {#if busy}<span class="select-spinner" aria-hidden="true"></span>{:else}<IconChevronDown aria-hidden="true" />{/if}
   </button>
   {#if open}
-    <ul class={`dropdown-content menu menu-sm select-menu absolute z-50 mt-[.25rem] ${align === 'end' ? 'end-0' : 'start-0'}`} role="listbox" aria-label={label} onkeydown={onListboxKeydown}>
+    <ul
+      class={`dropdown-content menu menu-sm select-menu absolute z-50 mt-[.25rem] ${align === 'end' ? 'end-0' : 'start-0'}`}
+      role="listbox"
+      aria-label={label}
+      onkeydown={onListboxKeydown}
+    >
       {#each options as option (option.value)}
         <li role="none">
           <button
@@ -128,7 +136,7 @@
     border-radius: 9px 6px 9px 7px;
     background: #fffdf7;
     color: #172a45;
-    font-size: .875rem;
+    font-size: 0.875rem;
     font-weight: 800;
     text-align: start;
     cursor: pointer;
@@ -146,9 +154,24 @@
   .select-trigger[aria-expanded='true'] :global(svg) {
     transform: rotate(180deg);
   }
-  .select-trigger:disabled { cursor: progress;opacity:.75; }
-  .select-spinner { flex:none;width:.9rem;height:.9rem;border:2px solid rgba(23,42,69,.22);border-top-color:currentColor;border-radius:50%;animation:select-spin .7s linear infinite; }
-  @keyframes select-spin { to { rotate:360deg; } }
+  .select-trigger:disabled {
+    cursor: progress;
+    opacity: 0.75;
+  }
+  .select-spinner {
+    flex: none;
+    width: 0.9rem;
+    height: 0.9rem;
+    border: 2px solid rgba(23, 42, 69, 0.22);
+    border-top-color: currentColor;
+    border-radius: 50%;
+    animation: select-spin 0.7s linear infinite;
+  }
+  @keyframes select-spin {
+    to {
+      rotate: 360deg;
+    }
+  }
   .select-menu {
     min-width: 100%;
     max-height: min(16rem, 50vh);
@@ -169,7 +192,7 @@
     background: transparent;
     padding: 0.42rem 0.5rem;
     color: #172a45;
-    font-size: .875rem;
+    font-size: 0.875rem;
     font-weight: 800;
     text-align: start;
     cursor: pointer;

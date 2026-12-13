@@ -11,13 +11,13 @@ const GENDERS: VocabularyGender[] = ['masculine', 'feminine', 'neuter'];
 export const definiteArticlesByCase: Record<GrammarCase, Record<VocabularyGender, string>> = {
   nominative: { masculine: 'der', feminine: 'die', neuter: 'das' },
   accusative: { masculine: 'den', feminine: 'die', neuter: 'das' },
-  dative: { masculine: 'dem', feminine: 'der', neuter: 'dem' }
+  dative: { masculine: 'dem', feminine: 'der', neuter: 'dem' },
 };
 
 export const indefiniteArticlesByCase: Record<GrammarCase, Record<VocabularyGender, string>> = {
   nominative: { masculine: 'ein', feminine: 'eine', neuter: 'ein' },
   accusative: { masculine: 'einen', feminine: 'eine', neuter: 'ein' },
-  dative: { masculine: 'einem', feminine: 'einer', neuter: 'einem' }
+  dative: { masculine: 'einem', feminine: 'einer', neuter: 'einem' },
 };
 
 export function articleTable(kind: ArticleKind) {
@@ -33,27 +33,93 @@ export function capitalize(word: string) {
 // "Stammkunde" or "Familienname" follow their head noun. A plain word list, not a suffix rule:
 // "-ent" and "-at" also end "Moment", "Monat" or "Salat", which decline normally.
 const WEAK_MASCULINE_OBLIQUE: Record<string, string> = {
-  affe: 'affen', architekt: 'architekten', assistent: 'assistenten', automat: 'automaten', bär: 'bären', bauer: 'bauern',
-  biologe: 'biologen', bote: 'boten', buchstabe: 'buchstaben', christ: 'christen', däne: 'dänen', demonstrant: 'demonstranten',
-  dozent: 'dozenten', elefant: 'elefanten', erbe: 'erben', experte: 'experten', fotograf: 'fotografen', franzose: 'franzosen',
-  friede: 'frieden', gedanke: 'gedanken', glaube: 'glauben', graf: 'grafen', grieche: 'griechen', hase: 'hasen', held: 'helden',
-  herr: 'herrn', journalist: 'journalisten', junge: 'jungen', kandidat: 'kandidaten', kollege: 'kollegen', komet: 'kometen',
-  kunde: 'kunden', laie: 'laien', linguist: 'linguisten', löwe: 'löwen', mensch: 'menschen', nachbar: 'nachbarn', name: 'namen',
-  neffe: 'neffen', patient: 'patienten', pilot: 'piloten', planet: 'planeten', pole: 'polen', polizist: 'polizisten',
-  praktikant: 'praktikanten', präsident: 'präsidenten', prinz: 'prinzen', psychologe: 'psychologen', rabe: 'raben', riese: 'riesen',
-  russe: 'russen', schwede: 'schweden', soldat: 'soldaten', student: 'studenten', tourist: 'touristen', türke: 'türken',
-  wille: 'willen', zeuge: 'zeugen'
+  affe: 'affen',
+  architekt: 'architekten',
+  assistent: 'assistenten',
+  automat: 'automaten',
+  bär: 'bären',
+  bauer: 'bauern',
+  biologe: 'biologen',
+  bote: 'boten',
+  buchstabe: 'buchstaben',
+  christ: 'christen',
+  däne: 'dänen',
+  demonstrant: 'demonstranten',
+  dozent: 'dozenten',
+  elefant: 'elefanten',
+  erbe: 'erben',
+  experte: 'experten',
+  fotograf: 'fotografen',
+  franzose: 'franzosen',
+  friede: 'frieden',
+  gedanke: 'gedanken',
+  glaube: 'glauben',
+  graf: 'grafen',
+  grieche: 'griechen',
+  hase: 'hasen',
+  held: 'helden',
+  herr: 'herrn',
+  journalist: 'journalisten',
+  junge: 'jungen',
+  kandidat: 'kandidaten',
+  kollege: 'kollegen',
+  komet: 'kometen',
+  kunde: 'kunden',
+  laie: 'laien',
+  linguist: 'linguisten',
+  löwe: 'löwen',
+  mensch: 'menschen',
+  nachbar: 'nachbarn',
+  name: 'namen',
+  neffe: 'neffen',
+  patient: 'patienten',
+  pilot: 'piloten',
+  planet: 'planeten',
+  pole: 'polen',
+  polizist: 'polizisten',
+  praktikant: 'praktikanten',
+  präsident: 'präsidenten',
+  prinz: 'prinzen',
+  psychologe: 'psychologen',
+  rabe: 'raben',
+  riese: 'riesen',
+  russe: 'russen',
+  schwede: 'schweden',
+  soldat: 'soldaten',
+  student: 'studenten',
+  tourist: 'touristen',
+  türke: 'türken',
+  wille: 'willen',
+  zeuge: 'zeugen',
 };
 
 // Nouns made from adjectives decline like adjectives ("der Bekannte", but "ein Bekannter"), so
 // a fixed noun form can't follow an indefinite article; the drills leave them out.
 const ADJECTIVAL_NOUNS = new Set([
-  'angestellte', 'arbeitslose', 'beamte', 'bekannte', 'deutsche', 'erwachsene', 'fremde', 'jugendliche', 'kranke', 'reisende',
-  'verlobte', 'verwandte', 'vorgesetzte', 'vorsitzende', 'abgeordnete', 'alte', 'tote', 'überlebende'
+  'angestellte',
+  'arbeitslose',
+  'beamte',
+  'bekannte',
+  'deutsche',
+  'erwachsene',
+  'fremde',
+  'jugendliche',
+  'kranke',
+  'reisende',
+  'verlobte',
+  'verwandte',
+  'vorgesetzte',
+  'vorsitzende',
+  'abgeordnete',
+  'alte',
+  'tote',
+  'überlebende',
 ]);
 
 function weakHead(lower: string): string | undefined {
-  return Object.keys(WEAK_MASCULINE_OBLIQUE).find((head) => lower === head || (lower.endsWith(head) && lower.length > head.length + 2));
+  return Object.keys(WEAK_MASCULINE_OBLIQUE).find(
+    (head) => lower === head || (lower.endsWith(head) && lower.length > head.length + 2),
+  );
 }
 
 /** Whether the noun keeps one fixed form after der/ein in the singular, so the drills can use it. */
@@ -90,7 +156,7 @@ const templatesByClass: Record<NounClass, Record<GrammarCase, NounTemplate[]>> =
       (noun) => ({ before: 'Wo ist ', after: `${noun}?` }),
       (noun) => ({ before: 'Plötzlich stand ', after: `${noun} vor der Tür.` }),
       (noun) => ({ before: '', after: `${noun} arbeitet in Berlin.` }),
-      (noun) => ({ before: '', after: `${noun} lacht gern.` })
+      (noun) => ({ before: '', after: `${noun} lacht gern.` }),
     ],
     accusative: [
       (noun) => ({ before: 'Ich sehe ', after: `${noun} jeden Tag.` }),
@@ -98,7 +164,7 @@ const templatesByClass: Record<NounClass, Record<GrammarCase, NounTemplate[]>> =
       (noun) => ({ before: 'Kennst du ', after: `${noun} schon?` }),
       (noun) => ({ before: 'Sie sucht ', after: `${noun} schon lange.` }),
       (noun) => ({ before: 'Kannst du ', after: `${noun} bitte anrufen?` }),
-      (noun) => ({ before: 'Ich habe ', after: `${noun} gestern getroffen.` })
+      (noun) => ({ before: 'Ich habe ', after: `${noun} gestern getroffen.` }),
     ],
     dative: [
       (noun) => ({ before: 'Ich helfe ', after: `${noun} gern.` }),
@@ -106,8 +172,8 @@ const templatesByClass: Record<NounClass, Record<GrammarCase, NounTemplate[]>> =
       (noun) => ({ before: 'Er dankt ', after: `${noun} herzlich.` }),
       (noun) => ({ before: 'Wir sprechen mit ', after: `${noun}.` }),
       (noun) => ({ before: 'Ich schreibe ', after: `${noun} eine Nachricht.` }),
-      (noun) => ({ before: 'Wir folgen ', after: `${noun} langsam.` })
-    ]
+      (noun) => ({ before: 'Wir folgen ', after: `${noun} langsam.` }),
+    ],
   },
   thing: {
     nominative: [
@@ -116,7 +182,7 @@ const templatesByClass: Record<NounClass, Record<GrammarCase, NounTemplate[]>> =
       (noun) => ({ before: 'Wo ist ', after: `${noun}?` }),
       (noun) => ({ before: '', after: `${noun} gehört mir.` }),
       (noun) => ({ before: '', after: `${noun} gefällt mir sehr.` }),
-      (noun) => ({ before: '', after: `${noun} war nicht teuer.` })
+      (noun) => ({ before: '', after: `${noun} war nicht teuer.` }),
     ],
     accusative: [
       (noun) => ({ before: 'Ich sehe ', after: `${noun}.` }),
@@ -124,7 +190,7 @@ const templatesByClass: Record<NounClass, Record<GrammarCase, NounTemplate[]>> =
       (noun) => ({ before: 'Er zeigt mir ', after: `${noun}.` }),
       (noun) => ({ before: 'Sie sucht ', after: `${noun} schon lange.` }),
       (noun) => ({ before: 'Ich finde ', after: `${noun} toll.` }),
-      (noun) => ({ before: 'Wir fotografieren ', after: `${noun}.` })
+      (noun) => ({ before: 'Wir fotografieren ', after: `${noun}.` }),
     ],
     dative: [
       (noun) => ({ before: 'Ich bin mit ', after: `${noun} sehr zufrieden.` }),
@@ -132,29 +198,29 @@ const templatesByClass: Record<NounClass, Record<GrammarCase, NounTemplate[]>> =
       (noun) => ({ before: 'Was machst du mit ', after: `${noun}?` }),
       (noun) => ({ before: 'Er erzählt gern von ', after: `${noun}.` }),
       (noun) => ({ before: 'Wir stehen vor ', after: `${noun}.` }),
-      (noun) => ({ before: 'Neben ', after: `${noun} ist noch Platz.` })
-    ]
+      (noun) => ({ before: 'Neben ', after: `${noun} ist noch Platz.` }),
+    ],
   },
   other: {
     nominative: [
       (noun) => ({ before: '', after: `${noun} ist heute unser Thema.` }),
       (noun) => ({ before: 'Das ist ', after: `${noun}.` }),
       (noun) => ({ before: 'Was bedeutet ', after: `${noun} für dich?` }),
-      (noun) => ({ before: '', after: `${noun} ist mir wichtig.` })
+      (noun) => ({ before: '', after: `${noun} ist mir wichtig.` }),
     ],
     accusative: [
       (noun) => ({ before: 'Wir sprechen heute über ', after: `${noun}.` }),
       (noun) => ({ before: 'Ich denke oft an ', after: `${noun}.` }),
       (noun) => ({ before: 'Ich meine ', after: `${noun}.` }),
-      (noun) => ({ before: 'Ich schreibe einen Text über ', after: `${noun}.` })
+      (noun) => ({ before: 'Ich schreibe einen Text über ', after: `${noun}.` }),
     ],
     dative: [
       (noun) => ({ before: 'Wir beginnen heute mit ', after: `${noun}.` }),
       (noun) => ({ before: 'Er fragt nach ', after: `${noun}.` }),
       (noun) => ({ before: 'Was machen wir mit ', after: `${noun}?` }),
-      (noun) => ({ before: 'Sie erzählt von ', after: `${noun}.` })
-    ]
-  }
+      (noun) => ({ before: 'Sie erzählt von ', after: `${noun}.` }),
+    ],
+  },
 };
 function templatesFor(noun: string, grammarCase: GrammarCase): NounTemplate[] {
   return templatesByClass[nounClass(noun)][grammarCase];
@@ -164,9 +230,22 @@ function templatesFor(noun: string, grammarCase: GrammarCase): NounTemplate[] {
 // against them (progress/events.ts, featureErrors).
 /** Why a gap takes its case: the word or question that asks for it, shown after the answer. */
 export type CaseReason = { cue: string; case: GrammarCase };
-export type GrammarPrompt = { before: string; after: string; correct: string; choices: string[]; question?: string; highlight?: string | undefined; features?: FeatureKey[]; why?: CaseReason };
+export type GrammarPrompt = {
+  before: string;
+  after: string;
+  correct: string;
+  choices: string[];
+  question?: string;
+  highlight?: string | undefined;
+  features?: FeatureKey[];
+  why?: CaseReason;
+};
 
-const CASE_QUESTION: Record<GrammarCase, string> = { nominative: 'Wer oder was?', accusative: 'Wen oder was?', dative: 'Wem?' };
+const CASE_QUESTION: Record<GrammarCase, string> = {
+  nominative: 'Wer oder was?',
+  accusative: 'Wen oder was?',
+  dative: 'Wem?',
+};
 // Verbs that take the dative and the prepositions used in the drills, by the form the sentences use.
 const DATIVE_VERBS: Record<string, string> = { helfe: 'helfen', gehört: 'gehören', dankt: 'danken', folgen: 'folgen' };
 const PREPOSITIONS = new Set(['mit', 'von', 'nach', 'vor', 'neben', 'über', 'an']);
@@ -188,10 +267,18 @@ export function caseReason(before: string, grammarCase: GrammarCase): CaseReason
   return { cue: CASE_QUESTION[grammarCase], case: grammarCase };
 }
 
-const CASE_FEATURE = { nominative: 'nominativ', accusative: 'akkusativ', dative: 'dativ' } as const satisfies Record<GrammarCase, string>;
-const GENDER_FEATURE = { masculine: 'maskulin', feminine: 'feminin', neuter: 'neutrum' } as const satisfies Record<VocabularyGender, string>;
-export const caseFeature = (grammarCase: GrammarCase): FeatureKey => featureKey('de', 'noun', 'case', CASE_FEATURE[grammarCase]);
-export const genderFeature = (gender: VocabularyGender): FeatureKey => featureKey('de', 'noun', 'gender', GENDER_FEATURE[gender]);
+const CASE_FEATURE = { nominative: 'nominativ', accusative: 'akkusativ', dative: 'dativ' } as const satisfies Record<
+  GrammarCase,
+  string
+>;
+const GENDER_FEATURE = { masculine: 'maskulin', feminine: 'feminin', neuter: 'neutrum' } as const satisfies Record<
+  VocabularyGender,
+  string
+>;
+export const caseFeature = (grammarCase: GrammarCase): FeatureKey =>
+  featureKey('de', 'noun', 'case', CASE_FEATURE[grammarCase]);
+export const genderFeature = (gender: VocabularyGender): FeatureKey =>
+  featureKey('de', 'noun', 'gender', GENDER_FEATURE[gender]);
 
 export function pickCase(random: () => number): GrammarCase {
   return GRAMMAR_CASES[Math.floor(random() * GRAMMAR_CASES.length)]!;
@@ -206,22 +293,43 @@ export function uniqueForms(kind: ArticleKind, gender: VocabularyGender): string
   return [...new Set(GRAMMAR_CASES.map((grammarCase) => table[grammarCase][gender]))];
 }
 
-export function uniqueEndingsAcrossGenders(endingsTable: Record<GrammarCase, Record<VocabularyGender, string>>): string[] {
-  return [...new Set(GRAMMAR_CASES.flatMap((grammarCase) => GENDERS.map((gender) => endingsTable[grammarCase][gender])))];
+export function uniqueEndingsAcrossGenders(
+  endingsTable: Record<GrammarCase, Record<VocabularyGender, string>>,
+): string[] {
+  return [
+    ...new Set(GRAMMAR_CASES.flatMap((grammarCase) => GENDERS.map((gender) => endingsTable[grammarCase][gender]))),
+  ];
 }
 
-export function buildNounCasePrompt(noun: string, gender: VocabularyGender, random: () => number, shuffle: <T>(values: T[], random: () => number) => T[]): GrammarPrompt {
+export function buildNounCasePrompt(
+  noun: string,
+  gender: VocabularyGender,
+  random: () => number,
+  shuffle: <T>(values: T[], random: () => number) => T[],
+): GrammarPrompt {
   const grammarCase = pickCase(random);
   const articleKind = pickArticleKind(random);
   const correct = articleTable(articleKind)[grammarCase][gender];
   const choices = uniqueForms(articleKind, gender);
   const templates = templatesFor(noun, grammarCase);
   const { before, after } = templates[Math.floor(random() * templates.length)]!(declineNoun(noun, gender, grammarCase));
-  return { before, after, correct, choices: shuffle(choices, random), features: [caseFeature(grammarCase), genderFeature(gender)], why: caseReason(before, grammarCase) };
+  return {
+    before,
+    after,
+    correct,
+    choices: shuffle(choices, random),
+    features: [caseFeature(grammarCase), genderFeature(gender)],
+    why: caseReason(before, grammarCase),
+  };
 }
 
 /** Ask for several properties at once instead of filling a sentence gap. */
-export function buildNounPropertyPrompt(noun: string, gender: VocabularyGender, random: () => number, shuffle: <T>(values: T[], random: () => number) => T[]): GrammarPrompt {
+export function buildNounPropertyPrompt(
+  noun: string,
+  gender: VocabularyGender,
+  random: () => number,
+  shuffle: <T>(values: T[], random: () => number) => T[],
+): GrammarPrompt {
   const grammarCase = pickCase(random);
   const article = definiteArticlesByCase[grammarCase][gender];
   const templates = templatesFor(noun, grammarCase);
@@ -229,16 +337,38 @@ export function buildNounPropertyPrompt(noun: string, gender: VocabularyGender, 
   const sentence = templates[Math.floor(random() * templates.length)]!(declined);
   const before = sentence.before.length === 0 ? `${capitalize(article)} ` : `${sentence.before}${article} `;
   const labels: Record<GrammarCase, string> = { nominative: 'Nominativ', accusative: 'Akkusativ', dative: 'Dativ' };
-  const genders: Record<VocabularyGender, string> = { masculine: 'Maskulinum', feminine: 'Femininum', neuter: 'Neutrum' };
+  const genders: Record<VocabularyGender, string> = {
+    masculine: 'Maskulinum',
+    feminine: 'Femininum',
+    neuter: 'Neutrum',
+  };
   const correct = `${labels[grammarCase]} · ${genders[gender]} · Singular`;
-  const choices = shuffle([
-    correct,
-    `${labels[grammarCase === 'nominative' ? 'accusative' : 'nominative']} · ${genders[gender]} · Singular`,
-    `${labels[grammarCase]} · ${genders[gender === 'masculine' ? 'feminine' : 'masculine']} · Singular`,
-    `${labels[grammarCase]} · ${genders[gender]} · Plural`
-  ], random);
+  const choices = shuffle(
+    [
+      correct,
+      `${labels[grammarCase === 'nominative' ? 'accusative' : 'nominative']} · ${genders[gender]} · Singular`,
+      `${labels[grammarCase]} · ${genders[gender === 'masculine' ? 'feminine' : 'masculine']} · Singular`,
+      `${labels[grammarCase]} · ${genders[gender]} · Plural`,
+    ],
+    random,
+  );
   const features = [caseFeature(grammarCase), genderFeature(gender), featureKey('de', 'noun', 'number', 'singular')];
   return random() < 0.5
-    ? { before: `${capitalize(article)} `, after: declined, correct, choices, question: 'Bestimme Kasus, Genus und Numerus.', features }
-    : { before, after: sentence.after, correct, choices, question: 'Bestimme Kasus, Genus und Numerus.', highlight: declined, features };
+    ? {
+        before: `${capitalize(article)} `,
+        after: declined,
+        correct,
+        choices,
+        question: 'Bestimme Kasus, Genus und Numerus.',
+        features,
+      }
+    : {
+        before,
+        after: sentence.after,
+        correct,
+        choices,
+        question: 'Bestimme Kasus, Genus und Numerus.',
+        highlight: declined,
+        features,
+      };
 }

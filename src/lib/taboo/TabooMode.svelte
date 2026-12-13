@@ -35,7 +35,7 @@
   const locale = $derived({ locale: settings.interfaceLocale });
   const related = $derived(target ? relatedForms(target, words) : []);
   const forbiddenForms = $derived(target ? [target, ...related] : []);
-  const definition = $derived(target ? definitions[target] ?? '' : '');
+  const definition = $derived(target ? (definitions[target] ?? '') : '');
   const spelling = $derived(target ? spokenWord(language as Language, target) : '');
   const done = $derived(rating !== null || revealed);
 
@@ -51,7 +51,7 @@
         ? m.taboo_result_pass({ score: num(rating.score) }, locale)
         : rating.verdict === 'close'
           ? m.taboo_result_close({ score: num(rating.score) }, locale)
-          : m.taboo_result_fail({ score: num(rating.score) }, locale)
+          : m.taboo_result_fail({ score: num(rating.score) }, locale),
   );
 
   function start() {
@@ -113,7 +113,12 @@
   });
 </script>
 
-<svelte:window onkeydown={(event) => { if (isModalOpen()) return; if (event.key === 'Escape' && done) start(); }} />
+<svelte:window
+  onkeydown={(event) => {
+    if (isModalOpen()) return;
+    if (event.key === 'Escape' && done) start();
+  }}
+/>
 
 <section
   class="taboo-page relative flex-1 min-h-0 grid content-start gap-[clamp(.75rem,2.8vw,1.2rem)] pt-[clamp(1.25rem,7svh,4rem)] px-[clamp(.8rem,3vw,1.25rem)] pb-[clamp(1rem,3vw,1.5rem)] overflow-x-hidden overflow-y-auto"
@@ -123,7 +128,11 @@
   <TabooScenery />
 
   {#if candidates.length === 0}
-    <div class="taboo-empty note-play p-[1.25rem] text-accent text-[.9rem] font-extrabold text-center justify-self-center">{m.taboo_empty({}, locale)}</div>
+    <div
+      class="taboo-empty note-play p-[1.25rem] text-accent text-[.9rem] font-extrabold text-center justify-self-center"
+    >
+      {m.taboo_empty({}, locale)}
+    </div>
   {:else}
     <div class="taboo-set">
       <!-- Wings: a lit marquee on the left, the buzzer on its stand on the right. Both repeat
@@ -141,7 +150,10 @@
       <div class="taboo-panel panel-play">
         {#if winCombo >= 2}
           {#key winCombo}
-            <p class="taboo-combo" aria-live="polite"><IconFire class="taboo-combo-icon" aria-hidden="true" /> {m.game_combo({ count: String(winCombo) }, { locale: settings.interfaceLocale })}</p>
+            <p class="taboo-combo" aria-live="polite">
+              <IconFire class="taboo-combo-icon" aria-hidden="true" />
+              {m.game_combo({ count: String(winCombo) }, { locale: settings.interfaceLocale })}
+            </p>
           {/key}
         {/if}
 
@@ -158,19 +170,35 @@
             <span class="taboo-lamp-dot"></span>
           </span>
           {#if streakDays > 0}
-            <span class="taboo-hud-cell taboo-hud-streak" role="img" aria-label={`${m.streak({}, locale)}: ${streakDays}`}>
+            <span
+              class="taboo-hud-cell taboo-hud-streak"
+              role="img"
+              aria-label={`${m.streak({}, locale)}: ${streakDays}`}
+            >
               <IconFire class="taboo-hud-icon" aria-hidden="true" />
               <span aria-hidden="true">{streakDays}</span>
             </span>
           {/if}
           {#if rating}
-            <span class="taboo-hud-cell taboo-hud-score" class:taboo-hud-score-pass={rating.verdict === 'pass'} class:taboo-hud-score-close={rating.verdict === 'close'} class:taboo-hud-score-fail={rating.verdict === 'fail'} role="img" aria-label={verdictText}>
-              <span class="taboo-score-ring relative grid place-items-center w-8 h-8 rounded-full" style="--score:{rating.score}"><b>{rating.score}</b></span>
+            <span
+              class="taboo-hud-cell taboo-hud-score"
+              class:taboo-hud-score-pass={rating.verdict === 'pass'}
+              class:taboo-hud-score-close={rating.verdict === 'close'}
+              class:taboo-hud-score-fail={rating.verdict === 'fail'}
+              role="img"
+              aria-label={verdictText}
+            >
+              <span
+                class="taboo-score-ring relative grid place-items-center w-8 h-8 rounded-full"
+                style="--score:{rating.score}"><b>{rating.score}</b></span
+              >
             </span>
           {/if}
         </div>
 
-        <p class="taboo-kicker m-0 text-center uppercase text-[.8125rem] font-black tracking-[.14em]">{m.taboo_kicker({}, locale)}</p>
+        <p class="taboo-kicker m-0 text-center uppercase text-[.8125rem] font-black tracking-[.14em]">
+          {m.taboo_kicker({}, locale)}
+        </p>
 
         <!-- The little stage: spotlight, curtains, the word card on its stand and a buzzer. -->
         <div
@@ -225,22 +253,48 @@
           >
             {#if rating}
               <ConfettiBurst active={rating.verdict === 'pass'} />
-              <div class="taboo-stamp" class:taboo-stamp-pass={rating.verdict === 'pass'} class:taboo-stamp-close={rating.verdict === 'close'} class:taboo-stamp-fail={rating.verdict === 'fail'} aria-hidden="true">
+              <div
+                class="taboo-stamp"
+                class:taboo-stamp-pass={rating.verdict === 'pass'}
+                class:taboo-stamp-close={rating.verdict === 'close'}
+                class:taboo-stamp-fail={rating.verdict === 'fail'}
+                aria-hidden="true"
+              >
                 <span class="taboo-stamp-stars">★ ★ ★</span>
                 <span class="taboo-stamp-mark">{stampMark}</span>
                 <span class="taboo-stamp-score">{rating.score}</span>
               </div>
-              <p class="taboo-verdict" class:taboo-pass={rating.verdict === 'pass'} class:taboo-close={rating.verdict === 'close'} class:taboo-fail={rating.verdict === 'fail'} aria-live="polite">{verdictText}</p>
+              <p
+                class="taboo-verdict"
+                class:taboo-pass={rating.verdict === 'pass'}
+                class:taboo-close={rating.verdict === 'close'}
+                class:taboo-fail={rating.verdict === 'fail'}
+                aria-live="polite"
+              >
+                {verdictText}
+              </p>
               {#if rating.forbidden.length > 0}
-                <p class="taboo-note taboo-note-error">{m.taboo_forbidden_used({ words: rating.forbidden.join(', ') }, locale)}</p>
+                <p class="taboo-note taboo-note-error">
+                  {m.taboo_forbidden_used({ words: rating.forbidden.join(', ') }, locale)}
+                </p>
               {/if}
               {#if rating.matched.length > 0}
                 <p class="taboo-note">{m.taboo_matched({}, locale)}</p>
-                <span class="taboo-chip-row flex flex-wrap justify-center gap-[.35rem]">{#each rating.matched as word (word)}<span class="taboo-chip taboo-chip-hit" lang={language} dir={direction}>{word}</span>{/each}</span>
+                <span class="taboo-chip-row flex flex-wrap justify-center gap-[.35rem]"
+                  >{#each rating.matched as word (word)}<span
+                      class="taboo-chip taboo-chip-hit"
+                      lang={language}
+                      dir={direction}>{word}</span
+                    >{/each}</span
+                >
               {/if}
               {#if rating.missed.length > 0}
                 <p class="taboo-note">{m.taboo_missed({}, locale)}</p>
-                <span class="taboo-chip-row flex flex-wrap justify-center gap-[.35rem]">{#each rating.missed as word (word)}<span class="taboo-chip" lang={language} dir={direction}>{word}</span>{/each}</span>
+                <span class="taboo-chip-row flex flex-wrap justify-center gap-[.35rem]"
+                  >{#each rating.missed as word (word)}<span class="taboo-chip" lang={language} dir={direction}
+                      >{word}</span
+                    >{/each}</span
+                >
               {/if}
             {:else if revealed}
               <p class="taboo-skipped" aria-live="polite">{m.taboo_skipped({}, locale)}</p>
@@ -261,7 +315,9 @@
           <div class="taboo-pad grid gap-[.45rem]">
             <div class="taboo-pad-head flex items-baseline justify-between gap-[.5rem]">
               <label class="taboo-label" for="taboo-input">{m.taboo_input_label({}, locale)}</label>
-              <span class="taboo-pad-count" aria-hidden="true">{draft.length}<span class="taboo-pad-max">/500</span></span>
+              <span class="taboo-pad-count" aria-hidden="true"
+                >{draft.length}<span class="taboo-pad-max">/500</span></span
+              >
             </div>
             <div class="taboo-pad-sheet">
               <span class="taboo-pad-holes" aria-hidden="true"></span>
@@ -276,18 +332,21 @@
                 lang={language}
                 dir={direction}
                 placeholder={m.taboo_placeholder({}, locale)}
-                onkeydown={onkeydown}
-                autofocus
-              ></textarea>
+                {onkeydown}
+                autofocus></textarea>
             </div>
             <div class="taboo-ink" aria-hidden="true">
               <span class="taboo-ink-fill" style="width:{Math.min(100, draft.length / 5)}%"></span>
             </div>
             <div class="taboo-actions flex flex-wrap gap-[.55rem]">
-              <button class="btn-play btn-play-go" onclick={check} disabled={!draft.trim()}>{m.taboo_check({}, locale)}</button>
+              <button class="btn-play btn-play-go" onclick={check} disabled={!draft.trim()}
+                >{m.taboo_check({}, locale)}</button
+              >
               <button class="btn-play btn-play-soft" onclick={skip}>{m.taboo_skip({}, locale)}</button>
             </div>
-            <p class="taboo-hint flex items-center gap-[.45rem] m-0 text-[.8125rem] font-bold leading-[1.4]"><span class="taboo-hint-bulb" aria-hidden="true"></span>{m.taboo_hint({}, locale)}</p>
+            <p class="taboo-hint flex items-center gap-[.45rem] m-0 text-[.8125rem] font-bold leading-[1.4]">
+              <span class="taboo-hint-bulb" aria-hidden="true"></span>{m.taboo_hint({}, locale)}
+            </p>
           </div>
         {/if}
       </div>
@@ -302,7 +361,12 @@
           <path class="prize-dome" d="M48 146a52 44 0 0 1 104 0Z" stroke-width="3" />
           <circle class="prize-shine" cx="82" cy="118" r="7" />
           <path class="prize-line" d="M100 102V70" stroke-width="2" stroke-dasharray="3 6" />
-          <path class="prize-star" d="M100 30l6 15 16 1-12 10 4 16-14-9-14 9 4-16-12-10 16-1Z" stroke-width="2.5" stroke-linejoin="round" />
+          <path
+            class="prize-star"
+            d="M100 30l6 15 16 1-12 10 4 16-14-9-14 9 4-16-12-10 16-1Z"
+            stroke-width="2.5"
+            stroke-linejoin="round"
+          />
           <circle class="prize-spark" cx="64" cy="56" r="3" />
           <circle class="prize-spark" cx="140" cy="46" r="2.2" />
           <circle class="prize-spark" cx="130" cy="76" r="1.8" />
@@ -314,8 +378,12 @@
 
 <style>
   /* ---- page and set ----------------------------------------------------------------------- */
-  .taboo-page { background-color: #f3ebdb; }
-  :global(html.dark) .taboo-page { background-color: #172a45; }
+  .taboo-page {
+    background-color: #f3ebdb;
+  }
+  :global(html.dark) .taboo-page {
+    background-color: #172a45;
+  }
 
   .taboo-set {
     position: relative;
@@ -330,14 +398,16 @@
     gap: clamp(1rem, 3vw, 2rem);
   }
   /* Below a wide desktop there is no room for the wings; the panel takes the whole width. */
-  .taboo-wing { display: none; }
+  .taboo-wing {
+    display: none;
+  }
 
   .taboo-panel {
     position: relative;
     width: min(100%, 30rem);
     display: grid;
-    gap: clamp(.6rem, 2.6vw, .9rem);
-    padding: clamp(.95rem, 4.2vw, 1.35rem) clamp(.85rem, 4.2vw, 1.4rem) clamp(1rem, 4vw, 1.25rem);
+    gap: clamp(0.6rem, 2.6vw, 0.9rem);
+    padding: clamp(0.95rem, 4.2vw, 1.35rem) clamp(0.85rem, 4.2vw, 1.4rem) clamp(1rem, 4vw, 1.25rem);
   }
   .taboo-panel::before {
     content: '';
@@ -347,81 +417,154 @@
     border-radius: 15px 9px 14px 10px;
     pointer-events: none;
   }
-  :global(html.dark) .taboo-panel::before { border-color: rgba(255, 253, 247, .14); }
+  :global(html.dark) .taboo-panel::before {
+    border-color: rgba(255, 253, 247, 0.14);
+  }
 
   /* ---- HUD --------------------------------------------------------------------------------- */
   .taboo-hud-cell {
     display: inline-flex;
     align-items: center;
-    gap: .32rem;
+    gap: 0.32rem;
     min-height: 1.65rem;
-    padding: .12rem .5rem;
-    border: 1.5px solid rgba(23, 42, 69, .3);
+    padding: 0.12rem 0.5rem;
+    border: 1.5px solid rgba(23, 42, 69, 0.3);
     border-radius: 999px;
     background: #fffdf7;
     color: #172a45;
-    box-shadow: 1.5px 1.5px 0 rgba(23, 42, 69, .14);
-    font-size: .75rem;
+    box-shadow: 1.5px 1.5px 0 rgba(23, 42, 69, 0.14);
+    font-size: 0.75rem;
     font-weight: 900;
     line-height: 1.2;
   }
-  :global(html.dark) .taboo-hud-cell { background: #172a45; color: #fffdf7; border-color: rgba(255, 253, 247, .28); box-shadow: 1.5px 1.5px 0 rgba(0, 0, 0, .3); }
+  :global(html.dark) .taboo-hud-cell {
+    background: #172a45;
+    color: #fffdf7;
+    border-color: rgba(255, 253, 247, 0.28);
+    box-shadow: 1.5px 1.5px 0 rgba(0, 0, 0, 0.3);
+  }
 
   /* The round lamp: a red eye while describing, then the verdict colour. */
-  .taboo-lamp { padding: .18rem .4rem; background: #172a45; border-color: #172a45; }
-  :global(html.dark) .taboo-lamp { background: #0b1626; border-color: #0b1626; }
+  .taboo-lamp {
+    padding: 0.18rem 0.4rem;
+    background: #172a45;
+    border-color: #172a45;
+  }
+  :global(html.dark) .taboo-lamp {
+    background: #0b1626;
+    border-color: #0b1626;
+  }
   .taboo-lamp-dot {
-    width: .6rem;
-    height: .6rem;
+    width: 0.6rem;
+    height: 0.6rem;
     border-radius: 50%;
     background: #8a8f96;
-    box-shadow: inset 0 0 0 2px rgba(255, 253, 247, .18);
-    transition: background .3s ease;
+    box-shadow: inset 0 0 0 2px rgba(255, 253, 247, 0.18);
+    transition: background 0.3s ease;
   }
-  .taboo-lamp:not(.taboo-lamp-pass):not(.taboo-lamp-close):not(.taboo-lamp-fail):not(.taboo-lamp-skip) .taboo-lamp-dot { background: #e8622c; animation: taboo-lamp 1.6s ease-in-out infinite; }
-  .taboo-lamp-pass .taboo-lamp-dot { background: #7fc08f; }
-  .taboo-lamp-close .taboo-lamp-dot { background: #e6a527; }
-  .taboo-lamp-fail .taboo-lamp-dot { background: #f0665a; }
-  .taboo-lamp-skip .taboo-lamp-dot { background: #c9b98f; }
-  @keyframes taboo-lamp { 50% { opacity: .35; } }
+  .taboo-lamp:not(.taboo-lamp-pass):not(.taboo-lamp-close):not(.taboo-lamp-fail):not(.taboo-lamp-skip) .taboo-lamp-dot {
+    background: #e8622c;
+    animation: taboo-lamp 1.6s ease-in-out infinite;
+  }
+  .taboo-lamp-pass .taboo-lamp-dot {
+    background: #7fc08f;
+  }
+  .taboo-lamp-close .taboo-lamp-dot {
+    background: #e6a527;
+  }
+  .taboo-lamp-fail .taboo-lamp-dot {
+    background: #f0665a;
+  }
+  .taboo-lamp-skip .taboo-lamp-dot {
+    background: #c9b98f;
+  }
+  @keyframes taboo-lamp {
+    50% {
+      opacity: 0.35;
+    }
+  }
 
-  :global(.taboo-hud-icon) { width: .95rem; height: .95rem; flex: none; }
-  .taboo-hud-streak { border-color: color-mix(in oklch, #e8622c 45%, transparent); }
+  :global(.taboo-hud-icon) {
+    width: 0.95rem;
+    height: 0.95rem;
+    flex: none;
+  }
+  .taboo-hud-streak {
+    border-color: color-mix(in oklch, #e8622c 45%, transparent);
+  }
 
   /* The verdict score as an ink ring that fills up to the number. */
-  .taboo-hud-score { --score-color: var(--skill-play); padding: .1rem .38rem .1rem .1rem; }
-  .taboo-score-ring {
-    background: conic-gradient(var(--score-color) calc(var(--score) * 1%), rgba(23, 42, 69, .14) 0);
+  .taboo-hud-score {
+    --score-color: var(--skill-play);
+    padding: 0.1rem 0.38rem 0.1rem 0.1rem;
   }
-  :global(html.dark) .taboo-score-ring { background: conic-gradient(var(--score-color) calc(var(--score) * 1%), rgba(255, 253, 247, .16) 0); }
-  .taboo-score-ring::before { content: ''; position: absolute; inset: 3px; border-radius: 50%; background: #fffdf7; }
-  :global(html.dark) .taboo-score-ring::before { background: #172a45; }
-  .taboo-score-ring b { position: relative; font-size: .66rem; line-height: 1; font-variant-numeric: tabular-nums; }
-  .taboo-hud-score-pass { --score-color: #34824d; }
-  .taboo-hud-score-close { --score-color: #c9832f; }
-  .taboo-hud-score-fail { --score-color: #b54442; }
+  .taboo-score-ring {
+    background: conic-gradient(var(--score-color) calc(var(--score) * 1%), rgba(23, 42, 69, 0.14) 0);
+  }
+  :global(html.dark) .taboo-score-ring {
+    background: conic-gradient(var(--score-color) calc(var(--score) * 1%), rgba(255, 253, 247, 0.16) 0);
+  }
+  .taboo-score-ring::before {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    border-radius: 50%;
+    background: #fffdf7;
+  }
+  :global(html.dark) .taboo-score-ring::before {
+    background: #172a45;
+  }
+  .taboo-score-ring b {
+    position: relative;
+    font-size: 0.66rem;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .taboo-hud-score-pass {
+    --score-color: #34824d;
+  }
+  .taboo-hud-score-close {
+    --score-color: #c9832f;
+  }
+  .taboo-hud-score-fail {
+    --score-color: #b54442;
+  }
 
   /* ---- kicker and the mini stage ------------------------------------------------------------ */
-  .taboo-kicker { color: #a45e38; }
+  .taboo-kicker {
+    color: #a45e38;
+  }
 
   .taboo-showcase {
-    border: 2px solid rgba(23, 42, 69, .5);
+    border: 2px solid rgba(23, 42, 69, 0.5);
     border-radius: 18px 11px 16px 12px / 12px 16px 11px 18px;
     background:
-      radial-gradient(70% 80% at 50% 0%, rgba(255, 236, 176, .5), transparent 65%),
+      radial-gradient(70% 80% at 50% 0%, rgba(255, 236, 176, 0.5), transparent 65%),
       linear-gradient(180deg, #fff8ea, #f3e8d2);
-    box-shadow: inset 0 0 0 3px rgba(255, 253, 247, .5), inset 0 -12px 22px rgba(23, 42, 69, .1);
-    transition: background .3s ease, box-shadow .3s ease;
+    box-shadow:
+      inset 0 0 0 3px rgba(255, 253, 247, 0.5),
+      inset 0 -12px 22px rgba(23, 42, 69, 0.1);
+    transition:
+      background 0.3s ease,
+      box-shadow 0.3s ease;
   }
   :global(html.dark) .taboo-showcase {
     border-color: #0b1626;
     background:
-      radial-gradient(70% 80% at 50% 0%, rgba(230, 165, 39, .16), transparent 65%),
+      radial-gradient(70% 80% at 50% 0%, rgba(230, 165, 39, 0.16), transparent 65%),
       linear-gradient(180deg, #24466d, #1b3354);
-    box-shadow: inset 0 0 0 3px rgba(255, 253, 247, .08), inset 0 -12px 22px rgba(0, 0, 0, .3);
+    box-shadow:
+      inset 0 0 0 3px rgba(255, 253, 247, 0.08),
+      inset 0 -12px 22px rgba(0, 0, 0, 0.3);
   }
-  .taboo-showcase-pass { box-shadow: inset 0 0 0 3px rgba(52, 130, 77, .35), inset 0 -12px 22px rgba(52, 130, 77, .12); }
-  .taboo-showcase-done { filter: saturate(.92); }
+  .taboo-showcase-pass {
+    box-shadow:
+      inset 0 0 0 3px rgba(52, 130, 77, 0.35),
+      inset 0 -12px 22px rgba(52, 130, 77, 0.12);
+  }
+  .taboo-showcase-done {
+    filter: saturate(0.92);
+  }
 
   /* The cone of light from the flies. */
   .taboo-spot {
@@ -429,12 +572,24 @@
     inset: -4% -10% auto;
     z-index: -1;
     height: 85%;
-    background: radial-gradient(50% 70% at 50% 0%, rgba(255, 232, 160, .65), rgba(255, 232, 160, .14) 55%, transparent 75%);
+    background: radial-gradient(
+      50% 70% at 50% 0%,
+      rgba(255, 232, 160, 0.65),
+      rgba(255, 232, 160, 0.14) 55%,
+      transparent 75%
+    );
     clip-path: polygon(44% 0, 56% 0, 84% 100%, 16% 100%);
     mix-blend-mode: screen;
     pointer-events: none;
   }
-  :global(html.dark) .taboo-spot { background: radial-gradient(50% 70% at 50% 0%, rgba(255, 232, 160, .3), rgba(255, 232, 160, .06) 55%, transparent 75%); }
+  :global(html.dark) .taboo-spot {
+    background: radial-gradient(
+      50% 70% at 50% 0%,
+      rgba(255, 232, 160, 0.3),
+      rgba(255, 232, 160, 0.06) 55%,
+      transparent 75%
+    );
+  }
 
   /* Two curtain edges inside the little stage. */
   .taboo-side-curtain {
@@ -443,12 +598,20 @@
     bottom: 0;
     width: 1.5rem;
     background: repeating-linear-gradient(90deg, #b5643c 0 5px, #8a4527 5px 7px, #c1754f 7px 12px);
-    opacity: .85;
+    opacity: 0.85;
     pointer-events: none;
   }
-  .taboo-side-curtain-l { left: 0; clip-path: polygon(0 0, 100% 0, 68% 12%, 100% 30%, 64% 50%, 100% 72%, 72% 88%, 100% 100%, 0 100%); }
-  .taboo-side-curtain-r { right: 0; clip-path: polygon(100% 0, 0 0, 32% 12%, 0 30%, 36% 50%, 0 72%, 28% 88%, 0 100%, 100% 100%); }
-  :global(html.dark) .taboo-side-curtain { background: repeating-linear-gradient(90deg, #8a4527 0 5px, #5f2f1b 5px 7px, #a0552f 7px 12px); }
+  .taboo-side-curtain-l {
+    left: 0;
+    clip-path: polygon(0 0, 100% 0, 68% 12%, 100% 30%, 64% 50%, 100% 72%, 72% 88%, 100% 100%, 0 100%);
+  }
+  .taboo-side-curtain-r {
+    right: 0;
+    clip-path: polygon(100% 0, 0 0, 32% 12%, 0 30%, 36% 50%, 0 72%, 28% 88%, 0 100%, 100% 100%);
+  }
+  :global(html.dark) .taboo-side-curtain {
+    background: repeating-linear-gradient(90deg, #8a4527 0 5px, #5f2f1b 5px 7px, #a0552f 7px 12px);
+  }
 
   /* The word card: inked paper, taped on, tilted a hair. */
   .taboo-card {
@@ -457,22 +620,28 @@
     place-items: center;
     min-width: min(80%, 18rem);
     max-width: 100%;
-    padding: .95rem 1.5rem 1.05rem;
+    padding: 0.95rem 1.5rem 1.05rem;
     border: 2px solid #172a45;
     border-radius: 12px 8px 11px 9px;
     background: #fffdf7;
-    box-shadow: 3px 4px 0 rgba(23, 42, 69, .55), inset 0 0 0 3px #fffdf7, inset 0 0 0 4px rgba(23, 42, 69, .16);
+    box-shadow:
+      3px 4px 0 rgba(23, 42, 69, 0.55),
+      inset 0 0 0 3px #fffdf7,
+      inset 0 0 0 4px rgba(23, 42, 69, 0.16);
     rotate: -1.2deg;
-    animation: taboo-card-in .45s var(--ease-spring) both;
+    animation: taboo-card-in 0.45s var(--ease-spring) both;
   }
   :global(html.dark) .taboo-card {
     border-color: #0b1626;
     background: #2b4a73;
-    box-shadow: 3px 4px 0 #0b1626, inset 0 0 0 3px #2b4a73, inset 0 0 0 4px rgba(255, 253, 247, .16);
+    box-shadow:
+      3px 4px 0 #0b1626,
+      inset 0 0 0 3px #2b4a73,
+      inset 0 0 0 4px rgba(255, 253, 247, 0.16);
   }
   .taboo-card-tape {
     position: absolute;
-    top: -.6rem;
+    top: -0.6rem;
     left: 50%;
     width: 4.2rem;
     height: 1.1rem;
@@ -480,161 +649,301 @@
     rotate: -3deg;
     border-radius: 2px;
     background: color-mix(in oklch, var(--sun) 55%, transparent);
-    opacity: .7;
-    box-shadow: inset 0 0 0 1px rgba(23, 42, 69, .12);
+    opacity: 0.7;
+    box-shadow: inset 0 0 0 1px rgba(23, 42, 69, 0.12);
   }
-  .taboo-word { margin: 0; color: #172a45; font-family: 'DM Serif Display', serif; font-size: clamp(1.9rem, 10vw, 2.9rem); line-height: 1; text-align: center; overflow-wrap: anywhere; }
-  :global(html.dark) .taboo-word { color: #fffdf7; }
+  .taboo-word {
+    margin: 0;
+    color: #172a45;
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.9rem, 10vw, 2.9rem);
+    line-height: 1;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  :global(html.dark) .taboo-word {
+    color: #fffdf7;
+  }
 
   /* The shelf the card rests on, plus the shadow under it. */
   .taboo-card-stand {
     width: min(84%, 15rem);
-    height: .5rem;
-    margin-top: -.25rem;
+    height: 0.5rem;
+    margin-top: -0.25rem;
     border-top: 3px solid #172a45;
     border-radius: 50%;
-    background: linear-gradient(180deg, rgba(23, 42, 69, .18), transparent);
+    background: linear-gradient(180deg, rgba(23, 42, 69, 0.18), transparent);
   }
-  :global(html.dark) .taboo-card-stand { border-color: #fffdf7; background: linear-gradient(180deg, rgba(0, 0, 0, .35), transparent); }
+  :global(html.dark) .taboo-card-stand {
+    border-color: #fffdf7;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.35), transparent);
+  }
 
   /* The buzzer in the corner of the stage: idle grey-red, then flashing on a fail. */
-  .taboo-buzzer { position: absolute; right: .7rem; bottom: .55rem; width: 2.5rem; height: 2.5rem; filter: drop-shadow(1px 2px 0 rgba(23, 42, 69, .25)); }
-  .taboo-buzzer svg { width: 100%; height: 100%; }
-  .buzzer-shadow { fill: rgba(23, 42, 69, .16); }
-  .buzzer-base { fill: #e6d9c2; stroke: #172a45; }
-  .buzzer-rim { fill: #fffdf7; stroke: #172a45; }
-  .buzzer-dome { fill: #c0392b; stroke: #172a45; }
-  .buzzer-shine { fill: rgba(255, 255, 255, .55); }
-  :global(html.dark) .buzzer-base { fill: #2b3d57; stroke: #fffdf7; }
-  :global(html.dark) .buzzer-rim { fill: #213a5d; stroke: #fffdf7; }
-  :global(html.dark) .buzzer-dome { stroke: #0b1626; }
-  .taboo-buzzer-live { animation: taboo-buzzer .5s ease; }
-  .taboo-buzzer-live .buzzer-dome { animation: taboo-buzzer-dome .5s ease; }
+  .taboo-buzzer {
+    position: absolute;
+    right: 0.7rem;
+    bottom: 0.55rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    filter: drop-shadow(1px 2px 0 rgba(23, 42, 69, 0.25));
+  }
+  .taboo-buzzer svg {
+    width: 100%;
+    height: 100%;
+  }
+  .buzzer-shadow {
+    fill: rgba(23, 42, 69, 0.16);
+  }
+  .buzzer-base {
+    fill: #e6d9c2;
+    stroke: #172a45;
+  }
+  .buzzer-rim {
+    fill: #fffdf7;
+    stroke: #172a45;
+  }
+  .buzzer-dome {
+    fill: #c0392b;
+    stroke: #172a45;
+  }
+  .buzzer-shine {
+    fill: rgba(255, 255, 255, 0.55);
+  }
+  :global(html.dark) .buzzer-base {
+    fill: #2b3d57;
+    stroke: #fffdf7;
+  }
+  :global(html.dark) .buzzer-rim {
+    fill: #213a5d;
+    stroke: #fffdf7;
+  }
+  :global(html.dark) .buzzer-dome {
+    stroke: #0b1626;
+  }
+  .taboo-buzzer-live {
+    animation: taboo-buzzer 0.5s ease;
+  }
+  .taboo-buzzer-live .buzzer-dome {
+    animation: taboo-buzzer-dome 0.5s ease;
+  }
   @keyframes taboo-buzzer {
-    20%, 60% { transform: translate(-2px, 0) rotate(-4deg); }
-    40%, 80% { transform: translate(2px, 0) rotate(4deg); }
+    20%,
+    60% {
+      transform: translate(-2px, 0) rotate(-4deg);
+    }
+    40%,
+    80% {
+      transform: translate(2px, 0) rotate(4deg);
+    }
   }
   @keyframes taboo-buzzer-dome {
-    30%, 70% { fill: #ffd34d; }
+    30%,
+    70% {
+      fill: #ffd34d;
+    }
   }
 
   /* A failed round shakes the whole little stage once. */
-  .taboo-buzz { animation: taboo-shake .45s ease; }
+  .taboo-buzz {
+    animation: taboo-shake 0.45s ease;
+  }
   @keyframes taboo-shake {
-    15%, 65% { translate: -4px 0; }
-    35%, 85% { translate: 4px 0; }
-    50% { translate: -2px 0; }
+    15%,
+    65% {
+      translate: -4px 0;
+    }
+    35%,
+    85% {
+      translate: 4px 0;
+    }
+    50% {
+      translate: -2px 0;
+    }
   }
 
-  @keyframes taboo-card-in { from { opacity: 0; scale: .82; rotate: -5deg; } }
+  @keyframes taboo-card-in {
+    from {
+      opacity: 0;
+      scale: 0.82;
+      rotate: -5deg;
+    }
+  }
 
   /* ---- forbidden words: stamped "do not say" chips ----------------------------------------- */
   .taboo-forbidden-label {
     display: inline-flex;
     align-items: center;
-    gap: .3rem;
-    padding: .08rem .55rem;
-    border: 1.5px dashed rgba(180, 54, 44, .6);
-    border-radius: .35rem;
+    gap: 0.3rem;
+    padding: 0.08rem 0.55rem;
+    border: 1.5px dashed rgba(180, 54, 44, 0.6);
+    border-radius: 0.35rem;
     color: #a33027;
-    font-size: .7rem;
+    font-size: 0.7rem;
     font-weight: 900;
-    letter-spacing: .12em;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
     rotate: -1deg;
   }
-  :global(html.dark) .taboo-forbidden-label { color: #f08a80; border-color: rgba(240, 138, 128, .55); }
+  :global(html.dark) .taboo-forbidden-label {
+    color: #f08a80;
+    border-color: rgba(240, 138, 128, 0.55);
+  }
   .taboo-chip {
     position: relative;
     display: inline-block;
-    padding: .18rem .5rem;
-    border: 1px solid rgba(23, 42, 69, .22);
+    padding: 0.18rem 0.5rem;
+    border: 1px solid rgba(23, 42, 69, 0.22);
     border-radius: 999px;
-    background: rgba(23, 42, 69, .04);
+    background: rgba(23, 42, 69, 0.04);
     color: #172a45;
-    font-size: .84rem;
+    font-size: 0.84rem;
     font-weight: 800;
     line-height: 1.3;
     overflow-wrap: anywhere;
   }
   .taboo-chip-forbidden {
-    padding: .2rem .55rem .28rem;
-    border: 2px solid rgba(180, 54, 44, .55);
-    border-radius: .4rem .3rem .45rem .35rem;
-    background:
-      repeating-linear-gradient(-45deg, rgba(180, 54, 44, .06) 0 4px, transparent 4px 8px),
-      #fffdf7;
+    padding: 0.2rem 0.55rem 0.28rem;
+    border: 2px solid rgba(180, 54, 44, 0.55);
+    border-radius: 0.4rem 0.3rem 0.45rem 0.35rem;
+    background: repeating-linear-gradient(-45deg, rgba(180, 54, 44, 0.06) 0 4px, transparent 4px 8px), #fffdf7;
     color: #a33027;
-    font-size: .82rem;
+    font-size: 0.82rem;
     font-weight: 900;
     rotate: -1deg;
-    box-shadow: 1.5px 2px 0 rgba(180, 54, 44, .18);
-    animation: taboo-chip-in .3s var(--ease-spring) both;
+    box-shadow: 1.5px 2px 0 rgba(180, 54, 44, 0.18);
+    animation: taboo-chip-in 0.3s var(--ease-spring) both;
   }
-  .taboo-chip-forbidden:nth-child(2n) { rotate: 1.2deg; }
-  .taboo-chip-forbidden:nth-child(3n) { rotate: -.6deg; }
-  .taboo-chip-text { position: relative; }
+  .taboo-chip-forbidden:nth-child(2n) {
+    rotate: 1.2deg;
+  }
+  .taboo-chip-forbidden:nth-child(3n) {
+    rotate: -0.6deg;
+  }
+  .taboo-chip-text {
+    position: relative;
+  }
   /* A marker scrawl under the word instead of a full blackout: the word stays readable. */
   .taboo-redact {
     position: absolute;
-    left: .4rem;
-    right: .4rem;
-    bottom: .24rem;
+    left: 0.4rem;
+    right: 0.4rem;
+    bottom: 0.24rem;
     height: 2px;
     border-radius: 2px;
     background: #b4362c;
-    opacity: .55;
-    transform: rotate(-.6deg);
+    opacity: 0.55;
+    transform: rotate(-0.6deg);
   }
-  @keyframes taboo-chip-in { from { opacity: 0; scale: .7; } }
+  @keyframes taboo-chip-in {
+    from {
+      opacity: 0;
+      scale: 0.7;
+    }
+  }
 
-  .taboo-chip-hit { border-color: rgba(52, 130, 77, .45); background: rgba(52, 130, 77, .12); color: #256b3c; }
-  :global(html.dark) .taboo-chip { border-color: rgba(255, 253, 247, .28); background: rgba(255, 253, 247, .06); color: #fffdf7; }
-  :global(html.dark) .taboo-chip-forbidden { border-color: rgba(240, 138, 128, .5); background: repeating-linear-gradient(-45deg, rgba(240, 138, 128, .08) 0 4px, transparent 4px 8px), #172a45; color: #f08a80; }
-  :global(html.dark) .taboo-chip-hit { border-color: rgba(127, 192, 143, .5); background: rgba(127, 192, 143, .13); color: #7fc08f; }
+  .taboo-chip-hit {
+    border-color: rgba(52, 130, 77, 0.45);
+    background: rgba(52, 130, 77, 0.12);
+    color: #256b3c;
+  }
+  :global(html.dark) .taboo-chip {
+    border-color: rgba(255, 253, 247, 0.28);
+    background: rgba(255, 253, 247, 0.06);
+    color: #fffdf7;
+  }
+  :global(html.dark) .taboo-chip-forbidden {
+    border-color: rgba(240, 138, 128, 0.5);
+    background: repeating-linear-gradient(-45deg, rgba(240, 138, 128, 0.08) 0 4px, transparent 4px 8px), #172a45;
+    color: #f08a80;
+  }
+  :global(html.dark) .taboo-chip-hit {
+    border-color: rgba(127, 192, 143, 0.5);
+    background: rgba(127, 192, 143, 0.13);
+    color: #7fc08f;
+  }
 
   /* ---- answer pad -------------------------------------------------------------------------- */
-  .taboo-label { color: #172a45; font-size: .8125rem; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }
-  :global(html.dark) .taboo-label { color: #fffdf7; }
-  .taboo-pad-count { color: rgba(23, 42, 69, .45); font-size: .72rem; font-weight: 800; font-variant-numeric: tabular-nums; }
-  .taboo-pad-max { opacity: .6; }
-  :global(html.dark) .taboo-pad-count { color: rgba(255, 253, 247, .5); }
+  .taboo-label {
+    color: #172a45;
+    font-size: 0.8125rem;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  :global(html.dark) .taboo-label {
+    color: #fffdf7;
+  }
+  .taboo-pad-count {
+    color: rgba(23, 42, 69, 0.45);
+    font-size: 0.72rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .taboo-pad-max {
+    opacity: 0.6;
+  }
+  :global(html.dark) .taboo-pad-count {
+    color: rgba(255, 253, 247, 0.5);
+  }
 
   .taboo-pad-sheet {
     position: relative;
-    border: 2px solid rgba(23, 42, 69, .5);
+    border: 2px solid rgba(23, 42, 69, 0.5);
     border-radius: 10px 7px 11px 8px;
     background:
-      linear-gradient(90deg, transparent 0 2.1rem, rgba(192, 57, 43, .32) 2.1rem calc(2.1rem + 1.5px), transparent calc(2.1rem + 1.5px)),
-      repeating-linear-gradient(180deg, transparent 0 calc(1.65rem - 1px), rgba(23, 42, 69, .14) calc(1.65rem - 1px) 1.65rem),
+      linear-gradient(
+        90deg,
+        transparent 0 2.1rem,
+        rgba(192, 57, 43, 0.32) 2.1rem calc(2.1rem + 1.5px),
+        transparent calc(2.1rem + 1.5px)
+      ),
+      repeating-linear-gradient(
+        180deg,
+        transparent 0 calc(1.65rem - 1px),
+        rgba(23, 42, 69, 0.14) calc(1.65rem - 1px) 1.65rem
+      ),
       #fffdf7;
-    box-shadow: 2px 3px 0 rgba(23, 42, 69, .14);
+    box-shadow: 2px 3px 0 rgba(23, 42, 69, 0.14);
     overflow: hidden;
   }
   :global(html.dark) .taboo-pad-sheet {
-    border-color: rgba(255, 253, 247, .3);
+    border-color: rgba(255, 253, 247, 0.3);
     background:
-      linear-gradient(90deg, transparent 0 2.1rem, rgba(240, 138, 128, .3) 2.1rem calc(2.1rem + 1.5px), transparent calc(2.1rem + 1.5px)),
-      repeating-linear-gradient(180deg, transparent 0 calc(1.65rem - 1px), rgba(255, 253, 247, .12) calc(1.65rem - 1px) 1.65rem),
+      linear-gradient(
+        90deg,
+        transparent 0 2.1rem,
+        rgba(240, 138, 128, 0.3) 2.1rem calc(2.1rem + 1.5px),
+        transparent calc(2.1rem + 1.5px)
+      ),
+      repeating-linear-gradient(
+        180deg,
+        transparent 0 calc(1.65rem - 1px),
+        rgba(255, 253, 247, 0.12) calc(1.65rem - 1px) 1.65rem
+      ),
       #172a45;
-    box-shadow: 2px 3px 0 rgba(0, 0, 0, .3);
+    box-shadow: 2px 3px 0 rgba(0, 0, 0, 0.3);
   }
   .taboo-pad-holes {
     position: absolute;
-    top: .6rem;
-    bottom: .6rem;
-    left: .55rem;
-    width: .5rem;
-    background: radial-gradient(circle, rgba(23, 42, 69, .28) 0 .16rem, transparent .17rem) 0 0 / .5rem 1.1rem repeat-y;
+    top: 0.6rem;
+    bottom: 0.6rem;
+    left: 0.55rem;
+    width: 0.5rem;
+    background: radial-gradient(circle, rgba(23, 42, 69, 0.28) 0 0.16rem, transparent 0.17rem) 0 0 / 0.5rem 1.1rem
+      repeat-y;
     pointer-events: none;
   }
-  :global(html.dark) .taboo-pad-holes { background: radial-gradient(circle, rgba(255, 253, 247, .3) 0 .16rem, transparent .17rem) 0 0 / .5rem 1.1rem repeat-y; }
+  :global(html.dark) .taboo-pad-holes {
+    background: radial-gradient(circle, rgba(255, 253, 247, 0.3) 0 0.16rem, transparent 0.17rem) 0 0 / 0.5rem 1.1rem
+      repeat-y;
+  }
 
   .taboo-input {
     display: block;
     width: 100%;
     min-height: 6.6rem;
-    padding: .55rem .8rem .55rem 2.6rem;
+    padding: 0.55rem 0.8rem 0.55rem 2.6rem;
     border: 0;
     background: transparent;
     color: #172a45;
@@ -645,160 +954,434 @@
     line-height: 1.65rem;
     resize: vertical;
   }
-  .taboo-input::placeholder { color: rgba(23, 42, 69, .4); font-weight: 600; }
-  .taboo-input:focus-visible { outline: 3px dashed #e6a527; outline-offset: -4px; border-radius: 8px; }
-  :global(html.dark) .taboo-input { color: #fffdf7; }
-  :global(html.dark) .taboo-input::placeholder { color: rgba(255, 253, 247, .42); }
+  .taboo-input::placeholder {
+    color: rgba(23, 42, 69, 0.4);
+    font-weight: 600;
+  }
+  .taboo-input:focus-visible {
+    outline: 3px dashed #e6a527;
+    outline-offset: -4px;
+    border-radius: 8px;
+  }
+  :global(html.dark) .taboo-input {
+    color: #fffdf7;
+  }
+  :global(html.dark) .taboo-input::placeholder {
+    color: rgba(255, 253, 247, 0.42);
+  }
 
   /* A thin ink line that fills as the explanation grows. */
-  .taboo-ink { height: 4px; margin-top: -.2rem; border-radius: 2px; background: rgba(23, 42, 69, .1); overflow: hidden; }
-  :global(html.dark) .taboo-ink { background: rgba(255, 253, 247, .12); }
-  .taboo-ink-fill { display: block; height: 100%; border-radius: 2px; background: linear-gradient(90deg, var(--skill-play), #e6a527); transition: width .18s ease; }
+  .taboo-ink {
+    height: 4px;
+    margin-top: -0.2rem;
+    border-radius: 2px;
+    background: rgba(23, 42, 69, 0.1);
+    overflow: hidden;
+  }
+  :global(html.dark) .taboo-ink {
+    background: rgba(255, 253, 247, 0.12);
+  }
+  .taboo-ink-fill {
+    display: block;
+    height: 100%;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--skill-play), #e6a527);
+    transition: width 0.18s ease;
+  }
 
-  .taboo-actions .btn-play { flex: 1 1 8rem; justify-content: center; }
+  .taboo-actions .btn-play {
+    flex: 1 1 8rem;
+    justify-content: center;
+  }
 
-  .taboo-hint { color: rgba(23, 42, 69, .65); }
-  :global(html.dark) .taboo-hint { color: rgba(255, 253, 247, .62); }
+  .taboo-hint {
+    color: rgba(23, 42, 69, 0.65);
+  }
+  :global(html.dark) .taboo-hint {
+    color: rgba(255, 253, 247, 0.62);
+  }
   .taboo-hint-bulb {
     flex: none;
-    width: .85rem;
-    height: .85rem;
-    border: 1.5px solid rgba(23, 42, 69, .5);
+    width: 0.85rem;
+    height: 0.85rem;
+    border: 1.5px solid rgba(23, 42, 69, 0.5);
     border-radius: 50% 50% 45% 45%;
     background: radial-gradient(circle at 40% 35%, #ffe9a8, #e6a527);
-    box-shadow: 0 0 0 2px rgba(230, 165, 39, .18);
+    box-shadow: 0 0 0 2px rgba(230, 165, 39, 0.18);
   }
-  :global(html.dark) .taboo-hint-bulb { border-color: rgba(255, 253, 247, .5); }
+  :global(html.dark) .taboo-hint-bulb {
+    border-color: rgba(255, 253, 247, 0.5);
+  }
 
   /* ---- round end --------------------------------------------------------------------------- */
   .taboo-final {
     position: relative;
     display: grid;
     justify-items: center;
-    gap: .5rem;
-    padding: 1.2rem .85rem 1rem;
-    border: 2px dashed rgba(23, 42, 69, .3);
+    gap: 0.5rem;
+    padding: 1.2rem 0.85rem 1rem;
+    border: 2px dashed rgba(23, 42, 69, 0.3);
     border-radius: 16px 10px 15px 11px / 11px 15px 10px 16px;
-    background: linear-gradient(180deg, rgba(230, 165, 39, .1), rgba(255, 253, 247, .6));
+    background: linear-gradient(180deg, rgba(230, 165, 39, 0.1), rgba(255, 253, 247, 0.6));
     text-align: center;
-    animation: taboo-final-in .5s var(--ease-spring) both;
+    animation: taboo-final-in 0.5s var(--ease-spring) both;
   }
-  :global(html.dark) .taboo-final { border-color: rgba(255, 253, 247, .22); background: linear-gradient(180deg, rgba(230, 165, 39, .12), rgba(23, 42, 69, .35)); }
-  .taboo-final-pass { border-color: color-mix(in oklch, #34824d 45%, transparent); }
-  .taboo-final-close { border-color: color-mix(in oklch, #c9832f 45%, transparent); }
-  .taboo-final-fail { border-color: color-mix(in oklch, #b54442 40%, transparent); }
-  .taboo-final-skip { border-color: color-mix(in oklch, #a45e38 35%, transparent); }
-  @keyframes taboo-final-in { from { opacity: 0; translate: 0 .6rem; scale: .96; } }
+  :global(html.dark) .taboo-final {
+    border-color: rgba(255, 253, 247, 0.22);
+    background: linear-gradient(180deg, rgba(230, 165, 39, 0.12), rgba(23, 42, 69, 0.35));
+  }
+  .taboo-final-pass {
+    border-color: color-mix(in oklch, #34824d 45%, transparent);
+  }
+  .taboo-final-close {
+    border-color: color-mix(in oklch, #c9832f 45%, transparent);
+  }
+  .taboo-final-fail {
+    border-color: color-mix(in oklch, #b54442 40%, transparent);
+  }
+  .taboo-final-skip {
+    border-color: color-mix(in oklch, #a45e38 35%, transparent);
+  }
+  @keyframes taboo-final-in {
+    from {
+      opacity: 0;
+      translate: 0 0.6rem;
+      scale: 0.96;
+    }
+  }
 
   /* The verdict stamp: double inked border, a mark and the score, landing tilted. */
   .taboo-stamp {
     display: grid;
     justify-items: center;
-    gap: .02rem;
+    gap: 0.02rem;
     min-width: 5.6rem;
-    padding: .35rem .7rem .4rem;
+    padding: 0.35rem 0.7rem 0.4rem;
     border: 3px double currentColor;
-    border-radius: .5rem;
-    background: rgba(255, 253, 247, .65);
+    border-radius: 0.5rem;
+    background: rgba(255, 253, 247, 0.65);
     color: #a45e38;
-    opacity: .92;
+    opacity: 0.92;
     rotate: -7deg;
     transform-origin: 50% 60%;
-    animation: taboo-stamp .45s cubic-bezier(.2, 1.4, .4, 1) both;
+    animation: taboo-stamp 0.45s cubic-bezier(0.2, 1.4, 0.4, 1) both;
   }
-  :global(html.dark) .taboo-stamp { background: rgba(23, 42, 69, .55); }
-  .taboo-stamp-pass { color: #256b3c; }
-  .taboo-stamp-close { color: #a45e38; }
-  .taboo-stamp-fail { color: #a33027; }
-  .taboo-stamp-stars { font-size: .55rem; letter-spacing: .25em; line-height: 1; }
-  .taboo-stamp-mark { font-size: 1.15rem; font-weight: 900; line-height: 1; }
-  .taboo-stamp-score { font-family: 'DM Serif Display', serif; font-size: 1.3rem; line-height: 1; font-variant-numeric: tabular-nums; }
+  :global(html.dark) .taboo-stamp {
+    background: rgba(23, 42, 69, 0.55);
+  }
+  .taboo-stamp-pass {
+    color: #256b3c;
+  }
+  .taboo-stamp-close {
+    color: #a45e38;
+  }
+  .taboo-stamp-fail {
+    color: #a33027;
+  }
+  .taboo-stamp-stars {
+    font-size: 0.55rem;
+    letter-spacing: 0.25em;
+    line-height: 1;
+  }
+  .taboo-stamp-mark {
+    font-size: 1.15rem;
+    font-weight: 900;
+    line-height: 1;
+  }
+  .taboo-stamp-score {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.3rem;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
   @keyframes taboo-stamp {
-    from { opacity: 0; scale: 1.7; }
-    60% { opacity: 1; scale: .95; }
-    to { scale: 1; }
+    from {
+      opacity: 0;
+      scale: 1.7;
+    }
+    60% {
+      opacity: 1;
+      scale: 0.95;
+    }
+    to {
+      scale: 1;
+    }
   }
 
-  .taboo-verdict { margin: 0; font-size: .95rem; font-weight: 900; line-height: 1.35; }
-  .taboo-pass { color: #256b3c; }
-  .taboo-close { color: #a45e38; }
-  .taboo-fail { color: #a33027; }
-  .taboo-note { margin: 0; color: rgba(23, 42, 69, .7); font-size: .8125rem; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }
-  .taboo-note-error { color: #a33027; text-transform: none; letter-spacing: 0; font-size: .875rem; }
-  .taboo-skipped { margin: 0; color: #a45e38; font-size: .84rem; font-weight: 800; }
+  .taboo-verdict {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 900;
+    line-height: 1.35;
+  }
+  .taboo-pass {
+    color: #256b3c;
+  }
+  .taboo-close {
+    color: #a45e38;
+  }
+  .taboo-fail {
+    color: #a33027;
+  }
+  .taboo-note {
+    margin: 0;
+    color: rgba(23, 42, 69, 0.7);
+    font-size: 0.8125rem;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .taboo-note-error {
+    color: #a33027;
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 0.875rem;
+  }
+  .taboo-skipped {
+    margin: 0;
+    color: #a45e38;
+    font-size: 0.84rem;
+    font-weight: 800;
+  }
 
-  .taboo-definition { border: 1px solid rgba(23, 42, 69, .16); background: rgba(23, 42, 69, .04); text-align: center; }
-  .taboo-definition-label { margin: 0; color: rgba(23, 42, 69, .55); font-size: .72rem; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
-  .taboo-definition-text { margin: 0; color: rgba(23, 42, 69, .82); font-size: .9rem; font-weight: 700; line-height: 1.45; }
-  .taboo-spelling { margin: 0; color: #a45e38; font-family: 'DM Serif Display', serif; font-size: 1.05rem; }
-  :global(html.dark) .taboo-definition { border-color: rgba(255, 253, 247, .18); background: rgba(255, 253, 247, .05); }
-  :global(html.dark) .taboo-definition-label { color: rgba(255, 253, 247, .55); }
-  :global(html.dark) .taboo-definition-text { color: rgba(255, 253, 247, .82); }
-  :global(html.dark) .taboo-spelling { color: #e6a527; }
-  :global(html.dark) .taboo-note { color: rgba(255, 253, 247, .62); }
-  :global(html.dark) .taboo-pass { color: #7fc08f; }
-  :global(html.dark) .taboo-close { color: #e6a527; }
+  .taboo-definition {
+    border: 1px solid rgba(23, 42, 69, 0.16);
+    background: rgba(23, 42, 69, 0.04);
+    text-align: center;
+  }
+  .taboo-definition-label {
+    margin: 0;
+    color: rgba(23, 42, 69, 0.55);
+    font-size: 0.72rem;
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .taboo-definition-text {
+    margin: 0;
+    color: rgba(23, 42, 69, 0.82);
+    font-size: 0.9rem;
+    font-weight: 700;
+    line-height: 1.45;
+  }
+  .taboo-spelling {
+    margin: 0;
+    color: #a45e38;
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.05rem;
+  }
+  :global(html.dark) .taboo-definition {
+    border-color: rgba(255, 253, 247, 0.18);
+    background: rgba(255, 253, 247, 0.05);
+  }
+  :global(html.dark) .taboo-definition-label {
+    color: rgba(255, 253, 247, 0.55);
+  }
+  :global(html.dark) .taboo-definition-text {
+    color: rgba(255, 253, 247, 0.82);
+  }
+  :global(html.dark) .taboo-spelling {
+    color: #e6a527;
+  }
+  :global(html.dark) .taboo-note {
+    color: rgba(255, 253, 247, 0.62);
+  }
+  :global(html.dark) .taboo-pass {
+    color: #7fc08f;
+  }
+  :global(html.dark) .taboo-close {
+    color: #e6a527;
+  }
   :global(html.dark) .taboo-fail,
-  :global(html.dark) .taboo-note-error { color: #f08a80; }
-  :global(html.dark) .taboo-skipped { color: #e6a527; }
+  :global(html.dark) .taboo-note-error {
+    color: #f08a80;
+  }
+  :global(html.dark) .taboo-skipped {
+    color: #e6a527;
+  }
 
   /* ---- combo ------------------------------------------------------------------------------- */
-  .taboo-combo { margin: 0; display: inline-flex; align-items: center; gap: .35rem; justify-self: center; padding: .28rem .75rem; border: 2px solid #d97706; border-radius: 999px; background: rgba(251, 191, 36, .18); color: #92400e; font-size: .8rem; font-weight: 900; letter-spacing: .02em; box-shadow: 2px 2px 0 rgba(146, 64, 14, .18); animation: taboo-combo-pop .38s cubic-bezier(.34, 1.56, .64, 1) both; }
-  .taboo-combo :global(.taboo-combo-icon) { width: 1rem; height: 1rem; flex: none; }
-  :global(html.dark) .taboo-combo { background: rgba(251, 191, 36, .14); color: #fcd34d; border-color: #f59e0b; }
-  @keyframes taboo-combo-pop { 0% { opacity: 0; transform: scale(.7) translateY(.3rem); } 60% { transform: scale(1.08) translateY(-.05rem); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
+  .taboo-combo {
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    justify-self: center;
+    padding: 0.28rem 0.75rem;
+    border: 2px solid #d97706;
+    border-radius: 999px;
+    background: rgba(251, 191, 36, 0.18);
+    color: #92400e;
+    font-size: 0.8rem;
+    font-weight: 900;
+    letter-spacing: 0.02em;
+    box-shadow: 2px 2px 0 rgba(146, 64, 14, 0.18);
+    animation: taboo-combo-pop 0.38s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+  .taboo-combo :global(.taboo-combo-icon) {
+    width: 1rem;
+    height: 1rem;
+    flex: none;
+  }
+  :global(html.dark) .taboo-combo {
+    background: rgba(251, 191, 36, 0.14);
+    color: #fcd34d;
+    border-color: #f59e0b;
+  }
+  @keyframes taboo-combo-pop {
+    0% {
+      opacity: 0;
+      transform: scale(0.7) translateY(0.3rem);
+    }
+    60% {
+      transform: scale(1.08) translateY(-0.05rem);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+  }
 
   /* ---- wings ------------------------------------------------------------------------------- */
   .taboo-marquee {
     position: relative;
     display: grid;
     justify-items: center;
-    gap: .55rem;
+    gap: 0.55rem;
     /* The paper caps the wing column well below 14rem, so a fixed width would be clipped. */
     width: min(14rem, 100%);
     padding: 1.3rem 1rem 1.5rem;
     border: 2px solid #172a45;
     border-radius: 14px 9px 13px 10px / 10px 13px 9px 14px;
-    background: radial-gradient(circle at 50% 0%, rgba(230, 165, 39, .18), transparent 65%), #fffdf7;
-    box-shadow: 5px 6px 0 rgba(23, 42, 69, .16);
+    background: radial-gradient(circle at 50% 0%, rgba(230, 165, 39, 0.18), transparent 65%), #fffdf7;
+    box-shadow: 5px 6px 0 rgba(23, 42, 69, 0.16);
     rotate: -2.5deg;
   }
-  :global(html.dark) .taboo-marquee { background: radial-gradient(circle at 50% 0%, rgba(230, 165, 39, .16), transparent 65%), #213a5d; border-color: rgba(255, 253, 247, .4); box-shadow: 5px 6px 0 rgba(0, 0, 0, .28); }
-  .taboo-marquee-bulbs { width: 100%; height: .5rem; background: radial-gradient(circle, #e6a527 0 .16rem, transparent .17rem) 0 50% / .9rem .5rem repeat-x; opacity: .85; }
-  .taboo-marquee-title { margin: 0; color: #172a45; font-family: 'DM Serif Display', serif; font-size: 1.55rem; line-height: 1.05; text-align: center; }
-  :global(html.dark) .taboo-marquee-title { color: #fffdf7; }
-  .taboo-marquee-rule { width: 80%; height: 2px; background: currentColor; opacity: .22; }
-  .taboo-marquee-kicker { margin: 0; color: #a45e38; font-size: .72rem; font-weight: 900; letter-spacing: .08em; line-height: 1.3; text-align: center; text-transform: uppercase; }
-  :global(html.dark) .taboo-marquee-kicker { color: #e6a527; }
+  :global(html.dark) .taboo-marquee {
+    background: radial-gradient(circle at 50% 0%, rgba(230, 165, 39, 0.16), transparent 65%), #213a5d;
+    border-color: rgba(255, 253, 247, 0.4);
+    box-shadow: 5px 6px 0 rgba(0, 0, 0, 0.28);
+  }
+  .taboo-marquee-bulbs {
+    width: 100%;
+    height: 0.5rem;
+    background: radial-gradient(circle, #e6a527 0 0.16rem, transparent 0.17rem) 0 50% / 0.9rem 0.5rem repeat-x;
+    opacity: 0.85;
+  }
+  .taboo-marquee-title {
+    margin: 0;
+    color: #172a45;
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.55rem;
+    line-height: 1.05;
+    text-align: center;
+  }
+  :global(html.dark) .taboo-marquee-title {
+    color: #fffdf7;
+  }
+  .taboo-marquee-rule {
+    width: 80%;
+    height: 2px;
+    background: currentColor;
+    opacity: 0.22;
+  }
+  .taboo-marquee-kicker {
+    margin: 0;
+    color: #a45e38;
+    font-size: 0.72rem;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    line-height: 1.3;
+    text-align: center;
+    text-transform: uppercase;
+  }
+  :global(html.dark) .taboo-marquee-kicker {
+    color: #e6a527;
+  }
 
-  .taboo-prize { width: min(clamp(9rem, 12vw, 12rem), 100%); height: auto; rotate: 1.5deg; filter: drop-shadow(0 10px 10px rgba(23, 42, 69, .12)); }
-  .prize-line { fill: none; stroke: #172a45; }
-  .prize-base { fill: #e6d9c2; stroke: #172a45; }
-  .prize-rim { fill: #fffdf7; stroke: #172a45; }
-  .prize-dome { fill: #c0392b; stroke: #172a45; }
-  .prize-shine { fill: rgba(255, 255, 255, .55); }
-  .prize-star { fill: #e6a527; stroke: #172a45; }
-  .prize-spark { fill: #e6a527; opacity: .7; }
-  .prize-shadow { fill: rgba(23, 42, 69, .16); }
-  :global(html.dark) .prize-line { stroke: #fffdf7; }
-  :global(html.dark) .prize-base { fill: #2b3d57; stroke: #fffdf7; }
-  :global(html.dark) .prize-rim { fill: #213a5d; stroke: #fffdf7; }
-  :global(html.dark) .prize-dome { stroke: #0b1626; }
-  :global(html.dark) .prize-star { stroke: #0b1626; }
+  .taboo-prize {
+    width: min(clamp(9rem, 12vw, 12rem), 100%);
+    height: auto;
+    rotate: 1.5deg;
+    filter: drop-shadow(0 10px 10px rgba(23, 42, 69, 0.12));
+  }
+  .prize-line {
+    fill: none;
+    stroke: #172a45;
+  }
+  .prize-base {
+    fill: #e6d9c2;
+    stroke: #172a45;
+  }
+  .prize-rim {
+    fill: #fffdf7;
+    stroke: #172a45;
+  }
+  .prize-dome {
+    fill: #c0392b;
+    stroke: #172a45;
+  }
+  .prize-shine {
+    fill: rgba(255, 255, 255, 0.55);
+  }
+  .prize-star {
+    fill: #e6a527;
+    stroke: #172a45;
+  }
+  .prize-spark {
+    fill: #e6a527;
+    opacity: 0.7;
+  }
+  .prize-shadow {
+    fill: rgba(23, 42, 69, 0.16);
+  }
+  :global(html.dark) .prize-line {
+    stroke: #fffdf7;
+  }
+  :global(html.dark) .prize-base {
+    fill: #2b3d57;
+    stroke: #fffdf7;
+  }
+  :global(html.dark) .prize-rim {
+    fill: #213a5d;
+    stroke: #fffdf7;
+  }
+  :global(html.dark) .prize-dome {
+    stroke: #0b1626;
+  }
+  :global(html.dark) .prize-star {
+    stroke: #0b1626;
+  }
 
   /* The wings only earn their space once the paper is at its widest (it tops out at 900px), so
      they appear from 1280px rather than at 900px where the column is barely a sliver. */
   @media (min-width: 1280px) {
-    .taboo-set { grid-template-columns: minmax(0, 1fr) minmax(0, 30rem) minmax(0, 1fr); align-items: center; }
-    .taboo-wing { display: grid; justify-items: center; }
-    .taboo-wing-left { justify-items: end; }
-    .taboo-wing-right { justify-items: start; }
+    .taboo-set {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 30rem) minmax(0, 1fr);
+      align-items: center;
+    }
+    .taboo-wing {
+      display: grid;
+      justify-items: center;
+    }
+    .taboo-wing-left {
+      justify-items: end;
+    }
+    .taboo-wing-right {
+      justify-items: start;
+    }
   }
 
   @media (max-width: 420px) {
-    .taboo-panel { padding: .8rem .65rem 1rem; }
-    .taboo-showcase { padding-inline: 1.6rem; }
-    .taboo-chip-forbidden { font-size: .76rem; }
+    .taboo-panel {
+      padding: 0.8rem 0.65rem 1rem;
+    }
+    .taboo-showcase {
+      padding-inline: 1.6rem;
+    }
+    .taboo-chip-forbidden {
+      font-size: 0.76rem;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -809,9 +1392,16 @@
     .taboo-combo,
     .taboo-buzz,
     .taboo-buzzer-live,
-    .taboo-buzzer-live .buzzer-dome { animation: none; }
-    .taboo-lamp:not(.taboo-lamp-pass):not(.taboo-lamp-close):not(.taboo-lamp-fail):not(.taboo-lamp-skip) .taboo-lamp-dot { animation: none; }
+    .taboo-buzzer-live .buzzer-dome {
+      animation: none;
+    }
+    .taboo-lamp:not(.taboo-lamp-pass):not(.taboo-lamp-close):not(.taboo-lamp-fail):not(.taboo-lamp-skip)
+      .taboo-lamp-dot {
+      animation: none;
+    }
     .taboo-ink-fill,
-    .taboo-lamp-dot { transition: none; }
+    .taboo-lamp-dot {
+      transition: none;
+    }
   }
 </style>

@@ -26,7 +26,7 @@
     improved: 'Improved',
     fixed: 'Fixes',
     migration: 'Migration',
-    known: 'Known issues'
+    known: 'Known issues',
   };
 
   // Read on every opening, before the newest release counts as seen, so the badges last this visit.
@@ -63,7 +63,9 @@
             <h3 class={type}>{sectionTitle[type]}</h3>
             {#each groups as group}
               {#if group.scope}<h4 class="changelog-scope" dir="ltr">{group.scope}</h4>{/if}
-              <ul>{#each group.entries as entry}<li>{entry}</li>{/each}</ul>
+              <ul>
+                {#each group.entries as entry}<li>{entry}</li>{/each}
+              </ul>
             {/each}
           {/if}
         {/each}
@@ -73,29 +75,137 @@
 </BottomSheet>
 
 <style>
-  .changelog-version { display:flex;flex-wrap:wrap;justify-content:space-between;gap:.2rem .6rem;margin:0;color:#596477;font-size:.8125rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase; }
-  .changelog-release { padding:.65rem .8rem; scroll-margin-top:1rem; }
-  .changelog-release summary { display:grid;grid-template-columns:1fr auto;align-items:center;gap:.2rem .6rem;cursor:pointer;list-style:none; }
-  .changelog-release summary::-webkit-details-marker { display:none; }
-  .changelog-release summary:focus-visible { outline:2px solid #e6a527;outline-offset:3px;border-radius:.4rem; }
-  .changelog-when { display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;min-width:0; }
-  .changelog-badge { padding:.05rem .4rem;border-radius:999px;background:#e6a527;color:#172a45;font-size:.6875rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase; }
-  .changelog-date { color:#a45e38;font-size:.8125rem;font-weight:900;letter-spacing:.04em;text-transform:uppercase; }
-  .changelog-title { grid-column:1 / -1;color:#243449;font-size:.95rem;font-weight:800;line-height:1.35; }
-  .changelog-chevron { grid-row:1;grid-column:2;display:grid;place-items:center;color:#596477;transition:rotate .2s ease; }
-  .changelog-chevron :global(svg) { width:1.2rem;height:1.2rem; }
-  .changelog-release[open] .changelog-chevron { rotate:180deg; }
-  .changelog-details h3 { margin:.65rem 0 .2rem;color:#a45e38;font-size:.6875rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase; }
-  .changelog-details ul { margin:0;padding-inline-start:1.05rem;list-style:disc;font-size:.875rem;line-height:1.45; }
-  .changelog-scope { margin:.45rem 0 .1rem;color:#5b6475;font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase; }
-  .changelog-details li { margin-block:.15rem; }
-  .changelog-details li::marker { color:#e6a527; }
-  .changelog-details h3.fixed { color:#34824d; }
-  :global(html.dark) .changelog-version { color:rgba(255,253,247,.68); }
-  :global(html.dark) .changelog-details h3 { color:#e6a527; }
-  :global(html.dark) .changelog-details h3.fixed { color:#7fc29b; }
-  @media (prefers-reduced-motion: reduce) { .changelog-chevron { transition:none; } }
-  :global(html.dark) .changelog-date { color:#f0c06a; }
-  :global(html.dark) .changelog-title { color:rgba(255,253,247,.9); }
-  :global(html.dark) .changelog-chevron { color:rgba(255,253,247,.6); }
+  .changelog-version {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.2rem 0.6rem;
+    margin: 0;
+    color: #596477;
+    font-size: 0.8125rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .changelog-release {
+    padding: 0.65rem 0.8rem;
+    scroll-margin-top: 1rem;
+  }
+  .changelog-release summary {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 0.2rem 0.6rem;
+    cursor: pointer;
+    list-style: none;
+  }
+  .changelog-release summary::-webkit-details-marker {
+    display: none;
+  }
+  .changelog-release summary:focus-visible {
+    outline: 2px solid #e6a527;
+    outline-offset: 3px;
+    border-radius: 0.4rem;
+  }
+  .changelog-when {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    min-width: 0;
+  }
+  .changelog-badge {
+    padding: 0.05rem 0.4rem;
+    border-radius: 999px;
+    background: #e6a527;
+    color: #172a45;
+    font-size: 0.6875rem;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .changelog-date {
+    color: #a45e38;
+    font-size: 0.8125rem;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .changelog-title {
+    grid-column: 1 / -1;
+    color: #243449;
+    font-size: 0.95rem;
+    font-weight: 800;
+    line-height: 1.35;
+  }
+  .changelog-chevron {
+    grid-row: 1;
+    grid-column: 2;
+    display: grid;
+    place-items: center;
+    color: #596477;
+    transition: rotate 0.2s ease;
+  }
+  .changelog-chevron :global(svg) {
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+  .changelog-release[open] .changelog-chevron {
+    rotate: 180deg;
+  }
+  .changelog-details h3 {
+    margin: 0.65rem 0 0.2rem;
+    color: #a45e38;
+    font-size: 0.6875rem;
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .changelog-details ul {
+    margin: 0;
+    padding-inline-start: 1.05rem;
+    list-style: disc;
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+  .changelog-scope {
+    margin: 0.45rem 0 0.1rem;
+    color: #5b6475;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .changelog-details li {
+    margin-block: 0.15rem;
+  }
+  .changelog-details li::marker {
+    color: #e6a527;
+  }
+  .changelog-details h3.fixed {
+    color: #34824d;
+  }
+  :global(html.dark) .changelog-version {
+    color: rgba(255, 253, 247, 0.68);
+  }
+  :global(html.dark) .changelog-details h3 {
+    color: #e6a527;
+  }
+  :global(html.dark) .changelog-details h3.fixed {
+    color: #7fc29b;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .changelog-chevron {
+      transition: none;
+    }
+  }
+  :global(html.dark) .changelog-date {
+    color: #f0c06a;
+  }
+  :global(html.dark) .changelog-title {
+    color: rgba(255, 253, 247, 0.9);
+  }
+  :global(html.dark) .changelog-chevron {
+    color: rgba(255, 253, 247, 0.6);
+  }
 </style>

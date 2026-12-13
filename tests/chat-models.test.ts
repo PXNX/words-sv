@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { chatModel, chatModels, isRecommended, likelyFits, recommendedFor, webllmId } from '../src/lib/conversation/models.js';
+import {
+  chatModel,
+  chatModels,
+  isRecommended,
+  likelyFits,
+  recommendedFor,
+  webllmId,
+} from '../src/lib/conversation/models.js';
 
 describe('chat models', () => {
   it('falls back to the default model for unknown ids', () => {

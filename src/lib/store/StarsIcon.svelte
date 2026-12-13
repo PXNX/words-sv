@@ -5,5 +5,12 @@
 <img src="/telegram-star.svg" alt="" aria-hidden="true" class="stars-icon" />
 
 <style>
-  .stars-icon { display:inline-block;flex:none;width:1.1em;height:1em;object-fit:contain;vertical-align:-.08em; }
+  .stars-icon {
+    display: inline-block;
+    flex: none;
+    width: 1.1em;
+    height: 1em;
+    object-fit: contain;
+    vertical-align: -0.08em;
+  }
 </style>

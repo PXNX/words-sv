@@ -65,7 +65,13 @@ export function articleFocus(ledger: readonly { item: string; entry: ReviewEntry
  * Draws `count` distinct words, each with probability proportional to its weight (plus `base`,
  * so even unmarked words get a chance and stories stay varied).
  */
-export function sampleWeighted(words: readonly string[], weights: ReadonlyMap<string, number>, count: number, random: () => number = Math.random, base = 0.5): string[] {
+export function sampleWeighted(
+  words: readonly string[],
+  weights: ReadonlyMap<string, number>,
+  count: number,
+  random: () => number = Math.random,
+  base = 0.5,
+): string[] {
   const pool = [...new Set(words)].map((word) => ({ word, weight: (weights.get(word) ?? 0) + base }));
   const chosen: string[] = [];
   while (chosen.length < count && pool.length) {

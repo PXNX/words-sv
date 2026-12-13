@@ -8,7 +8,11 @@ export function meteredReason(connection: ConnectionInfo | null | undefined): Me
   if (!connection) return null;
   if (connection.saveData) return 'save-data';
   if (connection.type === 'cellular') return 'cellular';
-  if (connection.type === undefined && (connection.effectiveType === '2g' || connection.effectiveType === 'slow-2g' || connection.effectiveType === '3g')) return 'slow';
+  if (
+    connection.type === undefined &&
+    (connection.effectiveType === '2g' || connection.effectiveType === 'slow-2g' || connection.effectiveType === '3g')
+  )
+    return 'slow';
   return null;
 }
 

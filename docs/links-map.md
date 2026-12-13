@@ -14,66 +14,66 @@ Measured on 2026-12-10 by walking every route of the running app (German UI, fre
 
 Every target that a single page links to more than once:
 
-| Page | Target | Links on that page |
-| --- | --- | ---: |
-| `/` | `/grammar` | 5 |
-| `/` | `/circle/definitions` | 2 |
-| `/` | `/grammar/topics` | 2 |
-| `/` | `/progress` | 2 |
-| `/` | `/stories` | 2 |
-| `/` | `/vocab` | 2 |
-| `/dictionary` | `/dictionary` | 2 |
-| `/progress` | `/grammar` | 2 |
-| `/settings` | `/privacy` | 3 |
-| `/settings` | `/terms` | 2 |
-| `/settings` | `/withdrawal` | 2 |
-| `/terms` | `/imprint` | 2 |
-| `/terms` | `/withdrawal` | 2 |
-| `/withdrawal` | `/privacy` | 2 |
+| Page          | Target                | Links on that page |
+| ------------- | --------------------- | -----------------: |
+| `/`           | `/grammar`            |                  5 |
+| `/`           | `/circle/definitions` |                  2 |
+| `/`           | `/grammar/topics`     |                  2 |
+| `/`           | `/progress`           |                  2 |
+| `/`           | `/stories`            |                  2 |
+| `/`           | `/vocab`              |                  2 |
+| `/dictionary` | `/dictionary`         |                  2 |
+| `/progress`   | `/grammar`            |                  2 |
+| `/settings`   | `/privacy`            |                  3 |
+| `/settings`   | `/terms`              |                  2 |
+| `/settings`   | `/withdrawal`         |                  2 |
+| `/terms`      | `/imprint`            |                  2 |
+| `/terms`      | `/withdrawal`         |                  2 |
+| `/withdrawal` | `/privacy`            |                  2 |
 
 ## Summary
 
-| Page | Outgoing links | Distinct targets | Most linked target |
-| --- | ---: | ---: | --- |
-| `/` | 37 | 28 | `/grammar` (5) |
-| `/admin` | 0 | 0 | – |
-| `/alltag` | 0 | 0 | – |
-| `/anagram` | 0 | 0 | – |
-| `/circle` | 0 | 0 | – |
-| `/circle/definitions` | 0 | 0 | – |
-| `/credits` | 4 | 4 | `/imprint` (1) |
-| `/dictionary` | 6 | 5 | `/dictionary` (2) |
-| `/grammar` | 0 | 0 | – |
-| `/grammar/topics` | 0 | 0 | – |
-| `/hangman` | 0 | 0 | – |
-| `/imprint` | 4 | 4 | `/imprint` (1) |
-| `/insights` | 0 | 0 | – |
-| `/join` | 1 | 1 | `/` (1) |
-| `/listen` | 0 | 0 | – |
-| `/listening-lab` | 0 | 0 | – |
-| `/mock` | 0 | 0 | – |
-| `/pairs` | 0 | 0 | – |
-| `/placement` | 0 | 0 | – |
-| `/privacy` | 4 | 4 | `/imprint` (1) |
-| `/profile` | 5 | 5 | `/` (1) |
-| `/progress` | 16 | 15 | `/grammar` (2) |
-| `/pronunciation` | 0 | 0 | – |
-| `/reading` | 0 | 0 | – |
-| `/repeat` | 5 | 5 | `/` (1) |
-| `/scribble` | 0 | 0 | – |
-| `/script` | 1 | 1 | `/settings` (1) |
-| `/sentence` | 0 | 0 | – |
-| `/sentence/full` | 0 | 0 | – |
-| `/settings` | 17 | 13 | `/privacy` (3) |
-| `/settings/voices` | 1 | 1 | `/settings` (1) |
-| `/shadowing` | 0 | 0 | – |
-| `/speaking` | 0 | 0 | – |
-| `/stories` | 0 | 0 | – |
-| `/taboo` | 0 | 0 | – |
-| `/terms` | 6 | 4 | `/imprint` (2) |
-| `/vocab` | 0 | 0 | – |
-| `/withdrawal` | 5 | 4 | `/privacy` (2) |
-| `/wordle` | 0 | 0 | – |
+| Page                  | Outgoing links | Distinct targets | Most linked target |
+| --------------------- | -------------: | ---------------: | ------------------ |
+| `/`                   |             37 |               28 | `/grammar` (5)     |
+| `/admin`              |              0 |                0 | –                  |
+| `/alltag`             |              0 |                0 | –                  |
+| `/anagram`            |              0 |                0 | –                  |
+| `/circle`             |              0 |                0 | –                  |
+| `/circle/definitions` |              0 |                0 | –                  |
+| `/credits`            |              4 |                4 | `/imprint` (1)     |
+| `/dictionary`         |              6 |                5 | `/dictionary` (2)  |
+| `/grammar`            |              0 |                0 | –                  |
+| `/grammar/topics`     |              0 |                0 | –                  |
+| `/hangman`            |              0 |                0 | –                  |
+| `/imprint`            |              4 |                4 | `/imprint` (1)     |
+| `/insights`           |              0 |                0 | –                  |
+| `/join`               |              1 |                1 | `/` (1)            |
+| `/listen`             |              0 |                0 | –                  |
+| `/listening-lab`      |              0 |                0 | –                  |
+| `/mock`               |              0 |                0 | –                  |
+| `/pairs`              |              0 |                0 | –                  |
+| `/placement`          |              0 |                0 | –                  |
+| `/privacy`            |              4 |                4 | `/imprint` (1)     |
+| `/profile`            |              5 |                5 | `/` (1)            |
+| `/progress`           |             16 |               15 | `/grammar` (2)     |
+| `/pronunciation`      |              0 |                0 | –                  |
+| `/reading`            |              0 |                0 | –                  |
+| `/repeat`             |              5 |                5 | `/` (1)            |
+| `/scribble`           |              0 |                0 | –                  |
+| `/script`             |              1 |                1 | `/settings` (1)    |
+| `/sentence`           |              0 |                0 | –                  |
+| `/sentence/full`      |              0 |                0 | –                  |
+| `/settings`           |             17 |               13 | `/privacy` (3)     |
+| `/settings/voices`    |              1 |                1 | `/settings` (1)    |
+| `/shadowing`          |              0 |                0 | –                  |
+| `/speaking`           |              0 |                0 | –                  |
+| `/stories`            |              0 |                0 | –                  |
+| `/taboo`              |              0 |                0 | –                  |
+| `/terms`              |              6 |                4 | `/imprint` (2)     |
+| `/vocab`              |              0 |                0 | –                  |
+| `/withdrawal`         |              5 |                4 | `/privacy` (2)     |
+| `/wordle`             |              0 |                0 | –                  |
 
 ## Hub pages
 
@@ -116,36 +116,36 @@ flowchart LR
   home -->|1| p_wordle["/wordle"]
 ```
 
-| Links to | Count |
-| --- | ---: |
-| [`/grammar`](/grammar) | 5 |
-| [`/circle/definitions`](/circle/definitions) | 2 |
-| [`/grammar/topics`](/grammar/topics) | 2 |
-| [`/progress`](/progress) | 2 |
-| [`/stories`](/stories) | 2 |
-| [`/vocab`](/vocab) | 2 |
-| [`/`](/) | 1 |
-| [`/alltag`](/alltag) | 1 |
-| [`/anagram`](/anagram) | 1 |
-| [`/circle`](/circle) | 1 |
-| [`/conversation`](/conversation) | 1 |
-| [`/dictionary`](/dictionary) | 1 |
-| [`/hangman`](/hangman) | 1 |
-| [`/listen`](/listen) | 1 |
-| [`/listening-lab`](/listening-lab) | 1 |
-| [`/pairs`](/pairs) | 1 |
-| [`/profile`](/profile) | 1 |
-| [`/pronunciation`](/pronunciation) | 1 |
-| [`/reading`](/reading) | 1 |
-| [`/repeat`](/repeat) | 1 |
-| [`/scribble`](/scribble) | 1 |
-| [`/sentence`](/sentence) | 1 |
-| [`/sentence/full`](/sentence/full) | 1 |
-| [`/settings`](/settings) | 1 |
-| [`/shadowing`](/shadowing) | 1 |
-| [`/speaking`](/speaking) | 1 |
-| [`/taboo`](/taboo) | 1 |
-| [`/wordle`](/wordle) | 1 |
+| Links to                                     | Count |
+| -------------------------------------------- | ----: |
+| [`/grammar`](/grammar)                       |     5 |
+| [`/circle/definitions`](/circle/definitions) |     2 |
+| [`/grammar/topics`](/grammar/topics)         |     2 |
+| [`/progress`](/progress)                     |     2 |
+| [`/stories`](/stories)                       |     2 |
+| [`/vocab`](/vocab)                           |     2 |
+| [`/`](/)                                     |     1 |
+| [`/alltag`](/alltag)                         |     1 |
+| [`/anagram`](/anagram)                       |     1 |
+| [`/circle`](/circle)                         |     1 |
+| [`/conversation`](/conversation)             |     1 |
+| [`/dictionary`](/dictionary)                 |     1 |
+| [`/hangman`](/hangman)                       |     1 |
+| [`/listen`](/listen)                         |     1 |
+| [`/listening-lab`](/listening-lab)           |     1 |
+| [`/pairs`](/pairs)                           |     1 |
+| [`/profile`](/profile)                       |     1 |
+| [`/pronunciation`](/pronunciation)           |     1 |
+| [`/reading`](/reading)                       |     1 |
+| [`/repeat`](/repeat)                         |     1 |
+| [`/scribble`](/scribble)                     |     1 |
+| [`/sentence`](/sentence)                     |     1 |
+| [`/sentence/full`](/sentence/full)           |     1 |
+| [`/settings`](/settings)                     |     1 |
+| [`/shadowing`](/shadowing)                   |     1 |
+| [`/speaking`](/speaking)                     |     1 |
+| [`/taboo`](/taboo)                           |     1 |
+| [`/wordle`](/wordle)                         |     1 |
 
 ### `/progress`
 
@@ -173,23 +173,23 @@ flowchart LR
   p_progress -->|1| p_vocab["/vocab"]
 ```
 
-| Links to | Count |
-| --- | ---: |
-| [`/grammar`](/grammar) | 2 |
-| [`/`](/) | 1 |
-| [`/dictionary`](/dictionary) | 1 |
-| [`/insights`](/insights) | 1 |
-| [`/listen`](/listen) | 1 |
-| [`/mock`](/mock) | 1 |
-| [`/placement`](/placement) | 1 |
-| [`/profile`](/profile) | 1 |
-| [`/progress`](/progress) | 1 |
-| [`/pronunciation`](/pronunciation) | 1 |
-| [`/reading`](/reading) | 1 |
-| [`/repeat`](/repeat) | 1 |
-| [`/sentence`](/sentence) | 1 |
-| [`/settings`](/settings) | 1 |
-| [`/vocab`](/vocab) | 1 |
+| Links to                           | Count |
+| ---------------------------------- | ----: |
+| [`/grammar`](/grammar)             |     2 |
+| [`/`](/)                           |     1 |
+| [`/dictionary`](/dictionary)       |     1 |
+| [`/insights`](/insights)           |     1 |
+| [`/listen`](/listen)               |     1 |
+| [`/mock`](/mock)                   |     1 |
+| [`/placement`](/placement)         |     1 |
+| [`/profile`](/profile)             |     1 |
+| [`/progress`](/progress)           |     1 |
+| [`/pronunciation`](/pronunciation) |     1 |
+| [`/reading`](/reading)             |     1 |
+| [`/repeat`](/repeat)               |     1 |
+| [`/sentence`](/sentence)           |     1 |
+| [`/settings`](/settings)           |     1 |
+| [`/vocab`](/vocab)                 |     1 |
 
 ### `/settings`
 
@@ -215,21 +215,21 @@ flowchart LR
   p_settings -->|1| p_settings_voices["/settings/voices"]
 ```
 
-| Links to | Count |
-| --- | ---: |
-| [`/privacy`](/privacy) | 3 |
-| [`/terms`](/terms) | 2 |
-| [`/withdrawal`](/withdrawal) | 2 |
-| [`/`](/) | 1 |
-| [`/credits`](/credits) | 1 |
-| [`/dictionary`](/dictionary) | 1 |
-| [`/imprint`](/imprint) | 1 |
-| [`/placement`](/placement) | 1 |
-| [`/profile`](/profile) | 1 |
-| [`/progress`](/progress) | 1 |
-| [`/repeat`](/repeat) | 1 |
-| [`/settings`](/settings) | 1 |
-| [`/settings/voices`](/settings/voices) | 1 |
+| Links to                               | Count |
+| -------------------------------------- | ----: |
+| [`/privacy`](/privacy)                 |     3 |
+| [`/terms`](/terms)                     |     2 |
+| [`/withdrawal`](/withdrawal)           |     2 |
+| [`/`](/)                               |     1 |
+| [`/credits`](/credits)                 |     1 |
+| [`/dictionary`](/dictionary)           |     1 |
+| [`/imprint`](/imprint)                 |     1 |
+| [`/placement`](/placement)             |     1 |
+| [`/profile`](/profile)                 |     1 |
+| [`/progress`](/progress)               |     1 |
+| [`/repeat`](/repeat)                   |     1 |
+| [`/settings`](/settings)               |     1 |
+| [`/settings/voices`](/settings/voices) |     1 |
 
 ### `/profile`
 
@@ -247,13 +247,13 @@ flowchart LR
   p_profile -->|1| p_settings["/settings"]
 ```
 
-| Links to | Count |
-| --- | ---: |
-| [`/`](/) | 1 |
-| [`/dictionary`](/dictionary) | 1 |
-| [`/progress`](/progress) | 1 |
-| [`/repeat`](/repeat) | 1 |
-| [`/settings`](/settings) | 1 |
+| Links to                     | Count |
+| ---------------------------- | ----: |
+| [`/`](/)                     |     1 |
+| [`/dictionary`](/dictionary) |     1 |
+| [`/progress`](/progress)     |     1 |
+| [`/repeat`](/repeat)         |     1 |
+| [`/settings`](/settings)     |     1 |
 
 ### `/repeat`
 
@@ -271,13 +271,13 @@ flowchart LR
   p_repeat -->|1| p_settings["/settings"]
 ```
 
-| Links to | Count |
-| --- | ---: |
-| [`/`](/) | 1 |
-| [`/dictionary`](/dictionary) | 1 |
-| [`/progress`](/progress) | 1 |
-| [`/repeat`](/repeat) | 1 |
-| [`/settings`](/settings) | 1 |
+| Links to                     | Count |
+| ---------------------------- | ----: |
+| [`/`](/)                     |     1 |
+| [`/dictionary`](/dictionary) |     1 |
+| [`/progress`](/progress)     |     1 |
+| [`/repeat`](/repeat)         |     1 |
+| [`/settings`](/settings)     |     1 |
 
 ### `/dictionary`
 
@@ -295,13 +295,13 @@ flowchart LR
   p_dictionary -->|1| p_settings["/settings"]
 ```
 
-| Links to | Count |
-| --- | ---: |
-| [`/dictionary`](/dictionary) | 2 |
-| [`/`](/) | 1 |
-| [`/progress`](/progress) | 1 |
-| [`/repeat`](/repeat) | 1 |
-| [`/settings`](/settings) | 1 |
+| Links to                     | Count |
+| ---------------------------- | ----: |
+| [`/dictionary`](/dictionary) |     2 |
+| [`/`](/)                     |     1 |
+| [`/progress`](/progress)     |     1 |
+| [`/repeat`](/repeat)         |     1 |
+| [`/settings`](/settings)     |     1 |
 
 ## Second-tier pages
 
@@ -318,12 +318,12 @@ flowchart LR
   p_credits -->|1| p_withdrawal["/withdrawal"]
 ```
 
-| Links to | Count |
-| --- | ---: |
-| [`/imprint`](/imprint) | 1 |
-| [`/privacy`](/privacy) | 1 |
-| [`/terms`](/terms) | 1 |
-| [`/withdrawal`](/withdrawal) | 1 |
+| Links to                     | Count |
+| ---------------------------- | ----: |
+| [`/imprint`](/imprint)       |     1 |
+| [`/privacy`](/privacy)       |     1 |
+| [`/terms`](/terms)           |     1 |
+| [`/withdrawal`](/withdrawal) |     1 |
 
 ### `/imprint`
 
@@ -338,12 +338,12 @@ flowchart LR
   p_imprint -->|1| p_withdrawal["/withdrawal"]
 ```
 
-| Links to | Count |
-| --- | ---: |
-| [`/imprint`](/imprint) | 1 |
-| [`/privacy`](/privacy) | 1 |
-| [`/terms`](/terms) | 1 |
-| [`/withdrawal`](/withdrawal) | 1 |
+| Links to                     | Count |
+| ---------------------------- | ----: |
+| [`/imprint`](/imprint)       |     1 |
+| [`/privacy`](/privacy)       |     1 |
+| [`/terms`](/terms)           |     1 |
+| [`/withdrawal`](/withdrawal) |     1 |
 
 ### `/privacy`
 
@@ -358,12 +358,12 @@ flowchart LR
   p_privacy -->|1| p_withdrawal["/withdrawal"]
 ```
 
-| Links to | Count |
-| --- | ---: |
-| [`/imprint`](/imprint) | 1 |
-| [`/privacy`](/privacy) | 1 |
-| [`/terms`](/terms) | 1 |
-| [`/withdrawal`](/withdrawal) | 1 |
+| Links to                     | Count |
+| ---------------------------- | ----: |
+| [`/imprint`](/imprint)       |     1 |
+| [`/privacy`](/privacy)       |     1 |
+| [`/terms`](/terms)           |     1 |
+| [`/withdrawal`](/withdrawal) |     1 |
 
 ### `/terms`
 
@@ -378,12 +378,12 @@ flowchart LR
   p_terms -->|1| p_terms["/terms"]
 ```
 
-| Links to | Count |
-| --- | ---: |
-| [`/imprint`](/imprint) | 2 |
-| [`/withdrawal`](/withdrawal) | 2 |
-| [`/privacy`](/privacy) | 1 |
-| [`/terms`](/terms) | 1 |
+| Links to                     | Count |
+| ---------------------------- | ----: |
+| [`/imprint`](/imprint)       |     2 |
+| [`/withdrawal`](/withdrawal) |     2 |
+| [`/privacy`](/privacy)       |     1 |
+| [`/terms`](/terms)           |     1 |
 
 ### `/withdrawal`
 
@@ -398,12 +398,12 @@ flowchart LR
   p_withdrawal -->|1| p_withdrawal["/withdrawal"]
 ```
 
-| Links to | Count |
-| --- | ---: |
-| [`/privacy`](/privacy) | 2 |
-| [`/imprint`](/imprint) | 1 |
-| [`/terms`](/terms) | 1 |
-| [`/withdrawal`](/withdrawal) | 1 |
+| Links to                     | Count |
+| ---------------------------- | ----: |
+| [`/privacy`](/privacy)       |     2 |
+| [`/imprint`](/imprint)       |     1 |
+| [`/terms`](/terms)           |     1 |
+| [`/withdrawal`](/withdrawal) |     1 |
 
 ### `/join`
 
@@ -416,8 +416,8 @@ flowchart LR
 ```
 
 | Links to | Count |
-| --- | ---: |
-| [`/`](/) | 1 |
+| -------- | ----: |
+| [`/`](/) |     1 |
 
 ### `/script`
 
@@ -429,9 +429,9 @@ flowchart LR
   p_script -->|1| p_settings["/settings"]
 ```
 
-| Links to | Count |
-| --- | ---: |
-| [`/settings`](/settings) | 1 |
+| Links to                 | Count |
+| ------------------------ | ----: |
+| [`/settings`](/settings) |     1 |
 
 ### `/settings/voices`
 
@@ -443,9 +443,9 @@ flowchart LR
   p_settings_voices -->|1| p_settings["/settings"]
 ```
 
-| Links to | Count |
-| --- | ---: |
-| [`/settings`](/settings) | 1 |
+| Links to                 | Count |
+| ------------------------ | ----: |
+| [`/settings`](/settings) |     1 |
 
 ## Pages without outgoing links
 
@@ -455,14 +455,14 @@ These pages navigate only through buttons (the home button, the dock is absent) 
 
 ## Redirects
 
-| URL | Now goes to |
-| --- | --- |
-| `/changelog` | `/settings` |
-| `/stats` | `/progress` |
-| `/impressum` | `/imprint` |
-| `/datenschutz` | `/privacy` |
-| `/bedingungen` | `/terms` |
-| `/widerruf` | `/withdrawal` |
+| URL            | Now goes to   |
+| -------------- | ------------- |
+| `/changelog`   | `/settings`   |
+| `/stats`       | `/progress`   |
+| `/impressum`   | `/imprint`    |
+| `/datenschutz` | `/privacy`    |
+| `/bedingungen` | `/terms`      |
+| `/widerruf`    | `/withdrawal` |
 
 ## Not captured
 
@@ -472,45 +472,45 @@ These pages navigate only through buttons (the home button, the dock is absent) 
 
 Incoming links, summed over every page (a page linking to itself is listed as `self`):
 
-| Target | Incoming links | From |
-| --- | ---: | --- |
-| `/privacy` | 9 | `/settings` (3), `/withdrawal` (2), `/credits` (1), `/imprint` (1), self (1), `/terms` (1) |
-| `/settings` | 8 | `/` (1), `/dictionary` (1), `/profile` (1), `/progress` (1), `/repeat` (1), `/script` (1), self (1), `/settings/voices` (1) |
-| `/withdrawal` | 8 | `/settings` (2), `/terms` (2), `/credits` (1), `/imprint` (1), `/privacy` (1), self (1) |
-| `/` | 7 | self (1), `/dictionary` (1), `/join` (1), `/profile` (1), `/progress` (1), `/repeat` (1), `/settings` (1) |
-| `/dictionary` | 7 | self (2), `/` (1), `/profile` (1), `/progress` (1), `/repeat` (1), `/settings` (1) |
-| `/grammar` | 7 | `/` (5), `/progress` (2) |
-| `/imprint` | 7 | `/terms` (2), `/credits` (1), self (1), `/privacy` (1), `/settings` (1), `/withdrawal` (1) |
-| `/progress` | 7 | `/` (2), `/dictionary` (1), `/profile` (1), self (1), `/repeat` (1), `/settings` (1) |
-| `/terms` | 7 | `/settings` (2), `/credits` (1), `/imprint` (1), `/privacy` (1), self (1), `/withdrawal` (1) |
-| `/repeat` | 6 | `/` (1), `/dictionary` (1), `/profile` (1), `/progress` (1), self (1), `/settings` (1) |
-| `/profile` | 3 | `/` (1), `/progress` (1), `/settings` (1) |
-| `/vocab` | 3 | `/` (2), `/progress` (1) |
-| `/circle/definitions` | 2 | `/` (2) |
-| `/grammar/topics` | 2 | `/` (2) |
-| `/listen` | 2 | `/` (1), `/progress` (1) |
-| `/placement` | 2 | `/progress` (1), `/settings` (1) |
-| `/pronunciation` | 2 | `/` (1), `/progress` (1) |
-| `/reading` | 2 | `/` (1), `/progress` (1) |
-| `/sentence` | 2 | `/` (1), `/progress` (1) |
-| `/stories` | 2 | `/` (2) |
-| `/alltag` | 1 | `/` (1) |
-| `/anagram` | 1 | `/` (1) |
-| `/circle` | 1 | `/` (1) |
-| `/conversation` | 1 | `/` (1) |
-| `/credits` | 1 | `/settings` (1) |
-| `/hangman` | 1 | `/` (1) |
-| `/insights` | 1 | `/progress` (1) |
-| `/listening-lab` | 1 | `/` (1) |
-| `/mock` | 1 | `/progress` (1) |
-| `/pairs` | 1 | `/` (1) |
-| `/scribble` | 1 | `/` (1) |
-| `/sentence/full` | 1 | `/` (1) |
-| `/settings/voices` | 1 | `/settings` (1) |
-| `/shadowing` | 1 | `/` (1) |
-| `/speaking` | 1 | `/` (1) |
-| `/taboo` | 1 | `/` (1) |
-| `/wordle` | 1 | `/` (1) |
+| Target                | Incoming links | From                                                                                                                        |
+| --------------------- | -------------: | --------------------------------------------------------------------------------------------------------------------------- |
+| `/privacy`            |              9 | `/settings` (3), `/withdrawal` (2), `/credits` (1), `/imprint` (1), self (1), `/terms` (1)                                  |
+| `/settings`           |              8 | `/` (1), `/dictionary` (1), `/profile` (1), `/progress` (1), `/repeat` (1), `/script` (1), self (1), `/settings/voices` (1) |
+| `/withdrawal`         |              8 | `/settings` (2), `/terms` (2), `/credits` (1), `/imprint` (1), `/privacy` (1), self (1)                                     |
+| `/`                   |              7 | self (1), `/dictionary` (1), `/join` (1), `/profile` (1), `/progress` (1), `/repeat` (1), `/settings` (1)                   |
+| `/dictionary`         |              7 | self (2), `/` (1), `/profile` (1), `/progress` (1), `/repeat` (1), `/settings` (1)                                          |
+| `/grammar`            |              7 | `/` (5), `/progress` (2)                                                                                                    |
+| `/imprint`            |              7 | `/terms` (2), `/credits` (1), self (1), `/privacy` (1), `/settings` (1), `/withdrawal` (1)                                  |
+| `/progress`           |              7 | `/` (2), `/dictionary` (1), `/profile` (1), self (1), `/repeat` (1), `/settings` (1)                                        |
+| `/terms`              |              7 | `/settings` (2), `/credits` (1), `/imprint` (1), `/privacy` (1), self (1), `/withdrawal` (1)                                |
+| `/repeat`             |              6 | `/` (1), `/dictionary` (1), `/profile` (1), `/progress` (1), self (1), `/settings` (1)                                      |
+| `/profile`            |              3 | `/` (1), `/progress` (1), `/settings` (1)                                                                                   |
+| `/vocab`              |              3 | `/` (2), `/progress` (1)                                                                                                    |
+| `/circle/definitions` |              2 | `/` (2)                                                                                                                     |
+| `/grammar/topics`     |              2 | `/` (2)                                                                                                                     |
+| `/listen`             |              2 | `/` (1), `/progress` (1)                                                                                                    |
+| `/placement`          |              2 | `/progress` (1), `/settings` (1)                                                                                            |
+| `/pronunciation`      |              2 | `/` (1), `/progress` (1)                                                                                                    |
+| `/reading`            |              2 | `/` (1), `/progress` (1)                                                                                                    |
+| `/sentence`           |              2 | `/` (1), `/progress` (1)                                                                                                    |
+| `/stories`            |              2 | `/` (2)                                                                                                                     |
+| `/alltag`             |              1 | `/` (1)                                                                                                                     |
+| `/anagram`            |              1 | `/` (1)                                                                                                                     |
+| `/circle`             |              1 | `/` (1)                                                                                                                     |
+| `/conversation`       |              1 | `/` (1)                                                                                                                     |
+| `/credits`            |              1 | `/settings` (1)                                                                                                             |
+| `/hangman`            |              1 | `/` (1)                                                                                                                     |
+| `/insights`           |              1 | `/progress` (1)                                                                                                             |
+| `/listening-lab`      |              1 | `/` (1)                                                                                                                     |
+| `/mock`               |              1 | `/progress` (1)                                                                                                             |
+| `/pairs`              |              1 | `/` (1)                                                                                                                     |
+| `/scribble`           |              1 | `/` (1)                                                                                                                     |
+| `/sentence/full`      |              1 | `/` (1)                                                                                                                     |
+| `/settings/voices`    |              1 | `/settings` (1)                                                                                                             |
+| `/shadowing`          |              1 | `/` (1)                                                                                                                     |
+| `/speaking`           |              1 | `/` (1)                                                                                                                     |
+| `/taboo`              |              1 | `/` (1)                                                                                                                     |
+| `/wordle`             |              1 | `/` (1)                                                                                                                     |
 
 ## Update
 

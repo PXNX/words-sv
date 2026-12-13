@@ -5,10 +5,16 @@ export type KeyboardLayout = { rows: string[]; extras: string[] };
 export const keyboardLayouts: Record<string, KeyboardLayout> = {
   de: { rows: ['QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM'], extras: ['Ä', 'Ö', 'Ü'] },
   en: { rows: ['QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM'], extras: [] },
-  fr: { rows: ['AZERTYUIOP', 'QSDFGHJKLM', 'WXCVBN'], extras: ['À', 'É', 'È', 'Ê', 'Ë', 'Î', 'Ï', 'Ô', 'Ù', 'Û', 'Ü', 'Ç', 'Œ'] },
+  fr: {
+    rows: ['AZERTYUIOP', 'QSDFGHJKLM', 'WXCVBN'],
+    extras: ['À', 'É', 'È', 'Ê', 'Ë', 'Î', 'Ï', 'Ô', 'Ù', 'Û', 'Ü', 'Ç', 'Œ'],
+  },
   it: { rows: ['QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM'], extras: ['À', 'È', 'É', 'Ì', 'Ò', 'Ù'] },
   es: { rows: ['QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM'], extras: ['Á', 'É', 'Í', 'Ó', 'Ú', 'Ü', 'Ñ'] },
-  pt: { rows: ['QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM'], extras: ['Á', 'À', 'Â', 'Ã', 'É', 'Ê', 'Í', 'Ó', 'Ô', 'Õ', 'Ú', 'Ç'] },
+  pt: {
+    rows: ['QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM'],
+    extras: ['Á', 'À', 'Â', 'Ã', 'É', 'Ê', 'Í', 'Ó', 'Ô', 'Õ', 'Ú', 'Ç'],
+  },
   uk: { rows: ['ЙЦУКЕНГШЩЗХ', 'ФІВАПРОЛДЖЄ', 'ЯЧСМИТЬБЮ'], extras: ['Ґ', 'Ї'] },
   ru: { rows: ['ЙЦУКЕНГШЩЗХЪ', 'ФЫВАПРОЛДЖЭ', 'ЯЧСМИТЬБЮ'], extras: ['Ё'] },
   el: { rows: ['ΣΕΡΤΥΘΙΟΠ', 'ΑΣΔΦΓΗΞΚΛ', 'ΖΧΨΩΒΝΜ'], extras: ['Ά', 'Έ', 'Ή', 'Ί', 'Ό', 'Ύ', 'Ώ', 'Ϊ', 'Ϋ'] },
@@ -35,10 +41,10 @@ export const keyboardLayouts: Record<string, KeyboardLayout> = {
       'ばびぶべぼバビブベボ',
       'ぱぴぷぺぽパピプペポ',
       // The small vowels only combine with a preceding kana, but they are kana of their own.
-      'ぁぃぅぇぉァィゥェォ'
+      'ぁぃぅぇぉァィゥェォ',
     ],
-    extras: ['ー', 'っ', 'ッ', 'ゃ', 'ゅ', 'ょ', 'ャ', 'ュ', 'ョ']
-  }
+    extras: ['ー', 'っ', 'ッ', 'ゃ', 'ゅ', 'ょ', 'ャ', 'ュ', 'ョ'],
+  },
 };
 
 // Chinese is written in characters, not in an alphabet: the keys are the characters that actually
@@ -94,7 +100,9 @@ export function physicalKeyAction(key: string, letters: ReadonlySet<string>): Ph
 export type WordleMark = 'correct' | 'present' | 'absent';
 
 /** Best mark seen so far per letter, so a key already used stays visibly "spent" (grey/orange/green) instead of looking untouched. */
-export function keyboardMarksFrom(entries: ReadonlyArray<{ word: string; marks: WordleMark[] }>): Record<string, WordleMark> {
+export function keyboardMarksFrom(
+  entries: ReadonlyArray<{ word: string; marks: WordleMark[] }>,
+): Record<string, WordleMark> {
   const priority: Record<WordleMark, number> = { absent: 1, present: 2, correct: 3 };
   const marks: Record<string, WordleMark> = {};
   for (const entry of entries) {

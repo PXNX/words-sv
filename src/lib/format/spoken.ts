@@ -3,9 +3,51 @@
 
 export type SpokenLanguage = 'de' | 'en';
 
-const DE_ONES = ['null', 'eins', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun', 'zehn', 'elf', 'zwölf', 'dreizehn', 'vierzehn', 'fünfzehn', 'sechzehn', 'siebzehn', 'achtzehn', 'neunzehn'];
+const DE_ONES = [
+  'null',
+  'eins',
+  'zwei',
+  'drei',
+  'vier',
+  'fünf',
+  'sechs',
+  'sieben',
+  'acht',
+  'neun',
+  'zehn',
+  'elf',
+  'zwölf',
+  'dreizehn',
+  'vierzehn',
+  'fünfzehn',
+  'sechzehn',
+  'siebzehn',
+  'achtzehn',
+  'neunzehn',
+];
 const DE_TENS = ['', '', 'zwanzig', 'dreißig', 'vierzig', 'fünfzig', 'sechzig', 'siebzig', 'achtzig', 'neunzig'];
-const EN_ONES = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
+const EN_ONES = [
+  'zero',
+  'one',
+  'two',
+  'three',
+  'four',
+  'five',
+  'six',
+  'seven',
+  'eight',
+  'nine',
+  'ten',
+  'eleven',
+  'twelve',
+  'thirteen',
+  'fourteen',
+  'fifteen',
+  'sixteen',
+  'seventeen',
+  'eighteen',
+  'nineteen',
+];
 const EN_TENS = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
 
 // German compounds below one million are written as one word; "eins" becomes "ein" inside them.
@@ -43,7 +85,8 @@ function enBelowThousand(n: number): string {
   const parts: string[] = [];
   if (hundreds) parts.push(`${EN_ONES[hundreds]!} hundred`);
   if (rest) {
-    const words = rest < 20 ? EN_ONES[rest]! : `${EN_TENS[Math.floor(rest / 10)]!}${rest % 10 ? `-${EN_ONES[rest % 10]!}` : ''}`;
+    const words =
+      rest < 20 ? EN_ONES[rest]! : `${EN_TENS[Math.floor(rest / 10)]!}${rest % 10 ? `-${EN_ONES[rest % 10]!}` : ''}`;
     parts.push(hundreds ? `and ${words}` : words);
   }
   return parts.join(' ');
@@ -51,7 +94,11 @@ function enBelowThousand(n: number): string {
 
 function enInteger(n: number): string {
   if (n === 0) return 'zero';
-  const groups: Array<[number, string]> = [[1_000_000_000, 'billion'], [1_000_000, 'million'], [1000, 'thousand']];
+  const groups: Array<[number, string]> = [
+    [1_000_000_000, 'billion'],
+    [1_000_000, 'million'],
+    [1000, 'thousand'],
+  ];
   const parts: string[] = [];
   let rest = n;
   for (const [size, name] of groups) {
@@ -72,11 +119,20 @@ export function numberToWords(value: number, language: SpokenLanguage): string {
   if (integer >= 1e12) throw new RangeError(`Number too large to speak: ${value}`);
   const ones = language === 'de' ? DE_ONES : EN_ONES;
   let text = language === 'de' ? deInteger(integer) : enInteger(integer);
-  if (fraction) text += ` ${language === 'de' ? 'Komma' : 'point'} ${[...fraction].map((digit) => ones[Number(digit)]!).join(' ')}`;
+  if (fraction)
+    text += ` ${language === 'de' ? 'Komma' : 'point'} ${[...fraction].map((digit) => ones[Number(digit)]!).join(' ')}`;
   return negative ? `minus ${text}` : text;
 }
 
-const EN_ORDINAL_WORDS: Record<string, string> = { one: 'first', two: 'second', three: 'third', five: 'fifth', eight: 'eighth', nine: 'ninth', twelve: 'twelfth' };
+const EN_ORDINAL_WORDS: Record<string, string> = {
+  one: 'first',
+  two: 'second',
+  three: 'third',
+  five: 'fifth',
+  eight: 'eighth',
+  nine: 'ninth',
+  twelve: 'twelfth',
+};
 
 /** "sechste" (de, nominative after "der"), "sixth" (en). */
 export function ordinalToWords(value: number, language: SpokenLanguage): string {
@@ -100,9 +156,11 @@ export function ordinalToWords(value: number, language: SpokenLanguage): string 
 
 /** Colloquial clock time: "halb drei", "Viertel nach zwei", "kurz vor drei"; "half past two". */
 export function timeToWords(hours: number, minutes: number, language: SpokenLanguage): string {
-  if (!Number.isInteger(hours) || !Number.isInteger(minutes) || hours < 0 || hours > 23 || minutes < 0 || minutes > 59) throw new RangeError(`Invalid time ${hours}:${minutes}`);
+  if (!Number.isInteger(hours) || !Number.isInteger(minutes) || hours < 0 || hours > 23 || minutes < 0 || minutes > 59)
+    throw new RangeError(`Invalid time ${hours}:${minutes}`);
   const hour12 = (h: number) => ((h + 11) % 12) + 1;
-  const name = (h: number) => (language === 'de' ? (hour12(h) === 1 ? 'eins' : DE_ONES[hour12(h)]!) : EN_ONES[hour12(h)]!);
+  const name = (h: number) =>
+    language === 'de' ? (hour12(h) === 1 ? 'eins' : DE_ONES[hour12(h)]!) : EN_ONES[hour12(h)]!;
   const next = name(hours + 1);
   const current = name(hours);
   if (language === 'de') {

@@ -1,7 +1,18 @@
 import { describe, expect, it } from 'vitest';
 import {
-  currentRetrievability, DAY_MS, gradeFromAnswer, intervalFor, isHardItem, isKnown, itemStage, migrateState,
-  normalizeMemory, RELEARN_MS, retrievability, schedule, type SchedulerState
+  currentRetrievability,
+  DAY_MS,
+  gradeFromAnswer,
+  intervalFor,
+  isHardItem,
+  isKnown,
+  itemStage,
+  migrateState,
+  normalizeMemory,
+  RELEARN_MS,
+  retrievability,
+  schedule,
+  type SchedulerState,
 } from '../src/lib/review/scheduler.js';
 
 const NOW = Date.UTC(2026, 10, 4, 9, 0, 0);
@@ -36,7 +47,14 @@ describe('FSRS scheduler', () => {
   });
 
   it('jitters intervals the same way every time and caps them at a year', () => {
-    const state = { repetitions: 2, dueAt: NOW, lapses: 0, stability: 10, difficulty: 5, lastReviewAt: NOW - 10 * DAY_MS };
+    const state = {
+      repetitions: 2,
+      dueAt: NOW,
+      lapses: 0,
+      stability: 10,
+      difficulty: 5,
+      lastReviewAt: NOW - 10 * DAY_MS,
+    };
     expect(schedule(state, 'good', NOW, 'HUND')).toEqual(schedule(state, 'good', NOW, 'HUND'));
     let long = schedule(fresh, 'easy', NOW, 'Y');
     for (let step = 0; step < 30; step += 1) long = schedule(long, 'easy', long.dueAt, 'Y');
@@ -60,7 +78,14 @@ describe('FSRS scheduler', () => {
   it('derives stages, known words and current recall', () => {
     expect(itemStage(fresh, NOW)).toBe('new');
     expect(itemStage(schedule(fresh, 'good', NOW), NOW)).toBe('learning');
-    const mature = { repetitions: 6, dueAt: NOW + 30 * DAY_MS, lapses: 0, stability: 40, difficulty: 4, lastReviewAt: NOW - DAY_MS };
+    const mature = {
+      repetitions: 6,
+      dueAt: NOW + 30 * DAY_MS,
+      lapses: 0,
+      stability: 40,
+      difficulty: 4,
+      lastReviewAt: NOW - DAY_MS,
+    };
     expect(itemStage(mature, NOW)).toBe('mature');
     expect(isKnown(mature, NOW)).toBe(true);
     expect(isKnown(mature, NOW + 200 * DAY_MS)).toBe(false);
@@ -70,7 +95,10 @@ describe('FSRS scheduler', () => {
   });
 
   it('validates stored memory and spots hard items', () => {
-    expect(normalizeMemory({ stability: 4, difficulty: 11, lastReviewAt: 'x', totalLapses: 2 })).toEqual({ stability: 4, totalLapses: 2 });
+    expect(normalizeMemory({ stability: 4, difficulty: 11, lastReviewAt: 'x', totalLapses: 2 })).toEqual({
+      stability: 4,
+      totalLapses: 2,
+    });
     expect(isHardItem({ difficulty: 8 })).toBe(true);
     expect(isHardItem({ ease: 1.8 })).toBe(true);
     expect(isHardItem({})).toBe(false);

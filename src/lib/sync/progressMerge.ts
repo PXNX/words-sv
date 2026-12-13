@@ -26,7 +26,7 @@ const DEVICE_ONLY = new Set([
   'wordcircle-telegram-init-data-v1',
   'wordcircle-theme',
   'wordcircle-sound',
-  'wordcircle-vibration'
+  'wordcircle-vibration',
 ]);
 
 // Top-level numbers that only ever grow; other top-level numbers are settings (e.g. the goal).
@@ -53,7 +53,8 @@ export function collectSnapshot(storage: Pick<Storage, 'length' | 'key' | 'getIt
 }
 
 type Json = null | boolean | number | string | Json[] | { [key: string]: Json };
-const isObject = (value: unknown): value is Record<string, Json> => typeof value === 'object' && value !== null && !Array.isArray(value);
+const isObject = (value: unknown): value is Record<string, Json> =>
+  typeof value === 'object' && value !== null && !Array.isArray(value);
 const isDay = (value: unknown): value is string => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value);
 
 function parse(raw: string): { ok: true; value: Json } | { ok: false } {
@@ -70,7 +71,8 @@ function previousDay(day: string): string {
 
 function mergeArrays(local: Json[], remote: Json[]): Json[] {
   const primitive = (value: Json) => value === null || typeof value !== 'object';
-  if (local.every(primitive) && remote.every(primitive)) return [...local, ...remote.filter((value) => !local.includes(value))];
+  if (local.every(primitive) && remote.every(primitive))
+    return [...local, ...remote.filter((value) => !local.includes(value))];
   // Timelines (events with a timestamp `at`): join, drop duplicates, keep order and the newest.
   const timed = (value: Json) => isObject(value) && typeof value.at === 'number';
   if (local.every(timed) && remote.every(timed)) {
@@ -81,7 +83,7 @@ function mergeArrays(local: Json[], remote: Json[]): Json[] {
       seen.add(id);
       return true;
     });
-    joined.sort((a, b) => ((a as { at: number }).at - (b as { at: number }).at));
+    joined.sort((a, b) => (a as { at: number }).at - (b as { at: number }).at);
     return joined.slice(-MAX_TIMELINE);
   }
   return remote.length > local.length ? remote : local;
@@ -92,7 +94,8 @@ export function mergeJson(local: Json, remote: Json): Json {
   if (Array.isArray(local) && Array.isArray(remote)) return mergeArrays(local, remote);
   if (isObject(local) && isObject(remote)) {
     // A versioned record (a review entry): the newer one, whole.
-    if (typeof local.updatedAt === 'number' && typeof remote.updatedAt === 'number') return remote.updatedAt > local.updatedAt ? remote : local;
+    if (typeof local.updatedAt === 'number' && typeof remote.updatedAt === 'number')
+      return remote.updatedAt > local.updatedAt ? remote : local;
     // A day's state (the streak): another day's counters must not mix in, so the newer day wins.
     if (isDay(local.dateKey) && isDay(remote.dateKey) && local.dateKey !== remote.dateKey) {
       const newer = remote.dateKey > local.dateKey ? remote : local;
@@ -105,7 +108,8 @@ export function mergeJson(local: Json, remote: Json): Json {
       // carried into today instead of being replaced by an empty one.
       const lastOf = (side: Record<string, Json>) => (isDay(side.lastQualifiedDay) ? side.lastQualifiedDay : '');
       if (lastOf(older) > lastOf(newer) && lastOf(older) >= previousDay(newer.dateKey as string)) {
-        for (const key of ['lastQualifiedDay', 'streakCount', 'freezes', 'embers', 'proShieldWeek']) if (key in older) day[key] = older[key]!;
+        for (const key of ['lastQualifiedDay', 'streakCount', 'freezes', 'embers', 'proShieldWeek'])
+          if (key in older) day[key] = older[key]!;
         day.qualifiedDays = Math.max(Number(newer.qualifiedDays) || 0, Number(older.qualifiedDays) || 0);
       }
       return day;
@@ -114,7 +118,8 @@ export function mergeJson(local: Json, remote: Json): Json {
     // Each local key exists on both devices: if it isn't in `remote` it is purely local, so the
     // result already has the right value — no undefined access. The daily goal is this device's
     // setting, not a counter, so the higher one must not win.
-    for (const key of Object.keys(local)) if (key in remote && key !== 'vocabularyGoal') merged[key] = mergeJson(local[key]!, remote[key]!);
+    for (const key of Object.keys(local))
+      if (key in remote && key !== 'vocabularyGoal') merged[key] = mergeJson(local[key]!, remote[key]!);
     return merged;
   }
   if (typeof local === 'number' && typeof remote === 'number') return Math.max(local, remote);
@@ -131,7 +136,8 @@ export function mergeEntry(key: string, local: string, remote: string): string {
   if (!a.ok || !b.ok) return local;
   // A single top-level value is a setting (this device's choice), unless it is a counter.
   if (!isObject(a.value) && !Array.isArray(a.value)) {
-    if (COUNTERS.has(key) && typeof a.value === 'number' && typeof b.value === 'number') return String(Math.max(a.value, b.value));
+    if (COUNTERS.has(key) && typeof a.value === 'number' && typeof b.value === 'number')
+      return String(Math.max(a.value, b.value));
     return local;
   }
   const merged = mergeJson(a.value, b.value);
@@ -142,8 +148,10 @@ export function mergeEntry(key: string, local: string, remote: string): string {
 export function mergeSnapshots(local: ProgressSnapshot, remote: ProgressSnapshot | null): ProgressSnapshot {
   if (!remote) return { ...local };
   const merged: ProgressSnapshot = {};
-  for (const [key, value] of Object.entries(remote)) if (isSyncedKey(key) && typeof value === 'string') merged[key] = value;
-  for (const [key, value] of Object.entries(local)) merged[key] = key in merged ? mergeEntry(key, value, merged[key]!) : value;
+  for (const [key, value] of Object.entries(remote))
+    if (isSyncedKey(key) && typeof value === 'string') merged[key] = value;
+  for (const [key, value] of Object.entries(local))
+    merged[key] = key in merged ? mergeEntry(key, value, merged[key]!) : value;
   return merged;
 }
 
@@ -157,7 +165,10 @@ export function changedEntries(local: ProgressSnapshot, merged: ProgressSnapshot
 /** A cheap fingerprint, to tell whether anything changed since the last push. */
 export function snapshotFingerprint(snapshot: ProgressSnapshot): string {
   let hash = 2166136261;
-  const text = Object.keys(snapshot).sort().map((key) => `${key}\u0000${snapshot[key]}`).join('\u0001');
+  const text = Object.keys(snapshot)
+    .sort()
+    .map((key) => `${key}\u0000${snapshot[key]}`)
+    .join('\u0001');
   for (let index = 0; index < text.length; index += 1) {
     hash ^= text.charCodeAt(index);
     hash = Math.imul(hash, 16777619);

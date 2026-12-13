@@ -7,7 +7,8 @@ const DISMISSED_KEY = 'wordcircle-install-hint-dismissed-v1';
 
 function isStandalone() {
   if (typeof window === 'undefined') return false;
-  const displayMode = typeof window.matchMedia === 'function' && window.matchMedia('(display-mode: standalone)').matches;
+  const displayMode =
+    typeof window.matchMedia === 'function' && window.matchMedia('(display-mode: standalone)').matches;
   const iosStandalone = Boolean((navigator as Navigator & { standalone?: boolean }).standalone);
   return Boolean(displayMode || iosStandalone);
 }

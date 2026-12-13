@@ -8,5 +8,11 @@
 </script>
 
 <GameSetting label={m.dialects({}, locale)} hint={m.dialects_hint({}, locale)}>
-  <input aria-label={m.dialects({}, locale)} type="checkbox" class="toggle toggle-sm toggle-primary" checked={settings.dialects} onchange={(event) => settings.setDialects((event.currentTarget as HTMLInputElement).checked)} />
+  <input
+    aria-label={m.dialects({}, locale)}
+    type="checkbox"
+    class="toggle toggle-sm toggle-primary"
+    checked={settings.dialects}
+    onchange={(event) => settings.setDialects((event.currentTarget as HTMLInputElement).checked)}
+  />
 </GameSetting>

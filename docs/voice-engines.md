@@ -8,16 +8,16 @@ the language, the device lacks WebGPU, or the browser has no voices of its own (
 foreground-first queue (`src/lib/audio/priorityQueue.ts`), so a line the open mode needs is never
 stuck behind background rendering (word bank, listening stories).
 
-| Engine | Where it runs | Languages | Download (WebGPU / WASM) | Voices |
-|---|---|---|---|---|
-| `standard` | browser `speechSynthesis` | all | none | the device's (Piper speaks where the browser has no voices) |
-| `natural` | Piper, `static/voices/piper-worker.js` | all | ~30–120 MB per language | several per language |
-| `recorded` | MP3s in `static/voices/` + Piper | all | small | cast reference lines only |
-| `supertonic` | Supertonic 2, `voice/supertonic.worker.ts` | en, es, pt, fr | ~260 MB | 5 female, 5 male |
-| `supertonic3` | Supertonic 3, the same worker | all (31 languages) | ~205 / ~210 MB | 5 female, 5 male |
-| `kokoro` | Kokoro-82M, `voice/styleTts.worker.ts` | en | ~330 / ~95 MB | 15 female, 13 male (American and British) |
-| `kitten` | Kitten TTS nano 0.1, the same worker | en | ~25 MB (WASM only) | 4 female, 4 male |
-| `edge` | Microsoft Azure Speech (network, learner's own key and region) | all | none | the service's |
+| Engine        | Where it runs                                                  | Languages          | Download (WebGPU / WASM) | Voices                                                      |
+| ------------- | -------------------------------------------------------------- | ------------------ | ------------------------ | ----------------------------------------------------------- |
+| `standard`    | browser `speechSynthesis`                                      | all                | none                     | the device's (Piper speaks where the browser has no voices) |
+| `natural`     | Piper, `static/voices/piper-worker.js`                         | all                | ~30–120 MB per language  | several per language                                        |
+| `recorded`    | MP3s in `static/voices/` + Piper                               | all                | small                    | cast reference lines only                                   |
+| `supertonic`  | Supertonic 2, `voice/supertonic.worker.ts`                     | en, es, pt, fr     | ~260 MB                  | 5 female, 5 male                                            |
+| `supertonic3` | Supertonic 3, the same worker                                  | all (31 languages) | ~205 / ~210 MB           | 5 female, 5 male                                            |
+| `kokoro`      | Kokoro-82M, `voice/styleTts.worker.ts`                         | en                 | ~330 / ~95 MB            | 15 female, 13 male (American and British)                   |
+| `kitten`      | Kitten TTS nano 0.1, the same worker                           | en                 | ~25 MB (WASM only)       | 4 female, 4 male                                            |
+| `edge`        | Microsoft Azure Speech (network, learner's own key and region) | all                | none                     | the service's                                               |
 
 The model engines all run on the transformers.js already in the app (4.3.2), on WebGPU where the
 browser hands out an adapter and on WebAssembly otherwise; none of them needs WebGPU, so none falls
@@ -46,18 +46,18 @@ phonemizer's `en-gb` reads American English.
 `voiceEngines` in `engines.ts` is the single source of truth for the settings' model list. Each
 entry has:
 
-| Field | Meaning |
-|---|---|
-| `id`, `name` | the setting's value; the product name, shown as is |
-| `runtime` | `browser` (speaks live), `piper` (downloads per language), `model` (one model, own worker), `network` |
-| `onDevice`, `clips` | generated locally; rendered into audio clips |
-| `languages`, `fallback` | what it speaks (`'all'` or a list); the engine that speaks the rest |
-| `tier` | download size class like the conversation models': `small` < 100 MB, `medium` < 500 MB, `large` above |
-| `megabytes`, `memoryMB` | download and rough memory with WebGPU where the engine uses it |
-| `wasm` | `{ megabytes, memoryMB }` on WebAssembly, where they differ; `engineFootprint(id)` picks for this device |
-| `webgpu` | needs WebGPU (no engine does at the moment); without it the fallback speaks |
-| `model`, `licence` | the Hugging Face repository and its licence |
-| `voices` | named voices `{ id, name, gender, accent? }`, best first; `castEngineVoices` gives the narrator and main characters the front ones, one each, before any is shared |
+| Field                   | Meaning                                                                                                                                                            |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `id`, `name`            | the setting's value; the product name, shown as is                                                                                                                 |
+| `runtime`               | `browser` (speaks live), `piper` (downloads per language), `model` (one model, own worker), `network`                                                              |
+| `onDevice`, `clips`     | generated locally; rendered into audio clips                                                                                                                       |
+| `languages`, `fallback` | what it speaks (`'all'` or a list); the engine that speaks the rest                                                                                                |
+| `tier`                  | download size class like the conversation models': `small` < 100 MB, `medium` < 500 MB, `large` above                                                              |
+| `megabytes`, `memoryMB` | download and rough memory with WebGPU where the engine uses it                                                                                                     |
+| `wasm`                  | `{ megabytes, memoryMB }` on WebAssembly, where they differ; `engineFootprint(id)` picks for this device                                                           |
+| `webgpu`                | needs WebGPU (no engine does at the moment); without it the fallback speaks                                                                                        |
+| `model`, `licence`      | the Hugging Face repository and its licence                                                                                                                        |
+| `voices`                | named voices `{ id, name, gender, accent? }`, best first; `castEngineVoices` gives the narrator and main characters the front ones, one each, before any is shared |
 
 `storedVoiceEngine()` reads the stored setting: removed engines map to a replacement through
 `retiredVoiceEngines` (`voxcpm` → `natural`), and `offline/storage.ts` frees what they left in the
@@ -90,7 +90,7 @@ non-commercial licence, so it cannot be reused. Stored `voxcpm` settings now use
   no official browser demo, it needs about 1.4 GB, and voices are cloned from reference audio, of
   which it ships one; the multilingual build has no transformers.js config.
 - **MMS-TTS** (`facebook/mms-tts-*`, ONNX builds such as `Xenova/mms-tts-deu` and
-  `Xenova/mms-tts-eng`, VITS, ~83M): the one Transformers.js-compatible family with German *and*
+  `Xenova/mms-tts-eng`, VITS, ~83M): the one Transformers.js-compatible family with German _and_
   English models besides the wired ones. Not wired in: its quality is not clearly above what is
   already there (Supertonic 3 speaks every app language, Kokoro is English), the licence of the MMS
   base models has to be checked before commercial use, and it has not been compared by ear with the

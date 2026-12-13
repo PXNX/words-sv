@@ -1,7 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import { atRest, step, type Body, type World } from '../src/lib/app/physics';
 
-const body = (overrides: Partial<Body> = {}): Body => ({ x: 50, y: 50, vx: 0, vy: 0, r: 10, angle: 0, spin: 0, ...overrides });
+const body = (overrides: Partial<Body> = {}): Body => ({
+  x: 50,
+  y: 50,
+  vx: 0,
+  vy: 0,
+  r: 10,
+  angle: 0,
+  spin: 0,
+  ...overrides,
+});
 const box: World = { width: 200, height: 200, gravity: 0, drag: 0, bounce: 1 };
 const run = (bodies: Body[], world: World, seconds: number) => {
   for (let time = 0; time < seconds; time += 1 / 60) step(bodies, world, 1 / 60);

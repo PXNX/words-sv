@@ -13,7 +13,7 @@ function fakeWindow({ standalone = false } = {}) {
     },
     fire(type: string, event: unknown) {
       for (const handler of handlers[type] ?? []) handler(event);
-    }
+    },
   };
 }
 
@@ -26,7 +26,7 @@ async function fresh() {
 const offer = (outcome: 'accepted' | 'dismissed' = 'accepted') => ({
   preventDefault: vi.fn(),
   prompt: vi.fn(async () => {}),
-  userChoice: Promise.resolve({ outcome, platform: 'web' })
+  userChoice: Promise.resolve({ outcome, platform: 'web' }),
 });
 
 afterEach(() => vi.unstubAllGlobals());

@@ -30,10 +30,49 @@ export type ChatModel = {
 // A short list of current models, one or two per size: Qwen 3.5 covers every size and all our
 // languages (201 trained), Gemma 4 E2B writes the Western European languages especially naturally.
 export const chatModels: readonly ChatModel[] = [
-  { id: 'qwen3.5-2b', label: 'Qwen 3.5 · 2B', size: 'small', webllm: 'Qwen3.5-2B-q4f16_1-MLC', downloadMB: 1083, gpuMB: 2245, gpuMBf32: 2592, strongIn: ['uk', 'en', 'de', 'fr', 'es', 'pt', 'it'], thinks: true },
-  { id: 'gemma4-e2b', label: 'Gemma 4 · E2B', size: 'medium', webllm: 'gemma-4-E2B-it-q4f16_1-MLC', downloadMB: 2831, gpuMB: 3387, gpuMBf32: 3863, strongIn: ['de', 'fr', 'it', 'es', 'pt', 'en', 'uk'] },
-  { id: 'qwen3.5-4b', label: 'Qwen 3.5 · 4B', size: 'medium', webllm: 'Qwen3.5-4B-q4f16_1-MLC', downloadMB: 2390, gpuMB: 3868, gpuMBf32: 4680, strongIn: ['uk', 'en', 'de', 'fr', 'es', 'pt', 'it'], thinks: true },
-  { id: 'qwen3.5-9b', label: 'Qwen 3.5 · 9B', size: 'large', webllm: 'Qwen3.5-9B-q4f16_1-MLC', downloadMB: 5061, gpuMB: 6433, gpuMBf32: 7545, strongIn: ['uk', 'en', 'de', 'fr', 'es', 'pt', 'it'], thinks: true }
+  {
+    id: 'qwen3.5-2b',
+    label: 'Qwen 3.5 · 2B',
+    size: 'small',
+    webllm: 'Qwen3.5-2B-q4f16_1-MLC',
+    downloadMB: 1083,
+    gpuMB: 2245,
+    gpuMBf32: 2592,
+    strongIn: ['uk', 'en', 'de', 'fr', 'es', 'pt', 'it'],
+    thinks: true,
+  },
+  {
+    id: 'gemma4-e2b',
+    label: 'Gemma 4 · E2B',
+    size: 'medium',
+    webllm: 'gemma-4-E2B-it-q4f16_1-MLC',
+    downloadMB: 2831,
+    gpuMB: 3387,
+    gpuMBf32: 3863,
+    strongIn: ['de', 'fr', 'it', 'es', 'pt', 'en', 'uk'],
+  },
+  {
+    id: 'qwen3.5-4b',
+    label: 'Qwen 3.5 · 4B',
+    size: 'medium',
+    webllm: 'Qwen3.5-4B-q4f16_1-MLC',
+    downloadMB: 2390,
+    gpuMB: 3868,
+    gpuMBf32: 4680,
+    strongIn: ['uk', 'en', 'de', 'fr', 'es', 'pt', 'it'],
+    thinks: true,
+  },
+  {
+    id: 'qwen3.5-9b',
+    label: 'Qwen 3.5 · 9B',
+    size: 'large',
+    webllm: 'Qwen3.5-9B-q4f16_1-MLC',
+    downloadMB: 5061,
+    gpuMB: 6433,
+    gpuMBf32: 7545,
+    strongIn: ['uk', 'en', 'de', 'fr', 'es', 'pt', 'it'],
+    thinks: true,
+  },
 ];
 
 export const DEFAULT_CHAT_MODEL: ChatModelId = 'qwen3.5-2b';
@@ -57,8 +96,19 @@ export function gpuNeedMB(model: ChatModel, f16: boolean): number {
 const western = { small: 'qwen3.5-2b', medium: 'gemma4-e2b', large: 'qwen3.5-9b' } as const;
 const multilingual = { small: 'qwen3.5-2b', medium: 'qwen3.5-4b', large: 'qwen3.5-9b' } as const;
 const best: Record<Language, Record<ChatModelSize, ChatModelId>> = {
-  de: western, fr: western, it: western, es: western, pt: western, en: western,
-  uk: multilingual, ru: multilingual, el: multilingual, ar: multilingual, fa: multilingual, ja: multilingual, zh: multilingual
+  de: western,
+  fr: western,
+  it: western,
+  es: western,
+  pt: western,
+  en: western,
+  uk: multilingual,
+  ru: multilingual,
+  el: multilingual,
+  ar: multilingual,
+  fa: multilingual,
+  ja: multilingual,
+  zh: multilingual,
 };
 
 export function recommendedFor(language: Language, size: ChatModelSize): ChatModel {
@@ -75,7 +125,12 @@ export function isRecommended(model: ChatModel, language: Language): boolean {
  * against the device's RAM (navigator.deviceMemory, rounded and capped at 8 GB by browsers) and the
  * GPU's largest single buffer, with headroom for the rest of the app.
  */
-export function likelyFits(model: ChatModel, f16: boolean, deviceMemoryGB: number | null, maxBufferMB: number | null): boolean {
+export function likelyFits(
+  model: ChatModel,
+  f16: boolean,
+  deviceMemoryGB: number | null,
+  maxBufferMB: number | null,
+): boolean {
   const need = gpuNeedMB(model, f16);
   // Browsers report at most 8 GB, so 8 means "8 GB or more" and cannot rule anything out.
   if (deviceMemoryGB !== null && deviceMemoryGB < 8 && need > deviceMemoryGB * 1024 * 0.7) return false;

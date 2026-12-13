@@ -26,7 +26,9 @@ export function isItemId(value: unknown): value is ItemId {
 }
 
 export function sessionId(random: () => number = Math.random): SessionId {
-  return `${Date.now().toString(36)}-${Math.floor(random() * 36 ** 6).toString(36).padStart(6, '0')}` as SessionId;
+  return `${Date.now().toString(36)}-${Math.floor(random() * 36 ** 6)
+    .toString(36)
+    .padStart(6, '0')}` as SessionId;
 }
 
 export function isLevel(value: unknown): value is Level {

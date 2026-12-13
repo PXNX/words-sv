@@ -1,14 +1,33 @@
 import { describe, expect, it } from 'vitest';
 import { dialogues, type DialogueLanguage } from '../src/lib/conversation/dialogues.js';
-import { checkAnswer, choicesOpen, fill, replyChoices, respond, startScript, wordChoices, yesOrNo, type ScriptSetup, type ScriptState } from '../src/lib/conversation/scripted.js';
+import {
+  checkAnswer,
+  choicesOpen,
+  fill,
+  replyChoices,
+  respond,
+  startScript,
+  wordChoices,
+  yesOrNo,
+  type ScriptSetup,
+  type ScriptState,
+} from '../src/lib/conversation/scripted.js';
 
 const first = () => 0;
 
 function setup(overrides: Partial<ScriptSetup> = {}): ScriptSetup {
   return {
-    language: 'de', level: 'a1', partnerId: 'enzo', partnerName: 'Enzo', learnerName: 'Mika', storyTitle: 'In der Pizzeria',
-    words: [{ word: 'Hund', type: 'noun', article: 'der', definition: 'Ein Haustier, das bellt.' }, { word: 'schwimmen', type: 'verb' }],
-    ...overrides
+    language: 'de',
+    level: 'a1',
+    partnerId: 'enzo',
+    partnerName: 'Enzo',
+    learnerName: 'Mika',
+    storyTitle: 'In der Pizzeria',
+    words: [
+      { word: 'Hund', type: 'noun', article: 'der', definition: 'Ein Haustier, das bellt.' },
+      { word: 'schwimmen', type: 'verb' },
+    ],
+    ...overrides,
   };
 }
 
@@ -124,7 +143,9 @@ describe('scripted conversation', () => {
     expect(wordChoices({ word: 'schwimmen', type: 'verb' }, lexicon, 'de')[0]).toBe('Ich möchte heute schwimmen.');
     expect(wordChoices({ word: 'Haus' }, lexicon, 'de')[0]).toBe('Ich kenne das Wort Haus.');
     expect(wordChoices({ word: 'dog' }, dialogues.en.lexicon, 'en')).toContain('Dog is a useful word.');
-    expect(wordChoices({ word: 'arbre', type: 'noun', article: 'l’' }, dialogues.fr.lexicon, 'fr')[0]).toBe('Où est l’arbre ?');
+    expect(wordChoices({ word: 'arbre', type: 'noun', article: 'l’' }, dialogues.fr.lexicon, 'fr')[0]).toBe(
+      'Où est l’arbre ?',
+    );
   });
 
   it('reads yes and no, whichever comes first', () => {
@@ -171,7 +192,10 @@ describe('scripted conversation', () => {
     for (const language of Object.keys(dialogues) as DialogueLanguage[]) {
       for (const topic of dialogues[language].topics) {
         const base = startScript(setup({ language, partnerId: 'none', words: [{ word: 'test' }] }), first).state;
-        const plan = [...topic.steps.map((step) => ({ kind: 'topic' as const, step })), { kind: 'word' as const, word: { word: 'test' } }];
+        const plan = [
+          ...topic.steps.map((step) => ({ kind: 'topic' as const, step })),
+          { kind: 'word' as const, word: { word: 'test' } },
+        ];
         const { state } = playThrough({ ...base, topic: topic.id, plan, index: 0 });
         expect(state.done, `${language} ${topic.id}`).toBe(true);
         expect(state.used, `${language} ${topic.id}`).toEqual(['test']);
@@ -182,11 +206,18 @@ describe('scripted conversation', () => {
   it('accepts every suggestion of every question as a fitting answer', () => {
     for (const language of Object.keys(dialogues) as DialogueLanguage[]) {
       const { lexicon, topics } = dialogues[language];
-      const steps = topics.flatMap((topic) => topic.steps).flatMap((step) => [step, step.yes, step.no].filter((entry) => entry !== undefined));
+      const steps = topics
+        .flatMap((topic) => topic.steps)
+        .flatMap((step) => [step, step.yes, step.no].filter((entry) => entry !== undefined));
       for (const step of steps) {
         for (const choice of step.choices) {
-          expect(checkAnswer(choice, step.expect, lexicon, language), `${language}: ${step.ask} → ${choice}`).not.toBe('miss');
-          if (step.expect.kind === 'yesno') expect(['yes', 'no'], `${language}: ${choice}`).toContain(checkAnswer(choice, step.expect, lexicon, language));
+          expect(checkAnswer(choice, step.expect, lexicon, language), `${language}: ${step.ask} → ${choice}`).not.toBe(
+            'miss',
+          );
+          if (step.expect.kind === 'yesno')
+            expect(['yes', 'no'], `${language}: ${choice}`).toContain(
+              checkAnswer(choice, step.expect, lexicon, language),
+            );
         }
       }
     }

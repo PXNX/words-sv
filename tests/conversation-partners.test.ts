@@ -16,7 +16,9 @@ describe('conversation partners', () => {
   it('keeps the German-only cast out of other languages', () => {
     for (let index = 0; index < 20; index += 1) {
       const partner = pickPartner(storiesFor('en', 'b1', true), 'en', '', null, () => index / 20);
-      expect(['ludwig', 'ali', 'robert', 'fritz', 'tobias', 'selma', 'simon', 'banker', 'wirt']).not.toContain(partner?.id);
+      expect(['ludwig', 'ali', 'robert', 'fritz', 'tobias', 'selma', 'simon', 'banker', 'wirt']).not.toContain(
+        partner?.id,
+      );
     }
   });
 });

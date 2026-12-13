@@ -45,16 +45,16 @@ VITE_TELEGRAM_MOCK=1 bun run dev     # the app calls that server instead of refu
 
 ## Commands
 
-| Command | What it does |
-| --- | --- |
-| `bun run dev` | Dev server on port 5317 |
-| `bun run build` | Production build (static) plus Open Graph images |
-| `bun run check` | Svelte and TypeScript check |
-| `bun run test` | Vitest unit tests |
-| `bun run lint` | ESLint |
-| `bun run fmt` / `fmt:check` | Format / verify formatting |
-| `bun run qa:content` | Vocabulary definition checks |
-| `bun run test:e2e` | Playwright end-to-end tests |
+| Command                     | What it does                                     |
+| --------------------------- | ------------------------------------------------ |
+| `bun run dev`               | Dev server on port 5317                          |
+| `bun run build`             | Production build (static) plus Open Graph images |
+| `bun run check`             | Svelte and TypeScript check                      |
+| `bun run test`              | Vitest unit tests                                |
+| `bun run lint`              | ESLint                                           |
+| `bun run fmt` / `fmt:check` | Format / verify formatting                       |
+| `bun run qa:content`        | Vocabulary definition checks                     |
+| `bun run test:e2e`          | Playwright end-to-end tests                      |
 
 `bun run ci` runs lint, checks and tests. On a memory-tight machine, run heavy commands one at a
 time under `bun --smol` and a `timeout`.
@@ -64,21 +64,21 @@ time under `bun --smol` and a `timeout`.
 Code is grouped by feature under `src/lib/<feature>/`; each route in `src/routes/<mode>/+page.svelte`
 is a thin wrapper around its feature's main component.
 
-| Area | Where |
-| --- | --- |
-| Routes | `src/routes/` (home, games, stories, reading, listen, conversation, grammar, mock, placement, profile + a shared profile under `/profile/<code>`, invite, store, progress, repeat, dictionary, insights, settings, Widerruf/legal pages) |
-| Word modes | `src/lib/vocab/`, `circle/`, `wordle/`, `hangman/`, `grammar/`, `pairs/`, `taboo/`, `scribble/` |
-| Stories and audio | `src/lib/story/` (`StoryMode`, `ReadingMode`, `ListenMode`, cast, speech) |
-| Conversation and models | `src/lib/conversation/` |
-| Speech engines | `src/lib/voice/`, `src/lib/story/naturalVoices.svelte.ts` |
-| Assessment and exam prep | `src/lib/assessment/` |
-| Profile, progress, streak | `src/lib/profile/` (`ProfilePage`, `InvitePage`, `ProfileIdentity`, levels), `progress/`, `streak/`, `review/` |
-| Settings and app shell | `src/lib/settings/`, `app/`, `src/routes/+layout.svelte` |
-| Vocabulary data | `src/lib/data/` (`vocabulary.ts`, `<language>.<level>.json`) |
-| API server | `server/`, `api/proxy.ts` (streak/progress sync, Telegram, push, store, public profiles, group games) |
-| Telegram bot | `bot/` (Rust, see `bot/README.md`) |
-| Tests | `tests/` (`tests/vitest.server.config.ts`) |
-| Scripts | `scripts/` (content QA, brand images, releases, budgets) |
+| Area                      | Where                                                                                                                                                                                                                                    |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Routes                    | `src/routes/` (home, games, stories, reading, listen, conversation, grammar, mock, placement, profile + a shared profile under `/profile/<code>`, invite, store, progress, repeat, dictionary, insights, settings, Widerruf/legal pages) |
+| Word modes                | `src/lib/vocab/`, `circle/`, `wordle/`, `hangman/`, `grammar/`, `pairs/`, `taboo/`, `scribble/`                                                                                                                                          |
+| Stories and audio         | `src/lib/story/` (`StoryMode`, `ReadingMode`, `ListenMode`, cast, speech)                                                                                                                                                                |
+| Conversation and models   | `src/lib/conversation/`                                                                                                                                                                                                                  |
+| Speech engines            | `src/lib/voice/`, `src/lib/story/naturalVoices.svelte.ts`                                                                                                                                                                                |
+| Assessment and exam prep  | `src/lib/assessment/`                                                                                                                                                                                                                    |
+| Profile, progress, streak | `src/lib/profile/` (`ProfilePage`, `InvitePage`, `ProfileIdentity`, levels), `progress/`, `streak/`, `review/`                                                                                                                           |
+| Settings and app shell    | `src/lib/settings/`, `app/`, `src/routes/+layout.svelte`                                                                                                                                                                                 |
+| Vocabulary data           | `src/lib/data/` (`vocabulary.ts`, `<language>.<level>.json`)                                                                                                                                                                             |
+| API server                | `server/`, `api/proxy.ts` (streak/progress sync, Telegram, push, store, public profiles, group games)                                                                                                                                    |
+| Telegram bot              | `bot/` (Rust, see `bot/README.md`)                                                                                                                                                                                                       |
+| Tests                     | `tests/` (`tests/vitest.server.config.ts`)                                                                                                                                                                                               |
+| Scripts                   | `scripts/` (content QA, brand images, releases, budgets)                                                                                                                                                                                 |
 
 ## Privacy
 

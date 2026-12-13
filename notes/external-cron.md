@@ -14,18 +14,18 @@ The endpoint accepts `GET` or `POST`. It rejects missing or incorrect bearer cre
 
 On Vercel only `API_ORIGIN` is needed: the public base URL of the API server (without `/api`). The API server reads the rest from its environment file. Do not commit them or expose the private key in client code.
 
-| Variable | Purpose |
-|---|---|
-| `DATABASE_URL` | PostgreSQL connection used for device state, subscriptions, sync and delivery deduplication. |
-| `PORT` | Optional; the port the API server listens on (default `3791`). |
-| `VAPID_SUBJECT` | VAPID contact subject used by the push sender. |
-| `VAPID_PUBLIC_KEY` | Public key returned only to the browser when a user explicitly enables reminders. |
-| `VAPID_PRIVATE_KEY` | Server-only VAPID signing key. |
-| `CRON_SECRET` | Optional; bearer token for triggering the reminder job by hand. |
-| `TELEGRAM_BOT_TOKEN` | Token of @word_circle_bot; the cron and invite thanks send messages through the Bot API with it. |
+| Variable                 | Purpose                                                                                                         |
+| ------------------------ | --------------------------------------------------------------------------------------------------------------- |
+| `DATABASE_URL`           | PostgreSQL connection used for device state, subscriptions, sync and delivery deduplication.                    |
+| `PORT`                   | Optional; the port the API server listens on (default `3791`).                                                  |
+| `VAPID_SUBJECT`          | VAPID contact subject used by the push sender.                                                                  |
+| `VAPID_PUBLIC_KEY`       | Public key returned only to the browser when a user explicitly enables reminders.                               |
+| `VAPID_PRIVATE_KEY`      | Server-only VAPID signing key.                                                                                  |
+| `CRON_SECRET`            | Optional; bearer token for triggering the reminder job by hand.                                                 |
+| `TELEGRAM_BOT_TOKEN`     | Token of @word_circle_bot; the cron and invite thanks send messages through the Bot API with it.                |
 | `TELEGRAM_BRIDGE_SECRET` | Long random bearer token the ptb-words bot sends to `/api/telegram/start` (the same value in the bot's `.env`). |
-| `TELEGRAM_BOT_USERNAME` | Optional; defaults to `word_circle_bot`, used to build the `t.me` links. |
-| `APP_URL` | Optional; defaults to `https://words-sv.vercel.app`, opened by the button under Telegram messages. |
+| `TELEGRAM_BOT_USERNAME`  | Optional; defaults to `word_circle_bot`, used to build the `t.me` links.                                        |
+| `APP_URL`                | Optional; defaults to `https://words-sv.vercel.app`, opened by the button under Telegram messages.              |
 
 ## Delivery rules
 

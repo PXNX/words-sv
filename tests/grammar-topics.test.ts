@@ -39,7 +39,9 @@ describe('practice choice order', () => {
   });
 
   it('can put the right answer anywhere', () => {
-    const firsts = new Set(Array.from({ length: 20 }, (_, index) => shuffleChoices(['Der', 'Die', 'Das'], () => (index % 10) / 10)[0]));
+    const firsts = new Set(
+      Array.from({ length: 20 }, (_, index) => shuffleChoices(['Der', 'Die', 'Das'], () => (index % 10) / 10)[0]),
+    );
     expect(firsts.size).toBeGreaterThan(1);
   });
 });

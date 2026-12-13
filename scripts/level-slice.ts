@@ -10,7 +10,11 @@ import type { Plugin } from 'vite';
 type Edit = { start: number; end: number; text: string };
 
 /** The entries of every top-level array, as `[kept, dropped]` counts, and the rewritten source. */
-export function sliceByLevel(source: string, level: string, follow: (specifier: string) => boolean = () => false): { code: string; kept: number; dropped: number } {
+export function sliceByLevel(
+  source: string,
+  level: string,
+  follow: (specifier: string) => boolean = () => false,
+): { code: string; kept: number; dropped: number } {
   const file = ts.createSourceFile('corpus.ts', source, ts.ScriptTarget.Latest, false, ts.ScriptKind.TS);
   const edits: Edit[] = [];
   let kept = 0;
@@ -19,21 +23,39 @@ export function sliceByLevel(source: string, level: string, follow: (specifier: 
   const levelOf = (element: ts.Expression): string | null => {
     if (!ts.isObjectLiteralExpression(element)) return null;
     for (const property of element.properties) {
-      if (ts.isPropertyAssignment(property) && (ts.isIdentifier(property.name) || ts.isStringLiteral(property.name)) && property.name.text === 'level' && ts.isStringLiteralLike(property.initializer)) return property.initializer.text;
+      if (
+        ts.isPropertyAssignment(property) &&
+        (ts.isIdentifier(property.name) || ts.isStringLiteral(property.name)) &&
+        property.name.text === 'level' &&
+        ts.isStringLiteralLike(property.initializer)
+      )
+        return property.initializer.text;
     }
     return null;
   };
   const arrayOf = (expression: ts.Expression | undefined): ts.ArrayLiteralExpression | null => {
     let current = expression;
-    while (current && (ts.isAsExpression(current) || ts.isSatisfiesExpression(current) || ts.isParenthesizedExpression(current))) current = current.expression;
+    while (
+      current &&
+      (ts.isAsExpression(current) || ts.isSatisfiesExpression(current) || ts.isParenthesizedExpression(current))
+    )
+      current = current.expression;
     return current && ts.isArrayLiteralExpression(current) ? current : null;
   };
 
   for (const statement of file.statements) {
-    if ((ts.isImportDeclaration(statement) || ts.isExportDeclaration(statement)) && statement.moduleSpecifier && ts.isStringLiteral(statement.moduleSpecifier)) {
+    if (
+      (ts.isImportDeclaration(statement) || ts.isExportDeclaration(statement)) &&
+      statement.moduleSpecifier &&
+      ts.isStringLiteral(statement.moduleSpecifier)
+    ) {
       const specifier = statement.moduleSpecifier;
       if (!(ts.isImportDeclaration(statement) && statement.importClause?.isTypeOnly) && follow(specifier.text)) {
-        edits.push({ start: specifier.getStart(file), end: specifier.end, text: JSON.stringify(`${specifier.text}?level=${level}`) });
+        edits.push({
+          start: specifier.getStart(file),
+          end: specifier.end,
+          text: JSON.stringify(`${specifier.text}?level=${level}`),
+        });
       }
       continue;
     }
@@ -46,12 +68,17 @@ export function sliceByLevel(source: string, level: string, follow: (specifier: 
       const stay = array.elements.filter((_, index) => levels[index] === null || levels[index] === level);
       kept += stay.filter((element) => levelOf(element) !== null).length;
       dropped += array.elements.length - stay.length;
-      edits.push({ start: array.elements.pos, end: array.elements.end, text: `\n${stay.map((element) => source.slice(element.getStart(file), element.end)).join(',\n')}\n` });
+      edits.push({
+        start: array.elements.pos,
+        end: array.elements.end,
+        text: `\n${stay.map((element) => source.slice(element.getStart(file), element.end)).join(',\n')}\n`,
+      });
     }
   }
 
   let code = source;
-  for (const edit of edits.sort((a, b) => b.start - a.start)) code = code.slice(0, edit.start) + edit.text + code.slice(edit.end);
+  for (const edit of edits.sort((a, b) => b.start - a.start))
+    code = code.slice(0, edit.start) + edit.text + code.slice(edit.end);
   return { code, kept, dropped };
 }
 
@@ -67,10 +94,14 @@ export function levelSlicePlugin(files: readonly string[]): Plugin {
       const [path = '', query = ''] = id.split('?');
       const level = new URLSearchParams(query).get('level');
       if (!level || !files.some((file) => path.endsWith(file))) return null;
-      const sliced = sliceByLevel(code, level, (specifier) => specifier.startsWith('.') && names.has(baseName(specifier)));
+      const sliced = sliceByLevel(
+        code,
+        level,
+        (specifier) => specifier.startsWith('.') && names.has(baseName(specifier)),
+      );
       // A corpus file whose entries no longer carry a literal level would silently ship whole.
       if (sliced.kept + sliced.dropped === 0) this.error(`${path}: no entries with a literal \`level\` found to slice`);
       return { code: sliced.code, map: null };
-    }
+    },
   };
 }

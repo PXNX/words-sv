@@ -11,7 +11,13 @@ import { deviceId } from '#lib/streak/clientStreak.js';
 import * as v from 'valibot';
 import { ApiError, callApi } from '#lib/api/client.js';
 import { SyncReplySchema, type SyncReply } from '#lib/api/schemas.js';
-import { changedEntries, collectSnapshot, mergeSnapshots, snapshotFingerprint, type ProgressSnapshot } from './progressMerge.js';
+import {
+  changedEntries,
+  collectSnapshot,
+  mergeSnapshots,
+  snapshotFingerprint,
+  type ProgressSnapshot,
+} from './progressMerge.js';
 
 type Meta = { revision: number; fingerprint: string; savedAt: number | null };
 type Reply = SyncReply;
@@ -21,13 +27,18 @@ const RELOAD_KEY = 'wordcircle-sync-reloaded';
 const PUSH_EVERY_MS = 60_000;
 const MAX_ATTEMPTS = 3;
 
-export const cloudSync = $state<{ linked: boolean | null; savedAt: number | null; busy: boolean; failed: boolean }>({ linked: null, savedAt: null, busy: false, failed: false });
+export const cloudSync = $state<{ linked: boolean | null; savedAt: number | null; busy: boolean; failed: boolean }>({
+  linked: null,
+  savedAt: null,
+  busy: false,
+  failed: false,
+});
 
 // Anything unreadable starts over from revision 0, which only costs one extra pull.
 const MetaSchema = v.object({
   revision: v.fallback(v.pipe(v.number(), v.integer(), v.minValue(0)), 0),
   fingerprint: v.fallback(v.string(), ''),
-  savedAt: v.fallback(v.nullable(v.pipe(v.number(), v.minValue(1))), null)
+  savedAt: v.fallback(v.nullable(v.pipe(v.number(), v.minValue(1))), null),
 });
 
 function readMeta(): Meta {
@@ -39,13 +50,20 @@ function readMeta(): Meta {
 }
 
 function writeMeta(meta: Meta) {
-  try { localStorage.setItem(META_KEY, JSON.stringify(meta)); } catch { /* full storage: the next sync starts over */ }
+  try {
+    localStorage.setItem(META_KEY, JSON.stringify(meta));
+  } catch {
+    /* full storage: the next sync starts over */
+  }
   cloudSync.savedAt = meta.savedAt;
 }
 
 async function call(body: Record<string, unknown>): Promise<Reply> {
   try {
-    return await callApi('/api/progress/sync', SyncReplySchema, { body: { deviceId: deviceId(), ...body }, accept: [409] });
+    return await callApi('/api/progress/sync', SyncReplySchema, {
+      body: { deviceId: deviceId(), ...body },
+      accept: [409],
+    });
   } catch (error) {
     throw new Error(error instanceof ApiError && error.code !== 'unavailable' ? error.code : 'sync_unavailable');
   }
@@ -56,7 +74,11 @@ function applyLocally(remote: ProgressSnapshot | null): boolean {
   const local = collectSnapshot(localStorage);
   const changes = changedEntries(local, mergeSnapshots(local, remote));
   for (const [key, value] of Object.entries(changes)) {
-    try { localStorage.setItem(key, value); } catch { /* full storage: keep what fits */ }
+    try {
+      localStorage.setItem(key, value);
+    } catch {
+      /* full storage: keep what fits */
+    }
   }
   return Object.keys(changes).length > 0;
 }
@@ -118,7 +140,12 @@ export function syncNow({ reload = false } = {}): Promise<void> {
     const merged = collectSnapshot(localStorage);
     const upToDate = pulled.snapshot && snapshotFingerprint(merged) === snapshotFingerprint(pulled.snapshot);
     let changedByPush = false;
-    if (upToDate) writeMeta({ revision: pulled.revision ?? 0, fingerprint: snapshotFingerprint(merged), savedAt: readMeta().savedAt ?? Date.now() });
+    if (upToDate)
+      writeMeta({
+        revision: pulled.revision ?? 0,
+        fingerprint: snapshotFingerprint(merged),
+        savedAt: readMeta().savedAt ?? Date.now(),
+      });
     else changedByPush = await pushMerged(pulled.revision ?? 0);
     if (reload && (changed || changedByPush)) reloadOnce();
   });
@@ -129,7 +156,9 @@ export function pushIfChanged(): Promise<void> {
   if (cloudSync.linked !== true || running) return running ?? Promise.resolve();
   const meta = readMeta();
   if (snapshotFingerprint(collectSnapshot(localStorage)) === meta.fingerprint) return Promise.resolve();
-  return exclusive(async () => { await pushMerged(meta.revision); });
+  return exclusive(async () => {
+    await pushMerged(meta.revision);
+  });
 }
 
 /** Called when the Telegram status says the device is linked (Mini App or the bot's link). */
@@ -152,5 +181,7 @@ export function startCloudSync() {
   cloudSync.savedAt = readMeta().savedAt;
   void syncNow({ reload: true });
   window.setInterval(() => void pushIfChanged(), PUSH_EVERY_MS);
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') void pushIfChanged(); });
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') void pushIfChanged();
+  });
 }

@@ -37,24 +37,24 @@ import { telegramApi } from './_lib/games.js';
 type Handler = (req: ApiRequest, res: ApiResponse) => unknown;
 
 export const ROUTES: Record<string, Handler> = {
-	'cron/reminders': cronReminders,
-	donate,
-	'games/score': gamesScore,
-	'games/scribble': gamesScribble,
-	'progress/sync': progressSync,
-	'profile/public': profilePublic,
-	'profile/players': profilePlayers,
-	push,
-	store,
-	'streak/progress': streakProgress,
-	'streak/status': streakStatus,
-	'telegram/device': telegramDevice,
-	'telegram/game': telegramGame,
-	'telegram/invite': telegramInvite,
-	'telegram/purchase': telegramPurchase,
-	'telegram/start': telegramStart,
-	'stats/ingest': statsIngest,
-	'stats/summary': statsSummary
+  'cron/reminders': cronReminders,
+  donate,
+  'games/score': gamesScore,
+  'games/scribble': gamesScribble,
+  'progress/sync': progressSync,
+  'profile/public': profilePublic,
+  'profile/players': profilePlayers,
+  push,
+  store,
+  'streak/progress': streakProgress,
+  'streak/status': streakStatus,
+  'telegram/device': telegramDevice,
+  'telegram/game': telegramGame,
+  'telegram/invite': telegramInvite,
+  'telegram/purchase': telegramPurchase,
+  'telegram/start': telegramStart,
+  'stats/ingest': statsIngest,
+  'stats/summary': statsSummary,
 };
 
 // Request bodies above this are refused; progress snapshots stay below 2 MB (progress/sync.ts).
@@ -63,91 +63,127 @@ const HOUR_MS = 60 * 60 * 1000;
 
 /** The endpoint for a path: whatever follows the last `/api/`, so a path prefix in front does not matter. */
 export function routeFor(pathname: string): Handler | undefined {
-	const at = pathname.lastIndexOf('/api/');
-	if (at < 0) return undefined;
-	return ROUTES[pathname.slice(at + 5).replace(/\/+$/u, '')];
+  const at = pathname.lastIndexOf('/api/');
+  if (at < 0) return undefined;
+  return ROUTES[pathname.slice(at + 5).replace(/\/+$/u, '')];
 }
 
 /** Runs one endpoint on a fetch Request, through the small Node-style req/res the endpoints expect. */
 export async function handle(request: Request): Promise<Response> {
-	const url = new URL(request.url);
-	const handler = routeFor(url.pathname);
-	if (!handler) return Response.json({ ok: false, error: 'not_found' }, { status: 404 });
-	let body: unknown;
-	if (request.method !== 'GET' && request.method !== 'HEAD') {
-		const raw = await request.text();
-		if (raw.length > MAX_BODY_BYTES) return Response.json({ ok: false, error: 'too_large' }, { status: 413 });
-		try {
-			body = raw ? JSON.parse(raw) : {};
-		} catch {
-			return Response.json({ ok: false, error: 'invalid_json' }, { status: 400 });
-		}
-	}
-	const headers: Record<string, string> = {};
-	request.headers.forEach((value, key) => { headers[key] = value; });
-	const query: Record<string, string> = {};
-	url.searchParams.forEach((value, key) => { query[key] = value; });
+  const url = new URL(request.url);
+  const handler = routeFor(url.pathname);
+  if (!handler) return Response.json({ ok: false, error: 'not_found' }, { status: 404 });
+  let body: unknown;
+  if (request.method !== 'GET' && request.method !== 'HEAD') {
+    const raw = await request.text();
+    if (raw.length > MAX_BODY_BYTES) return Response.json({ ok: false, error: 'too_large' }, { status: 413 });
+    try {
+      body = raw ? JSON.parse(raw) : {};
+    } catch {
+      return Response.json({ ok: false, error: 'invalid_json' }, { status: 400 });
+    }
+  }
+  const headers: Record<string, string> = {};
+  request.headers.forEach((value, key) => {
+    headers[key] = value;
+  });
+  const query: Record<string, string> = {};
+  url.searchParams.forEach((value, key) => {
+    query[key] = value;
+  });
 
-	let status = 200;
-	let payload: string | undefined;
-	const responseHeaders = new Headers({ 'cache-control': 'no-store' });
-	const res: ApiResponse = {
-		statusCode: 200,
-		status(code) { status = code; this.statusCode = code; return this; },
-		json(value) { payload = JSON.stringify(value); responseHeaders.set('content-type', 'application/json; charset=utf-8'); return this; },
-		setHeader(name, value) { responseHeaders.set(name, value); return this; },
-		end(text) { if (text !== undefined) payload = text; return this; }
-	};
-	try {
-		await handler({ method: request.method, headers, query, body }, res);
-	} catch (error) {
-		console.error('Endpoint failed', url.pathname, error);
-		return Response.json({ ok: false, error: 'server_error' }, { status: 500 });
-	}
-	return new Response(payload ?? null, { status: res.statusCode || status, headers: responseHeaders });
+  let status = 200;
+  let payload: string | undefined;
+  const responseHeaders = new Headers({ 'cache-control': 'no-store' });
+  const res: ApiResponse = {
+    statusCode: 200,
+    status(code) {
+      status = code;
+      this.statusCode = code;
+      return this;
+    },
+    json(value) {
+      payload = JSON.stringify(value);
+      responseHeaders.set('content-type', 'application/json; charset=utf-8');
+      return this;
+    },
+    setHeader(name, value) {
+      responseHeaders.set(name, value);
+      return this;
+    },
+    end(text) {
+      if (text !== undefined) payload = text;
+      return this;
+    },
+  };
+  try {
+    await handler({ method: request.method, headers, query, body }, res);
+  } catch (error) {
+    console.error('Endpoint failed', url.pathname, error);
+    return Response.json({ ok: false, error: 'server_error' }, { status: 500 });
+  }
+  return new Response(payload ?? null, { status: res.statusCode || status, headers: responseHeaders });
 }
 
 async function applySchema() {
-	const sql = await readTextFile(new URL('../database-schema.sql', import.meta.url));
-	// Statements are separated by `;` at a line end; the file has no functions or quoted semicolons.
-	for (const statement of sql.split(/;\s*$/mu).map((part) => part.replace(/^\s*--.*$/gmu, '').trim()).filter(Boolean)) {
-		await getDatabase().execute(statement);
-	}
+  const sql = await readTextFile(new URL('../database-schema.sql', import.meta.url));
+  // Statements are separated by `;` at a line end; the file has no functions or quoted semicolons.
+  for (const statement of sql
+    .split(/;\s*$/mu)
+    .map((part) => part.replace(/^\s*--.*$/gmu, '').trim())
+    .filter(Boolean)) {
+    await getDatabase().execute(statement);
+  }
 }
 
 /** The hourly reminder job, run in-process through the same protected endpoint. */
 async function runReminders() {
-	const response = await handle(new Request('http://localhost/api/cron/reminders', { method: 'POST', headers: { authorization: `Bearer ${process.env.CRON_SECRET}` } }));
-	if (!response.ok) console.warn('Reminder run failed', response.status, await response.text());
+  const response = await handle(
+    new Request('http://localhost/api/cron/reminders', {
+      method: 'POST',
+      headers: { authorization: `Bearer ${process.env.CRON_SECRET}` },
+    }),
+  );
+  if (!response.ok) console.warn('Reminder run failed', response.status, await response.text());
 }
 
 // Bun's own globals, typed here so the project needs no Bun type package.
-type BunRuntime = { serve: (options: { port: number; hostname: string; fetch: (request: Request) => Promise<Response> }) => unknown };
+type BunRuntime = {
+  serve: (options: { port: number; hostname: string; fetch: (request: Request) => Promise<Response> }) => unknown;
+};
 
 /** Reads a text file through Bun's own file API, typed locally like `BunRuntime` above. */
 async function readTextFile(url: URL) {
-	return (globalThis as unknown as { Bun: { file: (path: URL) => { text(): Promise<string> } } }).Bun.file(url).text();
+  return (globalThis as unknown as { Bun: { file: (path: URL) => { text(): Promise<string> } } }).Bun.file(url).text();
 }
 
 if ((import.meta as { main?: boolean }).main) {
-	// Without a configured secret, the in-process job still authorizes itself; outside calls cannot.
-	process.env.CRON_SECRET ||= randomBytes(32).toString('hex');
-	// Mock mode runs the Telegram flow against an in-memory fake database, so there is no schema to apply.
-	if (!process.env.TELEGRAM_MOCK) await applySchema();
-	const port = Number(process.env.PORT) || 3791;
-	(globalThis as unknown as { Bun: BunRuntime }).Bun.serve({ port, hostname: process.env.HOST || '0.0.0.0', fetch: handle });
-	console.log(`WordCircle API listening on :${port}`);
-	// Live Scribble: end rounds nobody guessed and skip drawers who never started.
-	let ticking = false;
-	setInterval(() => {
-		if (ticking || !process.env.TELEGRAM_BOT_TOKEN) return;
-		ticking = true;
-		scribbleTick(getDatabase(), telegramApi).catch((error: unknown) => console.warn('Scribble tick failed', error)).finally(() => { ticking = false; });
-	}, 5000);
-	// First run a few minutes after the next full hour, then hourly.
-	const untilNextHour = HOUR_MS - (Date.now() % HOUR_MS) + 2 * 60 * 1000;
-	setTimeout(() => {
-		void runReminders();
-		setInterval(() => void runReminders(), HOUR_MS);
-	}, untilNextHour);
+  // Without a configured secret, the in-process job still authorizes itself; outside calls cannot.
+  process.env.CRON_SECRET ||= randomBytes(32).toString('hex');
+  // Mock mode runs the Telegram flow against an in-memory fake database, so there is no schema to apply.
+  if (!process.env.TELEGRAM_MOCK) await applySchema();
+  const port = Number(process.env.PORT) || 3791;
+  (globalThis as unknown as { Bun: BunRuntime }).Bun.serve({
+    port,
+    hostname: process.env.HOST || '0.0.0.0',
+    fetch: handle,
+  });
+  console.log(`WordCircle API listening on :${port}`);
+  // Live Scribble: end rounds nobody guessed and skip drawers who never started.
+  let ticking = false;
+  setInterval(() => {
+    if (ticking || !process.env.TELEGRAM_BOT_TOKEN) return;
+    ticking = true;
+    scribbleTick(getDatabase(), telegramApi)
+      .catch((error: unknown) => console.warn('Scribble tick failed', error))
+      .finally(() => {
+        ticking = false;
+      });
+  }, 5000);
+  // First run a few minutes after the next full hour, then hourly.
+  const untilNextHour = HOUR_MS - (Date.now() % HOUR_MS) + 2 * 60 * 1000;
+  setTimeout(() => {
+    void runReminders();
+    setInterval(() => void runReminders(), HOUR_MS);
+  }, untilNextHour);
 }

@@ -10,32 +10,34 @@ let interacted = false;
 let pending = false;
 
 if (typeof window !== 'undefined') {
-	const mark = () => { interacted = true; };
-	window.addEventListener('pointerdown', mark, { once: true, capture: true });
-	window.addEventListener('keydown', mark, { once: true, capture: true });
+  const mark = () => {
+    interacted = true;
+  };
+  window.addEventListener('pointerdown', mark, { once: true, capture: true });
+  window.addEventListener('keydown', mark, { once: true, capture: true });
 }
 
 /** Whether a reload now would interrupt the learner. */
 export function wouldInterrupt(now = performance.now()) {
-	return document.visibilityState === 'visible' && (interacted || now > START_WINDOW_MS);
+  return document.visibilityState === 'visible' && (interacted || now > START_WINDOW_MS);
 }
 
 /** `prepare` runs right before the reload (a new service worker taking over, say). */
 export function quietReload(prepare?: () => Promise<unknown>) {
-	const reload = async () => {
-		await prepare?.().catch(() => undefined);
-		location.reload();
-	};
-	if (!wouldInterrupt()) {
-		void reload();
-		return;
-	}
-	if (pending) return;
-	pending = true;
-	const onHidden = () => {
-		if (document.visibilityState !== 'hidden') return;
-		document.removeEventListener('visibilitychange', onHidden);
-		void reload();
-	};
-	document.addEventListener('visibilitychange', onHidden);
+  const reload = async () => {
+    await prepare?.().catch(() => undefined);
+    location.reload();
+  };
+  if (!wouldInterrupt()) {
+    void reload();
+    return;
+  }
+  if (pending) return;
+  pending = true;
+  const onHidden = () => {
+    if (document.visibilityState !== 'hidden') return;
+    document.removeEventListener('visibilitychange', onHidden);
+    void reload();
+  };
+  document.addEventListener('visibilitychange', onHidden);
 }

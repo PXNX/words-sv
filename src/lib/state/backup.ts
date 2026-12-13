@@ -14,7 +14,11 @@ export type Backup = {
   entries: Record<string, string>;
 };
 
-type ReadableStorage = { readonly length: number; key(index: number): string | null; getItem(key: string): string | null };
+type ReadableStorage = {
+  readonly length: number;
+  key(index: number): string | null;
+  getItem(key: string): string | null;
+};
 type WritableStorage = ReadableStorage & { setItem(key: string, value: string): void; removeItem(key: string): void };
 
 /** Every WordCircle entry of a storage, as a backup object. */
@@ -44,20 +48,35 @@ export function parseBackup(text: string): Backup | null {
   }
   if (!value || typeof value !== 'object') return null;
   const backup = value as Partial<Backup>;
-  if (backup.app !== 'wordcircle' || typeof backup.version !== 'number' || !backup.entries || typeof backup.entries !== 'object') return null;
+  if (
+    backup.app !== 'wordcircle' ||
+    typeof backup.version !== 'number' ||
+    !backup.entries ||
+    typeof backup.entries !== 'object'
+  )
+    return null;
   // A newer file may carry keys this build does not know; the shared ones still restore.
   const entries: Record<string, string> = {};
   for (const [key, entry] of Object.entries(backup.entries)) {
     if (key.startsWith(BACKUP_PREFIX) && typeof entry === 'string') entries[key] = entry;
   }
-  return { app: 'wordcircle', version: backup.version, exportedAt: typeof backup.exportedAt === 'string' ? backup.exportedAt : '', entries };
+  return {
+    app: 'wordcircle',
+    version: backup.version,
+    exportedAt: typeof backup.exportedAt === 'string' ? backup.exportedAt : '',
+    entries,
+  };
 }
 
 /**
  * Writes a backup back. `replace` clears the app's current entries first (a full restore);
  * otherwise the backup is merged over them. Returns how many entries were written.
  */
-export function restoreBackup(storage: WritableStorage, backup: Backup, { replace = true }: { replace?: boolean } = {}): number {
+export function restoreBackup(
+  storage: WritableStorage,
+  backup: Backup,
+  { replace = true }: { replace?: boolean } = {},
+): number {
   if (replace) {
     const existing: string[] = [];
     for (let index = 0; index < storage.length; index += 1) {

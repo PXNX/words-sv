@@ -19,11 +19,11 @@ import { decompress } from 'wawoff2';
 
 // potrace ships no type declarations; only the options this script uses are typed.
 type Potrace = {
-	trace(
-		bitmap: Buffer,
-		options: { threshold?: number; turdSize?: number; optTolerance?: number; alphaMax?: number },
-		callback: (error: Error | null, svg: string) => void
-	): void;
+  trace(
+    bitmap: Buffer,
+    options: { threshold?: number; turdSize?: number; optTolerance?: number; alphaMax?: number },
+    callback: (error: Error | null, svg: string) => void,
+  ): void;
 };
 
 const require = createRequire(import.meta.url);
@@ -41,7 +41,8 @@ const LILITH = `<defs><radialGradient cx=".5" cy=".2" r=".85" id="lilith-coat"><
 // with Mia and Tom (64 x 86.4 each, overlapping by 14.4), Lilith (70.4 x 88) overlapping its right
 // edge by 21.6, and the 2px ground line reaching 9.6 past both sides.
 const FAMILY = { left: -9.6, width: 208.8, height: 99.2 };
-const character = (body: string, x: number, y: number, width: number, height: number): string => `<svg x="${x}" y="${y}" width="${width}" height="${height}" viewBox="0 0 120 150">${body}</svg>`;
+const character = (body: string, x: number, y: number, width: number, height: number): string =>
+  `<svg x="${x}" y="${y}" width="${width}" height="${height}" viewBox="0 0 120 150">${body}</svg>`;
 const ARCH = 'M1 99.2V52.2A51.2 51.2 0 0 1 52.2 1H88.6A51.2 51.2 0 0 1 139.8 52.2V99.2';
 
 // `line` is the arch outline and ground line: navy on light backgrounds, cream on dark ones.
@@ -96,35 +97,47 @@ type WalkStep = [string, Point[]];
 // Contours are also turned so that outlines and holes wind in opposite directions by nesting depth,
 // which makes the shape fill the same under nonzero as under evenodd, for tools that ignore fill-rule.
 function singleContour(d: string): string {
-  const contours: Contour[] = d.trim().split(/(?=M)/).map((part) => {
-    const [, x, y, body] = /^M\s*([-\d.]+)[ ,]+([-\d.]+)\s*([\s\S]*?)\s*Z?\s*$/.exec(part.trim()) ?? [];
-    if (x === undefined || y === undefined || body === undefined) throw new Error(`unexpected subpath: ${part.slice(0, 40)}`);
-    // Segments as [command, ...points]; potrace only writes absolute L and C.
-    const segments: Segment[] = [...body.matchAll(/([LC])([^LC]*)/g)].map(([, command, numbers]) => {
-      const values = (numbers ?? '').trim().split(/[ ,]+/).map(Number);
-      const points: Point[] = [];
-      for (let index = 0; index < values.length; index += 2) points.push([values[index] ?? 0, values[index + 1] ?? 0]);
-      return { command: command ?? 'L', points };
+  const contours: Contour[] = d
+    .trim()
+    .split(/(?=M)/)
+    .map((part) => {
+      const [, x, y, body] = /^M\s*([-\d.]+)[ ,]+([-\d.]+)\s*([\s\S]*?)\s*Z?\s*$/.exec(part.trim()) ?? [];
+      if (x === undefined || y === undefined || body === undefined)
+        throw new Error(`unexpected subpath: ${part.slice(0, 40)}`);
+      // Segments as [command, ...points]; potrace only writes absolute L and C.
+      const segments: Segment[] = [...body.matchAll(/([LC])([^LC]*)/g)].map(([, command, numbers]) => {
+        const values = (numbers ?? '').trim().split(/[ ,]+/).map(Number);
+        const points: Point[] = [];
+        for (let index = 0; index < values.length; index += 2)
+          points.push([values[index] ?? 0, values[index + 1] ?? 0]);
+        return { command: command ?? 'L', points };
+      });
+      return { start: [Number(x), Number(y)], segments };
     });
-    return { start: [Number(x), Number(y)], segments };
-  });
   // The polygon through every point approximates each contour well enough for area and containment.
-  const polygon = (contour: Contour): Point[] => [contour.start, ...contour.segments.flatMap((segment) => segment.points)];
-  const area = (points: Point[]): number => points.reduce((sum, [x1, y1], index) => {
-    const [x2, y2] = points[(index + 1) % points.length] ?? [0, 0];
-    return sum + x1 * y2 - x2 * y1;
-  }, 0) / 2;
-  const inside = ([x, y]: Point, points: Point[]): boolean => points.reduce((hit, [x1, y1], index) => {
-    const [x2, y2] = points[(index + 1) % points.length] ?? [0, 0];
-    return (y1 > y) !== (y2 > y) && x < ((x2 - x1) * (y - y1)) / (y2 - y1) + x1 ? !hit : hit;
-  }, false);
+  const polygon = (contour: Contour): Point[] => [
+    contour.start,
+    ...contour.segments.flatMap((segment) => segment.points),
+  ];
+  const area = (points: Point[]): number =>
+    points.reduce((sum, [x1, y1], index) => {
+      const [x2, y2] = points[(index + 1) % points.length] ?? [0, 0];
+      return sum + x1 * y2 - x2 * y1;
+    }, 0) / 2;
+  const inside = ([x, y]: Point, points: Point[]): boolean =>
+    points.reduce((hit, [x1, y1], index) => {
+      const [x2, y2] = points[(index + 1) % points.length] ?? [0, 0];
+      return y1 > y !== y2 > y && x < ((x2 - x1) * (y - y1)) / (y2 - y1) + x1 ? !hit : hit;
+    }, false);
   const reversed = (contour: Contour): Contour => {
     // Walk the segments backwards: each one now ends where it used to start.
     const ends: Point[] = [contour.start, ...contour.segments.map((segment) => segment.points.at(-1) ?? contour.start)];
-    const segments = contour.segments.map((segment, index) => ({
-      command: segment.command,
-      points: [...segment.points.slice(0, -1).reverse(), ends[index] ?? contour.start]
-    })).reverse();
+    const segments = contour.segments
+      .map((segment, index) => ({
+        command: segment.command,
+        points: [...segment.points.slice(0, -1).reverse(), ends[index] ?? contour.start],
+      }))
+      .reverse();
     return { start: contour.start, segments };
   };
   const polygons = contours.map(polygon);
@@ -136,8 +149,13 @@ function singleContour(d: string): string {
   const [first, ...rest] = oriented;
   if (!first) throw new Error('potrace returned no contours');
   const walk: WalkStep[] = [
-    ['M', [first.start]], ...first.segments.map((segment): WalkStep => [segment.command, segment.points]),
-    ...rest.flatMap((contour): WalkStep[] => [['L', [contour.start]], ...contour.segments.map((segment): WalkStep => [segment.command, segment.points]), ['L', [first.start]]])
+    ['M', [first.start]],
+    ...first.segments.map((segment): WalkStep => [segment.command, segment.points]),
+    ...rest.flatMap((contour): WalkStep[] => [
+      ['L', [contour.start]],
+      ...contour.segments.map((segment): WalkStep => [segment.command, segment.points]),
+      ['L', [first.start]],
+    ]),
   ];
   return compact(walk, 512 / TRACE_SIZE);
 }
@@ -150,7 +168,9 @@ function compact(walk: WalkStep[], scale: number): string {
   const number = (value: number, previous: string | undefined): string => {
     const text = String(Math.round(value * 10) / 10).replace(/^(-?)0\./, '$1.');
     // A separator is only needed when the next number does not start with a sign or a dot after a decimal.
-    return previous === undefined || text.startsWith('-') || (text.startsWith('.') && previous.includes('.')) ? text : ` ${text}`;
+    return previous === undefined || text.startsWith('-') || (text.startsWith('.') && previous.includes('.'))
+      ? text
+      : ` ${text}`;
   };
   let current: Point = [0, 0];
   let output = '';
@@ -159,12 +179,15 @@ function compact(walk: WalkStep[], scale: number): string {
     const absolute: Point[] = points.map(([x, y]) => [round(x), round(y)]);
     // A cubic's points are all relative to where it starts; a polyline's (potrace writes corners as
     // `L` with two points) are each relative to the point before.
-    const values = command === 'M' ? absolute[0] ?? [0, 0]
-      : command === 'L' ? absolute.flatMap(([x, y], index) => {
-        const [fromX, fromY] = index === 0 ? current : absolute[index - 1] ?? current;
-        return [x - fromX, y - fromY];
-      })
-      : absolute.flatMap(([x, y]) => [x - current[0], y - current[1]]);
+    const values =
+      command === 'M'
+        ? (absolute[0] ?? [0, 0])
+        : command === 'L'
+          ? absolute.flatMap(([x, y], index) => {
+              const [fromX, fromY] = index === 0 ? current : (absolute[index - 1] ?? current);
+              return [x - fromX, y - fromY];
+            })
+          : absolute.flatMap(([x, y]) => [x - current[0], y - current[1]]);
     const letter = command === 'M' ? 'M' : command.toLowerCase();
     if (letter !== last || letter === 'M') output += letter;
     let previous: string | undefined;
@@ -183,20 +206,37 @@ function compact(walk: WalkStep[], scale: number): string {
 // Renders the stencil large and traces it into a single outline.
 async function splashSvg(): Promise<(fill: string) => string> {
   const bitmap = new Resvg(splashStencilSvg(), { fitTo: { mode: 'width', value: TRACE_SIZE } }).render().asPng();
-  const traced = await new Promise<string>((resolve, reject) => potrace.trace(Buffer.from(bitmap), { threshold: 128, turdSize: 30, optTolerance: 1, alphaMax: 1.2 }, (error, svg) => (error ? reject(error) : resolve(svg))));
+  const traced = await new Promise<string>((resolve, reject) =>
+    potrace.trace(
+      Buffer.from(bitmap),
+      { threshold: 128, turdSize: 30, optTolerance: 1, alphaMax: 1.2 },
+      (error, svg) => (error ? reject(error) : resolve(svg)),
+    ),
+  );
   const d = /\sd="([^"]+)"/.exec(traced)?.[1];
   if (!d) throw new Error('potrace returned no path');
   const outline = singleContour(d);
-  return (fill) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="${fill}" d="${outline}"/></svg>\n`;
+  return (fill) =>
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="${fill}" d="${outline}"/></svg>\n`;
 }
 
 // A cream letter tile like the game boards', tilted by `angle` degrees.
-const tile = (letter: string, x: number, y: number, size: number, angle: number): string => `<g transform="translate(${x} ${y}) rotate(${angle})"><rect x="${-size / 2 + 2.5}" y="${-size / 2 + 3}" width="${size}" height="${size}" rx="${size * 0.22}" fill="#0e1b2e" opacity=".45"/><rect x="${-size / 2}" y="${-size / 2}" width="${size}" height="${size}" rx="${size * 0.22}" fill="#fffdf7"/><text y="${size * 0.25}" text-anchor="middle" font-family="DM Serif Display" font-size="${size * 0.68}" fill="#172a45">${letter}</text></g>`;
+const tile = (letter: string, x: number, y: number, size: number, angle: number): string =>
+  `<g transform="translate(${x} ${y}) rotate(${angle})"><rect x="${-size / 2 + 2.5}" y="${-size / 2 + 3}" width="${size}" height="${size}" rx="${size * 0.22}" fill="#0e1b2e" opacity=".45"/><rect x="${-size / 2}" y="${-size / 2}" width="${size}" height="${size}" rx="${size * 0.22}" fill="#fffdf7"/><text y="${size * 0.25}" text-anchor="middle" font-family="DM Serif Display" font-size="${size * 0.68}" fill="#172a45">${letter}</text></g>`;
 
 // Navy night with the logo's rings, a golden glow behind the trio and W-O-R-T tiles in the margins.
 function telegramSvg(): string {
   const width = 400;
-  const dots: Array<[number, number, number, string]> = [[150, 38, 3.2, '#e6a527'], [488, 30, 2.6, '#fffdf7'], [44, 160, 2.4, '#fffdf7'], [604, 182, 3, '#e6a527'], [112, 318, 2.6, '#c4522e'], [534, 330, 3.2, '#34824d'], [262, 22, 2, '#fffdf7'], [404, 344, 2, '#e6a527']];
+  const dots: Array<[number, number, number, string]> = [
+    [150, 38, 3.2, '#e6a527'],
+    [488, 30, 2.6, '#fffdf7'],
+    [44, 160, 2.4, '#fffdf7'],
+    [604, 182, 3, '#e6a527'],
+    [112, 318, 2.6, '#c4522e'],
+    [534, 330, 3.2, '#34824d'],
+    [262, 22, 2, '#fffdf7'],
+    [404, 344, 2, '#e6a527'],
+  ];
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360">
 <defs><linearGradient id="night" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#21406a"/><stop offset=".55" stop-color="#172a45"/><stop offset="1" stop-color="#101e33"/></linearGradient><radialGradient id="glow" cx=".5" cy=".42" r=".42"><stop offset="0" stop-color="#e6a527" stop-opacity=".55"/><stop offset=".6" stop-color="#e6a527" stop-opacity=".12"/><stop offset="1" stop-color="#e6a527" stop-opacity="0"/></radialGradient><linearGradient id="title" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf7"/><stop offset="1" stop-color="#f3e6cc"/></linearGradient></defs>
 <rect width="640" height="360" fill="url(#night)"/>
@@ -214,7 +254,10 @@ ${tile('W', 56, 236, 46, -12)}${tile('O', 104, 290, 38, 9)}${tile('R', 584, 92, 
 
 async function serifFont(dir: string): Promise<string> {
   const ttf = join(dir, 'serif.ttf');
-  await writeFile(ttf, await decompress(await readFile(join(root, 'static/fonts/dm-serif-display-normal-latin.woff2'))));
+  await writeFile(
+    ttf,
+    await decompress(await readFile(join(root, 'static/fonts/dm-serif-display-normal-latin.woff2'))),
+  );
   return ttf;
 }
 
@@ -225,16 +268,25 @@ await writeFile(join(outDir, 'wordcircle-trio-512.svg'), iconSvg());
 await writeFile(join(outDir, 'wordcircle-trio-512.png'), new Resvg(iconSvg()).render().asPng());
 // The same path in navy for light splash screens and in cream for dark ones.
 const splash = await splashSvg();
-const splashVariants: Array<[string, string, string]> = [['wordcircle-splash-512', '#172A45', '#fffdf7'], ['wordcircle-splash-512-light', '#FFFDF7', '#172a45']];
+const splashVariants: Array<[string, string, string]> = [
+  ['wordcircle-splash-512', '#172A45', '#fffdf7'],
+  ['wordcircle-splash-512-light', '#FFFDF7', '#172a45'],
+];
 for (const [name, fill, background] of splashVariants) {
   await writeFile(join(outDir, `${name}.svg`), splash(fill));
   await writeFile(join(outDir, `${name}.png`), new Resvg(splash(fill), { background }).render().asPng());
 }
 const fontDir = await mkdtemp(join(tmpdir(), 'brand-fonts-'));
 try {
-  const png = new Resvg(telegramSvg(), { font: { fontFiles: [await serifFont(fontDir)], loadSystemFonts: false, defaultFontFamily: 'DM Serif Display' } }).render().asPng();
+  const png = new Resvg(telegramSvg(), {
+    font: { fontFiles: [await serifFont(fontDir)], loadSystemFonts: false, defaultFontFamily: 'DM Serif Display' },
+  })
+    .render()
+    .asPng();
   await writeFile(join(outDir, 'telegram-description.png'), png);
 } finally {
   await rm(fontDir, { recursive: true, force: true });
 }
-console.log('wrote brand/wordcircle-trio-512, wordcircle-splash-512(-light) (.svg/.png) and brand/telegram-description.png');
+console.log(
+  'wrote brand/wordcircle-trio-512, wordcircle-splash-512(-light) (.svg/.png) and brand/telegram-description.png',
+);

@@ -18,20 +18,36 @@ const SPEAK_TIMEOUT_MS = 60_000;
 const queue = createPriorityQueue();
 const loading = new Map<StyleTtsModel, Promise<void>>();
 const loaded = new Set<StyleTtsModel>();
-const engine = createWorkerClient<StyleTtsProtocol>(() => new Worker(new URL('./styleTts.worker.ts', import.meta.url), { type: 'module' }), {
-  onRestart(reason) {
-    loaded.clear();
-    queue.clear(reason);
-  }
-});
+const engine = createWorkerClient<StyleTtsProtocol>(
+  () => new Worker(new URL('./styleTts.worker.ts', import.meta.url), { type: 'module' }),
+  {
+    onRestart(reason) {
+      loaded.clear();
+      queue.clear(reason);
+    },
+  },
+);
 
 /** Downloads (once) and loads a model; `onProgress` gets bytes loaded and total. */
-export function prepareStyleTts(model: StyleTtsModel, onProgress?: (loaded: number, total: number) => void): Promise<void> {
+export function prepareStyleTts(
+  model: StyleTtsModel,
+  onProgress?: (loaded: number, total: number) => void,
+): Promise<void> {
   if (loaded.has(model)) return Promise.resolve();
   let task = loading.get(model);
   if (!task) {
-    task = webgpuUsable().catch(() => false).then((webgpu) => engine.request('load', { model, webgpu }, { onUpdate: (progress) => onProgress?.(progress.loaded, progress.total) }))
-      .then(() => { loaded.add(model); })
+    task = webgpuUsable()
+      .catch(() => false)
+      .then((webgpu) =>
+        engine.request(
+          'load',
+          { model, webgpu },
+          { onUpdate: (progress) => onProgress?.(progress.loaded, progress.total) },
+        ),
+      )
+      .then(() => {
+        loaded.add(model);
+      })
       .finally(() => loading.delete(model));
     loading.set(model, task);
   }
@@ -39,10 +55,20 @@ export function prepareStyleTts(model: StyleTtsModel, onProgress?: (loaded: numb
 }
 
 /** Speaks English `text` with one of the model's voices; resolves with mono PCM at 24 kHz. */
-export async function speakStyleTts(model: StyleTtsModel, text: string, voice: string, speed: number, priority: Priority = 'foreground') {
+export async function speakStyleTts(
+  model: StyleTtsModel,
+  text: string,
+  voice: string,
+  speed: number,
+  priority: Priority = 'foreground',
+) {
   await prepareStyleTts(model);
-  const accent = (voiceEngines[model].voices?.find((candidate) => candidate.id === voice)?.accent ?? 'en-us') as EnglishAccent;
-  return queue.push(() => engine.request('speak', { model, text, voice, accent, speed }, { timeoutMs: SPEAK_TIMEOUT_MS }), priority);
+  const accent = (voiceEngines[model].voices?.find((candidate) => candidate.id === voice)?.accent ??
+    'en-us') as EnglishAccent;
+  return queue.push(
+    () => engine.request('speak', { model, text, voice, accent, speed }, { timeoutMs: SPEAK_TIMEOUT_MS }),
+    priority,
+  );
 }
 
 /** Stops the engine and forgets the loaded models (their files are being deleted). */

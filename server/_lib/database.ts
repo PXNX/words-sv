@@ -12,8 +12,8 @@ export type Row = Record<string, any>;
  * answers `[rows]`, where `rows.affectedRows` counts the rows an INSERT, UPDATE or DELETE touched.
  */
 export interface Database {
-	// eslint-disable-next-line @typescript-eslint/no-explicit-any
-	execute: (...args: any[]) => Promise<any>;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  execute: (...args: any[]) => Promise<any>;
 }
 
 // BIGINT (Telegram ids, COUNT(*)) and NUMERIC come back as numbers, as the endpoints compare them so.
@@ -23,26 +23,26 @@ pg.types.setTypeParser(pg.types.builtins.NUMERIC, (value) => Number(value));
 
 /** `?` → `$1, $2, …`, skipping quoted strings so a literal question mark stays one. */
 export function numberPlaceholders(sql: string): string {
-	let index = 0;
-	let quoted = false;
-	let out = '';
-	for (const char of sql) {
-		if (char === "'") quoted = !quoted;
-		out += char === '?' && !quoted ? `$${++index}` : char;
-	}
-	return out;
+  let index = 0;
+  let quoted = false;
+  let out = '';
+  for (const char of sql) {
+    if (char === "'") quoted = !quoted;
+    out += char === '?' && !quoted ? `$${++index}` : char;
+  }
+  return out;
 }
 
 let pool: pg.Pool | undefined;
 
 export function getDatabase(): Database {
-	if (!process.env.DATABASE_URL) throw new Error('database_not_configured');
-	pool ??= new pg.Pool({ connectionString: process.env.DATABASE_URL, max: 5, idleTimeoutMillis: 30_000 });
-	const db = pool;
-	return {
-		async execute(sql: string, params: unknown[] = []) {
-			const result = await db.query(numberPlaceholders(sql), params);
-			return [Object.assign(result.rows ?? [], { affectedRows: result.rowCount ?? 0 })];
-		}
-	};
+  if (!process.env.DATABASE_URL) throw new Error('database_not_configured');
+  pool ??= new pg.Pool({ connectionString: process.env.DATABASE_URL, max: 5, idleTimeoutMillis: 30_000 });
+  const db = pool;
+  return {
+    async execute(sql: string, params: unknown[] = []) {
+      const result = await db.query(numberPlaceholders(sql), params);
+      return [Object.assign(result.rows ?? [], { affectedRows: result.rowCount ?? 0 })];
+    },
+  };
 }

@@ -50,7 +50,12 @@ function shuffle<T>(items: readonly T[], random: () => number): T[] {
  * Invented words that look like the language: a letter chain trained on its real words (each next
  * letter depends on the two before). Anything that happens to be a real word is thrown away.
  */
-export function pseudoWords(corpus: readonly string[], count: number, random: () => number, exclude: ReadonlySet<string> = new Set()): string[] {
+export function pseudoWords(
+  corpus: readonly string[],
+  count: number,
+  random: () => number,
+  exclude: ReadonlySet<string> = new Set(),
+): string[] {
   const words = corpus.map((word) => word.toLocaleLowerCase()).filter((word) => /^\p{L}{4,}$/u.test(word));
   if (words.length < 20) return [];
   const next = new Map<string, string[]>();
@@ -68,8 +73,13 @@ export function pseudoWords(corpus: readonly string[], count: number, random: ()
   // common endings and umlauts before checking.
   const plain = (word: string) => word.replace(/ä/gu, 'a').replace(/ö/gu, 'o').replace(/ü/gu, 'u');
   const knownPlain = new Set([...known].map(plain));
-  const looksReal = (word: string) => [word, ...['e', 'en', 'n', 'er', 'es', 's', 'ing', 'ed', 'ly', 'ic', 'ung'].filter((ending) => word.endsWith(ending)).map((ending) => word.slice(0, -ending.length))]
-    .some((stem) => known.has(stem) || knownPlain.has(plain(stem)) || knownPlain.has(`${plain(stem)}e`));
+  const looksReal = (word: string) =>
+    [
+      word,
+      ...['e', 'en', 'n', 'er', 'es', 's', 'ing', 'ed', 'ly', 'ic', 'ung']
+        .filter((ending) => word.endsWith(ending))
+        .map((ending) => word.slice(0, -ending.length)),
+    ].some((stem) => known.has(stem) || knownPlain.has(plain(stem)) || knownPlain.has(`${plain(stem)}e`));
   const result = new Set<string>();
   for (let attempt = 0; attempt < count * 60 && result.size < count; attempt += 1) {
     let word = '';
@@ -89,8 +99,18 @@ export function pseudoWords(corpus: readonly string[], count: number, random: ()
 }
 
 /** One level's items: real words of the level and invented ones, shuffled. */
-export function placementRound(levelWords: readonly string[], corpus: readonly string[], random: () => number, exclude: ReadonlySet<string> = new Set()): PlacementItem[] {
-  const real = shuffle(levelWords.filter((word) => /^\p{L}[\p{L}\-']*$/u.test(word)), random).slice(0, REAL_PER_LEVEL).map((text) => ({ text, real: true }));
+export function placementRound(
+  levelWords: readonly string[],
+  corpus: readonly string[],
+  random: () => number,
+  exclude: ReadonlySet<string> = new Set(),
+): PlacementItem[] {
+  const real = shuffle(
+    levelWords.filter((word) => /^\p{L}[\p{L}\-']*$/u.test(word)),
+    random,
+  )
+    .slice(0, REAL_PER_LEVEL)
+    .map((text) => ({ text, real: true }));
   const fakes = pseudoWords(corpus, FAKE_PER_LEVEL, random, exclude).map((text) => ({ text, real: false }));
   return shuffle([...real, ...fakes], random);
 }
@@ -125,7 +145,10 @@ export function testableLevels(sizes: Partial<Record<Level, number>>): Level[] {
 }
 
 /** Highest level passed (A1 when none is), and whether testing should continue. */
-export function placementResult(scores: ReadonlyArray<{ level: Level; score: LevelScore }>, testable: readonly Level[]): { level: Level; done: boolean } {
+export function placementResult(
+  scores: ReadonlyArray<{ level: Level; score: LevelScore }>,
+  testable: readonly Level[],
+): { level: Level; done: boolean } {
   let level: Level = 'a1';
   for (const { level: tested, score } of scores) {
     if (!score.passed) return { level, done: true };

@@ -53,7 +53,11 @@ export class LipSync {
       this.#schedule(text, event.charIndex, rate);
     });
     const close = () => {
-      if (token === this.#token) this.#play([{ at: performance.now(), open: this.open }, { at: performance.now() + 80, open: 0 }]);
+      if (token === this.#token)
+        this.#play([
+          { at: performance.now(), open: this.open },
+          { at: performance.now() + 80, open: 0 },
+        ]);
     };
     utterance.addEventListener('end', close);
     utterance.addEventListener('error', close);
@@ -66,7 +70,10 @@ export class LipSync {
   follow(text: string, milliseconds: number) {
     let estimate = 0;
     for (const word of text.match(/\S+/g) ?? []) {
-      estimate += (word.match(VOWELS) ?? [word]).length * SYLLABLE_MS + WORD_GAP_MS + (/[.,!?;:…]$/.test(word) ? PUNCTUATION_PAUSE_MS : 0);
+      estimate +=
+        (word.match(VOWELS) ?? [word]).length * SYLLABLE_MS +
+        WORD_GAP_MS +
+        (/[.,!?;:…]$/.test(word) ? PUNCTUATION_PAUSE_MS : 0);
     }
     this.#schedule(text, 0, Math.max(0.3, estimate / Math.max(1, milliseconds)));
   }
@@ -75,7 +82,12 @@ export class LipSync {
   pulse(seconds: number) {
     const now = performance.now();
     const length = seconds * 1000;
-    this.#play([{ at: now, open: this.open }, { at: now + length * 0.2, open: 0.95 }, { at: now + length * 0.55, open: 0.7 }, { at: now + length, open: 0 }]);
+    this.#play([
+      { at: now, open: this.open },
+      { at: now + length * 0.2, open: 0.95 },
+      { at: now + length * 0.55, open: 0.7 },
+      { at: now + length, open: 0 },
+    ]);
   }
 
   stop() {

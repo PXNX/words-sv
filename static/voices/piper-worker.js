@@ -46,10 +46,12 @@ async function cachedFetch(url, onProgress) {
 
 let phonemizer = null;
 function phonemizerFiles() {
-  phonemizer ??= Promise.all([cachedFetch(`${PHONEMIZE_BASE}.wasm`), cachedFetch(`${PHONEMIZE_BASE}.data`)]).catch((error) => {
-    phonemizer = null;
-    throw error;
-  });
+  phonemizer ??= Promise.all([cachedFetch(`${PHONEMIZE_BASE}.wasm`), cachedFetch(`${PHONEMIZE_BASE}.data`)]).catch(
+    (error) => {
+      phonemizer = null;
+      throw error;
+    },
+  );
   return phonemizer;
 }
 
@@ -67,12 +69,14 @@ function phonemizeRuntime() {
     phonemizeRuns = 0;
   }
   phonemizeRuns += 1;
-  phonemizeModule ??= phonemizerFiles().then(([wasm, data]) => createPiperPhonemize({
-    wasmBinary: wasm,
-    getPreloadedPackage: () => data,
-    print: (line) => onPrint?.(line),
-    printErr: () => {}
-  }));
+  phonemizeModule ??= phonemizerFiles().then(([wasm, data]) =>
+    createPiperPhonemize({
+      wasmBinary: wasm,
+      getPreloadedPackage: () => data,
+      print: (line) => onPrint?.(line),
+      printErr: () => {},
+    }),
+  );
   phonemizeModule.catch(() => (phonemizeModule = null));
   return phonemizeModule;
 }
@@ -159,7 +163,10 @@ async function speak({ model, text, speaker, lengthScale, noiseScale, noiseW }) 
   const feeds = {
     input: new ort.Tensor('int64', BigInt64Array.from(ids, BigInt), [1, ids.length]),
     input_lengths: new ort.Tensor('int64', BigInt64Array.from([BigInt(ids.length)])),
-    scales: new ort.Tensor('float32', Float32Array.from([noiseScale ?? defaultNoise, baseLength * lengthScale, steadyNoiseW]))
+    scales: new ort.Tensor(
+      'float32',
+      Float32Array.from([noiseScale ?? defaultNoise, baseLength * lengthScale, steadyNoiseW]),
+    ),
   };
   if (config.num_speakers > 1) feeds.sid = new ort.Tensor('int64', BigInt64Array.from([BigInt(speaker ?? 0)]));
   const { output } = await session.run(feeds);

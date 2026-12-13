@@ -5,7 +5,8 @@ async function fresh() {
   vi.resetModules();
   return await import('../src/lib/offline/downloadConsent.svelte');
 }
-const setConnection = (connection: Record<string, unknown> | null) => vi.stubGlobal('navigator', connection ? { connection } : {});
+const setConnection = (connection: Record<string, unknown> | null) =>
+  vi.stubGlobal('navigator', connection ? { connection } : {});
 
 afterEach(() => vi.unstubAllGlobals());
 

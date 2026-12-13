@@ -39,7 +39,12 @@ export function forgetEdgeVoices() {
 }
 
 function escapeXml(text: string) {
-  return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+  return text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
 }
 
 function percent(factor: number) {
@@ -65,9 +70,17 @@ export function listEdgeVoices(): Promise<EdgeVoice[]> {
       if (!response.ok) throw new Error(reason(response.status));
       return response.json() as Promise<{ ShortName: string; Gender: string; Locale: string }[]>;
     })
-    .then((voices) => voices.map((voice) => ({ voiceId: voice.ShortName, locale: voice.Locale, gender: voice.Gender === 'Male' ? 'male' as const : 'female' as const })));
+    .then((voices) =>
+      voices.map((voice) => ({
+        voiceId: voice.ShortName,
+        locale: voice.Locale,
+        gender: voice.Gender === 'Male' ? ('male' as const) : ('female' as const),
+      })),
+    );
   cachedVoices = { generation, region: region(), promise };
-  void promise.catch(() => { if (cachedVoices?.promise === promise) cachedVoices = null; });
+  void promise.catch(() => {
+    if (cachedVoices?.promise === promise) cachedVoices = null;
+  });
   return promise;
 }
 
@@ -80,9 +93,9 @@ export async function speakEdge(text: string, voice: EdgeVoice, rate = 1, pitch 
     headers: {
       'Ocp-Apim-Subscription-Key': speechKey,
       'Content-Type': 'application/ssml+xml',
-      'X-Microsoft-OutputFormat': 'audio-24khz-48kbitrate-mono-mp3'
+      'X-Microsoft-OutputFormat': 'audio-24khz-48kbitrate-mono-mp3',
     },
-    body: ssml(text, voice, rate, pitch)
+    body: ssml(text, voice, rate, pitch),
   });
   if (!response.ok) throw new Error(reason(response.status));
   return response.arrayBuffer();

@@ -6,14 +6,27 @@
 // Run it on a clean, pushed `main`. The summary is the highlight shown in the app's changelog.
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
-import { commitEntries, entriesMarkdown, isChangelogDay, parseChangelog, type ChangeEntries, type ChangeEntry, type ChangeType } from '../src/lib/app/changelog.js';
+import {
+  commitEntries,
+  entriesMarkdown,
+  isChangelogDay,
+  parseChangelog,
+  type ChangeEntries,
+  type ChangeEntry,
+  type ChangeType,
+} from '../src/lib/app/changelog.js';
 
 /**
  * Moves the Unreleased entries into the section of `date` (merging when the day already has one),
  * adding the `feat`/`fix` commits as entries only when none were written by hand (docs and chore
  * commits never show up); throws when there is nothing to ship.
  */
-export function cutChangelog(markdown: string, date: string, summary: string, commitSubjects: readonly string[] = []): { changelog: string; notes: string } {
+export function cutChangelog(
+  markdown: string,
+  date: string,
+  summary: string,
+  commitSubjects: readonly string[] = [],
+): { changelog: string; notes: string } {
   if (!isChangelogDay(date)) throw new Error(`Not a UTC day: ${date}`);
   const start = markdown.search(/^## \[?unreleased\]?.*$/imu);
   if (start < 0) throw new Error('CHANGELOG.md has no "## Unreleased" section');
@@ -48,7 +61,8 @@ export function cutChangelog(markdown: string, date: string, summary: string, co
     for (const source of [existing, entries]) {
       for (const [type, items] of Object.entries(source) as Array<[ChangeType, ChangeEntry[]]>) {
         const list = (merged[type] ??= []);
-        for (const item of items) if (!list.some((e) => e.scope === item.scope && e.text === item.text)) list.push(item);
+        for (const item of items)
+          if (!list.some((e) => e.scope === item.scope && e.text === item.text)) list.push(item);
       }
     }
     const daySummary = parseChangelog(dayBlock)[0]?.summary || summary.trim();
@@ -78,7 +92,10 @@ if (import.meta.main) {
     throw new Error('CHANGELOG.md has uncommitted changes');
   }
   const date = new Date().toISOString().slice(0, 10);
-  const subjects = execFileSync('git', ['log', '--format=%s', 'origin/main..HEAD'], { encoding: 'utf8' }).split('\n').filter(Boolean).reverse();
+  const subjects = execFileSync('git', ['log', '--format=%s', 'origin/main..HEAD'], { encoding: 'utf8' })
+    .split('\n')
+    .filter(Boolean)
+    .reverse();
   const { changelog, notes } = cutChangelog(readFileSync('CHANGELOG.md', 'utf8'), date, summary, subjects);
   console.log(`Shipping ${date}\n\n${notes}`);
   if (!dryRun) writeFileSync('CHANGELOG.md', changelog);

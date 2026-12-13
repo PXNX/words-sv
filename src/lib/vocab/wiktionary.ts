@@ -13,7 +13,7 @@ const WIKTIONARY_HOSTS: Record<Language, string> = {
   ar: 'https://ar.wiktionary.org/wiki/',
   fa: 'https://fa.wiktionary.org/wiki/',
   ja: 'https://ja.wiktionary.org/wiki/',
-  zh: 'https://zh.wiktionary.org/wiki/'
+  zh: 'https://zh.wiktionary.org/wiki/',
 };
 
 export function wiktionaryUrl(language: Language, spelling: string): string {

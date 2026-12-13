@@ -29,8 +29,14 @@
     const file = (event.currentTarget as HTMLInputElement).files?.[0];
     if (!file) return;
     const backup = parseBackup(await file.text());
-    if (!backup) { note = m.backup_invalid({}, locale); return; }
-    if (!confirm(m.backup_confirm({}, locale))) { note = ''; return; }
+    if (!backup) {
+      note = m.backup_invalid({}, locale);
+      return;
+    }
+    if (!confirm(m.backup_confirm({}, locale))) {
+      note = '';
+      return;
+    }
     restoreBackup(localStorage, backup);
     location.reload();
   }
@@ -39,17 +45,41 @@
 <div class="backup">
   <p class="backup-hint">{m.backup_hint({}, locale)}</p>
   <div class="backup-actions">
-    <button type="button" class="btn-play btn-play-sm" onclick={download}><IconDownload aria-hidden="true" />{m.backup_export({}, locale)}</button>
-    <button type="button" class="btn-play btn-play-sm btn-play-soft" onclick={() => fileInput?.click()}><IconUpload aria-hidden="true" />{m.backup_import({}, locale)}</button>
+    <button type="button" class="btn-play btn-play-sm" onclick={download}
+      ><IconDownload aria-hidden="true" />{m.backup_export({}, locale)}</button
+    >
+    <button type="button" class="btn-play btn-play-sm btn-play-soft" onclick={() => fileInput?.click()}
+      ><IconUpload aria-hidden="true" />{m.backup_import({}, locale)}</button
+    >
     <input bind:this={fileInput} type="file" accept="application/json,.json" hidden onchange={restore} />
   </div>
   {#if note}<small class="backup-note" role="status">{note}</small>{/if}
 </div>
 
 <style>
-  .backup { display:grid; gap:.55rem; }
-  .backup-hint { margin:0; color:var(--text-soft); font-size:.84rem; font-weight:700; line-height:1.45; }
-  .backup-actions { display:flex; flex-wrap:wrap; gap:.45rem; }
-  .backup-actions :global(svg) { width:1rem; height:1rem; }
-  .backup-note { color:#b23a3a; font-size:.8125rem; font-weight:800; }
+  .backup {
+    display: grid;
+    gap: 0.55rem;
+  }
+  .backup-hint {
+    margin: 0;
+    color: var(--text-soft);
+    font-size: 0.84rem;
+    font-weight: 700;
+    line-height: 1.45;
+  }
+  .backup-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+  .backup-actions :global(svg) {
+    width: 1rem;
+    height: 1rem;
+  }
+  .backup-note {
+    color: #b23a3a;
+    font-size: 0.8125rem;
+    font-weight: 800;
+  }
 </style>

@@ -18,10 +18,37 @@
 </ol>
 
 <style>
-  .session-dots { display:flex;justify-content:center;gap:.3rem;margin:0;padding:0;list-style:none; }
-  .dot { width:.5rem;height:.5rem;border-radius:50%;background:color-mix(in srgb,currentColor 18%,transparent);transition:background .3s ease,scale .3s cubic-bezier(.34,1.56,.64,1); }
-  .dot.right { background:#34824d;scale:1.1; }
-  .dot.missed { background:#e6a527; }
-  .dot.current { background:currentColor;scale:1.35; }
-  @media (prefers-reduced-motion:reduce) { .dot { transition:none; } }
+  .session-dots {
+    display: flex;
+    justify-content: center;
+    gap: 0.3rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: color-mix(in srgb, currentColor 18%, transparent);
+    transition:
+      background 0.3s ease,
+      scale 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .dot.right {
+    background: #34824d;
+    scale: 1.1;
+  }
+  .dot.missed {
+    background: #e6a527;
+  }
+  .dot.current {
+    background: currentColor;
+    scale: 1.35;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .dot {
+      transition: none;
+    }
+  }
 </style>

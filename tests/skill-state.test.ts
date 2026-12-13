@@ -1,26 +1,68 @@
 import { describe, expect, it } from 'vitest';
-import { confidenceFor, forecastWeeks, levelReadiness, levelCoverage, readiness, readinessPercent, retainedAccuracy, rubricAverage } from '../src/lib/progress/skillState';
+import {
+  confidenceFor,
+  forecastWeeks,
+  levelReadiness,
+  levelCoverage,
+  readiness,
+  readinessPercent,
+  retainedAccuracy,
+  rubricAverage,
+} from '../src/lib/progress/skillState';
 import type { LearningEvent } from '../src/lib/progress/events';
 import { itemId, type SessionId } from '../src/lib/domain/types';
 
 const NOW = Date.UTC(2026, 10, 10, 9);
 const DAY = 86_400_000;
-const event = (overrides: Partial<LearningEvent>): LearningEvent => ({ id: 'x', ts: NOW, lang: 'de', mode: 'vocab', skill: 'vocab', itemId: itemId('de', 'a'), correct: true, sessionId: 's' as SessionId, ...overrides });
+const event = (overrides: Partial<LearningEvent>): LearningEvent => ({
+  id: 'x',
+  ts: NOW,
+  lang: 'de',
+  mode: 'vocab',
+  skill: 'vocab',
+  itemId: itemId('de', 'a'),
+  correct: true,
+  sessionId: 's' as SessionId,
+  ...overrides,
+});
 
 describe('skill state', () => {
   it('measures coverage and mastery from scheduler states', () => {
-    const known = { repetitions: 6, dueAt: NOW + 30 * DAY, lapses: 0, stability: 40, difficulty: 4, lastReviewAt: NOW - DAY };
+    const known = {
+      repetitions: 6,
+      dueAt: NOW + 30 * DAY,
+      lapses: 0,
+      stability: 40,
+      difficulty: 4,
+      lastReviewAt: NOW - DAY,
+    };
     const learning = { repetitions: 1, dueAt: NOW + DAY, lapses: 0, stability: 3, difficulty: 5, lastReviewAt: NOW };
-    expect(levelCoverage([known, learning, undefined, { repetitions: 0, dueAt: 0, lapses: 0 }], 10, NOW)).toEqual({ coverage: 0.2, mastery: 0.1, total: 10, started: 2, known: 1 });
+    expect(levelCoverage([known, learning, undefined, { repetitions: 0, dueAt: 0, lapses: 0 }], 10, NOW)).toEqual({
+      coverage: 0.2,
+      mastery: 0.1,
+      total: 10,
+      started: 2,
+      known: 1,
+    });
   });
 
   it('weights recent answers more and ignores old or unscored ones', () => {
-    const events = [event({ correct: true }), event({ correct: false, ts: NOW - 20 * DAY }), event({ correct: false, ts: NOW - 40 * DAY }), event({ correct: null })];
+    const events = [
+      event({ correct: true }),
+      event({ correct: false, ts: NOW - 20 * DAY }),
+      event({ correct: false, ts: NOW - 40 * DAY }),
+      event({ correct: null }),
+    ];
     const estimate = retainedAccuracy(events, NOW);
     expect(estimate.attempts).toBe(2);
     expect(estimate.accuracy!).toBeGreaterThan(0.75);
     expect(retainedAccuracy([], NOW).accuracy).toBeNull();
-    expect(rubricAverage([event({ skill: 'writing', score: 0.6 }), event({ skill: 'writing', score: 0.8, ts: NOW - 1 })], 'writing')).toBeCloseTo(0.7);
+    expect(
+      rubricAverage(
+        [event({ skill: 'writing', score: 0.6 }), event({ skill: 'writing', score: 0.8, ts: NOW - 1 })],
+        'writing',
+      ),
+    ).toBeCloseTo(0.7);
   });
 
   it('gives ranges that narrow with data', () => {

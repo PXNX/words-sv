@@ -1,6 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { wiktionaryUrl } from '../src/lib/vocab/wiktionary';
-import { addFlag, flagsAsText, normalizeFlags, readFlags, removeFlag, writeFlags, type ContentFlag } from '../src/lib/content/flags';
+import {
+  addFlag,
+  flagsAsText,
+  normalizeFlags,
+  readFlags,
+  removeFlag,
+  writeFlags,
+  type ContentFlag,
+} from '../src/lib/content/flags';
 import { withStorage } from './support/storage';
 
 describe('wiktionary links', () => {
@@ -11,7 +19,15 @@ describe('wiktionary links', () => {
   });
 });
 
-const flag = (overrides: Partial<ContentFlag> = {}): ContentFlag => ({ item: 'de:HAUS', kind: 'word', language: 'de', text: 'Haus', note: '', ts: 1, ...overrides });
+const flag = (overrides: Partial<ContentFlag> = {}): ContentFlag => ({
+  item: 'de:HAUS',
+  kind: 'word',
+  language: 'de',
+  text: 'Haus',
+  note: '',
+  ts: 1,
+  ...overrides,
+});
 
 describe('content flags', () => {
   it('keeps the newest flag per item, first, and caps the list', () => {

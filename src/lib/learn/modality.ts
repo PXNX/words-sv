@@ -35,14 +35,14 @@ const RECOGNITION: Record<LearningStyle, readonly PromptKind[]> = {
   hear: ['listen', 'picture', 'meaning'],
   see: ['picture', 'meaning', 'listen'],
   write: ['meaning', 'picture', 'listen'],
-  do: ['picture', 'meaning', 'listen']
+  do: ['picture', 'meaning', 'listen'],
 };
 const RECALL: Record<LearningStyle, readonly PromptKind[]> = {
   mixed: ['build', 'type', 'dictation'],
   hear: ['dictation', 'build', 'type'],
   see: ['build', 'type', 'dictation'],
   write: ['type', 'dictation', 'build'],
-  do: ['build', 'type', 'dictation']
+  do: ['build', 'type', 'dictation'],
 };
 
 function possible(kind: PromptKind, input: PromptInput): boolean {
@@ -74,7 +74,7 @@ const ARTICLES: Record<string, readonly string[]> = {
   fr: ['le', 'la', 'les', 'un', 'une'],
   es: ['el', 'la', 'los', 'las', 'un', 'una'],
   it: ['il', 'lo', 'la', 'i', 'gli', 'le', 'un', 'una'],
-  pt: ['o', 'a', 'os', 'as', 'um', 'uma']
+  pt: ['o', 'a', 'os', 'as', 'um', 'uma'],
 };
 
 function tidy(text: string, language: string): string {
@@ -96,12 +96,15 @@ function plain(text: string): string {
 export function editDistance(a: string, b: string): number {
   const rows = a.length + 1;
   const cols = b.length + 1;
-  const table: number[][] = Array.from({ length: rows }, (_, row) => Array.from({ length: cols }, (_, col) => (row === 0 ? col : col === 0 ? row : 0)));
+  const table: number[][] = Array.from({ length: rows }, (_, row) =>
+    Array.from({ length: cols }, (_, col) => (row === 0 ? col : col === 0 ? row : 0)),
+  );
   for (let row = 1; row < rows; row += 1) {
     for (let col = 1; col < cols; col += 1) {
       const cost = a[row - 1] === b[col - 1] ? 0 : 1;
       let best = Math.min(table[row - 1]![col]! + 1, table[row]![col - 1]! + 1, table[row - 1]![col - 1]! + cost);
-      if (row > 1 && col > 1 && a[row - 1] === b[col - 2] && a[row - 2] === b[col - 1]) best = Math.min(best, table[row - 2]![col - 2]! + 1);
+      if (row > 1 && col > 1 && a[row - 1] === b[col - 2] && a[row - 2] === b[col - 1])
+        best = Math.min(best, table[row - 2]![col - 2]! + 1);
       table[row]![col] = best;
     }
   }

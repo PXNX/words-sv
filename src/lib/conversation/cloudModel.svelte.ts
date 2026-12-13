@@ -18,7 +18,11 @@ function load(): Stored {
     const value = raw ? (JSON.parse(raw) as Partial<Stored>) : null;
     if (!value || typeof value !== 'object') return empty;
     const mode: CloudMode = value.mode === 'fallback' || value.mode === 'always' ? value.mode : 'off';
-    return { mode, apiKey: typeof value.apiKey === 'string' ? value.apiKey : '', models: value.models && typeof value.models === 'object' ? value.models : {} };
+    return {
+      mode,
+      apiKey: typeof value.apiKey === 'string' ? value.apiKey : '',
+      models: value.models && typeof value.models === 'object' ? value.models : {},
+    };
   } catch {
     return empty;
   }

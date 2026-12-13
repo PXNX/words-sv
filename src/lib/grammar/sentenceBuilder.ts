@@ -26,7 +26,8 @@ import { verbConjugations } from './verbs';
  */
 
 export type SentenceLanguage = 'de' | 'en';
-export type SentenceStructure = 'statement' | 'inversion' | 'question' | 'wquestion' | 'negation' | 'modal' | 'dative' | 'dass' | 'weil' | 'curated';
+export type SentenceStructure =
+  'statement' | 'inversion' | 'question' | 'wquestion' | 'negation' | 'modal' | 'dative' | 'dass' | 'weil' | 'curated';
 export type Determiner = 'definite' | 'indefinite';
 type NounKind = 'person' | 'animal' | 'food' | 'drink' | 'reading' | 'thing';
 
@@ -55,42 +56,240 @@ type EnglishNoun = { word: string; mass?: true; pronoun?: 'he' | 'she' | 'it' };
 type NounEntry = { level: VocabularyLevel; kind: NounKind; de: GermanNoun; en: EnglishNoun; adjectives: string[] };
 
 const NOUNS: Record<string, NounEntry> = {
-  woman: { level: 'a1', kind: 'person', de: { word: 'Frau', gender: 'feminine' }, en: { word: 'woman', pronoun: 'she' }, adjectives: ['young', 'old', 'friendly'] },
-  man: { level: 'a1', kind: 'person', de: { word: 'Mann', gender: 'masculine' }, en: { word: 'man', pronoun: 'he' }, adjectives: ['young', 'old', 'tired'] },
-  child: { level: 'a1', kind: 'person', de: { word: 'Kind', gender: 'neuter' }, en: { word: 'child' }, adjectives: ['small', 'tired'] },
-  boy: { level: 'a1', kind: 'person', de: { word: 'Junge', gender: 'masculine' }, en: { word: 'boy', pronoun: 'he' }, adjectives: ['small', 'friendly'] },
-  girl: { level: 'a1', kind: 'person', de: { word: 'Mädchen', gender: 'neuter' }, en: { word: 'girl', pronoun: 'she' }, adjectives: ['small', 'friendly'] },
-  teacher: { level: 'a1', kind: 'person', de: { word: 'Lehrerin', gender: 'feminine' }, en: { word: 'teacher' }, adjectives: ['young', 'friendly'] },
-  grandma: { level: 'a1', kind: 'person', de: { word: 'Oma', gender: 'feminine' }, en: { word: 'grandmother', pronoun: 'she' }, adjectives: ['old', 'tired'] },
-  neighbour: { level: 'a2', kind: 'person', de: { word: 'Nachbar', gender: 'masculine' }, en: { word: 'neighbour' }, adjectives: ['old', 'friendly'] },
-  student: { level: 'a2', kind: 'person', de: { word: 'Student', gender: 'masculine' }, en: { word: 'student' }, adjectives: ['young', 'tired'] },
-  dog: { level: 'a1', kind: 'animal', de: { word: 'Hund', gender: 'masculine' }, en: { word: 'dog', pronoun: 'it' }, adjectives: ['small', 'black', 'old'] },
-  cat: { level: 'a1', kind: 'animal', de: { word: 'Katze', gender: 'feminine' }, en: { word: 'cat', pronoun: 'it' }, adjectives: ['small', 'black', 'white'] },
+  woman: {
+    level: 'a1',
+    kind: 'person',
+    de: { word: 'Frau', gender: 'feminine' },
+    en: { word: 'woman', pronoun: 'she' },
+    adjectives: ['young', 'old', 'friendly'],
+  },
+  man: {
+    level: 'a1',
+    kind: 'person',
+    de: { word: 'Mann', gender: 'masculine' },
+    en: { word: 'man', pronoun: 'he' },
+    adjectives: ['young', 'old', 'tired'],
+  },
+  child: {
+    level: 'a1',
+    kind: 'person',
+    de: { word: 'Kind', gender: 'neuter' },
+    en: { word: 'child' },
+    adjectives: ['small', 'tired'],
+  },
+  boy: {
+    level: 'a1',
+    kind: 'person',
+    de: { word: 'Junge', gender: 'masculine' },
+    en: { word: 'boy', pronoun: 'he' },
+    adjectives: ['small', 'friendly'],
+  },
+  girl: {
+    level: 'a1',
+    kind: 'person',
+    de: { word: 'Mädchen', gender: 'neuter' },
+    en: { word: 'girl', pronoun: 'she' },
+    adjectives: ['small', 'friendly'],
+  },
+  teacher: {
+    level: 'a1',
+    kind: 'person',
+    de: { word: 'Lehrerin', gender: 'feminine' },
+    en: { word: 'teacher' },
+    adjectives: ['young', 'friendly'],
+  },
+  grandma: {
+    level: 'a1',
+    kind: 'person',
+    de: { word: 'Oma', gender: 'feminine' },
+    en: { word: 'grandmother', pronoun: 'she' },
+    adjectives: ['old', 'tired'],
+  },
+  neighbour: {
+    level: 'a2',
+    kind: 'person',
+    de: { word: 'Nachbar', gender: 'masculine' },
+    en: { word: 'neighbour' },
+    adjectives: ['old', 'friendly'],
+  },
+  student: {
+    level: 'a2',
+    kind: 'person',
+    de: { word: 'Student', gender: 'masculine' },
+    en: { word: 'student' },
+    adjectives: ['young', 'tired'],
+  },
+  dog: {
+    level: 'a1',
+    kind: 'animal',
+    de: { word: 'Hund', gender: 'masculine' },
+    en: { word: 'dog', pronoun: 'it' },
+    adjectives: ['small', 'black', 'old'],
+  },
+  cat: {
+    level: 'a1',
+    kind: 'animal',
+    de: { word: 'Katze', gender: 'feminine' },
+    en: { word: 'cat', pronoun: 'it' },
+    adjectives: ['small', 'black', 'white'],
+  },
 
-  apple: { level: 'a1', kind: 'food', de: { word: 'Apfel', gender: 'masculine' }, en: { word: 'apple' }, adjectives: ['red', 'green', 'fresh', 'sour'] },
-  banana: { level: 'a1', kind: 'food', de: { word: 'Banane', gender: 'feminine' }, en: { word: 'banana' }, adjectives: ['yellow', 'sweet'] },
-  cake: { level: 'a1', kind: 'food', de: { word: 'Kuchen', gender: 'masculine' }, en: { word: 'cake' }, adjectives: ['sweet', 'big'] },
+  apple: {
+    level: 'a1',
+    kind: 'food',
+    de: { word: 'Apfel', gender: 'masculine' },
+    en: { word: 'apple' },
+    adjectives: ['red', 'green', 'fresh', 'sour'],
+  },
+  banana: {
+    level: 'a1',
+    kind: 'food',
+    de: { word: 'Banane', gender: 'feminine' },
+    en: { word: 'banana' },
+    adjectives: ['yellow', 'sweet'],
+  },
+  cake: {
+    level: 'a1',
+    kind: 'food',
+    de: { word: 'Kuchen', gender: 'masculine' },
+    en: { word: 'cake' },
+    adjectives: ['sweet', 'big'],
+  },
   egg: { level: 'a1', kind: 'food', de: { word: 'Ei', gender: 'neuter' }, en: { word: 'egg' }, adjectives: ['fresh'] },
-  bread: { level: 'a1', kind: 'food', de: { word: 'Brot', gender: 'neuter' }, en: { word: 'bread', mass: true }, adjectives: ['fresh'] },
-  soup: { level: 'a2', kind: 'food', de: { word: 'Suppe', gender: 'feminine' }, en: { word: 'soup', mass: true }, adjectives: ['hot', 'warm'] },
-  coffee: { level: 'a1', kind: 'drink', de: { word: 'Kaffee', gender: 'masculine', mass: true }, en: { word: 'coffee', mass: true }, adjectives: ['hot', 'black'] },
-  tea: { level: 'a1', kind: 'drink', de: { word: 'Tee', gender: 'masculine', mass: true }, en: { word: 'tea', mass: true }, adjectives: ['hot', 'green'] },
-  milk: { level: 'a1', kind: 'drink', de: { word: 'Milch', gender: 'feminine', mass: true }, en: { word: 'milk', mass: true }, adjectives: ['cold', 'warm', 'fresh'] },
-  water: { level: 'a1', kind: 'drink', de: { word: 'Wasser', gender: 'neuter', mass: true }, en: { word: 'water', mass: true }, adjectives: ['cold'] },
-  juice: { level: 'a2', kind: 'drink', de: { word: 'Saft', gender: 'masculine', mass: true }, en: { word: 'juice', mass: true }, adjectives: ['cold', 'sweet'] },
+  bread: {
+    level: 'a1',
+    kind: 'food',
+    de: { word: 'Brot', gender: 'neuter' },
+    en: { word: 'bread', mass: true },
+    adjectives: ['fresh'],
+  },
+  soup: {
+    level: 'a2',
+    kind: 'food',
+    de: { word: 'Suppe', gender: 'feminine' },
+    en: { word: 'soup', mass: true },
+    adjectives: ['hot', 'warm'],
+  },
+  coffee: {
+    level: 'a1',
+    kind: 'drink',
+    de: { word: 'Kaffee', gender: 'masculine', mass: true },
+    en: { word: 'coffee', mass: true },
+    adjectives: ['hot', 'black'],
+  },
+  tea: {
+    level: 'a1',
+    kind: 'drink',
+    de: { word: 'Tee', gender: 'masculine', mass: true },
+    en: { word: 'tea', mass: true },
+    adjectives: ['hot', 'green'],
+  },
+  milk: {
+    level: 'a1',
+    kind: 'drink',
+    de: { word: 'Milch', gender: 'feminine', mass: true },
+    en: { word: 'milk', mass: true },
+    adjectives: ['cold', 'warm', 'fresh'],
+  },
+  water: {
+    level: 'a1',
+    kind: 'drink',
+    de: { word: 'Wasser', gender: 'neuter', mass: true },
+    en: { word: 'water', mass: true },
+    adjectives: ['cold'],
+  },
+  juice: {
+    level: 'a2',
+    kind: 'drink',
+    de: { word: 'Saft', gender: 'masculine', mass: true },
+    en: { word: 'juice', mass: true },
+    adjectives: ['cold', 'sweet'],
+  },
 
-  book: { level: 'a1', kind: 'reading', de: { word: 'Buch', gender: 'neuter' }, en: { word: 'book' }, adjectives: ['new', 'old', 'interesting', 'heavy'] },
-  newspaper: { level: 'a1', kind: 'reading', de: { word: 'Zeitung', gender: 'feminine' }, en: { word: 'newspaper' }, adjectives: ['new', 'old'] },
-  letter: { level: 'a1', kind: 'reading', de: { word: 'Brief', gender: 'masculine' }, en: { word: 'letter' }, adjectives: ['long', 'short'] },
-  bag: { level: 'a1', kind: 'thing', de: { word: 'Tasche', gender: 'feminine' }, en: { word: 'bag' }, adjectives: ['red', 'black', 'heavy', 'expensive'] },
-  car: { level: 'a1', kind: 'thing', de: { word: 'Auto', gender: 'neuter' }, en: { word: 'car' }, adjectives: ['new', 'old', 'red', 'expensive'] },
-  bike: { level: 'a1', kind: 'thing', de: { word: 'Fahrrad', gender: 'neuter' }, en: { word: 'bike' }, adjectives: ['new', 'old', 'blue'] },
-  key: { level: 'a1', kind: 'thing', de: { word: 'Schlüssel', gender: 'masculine' }, en: { word: 'key' }, adjectives: ['small', 'old'] },
-  ball: { level: 'a1', kind: 'thing', de: { word: 'Ball', gender: 'masculine' }, en: { word: 'ball' }, adjectives: ['red', 'blue', 'small', 'big'] },
-  jacket: { level: 'a1', kind: 'thing', de: { word: 'Jacke', gender: 'feminine' }, en: { word: 'jacket' }, adjectives: ['warm', 'new', 'blue'] },
-  lamp: { level: 'a2', kind: 'thing', de: { word: 'Lampe', gender: 'feminine' }, en: { word: 'lamp' }, adjectives: ['new', 'old', 'small'] },
-  umbrella: { level: 'a2', kind: 'thing', de: { word: 'Regenschirm', gender: 'masculine' }, en: { word: 'umbrella' }, adjectives: ['black', 'old', 'big'] },
-  present: { level: 'a2', kind: 'thing', de: { word: 'Geschenk', gender: 'neuter' }, en: { word: 'present' }, adjectives: ['small', 'big', 'expensive'] }
+  book: {
+    level: 'a1',
+    kind: 'reading',
+    de: { word: 'Buch', gender: 'neuter' },
+    en: { word: 'book' },
+    adjectives: ['new', 'old', 'interesting', 'heavy'],
+  },
+  newspaper: {
+    level: 'a1',
+    kind: 'reading',
+    de: { word: 'Zeitung', gender: 'feminine' },
+    en: { word: 'newspaper' },
+    adjectives: ['new', 'old'],
+  },
+  letter: {
+    level: 'a1',
+    kind: 'reading',
+    de: { word: 'Brief', gender: 'masculine' },
+    en: { word: 'letter' },
+    adjectives: ['long', 'short'],
+  },
+  bag: {
+    level: 'a1',
+    kind: 'thing',
+    de: { word: 'Tasche', gender: 'feminine' },
+    en: { word: 'bag' },
+    adjectives: ['red', 'black', 'heavy', 'expensive'],
+  },
+  car: {
+    level: 'a1',
+    kind: 'thing',
+    de: { word: 'Auto', gender: 'neuter' },
+    en: { word: 'car' },
+    adjectives: ['new', 'old', 'red', 'expensive'],
+  },
+  bike: {
+    level: 'a1',
+    kind: 'thing',
+    de: { word: 'Fahrrad', gender: 'neuter' },
+    en: { word: 'bike' },
+    adjectives: ['new', 'old', 'blue'],
+  },
+  key: {
+    level: 'a1',
+    kind: 'thing',
+    de: { word: 'Schlüssel', gender: 'masculine' },
+    en: { word: 'key' },
+    adjectives: ['small', 'old'],
+  },
+  ball: {
+    level: 'a1',
+    kind: 'thing',
+    de: { word: 'Ball', gender: 'masculine' },
+    en: { word: 'ball' },
+    adjectives: ['red', 'blue', 'small', 'big'],
+  },
+  jacket: {
+    level: 'a1',
+    kind: 'thing',
+    de: { word: 'Jacke', gender: 'feminine' },
+    en: { word: 'jacket' },
+    adjectives: ['warm', 'new', 'blue'],
+  },
+  lamp: {
+    level: 'a2',
+    kind: 'thing',
+    de: { word: 'Lampe', gender: 'feminine' },
+    en: { word: 'lamp' },
+    adjectives: ['new', 'old', 'small'],
+  },
+  umbrella: {
+    level: 'a2',
+    kind: 'thing',
+    de: { word: 'Regenschirm', gender: 'masculine' },
+    en: { word: 'umbrella' },
+    adjectives: ['black', 'old', 'big'],
+  },
+  present: {
+    level: 'a2',
+    kind: 'thing',
+    de: { word: 'Geschenk', gender: 'neuter' },
+    en: { word: 'present' },
+    adjectives: ['small', 'big', 'expensive'],
+  },
 };
 
 const ADJECTIVES: Record<string, { level: VocabularyLevel; de: string; en: string }> = {
@@ -117,7 +316,7 @@ const ADJECTIVES: Record<string, { level: VocabularyLevel; de: string; en: strin
   heavy: { level: 'a2', de: 'schwer', en: 'heavy' },
   expensive: { level: 'a2', de: 'teuer', en: 'expensive' },
   sour: { level: 'a2', de: 'sauer', en: 'sour' },
-  interesting: { level: 'a2', de: 'interessant', en: 'interesting' }
+  interesting: { level: 'a2', de: 'interessant', en: 'interesting' },
 };
 
 type VerbEntry = {
@@ -150,32 +349,172 @@ type VerbEntry = {
 };
 
 const VERBS: Record<string, VerbEntry> = {
-  buy: { level: 'a1', de: 'KAUFEN', en: { base: 'buy' }, subjects: ['person'], objects: ['food', 'drink', 'reading', 'thing'], time: ['food', 'drink', 'reading'], except: ['letter'] },
+  buy: {
+    level: 'a1',
+    de: 'KAUFEN',
+    en: { base: 'buy' },
+    subjects: ['person'],
+    objects: ['food', 'drink', 'reading', 'thing'],
+    time: ['food', 'drink', 'reading'],
+    except: ['letter'],
+  },
   eat: { level: 'a1', de: 'ESSEN', en: { base: 'eat' }, subjects: ['person'], objects: ['food'], time: ['food'] },
-  drink: { level: 'a1', de: 'TRINKEN', en: { base: 'drink' }, subjects: ['person'], objects: ['drink'], time: ['drink'] },
-  read: { level: 'a1', de: 'LESEN', en: { base: 'read' }, subjects: ['person'], objects: ['reading'], time: ['reading'] },
-  write: { level: 'a1', de: 'SCHREIBEN', en: { base: 'write' }, subjects: ['person'], objects: ['reading'], time: ['reading'], only: ['letter', 'book'] },
-  search: { level: 'a1', de: 'SUCHEN', en: { base: 'look', particle: 'for' }, subjects: ['person', 'animal'], objects: ['thing', 'animal'], time: ['thing', 'animal'] },
-  see: { level: 'a1', de: 'SEHEN', en: { base: 'see' }, subjects: ['person', 'animal'], objects: ['animal', 'thing'], time: ['animal'] },
-  find: { level: 'a1', de: 'FINDEN', en: { base: 'find' }, subjects: ['person', 'animal'], objects: ['thing'], time: [] },
-  need: { level: 'a1', de: 'BRAUCHEN', en: { base: 'need' }, subjects: ['person'], objects: ['thing', 'food', 'drink'], time: ['food', 'drink'] },
-  have: { level: 'a1', de: 'HABEN', en: { base: 'have', third: 'has' }, subjects: ['person'], objects: ['thing', 'animal'], time: [], noWh: true },
-  like: { level: 'a1', de: 'MÖGEN', en: { base: 'like' }, subjects: ['person', 'animal'], objects: ['food', 'drink', 'animal'], time: [], definiteOnly: true, noModal: true, noWh: true },
-  cook: { level: 'a1', de: 'KOCHEN', en: { base: 'make' }, subjects: ['person'], objects: ['drink', 'food'], time: ['drink', 'food'], only: ['coffee', 'tea', 'soup'] },
-  take: { level: 'a1', de: 'NEHMEN', en: { base: 'take' }, subjects: ['person'], objects: ['food', 'thing'], time: ['food', 'thing'] },
-  carry: { level: 'a2', de: 'TRAGEN', en: { base: 'carry' }, subjects: ['person'], objects: ['thing', 'reading'], time: ['thing', 'reading'], only: ['bag', 'ball', 'umbrella', 'present', 'book', 'newspaper'] },
-  wash: { level: 'a2', de: 'WASCHEN', en: { base: 'wash' }, subjects: ['person'], objects: ['thing'], time: ['thing'], only: ['car', 'bike', 'jacket', 'bag', 'ball'] },
-  lose: { level: 'a2', de: 'VERLIEREN', en: { base: 'lose' }, subjects: ['person'], objects: ['thing'], time: ['thing'], only: ['key', 'ball', 'bag', 'umbrella', 'jacket'], unwelcome: true },
-  give: { level: 'a2', de: 'GEBEN', en: { base: 'give' }, subjects: ['person'], objects: ['food', 'thing', 'reading'], time: ['food', 'thing', 'reading'], recipient: true },
-  show: { level: 'a2', de: 'ZEIGEN', en: { base: 'show' }, subjects: ['person'], objects: ['thing', 'reading'], time: ['thing', 'reading'], recipient: true },
-  bring: { level: 'a2', de: 'BRINGEN', en: { base: 'bring' }, subjects: ['person'], objects: ['food', 'drink', 'thing', 'reading'], time: ['food', 'drink', 'thing', 'reading'], recipient: true }
+  drink: {
+    level: 'a1',
+    de: 'TRINKEN',
+    en: { base: 'drink' },
+    subjects: ['person'],
+    objects: ['drink'],
+    time: ['drink'],
+  },
+  read: {
+    level: 'a1',
+    de: 'LESEN',
+    en: { base: 'read' },
+    subjects: ['person'],
+    objects: ['reading'],
+    time: ['reading'],
+  },
+  write: {
+    level: 'a1',
+    de: 'SCHREIBEN',
+    en: { base: 'write' },
+    subjects: ['person'],
+    objects: ['reading'],
+    time: ['reading'],
+    only: ['letter', 'book'],
+  },
+  search: {
+    level: 'a1',
+    de: 'SUCHEN',
+    en: { base: 'look', particle: 'for' },
+    subjects: ['person', 'animal'],
+    objects: ['thing', 'animal'],
+    time: ['thing', 'animal'],
+  },
+  see: {
+    level: 'a1',
+    de: 'SEHEN',
+    en: { base: 'see' },
+    subjects: ['person', 'animal'],
+    objects: ['animal', 'thing'],
+    time: ['animal'],
+  },
+  find: {
+    level: 'a1',
+    de: 'FINDEN',
+    en: { base: 'find' },
+    subjects: ['person', 'animal'],
+    objects: ['thing'],
+    time: [],
+  },
+  need: {
+    level: 'a1',
+    de: 'BRAUCHEN',
+    en: { base: 'need' },
+    subjects: ['person'],
+    objects: ['thing', 'food', 'drink'],
+    time: ['food', 'drink'],
+  },
+  have: {
+    level: 'a1',
+    de: 'HABEN',
+    en: { base: 'have', third: 'has' },
+    subjects: ['person'],
+    objects: ['thing', 'animal'],
+    time: [],
+    noWh: true,
+  },
+  like: {
+    level: 'a1',
+    de: 'MÖGEN',
+    en: { base: 'like' },
+    subjects: ['person', 'animal'],
+    objects: ['food', 'drink', 'animal'],
+    time: [],
+    definiteOnly: true,
+    noModal: true,
+    noWh: true,
+  },
+  cook: {
+    level: 'a1',
+    de: 'KOCHEN',
+    en: { base: 'make' },
+    subjects: ['person'],
+    objects: ['drink', 'food'],
+    time: ['drink', 'food'],
+    only: ['coffee', 'tea', 'soup'],
+  },
+  take: {
+    level: 'a1',
+    de: 'NEHMEN',
+    en: { base: 'take' },
+    subjects: ['person'],
+    objects: ['food', 'thing'],
+    time: ['food', 'thing'],
+  },
+  carry: {
+    level: 'a2',
+    de: 'TRAGEN',
+    en: { base: 'carry' },
+    subjects: ['person'],
+    objects: ['thing', 'reading'],
+    time: ['thing', 'reading'],
+    only: ['bag', 'ball', 'umbrella', 'present', 'book', 'newspaper'],
+  },
+  wash: {
+    level: 'a2',
+    de: 'WASCHEN',
+    en: { base: 'wash' },
+    subjects: ['person'],
+    objects: ['thing'],
+    time: ['thing'],
+    only: ['car', 'bike', 'jacket', 'bag', 'ball'],
+  },
+  lose: {
+    level: 'a2',
+    de: 'VERLIEREN',
+    en: { base: 'lose' },
+    subjects: ['person'],
+    objects: ['thing'],
+    time: ['thing'],
+    only: ['key', 'ball', 'bag', 'umbrella', 'jacket'],
+    unwelcome: true,
+  },
+  give: {
+    level: 'a2',
+    de: 'GEBEN',
+    en: { base: 'give' },
+    subjects: ['person'],
+    objects: ['food', 'thing', 'reading'],
+    time: ['food', 'thing', 'reading'],
+    recipient: true,
+  },
+  show: {
+    level: 'a2',
+    de: 'ZEIGEN',
+    en: { base: 'show' },
+    subjects: ['person'],
+    objects: ['thing', 'reading'],
+    time: ['thing', 'reading'],
+    recipient: true,
+  },
+  bring: {
+    level: 'a2',
+    de: 'BRINGEN',
+    en: { base: 'bring' },
+    subjects: ['person'],
+    objects: ['food', 'drink', 'thing', 'reading'],
+    time: ['food', 'drink', 'thing', 'reading'],
+    recipient: true,
+  },
 };
 
 const MODALS: Record<string, { level: VocabularyLevel; de: string; en: string }> = {
   can: { level: 'a2', de: 'KÖNNEN', en: 'can' },
   must: { level: 'a2', de: 'MÜSSEN', en: 'must' },
   want: { level: 'a2', de: 'WOLLEN', en: '' },
-  wouldLike: { level: 'a2', de: 'MÖCHTEN', en: '' }
+  wouldLike: { level: 'a2', de: 'MÖCHTEN', en: '' },
 };
 
 // English has no habitual reading for "today" or "now" with the simple present, so those stay German.
@@ -186,14 +525,14 @@ const TIMES: Record<string, { de: string; en: string }> = {
   everyDay: { de: 'jeden Tag', en: 'every day' },
   everyMorning: { de: 'jeden Morgen', en: 'every morning' },
   evening: { de: 'am Abend', en: 'in the evening' },
-  sunday: { de: 'am Sonntag', en: 'on Sundays' }
+  sunday: { de: 'am Sonntag', en: 'on Sundays' },
 };
 
 // German main clauses for dass, English for that; the subordinate clause follows.
 const DASS_FRAMES: Record<string, { de: string; en: string }> = {
   think: { de: 'ich glaube', en: 'I think' },
   know: { de: 'ich weiß', en: 'I know' },
-  hope: { de: 'wir hoffen', en: 'we hope' }
+  hope: { de: 'wir hoffen', en: 'we hope' },
 };
 
 export type Pronoun = 'i' | 'you' | 'he' | 'she' | 'we' | 'youPlural' | 'they';
@@ -205,7 +544,7 @@ const PRONOUNS: Record<Pronoun, { de: string; en: string; person: number }> = {
   she: { de: 'sie', en: 'she', person: 2 },
   we: { de: 'wir', en: 'we', person: 3 },
   youPlural: { de: 'ihr', en: 'you', person: 4 },
-  they: { de: 'sie', en: 'they', person: 5 }
+  they: { de: 'sie', en: 'they', person: 5 },
 };
 const PRONOUN_IDS = Object.keys(PRONOUNS) as Pronoun[];
 
@@ -215,17 +554,17 @@ const PRONOUN_IDS = Object.keys(PRONOUNS) as Pronoun[];
 const weakEndings: Record<GrammarCase, Record<VocabularyGender, string>> = {
   nominative: { masculine: 'e', feminine: 'e', neuter: 'e' },
   accusative: { masculine: 'en', feminine: 'e', neuter: 'e' },
-  dative: { masculine: 'en', feminine: 'en', neuter: 'en' }
+  dative: { masculine: 'en', feminine: 'en', neuter: 'en' },
 };
 const mixedEndings: Record<GrammarCase, Record<VocabularyGender, string>> = {
   nominative: { masculine: 'er', feminine: 'e', neuter: 'es' },
   accusative: { masculine: 'en', feminine: 'e', neuter: 'es' },
-  dative: { masculine: 'en', feminine: 'en', neuter: 'en' }
+  dative: { masculine: 'en', feminine: 'en', neuter: 'en' },
 };
 const strongEndings: Record<GrammarCase, Record<VocabularyGender, string>> = {
   nominative: { masculine: 'er', feminine: 'e', neuter: 'es' },
   accusative: { masculine: 'en', feminine: 'e', neuter: 'es' },
-  dative: { masculine: 'em', feminine: 'er', neuter: 'em' }
+  dative: { masculine: 'em', feminine: 'er', neuter: 'em' },
 };
 const GERMAN_PERSONAL_PRONOUN: Record<VocabularyGender, string> = { masculine: 'er', feminine: 'sie', neuter: 'es' };
 
@@ -234,7 +573,13 @@ const GERMAN_PERSONAL_PRONOUN: Record<VocabularyGender, string> = { masculine: '
  * "keinen Kaffee". `negative` turns an indefinite article into kein; a mass noun without an
  * article ("indefinite") takes strong adjective endings.
  */
-export function germanNounPhrase(noun: GermanNoun, grammarCase: GrammarCase, determiner: Determiner, adjective?: string, negative = false): string[] {
+export function germanNounPhrase(
+  noun: GermanNoun,
+  grammarCase: GrammarCase,
+  determiner: Determiner,
+  adjective?: string,
+  negative = false,
+): string[] {
   const form = declineNoun(noun.word, noun.gender, grammarCase);
   let article: string | null;
   let endings: Record<GrammarCase, Record<VocabularyGender, string>>;
@@ -290,7 +635,8 @@ export function englishNounPhrase(noun: EnglishNoun, determiner: Determiner, adj
 // ---------------------------------------------------------------------------------------------
 // Constituents and their orders.
 
-export type Role = 'frame' | 'conj' | 'wh' | 'subject' | 'verb' | 'time' | 'recipient' | 'object' | 'neg' | 'infinitive' | 'predicate';
+export type Role =
+  'frame' | 'conj' | 'wh' | 'subject' | 'verb' | 'time' | 'recipient' | 'object' | 'neg' | 'infinitive' | 'predicate';
 export type Part = {
   role: Role;
   tokens: string[];
@@ -328,12 +674,16 @@ function germanMainClauseOrders(parts: Part[], fronted: Role): Part[][] {
   const core = parts.filter((item) => ['subject', 'recipient', 'object'].includes(item.role));
   const tail = parts.filter((item) => ['neg', 'infinitive'].includes(item.role));
   const orders: Part[][] = [];
-  const frontable = [fronted, ...(['subject', 'time', 'recipient', 'object'] as Role[]).filter((role) => role !== fronted)];
+  const frontable = [
+    fronted,
+    ...(['subject', 'time', 'recipient', 'object'] as Role[]).filter((role) => role !== fronted),
+  ];
   for (const role of frontable) {
     const front = parts.find((item) => item.role === role);
     if (!front) continue;
     const rest = core.filter((item) => item !== front);
-    for (const middle of germanMiddleFields(rest, front === time ? undefined : time)) orders.push([front, verb, ...middle, ...tail]);
+    for (const middle of germanMiddleFields(rest, front === time ? undefined : time))
+      orders.push([front, verb, ...middle, ...tail]);
   }
   return orders;
 }
@@ -357,13 +707,23 @@ export function renderSentence(tokens: string[], punctuation: '.' | '?', commaAf
 
 /** The words of a sentence without punctuation, for comparing orders. */
 export function sentenceTokens(sentence: string): string[] {
-  return sentence.split(/\s+/u).map((token) => token.replace(/^[„“"«]+|[,.!?;:„“"»]+$/gu, '')).filter(Boolean);
+  return sentence
+    .split(/\s+/u)
+    .map((token) => token.replace(/^[„“"«]+|[,.!?;:„“"»]+$/gu, ''))
+    .filter(Boolean);
 }
 
 /** The correct sentence the learner's order matches, or null. Case is ignored: the tiles are fixed. */
 export function matchOrder(exercise: OrderExercise, chosen: string[]): string | null {
   const wanted = chosen.map((token) => token.toLocaleLowerCase()).join(' ');
-  return exercise.answers.find((answer) => sentenceTokens(answer).map((token) => token.toLocaleLowerCase()).join(' ') === wanted) ?? null;
+  return (
+    exercise.answers.find(
+      (answer) =>
+        sentenceTokens(answer)
+          .map((token) => token.toLocaleLowerCase())
+          .join(' ') === wanted,
+    ) ?? null
+  );
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -395,7 +755,7 @@ function nounEntry(id: string | undefined): NounEntry | undefined {
 }
 
 function subjectKind(spec: SentenceSpec): NounKind {
-  return 'noun' in spec.subject ? nounEntry(spec.subject.noun)?.kind ?? 'thing' : 'person';
+  return 'noun' in spec.subject ? (nounEntry(spec.subject.noun)?.kind ?? 'thing') : 'person';
 }
 
 /** Whether the parts of a spec go together (lexicon, structure and language), before any words are built. */
@@ -405,7 +765,12 @@ function isCompatible(language: SentenceLanguage, spec: SentenceSpec): boolean {
   const kind = subjectKind(spec);
   if (kind !== 'person' && kind !== 'animal') return false;
   if (!verb.subjects.includes(kind)) return false;
-  if ('noun' in spec.subject && spec.subject.adjective && !NOUNS[spec.subject.noun]!.adjectives.includes(spec.subject.adjective)) return false;
+  if (
+    'noun' in spec.subject &&
+    spec.subject.adjective &&
+    !NOUNS[spec.subject.noun]!.adjectives.includes(spec.subject.adjective)
+  )
+    return false;
   const needsObject = spec.structure !== 'wquestion';
   const object = nounEntry(spec.object?.noun);
   if (needsObject && (!object || !fitsObject(verb, spec.object!.noun))) return false;
@@ -417,7 +782,11 @@ function isCompatible(language: SentenceLanguage, spec: SentenceSpec): boolean {
     if (!verb.recipient || !spec.recipient || nounEntry(spec.recipient.noun)?.kind !== 'person') return false;
     if ('noun' in spec.subject && spec.subject.noun === spec.recipient.noun) return false;
   } else if (spec.recipient) return false;
-  if (spec.structure === 'wquestion' && (verb.noWh || !verb.objects.some((item) => item !== 'person' && item !== 'animal'))) return false;
+  if (
+    spec.structure === 'wquestion' &&
+    (verb.noWh || !verb.objects.some((item) => item !== 'person' && item !== 'animal'))
+  )
+    return false;
   if (spec.time) {
     const time = TIMES[spec.time];
     if (!time || !time[language] || verb.time.length === 0) return false;
@@ -432,7 +801,8 @@ function isCompatible(language: SentenceLanguage, spec: SentenceSpec): boolean {
   if (spec.structure === 'dass' && !(spec.frame && DASS_FRAMES[spec.frame])) return false;
   // "weil" restates the subject as a pronoun, so a noun subject needs one; English nouns like
   // "teacher" have none that is safe.
-  if (spec.structure === 'weil' && 'noun' in spec.subject && language === 'en' && !NOUNS[spec.subject.noun]!.en.pronoun) return false;
+  if (spec.structure === 'weil' && 'noun' in spec.subject && language === 'en' && !NOUNS[spec.subject.noun]!.en.pronoun)
+    return false;
   if ((spec.structure === 'dass' || spec.structure === 'weil') && !('noun' in spec.subject)) return false;
   if (spec.structure === 'weil' && verb.unwelcome) return false;
   return true;
@@ -444,21 +814,50 @@ function germanExercise(spec: SentenceSpec): OrderExercise {
   const subjectNoun = 'noun' in spec.subject ? NOUNS[spec.subject.noun]!.de : null;
   const person = 'pronoun' in spec.subject ? PRONOUNS[spec.subject.pronoun].person : 2;
   const subjectPart = (() => {
-    if ('pronoun' in spec.subject) return part('subject', [PRONOUNS[spec.subject.pronoun].de], { pronoun: true, grammarCase: 'nominative' });
+    if ('pronoun' in spec.subject)
+      return part('subject', [PRONOUNS[spec.subject.pronoun].de], { pronoun: true, grammarCase: 'nominative' });
     const adjective = spec.subject.adjective ? ADJECTIVES[spec.subject.adjective]!.de : undefined;
-    return part('subject', germanNounPhrase(subjectNoun!, 'nominative', spec.subject.determiner ?? 'definite', adjective), { grammarCase: 'nominative', gender: subjectNoun!.gender, ...(spec.subject.determiner === 'indefinite' ? { indefinite: true as const } : {}) });
+    return part(
+      'subject',
+      germanNounPhrase(subjectNoun!, 'nominative', spec.subject.determiner ?? 'definite', adjective),
+      {
+        grammarCase: 'nominative',
+        gender: subjectNoun!.gender,
+        ...(spec.subject.determiner === 'indefinite' ? { indefinite: true as const } : {}),
+      },
+    );
   })();
   const negative = spec.structure === 'negation';
   const object = spec.object ? NOUNS[spec.object.noun]!.de : null;
   // Negation: kein replaces an indefinite article (or the missing one of a mass noun); a definite object keeps its article and takes nicht at the end.
   const usesKein = negative && spec.object?.determiner === 'indefinite';
-  const objectPart = object && spec.object
-    ? part('object', germanNounPhrase(object, 'accusative', spec.object.determiner, spec.object.adjective ? ADJECTIVES[spec.object.adjective]!.de : undefined, usesKein), { grammarCase: 'accusative', gender: object.gender, ...(spec.object.determiner === 'indefinite' ? { indefinite: true as const } : {}) })
-    : undefined;
+  const objectPart =
+    object && spec.object
+      ? part(
+          'object',
+          germanNounPhrase(
+            object,
+            'accusative',
+            spec.object.determiner,
+            spec.object.adjective ? ADJECTIVES[spec.object.adjective]!.de : undefined,
+            usesKein,
+          ),
+          {
+            grammarCase: 'accusative',
+            gender: object.gender,
+            ...(spec.object.determiner === 'indefinite' ? { indefinite: true as const } : {}),
+          },
+        )
+      : undefined;
   const recipientNoun = spec.recipient ? NOUNS[spec.recipient.noun]!.de : null;
-  const recipientPart = recipientNoun && spec.recipient
-    ? part('recipient', germanNounPhrase(recipientNoun, 'dative', spec.recipient.determiner), { grammarCase: 'dative', gender: recipientNoun.gender, ...(spec.recipient.determiner === 'indefinite' ? { indefinite: true as const } : {}) })
-    : undefined;
+  const recipientPart =
+    recipientNoun && spec.recipient
+      ? part('recipient', germanNounPhrase(recipientNoun, 'dative', spec.recipient.determiner), {
+          grammarCase: 'dative',
+          gender: recipientNoun.gender,
+          ...(spec.recipient.determiner === 'indefinite' ? { indefinite: true as const } : {}),
+        })
+      : undefined;
   const timePart = spec.time ? part('time', TIMES[spec.time]!.de.split(' ')) : undefined;
   const negPart = negative && !usesKein ? part('neg', ['nicht']) : undefined;
   const modalForms = spec.modal ? verbConjugations[MODALS[spec.modal]!.de]!.forms : null;
@@ -467,7 +866,9 @@ function germanExercise(spec: SentenceSpec): OrderExercise {
   const infinitivePart = modalForms ? part('infinitive', [verb.de.toLocaleLowerCase()]) : undefined;
   const core = [subjectPart, recipientPart, objectPart].filter((item): item is Part => Boolean(item));
   const tail = [negPart, infinitivePart].filter((item): item is Part => Boolean(item));
-  const all = [subjectPart, verbPart, timePart, recipientPart, objectPart, ...tail].filter((item): item is Part => Boolean(item));
+  const all = [subjectPart, verbPart, timePart, recipientPart, objectPart, ...tail].filter((item): item is Part =>
+    Boolean(item),
+  );
 
   let orders: Part[][];
   let punctuation: '.' | '?' = '.';
@@ -487,12 +888,19 @@ function germanExercise(spec: SentenceSpec): OrderExercise {
     }
     case 'dass':
     case 'weil': {
-      const frame = spec.structure === 'dass'
-        ? part('frame', DASS_FRAMES[spec.frame!]!.de.split(' '))
-        : part('frame', [...germanNounPhrase(subjectNoun!, 'nominative', 'definite'), 'ist', 'glücklich']);
+      const frame =
+        spec.structure === 'dass'
+          ? part('frame', DASS_FRAMES[spec.frame!]!.de.split(' '))
+          : part('frame', [...germanNounPhrase(subjectNoun!, 'nominative', 'definite'), 'ist', 'glücklich']);
       const conj = part('conj', [spec.structure]);
       // After weil the subject is restated as er/sie/es.
-      const clauseSubject = spec.structure === 'weil' ? part('subject', [GERMAN_PERSONAL_PRONOUN[subjectNoun!.gender]], { pronoun: true, grammarCase: 'nominative' }) : subjectPart;
+      const clauseSubject =
+        spec.structure === 'weil'
+          ? part('subject', [GERMAN_PERSONAL_PRONOUN[subjectNoun!.gender]], {
+              pronoun: true,
+              grammarCase: 'nominative',
+            })
+          : subjectPart;
       const clauseCore = [clauseSubject, recipientPart, objectPart].filter((item): item is Part => Boolean(item));
       orders = germanMiddleFields(clauseCore, timePart).map((middle) => [frame, conj, ...middle, ...tail, verbPart]);
       orders.sort((a, b) => Number(a[2] !== clauseSubject) - Number(b[2] !== clauseSubject));
@@ -500,7 +908,11 @@ function germanExercise(spec: SentenceSpec): OrderExercise {
       // "Weil er heute Brot kauft, ist der Mann glücklich." / "Dass sie kommt, glaube ich."
       // "ich glaube" turns into "glaube ich", "der Mann ist glücklich" into "ist der Mann glücklich".
       const verbAt = spec.structure === 'dass' ? 1 : frame.tokens.length - 2;
-      const invertedFrame = part('frame', [frame.tokens[verbAt]!, ...frame.tokens.slice(0, verbAt), ...frame.tokens.slice(verbAt + 1)]);
+      const invertedFrame = part('frame', [
+        frame.tokens[verbAt]!,
+        ...frame.tokens.slice(0, verbAt),
+        ...frame.tokens.slice(verbAt + 1),
+      ]);
       orders.push(...orders.map((order) => [...order.slice(1), invertedFrame]));
       break;
     }
@@ -508,7 +920,9 @@ function germanExercise(spec: SentenceSpec): OrderExercise {
       const fronted: Role = spec.structure === 'inversion' ? 'time' : 'subject';
       orders = germanMainClauseOrders(all, fronted);
       // Canonical: the fronted part, the verb, then the subject and time right after it.
-      const canonicalIndex = orders.findIndex((order) => order[0]!.role === fronted && (fronted === 'time' || !timePart || order[2] === timePart));
+      const canonicalIndex = orders.findIndex(
+        (order) => order[0]!.role === fronted && (fronted === 'time' || !timePart || order[2] === timePart),
+      );
       if (canonicalIndex > 0) orders.unshift(...orders.splice(canonicalIndex, 1));
     }
   }
@@ -520,14 +934,34 @@ function englishExercise(spec: SentenceSpec): OrderExercise {
   const subjectNoun = 'noun' in spec.subject ? NOUNS[spec.subject.noun]!.en : null;
   const pronoun = 'pronoun' in spec.subject ? spec.subject.pronoun : null;
   const thirdSingular = pronoun ? pronoun === 'he' || pronoun === 'she' : true;
-  const subjectTokens = pronoun ? [PRONOUNS[pronoun].en] : englishNounPhrase(subjectNoun!, (spec.subject as { determiner?: Determiner }).determiner ?? 'definite', (spec.subject as { adjective?: string }).adjective ? ADJECTIVES[(spec.subject as { adjective: string }).adjective]!.en : undefined);
+  const subjectTokens = pronoun
+    ? [PRONOUNS[pronoun].en]
+    : englishNounPhrase(
+        subjectNoun!,
+        (spec.subject as { determiner?: Determiner }).determiner ?? 'definite',
+        (spec.subject as { adjective?: string }).adjective
+          ? ADJECTIVES[(spec.subject as { adjective: string }).adjective]!.en
+          : undefined,
+      );
   const subjectPart = part('subject', subjectTokens, pronoun ? { pronoun: true } : {});
   const object = spec.object ? NOUNS[spec.object.noun]!.en : null;
-  const objectPart = object && spec.object ? part('object', englishNounPhrase(object, spec.object.determiner, spec.object.adjective ? ADJECTIVES[spec.object.adjective]!.en : undefined)) : undefined;
-  const recipientPart = spec.recipient ? part('recipient', englishNounPhrase(NOUNS[spec.recipient.noun]!.en, spec.recipient.determiner)) : undefined;
+  const objectPart =
+    object && spec.object
+      ? part(
+          'object',
+          englishNounPhrase(
+            object,
+            spec.object.determiner,
+            spec.object.adjective ? ADJECTIVES[spec.object.adjective]!.en : undefined,
+          ),
+        )
+      : undefined;
+  const recipientPart = spec.recipient
+    ? part('recipient', englishNounPhrase(NOUNS[spec.recipient.noun]!.en, spec.recipient.determiner))
+    : undefined;
   const timePart = spec.time ? part('time', TIMES[spec.time]!.en.split(' ')) : undefined;
   const particle = verb.en.particle ? [verb.en.particle] : [];
-  const finiteLexical = thirdSingular ? verb.en.third ?? englishThirdPerson(verb.en.base) : verb.en.base;
+  const finiteLexical = thirdSingular ? (verb.en.third ?? englishThirdPerson(verb.en.base)) : verb.en.base;
   const doForm = thirdSingular ? 'does' : 'do';
   const objects = [recipientPart, objectPart].filter((item): item is Part => Boolean(item));
 
@@ -536,33 +970,80 @@ function englishExercise(spec: SentenceSpec): OrderExercise {
   switch (spec.structure) {
     case 'question':
       punctuation = '?';
-      orders = [[part('verb', [doForm]), subjectPart, part('infinitive', [verb.en.base, ...particle]), ...objects, ...(timePart ? [timePart] : [])]];
+      orders = [
+        [
+          part('verb', [doForm]),
+          subjectPart,
+          part('infinitive', [verb.en.base, ...particle]),
+          ...objects,
+          ...(timePart ? [timePart] : []),
+        ],
+      ];
       break;
     case 'wquestion':
       punctuation = '?';
-      orders = [[part('wh', ['what']), part('verb', [doForm]), subjectPart, part('infinitive', [verb.en.base, ...particle]), ...(timePart ? [timePart] : [])]];
+      orders = [
+        [
+          part('wh', ['what']),
+          part('verb', [doForm]),
+          subjectPart,
+          part('infinitive', [verb.en.base, ...particle]),
+          ...(timePart ? [timePart] : []),
+        ],
+      ];
       break;
     case 'negation':
-      orders = [[subjectPart, part('verb', [doForm]), part('neg', ['not']), part('infinitive', [verb.en.base, ...particle]), ...objects]];
-      if (timePart) orders = [[...orders[0]!, timePart], [timePart, ...orders[0]!]];
+      orders = [
+        [
+          subjectPart,
+          part('verb', [doForm]),
+          part('neg', ['not']),
+          part('infinitive', [verb.en.base, ...particle]),
+          ...objects,
+        ],
+      ];
+      if (timePart)
+        orders = [
+          [...orders[0]!, timePart],
+          [timePart, ...orders[0]!],
+        ];
       break;
     case 'dass': {
       const frame = part('frame', DASS_FRAMES[spec.frame!]!.en.split(' '));
-      orders = [[frame, part('conj', ['that']), subjectPart, part('verb', [finiteLexical, ...particle]), ...objects, ...(timePart ? [timePart] : [])]];
+      orders = [
+        [
+          frame,
+          part('conj', ['that']),
+          subjectPart,
+          part('verb', [finiteLexical, ...particle]),
+          ...objects,
+          ...(timePart ? [timePart] : []),
+        ],
+      ];
       break;
     }
     case 'weil': {
       const frame = part('frame', [...englishNounPhrase(subjectNoun!, 'definite'), 'is', 'happy']);
       const restated = part('subject', [subjectNoun!.pronoun!], { pronoun: true });
-      const clause = [part('conj', ['because']), restated, part('verb', [finiteLexical, ...particle]), ...objects, ...(timePart ? [timePart] : [])];
+      const clause = [
+        part('conj', ['because']),
+        restated,
+        part('verb', [finiteLexical, ...particle]),
+        ...objects,
+        ...(timePart ? [timePart] : []),
+      ];
       // "The man is happy because …" or, with a comma, "Because …, the man is happy."
-      orders = [[frame, ...clause], [...clause, frame]];
+      orders = [
+        [frame, ...clause],
+        [...clause, frame],
+      ];
       break;
     }
     default: {
-      const verbParts = spec.structure === 'modal'
-        ? [part('verb', [MODALS[spec.modal!]!.en]), part('infinitive', [verb.en.base, ...particle])]
-        : [part('verb', [finiteLexical, ...particle])];
+      const verbParts =
+        spec.structure === 'modal'
+          ? [part('verb', [MODALS[spec.modal!]!.en]), part('infinitive', [verb.en.base, ...particle])]
+          : [part('verb', [finiteLexical, ...particle])];
       const base = [subjectPart, ...verbParts, ...objects];
       // A time phrase goes at the end or, set off by a comma, in front.
       const atEnd = timePart ? [...base, timePart] : base;
@@ -573,15 +1054,26 @@ function englishExercise(spec: SentenceSpec): OrderExercise {
   return finishExercise('en', spec.structure, orders, punctuation, true);
 }
 
-function finishExercise(language: SentenceLanguage, structure: SentenceStructure, orders: Part[][], punctuation: '.' | '?', commaAfterFrontedTime = false): OrderExercise {
-  const answers = [...new Set(orders.map((order) => {
-    const tokens = flatten(order);
-    const comma = commaAfterFrontedTime && order[0]!.role === 'time' && order.length > 1 ? [order[0]!.tokens.length - 1] : [];
-    // A subordinate clause in front ends with a comma before the main clause.
-    const frameAt = order[0]!.role === 'conj' ? order.findIndex((item) => item.role === 'frame') : -1;
-    if (frameAt > 0) comma.push(flatten(order.slice(0, frameAt)).length - 1);
-    return renderSentence(tokens, punctuation, comma);
-  }))];
+function finishExercise(
+  language: SentenceLanguage,
+  structure: SentenceStructure,
+  orders: Part[][],
+  punctuation: '.' | '?',
+  commaAfterFrontedTime = false,
+): OrderExercise {
+  const answers = [
+    ...new Set(
+      orders.map((order) => {
+        const tokens = flatten(order);
+        const comma =
+          commaAfterFrontedTime && order[0]!.role === 'time' && order.length > 1 ? [order[0]!.tokens.length - 1] : [];
+        // A subordinate clause in front ends with a comma before the main clause.
+        const frameAt = order[0]!.role === 'conj' ? order.findIndex((item) => item.role === 'frame') : -1;
+        if (frameAt > 0) comma.push(flatten(order.slice(0, frameAt)).length - 1);
+        return renderSentence(tokens, punctuation, comma);
+      }),
+    ),
+  ];
   return { id: answers[0]!, language, structure, tokens: flatten(orders[0]!), answers, parts: orders[0]! };
 }
 
@@ -599,85 +1091,262 @@ type CuratedSentence = { level: VocabularyLevel; answers: string[] };
 
 const CURATED: Record<SentenceLanguage, CuratedSentence[]> = {
   de: [
-    { level: 'a1', answers: ['Ich lerne jeden Tag Deutsch.', 'Jeden Tag lerne ich Deutsch.', 'Deutsch lerne ich jeden Tag.'] },
+    {
+      level: 'a1',
+      answers: ['Ich lerne jeden Tag Deutsch.', 'Jeden Tag lerne ich Deutsch.', 'Deutsch lerne ich jeden Tag.'],
+    },
     { level: 'a1', answers: ['Heute geht sie ins Kino.', 'Sie geht heute ins Kino.', 'Ins Kino geht sie heute.'] },
     { level: 'a1', answers: ['Der Hund schläft im Garten.', 'Im Garten schläft der Hund.'] },
-    { level: 'a1', answers: ['Morgen fährt er nach Berlin.', 'Er fährt morgen nach Berlin.', 'Nach Berlin fährt er morgen.'] },
+    {
+      level: 'a1',
+      answers: ['Morgen fährt er nach Berlin.', 'Er fährt morgen nach Berlin.', 'Nach Berlin fährt er morgen.'],
+    },
     { level: 'a1', answers: ['Die Kinder spielen im Park.', 'Im Park spielen die Kinder.'] },
     { level: 'a2', answers: ['Ich habe einen Kaffee bestellt.', 'Einen Kaffee habe ich bestellt.'] },
-    { level: 'a2', answers: ['Am Abend liest sie ein Buch.', 'Sie liest am Abend ein Buch.', 'Ein Buch liest sie am Abend.'] },
-    { level: 'a2', answers: ['Wir stehen jeden Morgen um sieben Uhr auf.', 'Jeden Morgen stehen wir um sieben Uhr auf.', 'Um sieben Uhr stehen wir jeden Morgen auf.'] },
-    { level: 'a2', answers: ['Er ruft heute seine Mutter an.', 'Heute ruft er seine Mutter an.', 'Seine Mutter ruft er heute an.'] },
+    {
+      level: 'a2',
+      answers: ['Am Abend liest sie ein Buch.', 'Sie liest am Abend ein Buch.', 'Ein Buch liest sie am Abend.'],
+    },
+    {
+      level: 'a2',
+      answers: [
+        'Wir stehen jeden Morgen um sieben Uhr auf.',
+        'Jeden Morgen stehen wir um sieben Uhr auf.',
+        'Um sieben Uhr stehen wir jeden Morgen auf.',
+      ],
+    },
+    {
+      level: 'a2',
+      answers: ['Er ruft heute seine Mutter an.', 'Heute ruft er seine Mutter an.', 'Seine Mutter ruft er heute an.'],
+    },
     { level: 'b1', answers: ['Ich bleibe zu Hause, weil ich krank bin.', 'Weil ich krank bin, bleibe ich zu Hause.'] },
     { level: 'b1', answers: ['Sie sagt, dass sie morgen kommt.', 'Dass sie morgen kommt, sagt sie.'] },
     { level: 'b1', answers: ['Wenn es regnet, nehme ich den Bus.', 'Ich nehme den Bus, wenn es regnet.'] },
-    { level: 'b2', answers: ['Obwohl er müde war, hat er noch gearbeitet.', 'Er hat noch gearbeitet, obwohl er müde war.'] },
+    {
+      level: 'b2',
+      answers: ['Obwohl er müde war, hat er noch gearbeitet.', 'Er hat noch gearbeitet, obwohl er müde war.'],
+    },
     { level: 'b2', answers: ['Das Buch, das ich gestern gekauft habe, ist spannend.'] },
-    { level: 'c1', answers: ['Hätte ich mehr Zeit gehabt, wäre ich mitgekommen.', 'Ich wäre mitgekommen, hätte ich mehr Zeit gehabt.'] },
-    { level: 'c1', answers: ['Der Brief wurde gestern von meiner Schwester geschrieben.', 'Gestern wurde der Brief von meiner Schwester geschrieben.', 'Von meiner Schwester wurde der Brief gestern geschrieben.'] },
+    {
+      level: 'c1',
+      answers: [
+        'Hätte ich mehr Zeit gehabt, wäre ich mitgekommen.',
+        'Ich wäre mitgekommen, hätte ich mehr Zeit gehabt.',
+      ],
+    },
+    {
+      level: 'c1',
+      answers: [
+        'Der Brief wurde gestern von meiner Schwester geschrieben.',
+        'Gestern wurde der Brief von meiner Schwester geschrieben.',
+        'Von meiner Schwester wurde der Brief gestern geschrieben.',
+      ],
+    },
     { level: 'c2', answers: ['Je länger ich darüber nachdenke, desto weniger verstehe ich es.'] },
     { level: 'c2', answers: ['Es wäre besser gewesen, früher damit anzufangen.'] },
     // A2: the verb bracket (Perfekt, modal verbs, separable verbs) and time before place.
-    { level: 'a2', answers: ['Gestern sind wir mit dem Zug nach Hamburg gefahren.', 'Wir sind gestern mit dem Zug nach Hamburg gefahren.', 'Mit dem Zug sind wir gestern nach Hamburg gefahren.', 'Nach Hamburg sind wir gestern mit dem Zug gefahren.'] },
+    {
+      level: 'a2',
+      answers: [
+        'Gestern sind wir mit dem Zug nach Hamburg gefahren.',
+        'Wir sind gestern mit dem Zug nach Hamburg gefahren.',
+        'Mit dem Zug sind wir gestern nach Hamburg gefahren.',
+        'Nach Hamburg sind wir gestern mit dem Zug gefahren.',
+      ],
+    },
     { level: 'a2', answers: ['Ich muss morgen früh aufstehen.', 'Morgen muss ich früh aufstehen.'] },
     { level: 'a2', answers: ['Kannst du mir bitte das Salz geben?', 'Kannst du mir das Salz bitte geben?'] },
-    { level: 'a2', answers: ['Am Wochenende kaufe ich immer auf dem Markt ein.', 'Ich kaufe am Wochenende immer auf dem Markt ein.', 'Auf dem Markt kaufe ich am Wochenende immer ein.'] },
-    { level: 'a2', answers: ['Sie hat ihrem Bruder ein Buch geschenkt.', 'Ihrem Bruder hat sie ein Buch geschenkt.', 'Ein Buch hat sie ihrem Bruder geschenkt.'] },
+    {
+      level: 'a2',
+      answers: [
+        'Am Wochenende kaufe ich immer auf dem Markt ein.',
+        'Ich kaufe am Wochenende immer auf dem Markt ein.',
+        'Auf dem Markt kaufe ich am Wochenende immer ein.',
+      ],
+    },
+    {
+      level: 'a2',
+      answers: [
+        'Sie hat ihrem Bruder ein Buch geschenkt.',
+        'Ihrem Bruder hat sie ein Buch geschenkt.',
+        'Ein Buch hat sie ihrem Bruder geschenkt.',
+      ],
+    },
     { level: 'a2', answers: ['Warum bist du gestern nicht gekommen?'] },
     // B1: subordinate clauses send the verb to the end; a clause in front counts as position one.
     { level: 'b1', answers: ['Ich weiß nicht, ob er heute Zeit hat.'] },
-    { level: 'b1', answers: ['Als ich klein war, wohnten wir auf dem Land.', 'Wir wohnten auf dem Land, als ich klein war.'] },
-    { level: 'b1', answers: ['Er lernt Deutsch, um in Wien zu studieren.', 'Um in Wien zu studieren, lernt er Deutsch.'] },
+    {
+      level: 'b1',
+      answers: ['Als ich klein war, wohnten wir auf dem Land.', 'Wir wohnten auf dem Land, als ich klein war.'],
+    },
+    {
+      level: 'b1',
+      answers: ['Er lernt Deutsch, um in Wien zu studieren.', 'Um in Wien zu studieren, lernt er Deutsch.'],
+    },
     { level: 'b1', answers: ['Ich freue mich darauf, dich bald wiederzusehen.'] },
-    { level: 'b1', answers: ['Bevor wir essen, waschen wir uns die Hände.', 'Wir waschen uns die Hände, bevor wir essen.'] },
+    {
+      level: 'b1',
+      answers: ['Bevor wir essen, waschen wir uns die Hände.', 'Wir waschen uns die Hände, bevor wir essen.'],
+    },
     { level: 'b1', answers: ['Kannst du mir sagen, wo der Bahnhof ist?'] },
     { level: 'b1', answers: ['Das ist der Mann, der mir geholfen hat.'] },
-    { level: 'b1', answers: ['Ich würde gern mehr reisen, wenn ich mehr Zeit hätte.', 'Wenn ich mehr Zeit hätte, würde ich gern mehr reisen.'] },
+    {
+      level: 'b1',
+      answers: [
+        'Ich würde gern mehr reisen, wenn ich mehr Zeit hätte.',
+        'Wenn ich mehr Zeit hätte, würde ich gern mehr reisen.',
+      ],
+    },
     // B2: relative clauses with prepositions, passive with modal verbs, two-part connectors.
-    { level: 'b2', answers: ['Nachdem sie gegessen hatten, gingen sie spazieren.', 'Sie gingen spazieren, nachdem sie gegessen hatten.'] },
-    { level: 'b2', answers: ['Die Rechnung muss bis Freitag bezahlt werden.', 'Bis Freitag muss die Rechnung bezahlt werden.'] },
-    { level: 'b2', answers: ['Er spricht sowohl Englisch als auch Spanisch.', 'Er spricht sowohl Spanisch als auch Englisch.'] },
-    { level: 'b2', answers: ['Entweder kommst du mit, oder du bleibst zu Hause.', 'Entweder du kommst mit, oder du bleibst zu Hause.', 'Du kommst entweder mit, oder du bleibst zu Hause.'] },
+    {
+      level: 'b2',
+      answers: [
+        'Nachdem sie gegessen hatten, gingen sie spazieren.',
+        'Sie gingen spazieren, nachdem sie gegessen hatten.',
+      ],
+    },
+    {
+      level: 'b2',
+      answers: ['Die Rechnung muss bis Freitag bezahlt werden.', 'Bis Freitag muss die Rechnung bezahlt werden.'],
+    },
+    {
+      level: 'b2',
+      answers: ['Er spricht sowohl Englisch als auch Spanisch.', 'Er spricht sowohl Spanisch als auch Englisch.'],
+    },
+    {
+      level: 'b2',
+      answers: [
+        'Entweder kommst du mit, oder du bleibst zu Hause.',
+        'Entweder du kommst mit, oder du bleibst zu Hause.',
+        'Du kommst entweder mit, oder du bleibst zu Hause.',
+      ],
+    },
     { level: 'b2', answers: ['Ich habe weder Zeit noch Lust.', 'Ich habe weder Lust noch Zeit.'] },
     { level: 'b2', answers: ['Das ist die Kollegin, mit der ich zusammenarbeite.'] },
-    { level: 'b2', answers: ['Statt zu lernen, hat er den ganzen Abend ferngesehen.', 'Er hat den ganzen Abend ferngesehen, statt zu lernen.'] },
+    {
+      level: 'b2',
+      answers: [
+        'Statt zu lernen, hat er den ganzen Abend ferngesehen.',
+        'Er hat den ganzen Abend ferngesehen, statt zu lernen.',
+      ],
+    },
     { level: 'b2', answers: ['Sie tat so, als ob sie nichts gehört hätte.'] },
-    { level: 'b2', answers: ['Trotz des Regens sind wir spazieren gegangen.', 'Wir sind trotz des Regens spazieren gegangen.'] },
-    { level: 'b2', answers: ['Ich lasse mein Auto morgen reparieren.', 'Morgen lasse ich mein Auto reparieren.', 'Mein Auto lasse ich morgen reparieren.'] },
-    { level: 'b2', answers: ['Er ist nicht nur klug, sondern auch fleißig.', 'Er ist nicht nur fleißig, sondern auch klug.'] },
-    { level: 'b2', answers: ['Seitdem er in Berlin wohnt, sehen wir uns selten.', 'Wir sehen uns selten, seitdem er in Berlin wohnt.'] },
-    { level: 'b2', answers: ['Ohne ein Wort zu sagen, verließ sie den Raum.', 'Sie verließ den Raum, ohne ein Wort zu sagen.'] },
+    {
+      level: 'b2',
+      answers: ['Trotz des Regens sind wir spazieren gegangen.', 'Wir sind trotz des Regens spazieren gegangen.'],
+    },
+    {
+      level: 'b2',
+      answers: [
+        'Ich lasse mein Auto morgen reparieren.',
+        'Morgen lasse ich mein Auto reparieren.',
+        'Mein Auto lasse ich morgen reparieren.',
+      ],
+    },
+    {
+      level: 'b2',
+      answers: ['Er ist nicht nur klug, sondern auch fleißig.', 'Er ist nicht nur fleißig, sondern auch klug.'],
+    },
+    {
+      level: 'b2',
+      answers: [
+        'Seitdem er in Berlin wohnt, sehen wir uns selten.',
+        'Wir sehen uns selten, seitdem er in Berlin wohnt.',
+      ],
+    },
+    {
+      level: 'b2',
+      answers: ['Ohne ein Wort zu sagen, verließ sie den Raum.', 'Sie verließ den Raum, ohne ein Wort zu sagen.'],
+    },
     { level: 'b2', answers: ['Je mehr ich übe, desto besser spreche ich.'] },
     // C1: conditional clauses without wenn, passive alternatives, three verbs at the end.
-    { level: 'c1', answers: ['Sollte es morgen regnen, fällt das Konzert aus.', 'Das Konzert fällt aus, sollte es morgen regnen.'] },
-    { level: 'c1', answers: ['Das Problem lässt sich nicht so einfach lösen.', 'So einfach lässt sich das Problem nicht lösen.'] },
+    {
+      level: 'c1',
+      answers: ['Sollte es morgen regnen, fällt das Konzert aus.', 'Das Konzert fällt aus, sollte es morgen regnen.'],
+    },
+    {
+      level: 'c1',
+      answers: ['Das Problem lässt sich nicht so einfach lösen.', 'So einfach lässt sich das Problem nicht lösen.'],
+    },
     { level: 'c1', answers: ['Er behauptet, den Vertrag nie unterschrieben zu haben.'] },
     { level: 'c1', answers: ['Ich weiß, dass er das nicht hätte sagen sollen.'] },
-    { level: 'c1', answers: ['Wäre sie früher losgefahren, hätte sie den Zug erreicht.', 'Sie hätte den Zug erreicht, wäre sie früher losgefahren.'] },
+    {
+      level: 'c1',
+      answers: [
+        'Wäre sie früher losgefahren, hätte sie den Zug erreicht.',
+        'Sie hätte den Zug erreicht, wäre sie früher losgefahren.',
+      ],
+    },
     { level: 'c1', answers: ['Die Ergebnisse, auf die wir so lange gewartet haben, liegen endlich vor.'] },
-    { level: 'c1', answers: ['Anstatt sich zu beschweren, sollte man selbst etwas ändern.', 'Man sollte selbst etwas ändern, anstatt sich zu beschweren.'] },
-    { level: 'c1', answers: ['Der Antrag ist bis Ende des Monats einzureichen.', 'Bis Ende des Monats ist der Antrag einzureichen.'] },
-    { level: 'c1', answers: ['Wie sich später herausstellte, war alles ein Missverständnis.', 'Alles war ein Missverständnis, wie sich später herausstellte.'] },
+    {
+      level: 'c1',
+      answers: [
+        'Anstatt sich zu beschweren, sollte man selbst etwas ändern.',
+        'Man sollte selbst etwas ändern, anstatt sich zu beschweren.',
+      ],
+    },
+    {
+      level: 'c1',
+      answers: ['Der Antrag ist bis Ende des Monats einzureichen.', 'Bis Ende des Monats ist der Antrag einzureichen.'],
+    },
+    {
+      level: 'c1',
+      answers: [
+        'Wie sich später herausstellte, war alles ein Missverständnis.',
+        'Alles war ein Missverständnis, wie sich später herausstellte.',
+      ],
+    },
     { level: 'c1', answers: ['Es wird vermutet, dass der Brand absichtlich gelegt wurde.'] },
-    { level: 'c1', answers: ['Soweit ich weiß, ist die Entscheidung noch nicht gefallen.', 'Die Entscheidung ist, soweit ich weiß, noch nicht gefallen.'] },
-    { level: 'c1', answers: ['Dadurch, dass er täglich übt, macht er schnelle Fortschritte.', 'Er macht schnelle Fortschritte dadurch, dass er täglich übt.'] },
+    {
+      level: 'c1',
+      answers: [
+        'Soweit ich weiß, ist die Entscheidung noch nicht gefallen.',
+        'Die Entscheidung ist, soweit ich weiß, noch nicht gefallen.',
+      ],
+    },
+    {
+      level: 'c1',
+      answers: [
+        'Dadurch, dass er täglich übt, macht er schnelle Fortschritte.',
+        'Er macht schnelle Fortschritte dadurch, dass er täglich übt.',
+      ],
+    },
     { level: 'c1', answers: ['Kaum hatte er das Haus verlassen, begann es zu regnen.'] },
     { level: 'c1', answers: ['Sie scheint die Nachricht noch nicht gelesen zu haben.'] },
     // C2: extended participle phrases, concessive clauses and the full verb cluster.
     { level: 'c2', answers: ['Die von der Regierung beschlossenen Maßnahmen stoßen auf Kritik.'] },
     { level: 'c2', answers: ['Wie dem auch sei, wir müssen heute eine Entscheidung treffen.'] },
     { level: 'c2', answers: ['So sehr er sich auch bemühte, es gelang ihm nicht.'] },
-    { level: 'c2', answers: ['Er soll das Geld schon vor Jahren ins Ausland gebracht haben.', 'Schon vor Jahren soll er das Geld ins Ausland gebracht haben.', 'Das Geld soll er schon vor Jahren ins Ausland gebracht haben.'] },
+    {
+      level: 'c2',
+      answers: [
+        'Er soll das Geld schon vor Jahren ins Ausland gebracht haben.',
+        'Schon vor Jahren soll er das Geld ins Ausland gebracht haben.',
+        'Das Geld soll er schon vor Jahren ins Ausland gebracht haben.',
+      ],
+    },
     { level: 'c2', answers: ['Das Angebot war zu gut, als dass man es hätte ablehnen können.'] },
     { level: 'c2', answers: ['Mag er auch recht haben, sein Ton war unangemessen.'] },
     { level: 'c2', answers: ['Nicht dass ich wüsste, aber ich frage gern noch einmal nach.'] },
-    { level: 'c2', answers: ['Ohne dass es jemand bemerkt hätte, war sie verschwunden.', 'Sie war verschwunden, ohne dass es jemand bemerkt hätte.'] },
+    {
+      level: 'c2',
+      answers: [
+        'Ohne dass es jemand bemerkt hätte, war sie verschwunden.',
+        'Sie war verschwunden, ohne dass es jemand bemerkt hätte.',
+      ],
+    },
     { level: 'c2', answers: ['Wer auch immer das behauptet hat, er irrt sich.'] },
     { level: 'c2', answers: ['Es bleibt abzuwarten, ob sich die Lage bessern wird.'] },
-    { level: 'c2', answers: ['Dem Bericht zufolge hätte der Unfall vermieden werden können.', 'Der Unfall hätte dem Bericht zufolge vermieden werden können.'] },
+    {
+      level: 'c2',
+      answers: [
+        'Dem Bericht zufolge hätte der Unfall vermieden werden können.',
+        'Der Unfall hätte dem Bericht zufolge vermieden werden können.',
+      ],
+    },
     { level: 'c2', answers: ['Kaum dass er angekommen war, musste er schon wieder aufbrechen.'] },
     { level: 'c2', answers: ['Was auch immer geschehen mag, ich stehe zu dir.'] },
-    { level: 'c2', answers: ['Gesetzt den Fall, er sagt ab, wer übernimmt dann die Leitung?'] }
+    { level: 'c2', answers: ['Gesetzt den Fall, er sagt ab, wer übernimmt dann die Leitung?'] },
   ],
   en: [
     { level: 'a1', answers: ['I learn English every day.', 'Every day, I learn English.'] },
@@ -694,11 +1363,24 @@ const CURATED: Record<SentenceLanguage, CuratedSentence[]> = {
     { level: 'b1', answers: ['If it rains, I take the bus.', 'I take the bus if it rains.'] },
     { level: 'b2', answers: ['Although he was tired, he kept working.', 'He kept working although he was tired.'] },
     { level: 'b2', answers: ['The book that I bought yesterday is exciting.'] },
-    { level: 'c1', answers: ['Had I had more time, I would have come along.', 'I would have come along had I had more time.'] },
-    { level: 'c1', answers: ['The letter was written by my sister yesterday.', 'Yesterday, the letter was written by my sister.', 'The letter was written yesterday by my sister.'] },
+    {
+      level: 'c1',
+      answers: ['Had I had more time, I would have come along.', 'I would have come along had I had more time.'],
+    },
+    {
+      level: 'c1',
+      answers: [
+        'The letter was written by my sister yesterday.',
+        'Yesterday, the letter was written by my sister.',
+        'The letter was written yesterday by my sister.',
+      ],
+    },
     { level: 'c2', answers: ['The longer I think about it, the less I understand it.'] },
-    { level: 'c2', answers: ['Never have I seen such a beautiful sunset.', 'I have never seen such a beautiful sunset.'] }
-  ]
+    {
+      level: 'c2',
+      answers: ['Never have I seen such a beautiful sunset.', 'I have never seen such a beautiful sunset.'],
+    },
+  ],
 };
 
 // Words that keep their capital at the start of a sentence too: English "I" and German nouns
@@ -712,7 +1394,9 @@ function curatedExercise(language: SentenceLanguage, sentence: CuratedSentence):
 }
 
 export function curatedExercises(language: SentenceLanguage, level: VocabularyLevel): OrderExercise[] {
-  return CURATED[language].filter((sentence) => sentence.level === level).map((sentence) => curatedExercise(language, sentence));
+  return CURATED[language]
+    .filter((sentence) => sentence.level === level)
+    .map((sentence) => curatedExercise(language, sentence));
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -724,7 +1408,7 @@ const STRUCTURES_BY_LEVEL: Record<VocabularyLevel, Array<Exclude<SentenceStructu
   b1: ['inversion', 'question', 'wquestion', 'negation', 'modal', 'dative', 'dass', 'weil'],
   b2: ['inversion', 'wquestion', 'modal', 'dative', 'dass', 'weil'],
   c1: ['inversion', 'modal', 'dative', 'dass', 'weil'],
-  c2: ['inversion', 'modal', 'dative', 'dass', 'weil']
+  c2: ['inversion', 'modal', 'dative', 'dass', 'weil'],
 };
 
 function atOrBelow(level: VocabularyLevel, limit: VocabularyLevel): boolean {
@@ -759,7 +1443,11 @@ export type PoolOptions = {
 };
 
 /** Generated plus hand-checked word-order exercises for one language and level. */
-export function orderExercisePool(language: SentenceLanguage, level: VocabularyLevel, options: PoolOptions = {}): OrderExercise[] {
+export function orderExercisePool(
+  language: SentenceLanguage,
+  level: VocabularyLevel,
+  options: PoolOptions = {},
+): OrderExercise[] {
   const random = options.random ?? seededRandom(`${language}:${level}`);
   const count = options.count ?? 18;
   const metadata = options.metadata;
@@ -770,37 +1458,69 @@ export function orderExercisePool(language: SentenceLanguage, level: VocabularyL
     const known = metadata[entry.de.word.toLocaleUpperCase()];
     return !known?.gender || known.gender === entry.de.gender;
   });
-  const verbIds = Object.keys(VERBS).filter((id) => atOrBelow(VERBS[id]!.level, level) && Boolean(verbConjugations[VERBS[id]!.de]));
+  const verbIds = Object.keys(VERBS).filter(
+    (id) => atOrBelow(VERBS[id]!.level, level) && Boolean(verbConjugations[VERBS[id]!.de]),
+  );
   const people = nounIds.filter((id) => NOUNS[id]!.kind === 'person');
   const subjects = nounIds.filter((id) => ['person', 'animal'].includes(NOUNS[id]!.kind));
-  const modalIds = Object.keys(MODALS).filter((id) => atOrBelow(MODALS[id]!.level, level) && Boolean(MODALS[id]![language]));
+  const modalIds = Object.keys(MODALS).filter(
+    (id) => atOrBelow(MODALS[id]!.level, level) && Boolean(MODALS[id]![language]),
+  );
   const timeIds = Object.keys(TIMES).filter((id) => Boolean(TIMES[id]![language]));
   const structures = STRUCTURES_BY_LEVEL[level];
   const generated = new Map<string, OrderExercise>();
 
   for (let attempt = 0; attempt < count * 40 && generated.size < count; attempt += 1) {
     const structure = pick(structures, random)!;
-    const verbId = pick(structure === 'dative' ? verbIds.filter((id) => VERBS[id]!.recipient) : verbIds.filter((id) => !VERBS[id]!.recipient), random);
+    const verbId = pick(
+      structure === 'dative'
+        ? verbIds.filter((id) => VERBS[id]!.recipient)
+        : verbIds.filter((id) => !VERBS[id]!.recipient),
+      random,
+    );
     if (!verbId) continue;
     const verb = VERBS[verbId]!;
     const usePronoun = structure !== 'dass' && structure !== 'weil' && random() < 0.3;
-    const subjectId = pick(subjects.filter((id) => verb.subjects.includes(NOUNS[id]!.kind as 'person' | 'animal')), random);
+    const subjectId = pick(
+      subjects.filter((id) => verb.subjects.includes(NOUNS[id]!.kind as 'person' | 'animal')),
+      random,
+    );
     if (!usePronoun && !subjectId) continue;
-    const subjectAdjectives = subjectId ? NOUNS[subjectId]!.adjectives.filter((id) => atOrBelow(ADJECTIVES[id]!.level, level)) : [];
+    const subjectAdjectives = subjectId
+      ? NOUNS[subjectId]!.adjectives.filter((id) => atOrBelow(ADJECTIVES[id]!.level, level))
+      : [];
     const adjectiveOn = random();
     const subject: SentenceSpec['subject'] = usePronoun
       ? { pronoun: pick(PRONOUN_IDS, random)! }
-      : { noun: subjectId!, determiner: 'definite', ...(adjectiveOn < 0.2 && subjectAdjectives.length > 0 ? { adjective: pick(subjectAdjectives, random)! } : {}) };
-    const objectId = pick(nounIds.filter((id) => fitsObject(verb, id) && id !== subjectId), random);
-    const objectAdjectives = objectId ? NOUNS[objectId]!.adjectives.filter((id) => atOrBelow(ADJECTIVES[id]!.level, level)) : [];
-    const object = structure === 'wquestion' || !objectId
-      ? undefined
       : {
-          noun: objectId,
-          determiner: (verb.definiteOnly || random() < 0.4 ? 'definite' : 'indefinite') as Determiner,
-          ...(adjectiveOn >= 0.2 && adjectiveOn < 0.7 && objectAdjectives.length > 0 ? { adjective: pick(objectAdjectives, random)! } : {})
+          noun: subjectId!,
+          determiner: 'definite',
+          ...(adjectiveOn < 0.2 && subjectAdjectives.length > 0 ? { adjective: pick(subjectAdjectives, random)! } : {}),
         };
-    const recipientId = structure === 'dative' ? pick(people.filter((id) => id !== subjectId), random) : undefined;
+    const objectId = pick(
+      nounIds.filter((id) => fitsObject(verb, id) && id !== subjectId),
+      random,
+    );
+    const objectAdjectives = objectId
+      ? NOUNS[objectId]!.adjectives.filter((id) => atOrBelow(ADJECTIVES[id]!.level, level))
+      : [];
+    const object =
+      structure === 'wquestion' || !objectId
+        ? undefined
+        : {
+            noun: objectId,
+            determiner: (verb.definiteOnly || random() < 0.4 ? 'definite' : 'indefinite') as Determiner,
+            ...(adjectiveOn >= 0.2 && adjectiveOn < 0.7 && objectAdjectives.length > 0
+              ? { adjective: pick(objectAdjectives, random)! }
+              : {}),
+          };
+    const recipientId =
+      structure === 'dative'
+        ? pick(
+            people.filter((id) => id !== subjectId),
+            random,
+          )
+        : undefined;
     const wantsTime = structure === 'inversion' || (verb.time.length > 0 && random() < 0.5);
     const time = wantsTime ? pick(timeIds, random) : undefined;
     const spec: SentenceSpec = {
@@ -811,21 +1531,29 @@ export function orderExercisePool(language: SentenceLanguage, level: VocabularyL
       ...(recipientId ? { recipient: { noun: recipientId, determiner: 'definite' as Determiner } } : {}),
       ...(time ? { time } : {}),
       ...(structure === 'modal' ? { modal: pick(modalIds, random)! } : {}),
-      ...(structure === 'dass' ? { frame: pick(Object.keys(DASS_FRAMES), random)! } : {})
+      ...(structure === 'dass' ? { frame: pick(Object.keys(DASS_FRAMES), random)! } : {}),
     };
     const exercise = composeSentence(language, spec);
     if (exercise && !generated.has(exercise.id)) generated.set(exercise.id, exercise);
   }
 
   const levelIndex = vocabularyLevels.indexOf(level);
-  const curated = [...curatedExercises(language, level), ...(levelIndex > 0 ? curatedExercises(language, vocabularyLevels[levelIndex - 1]!) : [])];
+  const curated = [
+    ...curatedExercises(language, level),
+    ...(levelIndex > 0 ? curatedExercises(language, vocabularyLevels[levelIndex - 1]!) : []),
+  ];
   return [...generated.values(), ...curated.filter((exercise) => !generated.has(exercise.id))];
 }
 
 /** Shuffles the tiles so they don't already spell out a correct answer, when that is possible. */
-export function shuffleTiles(exercise: OrderExercise, shuffle: <T>(values: T[], random: () => number) => T[], random: () => number): string[] {
+export function shuffleTiles(
+  exercise: OrderExercise,
+  shuffle: <T>(values: T[], random: () => number) => T[],
+  random: () => number,
+): string[] {
   let tiles = shuffle(exercise.tokens, random);
-  for (let attempt = 0; attempt < 8 && matchOrder(exercise, tiles); attempt += 1) tiles = shuffle(exercise.tokens, random);
+  for (let attempt = 0; attempt < 8 && matchOrder(exercise, tiles); attempt += 1)
+    tiles = shuffle(exercise.tokens, random);
   return tiles;
 }
 
@@ -835,7 +1563,12 @@ export type OrderKeyAction = { type: 'pick'; index: number } | { type: 'undo' } 
  * What a key does while ordering a sentence's words: a number picks that tile (if it is still
  * free), Backspace takes the last picked one back. Nothing happens once the order is checked.
  */
-export function orderKeyAction(key: string, tiles: number, selected: readonly number[], checked = false): OrderKeyAction {
+export function orderKeyAction(
+  key: string,
+  tiles: number,
+  selected: readonly number[],
+  checked = false,
+): OrderKeyAction {
   if (checked) return null;
   if (key === 'Backspace') return selected.length ? { type: 'undo' } : null;
   if (!/^[1-9]$/u.test(key)) return null;

@@ -78,7 +78,13 @@ export class WordMarks {
   }
 
   #weights(words: Word[], sentence: string) {
-    return words.map((word, index) => word.end - word.start + 1 + (/[.,!?;:…–—]/u.test(sentence.slice(word.end, words[index + 1]?.start ?? sentence.length)) ? PAUSE_WEIGHT : 0));
+    return words.map(
+      (word, index) =>
+        word.end -
+        word.start +
+        1 +
+        (/[.,!?;:…–—]/u.test(sentence.slice(word.end, words[index + 1]?.start ?? sentence.length)) ? PAUSE_WEIGHT : 0),
+    );
   }
 
   #show(beat: number, offset: number, word: Word) {

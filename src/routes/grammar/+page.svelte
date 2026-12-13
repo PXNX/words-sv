@@ -12,8 +12,21 @@
   import Companion from '#lib/story/Companion.svelte';
   import { prioritizeLearningWords, updateReviewProgress } from '#lib/vocab/spacedRepetition.js';
   import { dueReviewEntries, recordReview } from '#lib/review/ledger.js';
-  import { articleChoiceOptions, gapSentenceSuffixes, grammarArticles, pickRandomSection, shuffled, GRAMMAR_REVIEW_STORAGE_PREFIX } from '#lib/grammar/learning.js';
-  import { buildNounCasePrompt, buildNounPropertyPrompt, genderFeature, isDeclinableNoun, type GrammarPrompt } from '#lib/grammar/cases.js';
+  import {
+    articleChoiceOptions,
+    gapSentenceSuffixes,
+    grammarArticles,
+    pickRandomSection,
+    shuffled,
+    GRAMMAR_REVIEW_STORAGE_PREFIX,
+  } from '#lib/grammar/learning.js';
+  import {
+    buildNounCasePrompt,
+    buildNounPropertyPrompt,
+    genderFeature,
+    isDeclinableNoun,
+    type GrammarPrompt,
+  } from '#lib/grammar/cases.js';
   import { adjectiveStem, buildAdjectivePrompt, isEligibleAdjective } from '#lib/grammar/adjectives.js';
   import { fittingNouns } from '#lib/grammar/nounClasses.js';
   import RuleChain from '#lib/grammar/RuleChain.svelte';
@@ -30,7 +43,13 @@
   import { buildVerbPrompt, buildVerbPropertyPrompt, verbConjugations } from '#lib/grammar/verbs.js';
   import { buildFalseFriendPrompt, falseFriendsFor } from '#lib/grammar/falseFriends.js';
   import { buildTenseGapPrompt, tenseGapsFor } from '#lib/grammar/tenseGaps.js';
-  import { isSentenceLanguage, matchOrder, orderExercisePool, orderKeyAction, shuffleTiles } from '#lib/grammar/sentenceBuilder.js';
+  import {
+    isSentenceLanguage,
+    matchOrder,
+    orderExercisePool,
+    orderKeyAction,
+    shuffleTiles,
+  } from '#lib/grammar/sentenceBuilder.js';
   import IconCheck from '~icons/material-symbols/check-rounded';
   import { gradeFromAnswer } from '#lib/review/scheduler.js';
   import { insertLearningRepeat } from '#lib/vocab/learning.js';
@@ -55,10 +74,13 @@
     formsCheck: m.grammar_forms_check({}, { locale: settings.interfaceLocale }),
     formsUnsupported: m.grammar_forms_unsupported({}, { locale: settings.interfaceLocale }),
     formsVerdict: (verdict: FormScore['verdict'], correct: string) =>
-      verdict === 'case' ? m.grammar_forms_case({ correct }, { locale: settings.interfaceLocale })
-      : verdict === 'spelling' ? m.grammar_forms_spelling({ correct }, { locale: settings.interfaceLocale })
-      : verdict === 'typo' ? m.grammar_forms_typo({ correct }, { locale: settings.interfaceLocale })
-      : m.grammar_forms_wrong({ correct }, { locale: settings.interfaceLocale })
+      verdict === 'case'
+        ? m.grammar_forms_case({ correct }, { locale: settings.interfaceLocale })
+        : verdict === 'spelling'
+          ? m.grammar_forms_spelling({ correct }, { locale: settings.interfaceLocale })
+          : verdict === 'typo'
+            ? m.grammar_forms_typo({ correct }, { locale: settings.interfaceLocale })
+            : m.grammar_forms_wrong({ correct }, { locale: settings.interfaceLocale }),
   });
 
   // German gets the full case/adjective/verb engine below (`cases.ts`, `adjectives.ts`,
@@ -70,31 +92,58 @@
   const falseFriends = $derived(falseFriendsFor(settings.lang, settings.interfaceLocale));
   const falseFriendPairs = $derived(falseFriends?.pairs ?? []);
   const grammarMode = $derived(
-    page.url.searchParams.get('mode') === 'determine' ? 'determine'
-    : page.url.searchParams.get('mode') === 'order' ? 'order'
-    : page.url.searchParams.get('mode') === 'falsefriends' ? 'falsefriends'
-    : page.url.searchParams.get('mode') === 'forms' ? 'forms'
-    : 'fill'
+    page.url.searchParams.get('mode') === 'determine'
+      ? 'determine'
+      : page.url.searchParams.get('mode') === 'order'
+        ? 'order'
+        : page.url.searchParams.get('mode') === 'falsefriends'
+          ? 'falsefriends'
+          : page.url.searchParams.get('mode') === 'forms'
+            ? 'forms'
+            : 'fill',
   );
   const modeTitle = $derived(
-    grammarMode === 'order' ? labels.orderTitle
-    : grammarMode === 'determine' ? m.grammar_determine({}, { locale: settings.interfaceLocale })
-    : grammarMode === 'falsefriends' ? m.grammar_false_friends({}, { locale: settings.interfaceLocale })
-    : grammarMode === 'forms' ? labels.formsTitle
-    : m.grammar_fill({}, { locale: settings.interfaceLocale })
+    grammarMode === 'order'
+      ? labels.orderTitle
+      : grammarMode === 'determine'
+        ? m.grammar_determine({}, { locale: settings.interfaceLocale })
+        : grammarMode === 'falsefriends'
+          ? m.grammar_false_friends({}, { locale: settings.interfaceLocale })
+          : grammarMode === 'forms'
+            ? labels.formsTitle
+            : m.grammar_fill({}, { locale: settings.interfaceLocale }),
   );
   // The generators write their task line in German; the page says it in the interface language.
-  const questionText = (question: string) => question === 'Bestimme Kasus, Genus und Numerus.' ? m.grammar_determine_case({}, { locale: settings.interfaceLocale })
-    : question === 'Bestimme Person und Tempus.' ? m.grammar_determine_verb({}, { locale: settings.interfaceLocale }) : question;
+  const questionText = (question: string) =>
+    question === 'Bestimme Kasus, Genus und Numerus.'
+      ? m.grammar_determine_case({}, { locale: settings.interfaceLocale })
+      : question === 'Bestimme Person und Tempus.'
+        ? m.grammar_determine_verb({}, { locale: settings.interfaceLocale })
+        : question;
   const metadata = $derived(wordMetadata[settings.lang]);
   // Word order works for German and English: generated sentences plus hand-checked ones for the
   // level (`sentenceBuilder.ts`). The vocabulary's genders veto any lexicon noun they disagree with.
-  const orderPool = $derived(grammarMode === 'order' && isSentenceLanguage(settings.lang) ? orderExercisePool(settings.lang, settings.vocabularyLevel, { metadata }) : []);
+  const orderPool = $derived(
+    grammarMode === 'order' && isSentenceLanguage(settings.lang)
+      ? orderExercisePool(settings.lang, settings.vocabularyLevel, { metadata })
+      : [],
+  );
   const articleUniverse = $derived(grammarArticles[settings.lang] ?? []);
   const words = $derived(wordPools[settings.lang][settings.vocabularyLevel]);
 
-  const nounPool = $derived(words.filter((word) => Boolean(metadata[word]?.article) && Boolean(metadata[word]?.gender) && isDeclinableNoun(metadata[word]?.spelling ?? word)));
-  const adjectivePool = $derived(words.filter((word) => metadata[word]?.type === 'adjective' && isEligibleAdjective(metadata[word]?.spelling ?? word)));
+  const nounPool = $derived(
+    words.filter(
+      (word) =>
+        Boolean(metadata[word]?.article) &&
+        Boolean(metadata[word]?.gender) &&
+        isDeclinableNoun(metadata[word]?.spelling ?? word),
+    ),
+  );
+  const adjectivePool = $derived(
+    words.filter(
+      (word) => metadata[word]?.type === 'adjective' && isEligibleAdjective(metadata[word]?.spelling ?? word),
+    ),
+  );
   const verbPool = $derived(words.filter((word) => Boolean(verbConjugations[word])));
   const legacyArticleWords = $derived(words.filter((word) => Boolean(metadata[word]?.article)));
 
@@ -102,25 +151,32 @@
     grammarMode === 'falsefriends'
       ? falseFriendPairs.map((pair) => `ff:${pair.word}`)
       : grammarMode === 'order'
-      ? orderPool.map((exercise) => `order:${exercise.id}`)
-      : grammarMode === 'forms'
-      ? isGerman ? [...verbPool.map((word) => `verb:${word}`), ...adjectivePool.map((word) => `adj:${word}`)] : []
-      : isGerman
-      ? grammarMode === 'determine'
-        ? [...nounPool.map((word) => `noun:${word}`), ...verbPool.map((word) => `verb:${word}`)]
-        : [...nounPool.map((word) => `noun:${word}`), ...adjectivePool.map((word) => `adj:${word}`), ...verbPool.map((word) => `verb:${word}`), ...tenseGapsFor(settings.vocabularyLevel).map((gap) => `tense:${gap.id}`)]
-      : legacyArticleWords.map((word) => `article:${word}`)
+        ? orderPool.map((exercise) => `order:${exercise.id}`)
+        : grammarMode === 'forms'
+          ? isGerman
+            ? [...verbPool.map((word) => `verb:${word}`), ...adjectivePool.map((word) => `adj:${word}`)]
+            : []
+          : isGerman
+            ? grammarMode === 'determine'
+              ? [...nounPool.map((word) => `noun:${word}`), ...verbPool.map((word) => `verb:${word}`)]
+              : [
+                  ...nounPool.map((word) => `noun:${word}`),
+                  ...adjectivePool.map((word) => `adj:${word}`),
+                  ...verbPool.map((word) => `verb:${word}`),
+                  ...tenseGapsFor(settings.vocabularyLevel).map((gap) => `tense:${gap.id}`),
+                ]
+            : legacyArticleWords.map((word) => `article:${word}`),
   );
   const isSupported = $derived(
     grammarMode === 'falsefriends'
       ? falseFriendPairs.length > 0
       : grammarMode === 'order'
-      ? orderPool.length > 0
-      : grammarMode === 'forms'
-      ? isGerman && verbPool.length + adjectivePool.length > 0
-      : isGerman
-      ? nounPool.length + adjectivePool.length + verbPool.length > 0
-      : articleUniverse.length > 0
+        ? orderPool.length > 0
+        : grammarMode === 'forms'
+          ? isGerman && verbPool.length + adjectivePool.length > 0
+          : isGerman
+            ? nounPool.length + adjectivePool.length + verbPool.length > 0
+            : articleUniverse.length > 0,
   );
 
   let section = $state<string[]>([]);
@@ -133,7 +189,11 @@
     queue = insertLearningRepeat(queue, position, key);
   }
   function gradeNow(correct: boolean) {
-    return gradeFromAnswer(correct, shownAt ? performance.now() - shownAt : null, queue.indexOf(currentKey) === position && !queue.slice(0, position).includes(currentKey));
+    return gradeFromAnswer(
+      correct,
+      shownAt ? performance.now() - shownAt : null,
+      queue.indexOf(currentKey) === position && !queue.slice(0, position).includes(currentKey),
+    );
   }
   let answerStatus = $state<AnswerStatus>(null);
   let selectedChoice = $state<string | null>(null);
@@ -152,22 +212,37 @@
   let continueButton = $state<HTMLButtonElement | null>(null);
 
   const currentKey = $derived(queue[position] ?? '');
-  const currentOrderExercise = $derived(currentKey.startsWith('order:') ? orderPool.find((exercise) => exercise.id === currentKey.slice('order:'.length)) ?? null : null);
+  const currentOrderExercise = $derived(
+    currentKey.startsWith('order:')
+      ? (orderPool.find((exercise) => exercise.id === currentKey.slice('order:'.length)) ?? null)
+      : null,
+  );
   // The task stamped on the exercise page: the generator's own task line when it has one,
   // otherwise the name of the mode (some generators, like the adjective drill, have no line).
   const worksheetTag = $derived(prompt?.question ? questionText(prompt.question) : modeTitle);
 
-  function random() { return Math.random(); }
+  function random() {
+    return Math.random();
+  }
   function persistProgress() {
     if (typeof localStorage === 'undefined') return;
-    localStorage.setItem(`${GRAMMAR_REVIEW_STORAGE_PREFIX}:${settings.lang}:${settings.vocabularyLevel}`, JSON.stringify(reviewProgress));
+    localStorage.setItem(
+      `${GRAMMAR_REVIEW_STORAGE_PREFIX}:${settings.lang}:${settings.vocabularyLevel}`,
+      JSON.stringify(reviewProgress),
+    );
   }
   function loadProgress() {
     if (typeof localStorage === 'undefined') return {};
     try {
-      const parsed: unknown = JSON.parse(localStorage.getItem(`${GRAMMAR_REVIEW_STORAGE_PREFIX}:${settings.lang}:${settings.vocabularyLevel}`) ?? '{}');
-      return parsed && typeof parsed === 'object' ? (parsed as Record<string, { repetitions: number; dueAt: number }>) : {};
-    } catch { return {}; }
+      const parsed: unknown = JSON.parse(
+        localStorage.getItem(`${GRAMMAR_REVIEW_STORAGE_PREFIX}:${settings.lang}:${settings.vocabularyLevel}`) ?? '{}',
+      );
+      return parsed && typeof parsed === 'object'
+        ? (parsed as Record<string, { repetitions: number; dueAt: number }>)
+        : {};
+    } catch {
+      return {};
+    }
   }
   function startSection() {
     reviewProgress = loadProgress();
@@ -186,10 +261,27 @@
     const separator = key.indexOf(':');
     const kind = key.slice(0, separator);
     const word = key.slice(separator + 1);
-    if (kind === 'order') return currentOrderExercise ? { before: '', after: '', correct: currentOrderExercise.answers[0]!, choices: [], question: labels.orderPrompt } : null;
+    if (kind === 'order')
+      return currentOrderExercise
+        ? {
+            before: '',
+            after: '',
+            correct: currentOrderExercise.answers[0]!,
+            choices: [],
+            question: labels.orderPrompt,
+          }
+        : null;
     if (kind === 'ff') {
       const pair = falseFriendPairs.find((candidate) => candidate.word === word);
-      return pair ? buildFalseFriendPrompt(pair, falseFriendPairs, random, shuffled, m.false_friends_question({}, { locale: settings.interfaceLocale })) : null;
+      return pair
+        ? buildFalseFriendPrompt(
+            pair,
+            falseFriendPairs,
+            random,
+            shuffled,
+            m.false_friends_question({}, { locale: settings.interfaceLocale }),
+          )
+        : null;
     }
     if (kind === 'article') {
       const article = metadata[word]?.article;
@@ -199,7 +291,13 @@
       const choices = articleChoiceOptions(article, articleUniverse, random);
       if (choices.length < 2) return null;
       const gender = metadata[word]?.gender;
-      return { before: '', after, correct: article, choices, ...(settings.lang === 'de' && gender ? { features: [genderFeature(gender)] } : {}) };
+      return {
+        before: '',
+        after,
+        correct: article,
+        choices,
+        ...(settings.lang === 'de' && gender ? { features: [genderFeature(gender)] } : {}),
+      };
     }
     if (kind === 'noun') {
       const gender = metadata[word]?.gender;
@@ -220,7 +318,10 @@
       return buildAdjectivePrompt(adjectiveSpelling, nounSpelling, gender, random, shuffled);
     }
     if (kind === 'tense') return buildTenseGapPrompt(word, random, shuffled);
-    if (kind === 'verb') return grammarMode === 'determine' ? buildVerbPropertyPrompt(word, random, shuffled) : buildVerbPrompt(word, random, shuffled);
+    if (kind === 'verb')
+      return grammarMode === 'determine'
+        ? buildVerbPropertyPrompt(word, random, shuffled)
+        : buildVerbPrompt(word, random, shuffled);
     return null;
   }
   // The dictionary form shown under a Formen gap, and the word's other forms (never counted as typos).
@@ -246,9 +347,18 @@
     const grade = score.verdict === 'exact' ? gradeNow(true) : right ? 'hard' : gradeNow(false);
     reviewProgress = updateReviewProgress(reviewProgress, currentKey, right, Date.now(), grade);
     persistProgress();
-    recordReview(settings.lang, currentKey, right, 'grammar', Date.now(), grade, { score: score.credit, ...(prompt.features ? { features: prompt.features } : {}) });
-    if (right) { playSuccessSound(settings.sound, 'grammar'); void settings.recordStreak('grammar_correct'); }
-    else { playErrorSound(settings.sound, 'grammar'); recordMissedGrammarWord(currentKey); requeue(currentKey); }
+    recordReview(settings.lang, currentKey, right, 'grammar', Date.now(), grade, {
+      score: score.credit,
+      ...(prompt.features ? { features: prompt.features } : {}),
+    });
+    if (right) {
+      playSuccessSound(settings.sound, 'grammar');
+      void settings.recordStreak('grammar_correct');
+    } else {
+      playErrorSound(settings.sound, 'grammar');
+      recordMissedGrammarWord(currentKey);
+      requeue(currentKey);
+    }
   }
   function resetPrompt() {
     typedForm = '';
@@ -258,7 +368,8 @@
     shownAt = performance.now();
     selectedOrder = [];
     orderSolution = null;
-    orderWords = grammarMode === 'order' && currentOrderExercise ? shuffleTiles(currentOrderExercise, shuffled, random) : [];
+    orderWords =
+      grammarMode === 'order' && currentOrderExercise ? shuffleTiles(currentOrderExercise, shuffled, random) : [];
     prompt = currentKey ? buildPromptForKey(currentKey) : null;
   }
   function chooseOrderWord(index: number) {
@@ -267,18 +378,30 @@
     selectedOrder = next;
     if (next.length === orderWords.length && currentOrderExercise) {
       // Any correct order counts, e.g. "Heute kauft sie …" as well as "Sie kauft heute …".
-      orderSolution = matchOrder(currentOrderExercise, next.map((item) => orderWords[item]!));
+      orderSolution = matchOrder(
+        currentOrderExercise,
+        next.map((item) => orderWords[item]!),
+      );
       answerStatus = orderSolution ? 'correct' : 'wrong';
       recordAnswer('grammar', answerStatus === 'correct');
-      if (answerStatus === 'correct') { playSuccessSound(settings.sound, 'grammar'); void settings.recordStreak('grammar_correct'); }
-      else { playErrorSound(settings.sound, 'grammar'); requeue(currentKey); }
+      if (answerStatus === 'correct') {
+        playSuccessSound(settings.sound, 'grammar');
+        void settings.recordStreak('grammar_correct');
+      } else {
+        playErrorSound(settings.sound, 'grammar');
+        requeue(currentKey);
+      }
       const grade = gradeNow(answerStatus === 'correct');
       reviewProgress = updateReviewProgress(reviewProgress, currentKey, answerStatus === 'correct', Date.now(), grade);
       persistProgress();
       recordReview(settings.lang, currentKey, answerStatus === 'correct', 'grammar', Date.now(), grade);
     }
   }
-  function resetOrder() { selectedOrder = []; answerStatus = null; orderSolution = null; }
+  function resetOrder() {
+    selectedOrder = [];
+    answerStatus = null;
+    orderSolution = null;
+  }
   // On a desktop: a number picks a word tile or an answer, Backspace takes the last tile back,
   // and Enter moves on once the verdict is in.
   function handleGrammarKeydown(event: KeyboardEvent) {
@@ -309,7 +432,8 @@
     if (orderSolution) return orderSolution;
     if (selectedOrder.length === 0) return '…';
     const text = selectedOrder.map((index) => orderWords[index]).join(' ');
-    const mark = selectedOrder.length === orderWords.length ? (currentOrderExercise?.answers[0]?.slice(-1) ?? '') : ' …';
+    const mark =
+      selectedOrder.length === orderWords.length ? (currentOrderExercise?.answers[0]?.slice(-1) ?? '') : ' …';
     return `${text.charAt(0).toLocaleUpperCase()}${text.slice(1)}${mark}`;
   }
   function chooseAnswer(chosen: string) {
@@ -325,10 +449,16 @@
     recordReview(settings.lang, currentKey, correct, 'grammar', Date.now(), grade, {
       ...(settings.lang === 'de' && prompt.features ? { features: prompt.features } : {}),
       // Cards with a rule chain say whether it was animated, for the experiment's comparison.
-      ...(prompt.why ? { presentation: { image: false, animation: animateRules } } : {})
+      ...(prompt.why ? { presentation: { image: false, animation: animateRules } } : {}),
     });
-    if (correct) { playSuccessSound(settings.sound, 'grammar'); void settings.recordStreak('grammar_correct'); }
-    else { playErrorSound(settings.sound, 'grammar'); recordMissedGrammarWord(currentKey); requeue(currentKey); }
+    if (correct) {
+      playSuccessSound(settings.sound, 'grammar');
+      void settings.recordStreak('grammar_correct');
+    } else {
+      playErrorSound(settings.sound, 'grammar');
+      recordMissedGrammarWord(currentKey);
+      requeue(currentKey);
+    }
   }
   // Word-based grammar prompts (noun:…, adj:…, verb:…, article:…) feed the story mode's practice list.
   function recordMissedGrammarWord(key: string) {
@@ -380,7 +510,11 @@
 
 <svelte:window onkeydown={handleGrammarKeydown} />
 
-<section class="grammar-stage quiz-stage flex-1 min-h-0 grid justify-items-center overflow-x-hidden overflow-y-auto p-[clamp(1rem,4vw,2rem)]" data-mode={grammarMode} aria-label={labels.title}>
+<section
+  class="grammar-stage quiz-stage flex-1 min-h-0 grid justify-items-center overflow-x-hidden overflow-y-auto p-[clamp(1rem,4vw,2rem)]"
+  data-mode={grammarMode}
+  aria-label={labels.title}
+>
   <GrammarScenery />
 
   <div class="grammar-play">
@@ -389,33 +523,66 @@
         <span class="grammar-kicker">{labels.title} · {settings.vocabularyLevel.toLocaleUpperCase()}</span>
         <h1 class="grammar-title">{modeTitle}</h1>
       </div>
-      <Companion id="tom" mood={answerStatus === 'correct' ? 'happy' : answerStatus === 'wrong' ? 'sad' : 'curious'} size="sm" />
+      <Companion
+        id="tom"
+        mood={answerStatus === 'correct' ? 'happy' : answerStatus === 'wrong' ? 'sad' : 'curious'}
+        size="sm"
+      />
     </header>
 
-    <GrammarHud mode={modeTitle} level={settings.vocabularyLevel} done={Math.min(position + 1, queue.length)} total={queue.length || 6} />
+    <GrammarHud
+      mode={modeTitle}
+      level={settings.vocabularyLevel}
+      done={Math.min(position + 1, queue.length)}
+      total={queue.length || 6}
+    />
 
     {#if !isSupported}
-      <GrammarNotice text={grammarMode === 'falsefriends' ? m.grammar_false_friends_unsupported({}, { locale: settings.interfaceLocale }) : grammarMode === 'order' ? labels.orderUnsupported : grammarMode === 'forms' ? labels.formsUnsupported : labels.unsupported} tone="unsupported" />
+      <GrammarNotice
+        text={grammarMode === 'falsefriends'
+          ? m.grammar_false_friends_unsupported({}, { locale: settings.interfaceLocale })
+          : grammarMode === 'order'
+            ? labels.orderUnsupported
+            : grammarMode === 'forms'
+              ? labels.formsUnsupported
+              : labels.unsupported}
+        tone="unsupported"
+      />
     {:else if !prompt}
       <GrammarNotice text={labels.unavailable} tone="waiting" />
     {:else}
       {#if grammarMode === 'order'}
         <div class="grammar-card-wrap">
           {#key position}<GrammarWorksheet
-            class="learn-card-in"
-            mode="order"
-            tag={worksheetTag}
-            after={orderPreview()}
-            question
-            lang={settings.lang}
-            direction={scriptDirection(settings.lang)}
-            status={answerStatus}
-          />{/key}
+              class="learn-card-in"
+              mode="order"
+              tag={worksheetTag}
+              after={orderPreview()}
+              question
+              lang={settings.lang}
+              direction={scriptDirection(settings.lang)}
+              status={answerStatus}
+            />{/key}
         </div>
 
-        <div class="order-tiles" class:is-correct={answerStatus === 'correct'} class:is-wrong={answerStatus === 'wrong'} lang={settings.lang} dir={scriptDirection(settings.lang)} role="group" aria-label={labels.orderPrompt}>
+        <div
+          class="order-tiles"
+          class:is-correct={answerStatus === 'correct'}
+          class:is-wrong={answerStatus === 'wrong'}
+          lang={settings.lang}
+          dir={scriptDirection(settings.lang)}
+          role="group"
+          aria-label={labels.orderPrompt}
+        >
           {#each orderWords as word, index}
-            <button type="button" class="order-tile" class:picked={selectedOrder.includes(index)} onclick={() => chooseOrderWord(index)} disabled={selectedOrder.includes(index) || answerStatus !== null} aria-pressed={selectedOrder.includes(index)}>
+            <button
+              type="button"
+              class="order-tile"
+              class:picked={selectedOrder.includes(index)}
+              onclick={() => chooseOrderWord(index)}
+              disabled={selectedOrder.includes(index) || answerStatus !== null}
+              aria-pressed={selectedOrder.includes(index)}
+            >
               <span class="order-tile-num" aria-hidden="true">{index + 1}</span>
               {word}
             </button>
@@ -423,7 +590,9 @@
         </div>
 
         <!-- The number shortcuts stop at 9, so the hint does too even when the sentence has more tiles. -->
-        <p class="grammar-keys" aria-hidden="true">{m.order_keys({ count: Math.min(orderWords.length, 9) }, { locale: settings.interfaceLocale })}</p>
+        <p class="grammar-keys" aria-hidden="true">
+          {m.order_keys({ count: Math.min(orderWords.length, 9) }, { locale: settings.interfaceLocale })}
+        </p>
 
         <!-- The feedback has its own slot, so the word tiles above stay where they are. -->
         <div class="grammar-feedback grammar-feedback-order" class:is-filled={answerStatus !== null}>
@@ -431,50 +600,88 @@
             <GrammarFeedback
               status={answerStatus === 'correct' ? 'correct' : 'wrong'}
               title={answerStatus === 'correct' ? labels.correct : labels.tryAgain}
-              answer={answerStatus === 'wrong' ? currentOrderExercise?.answers[0] ?? null : null}
+              answer={answerStatus === 'wrong' ? (currentOrderExercise?.answers[0] ?? null) : null}
               answerLang={settings.lang}
               answerDir={scriptDirection(settings.lang)}
             >
               {#if answerStatus === 'wrong'}
                 <button class="btn-play btn-play-soft" onclick={resetOrder}>{labels.orderReset}</button>
               {/if}
-              <button class="btn-play btn-play-ink" onclick={continueLearning} bind:this={continueButton}>{labels.continue}</button>
+              <button class="btn-play btn-play-ink" onclick={continueLearning} bind:this={continueButton}
+                >{labels.continue}</button
+              >
             </GrammarFeedback>
           {/if}
         </div>
       {:else}
         <div class="grammar-card-wrap">
           {#key position}<GrammarWorksheet
-            class="learn-card-in"
-            mode={grammarMode}
-            tag={worksheetTag}
-            before={prompt.before}
-            after={prompt.after}
-            highlight={prompt.highlight ?? null}
-            question={Boolean(prompt.question)}
-            lang={settings.lang}
-            direction={scriptDirection(settings.lang)}
-            status={answerStatus}
-          />{/key}
+              class="learn-card-in"
+              mode={grammarMode}
+              tag={worksheetTag}
+              before={prompt.before}
+              after={prompt.after}
+              highlight={prompt.highlight ?? null}
+              question={Boolean(prompt.question)}
+              lang={settings.lang}
+              direction={scriptDirection(settings.lang)}
+              status={answerStatus}
+            />{/key}
         </div>
 
         {#if grammarMode === 'forms'}
           <form class="forms-card" onsubmit={checkForm} aria-label={labels.formsPrompt}>
-            <p class="forms-prompt">{labels.formsPrompt} · <span class="forms-lemma" lang={settings.lang} dir={scriptDirection(settings.lang)}>{formLemma(currentKey)}</span></p>
+            <p class="forms-prompt">
+              {labels.formsPrompt} ·
+              <span class="forms-lemma" lang={settings.lang} dir={scriptDirection(settings.lang)}
+                >{formLemma(currentKey)}</span
+              >
+            </p>
             <div class="forms-row">
               <!-- svelte-ignore a11y_autofocus -->
-              <input class="forms-input" bind:value={typedForm} lang={settings.lang} dir={scriptDirection(settings.lang)} autocomplete="off" autocapitalize="off" spellcheck="false" readonly={answerStatus !== null} aria-label={labels.formsPrompt} autofocus />
+              <input
+                class="forms-input"
+                bind:value={typedForm}
+                lang={settings.lang}
+                dir={scriptDirection(settings.lang)}
+                autocomplete="off"
+                autocapitalize="off"
+                spellcheck="false"
+                readonly={answerStatus !== null}
+                aria-label={labels.formsPrompt}
+                autofocus
+              />
               <span class="forms-check">
-                {#if answerStatus === null || !formScore}<button type="submit" class="btn-play btn-play-ink" disabled={answerStatus !== null || !typedForm.trim()}>{labels.formsCheck}</button>
-                {:else if formScore.credit >= 0.75}<span class="answer-mark answer-mark-right" role="img" aria-label={labels.correct}><IconCheck aria-hidden="true" /></span>
-                {:else}<span class="answer-mark answer-mark-wrong" role="img" aria-label={labels.tryAgain}><IconClose aria-hidden="true" /></span>{/if}
+                {#if answerStatus === null || !formScore}<button
+                    type="submit"
+                    class="btn-play btn-play-ink"
+                    disabled={answerStatus !== null || !typedForm.trim()}>{labels.formsCheck}</button
+                  >
+                {:else if formScore.credit >= 0.75}<span
+                    class="answer-mark answer-mark-right"
+                    role="img"
+                    aria-label={labels.correct}><IconCheck aria-hidden="true" /></span
+                  >
+                {:else}<span class="answer-mark answer-mark-wrong" role="img" aria-label={labels.tryAgain}
+                    ><IconClose aria-hidden="true" /></span
+                  >{/if}
               </span>
             </div>
             <!-- The verdict and Continue, with their room reserved once they appear. -->
             <div class="grammar-feedback grammar-feedback-forms" class:is-filled={answerStatus !== null}>
               {#if answerStatus && formScore && prompt}
-                <GrammarFeedback status={formScore.verdict === 'exact' ? 'correct' : formScore.credit >= 0.75 ? 'partial' : 'wrong'} title={formScore.verdict === 'exact' ? labels.correct : labels.formsVerdict(formScore.verdict, prompt.correct)}>
-                  <button type="button" class="btn-play btn-play-ink" onclick={continueLearning} bind:this={continueButton}>{labels.continue}</button>
+                <GrammarFeedback
+                  status={formScore.verdict === 'exact' ? 'correct' : formScore.credit >= 0.75 ? 'partial' : 'wrong'}
+                  title={formScore.verdict === 'exact'
+                    ? labels.correct
+                    : labels.formsVerdict(formScore.verdict, prompt.correct)}
+                >
+                  <button
+                    type="button"
+                    class="btn-play btn-play-ink"
+                    onclick={continueLearning}
+                    bind:this={continueButton}>{labels.continue}</button
+                  >
                 </GrammarFeedback>
               {/if}
             </div>
@@ -483,16 +690,19 @@
           <section class="grammar-choices" aria-label={labels.chooseArticle}>
             <p class="grammar-choices-kicker">{labels.chooseArticle}</p>
             <!-- Room for two rows of answers on every card, so the button below keeps its place. -->
-            <div class="grammar-choices-grid" style={`grid-template-columns:repeat(${grammarMode === 'determine' ? 2 : Math.min(prompt.choices.length, 3)},minmax(0,1fr));`}>
+            <div
+              class="grammar-choices-grid"
+              style={`grid-template-columns:repeat(${grammarMode === 'determine' ? 2 : Math.min(prompt.choices.length, 3)},minmax(0,1fr));`}
+            >
               {#each prompt.choices as choice, index}
                 {@const flag = slipFlag(choice)}
                 <GrammarSlip
-                  choice={choice}
+                  {choice}
                   state={slipState(choice)}
                   {flag}
                   disabled={answerStatus !== null}
                   lang={grammarMode === 'falsefriends' ? falseFriends?.source : undefined}
-                  index={index}
+                  {index}
                   verdictLabel={flag === 'check' ? labels.correct : labels.tryAgain}
                   onpick={() => chooseAnswer(choice)}
                 />
@@ -509,9 +719,13 @@
                   answerDir={scriptDirection(settings.lang)}
                 >
                   {#if grammarMode === 'fill' && isGerman && prompt.why}
-                    <div class="grammar-rule"><RuleChain why={prompt.why} form={prompt.correct} animate={animateRules} /></div>
+                    <div class="grammar-rule">
+                      <RuleChain why={prompt.why} form={prompt.correct} animate={animateRules} />
+                    </div>
                   {/if}
-                  <button class="btn-play btn-play-ink" onclick={continueLearning} bind:this={continueButton}>{labels.continue}</button>
+                  <button class="btn-play btn-play-ink" onclick={continueLearning} bind:this={continueButton}
+                    >{labels.continue}</button
+                  >
                 </GrammarFeedback>
               {/if}
             </div>
@@ -532,11 +746,21 @@
     background-color: #f1e8d8;
     --mode-accent: var(--skill-grammar);
   }
-  :global(html.dark) .grammar-stage { background-color: #172a45; }
-  .grammar-stage[data-mode='determine'] { --mode-accent: var(--skill-read); }
-  .grammar-stage[data-mode='order'] { --mode-accent: var(--skill-hear); }
-  .grammar-stage[data-mode='forms'] { --mode-accent: var(--skill-write); }
-  .grammar-stage[data-mode='falsefriends'] { --mode-accent: var(--skill-speak); }
+  :global(html.dark) .grammar-stage {
+    background-color: #172a45;
+  }
+  .grammar-stage[data-mode='determine'] {
+    --mode-accent: var(--skill-read);
+  }
+  .grammar-stage[data-mode='order'] {
+    --mode-accent: var(--skill-hear);
+  }
+  .grammar-stage[data-mode='forms'] {
+    --mode-accent: var(--skill-write);
+  }
+  .grammar-stage[data-mode='falsefriends'] {
+    --mode-accent: var(--skill-speak);
+  }
 
   .grammar-play {
     position: relative;
@@ -611,7 +835,12 @@
     cursor: pointer;
     touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
-    transition: translate 0.16s var(--ease-spring), box-shadow 0.16s var(--ease-spring), background-color 0.16s ease, border-color 0.16s ease, opacity 0.16s ease;
+    transition:
+      translate 0.16s var(--ease-spring),
+      box-shadow 0.16s var(--ease-spring),
+      background-color 0.16s ease,
+      border-color 0.16s ease,
+      opacity 0.16s ease;
   }
   :global(html.dark) .order-tile {
     background: #213a5d;
@@ -668,8 +897,14 @@
     color: color-mix(in oklch, var(--no) 75%, #172a45);
     box-shadow: 2px 2px 0 color-mix(in oklch, var(--no) 40%, #172a45);
   }
-  :global(html.dark) .order-tiles.is-correct .order-tile.picked { background: color-mix(in oklch, var(--go) 28%, #213a5d); color: #d8f0dd; }
-  :global(html.dark) .order-tiles.is-wrong .order-tile.picked { background: color-mix(in oklch, var(--no) 28%, #213a5d); color: #ffc2b8; }
+  :global(html.dark) .order-tiles.is-correct .order-tile.picked {
+    background: color-mix(in oklch, var(--go) 28%, #213a5d);
+    color: #d8f0dd;
+  }
+  :global(html.dark) .order-tiles.is-wrong .order-tile.picked {
+    background: color-mix(in oklch, var(--no) 28%, #213a5d);
+    color: #ffc2b8;
+  }
 
   .grammar-keys {
     margin: 0.35rem 0 0;
@@ -680,7 +915,9 @@
     text-align: center;
   }
   @media (pointer: coarse) {
-    .grammar-keys { display: none; }
+    .grammar-keys {
+      display: none;
+    }
   }
 
   /* ---- forms -------------------------------------------------------------------------- */
@@ -760,7 +997,9 @@
      28rem instead of staying a narrow column in the middle. */
   @media (min-width: 1024px) {
     .grammar-choices,
-    .forms-card { width: min(100%, 36rem); }
+    .forms-card {
+      width: min(100%, 36rem);
+    }
   }
 
   /* ---- feedback slot: room is reserved only once a verdict exists, so an unanswered card
@@ -774,9 +1013,15 @@
     min-height: 0;
     transition: min-height 0.25s var(--ease-out, ease);
   }
-  .grammar-feedback.is-filled { min-height: 5.4rem; }
-  .grammar-feedback-order.is-filled { min-height: 6.4rem; }
-  .grammar-feedback-forms.is-filled { min-height: 6.6rem; }
+  .grammar-feedback.is-filled {
+    min-height: 5.4rem;
+  }
+  .grammar-feedback-order.is-filled {
+    min-height: 6.4rem;
+  }
+  .grammar-feedback-forms.is-filled {
+    min-height: 6.6rem;
+  }
   .grammar-rule {
     display: grid;
     align-content: center;
@@ -784,11 +1029,18 @@
   }
 
   @media (max-width: 420px) {
-    .grammar-head { gap: 0.3rem; }
-    .order-tile { font-size: 0.84rem; padding-inline: 0.65rem; }
+    .grammar-head {
+      gap: 0.3rem;
+    }
+    .order-tile {
+      font-size: 0.84rem;
+      padding-inline: 0.65rem;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .order-tile { transition: none; }
+    .order-tile {
+      transition: none;
+    }
   }
 </style>

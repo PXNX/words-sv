@@ -1,6 +1,12 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { withStorage } from './support/storage';
-import { activeEngine, naturalMegabytes, naturalNarratorVoice, naturalSupported, piperMegabytes } from '../src/lib/story/naturalVoices.svelte';
+import {
+  activeEngine,
+  naturalMegabytes,
+  naturalNarratorVoice,
+  naturalSupported,
+  piperMegabytes,
+} from '../src/lib/story/naturalVoices.svelte';
 import { settings } from '../src/lib/state/settings.svelte';
 
 afterEach(() => vi.unstubAllGlobals());

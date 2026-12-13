@@ -26,7 +26,8 @@
  */
 import type { Language } from '#lib/data/vocabulary.js';
 
-export type VoiceEngineId = 'standard' | 'natural' | 'recorded' | 'supertonic' | 'supertonic3' | 'kokoro' | 'kitten' | 'edge';
+export type VoiceEngineId =
+  'standard' | 'natural' | 'recorded' | 'supertonic' | 'supertonic3' | 'kokoro' | 'kitten' | 'edge';
 
 export type VoiceGender = 'female' | 'male';
 
@@ -88,8 +89,16 @@ export type VoiceEngine = {
 };
 
 const supertonicVoices: readonly EngineVoice[] = [
-  ...(['F1', 'F2', 'F3', 'F4', 'F5'] as const).map((id) => ({ id, name: `Female ${id.slice(1)}`, gender: 'female' as const })),
-  ...(['M1', 'M2', 'M3', 'M4', 'M5'] as const).map((id) => ({ id, name: `Male ${id.slice(1)}`, gender: 'male' as const }))
+  ...(['F1', 'F2', 'F3', 'F4', 'F5'] as const).map((id) => ({
+    id,
+    name: `Female ${id.slice(1)}`,
+    gender: 'female' as const,
+  })),
+  ...(['M1', 'M2', 'M3', 'M4', 'M5'] as const).map((id) => ({
+    id,
+    name: `Male ${id.slice(1)}`,
+    gender: 'male' as const,
+  })),
 ];
 
 // Kokoro's English voices, best first by the grades in its VOICES.md, so the narrator and the main
@@ -98,47 +107,165 @@ const kokoroVoice = (id: string): EngineVoice => ({
   id,
   name: id.slice(3, 4).toUpperCase() + id.slice(4),
   gender: id[1] === 'f' ? 'female' : 'male',
-  accent: id[0] === 'b' ? 'en-gb' : 'en-us'
+  accent: id[0] === 'b' ? 'en-gb' : 'en-us',
 });
 const kokoroVoices: readonly EngineVoice[] = [
-  'af_heart', 'af_bella', 'af_nicole', 'bf_emma', 'af_aoede', 'af_kore', 'af_sarah', 'bf_isabella', 'af_nova', 'af_alloy', 'af_sky', 'af_jessica', 'af_river', 'bf_alice', 'bf_lily',
-  'am_fenrir', 'am_michael', 'am_puck', 'bm_george', 'bm_fable', 'bm_lewis', 'am_echo', 'am_eric', 'am_liam', 'am_onyx', 'bm_daniel', 'am_adam', 'am_santa'
+  'af_heart',
+  'af_bella',
+  'af_nicole',
+  'bf_emma',
+  'af_aoede',
+  'af_kore',
+  'af_sarah',
+  'bf_isabella',
+  'af_nova',
+  'af_alloy',
+  'af_sky',
+  'af_jessica',
+  'af_river',
+  'bf_alice',
+  'bf_lily',
+  'am_fenrir',
+  'am_michael',
+  'am_puck',
+  'bm_george',
+  'bm_fable',
+  'bm_lewis',
+  'am_echo',
+  'am_eric',
+  'am_liam',
+  'am_onyx',
+  'bm_daniel',
+  'am_adam',
+  'am_santa',
 ].map(kokoroVoice);
 
 // Kitten's voices, with the names KittenML gave them in release 0.8.
-const kittenVoices: readonly EngineVoice[] = ([
-  ['expr-voice-2-f', 'Bella'], ['expr-voice-3-f', 'Luna'], ['expr-voice-4-f', 'Rosie'], ['expr-voice-5-f', 'Kiki'],
-  ['expr-voice-2-m', 'Jasper'], ['expr-voice-3-m', 'Bruno'], ['expr-voice-4-m', 'Hugo'], ['expr-voice-5-m', 'Leo']
-] as const).map(([id, name]) => ({ id, name, gender: id.endsWith('-f') ? 'female' as const : 'male' as const, accent: 'en-us' }));
+const kittenVoices: readonly EngineVoice[] = (
+  [
+    ['expr-voice-2-f', 'Bella'],
+    ['expr-voice-3-f', 'Luna'],
+    ['expr-voice-4-f', 'Rosie'],
+    ['expr-voice-5-f', 'Kiki'],
+    ['expr-voice-2-m', 'Jasper'],
+    ['expr-voice-3-m', 'Bruno'],
+    ['expr-voice-4-m', 'Hugo'],
+    ['expr-voice-5-m', 'Leo'],
+  ] as const
+).map(([id, name]) => ({
+  id,
+  name,
+  gender: id.endsWith('-f') ? ('female' as const) : ('male' as const),
+  accent: 'en-us',
+}));
 
 export const voiceEngines: Record<VoiceEngineId, VoiceEngine> = {
-  standard: { id: 'standard', name: 'Browser', runtime: 'browser', onDevice: true, clips: false, languages: 'all', fallback: 'natural' },
-  natural: { id: 'natural', name: 'Piper', runtime: 'piper', onDevice: true, clips: true, languages: 'all', fallback: 'standard', tier: 'small', licence: 'per voice (MIT, CC0, CC-BY)' },
-  recorded: { id: 'recorded', name: 'Piper (recorded)', runtime: 'piper', onDevice: true, clips: true, languages: 'all', fallback: 'natural', tier: 'small' },
+  standard: {
+    id: 'standard',
+    name: 'Browser',
+    runtime: 'browser',
+    onDevice: true,
+    clips: false,
+    languages: 'all',
+    fallback: 'natural',
+  },
+  natural: {
+    id: 'natural',
+    name: 'Piper',
+    runtime: 'piper',
+    onDevice: true,
+    clips: true,
+    languages: 'all',
+    fallback: 'standard',
+    tier: 'small',
+    licence: 'per voice (MIT, CC0, CC-BY)',
+  },
+  recorded: {
+    id: 'recorded',
+    name: 'Piper (recorded)',
+    runtime: 'piper',
+    onDevice: true,
+    clips: true,
+    languages: 'all',
+    fallback: 'natural',
+    tier: 'small',
+  },
   supertonic: {
-    id: 'supertonic', name: 'Supertonic 2', runtime: 'model', onDevice: true, clips: true, languages: ['en', 'es', 'pt', 'fr'], fallback: 'natural',
-    tier: 'medium', megabytes: 260, memoryMB: 450, model: 'onnx-community/Supertonic-TTS-2-ONNX', licence: 'OpenRAIL-M', voices: supertonicVoices
+    id: 'supertonic',
+    name: 'Supertonic 2',
+    runtime: 'model',
+    onDevice: true,
+    clips: true,
+    languages: ['en', 'es', 'pt', 'fr'],
+    fallback: 'natural',
+    tier: 'medium',
+    megabytes: 260,
+    memoryMB: 450,
+    model: 'onnx-community/Supertonic-TTS-2-ONNX',
+    licence: 'OpenRAIL-M',
+    voices: supertonicVoices,
   },
   // Repackaged for transformers.js from Supertone's archived release (weights unchanged). float16 on
   // WebGPU; on WebAssembly a q8 denoiser with float32 encoder and vocoder (see supertonic.worker.ts).
   supertonic3: {
-    id: 'supertonic3', name: 'Supertonic 3', runtime: 'model', onDevice: true, clips: true, languages: 'all', fallback: 'natural',
-    tier: 'medium', megabytes: 205, memoryMB: 350, wasm: { megabytes: 210, memoryMB: 420 },
-    model: 'open-world-group/Supertonic-3-ONNX', licence: 'OpenRAIL-M', voices: supertonicVoices
+    id: 'supertonic3',
+    name: 'Supertonic 3',
+    runtime: 'model',
+    onDevice: true,
+    clips: true,
+    languages: 'all',
+    fallback: 'natural',
+    tier: 'medium',
+    megabytes: 205,
+    memoryMB: 350,
+    wasm: { megabytes: 210, memoryMB: 420 },
+    model: 'open-world-group/Supertonic-3-ONNX',
+    licence: 'OpenRAIL-M',
+    voices: supertonicVoices,
   },
   // float32 on WebGPU (as the official Kokoro WebGPU demo), q8 on WebAssembly; voice files (0.5 MB each)
   // load as characters need them.
   kokoro: {
-    id: 'kokoro', name: 'Kokoro', runtime: 'model', onDevice: true, clips: true, languages: ['en'], fallback: 'natural',
-    tier: 'medium', megabytes: 330, memoryMB: 600, wasm: { megabytes: 95, memoryMB: 300 },
-    model: 'onnx-community/Kokoro-82M-v1.0-ONNX', licence: 'Apache-2.0', voices: kokoroVoices
+    id: 'kokoro',
+    name: 'Kokoro',
+    runtime: 'model',
+    onDevice: true,
+    clips: true,
+    languages: ['en'],
+    fallback: 'natural',
+    tier: 'medium',
+    megabytes: 330,
+    memoryMB: 600,
+    wasm: { megabytes: 95, memoryMB: 300 },
+    model: 'onnx-community/Kokoro-82M-v1.0-ONNX',
+    licence: 'Apache-2.0',
+    voices: kokoroVoices,
   },
   // int8 only, which runs on WebAssembly (its quantized ops have no WebGPU kernels).
   kitten: {
-    id: 'kitten', name: 'Kitten TTS', runtime: 'model', onDevice: true, clips: true, languages: ['en'], fallback: 'natural',
-    tier: 'small', megabytes: 25, memoryMB: 120, model: 'onnx-community/kitten-tts-nano-0.1-ONNX', licence: 'Apache-2.0', voices: kittenVoices
+    id: 'kitten',
+    name: 'Kitten TTS',
+    runtime: 'model',
+    onDevice: true,
+    clips: true,
+    languages: ['en'],
+    fallback: 'natural',
+    tier: 'small',
+    megabytes: 25,
+    memoryMB: 120,
+    model: 'onnx-community/kitten-tts-nano-0.1-ONNX',
+    licence: 'Apache-2.0',
+    voices: kittenVoices,
   },
-  edge: { id: 'edge', name: 'Edge', runtime: 'network', onDevice: false, clips: true, languages: 'all', fallback: 'natural' }
+  edge: {
+    id: 'edge',
+    name: 'Edge',
+    runtime: 'network',
+    onDevice: false,
+    clips: true,
+    languages: 'all',
+    fallback: 'natural',
+  },
 };
 export const voiceEngineIds = Object.keys(voiceEngines) as VoiceEngineId[];
 
@@ -179,7 +306,10 @@ let browserVoicesUsable = true;
 /** Asks the browser for a WebGPU adapter once, so engines that need one can fall back in time. */
 export async function probeWebGpu(): Promise<boolean> {
   if (webgpuAdapter !== null) return webgpuAdapter;
-  const gpu = typeof navigator === 'undefined' ? undefined : (navigator as Navigator & { gpu?: { requestAdapter: () => Promise<unknown> } }).gpu;
+  const gpu =
+    typeof navigator === 'undefined'
+      ? undefined
+      : (navigator as Navigator & { gpu?: { requestAdapter: () => Promise<unknown> } }).gpu;
   try {
     webgpuAdapter = Boolean(gpu && (await gpu.requestAdapter()));
   } catch {
@@ -199,20 +329,30 @@ export function setBrowserVoicesUsable(usable: boolean) {
 }
 
 export function deviceAbilities(): DeviceAbilities {
-  return { webgpu: typeof navigator !== 'undefined' && 'gpu' in navigator && webgpuAdapter !== false, browserVoices: browserVoicesUsable };
+  return {
+    webgpu: typeof navigator !== 'undefined' && 'gpu' in navigator && webgpuAdapter !== false,
+    browserVoices: browserVoicesUsable,
+  };
 }
 
 function usable(engine: VoiceEngineId, language: Language, device: DeviceAbilities) {
-  return speaksLanguage(engine, language)
-    && (!voiceEngines[engine].webgpu || device.webgpu)
-    && (engine !== 'standard' || device.browserVoices !== false);
+  return (
+    speaksLanguage(engine, language) &&
+    (!voiceEngines[engine].webgpu || device.webgpu) &&
+    (engine !== 'standard' || device.browserVoices !== false)
+  );
 }
 
 /** The engine that actually speaks `language` when `chosen` is selected, on this device. */
-export function engineFor(chosen: VoiceEngineId, language: Language, device: DeviceAbilities = deviceAbilities()): VoiceEngineId {
+export function engineFor(
+  chosen: VoiceEngineId,
+  language: Language,
+  device: DeviceAbilities = deviceAbilities(),
+): VoiceEngineId {
   let engine = chosen;
   // Fallbacks form a short chain that ends at an engine every device can run in every language.
-  for (let hops = 0; hops < voiceEngineIds.length && !usable(engine, language, device); hops += 1) engine = voiceEngines[engine].fallback;
+  for (let hops = 0; hops < voiceEngineIds.length && !usable(engine, language, device); hops += 1)
+    engine = voiceEngines[engine].fallback;
   return engine;
 }
 
@@ -229,10 +369,13 @@ export function engineFootprint(id: VoiceEngineId, device: DeviceAbilities = dev
  * first): each takes the next voice of the pool, best first, so nobody shares one until the pool
  * runs out. A gender the model has no voice for borrows from the other.
  */
-export function castEngineVoices<Speaker>(speakers: readonly { id: Speaker; gender: VoiceGender }[], voices: readonly EngineVoice[]): Map<Speaker, string> {
+export function castEngineVoices<Speaker>(
+  speakers: readonly { id: Speaker; gender: VoiceGender }[],
+  voices: readonly EngineVoice[],
+): Map<Speaker, string> {
   const pools: Record<VoiceGender, readonly EngineVoice[]> = {
     female: voices.filter((voice) => voice.gender === 'female'),
-    male: voices.filter((voice) => voice.gender === 'male')
+    male: voices.filter((voice) => voice.gender === 'male'),
   };
   const next: Record<VoiceGender, number> = { female: 0, male: 0 };
   const casting = new Map<Speaker, string>();

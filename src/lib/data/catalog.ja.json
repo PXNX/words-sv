@@ -1,434 +1,290 @@
 {
   "あき": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "すずしい、きせつ。"
   },
   "あさ": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "ひが、のぼる、とき。"
   },
   "あした": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "きょうの、つぎのひ。"
   },
   "あめ": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "そらからふる、みず。"
   },
   "いえ": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "ひとが、すむ、たてもの。"
   },
   "いく": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "あるいて、はなれる。"
   },
   "いぬ": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "わんわんなく、どうぶつ。"
   },
   "いみ": {
-    "levels": [
-      "b1"
-    ],
+    "levels": ["b1"],
     "definition": "ことばの、もつ、こころ。"
   },
   "うみ": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "しおの、おおきなみず。"
   },
   "えらぶ": {
-    "levels": [
-      "b1"
-    ],
+    "levels": ["b1"],
     "definition": "いくつかから、ひとつを、とる。"
   },
   "おおきい": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "ながさや、おもさが、たくさんある。"
   },
   "おかね": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "ものをかう、ための、もの。"
   },
   "おちゃ": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "おゆで、つくる、のみもの。"
   },
   "おとこ": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "おんなじゃない、ひと。"
   },
   "おや": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "こどもを、そだてる、ひと。"
   },
   "おんな": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "おとこじゃない、ひと。"
   },
   "かわ": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "みずがながれる、ながいところ。"
   },
   "きのう": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "きょうの、まえのひ。"
   },
   "きもち": {
-    "levels": [
-      "b1"
-    ],
+    "levels": ["b1"],
     "definition": "こころの、かんじ。"
   },
   "きょう": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "いまの、ひ。"
   },
   "くだもの": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "きに、なる、あまい、たべもの。"
   },
   "くに": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "ひとの、おおきな、あつまり。"
   },
   "くるま": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "みちをはしる、のりもの。"
   },
   "くろ": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "よるの、いろ。"
   },
   "けいかく": {
-    "levels": [
-      "b1"
-    ],
+    "levels": ["b1"],
     "definition": "これから、すること。"
   },
   "けいけん": {
-    "levels": [
-      "b1"
-    ],
+    "levels": ["b1"],
     "definition": "やって、しった、こと。"
   },
   "けってい": {
-    "levels": [
-      "b1"
-    ],
+    "levels": ["b1"],
     "definition": "かんがえて、えらぶ、こと。"
   },
   "こころ": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "きもちを、かんじるところ。"
   },
   "こたえ": {
-    "levels": [
-      "b1"
-    ],
+    "levels": ["b1"],
     "definition": "しつもんに、かえす、ことば。"
   },
   "こども": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "わかい、ひと。"
   },
   "ごはん": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "たべるもの。おこめのりょうり。"
   },
   "さかな": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "みずのなかをおよぐ、いきもの。"
   },
   "じかん": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "ときを、はかる、もの。"
   },
   "しつもん": {
-    "levels": [
-      "b1"
-    ],
+    "levels": ["b1"],
     "definition": "わからないことを、きくこと。"
   },
   "しろ": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "ゆきの、いろ。"
   },
   "すすむ": {
-    "levels": [
-      "b1"
-    ],
+    "levels": ["b1"],
     "definition": "まえへ、いく、こと。"
   },
   "せんせい": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "べんきょうを、おしえる、ひと。"
   },
   "そら": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "わたしたちの、うえの、ひろいところ。"
   },
   "たべもの": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "くちで、たべる、もの。"
   },
   "たべる": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "くちで、たべものを、いれる。"
   },
   "たまご": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "とりが、うむ、まるいもの。"
   },
   "ちいさい": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "ながさや、おもさが、すくない。"
   },
   "ちから": {
-    "levels": [
-      "b1"
-    ],
+    "levels": ["b1"],
     "definition": "つよさ。"
   },
   "つき": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "よるに、そらでひかる、まるいもの。"
   },
   "つくえ": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "べんきょうする、ときに、つかう、だい。"
   },
   "ともだち": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "なかよくする、ひと。"
   },
   "とり": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "つばさでとぶ、どうぶつ。"
   },
   "なつ": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "あつい、きせつ。"
   },
   "にく": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "どうぶつから、とる、たべもの。"
   },
   "ねこ": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "にゃあとなく、ちいさいどうぶつ。"
   },
   "ねる": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "めをとじて、やすむ。"
   },
   "のむ": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "くちで、みずを、いれる。"
   },
   "はな": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "きにさく、うつくしいもの。"
   },
   "はなしあい": {
-    "levels": [
-      "b1"
-    ],
+    "levels": ["b1"],
     "definition": "いけんを、かわす、こと。"
   },
   "はる": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "あたたかい、きせつ。"
   },
   "ひと": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "かんがえて、はなす、いきもの。"
   },
   "ひる": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "あさと、よるの、あいだ。"
   },
   "ふゆ": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "さむい、きせつ。"
   },
   "ぶんか": {
-    "levels": [
-      "b1"
-    ],
+    "levels": ["b1"],
     "definition": "くにの、くらしと、かんがえ。"
   },
   "ほん": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "よむ、ための、もの。"
   },
   "ほんとう": {
-    "levels": [
-      "b1"
-    ],
+    "levels": ["b1"],
     "definition": "うそじゃ、ない、こと。"
   },
   "まど": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "いえの、ひかりがはいる、ところ。"
   },
   "みず": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "のんだり、あらったりする、とうめいなもの。"
   },
   "みる": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "めで、たしかめる。"
   },
   "もくてき": {
-    "levels": [
-      "b1"
-    ],
+    "levels": ["b1"],
     "definition": "めざす、ところ。"
   },
   "やま": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "たかくて、おおきい、りくのところ。"
   },
   "ゆき": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "しろくて、つめたい、あめのようなもの。"
   },
   "よむ": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "もじを、みて、わかる。"
   },
   "よる": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "くらくて、ねる、とき。"
   },
   "りゆう": {
-    "levels": [
-      "b1"
-    ],
+    "levels": ["b1"],
     "definition": "なぜ、そうなるのか。"
   },
   "れい": {
-    "levels": [
-      "b1"
-    ],
+    "levels": ["b1"],
     "definition": "わかりやすく、する、もの。"
   },
   "れんしゅう": {
-    "levels": [
-      "b1"
-    ],
+    "levels": ["b1"],
     "definition": "なんども、やること。"
   }
 }

@@ -1,6 +1,10 @@
 import { describe, expect, it, vi } from 'vitest';
 import { withStorage } from './support/storage';
-import { CONVERSATION_AUDIO_MODES, conversationAudio, setConversationAudio } from '../src/lib/conversation/conversationAudio.svelte';
+import {
+  CONVERSATION_AUDIO_MODES,
+  conversationAudio,
+  setConversationAudio,
+} from '../src/lib/conversation/conversationAudio.svelte';
 import { deviceId, normalizeVocabularyGoal, readDailyGoal, VOCABULARY_GOALS } from '../src/lib/streak/clientStreak';
 
 const KEY = 'wordcircle-conversation-audio-v1';
@@ -23,7 +27,10 @@ describe('conversation audio preference', () => {
   });
 
   it('reads a saved choice and ignores nonsense', async () => {
-    for (const [stored, expected] of [['text', 'text'], ['loud', 'voice']] as const) {
+    for (const [stored, expected] of [
+      ['text', 'text'],
+      ['loud', 'voice'],
+    ] as const) {
       await withStorage({ [KEY]: stored }, async () => {
         vi.resetModules();
         const module = await import('../src/lib/conversation/conversationAudio.svelte');

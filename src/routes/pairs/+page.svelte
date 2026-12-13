@@ -7,6 +7,5 @@
   const words = $derived(wordPools[settings.lang][settings.vocabularyLevel]);
 </script>
 
-<GameToolbar>
-</GameToolbar>
-<PairsMode words={words} language={settings.lang} level={settings.vocabularyLevel} />
+<GameToolbar></GameToolbar>
+<PairsMode {words} language={settings.lang} level={settings.vocabularyLevel} />

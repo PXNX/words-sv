@@ -26,10 +26,21 @@ export function weekStartUtc(now: number): number {
 }
 
 /** Replaces this week's snapshot for the language and level (pure). */
-export function recordSnapshot(history: readonly MasterySnapshot[], lang: LangCode, level: Level, mastery: number, now: number): MasterySnapshot[] {
+export function recordSnapshot(
+  history: readonly MasterySnapshot[],
+  lang: LangCode,
+  level: Level,
+  mastery: number,
+  now: number,
+): MasterySnapshot[] {
   const week = weekStartUtc(now);
   const others = history.filter((entry) => !(entry.lang === lang && entry.level === level && entry.week === week));
-  const mine = [...others.filter((entry) => entry.lang === lang && entry.level === level), { week, lang, level, mastery }].sort((a, b) => a.week - b.week).slice(-MAX_WEEKS);
+  const mine = [
+    ...others.filter((entry) => entry.lang === lang && entry.level === level),
+    { week, lang, level, mastery },
+  ]
+    .sort((a, b) => a.week - b.week)
+    .slice(-MAX_WEEKS);
   return [...others.filter((entry) => entry.lang !== lang || entry.level !== level), ...mine];
 }
 
@@ -52,7 +63,14 @@ export function parseHistory(raw: string | null): MasterySnapshot[] {
     if (!Array.isArray(value)) return [];
     return value.flatMap((entry) => {
       const { week, lang, level, mastery } = (entry ?? {}) as Record<string, unknown>;
-      return Number.isSafeInteger(week) && isLanguage(lang) && isLevel(level) && typeof mastery === 'number' && mastery >= 0 && mastery <= 1 ? [{ week: week as number, lang, level, mastery }] : [];
+      return Number.isSafeInteger(week) &&
+        isLanguage(lang) &&
+        isLevel(level) &&
+        typeof mastery === 'number' &&
+        mastery >= 0 &&
+        mastery <= 1
+        ? [{ week: week as number, lang, level, mastery }]
+        : [];
     });
   } catch {
     return [];

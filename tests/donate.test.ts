@@ -27,7 +27,14 @@ describe('donations', () => {
     const res = responseCapture();
     await endpoint({ method: 'POST', body: { deviceId, amount: 800, locale: 'de' } }, res);
     expect(res.result).toMatchObject({ statusCode: 200, body: { ok: true, url: 'https://t.me/$invoice' } });
-    expect(telegram).toHaveBeenCalledWith('createInvoiceLink', expect.objectContaining({ payload: 'donation:800:42', currency: 'XTR', prices: [{ label: 'Spende', amount: 800 }] }));
+    expect(telegram).toHaveBeenCalledWith(
+      'createInvoiceLink',
+      expect.objectContaining({
+        payload: 'donation:800:42',
+        currency: 'XTR',
+        prices: [{ label: 'Spende', amount: 800 }],
+      }),
+    );
     const small = responseCapture();
     await endpoint({ method: 'POST', body: { deviceId, amount: 100 } }, small);
     expect(small.result).toMatchObject({ statusCode: 400, body: { error: 'invalid_amount', min: 500 } });

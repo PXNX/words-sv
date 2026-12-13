@@ -8,8 +8,8 @@ export function anagramCandidates(words: string[], layout: KeyboardLayout, minim
     ...new Set(
       words
         .map(normalizePlayableWord)
-        .filter((word) => isLetterWord(word, minimum, 8) && Array.from(word).every((letter) => letters.has(letter)))
-    )
+        .filter((word) => isLetterWord(word, minimum, 8) && Array.from(word).every((letter) => letters.has(letter))),
+    ),
   ];
 }
 
@@ -30,7 +30,11 @@ export function scrambleWord(word: string, random = Math.random): string {
 }
 
 /** Picks a word the player hasn't seen recently, preferring fresh ones. */
-export function nextAnagramWord(candidates: readonly string[], recent: readonly string[], random = Math.random): string {
+export function nextAnagramWord(
+  candidates: readonly string[],
+  recent: readonly string[],
+  random = Math.random,
+): string {
   const fresh = candidates.filter((word) => !recent.includes(word));
   const pool = fresh.length > 0 ? fresh : candidates;
   return pool[Math.floor(random() * pool.length)]!;

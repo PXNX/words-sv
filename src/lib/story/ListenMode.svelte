@@ -12,11 +12,29 @@
   import type { Language, VocabularyLevel } from '#lib/data/vocabulary.js';
   import { scriptDirection } from '#lib/script/script.js';
   import { intonationOf, pronounceable, splitSounds, wordsOf } from './speech';
-  import { naturalMegabytes, naturalNarratorVoice, naturalReady, naturalState, naturalSupported, prepareNatural, synthesizeNatural, combineNatural, type NaturalClip } from './naturalVoices.svelte';
+  import {
+    naturalMegabytes,
+    naturalNarratorVoice,
+    naturalReady,
+    naturalState,
+    naturalSupported,
+    prepareNatural,
+    synthesizeNatural,
+    combineNatural,
+    type NaturalClip,
+  } from './naturalVoices.svelte';
   import { cancelWordBank, prepareWordBank, wordBankState, wordBankStateKey } from '#lib/audio/wordBank.svelte.js';
   import WordBankLoader from '#lib/audio/WordBankLoader.svelte';
   import { applyVoice, profiles, type Dialect, type Speaker } from './voices';
-  import { listAudioSessions, loadAudioBlob, saveAudioSession, updateAudioSessionPosition, type SavedAudio, type SavedSound, type SavedStoryStart } from './audioLibrary';
+  import {
+    listAudioSessions,
+    loadAudioBlob,
+    saveAudioSession,
+    updateAudioSessionPosition,
+    type SavedAudio,
+    type SavedSound,
+    type SavedStoryStart,
+  } from './audioLibrary';
   import { generateStory, hasMissedWords } from './generated';
   import { countActivity, recordActivity } from '#lib/progress/activity.js';
   import { wavBlob } from '#lib/audio/wav.js';
@@ -45,20 +63,99 @@
   const QUESTION_COUNT = 5;
   const levelRates: Record<string, number> = { a1: 0.9, a2: 0.95, b1: 1.03, b2: 1.07, c1: 1.11, c2: 1.15 };
   const naturalLevelPace: Record<string, number> = { a1: 0.9, a2: 0.95, b1: 1, b2: 1, c1: 1, c2: 1 };
-  const speechLocales: Record<string, string> = { de: 'de-DE', en: 'en-GB', fr: 'fr-FR', it: 'it-IT', es: 'es-ES', pt: 'pt-BR', uk: 'uk-UA', ru: 'ru-RU', el: 'el-GR', ar: 'ar-SA', fa: 'fa-IR', ja: 'ja-JP', zh: 'zh-CN' };
-  const dialectAttention: Record<string, string> = { de: 'Vorsicht', en: 'Careful', fr: 'Attention', it: 'Attenzione', es: 'Cuidado', pt: 'Cuidado', uk: 'Обережно' };
+  const speechLocales: Record<string, string> = {
+    de: 'de-DE',
+    en: 'en-GB',
+    fr: 'fr-FR',
+    it: 'it-IT',
+    es: 'es-ES',
+    pt: 'pt-BR',
+    uk: 'uk-UA',
+    ru: 'ru-RU',
+    el: 'el-GR',
+    ar: 'ar-SA',
+    fa: 'fa-IR',
+    ja: 'ja-JP',
+    zh: 'zh-CN',
+  };
+  const dialectAttention: Record<string, string> = {
+    de: 'Vorsicht',
+    en: 'Careful',
+    fr: 'Attention',
+    it: 'Attenzione',
+    es: 'Cuidado',
+    pt: 'Cuidado',
+    uk: 'Обережно',
+  };
   const dialectNotes: Record<string, Record<Dialect, string>> = {
-    de: { bavarian: '{name} spricht Bayerisch.', berlin: '{name} spricht Berlinerisch.', alpine: '{name} spricht mit Alpenakzent.', northern: '{name} spricht Norddeutsch.', hessian: '{name} spricht Hessisch.', italian: '{name} spricht mit italienischem Akzent.' },
-    en: { bavarian: '{name} speaks Bavarian.', berlin: '{name} speaks the Berlin dialect.', alpine: '{name} speaks with an Alpine accent.', northern: '{name} speaks Northern German.', hessian: '{name} speaks Hessian.', italian: '{name} speaks with an Italian accent.' },
-    fr: { bavarian: '{name} parle bavarois.', berlin: '{name} parle le dialecte berlinois.', alpine: '{name} parle avec un accent alpin.', northern: "{name} parle l'allemand du nord.", hessian: '{name} parle le dialecte hessois.', italian: '{name} parle avec un accent italien.' },
-    it: { bavarian: '{name} parla bavarese.', berlin: '{name} parla il dialetto berlinese.', alpine: '{name} parla con accento alpino.', northern: '{name} parla il tedesco settentrionale.', hessian: "{name} parla l'assiano.", italian: "{name} parla con accento italiano." },
-    es: { bavarian: '{name} habla bávaro.', berlin: '{name} habla el dialecto berlinés.', alpine: '{name} habla con acento alpino.', northern: '{name} habla alemán del norte.', hessian: '{name} habla el dialecto de Hesse.', italian: '{name} habla con acento italiano.' },
-    pt: { bavarian: '{name} fala bávaro.', berlin: '{name} fala o dialeto berlinense.', alpine: '{name} fala com sotaque alpino.', northern: '{name} fala alemão do norte.', hessian: '{name} fala o dialeto de Hesse.', italian: '{name} fala com sotaque italiano.' },
-    uk: { bavarian: '{name} розмовляє баварським діалектом.', berlin: '{name} розмовляє берлінським діалектом.', alpine: '{name} розмовляє з альпійським акцентом.', northern: '{name} розмовляє північнонімецьким діалектом.', hessian: '{name} розмовляє гессенським діалектом.', italian: '{name} розмовляє з італійським акцентом.' }
+    de: {
+      bavarian: '{name} spricht Bayerisch.',
+      berlin: '{name} spricht Berlinerisch.',
+      alpine: '{name} spricht mit Alpenakzent.',
+      northern: '{name} spricht Norddeutsch.',
+      hessian: '{name} spricht Hessisch.',
+      italian: '{name} spricht mit italienischem Akzent.',
+    },
+    en: {
+      bavarian: '{name} speaks Bavarian.',
+      berlin: '{name} speaks the Berlin dialect.',
+      alpine: '{name} speaks with an Alpine accent.',
+      northern: '{name} speaks Northern German.',
+      hessian: '{name} speaks Hessian.',
+      italian: '{name} speaks with an Italian accent.',
+    },
+    fr: {
+      bavarian: '{name} parle bavarois.',
+      berlin: '{name} parle le dialecte berlinois.',
+      alpine: '{name} parle avec un accent alpin.',
+      northern: "{name} parle l'allemand du nord.",
+      hessian: '{name} parle le dialecte hessois.',
+      italian: '{name} parle avec un accent italien.',
+    },
+    it: {
+      bavarian: '{name} parla bavarese.',
+      berlin: '{name} parla il dialetto berlinese.',
+      alpine: '{name} parla con accento alpino.',
+      northern: '{name} parla il tedesco settentrionale.',
+      hessian: "{name} parla l'assiano.",
+      italian: '{name} parla con accento italiano.',
+    },
+    es: {
+      bavarian: '{name} habla bávaro.',
+      berlin: '{name} habla el dialecto berlinés.',
+      alpine: '{name} habla con acento alpino.',
+      northern: '{name} habla alemán del norte.',
+      hessian: '{name} habla el dialecto de Hesse.',
+      italian: '{name} habla con acento italiano.',
+    },
+    pt: {
+      bavarian: '{name} fala bávaro.',
+      berlin: '{name} fala o dialeto berlinense.',
+      alpine: '{name} fala com sotaque alpino.',
+      northern: '{name} fala alemão do norte.',
+      hessian: '{name} fala o dialeto de Hesse.',
+      italian: '{name} fala com sotaque italiano.',
+    },
+    uk: {
+      bavarian: '{name} розмовляє баварським діалектом.',
+      berlin: '{name} розмовляє берлінським діалектом.',
+      alpine: '{name} розмовляє з альпійським акцентом.',
+      northern: '{name} розмовляє північнонімецьким діалектом.',
+      hessian: '{name} розмовляє гессенським діалектом.',
+      italian: '{name} розмовляє з італійським акцентом.',
+    },
   };
 
   type Phase = 'idle' | 'preparing' | 'words' | 'generating' | 'loading' | 'ready' | 'error';
-  type Segment = { text: string; speaker: Speaker; mood: Mood; gap: number; story: number; sound: SoundEffect | null; soundLead: number };
+  type Segment = {
+    text: string;
+    speaker: Speaker;
+    mood: Mood;
+    gap: number;
+    story: number;
+    sound: SoundEffect | null;
+    soundLead: number;
+  };
   type LiveSession = { story: Story; segments: Segment[]; starts: number[]; sounds: SavedSound[]; duration: number };
 
   // The background job rendering the story on screen, for "do something else meanwhile".
@@ -99,7 +196,9 @@
   const standardMode = $derived(!settings.clipVoices);
   const download = $derived(Math.round((naturalState.progress[settings.lang] ?? 0) * 100));
   const downloadMegabytes = $derived(Math.round(naturalState.downloaded[settings.lang] ?? 0));
-  const downloadTotalMegabytes = $derived(Math.round(naturalState.total[settings.lang] ?? naturalMegabytes(settings.lang)));
+  const downloadTotalMegabytes = $derived(
+    Math.round(naturalState.total[settings.lang] ?? naturalMegabytes(settings.lang)),
+  );
   const downloadRemaining = $derived(naturalState.remaining[settings.lang] ?? null);
   const bankKey = $derived(wordBankStateKey(settings.lang, settings.vocabularyLevel));
   const bankDone = $derived(wordBankState.done[bankKey] ?? 0);
@@ -123,10 +222,12 @@
     again: m.learning_again({}, { locale: settings.interfaceLocale }),
     unsupported: m.learning_speech_unavailable({}, { locale: settings.interfaceLocale }),
     recapTitle: m.listen_recap_title({}, { locale: settings.interfaceLocale }),
-    recapReplay: m.listen_recap_replay({}, { locale: settings.interfaceLocale })
+    recapReplay: m.listen_recap_replay({}, { locale: settings.interfaceLocale }),
   });
   const interfaceDirection = $derived(getTextDirection(settings.interfaceLocale));
-  const currentStory = $derived(storyStarts.filter((entry) => entry.at <= position + 0.05).at(-1)?.title ?? storyStarts[0]?.title ?? labels.listen);
+  const currentStory = $derived(
+    storyStarts.filter((entry) => entry.at <= position + 0.05).at(-1)?.title ?? storyStarts[0]?.title ?? labels.listen,
+  );
   const visibleHistory = $derived.by(() => {
     const seen = new Set<string>();
     return history.filter((session) => {
@@ -146,14 +247,18 @@
   // The audio that fits the current learning language best: this level first, then any level of the
   // same language. Another language's audio never opens on its own.
   function latestForLanguage() {
-    return history.find((session) => session.language === settings.lang && session.level === settings.vocabularyLevel)
-      ?? history.find((session) => session.language === settings.lang)
-      ?? visibleHistory[0];
+    return (
+      history.find((session) => session.language === settings.lang && session.level === settings.vocabularyLevel) ??
+      history.find((session) => session.language === settings.lang) ??
+      visibleHistory[0]
+    );
   }
 
   function playSfx(sfx: SoundEffect | null | undefined) {
     if (!soundEnabled || !sfx) return;
-    try { playSoundEffect(true, sfx); } catch {}
+    try {
+      playSoundEffect(true, sfx);
+    } catch {}
   }
   function canSpeak() {
     return typeof window !== 'undefined' && 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
@@ -188,7 +293,16 @@
       const utterance = new SpeechSynthesisUtterance(text);
       utterance.lang = speechLocales[settings.lang] ?? settings.lang;
       const baseRate = levelRates[settings.vocabularyLevel] ?? 1;
-      applyVoice(utterance, segment.speaker, settings.lang, utterance.lang, liveSession?.story.cast ?? [], baseRate, segment.mood, settings.dialects);
+      applyVoice(
+        utterance,
+        segment.speaker,
+        settings.lang,
+        utterance.lang,
+        liveSession?.story.cast ?? [],
+        baseRate,
+        segment.mood,
+        settings.dialects,
+      );
       const startPosition = position;
       const startedAt = performance.now();
       const estimated = estimateSpeech(text, utterance.rate || baseRate);
@@ -268,7 +382,7 @@
     if (!currentId) return null;
     const playlist = [...visibleHistory].sort((left, right) => right.createdAt - left.createdAt);
     const index = playlist.findIndex((session) => session.id === currentId);
-    return index >= 0 ? playlist[index + 1] ?? null : null;
+    return index >= 0 ? (playlist[index + 1] ?? null) : null;
   }
   function finishSession() {
     if (sessionDone) return;
@@ -294,9 +408,14 @@
   // Replays the session the learner just heard instead of drawing a new story.
   function replaySession() {
     sessionDone = false;
-    if (liveSession) { startStandardPlayback(0); return; }
+    if (liveSession) {
+      startStandardPlayback(0);
+      return;
+    }
     if (!audio) return;
-    try { audio.currentTime = 0; } catch {}
+    try {
+      audio.currentTime = 0;
+    } catch {}
     position = 0;
     lastSoundAt = -1;
     void audio.play().catch(() => (playing = false));
@@ -332,7 +451,14 @@
       const generated = generateStory(settings.lang, settings.vocabularyLevel, settings.includeLowerVocabulary);
       if (generated) return generated;
     }
-    let pool = [...new Map(storiesFor(settings.lang, settings.vocabularyLevel, settings.includeLowerVocabulary).map((story) => [story.id, story])).values()];
+    let pool = [
+      ...new Map(
+        storiesFor(settings.lang, settings.vocabularyLevel, settings.includeLowerVocabulary).map((story) => [
+          story.id,
+          story,
+        ]),
+      ).values(),
+    ];
     if (!pool.length) return null;
     if (avoidSaved) {
       const covered = new Set(history.filter((session) => session.language === settings.lang).map(savedSessionKey));
@@ -340,7 +466,9 @@
       if (fresh.length) pool = fresh;
     }
     const target = STORY_TARGETS[settings.vocabularyLevel] ?? 320;
-    const ranked = [...pool].sort((left, right) => Math.abs(storyLength(left) - target) - Math.abs(storyLength(right) - target));
+    const ranked = [...pool].sort(
+      (left, right) => Math.abs(storyLength(left) - target) - Math.abs(storyLength(right) - target),
+    );
     const top = shuffled(ranked.slice(0, Math.min(3, ranked.length)));
     return top[0] ?? ranked[0] ?? null;
   }
@@ -353,7 +481,9 @@
       const parsed = JSON.parse(localStorage.getItem(LISTEN_PROGRESS_KEY) ?? 'null') as Partial<SavedListen> | null;
       if (!parsed || parsed.fingerprint !== listenFingerprint() || typeof parsed.storyId !== 'string') return null;
       const at = Number(parsed.position);
-      return Number.isFinite(at) && at > 1 ? { fingerprint: parsed.fingerprint, storyId: parsed.storyId, position: at } : null;
+      return Number.isFinite(at) && at > 1
+        ? { fingerprint: parsed.fingerprint, storyId: parsed.storyId, position: at }
+        : null;
     } catch {
       return null;
     }
@@ -364,25 +494,34 @@
     if (!force && now - lastListenSavedAt < 2000) return;
     lastListenSavedAt = now;
     try {
-      localStorage.setItem(LISTEN_PROGRESS_KEY, JSON.stringify({
-        fingerprint: listenFingerprint(),
-        storyId: liveSession.story.id,
-        position: Math.max(0, Math.min(position, duration - 1))
-      } satisfies SavedListen));
+      localStorage.setItem(
+        LISTEN_PROGRESS_KEY,
+        JSON.stringify({
+          fingerprint: listenFingerprint(),
+          storyId: liveSession.story.id,
+          position: Math.max(0, Math.min(position, duration - 1)),
+        } satisfies SavedListen),
+      );
     } catch {
       // A full quota must not interrupt listening.
     }
   }
   function clearListenProgress() {
     if (typeof localStorage === 'undefined') return;
-    try { localStorage.removeItem(LISTEN_PROGRESS_KEY); } catch { /* ignore */ }
+    try {
+      localStorage.removeItem(LISTEN_PROGRESS_KEY);
+    } catch {
+      /* ignore */
+    }
   }
   // Standard-voice sessions have no generated audio file to store a position in, so the place in the
   // story travels in localStorage and the same story is rebuilt on return.
   function resumeStandardSession(): boolean {
     const saved = readListenProgress();
     if (!saved) return false;
-    const raw = storiesFor(settings.lang, settings.vocabularyLevel, settings.includeLowerVocabulary).find((story) => story.id === saved.storyId);
+    const raw = storiesFor(settings.lang, settings.vocabularyLevel, settings.includeLowerVocabulary).find(
+      (story) => story.id === saved.storyId,
+    );
     if (!raw) return false;
     const session = buildStandardSession(raw);
     if (!session || saved.position >= session.duration - 1) return false;
@@ -400,14 +539,24 @@
     if (beat.kind === 'narration' && beat.announcement) return { start: beat.sfx ?? 'gong', slot: beat.sfx ?? null };
     if (beat.kind === 'narration') return { start: beat.sfx ?? null, slot: beat.sfx ?? null };
     if (beat.kind !== 'line') return { start: null, slot: null };
-    const petSounds: Partial<Record<CharacterId, { slot: SoundEffect; start: SoundEffect }>> = { lilith: { slot: 'meow', start: 'purr' }, bello: { slot: 'bark', start: 'bark' }, bird: { slot: 'tweet', start: 'tweet' }, cow: { slot: 'moo', start: 'moo' }, horse: { slot: 'neigh', start: 'neigh' }, giraffe: { slot: 'hum', start: 'hum' }, elephant: { slot: 'trumpet', start: 'trumpet' }, snake: { slot: 'hiss', start: 'hiss' } };
+    const petSounds: Partial<Record<CharacterId, { slot: SoundEffect; start: SoundEffect }>> = {
+      lilith: { slot: 'meow', start: 'purr' },
+      bello: { slot: 'bark', start: 'bark' },
+      bird: { slot: 'tweet', start: 'tweet' },
+      cow: { slot: 'moo', start: 'moo' },
+      horse: { slot: 'neigh', start: 'neigh' },
+      giraffe: { slot: 'hum', start: 'hum' },
+      elephant: { slot: 'trumpet', start: 'trumpet' },
+      snake: { slot: 'hiss', start: 'hiss' },
+    };
     const pet = petSounds[beat.speaker];
     return { start: beat.sfx ?? pet?.start ?? null, slot: beat.sfx ?? pet?.slot ?? null };
   }
   function beatSound(beat: StoryBeat): SoundEffect | null {
     if (beat.kind !== 'narration' && beat.kind !== 'line') return null;
     const sounds = beatSounds(beat);
-    if (splitSounds(textIn(beat.text, settings.lang), settings.lang).some((part) => part.kind === 'sound')) return sounds.slot ?? sounds.start;
+    if (splitSounds(textIn(beat.text, settings.lang), settings.lang).some((part) => part.kind === 'sound'))
+      return sounds.slot ?? sounds.start;
     return sounds.start ?? sounds.slot;
   }
   function beatGap(text: string) {
@@ -443,7 +592,7 @@
       gap: 0.7,
       story: 0,
       sound: null,
-      soundLead: 0
+      soundLead: 0,
     });
     for (const beat of story.beats) {
       if (beat.kind !== 'narration' && beat.kind !== 'line') continue;
@@ -456,7 +605,7 @@
         gap: beatGap(text),
         story: 0,
         sound,
-        soundLead: sound && withSoundLead ? soundEffectSeconds[sound] : 0
+        soundLead: sound && withSoundLead ? soundEffectSeconds[sound] : 0,
       });
     }
     const last = segments.at(-1);
@@ -464,15 +613,27 @@
     return segments.filter((segment) => /\p{L}/u.test(segment.text));
   }
   function questionSegments(story: Story): Segment[] {
-    const questions = story.beats.filter((beat): beat is Extract<StoryBeat, { kind: 'question' }> => beat.kind === 'question').slice(0, QUESTION_COUNT);
+    const questions = story.beats
+      .filter((beat): beat is Extract<StoryBeat, { kind: 'question' }> => beat.kind === 'question')
+      .slice(0, QUESTION_COUNT);
     const segments: Segment[] = [];
     for (const question of questions) {
       const prompt = say(textIn(question.prompt, settings.lang)).trim();
       const speaker = question.asker ?? 'narrator';
-      if (prompt) segments.push({ text: prompt, speaker, mood: 'curious', gap: 1.8, story: 0, sound: null, soundLead: 0 });
+      if (prompt)
+        segments.push({ text: prompt, speaker, mood: 'curious', gap: 1.8, story: 0, sound: null, soundLead: 0 });
       const options = question.options.map((option) => say(textIn(option, settings.lang)).trim()).filter(Boolean);
       const correct = options.length ? [options[0]] : [];
-      if (correct.length) segments.push({ text: correct.join(' … '), speaker, mood: 'neutral', gap: 2.4, story: 0, sound: null, soundLead: 0 });
+      if (correct.length)
+        segments.push({
+          text: correct.join(' … '),
+          speaker,
+          mood: 'neutral',
+          gap: 2.4,
+          story: 0,
+          sound: null,
+          soundLead: 0,
+        });
     }
     return segments;
   }
@@ -501,7 +662,9 @@
     return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
   }
   function mergeHistory(saved: SavedAudio) {
-    history = [saved, ...history.filter((entry) => entry.id !== saved.id)].sort((left, right) => right.updatedAt - left.updatedAt);
+    history = [saved, ...history.filter((entry) => entry.id !== saved.id)].sort(
+      (left, right) => right.updatedAt - left.updatedAt,
+    );
   }
   function clearAudio() {
     cancelStandardSpeech();
@@ -530,9 +693,11 @@
     if (!id || !audio || !Number.isFinite(audio.currentTime)) return;
     const at = audio.currentTime;
     position = at;
-    void updateAudioSessionPosition(id, at).then((saved) => {
-      if (saved) mergeHistory(saved);
-    }).catch(() => {});
+    void updateAudioSessionPosition(id, at)
+      .then((saved) => {
+        if (saved) mergeHistory(saved);
+      })
+      .catch(() => {});
   }
   function scheduleSave() {
     const now = Date.now();
@@ -546,11 +711,22 @@
     savePosition();
   }
   function storiesForLevel() {
-    return [...new Map(storiesFor(settings.lang, settings.vocabularyLevel, settings.includeLowerVocabulary).map((story) => [story.id, story])).values()];
+    return [
+      ...new Map(
+        storiesFor(settings.lang, settings.vocabularyLevel, settings.includeLowerVocabulary).map((story) => [
+          story.id,
+          story,
+        ]),
+      ).values(),
+    ];
   }
   // Runs inside a background job (see startSession/startBatch): it keeps rendering after the page
   // is closed, so it only checks the job's own cancel flag, never this component's `generation`.
-  async function generateNaturalStory(raw: Story, control: JobControl, onSegment?: (done: number, total: number) => void) {
+  async function generateNaturalStory(
+    raw: Story,
+    control: JobControl,
+    onSegment?: (done: number, total: number) => void,
+  ) {
     const language = settings.lang;
     const level = settings.vocabularyLevel;
     const story = withWeather(withDetails(raw));
@@ -565,7 +741,15 @@
     for (const [index, segment] of segments.entries()) {
       if (control.cancelled()) return null;
       if (segment.sound) timedSounds.push({ at, effect: segment.sound });
-      const clip = await synthesizeNatural(pronounceable(segment.text, language).text, segment.speaker, segment.mood, story.cast, language, rate, 'background');
+      const clip = await synthesizeNatural(
+        pronounceable(segment.text, language).text,
+        segment.speaker,
+        segment.mood,
+        story.cast,
+        language,
+        rate,
+        'background',
+      );
       if (control.cancelled()) return null;
       clips.push(clip);
       gaps.push(segment.gap);
@@ -592,7 +776,7 @@
       storyCount: savedStarts.length,
       scene: story.scene,
       weather: story.weather,
-      sounds: timedSounds
+      sounds: timedSounds,
     };
     try {
       await saveAudioSession(saved, blob);
@@ -617,13 +801,24 @@
     progress = 0;
     done = 0;
     total = 0;
-    if (!settings.firstName) { void goto('/', { replace: true }); return; }
+    if (!settings.firstName) {
+      void goto('/', { replace: true });
+      return;
+    }
     if (standardMode) {
-      if (!canSpeak()) { phase = 'error'; error = labels.unsupported; return; }
+      if (!canSpeak()) {
+        phase = 'error';
+        error = labels.unsupported;
+        return;
+      }
       clearListenProgress();
       const session = buildStandardSession();
       if (token !== generation) return;
-      if (!session) { phase = 'error'; error = 'No stories are available for this level yet.'; return; }
+      if (!session) {
+        phase = 'error';
+        error = 'No stories are available for this level yet.';
+        return;
+      }
       liveSession = session;
       sounds = session.sounds;
       storyStarts = [{ at: 0, title: textIn(session.story.title, settings.lang) }];
@@ -633,14 +828,29 @@
       phase = 'ready';
       return;
     }
-    if (!naturalSupported()) { phase = 'error'; error = labels.unsupported; return; }
+    if (!naturalSupported()) {
+      phase = 'error';
+      error = labels.unsupported;
+      return;
+    }
     const raw = pickStory(true);
-    if (!raw) { phase = 'error'; error = 'No stories are available for this level yet.'; return; }
+    if (!raw) {
+      phase = 'error';
+      error = 'No stories are available for this level yet.';
+      return;
+    }
     const existing = history.find((session) => savedSessionKey(session) === storyKey(raw));
-    if (existing) { await openSession(existing); return; }
+    if (existing) {
+      await openSession(existing);
+      return;
+    }
     await prepareNatural(settings.lang);
     if (token !== generation) return;
-    if (!naturalReady(settings.lang)) { phase = 'error'; error = labels.unsupported; return; }
+    if (!naturalReady(settings.lang)) {
+      phase = 'error';
+      error = labels.unsupported;
+      return;
+    }
     if (!(await generateWords(token))) return;
     phase = 'generating';
     const startedAt = performance.now();
@@ -662,7 +872,16 @@
         eta = progress > 0 ? Math.max(0, elapsed / progress - elapsed) : null;
       };
       generatingJobKey = `listen|${storyKey(raw)}`;
-      const generated = await runJob(generatingJobKey, generatingTitle, '/listen', (control) => generateNaturalStory(raw, control, (partDone, partTotal) => control.progress({ done: partDone, total: partTotal, detail: generatingTitle })), onProgress);
+      const generated = await runJob(
+        generatingJobKey,
+        generatingTitle,
+        '/listen',
+        (control) =>
+          generateNaturalStory(raw, control, (partDone, partTotal) =>
+            control.progress({ done: partDone, total: partTotal, detail: generatingTitle }),
+          ),
+        onProgress,
+      );
       if (!generated || token !== generation) return;
       playBing(soundEnabled);
       const { saved, blob } = generated;
@@ -707,28 +926,48 @@
     generatingTitle = '';
     generatingScene = undefined;
     generatingWeather = undefined;
-    if (!settings.firstName) { void goto('/', { replace: true }); return; }
-    if (!naturalSupported()) { phase = 'error'; error = labels.unsupported; return; }
+    if (!settings.firstName) {
+      void goto('/', { replace: true });
+      return;
+    }
+    if (!naturalSupported()) {
+      phase = 'error';
+      error = labels.unsupported;
+      return;
+    }
     const allStories = storiesForLevel();
-    if (!allStories.length) { phase = 'error'; error = 'No stories are available for this level yet.'; return; }
+    if (!allStories.length) {
+      phase = 'error';
+      error = 'No stories are available for this level yet.';
+      return;
+    }
     const savedKeys = new Set(history.map(savedSessionKey));
     const missing = allStories.filter((story) => !savedKeys.has(storyKey(story)));
     batchTotal = allStories.length;
     if (!missing.length) {
       const latest = latestForLanguage();
-      if (latest) { await openSession(latest); return; }
+      if (latest) {
+        await openSession(latest);
+        return;
+      }
       phase = 'error';
       error = 'No audio is available for this level yet.';
       return;
     }
     await prepareNatural(settings.lang);
     if (token !== generation) return;
-    if (!naturalReady(settings.lang)) { phase = 'error'; error = labels.unsupported; return; }
+    if (!naturalReady(settings.lang)) {
+      phase = 'error';
+      error = labels.unsupported;
+      return;
+    }
     if (!(await generateWords(token))) return;
     phase = 'generating';
     const alreadySaved = allStories.length - missing.length;
     const startedAt = performance.now();
-    const shownTitles = new Map(missing.map((raw) => [textIn(raw.title, settings.lang), withWeather(withDetails(raw))]));
+    const shownTitles = new Map(
+      missing.map((raw) => [textIn(raw.title, settings.lang), withWeather(withDetails(raw))]),
+    );
     let shownStep = -1;
     // Progress of the whole level: `step` is the story being rendered, `done`/`total` its segments.
     const onProgress = (update: JobProgress) => {
@@ -750,21 +989,33 @@
       // A finished story shows up in the library right away.
       if (step !== shownStep) {
         shownStep = step;
-        void listAudioSessions().then((saved) => { if (token === generation) history = saved; }).catch(() => {});
+        void listAudioSessions()
+          .then((saved) => {
+            if (token === generation) history = saved;
+          })
+          .catch(() => {});
       }
     };
     try {
       const batchKey = `listen-batch|${settings.lang}|${settings.vocabularyLevel}|${settings.includeLowerVocabulary}`;
       cancelJobsExcept('listen-batch|', batchKey);
-      await runJob(batchKey, labels.listen, '/listen', async (control) => {
-        for (const [index, raw] of missing.entries()) {
-          if (control.cancelled()) return;
-          const title = textIn(raw.title, settings.lang);
-          control.progress({ done: 0, total: 0, step: index, steps: missing.length, detail: title });
-          const generated = await generateNaturalStory(raw, control, (partDone, partTotal) => control.progress({ done: partDone, total: partTotal, step: index, steps: missing.length, detail: title }));
-          if (!generated) return;
-        }
-      }, onProgress);
+      await runJob(
+        batchKey,
+        labels.listen,
+        '/listen',
+        async (control) => {
+          for (const [index, raw] of missing.entries()) {
+            if (control.cancelled()) return;
+            const title = textIn(raw.title, settings.lang);
+            control.progress({ done: 0, total: 0, step: index, steps: missing.length, detail: title });
+            const generated = await generateNaturalStory(raw, control, (partDone, partTotal) =>
+              control.progress({ done: partDone, total: partTotal, step: index, steps: missing.length, detail: title }),
+            );
+            if (!generated) return;
+          }
+        },
+        onProgress,
+      );
       if (token !== generation) return;
       try {
         history = await listAudioSessions();
@@ -865,10 +1116,14 @@
   function sessionScene(session: SavedAudio): SceneId | undefined {
     if (session.scene) return session.scene;
     const title = sessionTitle(session);
-    return storiesFor(session.language as Language, session.level as VocabularyLevel, true).find((story) => story.title[session.language as Language] === title)?.scene;
+    return storiesFor(session.language as Language, session.level as VocabularyLevel, true).find(
+      (story) => story.title[session.language as Language] === title,
+    )?.scene;
   }
-  const currentSession = $derived(currentId ? history.find((session) => session.id === currentId) ?? null : null);
-  const currentScene = $derived(liveSession?.story.scene ?? (currentSession ? sessionScene(currentSession) : undefined));
+  const currentSession = $derived(currentId ? (history.find((session) => session.id === currentId) ?? null) : null);
+  const currentScene = $derived(
+    liveSession?.story.scene ?? (currentSession ? sessionScene(currentSession) : undefined),
+  );
   const currentWeather = $derived(liveSession?.story.weather ?? currentSession?.weather);
   function onLoadedMetadata() {
     if (!audio) return;
@@ -1009,13 +1264,18 @@
       settingsReady = true;
       if (standardMode) {
         if (!resumeStandardSession()) await startSession();
-      }
-      else await startBatch();
+      } else await startBatch();
     };
     void loadLibrary();
-    const onPageHide = () => { flushPosition(); saveListenProgress(true); };
+    const onPageHide = () => {
+      flushPosition();
+      saveListenProgress(true);
+    };
     const onVisibility = () => {
-      if (document.visibilityState === 'hidden') { flushPosition(); saveListenProgress(true); }
+      if (document.visibilityState === 'hidden') {
+        flushPosition();
+        saveListenProgress(true);
+      }
     };
     window.addEventListener('pagehide', onPageHide);
     document.addEventListener('visibilitychange', onVisibility);
@@ -1037,7 +1297,9 @@
 <section class="listen-view" aria-label={labels.listen}>
   <header class="listen-header" dir={interfaceDirection} lang={settings.interfaceLocale}>
     <p>{labels.listen} · {settings.vocabularyLevel.toUpperCase()}</p>
-    <h1 lang={settings.lang} dir={scriptDirection(settings.lang)}>{phase === 'ready' ? currentStory : labels.listen}</h1>
+    <h1 lang={settings.lang} dir={scriptDirection(settings.lang)}>
+      {phase === 'ready' ? currentStory : labels.listen}
+    </h1>
   </header>
 
   <div class="listen-card" class:alone={phase !== 'ready'}>
@@ -1047,7 +1309,11 @@
         <p>{labels.download}</p>
         <div class="listen-bar"><span style={`width:${download}%`}></span></div>
         <small>{num(downloadMegabytes)} / {num(downloadTotalMegabytes)} MB</small>
-        <small aria-live="polite">{downloadRemaining !== null && downloadRemaining >= 1 ? m.voice_quality_remaining({ time: formatTime(downloadRemaining) }, { locale: settings.interfaceLocale }) : '\u00a0'}</small>
+        <small aria-live="polite"
+          >{downloadRemaining !== null && downloadRemaining >= 1
+            ? m.voice_quality_remaining({ time: formatTime(downloadRemaining) }, { locale: settings.interfaceLocale })
+            : '\u00a0'}</small
+        >
         <small class="listen-next">{m.voice_download_next({}, { locale: settings.interfaceLocale })}</small>
       </div>
     {:else if phase === 'words'}
@@ -1064,18 +1330,36 @@
     {:else if phase === 'generating'}
       <div class="listen-state listen-generating" class:has-scene={generatingScene} aria-live="polite">
         {#if generatingScene}
-          <span class="listen-generating-bg" aria-hidden="true"><StoryScene scene={generatingScene} weather={generatingWeather} /></span>
+          <span class="listen-generating-bg" aria-hidden="true"
+            ><StoryScene scene={generatingScene} weather={generatingWeather} /></span
+          >
         {/if}
         <div class="listen-generating-content">
-          <span class="listen-walk" aria-hidden="true"><span class="listen-walker"><StoryCharacter id="lilith" mood="happy" /></span></span>
-          <p class="listen-current" lang={settings.lang} dir={scriptDirection(settings.lang)}>{generatingTitle || labels.audio}</p>
-          <p class="listen-audio-dot">{m.listen_audio_batch({ current: num(batchIndex), total: num(batchTotal), percent: num(Math.round(progress * 100)) }, { locale: settings.interfaceLocale })}</p>
+          <span class="listen-walk" aria-hidden="true"
+            ><span class="listen-walker"><StoryCharacter id="lilith" mood="happy" /></span></span
+          >
+          <p class="listen-current" lang={settings.lang} dir={scriptDirection(settings.lang)}>
+            {generatingTitle || labels.audio}
+          </p>
+          <p class="listen-audio-dot">
+            {m.listen_audio_batch(
+              { current: num(batchIndex), total: num(batchTotal), percent: num(Math.round(progress * 100)) },
+              { locale: settings.interfaceLocale },
+            )}
+          </p>
           <div class="listen-bar"><span style={`width:${progress * 100}%`}></span></div>
           <div class="listen-eta">
-            {#if eta !== null && eta >= 1}<small>{m.voice_quality_remaining({ time: formatTime(eta) }, { locale: settings.interfaceLocale })}</small>{/if}
+            {#if eta !== null && eta >= 1}<small
+                >{m.voice_quality_remaining({ time: formatTime(eta) }, { locale: settings.interfaceLocale })}</small
+              >{/if}
           </div>
-          <small class="listen-part">{m.story_loader_parts({ done: num(done), total: num(total) }, { locale: settings.interfaceLocale })}</small>
-          {#if generatingJobKey}<BackgroundOffer jobKey={generatingJobKey} label={generatingTitle || labels.audio} />{/if}
+          <small class="listen-part"
+            >{m.story_loader_parts({ done: num(done), total: num(total) }, { locale: settings.interfaceLocale })}</small
+          >
+          {#if generatingJobKey}<BackgroundOffer
+              jobKey={generatingJobKey}
+              label={generatingTitle || labels.audio}
+            />{/if}
         </div>
       </div>
     {:else if phase === 'loading'}
@@ -1096,8 +1380,12 @@
           <p class="listen-recap-title">{labels.recapTitle}</p>
           <p lang={settings.lang} dir={scriptDirection(settings.lang)}>{currentStory}</p>
           <div class="listen-recap-actions">
-            <button type="button" class="btn-play btn-play-ink btn-play-sm" onclick={replaySession}>{labels.recapReplay}</button>
-            <button type="button" class="btn-play btn-play-soft btn-play-sm" onclick={startSession}>{labels.newAudio}</button>
+            <button type="button" class="btn-play btn-play-ink btn-play-sm" onclick={replaySession}
+              >{labels.recapReplay}</button
+            >
+            <button type="button" class="btn-play btn-play-soft btn-play-sm" onclick={startSession}
+              >{labels.newAudio}</button
+            >
           </div>
         </div>
       {:else}
@@ -1107,22 +1395,65 @@
               {#if currentScene}
                 <span class="listen-art-bg"><StoryScene scene={currentScene} weather={currentWeather} /></span>
               {/if}
-              <span class="listen-wave">{#each [0, 1, 2, 3, 4] as bar (bar)}<span style={`--bar:${bar}`}></span>{/each}</span>
+              <span class="listen-wave"
+                >{#each [0, 1, 2, 3, 4] as bar (bar)}<span style={`--bar:${bar}`}></span>{/each}</span
+              >
             </span>
             <div class="listen-now">
               <p lang={settings.lang} dir={scriptDirection(settings.lang)}>{currentStory}</p>
             </div>
           </div>
-          <input class="listen-seek" type="range" min="0" max={duration} step="0.1" value={position} oninput={seek} aria-label={labels.listen} />
+          <input
+            class="listen-seek"
+            type="range"
+            min="0"
+            max={duration}
+            step="0.1"
+            value={position}
+            oninput={seek}
+            aria-label={labels.listen}
+          />
           <div class="listen-time"><span>{formatTime(position)}</span><span>{formatTime(duration)}</span></div>
           <div class="listen-controls">
-            <button type="button" class="listen-control" onclick={prevTrack} aria-label={labels.previous} title={labels.previous}><IconSkipPrevious aria-hidden="true" /></button>
-            <button type="button" class="listen-control" onclick={() => skip(-15)} aria-label={labels.back} title={labels.back}><IconRewind aria-hidden="true" /></button>
-            <button type="button" class="listen-control listen-control-main" onclick={togglePlay} aria-label={playing ? labels.pause : labels.play} title={playing ? labels.pause : labels.play}>{#if playing}<IconPause aria-hidden="true" />{:else}<IconPlay aria-hidden="true" />{/if}</button>
-            <button type="button" class="listen-control" onclick={() => skip(15)} aria-label={labels.forward} title={labels.forward}><IconForward aria-hidden="true" /></button>
-            <button type="button" class="listen-control" onclick={nextTrack} aria-label={labels.next} title={labels.next}><IconSkipNext aria-hidden="true" /></button>
+            <button
+              type="button"
+              class="listen-control"
+              onclick={prevTrack}
+              aria-label={labels.previous}
+              title={labels.previous}><IconSkipPrevious aria-hidden="true" /></button
+            >
+            <button
+              type="button"
+              class="listen-control"
+              onclick={() => skip(-15)}
+              aria-label={labels.back}
+              title={labels.back}><IconRewind aria-hidden="true" /></button
+            >
+            <button
+              type="button"
+              class="listen-control listen-control-main"
+              onclick={togglePlay}
+              aria-label={playing ? labels.pause : labels.play}
+              title={playing ? labels.pause : labels.play}
+              >{#if playing}<IconPause aria-hidden="true" />{:else}<IconPlay aria-hidden="true" />{/if}</button
+            >
+            <button
+              type="button"
+              class="listen-control"
+              onclick={() => skip(15)}
+              aria-label={labels.forward}
+              title={labels.forward}><IconForward aria-hidden="true" /></button
+            >
+            <button
+              type="button"
+              class="listen-control"
+              onclick={nextTrack}
+              aria-label={labels.next}
+              title={labels.next}><IconSkipNext aria-hidden="true" /></button
+            >
           </div>
-          <button type="button" class="btn-play btn-play-sm listen-new" onclick={startSession}>{labels.newAudio}</button>
+          <button type="button" class="btn-play btn-play-sm listen-new" onclick={startSession}>{labels.newAudio}</button
+          >
         </div>
       {/if}
     {:else}
@@ -1148,14 +1479,20 @@
                   <span class="listen-history-bg"><StoryScene {scene} weather={session.weather} /></span>
                 {/if}
                 {#if session.id === currentId && playing}
-                  <span class="listen-mini-wave">{#each [0, 1, 2] as bar (bar)}<span style={`--bar:${bar}`}></span>{/each}</span>
+                  <span class="listen-mini-wave"
+                    >{#each [0, 1, 2] as bar (bar)}<span style={`--bar:${bar}`}></span>{/each}</span
+                  >
                 {:else if !scene}
                   <IconHeadphones />
                 {/if}
               </span>
               <span class="listen-history-text">
                 <strong lang={session.language}>{sessionTitle(session)}</strong>
-                <small>{session.level.toUpperCase()} · {dateFormat.format(session.updatedAt)}{#if session.storyCount > 1}{' · '}{num(session.storyCount)}{/if}</small>
+                <small
+                  >{session.level.toUpperCase()} · {dateFormat.format(
+                    session.updatedAt,
+                  )}{#if session.storyCount > 1}{' · '}{num(session.storyCount)}{/if}</small
+                >
               </span>
               <span class="listen-history-at">{formatTime(session.position)} / {formatTime(session.duration)}</span>
             </button>
@@ -1165,119 +1502,664 @@
     </section>
   {/if}
 
-  <audio bind:this={audio} preload="auto" onloadedmetadata={onLoadedMetadata} ontimeupdate={updatePosition} onplay={onPlay} onpause={() => { playing = false; flushPosition(); }} onended={onEnded}></audio>
+  <audio
+    bind:this={audio}
+    preload="auto"
+    onloadedmetadata={onLoadedMetadata}
+    ontimeupdate={updatePosition}
+    onplay={onPlay}
+    onpause={() => {
+      playing = false;
+      flushPosition();
+    }}
+    onended={onEnded}
+  ></audio>
 </section>
 
 <style>
-  .listen-view { flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:.65rem;padding:clamp(.6rem,3vw,1rem) clamp(.7rem,3.4vw,1.2rem) clamp(.7rem,3vw,1rem);overflow-y:auto; }
-  .listen-header { display:grid;gap:.2rem;padding-top:.35rem;text-align:center; }
-  .listen-header p { margin:0;color:#a45e38;font-family:'DM Sans',sans-serif;font-size:.8125rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase; }
-  .listen-header h1 { margin:0;color:#172a45;font-family:'DM Serif Display',serif;font-size:clamp(1.55rem,7vw,2.2rem);font-weight:400;letter-spacing:-.03em;line-height:1; }
-  .listen-card { flex:none;display:grid;place-items:center;padding:.4rem 0; }
+  .listen-view {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    padding: clamp(0.6rem, 3vw, 1rem) clamp(0.7rem, 3.4vw, 1.2rem) clamp(0.7rem, 3vw, 1rem);
+    overflow-y: auto;
+  }
+  .listen-header {
+    display: grid;
+    gap: 0.2rem;
+    padding-top: 0.35rem;
+    text-align: center;
+  }
+  .listen-header p {
+    margin: 0;
+    color: #a45e38;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8125rem;
+    font-weight: 900;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .listen-header h1 {
+    margin: 0;
+    color: #172a45;
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.55rem, 7vw, 2.2rem);
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+  .listen-card {
+    flex: none;
+    display: grid;
+    place-items: center;
+    padding: 0.4rem 0;
+  }
   /* While only the loader is on screen, it sits in the middle of the free space. */
-  .listen-card.alone { flex:1 1 auto;align-content:center; }
-  .listen-state,.listen-player { width:min(100%,26rem);display:grid;justify-items:center;gap:.65rem;padding:clamp(1.25rem,6vw,2rem);border:1px solid rgba(23,42,69,.22);border-radius:1.15rem;background:#fffdf7;box-shadow:0 8px 20px rgba(23,42,69,.08);text-align:center; }
-  .listen-state p,.listen-now p { margin:0;color:#172a45;font-family:'DM Sans',sans-serif;font-size:.95rem;font-weight:800;line-height:1.4; }
-  .listen-state small { color:#596477;font-family:'DM Sans',sans-serif;font-size:.8125rem;font-weight:800; }
-  .listen-pulse,.listen-art { display:grid;place-items:center;width:4.4rem;height:4.4rem;border:2px solid #172a45;border-radius:48% 52% 46% 54% / 54% 46% 52% 48%;background:#f7e2b0;color:#a45e38; }
-  .listen-art { position:relative;overflow:hidden; }
-  .listen-art.has-scene { background:#cfe6f2; }
-  .listen-art-bg { position:absolute;inset:0; }
-  .listen-art-bg :global(.story-scene) { position:absolute;inset:0;width:100%;height:100%; }
-  .listen-art-bg :global(.story-scene *) { animation-play-state:paused; }
-  .listen-art.playing .listen-art-bg :global(.story-scene *) { animation-play-state:running; }
-  .listen-pulse { animation:listen-pulse 1.8s ease-in-out infinite; }
-  .listen-pulse :global(svg) { width:2rem;height:2rem; }
-  .listen-bar { width:min(100%,16rem);height:.42rem;overflow:hidden;border-radius:999px;background:rgba(23,42,69,.12); }
-  .listen-bar span { display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#e6a527,#a45e38);transition:width .2s ease; }
-  .listen-generating { position:relative;overflow:hidden;padding-top:.8rem; }
-  .listen-generating.has-scene { background:#cfe6f2; }
-  .listen-generating-bg { position:absolute;inset:0; }
-  .listen-generating-bg :global(.story-scene) { position:absolute;inset:0;width:100%;height:100%; }
-  .listen-generating-bg :global(.story-scene *) { animation-play-state:paused; }
-  .listen-generating::after { content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,253,247,.52),rgba(255,253,247,.78)); }
-  .listen-generating-content { position:relative;z-index:1;display:grid;justify-items:center;gap:.65rem;width:100%; }
-  .listen-current { font-family:'DM Serif Display',serif !important;font-size:1.05rem !important;font-weight:400 !important;line-height:1.15 !important; }
-  .listen-part { color:#596477;font-family:'DM Sans',sans-serif;font-size:.8125rem;font-weight:800; }
-  .listen-walk { position:relative;display:block;width:100%;height:5.4rem;overflow:hidden; }
-  .listen-walker { position:absolute;bottom:0;left:0;width:3.6rem;height:5.2rem;transform-origin:50% 100%;animation:listen-walk 8s ease-in-out infinite; }
-  .listen-walker :global(.story-character) { display:block;width:100%;height:100%;transform-origin:50% 100%;animation:listen-bob .34s ease-in-out infinite alternate; }
-  .listen-eta { min-height:1.1em;display:flex;justify-content:space-between;gap:.5rem;width:min(100%,16rem); }
-  .listen-player { gap:.55rem; }
-  .listen-recap { justify-items:center; }
-  .listen-recap-title { font-family:'DM Serif Display',serif !important;font-size:1.25rem !important;font-weight:400 !important;line-height:1.15 !important; }
-  .listen-recap-actions { display:flex;flex-wrap:wrap;justify-content:center;gap:.45rem; }
-  .listen-player-row { display:flex;align-items:center;gap:1rem; }
-  .listen-now { display:grid;gap:.15rem;justify-items:flex-start; }
-  .listen-now p { font-family:'DM Serif Display',serif;font-size:1.25rem;font-weight:400; }
-  .listen-wave { position:relative;z-index:1;display:flex;align-items:flex-end;justify-content:center;gap:.18rem;width:2.25rem;height:1.9rem;padding:.4rem .45rem;border-radius:999px;background:rgba(255,253,247,.86); }
-  .listen-wave span { width:.24rem;height:100%;border-radius:999px;background:#a45e38;transform:scaleY(.32);transform-origin:bottom;animation:listen-level 1s ease-in-out infinite alternate;animation-delay:calc(var(--bar) * -.17s);animation-play-state:paused; }
-  .listen-wave span:nth-child(2) { height:74%; }
-  .listen-wave span:nth-child(3) { height:92%; }
-  .listen-wave span:nth-child(4) { height:64%; }
-  .listen-art.playing .listen-wave span { animation-play-state:running; }
-  .listen-seek { width:100%;accent-color:#a45e38;cursor:pointer; }
-  .listen-time { display:flex;justify-content:space-between;width:100%;color:#596477;font-family:'DM Sans',sans-serif;font-size:.8125rem;font-weight:800;font-variant-numeric:tabular-nums; }
-  .listen-controls { display:flex;align-items:center;justify-content:center;gap:.55rem;margin-top:.15rem; }
-  .listen-control { display:grid;place-items:center;width:2.5rem;height:2.5rem;padding:0;border:1px solid rgba(23,42,69,.25);border-radius:50%;background:transparent;color:#a45e38;cursor:pointer;transition:transform .15s var(--play-ease),background .15s ease; }
-  .listen-control:hover { background:rgba(230,165,39,.16);border-color:rgba(23,42,69,.45); }
-  .listen-control:active { transform:scale(.94); }
-  .listen-control :global(svg) { width:1.2rem;height:1.2rem; }
-  .listen-control-main { width:3.5rem;height:3.5rem;border-color:#172a45;background:#172a45;color:#fffdf7;box-shadow:3px 3px 0 #e6a527; }
-  .listen-control-main:hover { background:#213a5d; }
-  .listen-control-main :global(svg) { width:1.7rem;height:1.7rem; }
-  .listen-control:focus-visible { outline:2px solid #e6a527;outline-offset:2px; }
-  .listen-history { display:grid;gap:.5rem;padding:.1rem 0 .5rem; }
-  .listen-history-head { display:flex;align-items:center;justify-content:space-between;gap:.5rem; }
-  .listen-history h2 { margin:0;color:#172a45;font-family:'DM Serif Display',serif;font-size:1.15rem;font-weight:400; }
-  .listen-new { flex:none; }
-  .listen-history ul { display:grid;gap:.4rem;margin:0;padding:0;list-style:none; }
-  .listen-history-item { display:flex;align-items:center;gap:.55rem;width:100%;padding:.55rem .65rem;border:1px solid rgba(23,42,69,.2);border-radius:.9rem;background:#fffdf7;text-align:start;cursor:pointer;transition:border-color .15s ease,box-shadow .15s ease,transform .15s var(--play-ease); }
-  .listen-history-item:hover { border-color:rgba(23,42,69,.4);box-shadow:0 3px 10px rgba(23,42,69,.1); }
-  .listen-history-item:active { transform:scale(.995); }
-  .listen-history-item:focus-visible { outline:2px solid #e6a527;outline-offset:2px; }
-  .listen-history li.current .listen-history-item { border-color:#e6a527;box-shadow:2px 2px 0 rgba(230,165,39,.35); }
-  .listen-history-art { position:relative;display:grid;place-items:center;flex:none;width:2rem;height:2rem;overflow:hidden;border-radius:50%;background:#f7e2b0;color:#a45e38; }
-  .listen-history-art.has-scene { border:1px solid rgba(23,42,69,.2);background:#cfe6f2; }
-  .listen-history-bg { position:absolute;inset:0; }
-  .listen-history-bg :global(.story-scene) { position:absolute;inset:0;width:100%;height:100%; }
-  .listen-history-bg :global(.story-scene *) { animation-play-state:paused; }
-  .listen-history-art > :global(svg) { width:1rem;height:1rem; }
-  .listen-history-text { display:grid;gap:.1rem;min-width:0;flex:1; }
-  .listen-history-text strong { overflow:hidden;color:#172a45;font-family:'DM Sans',sans-serif;font-size:.9rem;font-weight:800;line-height:1.2;text-overflow:ellipsis;white-space:nowrap; }
-  .listen-history-text small { overflow:hidden;color:#596477;font-family:'DM Sans',sans-serif;font-size:.8125rem;font-weight:700;text-overflow:ellipsis;white-space:nowrap; }
-  .listen-history-at { flex:none;color:#596477;font-family:'DM Sans',sans-serif;font-size:.8125rem;font-weight:800;font-variant-numeric:tabular-nums; }
-  .listen-mini-wave { position:relative;z-index:1;display:flex;align-items:flex-end;justify-content:center;gap:.1rem;height:.9rem;padding:.25rem .35rem;border-radius:999px;background:rgba(255,253,247,.86); }
-  .listen-mini-wave span { width:.15rem;height:100%;border-radius:999px;background:#a45e38;transform:scaleY(.35);transform-origin:bottom;animation:listen-level .9s ease-in-out infinite alternate;animation-delay:calc(var(--bar) * -.2s); }
-  @keyframes listen-pulse { 0%,100% { transform:scale(1);box-shadow:0 0 0 0 rgba(230,165,39,.32); } 50% { transform:scale(1.035);box-shadow:0 0 0 .55rem rgba(230,165,39,0); } }
-  @keyframes listen-walk { 0%,8% { left:4%;transform:scaleX(1); } 46% { left:calc(100% - 4rem);transform:scaleX(1); } 50%,58% { left:calc(100% - 4rem);transform:scaleX(-1); } 96%,100% { left:4%;transform:scaleX(-1); } }
-  @keyframes listen-bob { from { transform:translateY(0) rotate(-2deg); } to { transform:translateY(-2px) rotate(2deg); } }
-  @keyframes listen-level { from { transform:scaleY(.28); } to { transform:scaleY(1); } }
-  @media (prefers-reduced-motion:reduce) { .listen-pulse,.listen-wave span,.listen-mini-wave span { animation:none; } .listen-walker { animation:none;left:38%; } .listen-walker :global(.story-character) { animation:none; } .listen-control,.listen-bar span,.listen-history-item { transition:none; } }
-  :global(html.dark) .listen-header h1,:global(html.dark) .listen-history h2 { color:#fffdf7; }
-  :global(html.dark) .listen-state,:global(html.dark) .listen-player { border-color:rgba(255,253,247,.36);background:#213a5d; }
-  :global(html.dark) .listen-state p,:global(html.dark) .listen-now p { color:#fffdf7; }
-  :global(html.dark) .listen-state small,:global(html.dark) .listen-time { color:rgba(255,253,247,.72); }
-  :global(html.dark) .listen-generating::after { background:linear-gradient(180deg,rgba(23,42,69,.58),rgba(23,42,69,.84)); }
-  :global(html.dark) .listen-part { color:rgba(255,253,247,.72); }
-  :global(html.dark) .listen-art { border-color:#e6a527;background:#2b4a70;color:#e6a527; }
-  :global(html.dark) .listen-wave { background:rgba(23,42,69,.86); }
-  :global(html.dark) .listen-wave span,:global(html.dark) .listen-mini-wave span { background:#e6a527; }
-  :global(html.dark) .listen-bar { background:rgba(255,253,247,.16); }
-  :global(html.dark) .listen-control { border-color:rgba(255,253,247,.32);color:#e6a527; }
-  :global(html.dark) .listen-control-main { border-color:#e6a527;background:#e6a527;color:#172a45;box-shadow:3px 3px 0 #0b1626; }
-  :global(html.dark) .listen-history-item { border-color:rgba(255,253,247,.26);background:#213a5d; }
-  :global(html.dark) .listen-history li.current .listen-history-item { border-color:#e6a527;box-shadow:2px 2px 0 rgba(230,165,39,.25); }
-  :global(html.dark) .listen-history-art { background:#2b4a70;color:#e6a527; }
-  :global(html.dark) .listen-mini-wave { background:rgba(23,42,69,.86); }
-  :global(html.dark) .listen-history-text strong { color:#fffdf7; }
-  :global(html.dark) .listen-history-text small,:global(html.dark) .listen-history-at { color:rgba(255,253,247,.72); }
-  :global(html.dark) .listen-header p { color:#f0b94a; }
-  :global(html.dark) .listen-control:hover { background:rgba(230,165,39,.18);border-color:rgba(255,253,247,.55); }
-  :global(html.dark) .listen-control-main:hover { background:#f0b94a; }
-  :global(html.dark) .listen-history-item:hover { border-color:rgba(255,253,247,.5);box-shadow:0 3px 10px rgba(0,0,0,.3); }
+  .listen-card.alone {
+    flex: 1 1 auto;
+    align-content: center;
+  }
+  .listen-state,
+  .listen-player {
+    width: min(100%, 26rem);
+    display: grid;
+    justify-items: center;
+    gap: 0.65rem;
+    padding: clamp(1.25rem, 6vw, 2rem);
+    border: 1px solid rgba(23, 42, 69, 0.22);
+    border-radius: 1.15rem;
+    background: #fffdf7;
+    box-shadow: 0 8px 20px rgba(23, 42, 69, 0.08);
+    text-align: center;
+  }
+  .listen-state p,
+  .listen-now p {
+    margin: 0;
+    color: #172a45;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 800;
+    line-height: 1.4;
+  }
+  .listen-state small {
+    color: #596477;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8125rem;
+    font-weight: 800;
+  }
+  .listen-pulse,
+  .listen-art {
+    display: grid;
+    place-items: center;
+    width: 4.4rem;
+    height: 4.4rem;
+    border: 2px solid #172a45;
+    border-radius: 48% 52% 46% 54% / 54% 46% 52% 48%;
+    background: #f7e2b0;
+    color: #a45e38;
+  }
+  .listen-art {
+    position: relative;
+    overflow: hidden;
+  }
+  .listen-art.has-scene {
+    background: #cfe6f2;
+  }
+  .listen-art-bg {
+    position: absolute;
+    inset: 0;
+  }
+  .listen-art-bg :global(.story-scene) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .listen-art-bg :global(.story-scene *) {
+    animation-play-state: paused;
+  }
+  .listen-art.playing .listen-art-bg :global(.story-scene *) {
+    animation-play-state: running;
+  }
+  .listen-pulse {
+    animation: listen-pulse 1.8s ease-in-out infinite;
+  }
+  .listen-pulse :global(svg) {
+    width: 2rem;
+    height: 2rem;
+  }
+  .listen-bar {
+    width: min(100%, 16rem);
+    height: 0.42rem;
+    overflow: hidden;
+    border-radius: 999px;
+    background: rgba(23, 42, 69, 0.12);
+  }
+  .listen-bar span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #e6a527, #a45e38);
+    transition: width 0.2s ease;
+  }
+  .listen-generating {
+    position: relative;
+    overflow: hidden;
+    padding-top: 0.8rem;
+  }
+  .listen-generating.has-scene {
+    background: #cfe6f2;
+  }
+  .listen-generating-bg {
+    position: absolute;
+    inset: 0;
+  }
+  .listen-generating-bg :global(.story-scene) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .listen-generating-bg :global(.story-scene *) {
+    animation-play-state: paused;
+  }
+  .listen-generating::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(255, 253, 247, 0.52), rgba(255, 253, 247, 0.78));
+  }
+  .listen-generating-content {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    justify-items: center;
+    gap: 0.65rem;
+    width: 100%;
+  }
+  .listen-current {
+    font-family: 'DM Serif Display', serif !important;
+    font-size: 1.05rem !important;
+    font-weight: 400 !important;
+    line-height: 1.15 !important;
+  }
+  .listen-part {
+    color: #596477;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8125rem;
+    font-weight: 800;
+  }
+  .listen-walk {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 5.4rem;
+    overflow: hidden;
+  }
+  .listen-walker {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 3.6rem;
+    height: 5.2rem;
+    transform-origin: 50% 100%;
+    animation: listen-walk 8s ease-in-out infinite;
+  }
+  .listen-walker :global(.story-character) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    transform-origin: 50% 100%;
+    animation: listen-bob 0.34s ease-in-out infinite alternate;
+  }
+  .listen-eta {
+    min-height: 1.1em;
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    width: min(100%, 16rem);
+  }
+  .listen-player {
+    gap: 0.55rem;
+  }
+  .listen-recap {
+    justify-items: center;
+  }
+  .listen-recap-title {
+    font-family: 'DM Serif Display', serif !important;
+    font-size: 1.25rem !important;
+    font-weight: 400 !important;
+    line-height: 1.15 !important;
+  }
+  .listen-recap-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.45rem;
+  }
+  .listen-player-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .listen-now {
+    display: grid;
+    gap: 0.15rem;
+    justify-items: flex-start;
+  }
+  .listen-now p {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.25rem;
+    font-weight: 400;
+  }
+  .listen-wave {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 0.18rem;
+    width: 2.25rem;
+    height: 1.9rem;
+    padding: 0.4rem 0.45rem;
+    border-radius: 999px;
+    background: rgba(255, 253, 247, 0.86);
+  }
+  .listen-wave span {
+    width: 0.24rem;
+    height: 100%;
+    border-radius: 999px;
+    background: #a45e38;
+    transform: scaleY(0.32);
+    transform-origin: bottom;
+    animation: listen-level 1s ease-in-out infinite alternate;
+    animation-delay: calc(var(--bar) * -0.17s);
+    animation-play-state: paused;
+  }
+  .listen-wave span:nth-child(2) {
+    height: 74%;
+  }
+  .listen-wave span:nth-child(3) {
+    height: 92%;
+  }
+  .listen-wave span:nth-child(4) {
+    height: 64%;
+  }
+  .listen-art.playing .listen-wave span {
+    animation-play-state: running;
+  }
+  .listen-seek {
+    width: 100%;
+    accent-color: #a45e38;
+    cursor: pointer;
+  }
+  .listen-time {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    color: #596477;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8125rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .listen-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    margin-top: 0.15rem;
+  }
+  .listen-control {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    border: 1px solid rgba(23, 42, 69, 0.25);
+    border-radius: 50%;
+    background: transparent;
+    color: #a45e38;
+    cursor: pointer;
+    transition:
+      transform 0.15s var(--play-ease),
+      background 0.15s ease;
+  }
+  .listen-control:hover {
+    background: rgba(230, 165, 39, 0.16);
+    border-color: rgba(23, 42, 69, 0.45);
+  }
+  .listen-control:active {
+    transform: scale(0.94);
+  }
+  .listen-control :global(svg) {
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+  .listen-control-main {
+    width: 3.5rem;
+    height: 3.5rem;
+    border-color: #172a45;
+    background: #172a45;
+    color: #fffdf7;
+    box-shadow: 3px 3px 0 #e6a527;
+  }
+  .listen-control-main:hover {
+    background: #213a5d;
+  }
+  .listen-control-main :global(svg) {
+    width: 1.7rem;
+    height: 1.7rem;
+  }
+  .listen-control:focus-visible {
+    outline: 2px solid #e6a527;
+    outline-offset: 2px;
+  }
+  .listen-history {
+    display: grid;
+    gap: 0.5rem;
+    padding: 0.1rem 0 0.5rem;
+  }
+  .listen-history-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+  .listen-history h2 {
+    margin: 0;
+    color: #172a45;
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.15rem;
+    font-weight: 400;
+  }
+  .listen-new {
+    flex: none;
+  }
+  .listen-history ul {
+    display: grid;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .listen-history-item {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    width: 100%;
+    padding: 0.55rem 0.65rem;
+    border: 1px solid rgba(23, 42, 69, 0.2);
+    border-radius: 0.9rem;
+    background: #fffdf7;
+    text-align: start;
+    cursor: pointer;
+    transition:
+      border-color 0.15s ease,
+      box-shadow 0.15s ease,
+      transform 0.15s var(--play-ease);
+  }
+  .listen-history-item:hover {
+    border-color: rgba(23, 42, 69, 0.4);
+    box-shadow: 0 3px 10px rgba(23, 42, 69, 0.1);
+  }
+  .listen-history-item:active {
+    transform: scale(0.995);
+  }
+  .listen-history-item:focus-visible {
+    outline: 2px solid #e6a527;
+    outline-offset: 2px;
+  }
+  .listen-history li.current .listen-history-item {
+    border-color: #e6a527;
+    box-shadow: 2px 2px 0 rgba(230, 165, 39, 0.35);
+  }
+  .listen-history-art {
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2rem;
+    height: 2rem;
+    overflow: hidden;
+    border-radius: 50%;
+    background: #f7e2b0;
+    color: #a45e38;
+  }
+  .listen-history-art.has-scene {
+    border: 1px solid rgba(23, 42, 69, 0.2);
+    background: #cfe6f2;
+  }
+  .listen-history-bg {
+    position: absolute;
+    inset: 0;
+  }
+  .listen-history-bg :global(.story-scene) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .listen-history-bg :global(.story-scene *) {
+    animation-play-state: paused;
+  }
+  .listen-history-art > :global(svg) {
+    width: 1rem;
+    height: 1rem;
+  }
+  .listen-history-text {
+    display: grid;
+    gap: 0.1rem;
+    min-width: 0;
+    flex: 1;
+  }
+  .listen-history-text strong {
+    overflow: hidden;
+    color: #172a45;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 800;
+    line-height: 1.2;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .listen-history-text small {
+    overflow: hidden;
+    color: #596477;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .listen-history-at {
+    flex: none;
+    color: #596477;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8125rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .listen-mini-wave {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 0.1rem;
+    height: 0.9rem;
+    padding: 0.25rem 0.35rem;
+    border-radius: 999px;
+    background: rgba(255, 253, 247, 0.86);
+  }
+  .listen-mini-wave span {
+    width: 0.15rem;
+    height: 100%;
+    border-radius: 999px;
+    background: #a45e38;
+    transform: scaleY(0.35);
+    transform-origin: bottom;
+    animation: listen-level 0.9s ease-in-out infinite alternate;
+    animation-delay: calc(var(--bar) * -0.2s);
+  }
+  @keyframes listen-pulse {
+    0%,
+    100% {
+      transform: scale(1);
+      box-shadow: 0 0 0 0 rgba(230, 165, 39, 0.32);
+    }
+    50% {
+      transform: scale(1.035);
+      box-shadow: 0 0 0 0.55rem rgba(230, 165, 39, 0);
+    }
+  }
+  @keyframes listen-walk {
+    0%,
+    8% {
+      left: 4%;
+      transform: scaleX(1);
+    }
+    46% {
+      left: calc(100% - 4rem);
+      transform: scaleX(1);
+    }
+    50%,
+    58% {
+      left: calc(100% - 4rem);
+      transform: scaleX(-1);
+    }
+    96%,
+    100% {
+      left: 4%;
+      transform: scaleX(-1);
+    }
+  }
+  @keyframes listen-bob {
+    from {
+      transform: translateY(0) rotate(-2deg);
+    }
+    to {
+      transform: translateY(-2px) rotate(2deg);
+    }
+  }
+  @keyframes listen-level {
+    from {
+      transform: scaleY(0.28);
+    }
+    to {
+      transform: scaleY(1);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .listen-pulse,
+    .listen-wave span,
+    .listen-mini-wave span {
+      animation: none;
+    }
+    .listen-walker {
+      animation: none;
+      left: 38%;
+    }
+    .listen-walker :global(.story-character) {
+      animation: none;
+    }
+    .listen-control,
+    .listen-bar span,
+    .listen-history-item {
+      transition: none;
+    }
+  }
+  :global(html.dark) .listen-header h1,
+  :global(html.dark) .listen-history h2 {
+    color: #fffdf7;
+  }
+  :global(html.dark) .listen-state,
+  :global(html.dark) .listen-player {
+    border-color: rgba(255, 253, 247, 0.36);
+    background: #213a5d;
+  }
+  :global(html.dark) .listen-state p,
+  :global(html.dark) .listen-now p {
+    color: #fffdf7;
+  }
+  :global(html.dark) .listen-state small,
+  :global(html.dark) .listen-time {
+    color: rgba(255, 253, 247, 0.72);
+  }
+  :global(html.dark) .listen-generating::after {
+    background: linear-gradient(180deg, rgba(23, 42, 69, 0.58), rgba(23, 42, 69, 0.84));
+  }
+  :global(html.dark) .listen-part {
+    color: rgba(255, 253, 247, 0.72);
+  }
+  :global(html.dark) .listen-art {
+    border-color: #e6a527;
+    background: #2b4a70;
+    color: #e6a527;
+  }
+  :global(html.dark) .listen-wave {
+    background: rgba(23, 42, 69, 0.86);
+  }
+  :global(html.dark) .listen-wave span,
+  :global(html.dark) .listen-mini-wave span {
+    background: #e6a527;
+  }
+  :global(html.dark) .listen-bar {
+    background: rgba(255, 253, 247, 0.16);
+  }
+  :global(html.dark) .listen-control {
+    border-color: rgba(255, 253, 247, 0.32);
+    color: #e6a527;
+  }
+  :global(html.dark) .listen-control-main {
+    border-color: #e6a527;
+    background: #e6a527;
+    color: #172a45;
+    box-shadow: 3px 3px 0 #0b1626;
+  }
+  :global(html.dark) .listen-history-item {
+    border-color: rgba(255, 253, 247, 0.26);
+    background: #213a5d;
+  }
+  :global(html.dark) .listen-history li.current .listen-history-item {
+    border-color: #e6a527;
+    box-shadow: 2px 2px 0 rgba(230, 165, 39, 0.25);
+  }
+  :global(html.dark) .listen-history-art {
+    background: #2b4a70;
+    color: #e6a527;
+  }
+  :global(html.dark) .listen-mini-wave {
+    background: rgba(23, 42, 69, 0.86);
+  }
+  :global(html.dark) .listen-history-text strong {
+    color: #fffdf7;
+  }
+  :global(html.dark) .listen-history-text small,
+  :global(html.dark) .listen-history-at {
+    color: rgba(255, 253, 247, 0.72);
+  }
+  :global(html.dark) .listen-header p {
+    color: #f0b94a;
+  }
+  :global(html.dark) .listen-control:hover {
+    background: rgba(230, 165, 39, 0.18);
+    border-color: rgba(255, 253, 247, 0.55);
+  }
+  :global(html.dark) .listen-control-main:hover {
+    background: #f0b94a;
+  }
+  :global(html.dark) .listen-history-item:hover {
+    border-color: rgba(255, 253, 247, 0.5);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+  }
   /* A desktop sheet has room for a fuller player. */
-  @media (min-width:1024px) {
-    .listen-state,.listen-player { width:min(100%,36rem); }
+  @media (min-width: 1024px) {
+    .listen-state,
+    .listen-player {
+      width: min(100%, 36rem);
+    }
   }
 </style>

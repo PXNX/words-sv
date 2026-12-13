@@ -4,11 +4,22 @@
 // this file only tells the page what to show and which cosmetic rewards a product unlocks.
 import type { AvatarPart } from '#lib/profile/avatar.js';
 
-export type ShopItemId = 'shop_neon_hair' | 'shop_mint_top' | 'shop_sunset_hair' | 'shop_midnight_top' | 'shop_rose_top' | 'shop_turquoise_hair';
+export type ShopItemId =
+  | 'shop_neon_hair'
+  | 'shop_mint_top'
+  | 'shop_sunset_hair'
+  | 'shop_midnight_top'
+  | 'shop_rose_top'
+  | 'shop_turquoise_hair';
 export type ProductId = ShopItemId | 'set_neon' | 'set_dusk' | 'set_rose' | 'pro' | 'freeze' | 'gift';
 
 export type ShopItem = { id: ShopItemId; part: AvatarPart; choice: string };
-export type Product = { id: ProductId; stars: number; kind: 'item' | 'set' | 'pro' | 'freeze' | 'gift'; unlocks: ShopItemId[] };
+export type Product = {
+  id: ProductId;
+  stars: number;
+  kind: 'item' | 'set' | 'pro' | 'freeze' | 'gift';
+  unlocks: ShopItemId[];
+};
 
 export const SHOP_ITEMS: readonly ShopItem[] = [
   { id: 'shop_neon_hair', part: 'hair', choice: '#39ff14' },
@@ -16,7 +27,7 @@ export const SHOP_ITEMS: readonly ShopItem[] = [
   { id: 'shop_sunset_hair', part: 'hair', choice: '#ff5e62' },
   { id: 'shop_midnight_top', part: 'top', choice: '#191970' },
   { id: 'shop_rose_top', part: 'top', choice: '#b76e79' },
-  { id: 'shop_turquoise_hair', part: 'hair', choice: '#00ced1' }
+  { id: 'shop_turquoise_hair', part: 'hair', choice: '#00ced1' },
 ];
 
 export const ITEM_STARS = 25;
@@ -34,7 +45,7 @@ export const PRODUCTS: readonly Product[] = [
   { id: 'set_neon', stars: SET_STARS, kind: 'set', unlocks: ['shop_neon_hair', 'shop_mint_top'] },
   { id: 'set_dusk', stars: SET_STARS, kind: 'set', unlocks: ['shop_sunset_hair', 'shop_midnight_top'] },
   { id: 'set_rose', stars: SET_STARS, kind: 'set', unlocks: ['shop_rose_top', 'shop_turquoise_hair'] },
-  ...SHOP_ITEMS.map((item): Product => ({ id: item.id, stars: ITEM_STARS, kind: 'item', unlocks: [item.id] }))
+  ...SHOP_ITEMS.map((item): Product => ({ id: item.id, stars: ITEM_STARS, kind: 'item', unlocks: [item.id] })),
 ];
 
 export function product(id: string): Product | undefined {

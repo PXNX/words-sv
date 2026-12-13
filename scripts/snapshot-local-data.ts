@@ -15,7 +15,9 @@ const store = new Map<string, string>();
   removeItem: (k: string) => void store.delete(k),
   clear: () => store.clear(),
   key: (i: number) => [...store.keys()][i] ?? null,
-  get length() { return store.size; },
+  get length() {
+    return store.size;
+  },
 };
 const root = process.argv[2]!;
 const ledger = await import(`${root}/src/lib/review/ledger.ts`);
@@ -31,9 +33,13 @@ localStorage.setItem('wordcircle-language-v1', 'de');
 localStorage.setItem('wordcircle-interface-locale-v1', 'en');
 localStorage.setItem('wordcircle-first-name-v1', 'Alex');
 localStorage.setItem('wordcircle-daily-goal-v1', '8');
-const chosen = Object.fromEntries(avatar.avatarParts.map((part: string) => [part, avatar.avatarChoices[part][1] ?? avatar.avatarChoices[part][0]]));
+const chosen = Object.fromEntries(
+  avatar.avatarParts.map((part: string) => [part, avatar.avatarChoices[part][1] ?? avatar.avatarChoices[part][0]]),
+);
 localStorage.setItem('wordcircle-avatar-v1', JSON.stringify(chosen));
-const parsedAvatar = avatar.parseAvatar(localStorage.getItem('wordcircle-avatar-v1')); if (Object.entries(chosen).some(([part, choice]) => parsedAvatar[part] !== choice)) throw new Error('avatar changed by v1.0.0');
+const parsedAvatar = avatar.parseAvatar(localStorage.getItem('wordcircle-avatar-v1'));
+if (Object.entries(chosen).some(([part, choice]) => parsedAvatar[part] !== choice))
+  throw new Error('avatar changed by v1.0.0');
 
 let progress: Record<string, unknown> = {};
 const words = ['HAUS', 'BAUM', 'KATZE', 'HUND', 'WASSER', 'BROT'];

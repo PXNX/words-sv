@@ -1,13 +1,16 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-	"bunVersion": "1.4.x",
-	"installCommand": "bun install --frozen-lockfile",
-	"buildCommand": "bun run build",
+  "bunVersion": "1.4.x",
+  "installCommand": "bun install --frozen-lockfile",
+  "buildCommand": "bun run build",
   "outputDirectory": "build",
   "routes": [
     { "handle": "filesystem" },
-    { "src": "/(circle(?:/definitions)?|wordle|hangman|anagram|pairs|scribble|taboo|vocab|sentence(?:/full)?|pronunciation|shadowing|speaking|conversation|alltag|grammar(?:/topics)?|stories|reading|listen|listening-lab|profile|invite|join|progress|repeat|stats|settings(?:/voices)?|script|changelog|placement|mock|dictionary|insights|admin|credits|privacy|imprint|terms|withdrawal)/?", "dest": "/$1/index.html" },
+    {
+      "src": "/(circle(?:/definitions)?|wordle|hangman|anagram|pairs|scribble|taboo|vocab|sentence(?:/full)?|pronunciation|shadowing|speaking|conversation|alltag|grammar(?:/topics)?|stories|reading|listen|listening-lab|profile|invite|join|progress|repeat|stats|settings(?:/voices)?|script|changelog|placement|mock|dictionary|insights|admin|credits|privacy|imprint|terms|withdrawal)/?",
+      "dest": "/$1/index.html"
+    },
     { "src": "/datenschutz/?", "status": 308, "headers": { "Location": "/privacy" } },
     { "src": "/impressum/?", "status": 308, "headers": { "Location": "/imprint" } },
     { "src": "/bedingungen/?", "status": 308, "headers": { "Location": "/terms" } },

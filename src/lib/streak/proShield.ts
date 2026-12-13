@@ -16,7 +16,13 @@ export function proCovers(proUntil: number | null | undefined, dateKey: string):
 }
 
 /** Bridges a missed `yesterday` with the week's shield; null when the shield cannot be used. */
-export function useProShield(yesterday: string, proUntil: number | null | undefined, shieldWeek: string | null | undefined): { lastQualifiedDay: string; proShieldWeek: string } | null {
+export function useProShield(
+  yesterday: string,
+  proUntil: number | null | undefined,
+  shieldWeek: string | null | undefined,
+): { lastQualifiedDay: string; proShieldWeek: string } | null {
   const week = isoWeek(yesterday);
-  return proCovers(proUntil, yesterday) && shieldWeek !== week ? { lastQualifiedDay: yesterday, proShieldWeek: week } : null;
+  return proCovers(proUntil, yesterday) && shieldWeek !== week
+    ? { lastQualifiedDay: yesterday, proShieldWeek: week }
+    : null;
 }

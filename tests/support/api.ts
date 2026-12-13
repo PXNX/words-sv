@@ -27,7 +27,7 @@ export function responseCapture() {
     json(body: unknown) {
       result.body = body;
       return res as unknown as ApiResponse;
-    }
+    },
   };
   return res;
 }

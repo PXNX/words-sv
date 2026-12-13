@@ -1,11 +1,38 @@
 import { describe, expect, it } from 'vitest';
-import { appendMockResult, bestMockResult, buildMockTest, comprehensionTexts, eliminateWrongOption, formatClock, mockBand, mockMistakes, mockTrend, recentMockResults, mockSections, MOCK_LENGTH_SIZES, MOCK_QUICK_SIZES, MOCK_SIZES, MOCK_SPEAKING_SECONDS, parseMockLength, MOCK_WRITING_SECONDS, parseMockResults, scoreMockTest, sectionGuide, sectionSeconds, weakMockSections, writingStarter } from '../src/lib/assessment/mockTest';
+import {
+  appendMockResult,
+  bestMockResult,
+  buildMockTest,
+  comprehensionTexts,
+  eliminateWrongOption,
+  formatClock,
+  mockBand,
+  mockMistakes,
+  mockTrend,
+  recentMockResults,
+  mockSections,
+  MOCK_LENGTH_SIZES,
+  MOCK_QUICK_SIZES,
+  MOCK_SIZES,
+  MOCK_SPEAKING_SECONDS,
+  parseMockLength,
+  MOCK_WRITING_SECONDS,
+  parseMockResults,
+  scoreMockTest,
+  sectionGuide,
+  sectionSeconds,
+  weakMockSections,
+  writingStarter,
+} from '../src/lib/assessment/mockTest';
 import { seededRandom } from '../src/lib/assessment/placement';
 import a1 from '../src/lib/data/de.a1.json';
 import b1 from '../src/lib/data/de.b1.json';
 import type { ExamAnswer } from '../src/lib/assessment/examItems';
 
-type Entries = Record<string, { definition?: string; type?: string; genus?: 'masculine' | 'feminine' | 'neuter'; article?: string }>;
+type Entries = Record<
+  string,
+  { definition?: string; type?: string; genus?: 'masculine' | 'feminine' | 'neuter'; article?: string }
+>;
 
 describe('mock test', () => {
   it('builds every section for German without asking a word twice', () => {
@@ -28,13 +55,27 @@ describe('mock test', () => {
 
   it('passes with right answers and a good text, and fails on a weak section', () => {
     const test = buildMockTest('de', 'b1', b1 as Entries, seededRandom(6));
-    const right = (section: 'reading' | 'listening' | 'language'): ExamAnswer[] => test.items[section].map((item) => ({ item, chosen: item.correct }));
-    const text = 'Ich arbeite seit einem Jahr von zu Hause, und meiner Meinung nach hat das viele Vorteile. Zuerst spare ich jeden Tag eine Stunde, weil ich nicht mit dem Zug fahren muss. Außerdem kann ich mir die Zeit besser einteilen. Obwohl ich meine Kollegen manchmal vermisse, bin ich zufriedener als früher. Trotzdem gibt es auch Nachteile: Man bewegt sich weniger, und die Grenze zwischen Arbeit und Freizeit verschwimmt. Deshalb gehe ich jeden Abend spazieren. Ein Beispiel aus meinem Alltag zeigt das gut: Letzte Woche habe ich bis spät in die Nacht gearbeitet, aber danach habe ich mir einen freien Vormittag genommen.';
-    const passed = scoreMockTest(test, { reading: right('reading'), listening: right('listening'), language: right('language') }, text, 'de', 1);
+    const right = (section: 'reading' | 'listening' | 'language'): ExamAnswer[] =>
+      test.items[section].map((item) => ({ item, chosen: item.correct }));
+    const text =
+      'Ich arbeite seit einem Jahr von zu Hause, und meiner Meinung nach hat das viele Vorteile. Zuerst spare ich jeden Tag eine Stunde, weil ich nicht mit dem Zug fahren muss. Außerdem kann ich mir die Zeit besser einteilen. Obwohl ich meine Kollegen manchmal vermisse, bin ich zufriedener als früher. Trotzdem gibt es auch Nachteile: Man bewegt sich weniger, und die Grenze zwischen Arbeit und Freizeit verschwimmt. Deshalb gehe ich jeden Abend spazieren. Ein Beispiel aus meinem Alltag zeigt das gut: Letzte Woche habe ich bis spät in die Nacht gearbeitet, aber danach habe ich mir einen freien Vormittag genommen.';
+    const passed = scoreMockTest(
+      test,
+      { reading: right('reading'), listening: right('listening'), language: right('language') },
+      text,
+      'de',
+      1,
+    );
     expect(passed.sections.reading).toBe(1);
     expect(passed.sections.writing).toBeGreaterThan(0.6);
     expect(passed.passed).toBe(true);
-    const noWriting = scoreMockTest(test, { reading: right('reading'), listening: right('listening'), language: right('language') }, '', 'de', 2);
+    const noWriting = scoreMockTest(
+      test,
+      { reading: right('reading'), listening: right('listening'), language: right('language') },
+      '',
+      'de',
+      2,
+    );
     expect(noWriting.total).toBeGreaterThanOrEqual(0.6);
     expect(noWriting.passed).toBe(false);
   });
@@ -59,16 +100,32 @@ describe('mock test', () => {
     const test = buildMockTest('de', 'a1', a1 as Entries, seededRandom(9));
     expect(mockSections(test, { speaking: true }).at(-1)).toBe('speaking');
     expect(test.speaking.de).toBeTruthy();
-    const withSpeech = scoreMockTest(test, {}, '', 'de', 1, 'ich heiße anna und ich komme aus spanien ich wohne in berlin und ich lerne deutsch');
+    const withSpeech = scoreMockTest(
+      test,
+      {},
+      '',
+      'de',
+      1,
+      'ich heiße anna und ich komme aus spanien ich wohne in berlin und ich lerne deutsch',
+    );
     expect(withSpeech.sections.speaking).toBeGreaterThan(0);
     expect(scoreMockTest(test, {}, '', 'de', 1).sections.speaking).toBeUndefined();
   });
 
   it('asks comprehension questions on a text when the level has one', () => {
-    const question = (prompt: string) => ({ prompt, options: ['richtig', 'falsch', 'steht nicht im Text'], answer: 'richtig' });
+    const question = (prompt: string) => ({
+      prompt,
+      options: ['richtig', 'falsch', 'steht nicht im Text'],
+      answer: 'richtig',
+    });
     const texts = [
       { id: 'short', title: 'Kurz', blocks: ['…'], questions: [question('Eins?')] },
-      { id: 'long', title: 'Lang', blocks: ['…'], questions: [question('Eins?'), question('Zwei?'), question('Drei?'), question('Vier?')] }
+      {
+        id: 'long',
+        title: 'Lang',
+        blocks: ['…'],
+        questions: [question('Eins?'), question('Zwei?'), question('Drei?'), question('Vier?')],
+      },
     ];
     expect(comprehensionTexts(texts).map((text) => text.id)).toEqual(['long']);
     const test = buildMockTest('de', 'a1', a1 as Entries, seededRandom(10), texts);
@@ -94,19 +151,41 @@ describe('mock test', () => {
   });
 
   it('weights weak words first when building a test', () => {
-    const weighted = buildMockTest('en', 'a1', a1 as Entries, seededRandom(11), [], new Map([['Haus', 100], ['Kind', 80]]));
+    const weighted = buildMockTest(
+      'en',
+      'a1',
+      a1 as Entries,
+      seededRandom(11),
+      [],
+      new Map([
+        ['Haus', 100],
+        ['Kind', 80],
+      ]),
+    );
     const words = weighted.items.reading.map((item) => item.word);
     expect(words.slice(0, 4)).toEqual(expect.arrayContaining(['Haus', 'Kind']));
   });
 
   it('eliminates one wrong option and reports mistakes', () => {
-    const item = { id: 'x', kind: 'meaning' as const, level: 'a1' as const, word: 'x', options: ['right', 'w1', 'w2'], correct: 'right' };
+    const item = {
+      id: 'x',
+      kind: 'meaning' as const,
+      level: 'a1' as const,
+      word: 'x',
+      options: ['right', 'w1', 'w2'],
+      correct: 'right',
+    };
     const eliminated = eliminateWrongOption(item, () => 0);
     expect(eliminated).not.toBe('right');
     expect(['w1', 'w2']).toContain(eliminated);
 
     const test = buildMockTest('de', 'a1', a1 as Entries, seededRandom(12));
-    const answers = { reading: test.items.reading.map((entry, index) => ({ item: entry, chosen: index === 0 ? entry.correct : entry.options.find((o) => o !== entry.correct) ?? null })) };
+    const answers = {
+      reading: test.items.reading.map((entry, index) => ({
+        item: entry,
+        chosen: index === 0 ? entry.correct : (entry.options.find((o) => o !== entry.correct) ?? null),
+      })),
+    };
     const result = scoreMockTest(test, answers, '', 'de', 1);
     const mistakes = mockMistakes(test, answers);
     expect(mistakes.length).toBeGreaterThan(0);
@@ -134,7 +213,14 @@ describe('exam timing', () => {
 });
 
 describe('mock history', () => {
-  const result = (at: number, total: number, lang = 'de') => ({ at, lang, level: 'a1' as const, sections: {}, total, passed: total >= 0.6 });
+  const result = (at: number, total: number, lang = 'de') => ({
+    at,
+    lang,
+    level: 'a1' as const,
+    sections: {},
+    total,
+    passed: total >= 0.6,
+  });
 
   it('lists the newest attempts first, by language', () => {
     const results = [result(1, 0.4), result(3, 0.7), result(2, 0.5), result(4, 0.9, 'en')];
@@ -161,7 +247,9 @@ describe('result band', () => {
 
 describe('exam length', () => {
   it('builds a shorter test with the quick sizes, and the full one by default', () => {
-    const entries = Object.fromEntries(Array.from({ length: 40 }, (_, index) => [`Wort${index}`, { definition: `Bedeutung ${index}`, type: 'noun' }]));
+    const entries = Object.fromEntries(
+      Array.from({ length: 40 }, (_, index) => [`Wort${index}`, { definition: `Bedeutung ${index}`, type: 'noun' }]),
+    );
     const random = seededRandom(7);
     const quick = buildMockTest('de', 'a1', entries as Entries, random, [], undefined, MOCK_LENGTH_SIZES.quick);
     expect(quick.items.reading).toHaveLength(MOCK_QUICK_SIZES.reading);

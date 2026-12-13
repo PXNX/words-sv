@@ -1,7 +1,20 @@
 import { describe, expect, it } from 'vitest';
 import {
-  LEARNING_FORMAT_TAGS, formatCurrency, formatDate, formatList, formatMoment, formatNumber, formatOrdinal,
-  formatRelative, formatTime, formatWeekday, isolateLtr, learningContext, resolveFormatContext, weekStart, type FormatKind
+  LEARNING_FORMAT_TAGS,
+  formatCurrency,
+  formatDate,
+  formatList,
+  formatMoment,
+  formatNumber,
+  formatOrdinal,
+  formatRelative,
+  formatTime,
+  formatWeekday,
+  isolateLtr,
+  learningContext,
+  resolveFormatContext,
+  weekStart,
+  type FormatKind,
 } from '../src/lib/format/format';
 import { numberToWords, ordinalToWords, timeToWords } from '../src/lib/format/spoken';
 
@@ -12,21 +25,54 @@ const en = learningContext('en');
 
 describe('format context', () => {
   it('follows the learned language by default with Gregorian dates and Western digits', () => {
-    expect(resolveFormatContext({ learningLanguage: 'de', interfaceLocale: 'fa', source: 'learning', interfaceCalendar: 'persian', interfaceDigits: 'native' }))
-      .toEqual({ locale: 'de-DE', calendar: 'gregory', numberingSystem: 'latn', learning: true });
+    expect(
+      resolveFormatContext({
+        learningLanguage: 'de',
+        interfaceLocale: 'fa',
+        source: 'learning',
+        interfaceCalendar: 'persian',
+        interfaceDigits: 'native',
+      }),
+    ).toEqual({ locale: 'de-DE', calendar: 'gregory', numberingSystem: 'latn', learning: true });
   });
 
   it('uses the interface locale with explicit calendar and digits when asked', () => {
-    const fa = resolveFormatContext({ learningLanguage: 'de', interfaceLocale: 'fa', source: 'interface', interfaceCalendar: 'persian', interfaceDigits: 'native' });
+    const fa = resolveFormatContext({
+      learningLanguage: 'de',
+      interfaceLocale: 'fa',
+      source: 'interface',
+      interfaceCalendar: 'persian',
+      interfaceDigits: 'native',
+    });
     expect(fa).toEqual({ locale: 'fa', calendar: 'persian', numberingSystem: 'arabext', learning: false });
     expect(formatNumber(fa, 12)).toBe('۱۲');
-    const ar = resolveFormatContext({ learningLanguage: 'de', interfaceLocale: 'ar', source: 'interface', interfaceCalendar: 'persian', interfaceDigits: 'latn' });
+    const ar = resolveFormatContext({
+      learningLanguage: 'de',
+      interfaceLocale: 'ar',
+      source: 'interface',
+      interfaceCalendar: 'persian',
+      interfaceDigits: 'latn',
+    });
     expect(ar.calendar).toBe('gregory');
     expect(formatNumber(ar, 12)).toBe('12');
   });
 
   it('has one convention per learned language', () => {
-    expect(Object.keys(LEARNING_FORMAT_TAGS).sort()).toEqual(['ar', 'de', 'el', 'en', 'es', 'fa', 'fr', 'it', 'ja', 'pt', 'ru', 'uk', 'zh']);
+    expect(Object.keys(LEARNING_FORMAT_TAGS).sort()).toEqual([
+      'ar',
+      'de',
+      'el',
+      'en',
+      'es',
+      'fa',
+      'fr',
+      'it',
+      'ja',
+      'pt',
+      'ru',
+      'uk',
+      'zh',
+    ]);
   });
 });
 
@@ -49,10 +95,20 @@ describe('formatters', () => {
 
   it('formats ordinals per language', () => {
     const cases: Array<[Parameters<typeof learningContext>[0], number, string]> = [
-      ['de', 6, '6.'], ['en', 1, '1st'], ['en', 2, '2nd'], ['en', 3, '3rd'], ['en', 11, '11th'], ['en', 22, '22nd'],
-      ['fr', 1, '1er'], ['fr', 6, '6e'], ['es', 6, '6.º'], ['it', 6, '6º'], ['uk', 6, '6-й']
+      ['de', 6, '6.'],
+      ['en', 1, '1st'],
+      ['en', 2, '2nd'],
+      ['en', 3, '3rd'],
+      ['en', 11, '11th'],
+      ['en', 22, '22nd'],
+      ['fr', 1, '1er'],
+      ['fr', 6, '6e'],
+      ['es', 6, '6.º'],
+      ['it', 6, '6º'],
+      ['uk', 6, '6-й'],
     ];
-    for (const [language, value, expected] of cases) expect(formatOrdinal(learningContext(language), value)).toBe(expected);
+    for (const [language, value, expected] of cases)
+      expect(formatOrdinal(learningContext(language), value)).toBe(expected);
   });
 
   it('shows only the time for today', () => {
@@ -67,7 +123,17 @@ describe('formatters', () => {
   });
 
   it('names every format kind', () => {
-    const kinds = ['date', 'time', 'dateTime', 'weekday', 'number', 'currency', 'relative', 'list', 'ordinal'] as const satisfies readonly FormatKind[];
+    const kinds = [
+      'date',
+      'time',
+      'dateTime',
+      'weekday',
+      'number',
+      'currency',
+      'relative',
+      'list',
+      'ordinal',
+    ] as const satisfies readonly FormatKind[];
     expect(new Set(kinds).size).toBe(9);
   });
 });

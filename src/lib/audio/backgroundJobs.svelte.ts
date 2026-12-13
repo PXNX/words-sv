@@ -8,10 +8,23 @@
 // `done`/`total` count the current piece of work; `step`/`steps` count pieces in a multi-part job.
 export type JobProgress = { done: number; total: number; step?: number; steps?: number; detail?: string };
 export type JobStatus = 'running' | 'done' | 'failed' | 'cancelled';
-export type JobView = { key: string; label: string; route: string; status: JobStatus; progress: JobProgress; startedAt: number; finishedAt?: number };
+export type JobView = {
+  key: string;
+  label: string;
+  route: string;
+  status: JobStatus;
+  progress: JobProgress;
+  startedAt: number;
+  finishedAt?: number;
+};
 export type JobControl = { cancelled: () => boolean; progress: (progress: JobProgress) => void };
 
-type Entry = { view: JobView; promise: Promise<unknown>; cancelled: boolean; listeners: Set<(progress: JobProgress) => void> };
+type Entry = {
+  view: JobView;
+  promise: Promise<unknown>;
+  cancelled: boolean;
+  listeners: Set<(progress: JobProgress) => void>;
+};
 
 export const backgroundJobs = $state<{ jobs: JobView[] }>({ jobs: [] });
 const entries = new Map<string, Entry>();
@@ -24,7 +37,13 @@ function publish() {
  * Runs `work` as a background job, or joins the job already running under `key`. `onProgress`
  * hears every progress update of that job, also when it joins one that was started earlier.
  */
-export function runJob<T>(key: string, label: string, route: string, work: (control: JobControl) => Promise<T>, onProgress?: (progress: JobProgress) => void): Promise<T> {
+export function runJob<T>(
+  key: string,
+  label: string,
+  route: string,
+  work: (control: JobControl) => Promise<T>,
+  onProgress?: (progress: JobProgress) => void,
+): Promise<T> {
   const running = entries.get(key);
   if (running && running.view.status === 'running') {
     if (onProgress) {
@@ -37,7 +56,7 @@ export function runJob<T>(key: string, label: string, route: string, work: (cont
     view: { key, label, route, status: 'running', progress: { done: 0, total: 0 }, startedAt: Date.now() },
     promise: Promise.resolve(),
     cancelled: false,
-    listeners: new Set(onProgress ? [onProgress] : [])
+    listeners: new Set(onProgress ? [onProgress] : []),
   };
   const control: JobControl = {
     cancelled: () => entry.cancelled,
@@ -46,7 +65,7 @@ export function runJob<T>(key: string, label: string, route: string, work: (cont
       entry.view.progress = progress;
       for (const listener of entry.listeners) listener(progress);
       publish();
-    }
+    },
   };
   entry.promise = (async () => {
     try {

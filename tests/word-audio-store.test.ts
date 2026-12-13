@@ -8,7 +8,13 @@ async function fresh({ database = true } = {}) {
   return await import('../src/lib/audio/wordAudioStore');
 }
 
-const clip = (samples: number[]) => ({ samples: Int16Array.from(samples), sampleRate: 24_000, playbackRate: 1, volume: 1, savedAt: 7 });
+const clip = (samples: number[]) => ({
+  samples: Int16Array.from(samples),
+  sampleRate: 24_000,
+  playbackRate: 1,
+  volume: 1,
+  savedAt: 7,
+});
 
 afterEach(() => vi.unstubAllGlobals());
 

@@ -50,7 +50,11 @@ async function sizeOf(url: string, cache: Cache): Promise<number | null> {
 }
 
 /** The whole file as bytes, from the cache where possible, resuming any partial download. */
-export async function resumableDownload(url: string, cacheName: string, onProgress?: DownloadProgress): Promise<Uint8Array> {
+export async function resumableDownload(
+  url: string,
+  cacheName: string,
+  onProgress?: DownloadProgress,
+): Promise<Uint8Array> {
   const cache = await caches.open(cacheName);
   const whole = await cache.match(url);
   if (whole) {
@@ -101,7 +105,8 @@ export async function isDownloaded(url: string, cacheName: string): Promise<bool
   if (await cache.match(url)) return true;
   const total = await sizeOf(url, cache);
   if (!total) return false;
-  for (let index = 0; index < Math.ceil(total / CHUNK_BYTES); index += 1) if (!(await cache.match(chunkKey(url, index)))) return false;
+  for (let index = 0; index < Math.ceil(total / CHUNK_BYTES); index += 1)
+    if (!(await cache.match(chunkKey(url, index)))) return false;
   return true;
 }
 

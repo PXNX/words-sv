@@ -8,7 +8,7 @@ export const GRAMMAR = {
     noun: {
       case: ['nominativ', 'akkusativ', 'dativ', 'genitiv'],
       gender: ['maskulin', 'feminin', 'neutrum'],
-      number: ['singular', 'plural']
+      number: ['singular', 'plural'],
     },
     verb: {
       person: ['1', '2', '3'],
@@ -17,22 +17,22 @@ export const GRAMMAR = {
       mood: ['indikativ', 'konjunktiv-i', 'konjunktiv-ii', 'imperativ'],
       voice: ['aktiv', 'vorgangspassiv', 'zustandspassiv'],
       form: ['finit', 'infinitiv', 'partizip-i', 'partizip-ii', 'zu-infinitiv'],
-      type: ['schwach', 'stark', 'gemischt', 'modal', 'trennbar', 'untrennbar']
+      type: ['schwach', 'stark', 'gemischt', 'modal', 'trennbar', 'untrennbar'],
     },
     adjective: {
       declension: ['stark', 'schwach', 'gemischt'],
       degree: ['positiv', 'komparativ', 'superlativ'],
-      usage: ['attributiv', 'praedikativ', 'adverbial']
-    }
+      usage: ['attributiv', 'praedikativ', 'adverbial'],
+    },
   },
   en: {
     verb: {
       tense: ['present', 'past', 'future'],
       aspect: ['simple', 'continuous', 'perfect', 'perfect-continuous'],
-      voice: ['active', 'passive']
+      voice: ['active', 'passive'],
     },
-    adjective: { degree: ['positive', 'comparative', 'superlative'] }
-  }
+    adjective: { degree: ['positive', 'comparative', 'superlative'] },
+  },
 } as const satisfies Record<string, Partial<Record<string, Record<string, readonly string[]>>>>;
 
 type G = typeof GRAMMAR;
@@ -56,7 +56,7 @@ export function featureKey<L extends GrammarLang, P extends PosOf<L>, C extends 
   lang: L,
   pos: P,
   category: C,
-  value: ValueOf<L, P, C>
+  value: ValueOf<L, P, C>,
 ): FeatureKey {
   return `${lang}:${pos}:${category}:${String(value)}` as FeatureKey;
 }
@@ -103,7 +103,13 @@ export function labelKey(key: FeatureKey): `grammar_feature_${string}` {
 }
 
 /** Message keys for a feature's category ("Kasus") and value ("Dativ"), shown as "Kasus · Dativ". */
-export function labelKeys(key: FeatureKey): { category: `grammar_category_${string}`; value: `grammar_value_${string}` } {
+export function labelKeys(key: FeatureKey): {
+  category: `grammar_category_${string}`;
+  value: `grammar_value_${string}`;
+} {
   const { lang, pos, category, value } = parseFeatureKey(key);
-  return { category: `grammar_category_${pos}_${category}`, value: `grammar_value_${lang}_${value.replace(/-/gu, '_')}` };
+  return {
+    category: `grammar_category_${pos}_${category}`,
+    value: `grammar_value_${lang}_${value.replace(/-/gu, '_')}`,
+  };
 }

@@ -9,7 +9,17 @@ describe('listening lab', () => {
 
   it('has requested accent profiles', () => {
     const ids = ACCENT_PROFILES.map((a) => a.id);
-    expect(ids).toEqual(expect.arrayContaining(['en-scotland', 'en-india', 'en-au', 'en-manchester', 'de-bavaria', 'de-swiss', 'de-berlin']));
+    expect(ids).toEqual(
+      expect.arrayContaining([
+        'en-scotland',
+        'en-india',
+        'en-au',
+        'en-manchester',
+        'de-bavaria',
+        'de-swiss',
+        'de-berlin',
+      ]),
+    );
   });
 
   it('filters accents by language', () => {
@@ -25,7 +35,7 @@ describe('listening lab', () => {
   it('pickVoice prefers matching hint', () => {
     const voices = [
       { lang: 'en-US', name: 'US' },
-      { lang: 'en-IN', name: 'Indian' }
+      { lang: 'en-IN', name: 'Indian' },
     ] as SpeechSynthesisVoice[];
     const profile = ACCENT_PROFILES.find((a) => a.id === 'en-india')!;
     expect(pickVoice(voices, profile)?.lang).toBe('en-IN');

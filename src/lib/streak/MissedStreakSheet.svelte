@@ -23,19 +23,29 @@
   const linked = $derived(cloudSync.linked === true || storeState.linked === true);
 
   function seen(dateKey: string): boolean {
-    try { return localStorage.getItem(SEEN_KEY) === dateKey; } catch { return true; }
+    try {
+      return localStorage.getItem(SEEN_KEY) === dateKey;
+    } catch {
+      return true;
+    }
   }
   $effect(() => {
     if (!repair || proActive() || seen(repair.dateKey)) return;
     open = true;
-    try { localStorage.setItem(SEEN_KEY, repair.dateKey); } catch { /* shown again next time */ }
+    try {
+      localStorage.setItem(SEEN_KEY, repair.dateKey);
+    } catch {
+      /* shown again next time */
+    }
   });
 </script>
 
 {#if repair}
   <BottomSheet bind:open title={m.streak_missed_title({}, locale)}>
     <p class="missed-text">{m.streak_repair_hint({ count: repair.streakCount, need: REPAIR_WORDS }, locale)}</p>
-    <a class="btn-play btn-play-ink missed-repair" href="/vocab?repair=1" onclick={() => (open = false)}>{m.streak_repair_cta({}, locale)}</a>
+    <a class="btn-play btn-play-ink missed-repair" href="/vocab?repair=1" onclick={() => (open = false)}
+      >{m.streak_repair_cta({}, locale)}</a
+    >
     <div class="missed-offers">
       <FreezeCard showSignIn={false} />
       <ProCard showSignIn={false} />
@@ -45,7 +55,18 @@
 {/if}
 
 <style>
-  .missed-text { margin:0;font-size:.9rem;font-weight:700;line-height:1.45; }
-  .missed-repair { justify-self:start; }
-  .missed-offers { display:grid;gap:.6rem;width:100%; }
+  .missed-text {
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 700;
+    line-height: 1.45;
+  }
+  .missed-repair {
+    justify-self: start;
+  }
+  .missed-offers {
+    display: grid;
+    gap: 0.6rem;
+    width: 100%;
+  }
 </style>

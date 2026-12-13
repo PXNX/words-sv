@@ -6,12 +6,26 @@ const h = vi.hoisted(() => ({
   usesAi: vi.fn(() => true),
   checkLocalModel: vi.fn(async () => undefined),
   ensureLoaded: vi.fn(async () => true),
-  gradeWithLlm: vi.fn(async () => ({ score: 0.9, factors: [], verdict: 'high' as const, words: 5, sentences: 1, paragraphs: 1, source: 'llm' as const, comment: 'from the model' }))
+  gradeWithLlm: vi.fn(async () => ({
+    score: 0.9,
+    factors: [],
+    verdict: 'high' as const,
+    words: 5,
+    sentences: 1,
+    paragraphs: 1,
+    source: 'llm' as const,
+    comment: 'from the model',
+  })),
 }));
 vi.mock('#lib/conversation/localModel.svelte.js', () => ({ localModel: h.model, checkLocalModel: h.checkLocalModel }));
 vi.mock('#lib/conversation/aiChoice.svelte.js', () => ({ usesAi: h.usesAi }));
-vi.mock('#lib/conversation/openRouter.js', () => ({ isUsageLimitError: (error: unknown) => error instanceof Error && error.message === 'limit' }));
-vi.mock('../src/lib/sentence/llmGrader.js', () => ({ ensureLlmGraderLoaded: h.ensureLoaded, gradeWithLlm: h.gradeWithLlm }));
+vi.mock('#lib/conversation/openRouter.js', () => ({
+  isUsageLimitError: (error: unknown) => error instanceof Error && error.message === 'limit',
+}));
+vi.mock('../src/lib/sentence/llmGrader.js', () => ({
+  ensureLlmGraderLoaded: h.ensureLoaded,
+  gradeWithLlm: h.gradeWithLlm,
+}));
 
 import { grader, graderAvailability, gradesWithAi, runGrade } from '../src/lib/sentence/graderClient.svelte';
 

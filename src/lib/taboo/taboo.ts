@@ -36,9 +36,42 @@ function fold(value: string) {
 
 // Longest first: "Wohnungen" loses "ungen", not just "en".
 const SUFFIXES = [
-  'ungen', 'keiten', 'heiten', 'schaft', 'lichkeit', 'ung', 'keit', 'heit', 'lich', 'isch',
-  'erin', 'innen', 'chen', 'lein', 'bar', 'sam', 'ers', 'est', 'ern', 'em', 'er', 'es', 'en', 'et',
-  'st', 'te', 'ten', 'tet', 'ing', 'ed', 'ies', 'ly', 'e', 'n', 't', 's'
+  'ungen',
+  'keiten',
+  'heiten',
+  'schaft',
+  'lichkeit',
+  'ung',
+  'keit',
+  'heit',
+  'lich',
+  'isch',
+  'erin',
+  'innen',
+  'chen',
+  'lein',
+  'bar',
+  'sam',
+  'ers',
+  'est',
+  'ern',
+  'em',
+  'er',
+  'es',
+  'en',
+  'et',
+  'st',
+  'te',
+  'ten',
+  'tet',
+  'ing',
+  'ed',
+  'ies',
+  'ly',
+  'e',
+  'n',
+  't',
+  's',
 ];
 
 /**
@@ -158,7 +191,7 @@ const STOPWORDS = new Set(
   `
     .split(/\s+/u)
     .filter(Boolean)
-    .map(fold)
+    .map(fold),
 );
 
 export type DefinitionKeyword = { word: string; stem: string };
@@ -236,7 +269,7 @@ export function rateDescription(target: string, definition: string, text: string
     forbidden,
     matched,
     missed,
-    words: explanation.length
+    words: explanation.length,
   };
 }
 
@@ -247,7 +280,11 @@ export function tabooCandidates(words: readonly string[], definitions: Record<st
 }
 
 /** Draws the next word, avoiding the last few so a round does not repeat itself. */
-export function nextTabooWord(candidates: readonly string[], recent: readonly string[] = [], random: () => number = Math.random): string {
+export function nextTabooWord(
+  candidates: readonly string[],
+  recent: readonly string[] = [],
+  random: () => number = Math.random,
+): string {
   if (candidates.length === 0) return '';
   const fresh = candidates.filter((word) => !recent.includes(word));
   const pool = fresh.length > 0 ? fresh : candidates;

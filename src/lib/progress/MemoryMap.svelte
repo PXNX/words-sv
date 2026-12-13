@@ -24,8 +24,11 @@
   const words = $derived(wordPools[settings.lang][settings.vocabularyLevel]);
   const map = $derived(buildMemoryMap(settings.lang, words, ledger));
   const stageNames = $derived<Record<ItemStage, string>>({
-    mature: m.memory_stage_mature({}, locale), young: m.memory_stage_young({}, locale), learning: m.memory_stage_learning({}, locale),
-    leech: m.memory_stage_leech({}, locale), new: m.memory_stage_new({}, locale)
+    mature: m.memory_stage_mature({}, locale),
+    young: m.memory_stage_young({}, locale),
+    learning: m.memory_stage_learning({}, locale),
+    leech: m.memory_stage_leech({}, locale),
+    new: m.memory_stage_new({}, locale),
   });
   let selected = $state<MemoryTile | null>(null);
   let grid = $state<HTMLDivElement | null>(null);
@@ -92,7 +95,9 @@
   {#if map.tiles.length}
     <ul class="memory-legend">
       {#each MEMORY_STAGES as stage (stage)}
-        {#if map.counts[stage] > 0 || stage === 'new'}<li><i class="tile {stage}" aria-hidden="true"></i>{stageNames[stage]} <b>{num(map.counts[stage])}</b></li>{/if}
+        {#if map.counts[stage] > 0 || stage === 'new'}<li>
+            <i class="tile {stage}" aria-hidden="true"></i>{stageNames[stage]} <b>{num(map.counts[stage])}</b>
+          </li>{/if}
       {/each}
     </ul>
     <div class="memory-grid" role="group" aria-label={m.memory_title({}, locale)} bind:this={grid}>
@@ -119,14 +124,29 @@
         {#if picture}<span class="memory-picture" aria-hidden="true">{picture}</span>{/if}
         <div class="memory-detail-text">
           <p class="memory-word"><GenderedWord word={selected.word} language={settings.lang} /></p>
-          {#if wordDefinitions[settings.lang][selected.word]}<p class="memory-definition" lang={settings.lang} dir={scriptDirection(settings.lang)}>{wordDefinitions[settings.lang][selected.word]}</p>{/if}
-          <p class="memory-meta"><i class="tile {selected.stage}" aria-hidden="true"></i>{stageNames[selected.stage]} · {dueText(selected)}</p>
+          {#if wordDefinitions[settings.lang][selected.word]}<p
+              class="memory-definition"
+              lang={settings.lang}
+              dir={scriptDirection(settings.lang)}
+            >
+              {wordDefinitions[settings.lang][selected.word]}
+            </p>{/if}
+          <p class="memory-meta">
+            <i class="tile {selected.stage}" aria-hidden="true"></i>{stageNames[selected.stage]} · {dueText(selected)}
+          </p>
         </div>
-        <button type="button" class="btn-play btn-play-round btn-play-soft" onclick={() => speak(selected!.word)} aria-label={m.learning_listen({}, locale)}><IconVolume aria-hidden="true" /></button>
+        <button
+          type="button"
+          class="btn-play btn-play-round btn-play-soft"
+          onclick={() => speak(selected!.word)}
+          aria-label={m.learning_listen({}, locale)}><IconVolume aria-hidden="true" /></button
+        >
       </div>
     {/if}
     {#if map.due > 0}
-      <a class="btn-play btn-play-ink memory-cta" href="/vocab?due=1">{m.memory_practise({ count: num(map.due) }, locale)}</a>
+      <a class="btn-play btn-play-ink memory-cta" href="/vocab?due=1"
+        >{m.memory_practise({ count: num(map.due) }, locale)}</a
+      >
     {/if}
   {:else}
     <p class="memory-hint">{m.learning_unavailable({}, locale)}</p>
@@ -134,37 +154,188 @@
 </section>
 
 <style>
-  .memory { padding:.9rem 1rem 1rem;display:grid;gap:.6rem;font-family:var(--font-body); }
-  .memory header { display:flex;align-items:baseline;justify-content:space-between;gap:.6rem; }
-  .memory h2 { margin:0;color:var(--color-accent);font-size:var(--text-xs);font-weight:900;letter-spacing:.12em;text-transform:uppercase; }
-  .memory header strong { color:var(--text);font-family:var(--font-display);font-size:1.35rem;font-weight:400;line-height:1;font-variant-numeric:tabular-nums; }
-  .memory-hint { margin:0;color:var(--text-soft);font-size:var(--text-xs);font-weight:600;line-height:1.45; }
+  .memory {
+    padding: 0.9rem 1rem 1rem;
+    display: grid;
+    gap: 0.6rem;
+    font-family: var(--font-body);
+  }
+  .memory header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.6rem;
+  }
+  .memory h2 {
+    margin: 0;
+    color: var(--color-accent);
+    font-size: var(--text-xs);
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .memory header strong {
+    color: var(--text);
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 400;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .memory-hint {
+    margin: 0;
+    color: var(--text-soft);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    line-height: 1.45;
+  }
   /* At least 20 px per cell with a 4 px gap: the centres sit 24 px apart, the smallest a touch target may be. */
-  .memory-grid { display:grid;grid-template-columns:repeat(auto-fill,minmax(1.25rem,1fr));gap:4px; }
-  .tile { display:block;aspect-ratio:1;width:100%;min-width:0;padding:0;border:1.5px solid color-mix(in oklch,var(--text) 22%,transparent);border-radius:3px;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:scale var(--dur-quick) var(--ease-spring); }
+  .memory-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(1.25rem, 1fr));
+    gap: 4px;
+  }
+  .tile {
+    display: block;
+    aspect-ratio: 1;
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+    border: 1.5px solid color-mix(in oklch, var(--text) 22%, transparent);
+    border-radius: 3px;
+    background: transparent;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: scale var(--dur-quick) var(--ease-spring);
+  }
   /* Stage by colour and by shape: learning is a dot, young a rounded square, mature a full square, a leech a diamond. */
-  .tile.learning { border-color:transparent;border-radius:50%;background:var(--sun); }
-  .tile.young { border-color:transparent;border-radius:35%;background:color-mix(in oklch,var(--go) 62%,var(--paper)); }
-  .tile.mature { border-color:transparent;border-radius:2px;background:var(--go); }
-  .tile.leech { border-color:transparent;border-radius:2px;background:var(--no);rotate:45deg; }
-  .tile.due { box-shadow:0 0 0 1.5px var(--sun); }
-  .tile.selected { opacity:1 !important;scale:1.5;box-shadow:0 0 0 2px var(--text);z-index:1;position:relative; }
-  .tile:focus-visible { outline:2px solid var(--sun);outline-offset:2px; }
-  .memory-legend { display:flex;flex-wrap:wrap;gap:.3rem .9rem;margin:0;padding:0;list-style:none;color:var(--text-soft);font-size:var(--text-xs);font-weight:700; }
-  .memory-legend li { display:inline-flex;align-items:center;gap:.35rem; }
-  .memory-legend b { color:var(--text);font-variant-numeric:tabular-nums; }
-  .memory-legend .tile,.memory-meta .tile { flex:none;width:.75rem;cursor:default; }
+  .tile.learning {
+    border-color: transparent;
+    border-radius: 50%;
+    background: var(--sun);
+  }
+  .tile.young {
+    border-color: transparent;
+    border-radius: 35%;
+    background: color-mix(in oklch, var(--go) 62%, var(--paper));
+  }
+  .tile.mature {
+    border-color: transparent;
+    border-radius: 2px;
+    background: var(--go);
+  }
+  .tile.leech {
+    border-color: transparent;
+    border-radius: 2px;
+    background: var(--no);
+    rotate: 45deg;
+  }
+  .tile.due {
+    box-shadow: 0 0 0 1.5px var(--sun);
+  }
+  .tile.selected {
+    opacity: 1 !important;
+    scale: 1.5;
+    box-shadow: 0 0 0 2px var(--text);
+    z-index: 1;
+    position: relative;
+  }
+  .tile:focus-visible {
+    outline: 2px solid var(--sun);
+    outline-offset: 2px;
+  }
+  .memory-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 0.9rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--text-soft);
+    font-size: var(--text-xs);
+    font-weight: 700;
+  }
+  .memory-legend li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .memory-legend b {
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+  }
+  .memory-legend .tile,
+  .memory-meta .tile {
+    flex: none;
+    width: 0.75rem;
+    cursor: default;
+  }
   /* The detail sticks to the bottom of the scroll area, so a tapped tile high up in a long level
      shows its word right away instead of far below the grid. */
-  .memory-detail { position:sticky;inset-block-end:.6rem;z-index:1;display:flex;align-items:center;gap:.7rem;padding:.65rem .75rem;border:2px solid var(--line-soft);border-radius:14px;background:color-mix(in oklch,var(--sun-soft) 40%,#fffdf7);box-shadow:0 6px 18px rgb(0 0 0 / .12); }
-  .memory-picture { flex:none;font-size:2.2rem;line-height:1;font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif; }
-  .memory-detail-text { flex:1;min-width:0;display:grid;gap:.15rem; }
-  .memory-word { margin:0;color:var(--text);font-family:var(--font-display);font-size:1.35rem;line-height:1.15;overflow-wrap:anywhere; }
-  .memory-definition { margin:0;color:var(--text-soft);font-size:var(--text-xs);font-weight:600;line-height:1.4; }
-  .memory-meta { display:flex;align-items:center;gap:.35rem;margin:0;color:var(--text);font-size:var(--text-xs);font-weight:800; }
-  .memory-cta { justify-self:start; }
-  :global(html.dark) .memory-detail { background:color-mix(in oklch,var(--paper) 7%,#213a5d); }
-  :global(html.dark) .tile.young { background:color-mix(in oklch,#6fcf8e 50%,var(--surface)); }
-  :global(html.dark) .tile.mature { background:#6fcf8e; }
-  @media (prefers-reduced-motion:reduce) { .tile { transition:none; } }
+  .memory-detail {
+    position: sticky;
+    inset-block-end: 0.6rem;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.65rem 0.75rem;
+    border: 2px solid var(--line-soft);
+    border-radius: 14px;
+    background: color-mix(in oklch, var(--sun-soft) 40%, #fffdf7);
+    box-shadow: 0 6px 18px rgb(0 0 0 / 0.12);
+  }
+  .memory-picture {
+    flex: none;
+    font-size: 2.2rem;
+    line-height: 1;
+    font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+  }
+  .memory-detail-text {
+    flex: 1;
+    min-width: 0;
+    display: grid;
+    gap: 0.15rem;
+  }
+  .memory-word {
+    margin: 0;
+    color: var(--text);
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+  }
+  .memory-definition {
+    margin: 0;
+    color: var(--text-soft);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  .memory-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin: 0;
+    color: var(--text);
+    font-size: var(--text-xs);
+    font-weight: 800;
+  }
+  .memory-cta {
+    justify-self: start;
+  }
+  :global(html.dark) .memory-detail {
+    background: color-mix(in oklch, var(--paper) 7%, #213a5d);
+  }
+  :global(html.dark) .tile.young {
+    background: color-mix(in oklch, #6fcf8e 50%, var(--surface));
+  }
+  :global(html.dark) .tile.mature {
+    background: #6fcf8e;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tile {
+      transition: none;
+    }
+  }
 </style>

@@ -10,7 +10,8 @@ import { createLazyMessages, type Catalog } from './lazyMessages.js';
 
 const modules = import.meta.glob<Catalog>(['../paraglide/messages/*.js', '!../paraglide/messages/_index.js']);
 const loaders: Partial<Record<Locale, () => Promise<Catalog>>> = {};
-for (const [path, loader] of Object.entries(modules)) loaders[path.slice(path.lastIndexOf('/') + 1, -'.js'.length) as Locale] = loader;
+for (const [path, loader] of Object.entries(modules))
+  loaders[path.slice(path.lastIndexOf('/') + 1, -'.js'.length) as Locale] = loader;
 
 const messages = createLazyMessages<Locale>({ loaders, currentLocale: getLocale });
 

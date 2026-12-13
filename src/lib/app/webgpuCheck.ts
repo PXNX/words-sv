@@ -34,14 +34,33 @@ export interface AdapterLike {
 export interface DeviceLike {
   createBuffer(descriptor: { size: number; usage: number; mappedAtCreation?: boolean }): BufferLike;
   createShaderModule(descriptor: { code: string }): unknown;
-  createComputePipeline(descriptor: { layout: 'auto'; compute: { module: unknown; entryPoint: string } }): { getBindGroupLayout(index: number): unknown };
-  createBindGroup(descriptor: { layout: unknown; entries: Array<{ binding: number; resource: { buffer: BufferLike } }> }): unknown;
+  createComputePipeline(descriptor: { layout: 'auto'; compute: { module: unknown; entryPoint: string } }): {
+    getBindGroupLayout(index: number): unknown;
+  };
+  createBindGroup(descriptor: {
+    layout: unknown;
+    entries: Array<{ binding: number; resource: { buffer: BufferLike } }>;
+  }): unknown;
   createCommandEncoder(): {
-    beginComputePass(): { setPipeline(pipeline: unknown): void; setBindGroup(index: number, group: unknown): void; dispatchWorkgroups(count: number): void; end(): void };
-    copyBufferToBuffer(source: BufferLike, sourceOffset: number, destination: BufferLike, destinationOffset: number, size: number): void;
+    beginComputePass(): {
+      setPipeline(pipeline: unknown): void;
+      setBindGroup(index: number, group: unknown): void;
+      dispatchWorkgroups(count: number): void;
+      end(): void;
+    };
+    copyBufferToBuffer(
+      source: BufferLike,
+      sourceOffset: number,
+      destination: BufferLike,
+      destinationOffset: number,
+      size: number,
+    ): void;
     finish(): unknown;
   };
-  queue: { submit(buffers: unknown[]): void; writeBuffer(buffer: BufferLike, offset: number, data: ArrayBufferView): void };
+  queue: {
+    submit(buffers: unknown[]): void;
+    writeBuffer(buffer: BufferLike, offset: number, data: ArrayBufferView): void;
+  };
   destroy?(): void;
 }
 export interface BufferLike {
@@ -62,9 +81,21 @@ function withTimeout<T>(promise: Promise<T>, ms: number, reason: string): Promis
   return Promise.race([promise, new Promise<T>((_, reject) => setTimeout(() => reject(new Error(reason)), ms))]);
 }
 
-export async function runWebGpuCheck(gpu: GpuLike | undefined, { now = () => Date.now(), userAgent = '', timeoutMs = 8000 } = {}): Promise<WebGpuResult> {
+export async function runWebGpuCheck(
+  gpu: GpuLike | undefined,
+  { now = () => Date.now(), userAgent = '', timeoutMs = 8000 } = {},
+): Promise<WebGpuResult> {
   const started = now();
-  const result = (status: WebGpuStatus, extra: Partial<WebGpuResult> = {}): WebGpuResult => ({ status, gpu: null, f16: false, maxBufferMB: null, ...extra, ms: Math.max(0, now() - started), at: now(), userAgent });
+  const result = (status: WebGpuStatus, extra: Partial<WebGpuResult> = {}): WebGpuResult => ({
+    status,
+    gpu: null,
+    f16: false,
+    maxBufferMB: null,
+    ...extra,
+    ms: Math.max(0, now() - started),
+    at: now(),
+    userAgent,
+  });
   if (!gpu) return result('no-api');
   let adapter: AdapterLike | null;
   try {
@@ -77,7 +108,7 @@ export async function runWebGpuCheck(gpu: GpuLike | undefined, { now = () => Dat
   const facts = {
     gpu: [info.vendor, info.architecture || info.description].filter(Boolean).join(' ') || null,
     f16: adapter.features.has('shader-f16'),
-    maxBufferMB: adapter.limits?.maxBufferSize ? Math.round(adapter.limits.maxBufferSize / 1_048_576) : null
+    maxBufferMB: adapter.limits?.maxBufferSize ? Math.round(adapter.limits.maxBufferSize / 1_048_576) : null,
   };
   let device: DeviceLike;
   try {
@@ -90,8 +121,14 @@ export async function runWebGpuCheck(gpu: GpuLike | undefined, { now = () => Dat
     const storage = device.createBuffer({ size: bytes, usage: USAGE.STORAGE | USAGE.COPY_SRC | USAGE.COPY_DST });
     const readback = device.createBuffer({ size: bytes, usage: USAGE.MAP_READ | USAGE.COPY_DST });
     device.queue.writeBuffer(storage, 0, new Float32Array(INPUT));
-    const pipeline = device.createComputePipeline({ layout: 'auto', compute: { module: device.createShaderModule({ code: SHADER }), entryPoint: 'main' } });
-    const group = device.createBindGroup({ layout: pipeline.getBindGroupLayout(0), entries: [{ binding: 0, resource: { buffer: storage } }] });
+    const pipeline = device.createComputePipeline({
+      layout: 'auto',
+      compute: { module: device.createShaderModule({ code: SHADER }), entryPoint: 'main' },
+    });
+    const group = device.createBindGroup({
+      layout: pipeline.getBindGroupLayout(0),
+      entries: [{ binding: 0, resource: { buffer: storage } }],
+    });
     const encoder = device.createCommandEncoder();
     const pass = encoder.beginComputePass();
     pass.setPipeline(pipeline);
@@ -106,7 +143,9 @@ export async function runWebGpuCheck(gpu: GpuLike | undefined, { now = () => Dat
     storage.destroy?.();
     readback.destroy?.();
     const correct = output.length === INPUT.length && output.every((value, index) => value === INPUT[index]! * 2);
-    return correct ? result('ok', facts) : result('compute-failed', { ...facts, error: `wrong result ${output.join(',')}` });
+    return correct
+      ? result('ok', facts)
+      : result('compute-failed', { ...facts, error: `wrong result ${output.join(',')}` });
   } catch (error) {
     return result('compute-failed', { ...facts, error: String(error instanceof Error ? error.message : error) });
   } finally {
@@ -118,5 +157,10 @@ export async function runWebGpuCheck(gpu: GpuLike | undefined, { now = () => Dat
 export function isCurrentResult(value: unknown, userAgent: string): value is WebGpuResult {
   if (!value || typeof value !== 'object') return false;
   const stored = value as Partial<WebGpuResult>;
-  return typeof stored.status === 'string' && ['ok', 'no-api', 'no-adapter', 'no-device', 'compute-failed'].includes(stored.status) && stored.userAgent === userAgent && typeof stored.at === 'number';
+  return (
+    typeof stored.status === 'string' &&
+    ['ok', 'no-api', 'no-adapter', 'no-device', 'compute-failed'].includes(stored.status) &&
+    stored.userAgent === userAgent &&
+    typeof stored.at === 'number'
+  );
 }

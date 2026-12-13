@@ -2,7 +2,13 @@
   import { m } from '#lib/paraglide/messages.js';
   import { getTextDirection } from '#lib/paraglide/runtime.js';
   import { settings, interfaceLocales } from '#lib/state/settings.svelte.js';
-  import { playableLanguages, vocabularyLevels, isLanguage, warmLanguage, type VocabularyLevel } from '#lib/data/vocabulary.js';
+  import {
+    playableLanguages,
+    vocabularyLevels,
+    isLanguage,
+    warmLanguage,
+    type VocabularyLevel,
+  } from '#lib/data/vocabulary.js';
   import { disablePush, enablePush, pushEnabled, pushSupported } from './pushClient';
   import { openTelegramLink, telegramDevice, type TelegramStatus } from './telegramClient';
   import { cloudSync, noteLinked } from '#lib/sync/cloudSync.svelte.js';
@@ -19,7 +25,13 @@
   import { lastSeenVersion } from '#lib/app/changelogSeen.js';
   import { releases } from '#lib/app/releases.js';
   import { changelogSheet } from '#lib/app/changelogSheet.svelte.js';
-  import { nativeDigitsFor, offersCalendarChoice, type FormatCalendar, type FormatDigits, type FormatSource } from '#lib/format/format.js';
+  import {
+    nativeDigitsFor,
+    offersCalendarChoice,
+    type FormatCalendar,
+    type FormatDigits,
+    type FormatSource,
+  } from '#lib/format/format.js';
   import { setTelemetryEnabled, telemetryEnabled } from '#lib/stats/telemetry.js';
   import StoryCharacter from '#lib/story/StoryCharacter.svelte';
   import { ensureStoryPacks } from '#lib/story/storyPacks.svelte.js';
@@ -45,25 +57,35 @@
   const locale = $derived({ locale: settings.interfaceLocale });
   const interfaceDirection = $derived(getTextDirection(settings.interfaceLocale));
 
-  const languageOptions = playableLanguages.map((language) => ({ value: language.code as string, label: language.label }));
+  const languageOptions = playableLanguages.map((language) => ({
+    value: language.code as string,
+    label: language.label,
+  }));
   const interfaceOptions = interfaceLocales.map((option) => ({ value: option.code as string, label: option.label }));
   const levelOptions = vocabularyLevels.map((level) => ({ value: level, label: level.toUpperCase() }));
-  const themeOptions = $derived([{ value: 'light' as const, label: m.light({}, locale) }, { value: 'dark' as const, label: m.dark({}, locale) }]);
+  const themeOptions = $derived([
+    { value: 'light' as const, label: m.light({}, locale) },
+    { value: 'dark' as const, label: m.dark({}, locale) },
+  ]);
   const formatSourceOptions = $derived([
     { value: 'learning', label: m.format_learning({}, locale) },
-    { value: 'interface', label: m.format_interface({}, locale) }
+    { value: 'interface', label: m.format_interface({}, locale) },
   ]);
   const calendarOptions = $derived([
     { value: 'gregory', label: m.format_calendar_gregory({}, locale) },
-    { value: 'persian', label: m.format_calendar_persian({}, locale) }
+    { value: 'persian', label: m.format_calendar_persian({}, locale) },
   ]);
   const digitOptions = $derived([
     { value: 'latn', label: m.format_digits_latn({}, locale) },
-    { value: 'native', label: m.format_digits_native({}, locale) }
+    { value: 'native', label: m.format_digits_native({}, locale) },
   ]);
   // A teacher's channel that recommends the app, for the interface languages it speaks.
   const telegramHref = $derived(
-    settings.interfaceLocale === 'fa' ? 'https://t.me/yasamanabedin' : settings.interfaceLocale === 'de' || settings.interfaceLocale === 'en' ? 'https://t.me/deutschstunde1' : null
+    settings.interfaceLocale === 'fa'
+      ? 'https://t.me/yasamanabedin'
+      : settings.interfaceLocale === 'de' || settings.interfaceLocale === 'en'
+        ? 'https://t.me/deutschstunde1'
+        : null,
   );
 
   // Both language switches load a chunk before they can apply; the trigger shows a small spinner.
@@ -132,15 +154,17 @@
         ? m.telegram_reminders_waiting({}, locale)
         : (telegram?.reminders ?? false) || (!notificationsEnabled && telegramLinked)
           ? m.reminders_via_telegram({}, locale)
-          : m.reminders_via_push({}, locale))
+          : m.reminders_via_push({}, locale)),
   );
 
   function refreshTelegram() {
-    void telegramDevice('status').then((status) => {
-      telegram = status;
-      noteLinked(status.linked);
-      if (status.reminders) telegramWaiting = false;
-    }).catch(() => undefined);
+    void telegramDevice('status')
+      .then((status) => {
+        telegram = status;
+        noteLinked(status.linked);
+        if (status.reminders) telegramWaiting = false;
+      })
+      .catch(() => undefined);
   }
   async function toggleReminders(toggle: HTMLInputElement) {
     if (remindersBusy) return;
@@ -174,7 +198,10 @@
         notificationMessage = m.notifications_enabled({}, locale);
       }
     } catch (error) {
-      notificationMessage = error instanceof Error && error.message === 'permission_denied' ? m.notifications_denied({}, locale) : m.notifications_unavailable({}, locale);
+      notificationMessage =
+        error instanceof Error && error.message === 'permission_denied'
+          ? m.notifications_denied({}, locale)
+          : m.notifications_unavailable({}, locale);
     } finally {
       remindersBusy = false;
       // The switch follows what is really on, also when the bot was only opened.
@@ -218,9 +245,18 @@
   });
 </script>
 
-<svelte:window onfocus={() => { if (telegramWaiting) refreshTelegram(); }} />
+<svelte:window
+  onfocus={() => {
+    if (telegramWaiting) refreshTelegram();
+  }}
+/>
 
-<aside class="settings" aria-label={m.settings_hint({}, locale)} dir={interfaceDirection} lang={settings.interfaceLocale}>
+<aside
+  class="settings"
+  aria-label={m.settings_hint({}, locale)}
+  dir={interfaceDirection}
+  lang={settings.interfaceLocale}
+>
   <header class="settings-brand">
     <span class="settings-logo" aria-hidden="true"><i></i><b></b></span>
     <strong>WordCircle</strong>
@@ -230,7 +266,9 @@
     <!-- Who is learning, and whether their progress is saved to an account -->
     <section class="settings-me-card panel-play" aria-label={m.profile_title({}, locale)}>
       <a class="settings-me" href="/profile">
-        <span class="settings-me-avatar" aria-hidden="true"><StoryCharacter id="kumar" avatar={settings.avatar ?? defaultAvatar} mood="happy" /></span>
+        <span class="settings-me-avatar" aria-hidden="true"
+          ><StoryCharacter id="kumar" avatar={settings.avatar ?? defaultAvatar} mood="happy" /></span
+        >
         <span class="settings-me-text">
           <span class="settings-kicker">{m.profile_title({}, locale)}</span>
           <strong>{settings.firstName || m.profile_name_empty({}, locale)}</strong>
@@ -244,120 +282,504 @@
     <SettingsGroup id="learning" index={1} accent="#34824d" title={m.settings_section_learning({}, locale)}>
       {#snippet icon()}<IconSchool />{/snippet}
       <div class="settings-language-pair">
-        <SettingRow label={m.onboarding_learning_language({}, locale)} hint={m.learning_language_hint({}, locale)} stacked>{#snippet icon()}<IconSchool />{/snippet}<SelectMenu class="w-full" value={settings.lang} options={languageOptions} label={m.onboarding_learning_language({}, locale)} busy={languageBusy} onchange={selectLanguage} /></SettingRow>
-        <SettingRow label={m.interface_language({}, locale)} hint={m.interface_language_hint({}, locale)} stacked>{#snippet icon()}<IconLanguage />{/snippet}<SelectMenu class="w-full" value={settings.interfaceLocale} options={interfaceOptions} label={m.interface_language({}, locale)} busy={interfaceBusy} onchange={selectInterfaceLocale} /></SettingRow>
+        <SettingRow
+          label={m.onboarding_learning_language({}, locale)}
+          hint={m.learning_language_hint({}, locale)}
+          stacked
+          >{#snippet icon()}<IconSchool />{/snippet}<SelectMenu
+            class="w-full"
+            value={settings.lang}
+            options={languageOptions}
+            label={m.onboarding_learning_language({}, locale)}
+            busy={languageBusy}
+            onchange={selectLanguage}
+          /></SettingRow
+        >
+        <SettingRow label={m.interface_language({}, locale)} hint={m.interface_language_hint({}, locale)} stacked
+          >{#snippet icon()}<IconLanguage />{/snippet}<SelectMenu
+            class="w-full"
+            value={settings.interfaceLocale}
+            options={interfaceOptions}
+            label={m.interface_language({}, locale)}
+            busy={interfaceBusy}
+            onchange={selectInterfaceLocale}
+          /></SettingRow
+        >
       </div>
       <SettingRow label={m.vocabulary({}, locale)} stacked>
-        <Segmented value={settings.vocabularyLevel} options={levelOptions} label={m.vocabulary({}, locale)} pending={pendingLevel} onchange={selectVocabularyLevel} />
+        <Segmented
+          value={settings.vocabularyLevel}
+          options={levelOptions}
+          label={m.vocabulary({}, locale)}
+          pending={pendingLevel}
+          onchange={selectVocabularyLevel}
+        />
         {#if pendingLevel}<span class="sr-only" role="status">{m.loading({}, locale)}</span>{/if}
-        <a class="settings-link" href="/placement">{m.placement_link({}, locale)}<IconChevronRight aria-hidden="true" class="rtl:rotate-180" /></a>
+        <a class="settings-link" href="/placement"
+          >{m.placement_link({}, locale)}<IconChevronRight aria-hidden="true" class="rtl:rotate-180" /></a
+        >
       </SettingRow>
       {#if settings.vocabularyLevel !== 'a1'}
-        <SettingRow label={m.include_lower({}, locale)} labelFor="setting-include-lower"><input id="setting-include-lower" type="checkbox" class="toggle toggle-sm toggle-primary" checked={settings.includeLowerVocabulary} onchange={(event) => toggleIncludeLower((event.currentTarget as HTMLInputElement).checked)} /></SettingRow>
+        <SettingRow label={m.include_lower({}, locale)} labelFor="setting-include-lower"
+          ><input
+            id="setting-include-lower"
+            type="checkbox"
+            class="toggle toggle-sm toggle-primary"
+            checked={settings.includeLowerVocabulary}
+            onchange={(event) => toggleIncludeLower((event.currentTarget as HTMLInputElement).checked)}
+          /></SettingRow
+        >
       {/if}
       <SettingRow label={m.style_title({}, locale)} stacked><LearningStylePicker /></SettingRow>
     </SettingsGroup>
 
     <SettingsGroup id="reminders" index={2} accent="#d9546a" title={m.settings_section_reminders({}, locale)}>
       {#snippet icon()}<IconBell />{/snippet}
-      <SettingRow label={m.notifications({}, locale)} hint={remindersHint} labelFor="setting-reminders">{#snippet icon()}<IconBell />{/snippet}<input id="setting-reminders" type="checkbox" class="toggle toggle-sm toggle-primary" checked={remindersOn} disabled={remindersBusy} onchange={(event) => void toggleReminders(event.currentTarget as HTMLInputElement)} /></SettingRow>
+      <SettingRow label={m.notifications({}, locale)} hint={remindersHint} labelFor="setting-reminders"
+        >{#snippet icon()}<IconBell />{/snippet}<input
+          id="setting-reminders"
+          type="checkbox"
+          class="toggle toggle-sm toggle-primary"
+          checked={remindersOn}
+          disabled={remindersBusy}
+          onchange={(event) => void toggleReminders(event.currentTarget as HTMLInputElement)}
+        /></SettingRow
+      >
     </SettingsGroup>
 
     <SettingsGroup id="behavior" index={3} accent="#4b78c2" title={m.settings_section_look({}, locale)}>
       {#snippet icon()}<IconPalette />{/snippet}
       <SettingRow label={m.appearance({}, locale)}>
-        <Segmented value={settings.theme} options={themeOptions} label={m.appearance({}, locale)} onchange={(value) => settings.setTheme(value)}>
+        <Segmented
+          value={settings.theme}
+          options={themeOptions}
+          label={m.appearance({}, locale)}
+          onchange={(value) => settings.setTheme(value)}
+        >
           {#snippet optionIcon(value)}{#if value === 'light'}<IconLight />{:else}<IconDark />{/if}{/snippet}
         </Segmented>
       </SettingRow>
-      <SettingRow label={m.sound({}, locale)} labelFor="setting-sound">{#snippet icon()}{#if settings.sound}<IconVolume />{:else}<IconVolumeOff />{/if}{/snippet}<input id="setting-sound" type="checkbox" class="toggle toggle-sm toggle-primary" checked={settings.sound} onchange={(event) => settings.setSound((event.currentTarget as HTMLInputElement).checked)} /></SettingRow>
-      <SettingRow label={m.vibration({}, locale)} labelFor="setting-vibration">{#snippet icon()}<IconVibrate />{/snippet}<input id="setting-vibration" type="checkbox" class="toggle toggle-sm toggle-primary" checked={settings.vibration} onchange={(event) => settings.setVibration((event.currentTarget as HTMLInputElement).checked)} /></SettingRow>
+      <SettingRow label={m.sound({}, locale)} labelFor="setting-sound"
+        >{#snippet icon()}{#if settings.sound}<IconVolume />{:else}<IconVolumeOff />{/if}{/snippet}<input
+          id="setting-sound"
+          type="checkbox"
+          class="toggle toggle-sm toggle-primary"
+          checked={settings.sound}
+          onchange={(event) => settings.setSound((event.currentTarget as HTMLInputElement).checked)}
+        /></SettingRow
+      >
+      <SettingRow label={m.vibration({}, locale)} labelFor="setting-vibration"
+        >{#snippet icon()}<IconVibrate />{/snippet}<input
+          id="setting-vibration"
+          type="checkbox"
+          class="toggle toggle-sm toggle-primary"
+          checked={settings.vibration}
+          onchange={(event) => settings.setVibration((event.currentTarget as HTMLInputElement).checked)}
+        /></SettingRow
+      >
       <h3 class="settings-sub">{m.settings_section_formats({}, locale)}</h3>
-      <SettingRow label={m.format_as({}, locale)} hint={m.format_hint({}, locale)}><SelectMenu class="w-[9.6rem]" value={settings.formatSource} options={formatSourceOptions} label={m.format_as({}, locale)} onchange={(value) => settings.setFormatSource(value as FormatSource)} /></SettingRow>
+      <SettingRow label={m.format_as({}, locale)} hint={m.format_hint({}, locale)}
+        ><SelectMenu
+          class="w-[9.6rem]"
+          value={settings.formatSource}
+          options={formatSourceOptions}
+          label={m.format_as({}, locale)}
+          onchange={(value) => settings.setFormatSource(value as FormatSource)}
+        /></SettingRow
+      >
       {#if settings.formatSource === 'interface' && offersCalendarChoice(settings.interfaceLocale)}
-        <SettingRow label={m.format_calendar({}, locale)}><SelectMenu class="w-[9.6rem]" value={settings.interfaceCalendar} options={calendarOptions} label={m.format_calendar({}, locale)} onchange={(value) => settings.setInterfaceCalendar(value as FormatCalendar)} /></SettingRow>
+        <SettingRow label={m.format_calendar({}, locale)}
+          ><SelectMenu
+            class="w-[9.6rem]"
+            value={settings.interfaceCalendar}
+            options={calendarOptions}
+            label={m.format_calendar({}, locale)}
+            onchange={(value) => settings.setInterfaceCalendar(value as FormatCalendar)}
+          /></SettingRow
+        >
       {/if}
       {#if settings.formatSource === 'interface' && nativeDigitsFor(settings.interfaceLocale)}
-        <SettingRow label={m.format_digits({}, locale)}><SelectMenu class="w-[9.6rem]" value={settings.interfaceDigits} options={digitOptions} label={m.format_digits({}, locale)} onchange={(value) => settings.setInterfaceDigits(value as FormatDigits)} /></SettingRow>
+        <SettingRow label={m.format_digits({}, locale)}
+          ><SelectMenu
+            class="w-[9.6rem]"
+            value={settings.interfaceDigits}
+            options={digitOptions}
+            label={m.format_digits({}, locale)}
+            onchange={(value) => settings.setInterfaceDigits(value as FormatDigits)}
+          /></SettingRow
+        >
       {/if}
-      <a class="settings-nav" href="/settings/voices"><IconVoices aria-hidden="true" /><span>{m.settings_voices_link({}, locale)}<small>{m.settings_voices_hint({}, locale)}</small></span><IconChevronRight aria-hidden="true" class="rtl:rotate-180" /></a>
+      <a class="settings-nav" href="/settings/voices"
+        ><IconVoices aria-hidden="true" /><span
+          >{m.settings_voices_link({}, locale)}<small>{m.settings_voices_hint({}, locale)}</small></span
+        ><IconChevronRight aria-hidden="true" class="rtl:rotate-180" /></a
+      >
     </SettingsGroup>
 
     <SettingsGroup id="privacy" index={4} accent="#7a5cc2" title={m.settings_section_privacy({}, locale)}>
       {#snippet icon()}<IconPrivacy />{/snippet}
-      <SettingRow label={m.settings_usage_stats({}, locale)} hint={m.settings_usage_stats_hint({}, locale)} labelFor="setting-usage-stats">{#snippet icon()}<IconStats />{/snippet}<input id="setting-usage-stats" type="checkbox" class="toggle toggle-sm toggle-primary" checked={usageStats} onchange={(event) => toggleUsageStats((event.currentTarget as HTMLInputElement).checked)} /></SettingRow>
+      <SettingRow
+        label={m.settings_usage_stats({}, locale)}
+        hint={m.settings_usage_stats_hint({}, locale)}
+        labelFor="setting-usage-stats"
+        >{#snippet icon()}<IconStats />{/snippet}<input
+          id="setting-usage-stats"
+          type="checkbox"
+          class="toggle toggle-sm toggle-primary"
+          checked={usageStats}
+          onchange={(event) => toggleUsageStats((event.currentTarget as HTMLInputElement).checked)}
+        /></SettingRow
+      >
       <h3 class="settings-sub">{m.settings_section_backup({}, locale)}</h3>
       <BackupSettings />
     </SettingsGroup>
 
     <SettingsGroup id="about" index={5} accent="#e86a9a" title={m.settings_section_support({}, locale)}>
       {#snippet icon()}<IconInfo />{/snippet}
-      <button type="button" class="settings-nav" onclick={shareApp}><IconShare aria-hidden="true" /><span>{m.share_app({}, locale)}</span><IconChevronRight aria-hidden="true" class="rtl:rotate-180" /></button>
-      {#if telegramHref}<a class="settings-nav" href={telegramHref} target="_blank" rel="noreferrer"><IconTelegram aria-hidden="true" /><span>{m.telegram_share({}, locale)}</span><IconChevronRight aria-hidden="true" class="rtl:rotate-180" /></a>{/if}
+      <button type="button" class="settings-nav" onclick={shareApp}
+        ><IconShare aria-hidden="true" /><span>{m.share_app({}, locale)}</span><IconChevronRight
+          aria-hidden="true"
+          class="rtl:rotate-180"
+        /></button
+      >
+      {#if telegramHref}<a class="settings-nav" href={telegramHref} target="_blank" rel="noreferrer"
+          ><IconTelegram aria-hidden="true" /><span>{m.telegram_share({}, locale)}</span><IconChevronRight
+            aria-hidden="true"
+            class="rtl:rotate-180"
+          /></a
+        >{/if}
       <button type="button" class="settings-nav" onclick={openChangelog}>
         <IconUpdate aria-hidden="true" />
-        <span>{m.changelog_settings({}, locale)}{#if hasUnseenRelease}<i class="settings-dot" aria-label={m.changelog_unseen({}, locale)}></i>{/if}<small dir="ltr">{m.changelog_version({ date: __APP_VERSION__ }, locale)}</small></span>
+        <span
+          >{m.changelog_settings({}, locale)}{#if hasUnseenRelease}<i
+              class="settings-dot"
+              aria-label={m.changelog_unseen({}, locale)}
+            ></i>{/if}<small dir="ltr">{m.changelog_version({ date: __APP_VERSION__ }, locale)}</small></span
+        >
         <IconChevronRight aria-hidden="true" class="rtl:rotate-180" />
       </button>
       <div class="settings-donate"><DonateButton /></div>
-      <nav class="settings-legal" aria-label={m.legal_nav({}, locale)}><a href="/imprint">{m.legal_imprint({}, locale)}</a><a href="/privacy">{m.legal_privacy({}, locale)}</a><a href="/terms">{m.legal_terms({}, locale)}</a><a href="/withdrawal">{m.account_terms_withdrawal({}, locale)}</a><a href="/credits">{m.legal_credits({}, locale)}</a></nav>
+      <nav class="settings-legal" aria-label={m.legal_nav({}, locale)}>
+        <a href="/imprint">{m.legal_imprint({}, locale)}</a><a href="/privacy">{m.legal_privacy({}, locale)}</a><a
+          href="/terms">{m.legal_terms({}, locale)}</a
+        ><a href="/withdrawal">{m.account_terms_withdrawal({}, locale)}</a><a href="/credits"
+          >{m.legal_credits({}, locale)}</a
+        >
+      </nav>
     </SettingsGroup>
   </div>
 </aside>
 
 <style>
-  .settings { flex:1;min-height:0;overflow-y:auto;margin:0;padding:clamp(2.9rem,10vw,3.6rem) clamp(1rem,5vw,2rem) clamp(1.2rem,5vw,2rem);color:var(--color-base-content,#172a45);font-family:'DM Sans',sans-serif; }
-  .settings-brand { display:flex;align-items:center;justify-content:center;gap:.75rem;animation:settings-brand-in .5s cubic-bezier(.34,1.56,.64,1) both; }
-  .settings-brand strong { font-family:'DM Serif Display',serif;font-size:clamp(1.45rem,6vw,2rem);font-weight:400;letter-spacing:-.04em;line-height:.9; }
-  .settings-logo { position:relative;display:block;flex:none;width:34px;height:34px; }
-  .settings-logo i,.settings-logo b { position:absolute;display:block;width:21px;height:21px;border:2px solid;border-radius:50%; }
-  .settings-logo i { top:1px;left:1px;border-color:var(--color-neutral,#172a45);animation:settings-orbit 6s ease-in-out infinite; }
-  .settings-logo b { right:1px;bottom:1px;border-color:var(--color-primary,#e6a527);animation:settings-orbit 6s ease-in-out infinite reverse; }
-  .settings-columns { display:grid;gap:.85rem;max-width:36rem;margin:1.2rem auto 0; }
-  @media (min-width:900px) {
-    /* Let the column count follow the width; a fixed count stretched each card to ~590 px at 1920. */
-    .settings-columns { display:block;max-width:none;columns:22rem;column-gap:clamp(1.5rem,3vw,2.5rem); }
-    .settings-columns > :global(*) { break-inside:avoid;margin-bottom:.85rem; }
+  .settings {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    margin: 0;
+    padding: clamp(2.9rem, 10vw, 3.6rem) clamp(1rem, 5vw, 2rem) clamp(1.2rem, 5vw, 2rem);
+    color: var(--color-base-content, #172a45);
+    font-family: 'DM Sans', sans-serif;
   }
-  .settings-me-card { display:grid;gap:.7rem;padding:.7rem .85rem .85rem;animation:settings-me-in .45s cubic-bezier(.2,.9,.3,1.15) both; }
-  .settings-me { display:flex;align-items:center;gap:.8rem;color:inherit;text-decoration:none;transition:transform .2s cubic-bezier(.34,1.56,.64,1); }
-  .settings-me:hover { transform:translateY(-2px) rotate(-.4deg); }
-  .settings-me:active { transform:scale(.98); }
-  .settings-me-avatar { display:block;flex:none;width:3.6rem;height:4.5rem;margin-block:-.2rem -.6rem; }
-  .settings-me:hover .settings-me-avatar { animation:settings-wave .6s ease-in-out; }
-  .settings-me-text { display:grid;flex:1;min-width:0; }
-  .settings-me-text strong { overflow:hidden;font-family:'DM Serif Display',serif;font-size:1.35rem;font-weight:400;letter-spacing:-.02em;line-height:1.1;white-space:nowrap;text-overflow:ellipsis; }
-  .settings-me-text small { font-size:.8125rem;font-weight:700;opacity:.6; }
-  .settings-kicker { color:#a45e38;font-size:.8125rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase; }
-  :global(html.dark) .settings-kicker { color:#e6a527; }
-  :global(.settings-me-arrow) { flex:none;width:1.2rem;height:1.2rem; }
-  .settings-me-account { padding-top:.7rem;border-top:1.5px dashed color-mix(in srgb,currentColor 18%,transparent); }
-  .settings-sub { margin:.6rem 0 .1rem;padding-top:.6rem;border-top:1.5px dashed color-mix(in srgb,currentColor 18%,transparent);color:#a45e38;font-size:.8125rem;font-weight:900;letter-spacing:.12em;text-transform:uppercase; }
-  :global(html.dark) .settings-sub { color:#e6a527; }
-  .settings-language-pair { display:grid;gap:.7rem;margin-top:.2rem;padding:.75rem .9rem .85rem;border:1.5px solid color-mix(in srgb,currentColor 16%,transparent);border-radius:.9rem;background:color-mix(in srgb,#34824d 6%,transparent); }
-  .settings-language-pair :global(.setting-row) { padding:0; }
-  .settings-language-pair :global(.setting-row + .setting-row) { border-top:0; }
-  .settings-link { display:inline-flex;align-items:center;justify-content:flex-end;gap:.2rem;align-self:flex-end;color:#a45e38;font-size:.84rem;font-weight:900;text-decoration:none; }
-  :global(html.dark) .settings-link { color:#e6a527; }
-  .settings-link :global(svg) { width:.9rem;height:.9rem; }
-  .settings-nav { display:flex;align-items:center;gap:.6rem;width:100%;padding:.65rem 0;border:0;border-top:1px solid color-mix(in srgb,currentColor 12%,transparent);background:none;color:inherit;font:inherit;font-size:.9rem;font-weight:800;text-align:start;text-decoration:none;cursor:pointer;transition:padding .2s cubic-bezier(.34,1.56,.64,1); }
-  .settings-nav:first-child { border-top:0; }
-  .settings-nav:hover { padding-inline-start:.25rem; }
-  .settings-nav > :global(svg) { flex:none;width:1rem;height:1rem;opacity:.75; }
-  .settings-nav > span { display:grid;flex:1;gap:.1rem; }
-  .settings-nav small { font-size:.8125rem;font-weight:700;opacity:.6; }
-  .settings-dot { display:inline-block;width:.45rem;height:.45rem;margin-inline-start:.35rem;border-radius:50%;background:var(--color-primary,#e6a527);vertical-align:middle;animation:settings-pulse 1.6s ease-in-out infinite; }
-  .settings-donate { padding:.6rem 0;border-top:1px solid color-mix(in srgb,currentColor 12%,transparent); }
-  .settings-legal { display:flex;flex-wrap:wrap;gap:.3rem 1rem;padding-top:.55rem;border-top:1px solid color-mix(in srgb,currentColor 12%,transparent); }
-  .settings-legal a { color:inherit;font-size:.8125rem;font-weight:700;opacity:.7;text-decoration:none;transition:opacity .2s ease; }
-  .settings-legal a:hover { opacity:1;text-decoration:underline; }
-  @keyframes settings-brand-in { from { opacity:0;scale:.8; } }
-  @keyframes settings-me-in { from { opacity:0;translate:0 14px; } }
-  @keyframes settings-orbit { 0%,100% { translate:0 0; } 50% { translate:2px -2px; } }
-  @keyframes settings-wave { 0%,100% { rotate:0deg; } 30% { rotate:-6deg; } 60% { rotate:5deg; } }
-  @keyframes settings-pulse { 50% { scale:1.35;opacity:.6; } }
-  @media (prefers-reduced-motion:reduce) {
-    .settings-brand,.settings-me-card,.settings-logo i,.settings-logo b,.settings-dot,.settings-me:hover .settings-me-avatar { animation:none; }
-    .settings-me,.settings-nav { transition:none; }
+  .settings-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    animation: settings-brand-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+  .settings-brand strong {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.45rem, 6vw, 2rem);
+    font-weight: 400;
+    letter-spacing: -0.04em;
+    line-height: 0.9;
+  }
+  .settings-logo {
+    position: relative;
+    display: block;
+    flex: none;
+    width: 34px;
+    height: 34px;
+  }
+  .settings-logo i,
+  .settings-logo b {
+    position: absolute;
+    display: block;
+    width: 21px;
+    height: 21px;
+    border: 2px solid;
+    border-radius: 50%;
+  }
+  .settings-logo i {
+    top: 1px;
+    left: 1px;
+    border-color: var(--color-neutral, #172a45);
+    animation: settings-orbit 6s ease-in-out infinite;
+  }
+  .settings-logo b {
+    right: 1px;
+    bottom: 1px;
+    border-color: var(--color-primary, #e6a527);
+    animation: settings-orbit 6s ease-in-out infinite reverse;
+  }
+  .settings-columns {
+    display: grid;
+    gap: 0.85rem;
+    max-width: 36rem;
+    margin: 1.2rem auto 0;
+  }
+  @media (min-width: 900px) {
+    /* Let the column count follow the width; a fixed count stretched each card to ~590 px at 1920. */
+    .settings-columns {
+      display: block;
+      max-width: none;
+      columns: 22rem;
+      column-gap: clamp(1.5rem, 3vw, 2.5rem);
+    }
+    .settings-columns > :global(*) {
+      break-inside: avoid;
+      margin-bottom: 0.85rem;
+    }
+  }
+  .settings-me-card {
+    display: grid;
+    gap: 0.7rem;
+    padding: 0.7rem 0.85rem 0.85rem;
+    animation: settings-me-in 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
+  }
+  .settings-me {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    color: inherit;
+    text-decoration: none;
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .settings-me:hover {
+    transform: translateY(-2px) rotate(-0.4deg);
+  }
+  .settings-me:active {
+    transform: scale(0.98);
+  }
+  .settings-me-avatar {
+    display: block;
+    flex: none;
+    width: 3.6rem;
+    height: 4.5rem;
+    margin-block: -0.2rem -0.6rem;
+  }
+  .settings-me:hover .settings-me-avatar {
+    animation: settings-wave 0.6s ease-in-out;
+  }
+  .settings-me-text {
+    display: grid;
+    flex: 1;
+    min-width: 0;
+  }
+  .settings-me-text strong {
+    overflow: hidden;
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.35rem;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .settings-me-text small {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    opacity: 0.6;
+  }
+  .settings-kicker {
+    color: #a45e38;
+    font-size: 0.8125rem;
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  :global(html.dark) .settings-kicker {
+    color: #e6a527;
+  }
+  :global(.settings-me-arrow) {
+    flex: none;
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+  .settings-me-account {
+    padding-top: 0.7rem;
+    border-top: 1.5px dashed color-mix(in srgb, currentColor 18%, transparent);
+  }
+  .settings-sub {
+    margin: 0.6rem 0 0.1rem;
+    padding-top: 0.6rem;
+    border-top: 1.5px dashed color-mix(in srgb, currentColor 18%, transparent);
+    color: #a45e38;
+    font-size: 0.8125rem;
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  :global(html.dark) .settings-sub {
+    color: #e6a527;
+  }
+  .settings-language-pair {
+    display: grid;
+    gap: 0.7rem;
+    margin-top: 0.2rem;
+    padding: 0.75rem 0.9rem 0.85rem;
+    border: 1.5px solid color-mix(in srgb, currentColor 16%, transparent);
+    border-radius: 0.9rem;
+    background: color-mix(in srgb, #34824d 6%, transparent);
+  }
+  .settings-language-pair :global(.setting-row) {
+    padding: 0;
+  }
+  .settings-language-pair :global(.setting-row + .setting-row) {
+    border-top: 0;
+  }
+  .settings-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.2rem;
+    align-self: flex-end;
+    color: #a45e38;
+    font-size: 0.84rem;
+    font-weight: 900;
+    text-decoration: none;
+  }
+  :global(html.dark) .settings-link {
+    color: #e6a527;
+  }
+  .settings-link :global(svg) {
+    width: 0.9rem;
+    height: 0.9rem;
+  }
+  .settings-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    width: 100%;
+    padding: 0.65rem 0;
+    border: 0;
+    border-top: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 800;
+    text-align: start;
+    text-decoration: none;
+    cursor: pointer;
+    transition: padding 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .settings-nav:first-child {
+    border-top: 0;
+  }
+  .settings-nav:hover {
+    padding-inline-start: 0.25rem;
+  }
+  .settings-nav > :global(svg) {
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+    opacity: 0.75;
+  }
+  .settings-nav > span {
+    display: grid;
+    flex: 1;
+    gap: 0.1rem;
+  }
+  .settings-nav small {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    opacity: 0.6;
+  }
+  .settings-dot {
+    display: inline-block;
+    width: 0.45rem;
+    height: 0.45rem;
+    margin-inline-start: 0.35rem;
+    border-radius: 50%;
+    background: var(--color-primary, #e6a527);
+    vertical-align: middle;
+    animation: settings-pulse 1.6s ease-in-out infinite;
+  }
+  .settings-donate {
+    padding: 0.6rem 0;
+    border-top: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+  }
+  .settings-legal {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 1rem;
+    padding-top: 0.55rem;
+    border-top: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+  }
+  .settings-legal a {
+    color: inherit;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    opacity: 0.7;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+  }
+  .settings-legal a:hover {
+    opacity: 1;
+    text-decoration: underline;
+  }
+  @keyframes settings-brand-in {
+    from {
+      opacity: 0;
+      scale: 0.8;
+    }
+  }
+  @keyframes settings-me-in {
+    from {
+      opacity: 0;
+      translate: 0 14px;
+    }
+  }
+  @keyframes settings-orbit {
+    0%,
+    100% {
+      translate: 0 0;
+    }
+    50% {
+      translate: 2px -2px;
+    }
+  }
+  @keyframes settings-wave {
+    0%,
+    100% {
+      rotate: 0deg;
+    }
+    30% {
+      rotate: -6deg;
+    }
+    60% {
+      rotate: 5deg;
+    }
+  }
+  @keyframes settings-pulse {
+    50% {
+      scale: 1.35;
+      opacity: 0.6;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .settings-brand,
+    .settings-me-card,
+    .settings-logo i,
+    .settings-logo b,
+    .settings-dot,
+    .settings-me:hover .settings-me-avatar {
+      animation: none;
+    }
+    .settings-me,
+    .settings-nav {
+      transition: none;
+    }
   }
 </style>

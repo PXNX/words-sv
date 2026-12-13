@@ -8,8 +8,34 @@ export type EverydayKind = 'time' | 'date' | 'number' | 'price';
 export type EverydayItem = { kind: EverydayKind; prompt: string; correct: string; options: string[] };
 
 const MONTHS: Record<SpokenLanguage, string[]> = {
-  de: ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'],
-  en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+  de: [
+    'Januar',
+    'Februar',
+    'März',
+    'April',
+    'Mai',
+    'Juni',
+    'Juli',
+    'August',
+    'September',
+    'Oktober',
+    'November',
+    'Dezember',
+  ],
+  en: [
+    'January',
+    'February',
+    'March',
+    'April',
+    'May',
+    'June',
+    'July',
+    'August',
+    'September',
+    'October',
+    'November',
+    'December',
+  ],
 };
 
 const int = (random: () => number, min: number, max: number) => min + Math.floor(random() * (max - min + 1));
@@ -24,7 +50,13 @@ function shuffle<T>(values: readonly T[], random: () => number): T[] {
 }
 
 /** The correct words and three distinct near misses from `near` (tried until there are three). */
-function withOptions(kind: EverydayKind, prompt: string, correct: string, near: () => string, random: () => number): EverydayItem {
+function withOptions(
+  kind: EverydayKind,
+  prompt: string,
+  correct: string,
+  near: () => string,
+  random: () => number,
+): EverydayItem {
   const wrong = new Set<string>();
   for (let attempt = 0; wrong.size < 3 && attempt < 40; attempt += 1) {
     const option = near();
@@ -47,14 +79,19 @@ export function timeItem(language: SpokenLanguage, random: () => number): Everyd
 }
 
 function dateWords(language: SpokenLanguage, day: number, month: number): string {
-  return language === 'de' ? `der ${ordinalToWords(day, 'de')} ${MONTHS.de[month]}` : `the ${ordinalToWords(day, 'en')} of ${MONTHS.en[month]}`;
+  return language === 'de'
+    ? `der ${ordinalToWords(day, 'de')} ${MONTHS.de[month]}`
+    : `the ${ordinalToWords(day, 'en')} of ${MONTHS.en[month]}`;
 }
 
 export function dateItem(language: SpokenLanguage, random: () => number): EverydayItem {
   const day = int(random, 1, 28);
   const month = int(random, 0, 11);
   const prompt = language === 'de' ? `${day}.${month + 1}.` : `${MONTHS.en[month]!.slice(0, 3)} ${day}`;
-  const near = () => (random() < 0.5 ? dateWords(language, Math.max(1, Math.min(28, day + [-1, 1, 10, -10, 2][int(random, 0, 4)]!)), month) : dateWords(language, day, (month + int(random, 1, 11)) % 12));
+  const near = () =>
+    random() < 0.5
+      ? dateWords(language, Math.max(1, Math.min(28, day + [-1, 1, 10, -10, 2][int(random, 0, 4)]!)), month)
+      : dateWords(language, day, (month + int(random, 1, 11)) % 12);
   return withOptions('date', prompt, dateWords(language, day, month), near, random);
 }
 
@@ -62,24 +99,43 @@ export function numberItem(language: SpokenLanguage, random: () => number): Ever
   const value = int(random, 13, 999);
   // Swapped digits are the classic trap in German (einundzwanzig vs. zwölf … 12 vs. 21).
   const swapped = Number(String(value).split('').reverse().join(''));
-  const near = () => numberToWords(random() < 0.4 && swapped !== value ? swapped : Math.max(1, value + [-10, 10, -1, 1, 100, -100][int(random, 0, 5)]!), language);
+  const near = () =>
+    numberToWords(
+      random() < 0.4 && swapped !== value
+        ? swapped
+        : Math.max(1, value + [-10, 10, -1, 1, 100, -100][int(random, 0, 5)]!),
+      language,
+    );
   return withOptions('number', String(value), numberToWords(value, language), near, random);
 }
 
 function priceWords(language: SpokenLanguage, euros: number, cents: number): string {
-  if (language === 'de') return cents ? `${numberToWords(euros, 'de')} Euro ${numberToWords(cents, 'de')}` : `${numberToWords(euros, 'de')} Euro`;
-  return cents ? `${numberToWords(euros, 'en')} euros ${numberToWords(cents, 'en')}` : `${numberToWords(euros, 'en')} euros`;
+  if (language === 'de')
+    return cents
+      ? `${numberToWords(euros, 'de')} Euro ${numberToWords(cents, 'de')}`
+      : `${numberToWords(euros, 'de')} Euro`;
+  return cents
+    ? `${numberToWords(euros, 'en')} euros ${numberToWords(cents, 'en')}`
+    : `${numberToWords(euros, 'en')} euros`;
 }
 
 export function priceItem(language: SpokenLanguage, random: () => number): EverydayItem {
   const euros = int(random, 1, 49);
   const cents = [0, 50, 99, 20, 75, 10][int(random, 0, 5)]!;
   const prompt = language === 'de' ? `${euros},${pad(cents)} €` : `€${euros}.${pad(cents)}`;
-  const near = () => (random() < 0.5 ? priceWords(language, Math.max(1, euros + [-1, 1, 10, -10][int(random, 0, 3)]!), cents) : priceWords(language, euros, [0, 50, 99, 20, 75, 10, 90][int(random, 0, 6)]!));
+  const near = () =>
+    random() < 0.5
+      ? priceWords(language, Math.max(1, euros + [-1, 1, 10, -10][int(random, 0, 3)]!), cents)
+      : priceWords(language, euros, [0, 50, 99, 20, 75, 10, 90][int(random, 0, 6)]!);
   return withOptions('price', prompt, priceWords(language, euros, cents), near, random);
 }
 
-const MAKERS: Record<EverydayKind, (language: SpokenLanguage, random: () => number) => EverydayItem> = { time: timeItem, date: dateItem, number: numberItem, price: priceItem };
+const MAKERS: Record<EverydayKind, (language: SpokenLanguage, random: () => number) => EverydayItem> = {
+  time: timeItem,
+  date: dateItem,
+  number: numberItem,
+  price: priceItem,
+};
 
 /** `count` drills, cycling through the four kinds. */
 export function everydayRound(language: SpokenLanguage, count: number, random: () => number): EverydayItem[] {

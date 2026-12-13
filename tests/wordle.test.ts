@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { evaluateWordleGuess, fiveLetterWords } from '../src/lib/wordle/wordleWords';
-import { keyboardLayoutFor, keyboardMarksFrom, layoutLetters, physicalKeyAction, typeableWords } from '../src/lib/wordle/keyboardLayouts';
+import {
+  keyboardLayoutFor,
+  keyboardMarksFrom,
+  layoutLetters,
+  physicalKeyAction,
+  typeableWords,
+} from '../src/lib/wordle/keyboardLayouts';
 import { vocabularyLevels, warmLanguage, wordPools } from '../src/lib/data/vocabulary';
 import { readWordleState, writeWordleState } from '../src/lib/wordle/wordleState';
 
@@ -89,16 +95,46 @@ describe('Wordle saved round', () => {
   const context = { language: 'de', level: 'a1', candidates };
 
   it('restores an in-progress round only for the same language and level', () => {
-    const serialized = writeWordleState({ ...context, target: 'APFEL', entries: [{ word: 'TASSE', marks: evaluateWordleGuess('APFEL', 'TASSE') }], guess: 'KÄL' });
-    expect(readWordleState(serialized, context)).toEqual({ target: 'APFEL', entries: [{ word: 'TASSE', marks: evaluateWordleGuess('APFEL', 'TASSE') }], guess: 'KÄL' });
+    const serialized = writeWordleState({
+      ...context,
+      target: 'APFEL',
+      entries: [{ word: 'TASSE', marks: evaluateWordleGuess('APFEL', 'TASSE') }],
+      guess: 'KÄL',
+    });
+    expect(readWordleState(serialized, context)).toEqual({
+      target: 'APFEL',
+      entries: [{ word: 'TASSE', marks: evaluateWordleGuess('APFEL', 'TASSE') }],
+      guess: 'KÄL',
+    });
     expect(readWordleState(serialized, { ...context, level: 'a2' })).toBeNull();
   });
 
   it('rejects completed, exhausted, tampered and broken state', () => {
     const valid = JSON.parse(writeWordleState({ ...context, target: 'APFEL', entries: [], guess: '' }));
-    expect(readWordleState(JSON.stringify({ ...valid, entries: [{ word: 'APFEL', marks: evaluateWordleGuess('APFEL', 'APFEL') }] }), context)).toBeNull();
-    expect(readWordleState(JSON.stringify({ ...valid, entries: Array.from({ length: 6 }, () => ({ word: 'TASSE', marks: evaluateWordleGuess('APFEL', 'TASSE') })) }), context)).toBeNull();
-    expect(readWordleState(JSON.stringify({ ...valid, entries: [{ word: 'TASSE', marks: ['absent', 'absent', 'absent', 'absent', 'absent'] }] }), context)).toBeNull();
+    expect(
+      readWordleState(
+        JSON.stringify({ ...valid, entries: [{ word: 'APFEL', marks: evaluateWordleGuess('APFEL', 'APFEL') }] }),
+        context,
+      ),
+    ).toBeNull();
+    expect(
+      readWordleState(
+        JSON.stringify({
+          ...valid,
+          entries: Array.from({ length: 6 }, () => ({ word: 'TASSE', marks: evaluateWordleGuess('APFEL', 'TASSE') })),
+        }),
+        context,
+      ),
+    ).toBeNull();
+    expect(
+      readWordleState(
+        JSON.stringify({
+          ...valid,
+          entries: [{ word: 'TASSE', marks: ['absent', 'absent', 'absent', 'absent', 'absent'] }],
+        }),
+        context,
+      ),
+    ).toBeNull();
     expect(readWordleState('{not-json', context)).toBeNull();
   });
 });
@@ -107,8 +143,15 @@ describe('Wordle saved round with a rejected row', () => {
   const context = { language: 'de', level: 'a1', candidates: ['APFEL', 'TASSE', 'KÄLTE'] };
 
   it('restores a round whose current row is a full, rejected guess', () => {
-    const serialized = writeWordleState({ ...context, target: 'APFEL', entries: [{ word: 'TASSE', marks: evaluateWordleGuess('APFEL', 'TASSE') }], guess: 'XQXQX' });
+    const serialized = writeWordleState({
+      ...context,
+      target: 'APFEL',
+      entries: [{ word: 'TASSE', marks: evaluateWordleGuess('APFEL', 'TASSE') }],
+      guess: 'XQXQX',
+    });
     expect(readWordleState(serialized, context)).toMatchObject({ target: 'APFEL', guess: 'XQXQX' });
-    expect(readWordleState(writeWordleState({ ...context, target: 'APFEL', entries: [], guess: 'XQXQXQ' }), context)).toBeNull();
+    expect(
+      readWordleState(writeWordleState({ ...context, target: 'APFEL', entries: [], guess: 'XQXQXQ' }), context),
+    ).toBeNull();
   });
 });

@@ -21,11 +21,25 @@ export type Dialect = 'bavarian' | 'alpine' | 'berlin' | 'northern' | 'hessian' 
 // Natural voices usually keep their own pitch; an older character can ask for a small, deliberate
 // lowering and slowdown on top of the selected speaker.
 export type VoiceAge = { pitch?: number; rate?: number };
-export type VoiceProfile = { gender: VoiceGender; pitch: number; rate: number; volume: number; dialect?: Dialect; natural?: VoiceAge };
+export type VoiceProfile = {
+  gender: VoiceGender;
+  pitch: number;
+  rate: number;
+  volume: number;
+  dialect?: Dialect;
+  natural?: VoiceAge;
+};
 // The regional locales a dialect prefers among the system voices of the language, best first.
 // Berlin, the north, Hesse and Enzo's Italian have no German voice of their own: they are shaped by
 // the profile instead (Enzo gets a light melodic accent when dialects are on).
-const dialectLocales: Record<Dialect, string[]> = { bavarian: ['de-at', 'de-ch'], alpine: ['de-ch', 'de-at'], berlin: [], northern: [], hessian: [], italian: [] };
+const dialectLocales: Record<Dialect, string[]> = {
+  bavarian: ['de-at', 'de-ch'],
+  alpine: ['de-ch', 'de-at'],
+  berlin: [],
+  northern: [],
+  hessian: [],
+  italian: [],
+};
 export type Speaker = CharacterId | 'narrator' | 'announcer';
 
 export const profiles: Record<Speaker, VoiceProfile> = {
@@ -81,13 +95,62 @@ export const profiles: Record<Speaker, VoiceProfile> = {
   horse: { gender: 'male', pitch: 0.95, rate: 1.04, volume: 1 },
   giraffe: { gender: 'female', pitch: 1.12, rate: 0.86, volume: 0.9 },
   elephant: { gender: 'male', pitch: 0.68, rate: 0.84, volume: 1 },
-  snake: { gender: 'female', pitch: 0.98, rate: 0.86, volume: 0.85 }
+  snake: { gender: 'female', pitch: 0.98, rate: 0.86, volume: 0.85 },
 };
 
 // Who picks first when voices are scarce: the narrator talks most, then the main characters.
 // A speaker whose regional voice is installed jumps the queue, so nobody else takes it.
-export const priority: Speaker[] = ['narrator', 'announcer', 'mia', 'tom', 'lilith', 'oma', 'paul', 'kim', 'leo', 'hans', 'albert', 'sabine', 'enzo', 'jana', 'becker', 'ali', 'robert', 'fritz', 'tobias', 'selma', 'kumar', 'simon', 'banker', 'wirt', 'ludwig', 'bello', 'bird', 'cow', 'horse', 'giraffe', 'elephant', 'snake', 'deer', 'fox', 'seagull', 'crow'];
-export const animals: Speaker[] = ['bello', 'crow', 'seagull', 'deer', 'fox', 'bird', 'cow', 'horse', 'giraffe', 'elephant', 'snake'];
+export const priority: Speaker[] = [
+  'narrator',
+  'announcer',
+  'mia',
+  'tom',
+  'lilith',
+  'oma',
+  'paul',
+  'kim',
+  'leo',
+  'hans',
+  'albert',
+  'sabine',
+  'enzo',
+  'jana',
+  'becker',
+  'ali',
+  'robert',
+  'fritz',
+  'tobias',
+  'selma',
+  'kumar',
+  'simon',
+  'banker',
+  'wirt',
+  'ludwig',
+  'bello',
+  'bird',
+  'cow',
+  'horse',
+  'giraffe',
+  'elephant',
+  'snake',
+  'deer',
+  'fox',
+  'seagull',
+  'crow',
+];
+export const animals: Speaker[] = [
+  'bello',
+  'crow',
+  'seagull',
+  'deer',
+  'fox',
+  'bird',
+  'cow',
+  'horse',
+  'giraffe',
+  'elephant',
+  'snake',
+];
 
 function accentRank(speaker: Speaker, voice: SpeechSynthesisVoice, dialects = true) {
   const dialect = dialects ? profiles[speaker].dialect : undefined;
@@ -106,7 +169,7 @@ export const moodShape: Record<Mood, { pitch: number; rate: number; volume: numb
   angry: { pitch: 0.98, rate: 1.06, volume: 1 },
   worried: { pitch: 1.02, rate: 1.04, volume: 0.9 },
   laughing: { pitch: 1.04, rate: 1.05, volume: 1 },
-  sleepy: { pitch: 0.96, rate: 0.85, volume: 0.8 }
+  sleepy: { pitch: 0.96, rate: 0.85, volume: 0.8 },
 };
 
 // Speech engines take one pitch per utterance, so lines are spoken sentence by sentence and each
@@ -116,11 +179,13 @@ const intonationShape: Record<Intonation, { pitch: number; rate: number; volume:
   statement: { pitch: 1, rate: 1, volume: 0.92 },
   question: { pitch: 1.03, rate: 0.97, volume: 1 },
   exclamation: { pitch: 1.04, rate: 1.06, volume: 1.1 },
-  trailing: { pitch: 0.98, rate: 0.88, volume: 0.85 }
+  trailing: { pitch: 0.98, rate: 0.88, volume: 0.85 },
 };
 
-const FEMALE_NAMES = /female|woman|frau|anna|katja|hedda|marlene|vicki|petra|helena|amala|amelie|amélie|denise|elsa|seraphina|ingrid|isabella|elena|laura|lucia|lucía|paulina|monica|mónica|alice|federica|francisca|luciana|camila|vit[oó]ria|thalita|polina|lesya|zira|hazel|susan|libby|sonia|serena|kate|samantha|victoria|karen|moira|tessa|fiona|audrey|aur[ée]lie|julie|marie|eloise|ximena|elvira|dalia|raquel|fernanda|leila|aria|jenny|michelle|ana\b|emma|ava|natasha|clara|sylvie|ariane|vivienne|brigitte|leni|louisa|giselle|irma|elke|joanna|nancy|sara|jane|emily|maisie|bella|abbie|hollie|olivia|mia\b|neerja|imani|leah|molly|annette|amanda|nanami|heloisa|brenda|giovanna|leticia|manuela|yolanda|beatriz|estrella|irene|isidora|paloma|salome|teresa|larissa|catarina|raquel|fabiola|giuseppina|isabella|palmira|pierina|elsa|imelda|valeria|jacqueline|coralie|josephine|yvette|celeste|gisela|klarissa|maja|tanja/i;
-const MALE_NAMES = /\bmale|\bman\b|mann|stefan|markus|conrad|yannick|killian|florian|jonas|ralf|hans|daniel|george|ryan|thomas|guy|henri|claude|diego|pablo|jorge|ra[uú]l|alvaro|álvaro|cosimo|luca|giorgio|antonio|duarte|ostap|alex|fred|oliver|james|david|mark|richard|arthur|reed|eddy|thiago|benigno|rocko|grandpa|andrew|brian|christopher|eric|guy|roger|steffan|william|liam|connor|elliot|noah|ethan|alfie|prabhat|kai|klaus|kasper|bernd|christoph|georg|jan\b|ralf|gerard|maurice|remy|rémy|jean|alain|antoine|fabrice|jerome|jérôme|thierry|alessio|benigno|calimero|diego|gianni|giuseppe|lisandro|rinaldo|alvaro|arnau|dario|elias|gerardo|jorge|liberto|nil\b|saul|tomas|tomás|vicente|antonio|donato|fabio|humberto|julio|leandro|nicolau|valerio|cristiano/i;
+const FEMALE_NAMES =
+  /female|woman|frau|anna|katja|hedda|marlene|vicki|petra|helena|amala|amelie|amélie|denise|elsa|seraphina|ingrid|isabella|elena|laura|lucia|lucía|paulina|monica|mónica|alice|federica|francisca|luciana|camila|vit[oó]ria|thalita|polina|lesya|zira|hazel|susan|libby|sonia|serena|kate|samantha|victoria|karen|moira|tessa|fiona|audrey|aur[ée]lie|julie|marie|eloise|ximena|elvira|dalia|raquel|fernanda|leila|aria|jenny|michelle|ana\b|emma|ava|natasha|clara|sylvie|ariane|vivienne|brigitte|leni|louisa|giselle|irma|elke|joanna|nancy|sara|jane|emily|maisie|bella|abbie|hollie|olivia|mia\b|neerja|imani|leah|molly|annette|amanda|nanami|heloisa|brenda|giovanna|leticia|manuela|yolanda|beatriz|estrella|irene|isidora|paloma|salome|teresa|larissa|catarina|raquel|fabiola|giuseppina|isabella|palmira|pierina|elsa|imelda|valeria|jacqueline|coralie|josephine|yvette|celeste|gisela|klarissa|maja|tanja/i;
+const MALE_NAMES =
+  /\bmale|\bman\b|mann|stefan|markus|conrad|yannick|killian|florian|jonas|ralf|hans|daniel|george|ryan|thomas|guy|henri|claude|diego|pablo|jorge|ra[uú]l|alvaro|álvaro|cosimo|luca|giorgio|antonio|duarte|ostap|alex|fred|oliver|james|david|mark|richard|arthur|reed|eddy|thiago|benigno|rocko|grandpa|andrew|brian|christopher|eric|guy|roger|steffan|william|liam|connor|elliot|noah|ethan|alfie|prabhat|kai|klaus|kasper|bernd|christoph|georg|jan\b|ralf|gerard|maurice|remy|rémy|jean|alain|antoine|fabrice|jerome|jérôme|thierry|alessio|benigno|calimero|diego|gianni|giuseppe|lisandro|rinaldo|alvaro|arnau|dario|elias|gerardo|jorge|liberto|nil\b|saul|tomas|tomás|vicente|antonio|donato|fabio|humberto|julio|leandro|nicolau|valerio|cristiano/i;
 
 function genderOf(voice: SpeechSynthesisVoice): VoiceGender | null {
   if (FEMALE_NAMES.test(voice.name)) return 'female';
@@ -138,10 +203,12 @@ function voicesFor(language: string, locale: string, voices: SpeechSynthesisVoic
   const main = locale.toLowerCase();
   return voices
     .filter((voice) => voice.lang.toLowerCase().startsWith(language))
-    .sort((left, right) =>
-      quality(left) - quality(right)
-      || Number(!left.lang.toLowerCase().startsWith(main)) - Number(!right.lang.toLowerCase().startsWith(main))
-      || left.name.localeCompare(right.name));
+    .sort(
+      (left, right) =>
+        quality(left) - quality(right) ||
+        Number(!left.lang.toLowerCase().startsWith(main)) - Number(!right.lang.toLowerCase().startsWith(main)) ||
+        left.name.localeCompare(right.name),
+    );
 }
 
 type Casting = Map<Speaker, { voice: SpeechSynthesisVoice | null; shared: boolean }>;
@@ -151,8 +218,15 @@ let cached: { key: string; casting: Casting } | null = null;
 // of unknown gender, else the least used voice of their gender (which then counts as shared).
 function castVoices(cast: Speaker[], language: string, locale: string, dialects: boolean): Casting {
   const voices = voicesFor(language, locale, window.speechSynthesis.getVoices());
-  const hasAccentVoice = (speaker: Speaker) => dialects && voices.some((voice) => accentRank(speaker, voice) < (profiles[speaker].dialect ? dialectLocales[profiles[speaker].dialect!].length : 0));
-  const speakers = priority.filter((speaker) => speaker === 'narrator' || cast.includes(speaker))
+  const hasAccentVoice = (speaker: Speaker) =>
+    dialects &&
+    voices.some(
+      (voice) =>
+        accentRank(speaker, voice) <
+        (profiles[speaker].dialect ? dialectLocales[profiles[speaker].dialect!].length : 0),
+    );
+  const speakers = priority
+    .filter((speaker) => speaker === 'narrator' || cast.includes(speaker))
     // The narrator always casts first, so the storyteller keeps the same male voice across stories;
     // characters with a regional voice only choose after them.
     .sort((left, right) => {
@@ -168,12 +242,15 @@ function castVoices(cast: Speaker[], language: string, locale: string, dialects:
   for (const speaker of speakers) {
     const gender = profiles[speaker].gender;
     const unused = (voice: SpeechSynthesisVoice) => !uses.has(voice);
-    const ofGender = voices.filter((voice) => genderOf(voice) === gender).sort((left, right) => accentRank(speaker, left, dialects) - accentRank(speaker, right, dialects));
+    const ofGender = voices
+      .filter((voice) => genderOf(voice) === gender)
+      .sort((left, right) => accentRank(speaker, left, dialects) - accentRank(speaker, right, dialects));
     const pool = ofGender.length ? ofGender : voices.filter((voice) => genderOf(voice) === null);
-    const voice = ofGender.find(unused)
-      ?? voices.find((voice) => genderOf(voice) === null && unused(voice))
-      ?? [...(pool.length ? pool : voices)].sort((left, right) => (uses.get(left) ?? 0) - (uses.get(right) ?? 0))[0]
-      ?? null;
+    const voice =
+      ofGender.find(unused) ??
+      voices.find((voice) => genderOf(voice) === null && unused(voice)) ??
+      [...(pool.length ? pool : voices)].sort((left, right) => (uses.get(left) ?? 0) - (uses.get(right) ?? 0))[0] ??
+      null;
     if (voice) uses.set(voice, (uses.get(voice) ?? 0) + 1);
     picks.set(speaker, voice);
   }
@@ -183,7 +260,9 @@ function castVoices(cast: Speaker[], language: string, locale: string, dialects:
     picks.set('oma', picks.get('leo') ?? null);
     picks.set('leo', oma);
   }
-  const casting: Casting = new Map([...picks].map(([speaker, voice]) => [speaker, { voice, shared: !voice || (uses.get(voice) ?? 0) > 1 }]));
+  const casting: Casting = new Map(
+    [...picks].map(([speaker, voice]) => [speaker, { voice, shared: !voice || (uses.get(voice) ?? 0) > 1 }]),
+  );
   cached = { key, casting };
   return casting;
 }
@@ -205,7 +284,16 @@ function wobble(amount: number) {
   return 1 + (Math.random() * 2 - 1) * amount;
 }
 
-export function applyVoice(utterance: SpeechSynthesisUtterance, speaker: Speaker, language: string, locale: string, cast: Speaker[], baseRate: number, mood: Mood = 'neutral', dialects = true) {
+export function applyVoice(
+  utterance: SpeechSynthesisUtterance,
+  speaker: Speaker,
+  language: string,
+  locale: string,
+  cast: Speaker[],
+  baseRate: number,
+  mood: Mood = 'neutral',
+  dialects = true,
+) {
   const profile = profiles[speaker];
   const { voice, shared } = castVoices(cast, language, locale, dialects).get(speaker) ?? { voice: null, shared: true };
   const shape = moodShape[mood];
@@ -217,6 +305,9 @@ export function applyVoice(utterance: SpeechSynthesisUtterance, speaker: Speaker
   utterance.voice = voice;
   if (voice) utterance.lang = voice.lang;
   utterance.pitch = Math.min(2, Math.max(0.1, ownPitch * shape.pitch * tone.pitch * accent.pitch * wobble(0.012)));
-  utterance.rate = Math.min(10, Math.max(0.1, baseRate * profile.rate * shape.rate * tone.rate * accent.rate * wobble(0.03)));
+  utterance.rate = Math.min(
+    10,
+    Math.max(0.1, baseRate * profile.rate * shape.rate * tone.rate * accent.rate * wobble(0.03)),
+  );
   utterance.volume = Math.min(1, profile.volume * shape.volume * tone.volume);
 }

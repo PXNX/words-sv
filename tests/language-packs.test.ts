@@ -12,7 +12,8 @@ import { vocabularyLevels } from '../src/lib/data/vocabulary';
 // typo here becomes a broken word in the app: these checks keep the shape honest.
 const languages = Object.keys(addedLanguagePacks) as Array<keyof typeof addedLanguagePacks>;
 const packOf = (language: (typeof languages)[number]) => addedLanguagePacks[language];
-const allWords = (language: (typeof languages)[number]): string[] => Object.values(packOf(language).words).flat() as string[];
+const allWords = (language: (typeof languages)[number]): string[] =>
+  Object.values(packOf(language).words).flat() as string[];
 
 describe('added language packs', () => {
   it('has a pack for every supported learning language it names', () => {
@@ -25,7 +26,10 @@ describe('added language packs', () => {
       for (const level of Object.keys(pack.words)) expect(vocabularyLevels, language).toContain(level);
       const words = allWords(language);
       expect(new Set(words).size, language).toBe(words.length);
-      expect(words.every((word) => word.length > 0 && word === word.toLocaleUpperCase('de')), language).toBe(true);
+      expect(
+        words.every((word) => word.length > 0 && word === word.toLocaleUpperCase('de')),
+        language,
+      ).toBe(true);
     }
   });
 
@@ -42,7 +46,8 @@ describe('added language packs', () => {
   it('never defines a word it does not list', () => {
     for (const language of languages) {
       const words = new Set(allWords(language));
-      for (const word of Object.keys(packOf(language).definitions)) expect(words.has(word), `${language}:${word}`).toBe(true);
+      for (const word of Object.keys(packOf(language).definitions))
+        expect(words.has(word), `${language}:${word}`).toBe(true);
     }
   });
 
@@ -62,10 +67,14 @@ describe('added language packs', () => {
   it('keeps the newer starter level files in sync with their packs', () => {
     const starterLevels: Record<string, Record<string, unknown>> = { ar, el, fa, ja, ru, zh };
     for (const [language, entries] of Object.entries(starterLevels)) {
-      const pack = (addedLanguagePacks as unknown as Record<string, { words: Record<string, readonly string[]> }>)[language];
+      const pack = (addedLanguagePacks as unknown as Record<string, { words: Record<string, readonly string[]> }>)[
+        language
+      ];
       expect(pack, language).toBeTruthy();
       const fromPack = [...(pack!.words.a1 ?? [])].sort();
-      const fromFile = Object.keys(entries).map((word) => word.toLocaleUpperCase('de')).sort();
+      const fromFile = Object.keys(entries)
+        .map((word) => word.toLocaleUpperCase('de'))
+        .sort();
       expect(fromPack, language).toEqual(fromFile);
     }
   });

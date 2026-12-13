@@ -6,7 +6,8 @@ export const GROUP_GAMES = ['wordle', 'hangman', 'vocab', 'scribble'] as const;
 export type GroupGame = (typeof GROUP_GAMES)[number];
 export type GroupGameSession = { game: GroupGame; session: string };
 
-const isGroupGame = (value: unknown): value is GroupGame => typeof value === 'string' && (GROUP_GAMES as readonly string[]).includes(value);
+const isGroupGame = (value: unknown): value is GroupGame =>
+  typeof value === 'string' && (GROUP_GAMES as readonly string[]).includes(value);
 
 /** `?game=wordle&game_session=<32 hex>` from the Play button's link, or null for any other visit. */
 export function sessionFromUrl(url: URL): GroupGameSession | null {

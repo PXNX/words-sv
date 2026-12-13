@@ -25,7 +25,11 @@
     border: 2px dashed color-mix(in oklch, var(--ink) 32%, transparent);
     border-radius: 16px 11px 15px 12px / 12px 15px 11px 16px;
     background:
-      repeating-linear-gradient(0deg, transparent 0 1.7rem, color-mix(in oklch, var(--ink) 5%, transparent) 1.7rem calc(1.7rem + 1px)),
+      repeating-linear-gradient(
+        0deg,
+        transparent 0 1.7rem,
+        color-mix(in oklch, var(--ink) 5%, transparent) 1.7rem calc(1.7rem + 1px)
+      ),
       color-mix(in oklch, var(--sun) 7%, #fffdf7);
     text-align: center;
     animation: notice-in 0.4s var(--ease-spring) both;
@@ -37,7 +41,11 @@
       color-mix(in oklch, var(--sun) 6%, #172a45);
   }
   @keyframes notice-in {
-    from { opacity: 0; translate: 0 0.5rem; scale: 0.97; }
+    from {
+      opacity: 0;
+      translate: 0 0.5rem;
+      scale: 0.97;
+    }
   }
 
   .notice-mark {
@@ -68,6 +76,8 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .grammar-notice { animation: none; }
+    .grammar-notice {
+      animation: none;
+    }
   }
 </style>

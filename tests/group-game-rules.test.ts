@@ -6,7 +6,10 @@ const session = 'a'.repeat(32);
 
 describe('group game rules', () => {
   it('reads the session from the Play link only', () => {
-    expect(sessionFromUrl(new URL(`https://x.test/wordle?game=wordle&game_session=${session}`))).toEqual({ game: 'wordle', session });
+    expect(sessionFromUrl(new URL(`https://x.test/wordle?game=wordle&game_session=${session}`))).toEqual({
+      game: 'wordle',
+      session,
+    });
     expect(sessionFromUrl(new URL(`https://x.test/wordle?game=chess&game_session=${session}`))).toBeNull();
     expect(sessionFromUrl(new URL('https://x.test/wordle?game=wordle&game_session=short'))).toBeNull();
   });

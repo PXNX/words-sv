@@ -26,7 +26,8 @@ function isLevel(value: string | undefined): value is Level {
 
 function germanPuzzleForm(word: string): string {
   const placeholder = '\uE000';
-  return word.normalize('NFC')
+  return word
+    .normalize('NFC')
     .toLocaleLowerCase('de-DE')
     .replaceAll('ß', placeholder)
     .toLocaleUpperCase('de-DE')
@@ -57,11 +58,14 @@ const [gerVlPro, goetheA1, goetheA2, goetheB1, cefrJ, octanove] = await Promise.
   readFile(resolve(sourceRoot, 'goethe', 'goethe-a2.raw.txt'), 'utf8'),
   readFile(resolve(sourceRoot, 'goethe', 'goethe-b1.raw.txt'), 'utf8'),
   readFile(resolve(sourceRoot, 'olp-en-cefrj', 'cefrj-vocabulary-profile-1.5.csv'), 'utf8'),
-  readFile(resolve(sourceRoot, 'olp-en-cefrj', 'octanove-vocabulary-profile-c1c2-1.0.csv'), 'utf8')
+  readFile(resolve(sourceRoot, 'olp-en-cefrj', 'octanove-vocabulary-profile-c1c2-1.0.csv'), 'utf8'),
 ]);
 
 const goetheLists: Partial<Record<Level, string>> = { a1: goetheA1, a2: goetheA2, b1: goetheB1 };
-const germanByLevel = Object.fromEntries(levels.map((level) => [level, new Map<string, Candidate>()])) as Record<Level, Map<string, Candidate>>;
+const germanByLevel = Object.fromEntries(levels.map((level) => [level, new Map<string, Candidate>()])) as Record<
+  Level,
+  Map<string, Candidate>
+>;
 
 for (const line of gerVlPro.split(/\r?\n/).slice(1)) {
   const fields = line.split('\t');
@@ -73,21 +77,31 @@ for (const line of gerVlPro.split(/\r?\n/).slice(1)) {
   const word = germanPuzzleForm(lemma);
   const current = germanByLevel[level].get(word);
   const frequency = Number(absoluteFrequency) || 0;
-  if (!current || frequency > current.frequency) germanByLevel[level].set(word, {
-    word,
-    frequency,
-    pos,
-    source: goetheText !== undefined ? `Goethe ${level.toUpperCase()} + GerVLPro` : 'GerVLPro'
-  });
+  if (!current || frequency > current.frequency)
+    germanByLevel[level].set(word, {
+      word,
+      frequency,
+      pos,
+      source: goetheText !== undefined ? `Goethe ${level.toUpperCase()} + GerVLPro` : 'GerVLPro',
+    });
 }
 
-const englishByLevel = Object.fromEntries(levels.map((level) => [level, new Map<string, Candidate>()])) as Record<Level, Map<string, Candidate>>;
-function addEnglishCandidate(level: string | undefined, word: string | undefined, pos: string | undefined, source: string): void {
+const englishByLevel = Object.fromEntries(levels.map((level) => [level, new Map<string, Candidate>()])) as Record<
+  Level,
+  Map<string, Candidate>
+>;
+function addEnglishCandidate(
+  level: string | undefined,
+  word: string | undefined,
+  pos: string | undefined,
+  source: string,
+): void {
   if (!level || !word || !pos) return;
   const normalizedLevel = level.toLowerCase();
   if (!isLevel(normalizedLevel) || !acceptedEnglishPos.has(pos) || !isEnglishPuzzleWord(word)) return;
   const puzzleWord = word.toUpperCase();
-  if (!englishByLevel[normalizedLevel].has(puzzleWord)) englishByLevel[normalizedLevel].set(puzzleWord, { word: puzzleWord, frequency: 0, pos, source });
+  if (!englishByLevel[normalizedLevel].has(puzzleWord))
+    englishByLevel[normalizedLevel].set(puzzleWord, { word: puzzleWord, frequency: 0, pos, source });
 }
 
 for (const line of cefrJ.split(/\r?\n/).slice(1)) {
@@ -105,18 +119,21 @@ type ProvenanceEntry = { word: string; pos: string; source: string };
 const report = {
   generatedAt: new Date().toISOString(),
   methodology: {
-    german: 'Goethe A1–B1 textual membership intersected with GerVLPro conservative CEFR assignments; GerVLPro conservative assignments for B2–C2.',
-    english: 'Open Language Profiles CEFR-J 1.5 for A1–B2 and Octanove C1/C2 1.0 for C1–C2. Individual English Profile lookups are retained as non-bulk primary-source validation evidence.'
+    german:
+      'Goethe A1–B1 textual membership intersected with GerVLPro conservative CEFR assignments; GerVLPro conservative assignments for B2–C2.',
+    english:
+      'Open Language Profiles CEFR-J 1.5 for A1–B2 and Octanove C1/C2 1.0 for C1–C2. Individual English Profile lookups are retained as non-bulk primary-source validation evidence.',
   },
-  levels: {} as Record<Level, { german: LevelCounts; english: LevelCounts }>
+  levels: {} as Record<Level, { german: LevelCounts; english: LevelCounts }>,
 };
 const provenance = {
   generatedAt: report.generatedAt,
   sources: {
-    german: 'Goethe A1–B1 + GerVLPro conservative CEFR assignment for A1–B1; GerVLPro conservative CEFR assignment for B2–C2.',
-    english: 'Open Language Profiles CEFR-J 1.5 for A1–B2; Octanove C1/C2 1.0 for C1–C2.'
+    german:
+      'Goethe A1–B1 + GerVLPro conservative CEFR assignment for A1–B1; GerVLPro conservative CEFR assignment for B2–C2.',
+    english: 'Open Language Profiles CEFR-J 1.5 for A1–B2; Octanove C1/C2 1.0 for C1–C2.',
   },
-  levels: {} as Record<Level, { de: ProvenanceEntry[]; en: ProvenanceEntry[] }>
+  levels: {} as Record<Level, { de: ProvenanceEntry[]; en: ProvenanceEntry[] }>,
 };
 
 for (const level of levels) {
@@ -124,15 +141,21 @@ for (const level of levels) {
   const englishEntries = [...englishByLevel[level].values()].sort((left, right) => left.word.localeCompare(right.word));
   const german = germanEntries.map((entry) => entry.word);
   const english = englishEntries.map((entry) => entry.word);
-  await writeFile(resolve(projectRoot, 'src', 'lib', 'data', `words.de.${level}.json`), `${JSON.stringify(german, null, 2)}\n`);
-  await writeFile(resolve(projectRoot, 'src', 'lib', 'data', `words.en.${level}.json`), `${JSON.stringify(english, null, 2)}\n`);
+  await writeFile(
+    resolve(projectRoot, 'src', 'lib', 'data', `words.de.${level}.json`),
+    `${JSON.stringify(german, null, 2)}\n`,
+  );
+  await writeFile(
+    resolve(projectRoot, 'src', 'lib', 'data', `words.en.${level}.json`),
+    `${JSON.stringify(english, null, 2)}\n`,
+  );
   report.levels[level] = {
     german: { candidates: germanByLevel[level].size, exported: german.length },
-    english: { candidates: englishByLevel[level].size, exported: english.length }
+    english: { candidates: englishByLevel[level].size, exported: english.length },
   };
   provenance.levels[level] = {
     de: germanEntries.map(({ word, pos, source }) => ({ word, pos, source })),
-    en: englishEntries.map(({ word, pos, source }) => ({ word, pos, source }))
+    en: englishEntries.map(({ word, pos, source }) => ({ word, pos, source })),
   };
 }
 

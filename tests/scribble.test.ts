@@ -1,7 +1,20 @@
 import { describe, expect, it } from 'vitest';
-import { answerOptions, checkGuess, drawableWords, editDistance, foldGuess, guessPoints, orderStrokes, outlinePoints, pickWords } from '../src/lib/scribble/scribble';
+import {
+  answerOptions,
+  checkGuess,
+  drawableWords,
+  editDistance,
+  foldGuess,
+  guessPoints,
+  orderStrokes,
+  outlinePoints,
+  pickWords,
+} from '../src/lib/scribble/scribble';
 
-const seeded = (seed = 1) => () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+const seeded =
+  (seed = 1) =>
+  () =>
+    ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
 
 describe('Scribble words', () => {
   it('keeps single words with a picture, once', () => {
@@ -61,7 +74,8 @@ describe('Lilith drawing', () => {
     const points = outlinePoints(rgba, size, size, 2);
     expect(points.length).toBeGreaterThan(20);
     // Every outline point lies near the square's edge, none deep inside or far outside.
-    for (const [x, y] of points) expect(Math.min(Math.abs(x - 10), Math.abs(x - 30), Math.abs(y - 10), Math.abs(y - 30))).toBeLessThanOrEqual(2);
+    for (const [x, y] of points)
+      expect(Math.min(Math.abs(x - 10), Math.abs(x - 30), Math.abs(y - 10), Math.abs(y - 30))).toBeLessThanOrEqual(2);
     const strokes = orderStrokes(points, 6);
     expect(strokes.length).toBeGreaterThan(0);
     expect(strokes.length).toBeLessThanOrEqual(4);
@@ -79,7 +93,8 @@ describe('picture translations', async () => {
 });
 
 describe('Scribble difficulty', async () => {
-  const { DIFFICULTIES, pickDifficulty, planStrokes, roundPoints, strokeColor } = await import('../src/lib/scribble/scribble');
+  const { DIFFICULTIES, pickDifficulty, planStrokes, roundPoints, strokeColor } =
+    await import('../src/lib/scribble/scribble');
   it('makes harder rounds longer and worth more', () => {
     expect(DIFFICULTIES.hard.seconds).toBeGreaterThan(DIFFICULTIES.easy.seconds);
     expect(roundPoints('easy', 1)).toBe(200);
@@ -92,7 +107,18 @@ describe('Scribble difficulty', async () => {
   });
 
   it('keeps the longest strokes and jumbles them when asked', () => {
-    const strokes = [[[0, 0]], [[1, 1], [2, 2], [3, 3]], [[4, 4], [5, 5]]] as Array<Array<[number, number]>>;
+    const strokes = [
+      [[0, 0]],
+      [
+        [1, 1],
+        [2, 2],
+        [3, 3],
+      ],
+      [
+        [4, 4],
+        [5, 5],
+      ],
+    ] as Array<Array<[number, number]>>;
     expect(planStrokes(strokes, { shuffled: false, detail: 1 })).toEqual(strokes);
     expect(planStrokes(strokes, { shuffled: false, detail: 0.6 })).toEqual([strokes[1], strokes[2]]);
     expect(planStrokes(strokes, { shuffled: true, detail: 1 }, seeded(3))).toHaveLength(3);

@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { CHANNELS, HOME_MODES, dailyMix, dayIndex, isLearningStyle, modesForChannel, modesForLanguage } from '../src/lib/today/homeModes';
+import {
+  CHANNELS,
+  HOME_MODES,
+  dailyMix,
+  dayIndex,
+  isLearningStyle,
+  modesForChannel,
+  modesForLanguage,
+} from '../src/lib/today/homeModes';
 
 describe('home mode catalogue', () => {
   it('has unique ids and links', () => {
@@ -16,7 +24,7 @@ describe('home mode catalogue', () => {
     expect(modesForLanguage('en').some((mode) => mode.id === 'grammarForms')).toBe(false);
   });
 
-  it('puts a channel\'s main modes first', () => {
+  it("puts a channel's main modes first", () => {
     const hear = modesForChannel('hear', 'de');
     expect(hear[0]!.channels[0]).toBe('hear');
     expect(hear.every((mode) => mode.channels.includes('hear'))).toBe(true);
@@ -33,7 +41,7 @@ describe('daily mix', () => {
     expect(mix.every((entry) => !entry.done)).toBe(true);
   });
 
-  it('starts with the learner\'s preferred channel', () => {
+  it("starts with the learner's preferred channel", () => {
     expect(dailyMix({ ...base, style: 'hear' })[0]!.step).toBe('hear');
     expect(dailyMix({ ...base, style: 'do' })[0]!.step).toBe('do');
     expect(dailyMix({ ...base, style: 'write' })[0]!.mode.channels).toContain('write');
@@ -61,7 +69,13 @@ describe('daily mix', () => {
 
   it('is stable within a day and changes across days', () => {
     expect(dailyMix({ ...base, style: 'mixed' })).toEqual(dailyMix({ ...base, style: 'mixed' }));
-    const ids = new Set(['2026-11-11', '2026-11-12', '2026-11-13', '2026-11-14'].map((dateKey) => dailyMix({ ...base, style: 'mixed', dateKey }).map((entry) => entry.mode.id).join()));
+    const ids = new Set(
+      ['2026-11-11', '2026-11-12', '2026-11-13', '2026-11-14'].map((dateKey) =>
+        dailyMix({ ...base, style: 'mixed', dateKey })
+          .map((entry) => entry.mode.id)
+          .join(),
+      ),
+    );
     expect(ids.size).toBeGreaterThan(1);
     expect(dayIndex('2026-11-11')).toBe(dayIndex('2026-11-11'));
   });

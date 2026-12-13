@@ -56,7 +56,8 @@ describe('German adjective endings', () => {
   });
 
   it('only drills adjectives that can stand before a noun', () => {
-    for (const word of ['schade', 'egal', 'allein', 'neuen', 'viel', 'lila']) expect(isEligibleAdjective(word)).toBe(false);
+    for (const word of ['schade', 'egal', 'allein', 'neuen', 'viel', 'lila'])
+      expect(isEligibleAdjective(word)).toBe(false);
     for (const word of ['rot', 'teuer', 'müde', 'dunkel']) expect(isEligibleAdjective(word)).toBe(true);
   });
 });

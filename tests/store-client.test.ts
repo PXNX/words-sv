@@ -3,10 +3,14 @@ import { withStorage } from './support/storage';
 import { proActive, refreshStore, storeState } from '../src/lib/store/storeClient.svelte';
 
 const day = 24 * 60 * 60 * 1000;
-const status = (overrides: Record<string, unknown> = {}) => JSON.stringify({ ok: true, linked: true, bought: [], proUntil: null, freezes: 0, gifts: [], ...overrides });
+const status = (overrides: Record<string, unknown> = {}) =>
+  JSON.stringify({ ok: true, linked: true, bought: [], proUntil: null, freezes: 0, gifts: [], ...overrides });
 
 function fakeFetch(body: () => Response) {
-  vi.stubGlobal('fetch', vi.fn(async () => body()));
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(async () => body()),
+  );
 }
 
 afterEach(() => {
@@ -42,7 +46,12 @@ describe('the store client', () => {
   it('reads what the account owns into the store state', async () => {
     vi.stubEnv('DEV', false);
     await withStorage({}, async () => {
-      fakeFetch(() => new Response(status({ bought: ['set_neon', 'pro'], proUntil: Date.now() + day, freezes: 2 }), { status: 200 }));
+      fakeFetch(
+        () =>
+          new Response(status({ bought: ['set_neon', 'pro'], proUntil: Date.now() + day, freezes: 2 }), {
+            status: 200,
+          }),
+      );
       await refreshStore();
       expect(storeState.linked).toBe(true);
       expect(storeState.bought).toEqual(['set_neon', 'pro']);

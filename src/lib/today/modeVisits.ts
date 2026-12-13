@@ -16,7 +16,9 @@ export function markModeVisited(id: string) {
   const seen = new Set(read());
   if (seen.has(id)) return;
   seen.add(id);
-  try { localStorage.setItem(KEY, JSON.stringify([...seen])); } catch {}
+  try {
+    localStorage.setItem(KEY, JSON.stringify([...seen]));
+  } catch {}
 }
 
 export function hasVisitedMode(id: string): boolean {

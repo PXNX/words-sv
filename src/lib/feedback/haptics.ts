@@ -18,7 +18,7 @@ export const hapticPatterns: Record<Haptic, number | number[]> = {
   success: [16, 40, 22],
   error: [55, 30, 35],
   win: [24, 28, 40, 28, 70],
-  unlock: [18, 30, 18, 30, 18, 60, 90]
+  unlock: [18, 30, 18, 30, 18, 60, 90],
 };
 // How many system ticks iOS plays for each, since its switch only has one strength.
 const iosTicks: Record<Haptic, number> = { tap: 1, select: 1, success: 2, error: 2, win: 3, unlock: 4 };
@@ -31,7 +31,10 @@ type TelegramHaptics = {
 
 function telegramHaptics(): TelegramHaptics | null {
   if (typeof window === 'undefined') return null;
-  return (window as { Telegram?: { WebApp?: { HapticFeedback?: TelegramHaptics } } }).Telegram?.WebApp?.HapticFeedback ?? null;
+  return (
+    (window as { Telegram?: { WebApp?: { HapticFeedback?: TelegramHaptics } } }).Telegram?.WebApp?.HapticFeedback ??
+    null
+  );
 }
 
 let iosSwitch: HTMLLabelElement | null = null;
@@ -52,7 +55,11 @@ function iosTick() {
 }
 
 function isIos() {
-  return typeof navigator !== 'undefined' && (/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
+  return (
+    typeof navigator !== 'undefined' &&
+    (/iPhone|iPad|iPod/.test(navigator.userAgent) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1))
+  );
 }
 
 /** Plays a haptic, if the learner has haptic feedback on and the device can do it. */

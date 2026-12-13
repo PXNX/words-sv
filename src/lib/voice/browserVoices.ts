@@ -13,7 +13,8 @@
 const GRACE_MS = 1500;
 
 function synthesis(): SpeechSynthesis | null {
-  if (typeof window === 'undefined' || !('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) return null;
+  if (typeof window === 'undefined' || !('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window))
+    return null;
   return window.speechSynthesis;
 }
 

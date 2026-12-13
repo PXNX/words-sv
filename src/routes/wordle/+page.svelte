@@ -32,11 +32,14 @@
   const labels = $derived({
     title: m.wordle_title({}, { locale: settings.interfaceLocale }),
     // The original texts say "five letters"; other lengths get their own, so translated five-letter texts stay in use.
-    empty: settings.wordleLength === 5 ? m.wordle_empty({}, { locale: settings.interfaceLocale }) : m.wordle_empty_length({ length: num(settings.wordleLength) }, { locale: settings.interfaceLocale }),
+    empty:
+      settings.wordleLength === 5
+        ? m.wordle_empty({}, { locale: settings.interfaceLocale })
+        : m.wordle_empty_length({ length: num(settings.wordleLength) }, { locale: settings.interfaceLocale }),
     input: m.wordle_input({}, { locale: settings.interfaceLocale }),
     win: m.wordle_win({}, learn),
     invalid: m.wordle_invalid({}, learn),
-    again: m.wordle_again({}, learn)
+    again: m.wordle_again({}, learn),
   });
   const words = $derived(wordPools[settings.lang][settings.vocabularyLevel]);
 </script>
@@ -44,27 +47,37 @@
 <GameToolbar game="wordle" onfirststart={startPractice}>
   {#snippet tutorial({ start, skip })}<WordleTutorial onstart={start} onskip={skip} />{/snippet}
   {#snippet gameSettings()}
-    <GameSetting label={m.wordle_length({}, { locale: settings.interfaceLocale })} hint={m.wordle_length_explain({}, { locale: settings.interfaceLocale })}>
-      <div class="w-[11rem] max-w-full"><Segmented value={String(settings.wordleLength)} options={lengthOptions} label={m.wordle_length({}, { locale: settings.interfaceLocale })} onchange={(value) => settings.setWordleLength(Number(value) as WordleLength)} /></div>
+    <GameSetting
+      label={m.wordle_length({}, { locale: settings.interfaceLocale })}
+      hint={m.wordle_length_explain({}, { locale: settings.interfaceLocale })}
+    >
+      <div class="w-[11rem] max-w-full">
+        <Segmented
+          value={String(settings.wordleLength)}
+          options={lengthOptions}
+          label={m.wordle_length({}, { locale: settings.interfaceLocale })}
+          onchange={(value) => settings.setWordleLength(Number(value) as WordleLength)}
+        />
+      </div>
     </GameSetting>
   {/snippet}
 </GameToolbar>
 
 {#key round}
-<WordleMode
-  words={words}
-  level={settings.vocabularyLevel}
-  language={settings.lang}
-  wordLength={settings.wordleLength}
-  labels={labels}
-  practice={practice}
-  onGreen={() => playSuccessSound(settings.sound, 'wordle')}
-  onWin={(attempts) => {
-    void settings.recordStreak('wordle_completed');
-    haptic('win');
-    if (!practice && attempts <= 3) unlockCosmetic('wordle');
-    if (!practice && attempts <= WORDLE_TOP_TRIES) unlockCosmetic('score_wordle_two');
-    if (!practice) void reportGroupScore('wordle', wordleScore(attempts));
-  }}
-/>
+  <WordleMode
+    {words}
+    level={settings.vocabularyLevel}
+    language={settings.lang}
+    wordLength={settings.wordleLength}
+    {labels}
+    {practice}
+    onGreen={() => playSuccessSound(settings.sound, 'wordle')}
+    onWin={(attempts) => {
+      void settings.recordStreak('wordle_completed');
+      haptic('win');
+      if (!practice && attempts <= 3) unlockCosmetic('wordle');
+      if (!practice && attempts <= WORDLE_TOP_TRIES) unlockCosmetic('score_wordle_two');
+      if (!practice) void reportGroupScore('wordle', wordleScore(attempts));
+    }}
+  />
 {/key}

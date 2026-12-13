@@ -8,15 +8,6 @@
     "noUncheckedIndexedAccess": true,
     "exactOptionalPropertyTypes": true
   },
-  "include": [
-    "api",
-    "server",
-    "src",
-    "scripts",
-    "vite.config.ts",
-    "tests"
-  ],
-  "exclude": [
-    "src/service-worker.ts"
-  ]
+  "include": ["api", "server", "src", "scripts", "vite.config.ts", "tests"],
+  "exclude": ["src/service-worker.ts"]
 }

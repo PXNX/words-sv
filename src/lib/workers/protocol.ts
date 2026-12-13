@@ -11,18 +11,28 @@
 // Pure apart from the `Port` it is given, so it is tested with an in-memory pair of ports.
 
 /** One call of a protocol. */
-export type Call<Params extends object = Record<never, never>, Result = void, Update = never> = { params: Params; result: Result; update: Update };
+export type Call<Params extends object = Record<never, never>, Result = void, Update = never> = {
+  params: Params;
+  result: Result;
+  update: Update;
+};
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type Protocol = Record<string, Call<any, any, any>>;
 
 export type CallName<P extends Protocol> = keyof P & string;
 
 /** What the page posts to the worker. */
-export type RequestMessage<P extends Protocol> = { [K in CallName<P>]: { id: number; type: K; params: P[K]['params'] } }[CallName<P>];
+export type RequestMessage<P extends Protocol> = {
+  [K in CallName<P>]: { id: number; type: K; params: P[K]['params'] };
+}[CallName<P>];
 
 /** What the worker posts back: any number of updates, then exactly one result or error. */
 export type ReplyMessage<P extends Protocol> =
-  | { [K in CallName<P>]: { id: number; type: K; kind: 'update'; update: P[K]['update'] } | { id: number; type: K; kind: 'done'; result: P[K]['result'] } }[CallName<P>]
+  | {
+      [K in CallName<P>]:
+        | { id: number; type: K; kind: 'update'; update: P[K]['update'] }
+        | { id: number; type: K; kind: 'done'; result: P[K]['result'] };
+    }[CallName<P>]
   | { id: number; kind: 'error'; message: string };
 
 /** The part of a Worker (or of a worker's global scope) the protocol needs. */
@@ -41,7 +51,11 @@ export type RequestOptions<Update> = {
 };
 
 export type WorkerClient<P extends Protocol> = {
-  request<K extends CallName<P>>(type: K, params: P[K]['params'], options?: RequestOptions<P[K]['update']>): Promise<P[K]['result']>;
+  request<K extends CallName<P>>(
+    type: K,
+    params: P[K]['params'],
+    options?: RequestOptions<P[K]['update']>,
+  ): Promise<P[K]['result']>;
   /** Stops the worker; every waiting call fails with `reason`. The next request starts a new one. */
   restart(reason?: string): void;
   readonly running: boolean;
@@ -56,7 +70,10 @@ export type ClientOptions = {
 
 type Waiting = { onReply: (reply: ReplyMessage<Protocol>) => void; fail: (error: Error) => void };
 
-export function createWorkerClient<P extends Protocol>(spawn: () => Port<ReplyMessage<P>, RequestMessage<P>>, options: ClientOptions = {}): WorkerClient<P> {
+export function createWorkerClient<P extends Protocol>(
+  spawn: () => Port<ReplyMessage<P>, RequestMessage<P>>,
+  options: ClientOptions = {},
+): WorkerClient<P> {
   let port: Port<ReplyMessage<P>, RequestMessage<P>> | null = null;
   let nextId = 0;
   const waiting = new Map<number, Waiting>();
@@ -102,7 +119,7 @@ export function createWorkerClient<P extends Protocol>(spawn: () => Port<ReplyMe
           fail(error) {
             clearTimeout(timer);
             reject(error);
-          }
+          },
         });
         const message = { id, type, params } as RequestMessage<P>;
         ensurePort().postMessage(message, transfer ?? []);
@@ -111,7 +128,7 @@ export function createWorkerClient<P extends Protocol>(spawn: () => Port<ReplyMe
     restart,
     get running() {
       return port !== null;
-    }
+    },
   };
 }
 
@@ -124,11 +141,17 @@ export type CallContext<Update> = {
 };
 
 export type Handlers<P extends Protocol> = {
-  [K in CallName<P>]: (params: P[K]['params'], context: CallContext<P[K]['update']>) => P[K]['result'] | Promise<P[K]['result']>;
+  [K in CallName<P>]: (
+    params: P[K]['params'],
+    context: CallContext<P[K]['update']>,
+  ) => P[K]['result'] | Promise<P[K]['result']>;
 };
 
 /** Answers the page's requests inside the worker; calls run concurrently, each in its own handler. */
-export function serveWorker<P extends Protocol>(scope: Port<RequestMessage<P>, ReplyMessage<P>>, handlers: Handlers<P>): void {
+export function serveWorker<P extends Protocol>(
+  scope: Port<RequestMessage<P>, ReplyMessage<P>>,
+  handlers: Handlers<P>,
+): void {
   scope.addEventListener('message', ({ data }) => {
     void handle(data);
   });
@@ -138,8 +161,9 @@ export function serveWorker<P extends Protocol>(scope: Port<RequestMessage<P>, R
     const moved: Transferable[] = [];
     const context: CallContext<P[K]['update']> = {
       id,
-      update: (update, transfer = []) => scope.postMessage({ id, type, kind: 'update', update } as ReplyMessage<P>, transfer),
-      transfer: (...buffers) => void moved.push(...buffers)
+      update: (update, transfer = []) =>
+        scope.postMessage({ id, type, kind: 'update', update } as ReplyMessage<P>, transfer),
+      transfer: (...buffers) => void moved.push(...buffers),
     };
     try {
       const handler = handlers[type];

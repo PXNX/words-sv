@@ -11,7 +11,11 @@ export type SupertonicModel = 'supertonic' | 'supertonic3';
 
 type Dtype = string | Record<string, string>;
 // pipeline()'s generic return type is too large for TypeScript to resolve here; this is its TTS shape.
-const createPipeline = pipeline as unknown as (task: 'text-to-speech', model: string, options: { device: string; dtype?: Dtype; progress_callback: (info: ProgressInfo) => void }) => Promise<TextToAudioPipeline>;
+const createPipeline = pipeline as unknown as (
+  task: 'text-to-speech',
+  model: string,
+  options: { device: string; dtype?: Dtype; progress_callback: (info: ProgressInfo) => void },
+) => Promise<TextToAudioPipeline>;
 
 // The repository and precision of each model per backend. Supertonic 3's card: float16 on WebGPU
 // (~200 MB); on WebAssembly a q8 denoiser with float32 encoder and vocoder (same word error rate as
@@ -21,15 +25,19 @@ const MODELS: Record<SupertonicModel, { repo: string; webgpu?: Dtype; wasm?: Dty
   supertonic3: {
     repo: 'open-world-group/Supertonic-3-ONNX',
     webgpu: 'fp16',
-    wasm: { text_encoder: 'fp32', latent_denoiser: 'q8', voice_decoder: 'fp32' }
-  }
+    wasm: { text_encoder: 'fp32', latent_denoiser: 'q8', voice_decoder: 'fp32' },
+  },
 };
 
 export type LoadProgress = { loaded: number; total: number };
 export type SupertonicProtocol = {
   /** `webgpu`: whether the app's WebGPU check passed; without it the model runs on WebAssembly. */
   load: Call<{ model: SupertonicModel; webgpu?: boolean }, void, LoadProgress>;
-  speak: Call<{ model: SupertonicModel; text: string; language: string; voice: string; speed: number }, { pcm: Float32Array; sampleRate: number }, LoadProgress>;
+  speak: Call<
+    { model: SupertonicModel; text: string; language: string; voice: string; speed: number },
+    { pcm: Float32Array; sampleRate: number },
+    LoadProgress
+  >;
 };
 
 const synthesizers = new Map<SupertonicModel, Promise<TextToAudioPipeline>>();
@@ -61,9 +69,12 @@ function load(model: SupertonicModel, onProgress: (progress: LoadProgress) => vo
         files.set(info.file, { loaded: info.loaded, total: info.total });
         let loaded = 0;
         let total = 0;
-        for (const file of files.values()) { loaded += file.loaded; total += file.total; }
+        for (const file of files.values()) {
+          loaded += file.loaded;
+          total += file.total;
+        }
         onProgress({ loaded, total });
-      }
+      },
     });
   })();
   synthesizers.set(model, synthesizer);
@@ -81,10 +92,10 @@ serveWorker<SupertonicProtocol>(self, {
     const output = await tts(`<${language}>${text}</${language}>`, {
       speaker_embeddings: `https://huggingface.co/${MODELS[model].repo}/resolve/main/voices/${voice}.bin`,
       num_inference_steps: 5,
-      speed
+      speed,
     });
     const pcm = output.audio as Float32Array;
     transfer(pcm.buffer);
     return { pcm, sampleRate: output.sampling_rate };
-  }
+  },
 });

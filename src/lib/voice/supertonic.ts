@@ -16,12 +16,15 @@ const SPEAK_TIMEOUT_MS = 60_000;
 const queue = createPriorityQueue();
 const loading = new Map<SupertonicModel, Promise<void>>();
 const loaded = new Set<SupertonicModel>();
-const engine = createWorkerClient<SupertonicProtocol>(() => new Worker(new URL('./supertonic.worker.ts', import.meta.url), { type: 'module' }), {
-  onRestart(reason) {
-    loaded.clear();
-    queue.clear(reason);
-  }
-});
+const engine = createWorkerClient<SupertonicProtocol>(
+  () => new Worker(new URL('./supertonic.worker.ts', import.meta.url), { type: 'module' }),
+  {
+    onRestart(reason) {
+      loaded.clear();
+      queue.clear(reason);
+    },
+  },
+);
 
 export function supertonicSupported() {
   return typeof window !== 'undefined' && 'Worker' in window && 'WebAssembly' in window;
@@ -32,12 +35,25 @@ export function supertonicReady(model: SupertonicModel = 'supertonic') {
 }
 
 /** Downloads (once) and loads a model; `onProgress` gets bytes loaded and total. */
-export function prepareSupertonic(onProgress?: (loaded: number, total: number) => void, model: SupertonicModel = 'supertonic'): Promise<void> {
+export function prepareSupertonic(
+  onProgress?: (loaded: number, total: number) => void,
+  model: SupertonicModel = 'supertonic',
+): Promise<void> {
   if (loaded.has(model)) return Promise.resolve();
   let task = loading.get(model);
   if (!task) {
-    task = webgpuUsable().catch(() => false).then((webgpu) => engine.request('load', { model, webgpu }, { onUpdate: (progress) => onProgress?.(progress.loaded, progress.total) }))
-      .then(() => { loaded.add(model); })
+    task = webgpuUsable()
+      .catch(() => false)
+      .then((webgpu) =>
+        engine.request(
+          'load',
+          { model, webgpu },
+          { onUpdate: (progress) => onProgress?.(progress.loaded, progress.total) },
+        ),
+      )
+      .then(() => {
+        loaded.add(model);
+      })
       .finally(() => loading.delete(model));
     loading.set(model, task);
   }
@@ -45,9 +61,19 @@ export function prepareSupertonic(onProgress?: (loaded: number, total: number) =
 }
 
 /** Speaks `text` with one of the preset voices; resolves with mono PCM. */
-export async function speakSupertonic(text: string, language: string, voice: string, speed: number, priority: Priority = 'foreground', model: SupertonicModel = 'supertonic') {
+export async function speakSupertonic(
+  text: string,
+  language: string,
+  voice: string,
+  speed: number,
+  priority: Priority = 'foreground',
+  model: SupertonicModel = 'supertonic',
+) {
   await prepareSupertonic(undefined, model);
-  return queue.push(() => engine.request('speak', { model, text, language, voice, speed }, { timeoutMs: SPEAK_TIMEOUT_MS }), priority);
+  return queue.push(
+    () => engine.request('speak', { model, text, language, voice, speed }, { timeoutMs: SPEAK_TIMEOUT_MS }),
+    priority,
+  );
 }
 
 /** Stops the engine and forgets the loaded models (their files are being deleted). */

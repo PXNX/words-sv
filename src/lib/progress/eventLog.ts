@@ -4,7 +4,17 @@
  * Every mode logs through `logLearningEvent`; none writes progress on its own.
  */
 import { itemId, isLevel, sessionId as newSessionId, type LangCode, type SessionId } from '#lib/domain/types.js';
-import { aggregateKey, compactEvents, normalizeDailyAggregate, normalizeLearningEvent, skillForMode, type DailyAggregate, type EventMode, type LearningEvent, type LearningEventInput } from './events.js';
+import {
+  aggregateKey,
+  compactEvents,
+  normalizeDailyAggregate,
+  normalizeLearningEvent,
+  skillForMode,
+  type DailyAggregate,
+  type EventMode,
+  type LearningEvent,
+  type LearningEventInput,
+} from './events.js';
 import { recordModeResult } from '#lib/stats/telemetry.js';
 
 const DB_NAME = 'wordcircle-events-v1';
@@ -26,7 +36,8 @@ function openDatabase(): Promise<IDBDatabase | null> {
       const request = indexedDB.open(DB_NAME, DB_VERSION);
       request.onupgradeneeded = () => {
         const db = request.result;
-        if (!db.objectStoreNames.contains(EVENTS)) db.createObjectStore(EVENTS, { keyPath: 'id' }).createIndex('ts', 'ts');
+        if (!db.objectStoreNames.contains(EVENTS))
+          db.createObjectStore(EVENTS, { keyPath: 'id' }).createIndex('ts', 'ts');
         if (!db.objectStoreNames.contains(AGGREGATES)) db.createObjectStore(AGGREGATES);
       };
       request.onsuccess = () => resolve(request.result);
@@ -55,7 +66,9 @@ export function currentSession(now = Date.now()): SessionId {
 }
 
 function eventId(ts: number) {
-  return typeof crypto !== 'undefined' && 'randomUUID' in crypto ? crypto.randomUUID() : `${ts.toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+  return typeof crypto !== 'undefined' && 'randomUUID' in crypto
+    ? crypto.randomUUID()
+    : `${ts.toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
 }
 
 export function createEvent(input: LearningEventInput, now = Date.now()): LearningEvent {
@@ -75,7 +88,13 @@ export function logLearningEvent(input: LearningEventInput): LearningEvent {
 }
 
 /** Shorthand for an answer or completion outside the review ledger (texts, games, writing). */
-export function logAnswer(lang: string, mode: EventMode, item: string, correct: boolean | null, extra: { level?: string; score?: number } = {}): LearningEvent {
+export function logAnswer(
+  lang: string,
+  mode: EventMode,
+  item: string,
+  correct: boolean | null,
+  extra: { level?: string; score?: number } = {},
+): LearningEvent {
   recordModeResult(mode, correct);
   return logLearningEvent({
     lang: lang as LangCode,
@@ -84,7 +103,7 @@ export function logAnswer(lang: string, mode: EventMode, item: string, correct: 
     itemId: itemId(lang as LangCode, item),
     correct,
     ...(isLevel(extra.level) ? { level: extra.level } : {}),
-    ...(extra.score !== undefined ? { score: Math.min(1, Math.max(0, extra.score)) } : {})
+    ...(extra.score !== undefined ? { score: Math.min(1, Math.max(0, extra.score)) } : {}),
   });
 }
 

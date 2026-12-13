@@ -2,11 +2,11 @@
 
 ## Drei Ansätze
 
-| Theme Name | Very Brief Intro | Probability |
-|---|---|---:|
-| Papier & Tinte | Ein warmes, editoriales Rätselheft: klare Kästchen, graphische Linien und ein ausdrucksstarker Kreis. Die Interaktion fühlt sich wie ein sorgfältig gesetztes Printspiel an. | 0.07 |
-| Spielbrett Atelier | Ein spielerisches Holz- und Filzbrett mit leichtem Materialgefühl und handgemachten Markierungen. Es erzeugt eine zugängliche, freundliche Konzentration. | 0.04 |
-| Sternkarte | Ein ruhiges, dunkles Himmelsschema, in dem Buchstaben wie Konstellationen verbunden werden. Konzentriert, hochwertig und etwas geheimnisvoll. | 0.09 |
+| Theme Name         | Very Brief Intro                                                                                                                                                             | Probability |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------: |
+| Papier & Tinte     | Ein warmes, editoriales Rätselheft: klare Kästchen, graphische Linien und ein ausdrucksstarker Kreis. Die Interaktion fühlt sich wie ein sorgfältig gesetztes Printspiel an. |        0.07 |
+| Spielbrett Atelier | Ein spielerisches Holz- und Filzbrett mit leichtem Materialgefühl und handgemachten Markierungen. Es erzeugt eine zugängliche, freundliche Konzentration.                    |        0.04 |
+| Sternkarte         | Ein ruhiges, dunkles Himmelsschema, in dem Buchstaben wie Konstellationen verbunden werden. Konzentriert, hochwertig und etwas geheimnisvoll.                                |        0.09 |
 
 ## Gewählte Richtung: Papier & Tinte
 

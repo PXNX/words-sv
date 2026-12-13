@@ -44,7 +44,10 @@ export function returnRates(events: readonly LearningEvent[], now: number = Date
   const today = new Date(now);
   today.setHours(12, 0, 0, 0);
   const noon = (key: string) => new Date(`${key}T12:00:00`).getTime();
-  let nextKnown = 0, nextHit = 0, weekKnown = 0, weekHit = 0;
+  let nextKnown = 0,
+    nextHit = 0,
+    weekKnown = 0,
+    weekHit = 0;
   for (const key of days) {
     const age = Math.round((today.getTime() - noon(key)) / DAY_MS);
     if (age >= 1) {
@@ -53,10 +56,19 @@ export function returnRates(events: readonly LearningEvent[], now: number = Date
     }
     if (age >= 7) {
       weekKnown += 1;
-      if (Array.from({ length: 7 }, (_, offset) => dayKey(noon(key) + (offset + 1) * DAY_MS)).some((later) => active.has(later))) weekHit += 1;
+      if (
+        Array.from({ length: 7 }, (_, offset) => dayKey(noon(key) + (offset + 1) * DAY_MS)).some((later) =>
+          active.has(later),
+        )
+      )
+        weekHit += 1;
     }
   }
-  return { activeDays: days.length, nextDay: nextKnown ? nextHit / nextKnown : null, withinWeek: weekKnown ? weekHit / weekKnown : null };
+  return {
+    activeDays: days.length,
+    nextDay: nextKnown ? nextHit / nextKnown : null,
+    withinWeek: weekKnown ? weekHit / weekKnown : null,
+  };
 }
 
 export type ModeAccuracy = { mode: EventMode; answers: number; accuracy: number; medianSeconds: number | null };

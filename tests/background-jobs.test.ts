@@ -1,5 +1,12 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { backgroundJobs, cancelJob, cancelJobsExcept, detachJob, dismissFinishedJobs, runJob } from '../src/lib/audio/backgroundJobs.svelte';
+import {
+  backgroundJobs,
+  cancelJob,
+  cancelJobsExcept,
+  detachJob,
+  dismissFinishedJobs,
+  runJob,
+} from '../src/lib/audio/backgroundJobs.svelte';
 
 const job = (key: string) => backgroundJobs.jobs.find((entry) => entry.key === key);
 
@@ -8,11 +15,17 @@ afterEach(() => dismissFinishedJobs());
 describe('background jobs', () => {
   it('runs a job, reports progress and keeps its result', async () => {
     const seen: number[] = [];
-    const promise = runJob('t-run', 'Label', '/vocab', async (control) => {
-      control.progress({ done: 1, total: 2 });
-      control.progress({ done: 2, total: 2 });
-      return 'result';
-    }, (progress) => seen.push(progress.done));
+    const promise = runJob(
+      't-run',
+      'Label',
+      '/vocab',
+      async (control) => {
+        control.progress({ done: 1, total: 2 });
+        control.progress({ done: 2, total: 2 });
+        return 'result';
+      },
+      (progress) => seen.push(progress.done),
+    );
     expect(job('t-run')?.status).toBe('running');
     expect(await promise).toBe('result');
     expect(seen).toEqual([1, 2]);
@@ -45,7 +58,13 @@ describe('background jobs', () => {
       return 'ok';
     });
     const heard: number[] = [];
-    void runJob('t-hear', 'Label', '/vocab', async () => 'ignored', (progress) => heard.push(progress.done));
+    void runJob(
+      't-hear',
+      'Label',
+      '/vocab',
+      async () => 'ignored',
+      (progress) => heard.push(progress.done),
+    );
     report({ done: 2, total: 5 });
     await running;
     expect(heard).toEqual([0, 2, 5]);
@@ -66,18 +85,28 @@ describe('background jobs', () => {
   });
 
   it('marks a throwing job as failed', async () => {
-    await expect(runJob('t-fail', 'Label', '/vocab', async () => { throw new Error('boom'); })).rejects.toThrow('boom');
+    await expect(
+      runJob('t-fail', 'Label', '/vocab', async () => {
+        throw new Error('boom');
+      }),
+    ).rejects.toThrow('boom');
     expect(job('t-fail')?.status).toBe('failed');
   });
 
   it('detaches a listener and dismisses finished jobs', async () => {
     const heard: number[] = [];
     const listener = (progress: { done: number }) => heard.push(progress.done);
-    await runJob('t-detach', 'Label', '/vocab', async (control) => {
-      control.progress({ done: 1, total: 1 });
-      detachJob('t-detach', listener);
-      return 'ok';
-    }, listener);
+    await runJob(
+      't-detach',
+      'Label',
+      '/vocab',
+      async (control) => {
+        control.progress({ done: 1, total: 1 });
+        detachJob('t-detach', listener);
+        return 'ok';
+      },
+      listener,
+    );
     // A listener on the job itself hears updates; only a joiner is told the current progress at once.
     expect(heard).toEqual([1]);
     dismissFinishedJobs();

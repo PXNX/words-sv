@@ -18,7 +18,13 @@ export function layoutLetters(layout: KeyboardLayout): Set<string> {
 /** Words that can be played: between `minimum` and eight letters, every letter typeable on the layout. */
 export function hangmanCandidates(words: string[], layout: KeyboardLayout, minimum = 4): string[] {
   const letters = layoutLetters(layout);
-  return [...new Set(words.map(normalizePlayableWord).filter((word) => isLetterWord(word, minimum, 8) && Array.from(word).every((letter) => letters.has(letter))))];
+  return [
+    ...new Set(
+      words
+        .map(normalizePlayableWord)
+        .filter((word) => isLetterWord(word, minimum, 8) && Array.from(word).every((letter) => letters.has(letter))),
+    ),
+  ];
 }
 
 export function wrongLetters(target: string, guessed: readonly string[]): string[] {
@@ -54,16 +60,31 @@ export type HangmanSnapshot = { target: string; guessed: string[] };
  * still a candidate and whose guesses are distinct keyboard letters, comes back; anything else
  * starts a fresh word.
  */
-export function readHangmanState(serialized: string | null | undefined, context: { language: string; level: string; candidates: readonly string[]; layout: KeyboardLayout }): HangmanSnapshot | null {
+export function readHangmanState(
+  serialized: string | null | undefined,
+  context: { language: string; level: string; candidates: readonly string[]; layout: KeyboardLayout },
+): HangmanSnapshot | null {
   if (typeof serialized !== 'string' || !serialized) return null;
   try {
-    const state = JSON.parse(serialized) as Partial<HangmanSnapshot & { version: number; language: string; level: string }>;
-    if (!state || state.version !== STATE_VERSION || state.language !== context.language || state.level !== context.level) return null;
+    const state = JSON.parse(serialized) as Partial<
+      HangmanSnapshot & { version: number; language: string; level: string }
+    >;
+    if (
+      !state ||
+      state.version !== STATE_VERSION ||
+      state.language !== context.language ||
+      state.level !== context.level
+    )
+      return null;
     if (typeof state.target !== 'string' || !context.candidates.includes(state.target)) return null;
     if (!Array.isArray(state.guessed)) return null;
     const letters = layoutLetters(context.layout);
     const guessed = state.guessed;
-    if (!guessed.every((letter) => typeof letter === 'string' && letters.has(letter)) || new Set(guessed).size !== guessed.length) return null;
+    if (
+      !guessed.every((letter) => typeof letter === 'string' && letters.has(letter)) ||
+      new Set(guessed).size !== guessed.length
+    )
+      return null;
     if (isHangmanWon(state.target, guessed) || isHangmanLost(state.target, guessed)) return null;
     return { target: state.target, guessed: [...guessed] };
   } catch {
@@ -72,5 +93,11 @@ export function readHangmanState(serialized: string | null | undefined, context:
 }
 
 export function writeHangmanState(state: HangmanSnapshot & { language: string; level: string }): string {
-  return JSON.stringify({ version: STATE_VERSION, language: state.language, level: state.level, target: state.target, guessed: [...state.guessed] });
+  return JSON.stringify({
+    version: STATE_VERSION,
+    language: state.language,
+    level: state.level,
+    target: state.target,
+    guessed: [...state.guessed],
+  });
 }

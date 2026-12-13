@@ -23,7 +23,7 @@ export default defineConfig({
       // Also checked whenever the app regains focus; drives the update hint on the home screen
       version: { pollInterval: 5 * 60 * 1000 },
       // src/service-worker.ts is built and registered by SvelteKit itself (served as /service-worker.js)
-      adapter: adapter({ fallback: 'index.html' })
+      adapter: adapter({ fallback: 'index.html' }),
     }),
     Icons({ compiler: 'svelte', autoInstall: false }),
 
@@ -32,12 +32,19 @@ export default defineConfig({
       outdir: './src/lib/paraglide',
       emitTsDeclarations: true,
       // One module per locale, so each can be its own chunk (see the alias below).
-      outputStructure: 'locale-modules'
-    })
+      outputStructure: 'locale-modules',
+    }),
   ],
   // The generated messages.js imports every locale. The app goes through src/lib/i18n/messages.ts
   // instead, which loads one locale at a time; imports and their generated types stay as they are.
-  resolve: { alias: [{ find: /^#lib\/paraglide\/messages\.js$/u, replacement: fileURLToPath(new URL('./src/lib/i18n/messages.ts', import.meta.url)) }] },
+  resolve: {
+    alias: [
+      {
+        find: /^#lib\/paraglide\/messages\.js$/u,
+        replacement: fileURLToPath(new URL('./src/lib/i18n/messages.ts', import.meta.url)),
+      },
+    ],
+  },
   // The on-device conversation model runs in a module worker (src/lib/conversation/llm.worker.ts).
   worker: { format: 'es' },
   server: {
@@ -53,8 +60,8 @@ export default defineConfig({
     proxy: {
       '/api': {
         target: process.env.API_ORIGIN || 'http://localhost:3791',
-        changeOrigin: true
-      }
-    }
-  }
+        changeOrigin: true,
+      },
+    },
+  },
 });

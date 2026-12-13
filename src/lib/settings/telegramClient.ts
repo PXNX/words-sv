@@ -10,45 +10,56 @@ import { noteLinked } from '#lib/sync/cloudSync.svelte.js';
 // Connecting runs through the bot (a /start link), which links this device to the player's Telegram
 // account: reminders turn on and progress is saved there from then on.
 export async function connectTelegram(): Promise<TelegramStatus> {
-	const status = await telegramDevice('connect');
-	noteLinked(status.linked);
-	if (!status.reminders && status.connectUrl) openTelegramLink(status.connectUrl);
-	return status;
+  const status = await telegramDevice('connect');
+  noteLinked(status.linked);
+  if (!status.reminders && status.connectUrl) openTelegramLink(status.connectUrl);
+  return status;
 }
 
 // The player's link to @word_circle_bot: streak reminders in Telegram and their invite link.
-export type TelegramStatus = { reminders: boolean; linked: boolean; connectUrl: string | null; inviteUrl: string | null; invited: number; inviteEmbers: number };
+export type TelegramStatus = {
+  reminders: boolean;
+  linked: boolean;
+  connectUrl: string | null;
+  inviteUrl: string | null;
+  invited: number;
+  inviteEmbers: number;
+};
 
 export type TelegramAction = 'status' | 'connect' | 'disconnect' | 'miniapp' | 'signin' | 'signout';
 
 export async function telegramDevice(action: TelegramAction, initData?: string): Promise<TelegramStatus> {
-	// The /api functions only exist on Vercel; under `vite dev` every call would just 404, unless the
-	// API server runs in mock mode (TELEGRAM_MOCK) and answers from its in-memory fake database.
-	if (import.meta.env?.DEV && !import.meta.env?.VITE_TELEGRAM_MOCK) throw new Error('telegram_unavailable');
-	try {
-		return await callApi('/api/telegram/device', TelegramStatusSchema, { body: { deviceId: deviceId(), timeZone: timeZone(), locale: reminderLocale(), action, initData } });
-	} catch {
-		throw new Error('telegram_unavailable');
-	}
+  // The /api functions only exist on Vercel; under `vite dev` every call would just 404, unless the
+  // API server runs in mock mode (TELEGRAM_MOCK) and answers from its in-memory fake database.
+  if (import.meta.env?.DEV && !import.meta.env?.VITE_TELEGRAM_MOCK) throw new Error('telegram_unavailable');
+  try {
+    return await callApi('/api/telegram/device', TelegramStatusSchema, {
+      body: { deviceId: deviceId(), timeZone: timeZone(), locale: reminderLocale(), action, initData },
+    });
+  } catch {
+    throw new Error('telegram_unavailable');
+  }
 }
 
 export type InviteCard = v.InferOutput<typeof InviteCardSchema>;
 
 /** The card a friend sees on `/join?c=…`; null when the code is unknown or the server is away. */
 export async function fetchInviteCard(code: string): Promise<InviteCard | null> {
-	if (import.meta.env?.DEV && !import.meta.env?.VITE_TELEGRAM_MOCK) return null;
-	return callApi(`/api/telegram/invite?code=${encodeURIComponent(code)}`, InviteCardSchema).catch(() => null);
+  if (import.meta.env?.DEV && !import.meta.env?.VITE_TELEGRAM_MOCK) return null;
+  return callApi(`/api/telegram/invite?code=${encodeURIComponent(code)}`, InviteCardSchema).catch(() => null);
 }
 
 let publishedCard = '';
 /** Puts the learner's name and look on their invite card; sent when they copy or share the link. */
 export function publishInviteCard() {
-	if (import.meta.env?.DEV && !import.meta.env?.VITE_TELEGRAM_MOCK) return;
-	const card = { name: settings.firstName.trim() || null, avatar: settings.avatar };
-	const key = JSON.stringify(card);
-	if (key === publishedCard) return;
-	publishedCard = key;
-	void callApi('/api/telegram/invite', OkSchema, { body: { deviceId: deviceId(), ...card } }).catch(() => { publishedCard = ''; });
+  if (import.meta.env?.DEV && !import.meta.env?.VITE_TELEGRAM_MOCK) return;
+  const card = { name: settings.firstName.trim() || null, avatar: settings.avatar };
+  const key = JSON.stringify(card);
+  if (key === publishedCard) return;
+  publishedCard = key;
+  void callApi('/api/telegram/invite', OkSchema, { body: { deviceId: deviceId(), ...card } }).catch(() => {
+    publishedCard = '';
+  });
 }
 
 const SIGN_IN_POLL_MS = 2500;
@@ -60,30 +71,30 @@ const SIGN_IN_TIMEOUT_MS = 5 * 60 * 1000;
  * true when linked (checked every few seconds and whenever the app is shown again), false on timeout.
  */
 export async function signInWithTelegram(signal?: AbortSignal): Promise<boolean> {
-	const started = await telegramDevice('signin');
-	if (started.linked) {
-		noteLinked(true);
-		return true;
-	}
-	if (started.connectUrl) openTelegramLink(started.connectUrl);
-	const until = Date.now() + SIGN_IN_TIMEOUT_MS;
-	while (Date.now() < until && !signal?.aborted) {
-		await new Promise((resolve) => setTimeout(resolve, SIGN_IN_POLL_MS));
-		if (typeof document !== 'undefined' && document.visibilityState === 'hidden') continue;
-		const status = await telegramDevice('status').catch(() => null);
-		if (status?.linked) {
-			noteLinked(true);
-			return true;
-		}
-	}
-	return false;
+  const started = await telegramDevice('signin');
+  if (started.linked) {
+    noteLinked(true);
+    return true;
+  }
+  if (started.connectUrl) openTelegramLink(started.connectUrl);
+  const until = Date.now() + SIGN_IN_TIMEOUT_MS;
+  while (Date.now() < until && !signal?.aborted) {
+    await new Promise((resolve) => setTimeout(resolve, SIGN_IN_POLL_MS));
+    if (typeof document !== 'undefined' && document.visibilityState === 'hidden') continue;
+    const status = await telegramDevice('status').catch(() => null);
+    if (status?.linked) {
+      noteLinked(true);
+      return true;
+    }
+  }
+  return false;
 }
 
 /** Unlinks this device: its local progress stays, and the account keeps the copy saved so far. */
 export async function signOutOfTelegram(): Promise<TelegramStatus> {
-	const status = await telegramDevice('signout');
-	noteLinked(false);
-	return status;
+  const status = await telegramDevice('signout');
+  noteLinked(false);
+  return status;
 }
 
 // Opened as the Mini App, the player's Telegram profile fills in what they have not set yet: their
@@ -91,17 +102,20 @@ export async function signOutOfTelegram(): Promise<TelegramStatus> {
 // The server checks Telegram's signature and links the device to their Telegram account, so turning
 // on Telegram reminders needs no detour through the bot.
 export function adoptMiniAppProfile(launch: MiniAppLaunch) {
-	if (!settings.firstName && launch.user.first_name) settings.setFirstName(launch.user.first_name);
-	const language = launch.user.language_code?.toLowerCase().split('-')[0];
-	const locale = interfaceLocales.find((entry) => entry.code === language);
-	if (locale && !settings.hasStoredInterfaceLocale()) void settings.setInterfaceLocale(locale.code);
-	// Linked now: the progress made so far moves to the Telegram account (sync/cloudSync.svelte.ts).
-	void telegramDevice('miniapp', launch.initData).then((status) => noteLinked(status.linked), () => undefined);
+  if (!settings.firstName && launch.user.first_name) settings.setFirstName(launch.user.first_name);
+  const language = launch.user.language_code?.toLowerCase().split('-')[0];
+  const locale = interfaceLocales.find((entry) => entry.code === language);
+  if (locale && !settings.hasStoredInterfaceLocale()) void settings.setInterfaceLocale(locale.code);
+  // Linked now: the progress made so far moves to the Telegram account (sync/cloudSync.svelte.ts).
+  void telegramDevice('miniapp', launch.initData).then(
+    (status) => noteLinked(status.linked),
+    () => undefined,
+  );
 }
 
 // Inside the Telegram Mini App, t.me links open in Telegram itself; elsewhere in a new tab or the app.
 export function openTelegramLink(url: string) {
-	const webApp = (window as { Telegram?: { WebApp?: { openTelegramLink?: (url: string) => void } } }).Telegram?.WebApp;
-	if (webApp?.openTelegramLink) webApp.openTelegramLink(url);
-	else if (!window.open(url, '_blank')) location.href = url;
+  const webApp = (window as { Telegram?: { WebApp?: { openTelegramLink?: (url: string) => void } } }).Telegram?.WebApp;
+  if (webApp?.openTelegramLink) webApp.openTelegramLink(url);
+  else if (!window.open(url, '_blank')) location.href = url;
 }

@@ -43,18 +43,43 @@ export const localModel = $state<{
   downloads: Partial<Record<ChatModelId, ModelDownload>>;
   // Who answers: the model on this device, or OpenRouter (opt-in, the learner's own key).
   provider: 'local' | 'cloud';
-}>({ provider: 'local', status: 'idle', progress: 0, text: '', cached: false, downloaded: [], loaded: null, bytesPerSecond: 0, tokensPerSecond: 0, lastStats: null, device: null, downloads: {} });
+}>({
+  provider: 'local',
+  status: 'idle',
+  progress: 0,
+  text: '',
+  cached: false,
+  downloaded: [],
+  loaded: null,
+  bytesPerSecond: 0,
+  tokensPerSecond: 0,
+  lastStats: null,
+  device: null,
+  downloads: {},
+});
 
-export type ModelDownload = { progress: number; bytesPerSecond: number; downloadedMB?: number; totalMB?: number; failed?: boolean };
+export type ModelDownload = {
+  progress: number;
+  bytesPerSecond: number;
+  downloadedMB?: number;
+  totalMB?: number;
+  failed?: boolean;
+};
 const running = new Map<ChatModelId, Promise<void>>();
 
 const speed = createSpeedMeter();
 
 // Started on the first request; WebLLM (6 MB) is only ever loaded inside it.
-const worker = createWorkerClient<LlmProtocol>(() => new Worker(new URL('./llm.worker.ts', import.meta.url), { type: 'module' }));
+const worker = createWorkerClient<LlmProtocol>(
+  () => new Worker(new URL('./llm.worker.ts', import.meta.url), { type: 'module' }),
+);
 let loading: Promise<void> | null = null;
 
-type GpuAdapter = { features: Set<string>; limits?: { maxBufferSize?: number }; info?: { vendor?: string; architecture?: string; description?: string } };
+type GpuAdapter = {
+  features: Set<string>;
+  limits?: { maxBufferSize?: number };
+  info?: { vendor?: string; architecture?: string; description?: string };
+};
 type GpuNavigator = Navigator & { gpu?: { requestAdapter: () => Promise<GpuAdapter | null> }; deviceMemory?: number };
 
 /** What this device offers the models, or null without working WebGPU (the app-wide check, run once). */
@@ -71,7 +96,7 @@ async function detectDevice(): Promise<DeviceInfo | null> {
       f16: adapter.features.has('shader-f16'),
       gpu: [info.vendor, info.architecture || info.description].filter(Boolean).join(' ') || 'WebGPU',
       maxBufferMB: adapter.limits?.maxBufferSize ? Math.round(adapter.limits.maxBufferSize / 1_048_576) : null,
-      deviceMemoryGB: typeof nav.deviceMemory === 'number' ? nav.deviceMemory : null
+      deviceMemoryGB: typeof nav.deviceMemory === 'number' ? nav.deviceMemory : null,
     };
   } catch {
     return null;
@@ -133,7 +158,11 @@ export async function checkLocalModel(force = false): Promise<void> {
 /** Downloads (once) and loads the chosen model onto the GPU, reporting progress in `localModel`. */
 export function loadLocalModel(): Promise<void> {
   const model = chosenModel();
-  if (localModel.status === 'ready' && (localModel.provider === 'cloud' ? cloudConfigured() : localModel.loaded === model.id)) return Promise.resolve();
+  if (
+    localModel.status === 'ready' &&
+    (localModel.provider === 'cloud' ? cloudConfigured() : localModel.loaded === model.id)
+  )
+    return Promise.resolve();
   loading ??= (async () => {
     localModel.device ??= await detectDevice();
     if (cloudAnswers(localModel.device)) {
@@ -157,14 +186,22 @@ export function loadLocalModel(): Promise<void> {
     try {
       // A background job, so the download keeps going (and shows in the corner badge) while the
       // learner plays something else.
-      await runJob(`conversation-model|${id}`, model.label, '/conversation', (control) => worker.request('load', { model: id }, { onUpdate: (reply) => {
-        localModel.progress = reply.progress;
-        localModel.text = reply.text;
-        // WebLLM reports "123MB fetched" (MiB) while downloading, "MB loaded" when reading its cache.
-        const fetched = /(\d+)MB fetched/.exec(reply.text);
-        if (fetched) localModel.bytesPerSecond = speed.sample(Number(fetched[1]) * 1024 * 1024);
-        control.progress({ done: Math.round(reply.progress * 100), total: 100 });
-      } }));
+      await runJob(`conversation-model|${id}`, model.label, '/conversation', (control) =>
+        worker.request(
+          'load',
+          { model: id },
+          {
+            onUpdate: (reply) => {
+              localModel.progress = reply.progress;
+              localModel.text = reply.text;
+              // WebLLM reports "123MB fetched" (MiB) while downloading, "MB loaded" when reading its cache.
+              const fetched = /(\d+)MB fetched/.exec(reply.text);
+              if (fetched) localModel.bytesPerSecond = speed.sample(Number(fetched[1]) * 1024 * 1024);
+              control.progress({ done: Math.round(reply.progress * 100), total: 100 });
+            },
+          },
+        ),
+      );
       localModel.status = 'ready';
       localModel.loaded = model.id;
       localModel.cached = true;
@@ -201,23 +238,31 @@ export function downloadModelFiles(modelId: ChatModelId): Promise<void> {
     const meter = createSpeedMeter();
     localModel.downloads[modelId] = { progress: 0, bytesPerSecond: 0, downloadedMB: 0, totalMB: model.downloadMB };
     try {
-      await runJob(`model-download|${id}`, model.label, '/settings', (control) => worker.request('download', { model: id }, { onUpdate: (reply) => {
-        const entry = localModel.downloads[modelId];
-        if (entry) {
-          entry.progress = reply.progress;
-          if (reply.bytes !== undefined) {
-            entry.bytesPerSecond = meter.sample(reply.bytes);
-            entry.downloadedMB = reply.bytes / (1024 * 1024);
-          }
-          if (reply.totalBytes !== undefined) entry.totalMB = reply.totalBytes / (1024 * 1024);
-          // The conversation may be waiting for this very download to load it.
-          if (localModel.status === 'loading' && chosenModel().id === modelId) {
-            localModel.progress = reply.progress;
-            localModel.bytesPerSecond = entry.bytesPerSecond;
-          }
-        }
-        control.progress({ done: Math.round(reply.progress * 100), total: 100 });
-      } }));
+      await runJob(`model-download|${id}`, model.label, '/settings', (control) =>
+        worker.request(
+          'download',
+          { model: id },
+          {
+            onUpdate: (reply) => {
+              const entry = localModel.downloads[modelId];
+              if (entry) {
+                entry.progress = reply.progress;
+                if (reply.bytes !== undefined) {
+                  entry.bytesPerSecond = meter.sample(reply.bytes);
+                  entry.downloadedMB = reply.bytes / (1024 * 1024);
+                }
+                if (reply.totalBytes !== undefined) entry.totalMB = reply.totalBytes / (1024 * 1024);
+                // The conversation may be waiting for this very download to load it.
+                if (localModel.status === 'loading' && chosenModel().id === modelId) {
+                  localModel.progress = reply.progress;
+                  localModel.bytesPerSecond = entry.bytesPerSecond;
+                }
+              }
+              control.progress({ done: Math.round(reply.progress * 100), total: 100 });
+            },
+          },
+        ),
+      );
       delete localModel.downloads[modelId];
       if (!localModel.downloaded.includes(modelId)) localModel.downloaded = [...localModel.downloaded, modelId];
       localModel.cached = localModel.downloaded.includes(chosenModel().id);
@@ -284,13 +329,19 @@ async function generateOnce(messages: ChatMessage[], onText: (text: string) => v
   if (localModel.status !== 'ready') throw new Error('model_not_loaded');
   const startedAt = performance.now();
   let firstTokenAt = 0;
-  const reply = await worker.request('generate', { messages, noThinking: Boolean(chosenModel().thinks) }, { onUpdate: (update) => {
-    // Live speed: tokens since the first one, so the time spent reading the prompt does not count.
-    if (!firstTokenAt) firstTokenAt = performance.now();
-    const seconds = (performance.now() - firstTokenAt) / 1000;
-    if (seconds > 0.3) localModel.tokensPerSecond = (update.tokens - 1) / seconds;
-    onText(update.text);
-  } });
+  const reply = await worker.request(
+    'generate',
+    { messages, noThinking: Boolean(chosenModel().thinks) },
+    {
+      onUpdate: (update) => {
+        // Live speed: tokens since the first one, so the time spent reading the prompt does not count.
+        if (!firstTokenAt) firstTokenAt = performance.now();
+        const seconds = (performance.now() - firstTokenAt) / 1000;
+        if (seconds > 0.3) localModel.tokensPerSecond = (update.tokens - 1) / seconds;
+        onText(update.text);
+      },
+    },
+  );
   if (reply.stats) {
     localModel.lastStats = reply.stats;
     if (reply.stats.decodeTokensPerSecond) localModel.tokensPerSecond = reply.stats.decodeTokensPerSecond;
@@ -324,7 +375,7 @@ async function generateInCloud(messages: ChatMessage[], onText: (text: string) =
         if (seconds > 0.3) localModel.tokensPerSecond = pieces / seconds;
         written = text;
         onText(text);
-      }
+      },
     });
   } catch (error) {
     // Stopping a reply keeps what was written so far, as on the device.

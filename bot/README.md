@@ -31,10 +31,10 @@ Telegram bot [@word_circle_bot](https://t.me/word_circle_bot) for the WordCircle
 
 ## Layout
 
-| Path | What |
-| --- | --- |
+| Path   | What                                                                                                 |
+| ------ | ---------------------------------------------------------------------------------------------------- |
 | `src/` | Rust bot (long polling). Owns every update, including `pre_checkout_query` and `successful_payment`. |
-| `res/` | Bot profile assets (photo used by `/set_cmd`). |
+| `res/` | Bot profile assets (photo used by `/set_cmd`).                                                       |
 
 ## Run locally
 
@@ -61,4 +61,3 @@ Docker (build from the repo root):
 docker build -f bot/Dockerfile --build-arg APP_VERSION=$(node -p "require('./package.json').version") -t ptb-words .
 docker run --env-file bot/.env ptb-words
 ```
-

@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { isCurrentResult, runWebGpuCheck, type AdapterLike, type BufferLike, type DeviceLike, type GpuLike } from '../src/lib/app/webgpuCheck';
+import {
+  isCurrentResult,
+  runWebGpuCheck,
+  type AdapterLike,
+  type BufferLike,
+  type DeviceLike,
+  type GpuLike,
+} from '../src/lib/app/webgpuCheck';
 
 // A fake GPU that runs the "double every number" shader on the CPU (or breaks it on purpose).
 function fakeGpu({ adapter = true, device = true, compute = (value: number) => value * 2, f16 = true } = {}): GpuLike {
@@ -8,8 +15,10 @@ function fakeGpu({ adapter = true, device = true, compute = (value: number) => v
     const buffer = (size: number): BufferLike & { data: Float32Array } => ({
       data: new Float32Array(size / 4),
       async mapAsync() {},
-      getMappedRange() { return this.data.buffer as ArrayBuffer; },
-      unmap() {}
+      getMappedRange() {
+        return this.data.buffer as ArrayBuffer;
+      },
+      unmap() {},
     });
     let readback: ReturnType<typeof buffer> | null = null;
     return {
@@ -22,18 +31,35 @@ function fakeGpu({ adapter = true, device = true, compute = (value: number) => v
       createComputePipeline: () => ({ getBindGroupLayout: () => ({}) }),
       createBindGroup: () => ({}),
       createCommandEncoder: () => ({
-        beginComputePass: () => ({ setPipeline() {}, setBindGroup() {}, dispatchWorkgroups() { stored = stored.map(compute); }, end() {} }),
-        copyBufferToBuffer: () => { readback!.data.set(stored); },
-        finish: () => ({})
+        beginComputePass: () => ({
+          setPipeline() {},
+          setBindGroup() {},
+          dispatchWorkgroups() {
+            stored = stored.map(compute);
+          },
+          end() {},
+        }),
+        copyBufferToBuffer: () => {
+          readback!.data.set(stored);
+        },
+        finish: () => ({}),
       }),
-      queue: { submit() {}, writeBuffer: (_buffer, _offset, data) => { stored = new Float32Array((data as Float32Array).slice()); } }
+      queue: {
+        submit() {},
+        writeBuffer: (_buffer, _offset, data) => {
+          stored = new Float32Array((data as Float32Array).slice());
+        },
+      },
     };
   };
   const fakeAdapter: AdapterLike = {
     features: { has: (name) => f16 && name === 'shader-f16' },
     limits: { maxBufferSize: 2 * 1_048_576 * 1024 },
     info: { vendor: 'acme', architecture: 'rdna' },
-    requestDevice: async () => { if (!device) throw new Error('lost'); return makeDevice(); }
+    requestDevice: async () => {
+      if (!device) throw new Error('lost');
+      return makeDevice();
+    },
   };
   return { requestAdapter: async () => (adapter ? fakeAdapter : null) };
 }

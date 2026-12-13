@@ -53,25 +53,57 @@ function shuffle<T>(items: readonly T[], random: () => number): T[] {
   }
   return copy;
 }
-const pick = <T>(items: readonly T[], random: () => number): T | undefined => items[Math.floor(random() * items.length)];
+const pick = <T>(items: readonly T[], random: () => number): T | undefined =>
+  items[Math.floor(random() * items.length)];
 const stem = (word: string) => word.toLocaleLowerCase('de').slice(0, Math.max(4, word.length - 3));
 
 /**
  * A meaning question: the word and four definitions. Distractors come from the same level and word
  * type, never repeat a definition, and never mention the asked word, so only one answer fits.
  */
-export function meaningItem(word: string, entries: Readonly<Record<string, ExamEntry>>, level: Level, random: () => number): ExamItem | null {
+export function meaningItem(
+  word: string,
+  entries: Readonly<Record<string, ExamEntry>>,
+  level: Level,
+  random: () => number,
+): ExamItem | null {
   const entry = entries[word];
   if (!entry?.definition) return null;
-  const sameType = Object.entries(entries).filter(([other, candidate]) => other !== word && candidate.definition && candidate.definition !== entry.definition && candidate.type === entry.type && !candidate.definition.toLocaleLowerCase('de').includes(stem(word)));
-  const pool = sameType.length >= OPTIONS - 1 ? sameType : Object.entries(entries).filter(([other, candidate]) => other !== word && candidate.definition && candidate.definition !== entry.definition);
-  const distractors = shuffle(pool, random).slice(0, OPTIONS - 1).map(([, candidate]) => candidate.definition!);
+  const sameType = Object.entries(entries).filter(
+    ([other, candidate]) =>
+      other !== word &&
+      candidate.definition &&
+      candidate.definition !== entry.definition &&
+      candidate.type === entry.type &&
+      !candidate.definition.toLocaleLowerCase('de').includes(stem(word)),
+  );
+  const pool =
+    sameType.length >= OPTIONS - 1
+      ? sameType
+      : Object.entries(entries).filter(
+          ([other, candidate]) => other !== word && candidate.definition && candidate.definition !== entry.definition,
+        );
+  const distractors = shuffle(pool, random)
+    .slice(0, OPTIONS - 1)
+    .map(([, candidate]) => candidate.definition!);
   if (distractors.length < OPTIONS - 1) return null;
-  return { id: `meaning:${level}:${word}`, kind: 'meaning', level, word, options: shuffle([entry.definition, ...distractors], random), correct: entry.definition };
+  return {
+    id: `meaning:${level}:${word}`,
+    kind: 'meaning',
+    level,
+    word,
+    options: shuffle([entry.definition, ...distractors], random),
+    correct: entry.definition,
+  };
 }
 
 /** A listening question: the word is only spoken, and the learner picks what it means. */
-export function listeningItem(word: string, entries: Readonly<Record<string, ExamEntry>>, level: Level, random: () => number): ExamItem | null {
+export function listeningItem(
+  word: string,
+  entries: Readonly<Record<string, ExamEntry>>,
+  level: Level,
+  random: () => number,
+): ExamItem | null {
   const item = meaningItem(word, entries, level, random);
   return item ? { ...item, id: `listening:${level}:${word}`, kind: 'listening' } : null;
 }
@@ -79,13 +111,28 @@ export function listeningItem(word: string, entries: Readonly<Record<string, Exa
 /** "___ Tisch": the article of a German noun. */
 export function articleItem(word: string, entry: ExamEntry, level: Level, random: () => number): ExamItem | null {
   if (entry.type !== 'noun' || !entry.article || !(ARTICLES as readonly string[]).includes(entry.article)) return null;
-  return { id: `article:${level}:${word}`, kind: 'article', level, word, options: shuffle([...ARTICLES], random), correct: entry.article };
+  return {
+    id: `article:${level}:${word}`,
+    kind: 'article',
+    level,
+    word,
+    options: shuffle([...ARTICLES], random),
+    correct: entry.article,
+  };
 }
 
 /** A sentence gap that tests the grammar of the level (German). */
-export function grammarItem(level: Level, entries: Readonly<Record<string, ExamEntry>>, random: () => number): ExamItem | null {
-  const nouns = Object.entries(entries).filter(([word, entry]) => entry.type === 'noun' && entry.genus && isDeclinableNoun(word));
-  const adjectives = Object.keys(entries).filter((word) => entries[word]!.type === 'adjective' && /^[a-zäöü]+$/u.test(word) && isEligibleAdjective(word));
+export function grammarItem(
+  level: Level,
+  entries: Readonly<Record<string, ExamEntry>>,
+  random: () => number,
+): ExamItem | null {
+  const nouns = Object.entries(entries).filter(
+    ([word, entry]) => entry.type === 'noun' && entry.genus && isDeclinableNoun(word),
+  );
+  const adjectives = Object.keys(entries).filter(
+    (word) => entries[word]!.type === 'adjective' && /^[a-zäöü]+$/u.test(word) && isEligibleAdjective(word),
+  );
   const keep = <T>(values: T[]) => shuffle(values, random);
   let prompt: { before: string; after: string; correct: string; choices: string[] } | null;
   if (level === 'a1') {
@@ -96,11 +143,24 @@ export function grammarItem(level: Level, entries: Readonly<Record<string, ExamE
     prompt = noun ? buildNounCasePrompt(noun[0], noun[1].genus!, random, keep) : null;
   } else {
     const adjective = pick(adjectives, random);
-    const noun = adjective ? pick(fittingNouns(adjective, nouns, ([word]) => word), random) : null;
+    const noun = adjective
+      ? pick(
+          fittingNouns(adjective, nouns, ([word]) => word),
+          random,
+        )
+      : null;
     prompt = noun && adjective ? buildAdjectivePrompt(adjective, noun[0], noun[1].genus!, random, keep) : null;
   }
   if (!prompt || prompt.choices.length < 2) return null;
-  return { id: `grammar:${level}:${prompt.before}|${prompt.after}`, kind: 'grammar', level, before: prompt.before, after: prompt.after, options: prompt.choices.slice(0, 5), correct: prompt.correct };
+  return {
+    id: `grammar:${level}:${prompt.before}|${prompt.after}`,
+    kind: 'grammar',
+    level,
+    before: prompt.before,
+    after: prompt.after,
+    options: prompt.choices.slice(0, 5),
+    correct: prompt.correct,
+  };
 }
 
 /** Whether a level's words carry enough definitions for meaning questions. */
@@ -109,8 +169,16 @@ export function supportsExam(entries: Readonly<Record<string, ExamEntry>>): bool
 }
 
 /** One level's questions: meaning questions plus articles and grammar for German. */
-export function examRound(language: string, level: Level, entries: Readonly<Record<string, ExamEntry>>, random: () => number): ExamItem[] {
-  const words = shuffle(Object.keys(entries).filter((word) => entries[word]!.definition), random);
+export function examRound(
+  language: string,
+  level: Level,
+  entries: Readonly<Record<string, ExamEntry>>,
+  random: () => number,
+): ExamItem[] {
+  const words = shuffle(
+    Object.keys(entries).filter((word) => entries[word]!.definition),
+    random,
+  );
   const items: ExamItem[] = [];
   for (const word of words) {
     if (items.length >= MEANING_PER_LEVEL) break;
@@ -171,12 +239,20 @@ export function scoreExamLevel(answers: readonly ExamAnswer[]): ExamLevelScore {
  * when a passed level sits right below a failed one, or at either end. Returns the next level to
  * test, or null when the result is known.
  */
-export function nextExamLevel(levels: readonly Level[], results: ReadonlyMap<Level, boolean>, start: Level): Level | null {
+export function nextExamLevel(
+  levels: readonly Level[],
+  results: ReadonlyMap<Level, boolean>,
+  start: Level,
+): Level | null {
   if (!levels.length) return null;
   const startIndex = Math.max(0, levels.indexOf(start));
   if (!results.size) return levels[startIndex]!;
-  const passedIndices = levels.map((level, index) => (results.get(level) === true ? index : -1)).filter((index) => index >= 0);
-  const failedIndices = levels.map((level, index) => (results.get(level) === false ? index : -1)).filter((index) => index >= 0);
+  const passedIndices = levels
+    .map((level, index) => (results.get(level) === true ? index : -1))
+    .filter((index) => index >= 0);
+  const failedIndices = levels
+    .map((level, index) => (results.get(level) === false ? index : -1))
+    .filter((index) => index >= 0);
   const highestPass = passedIndices.length ? Math.max(...passedIndices) : -1;
   const lowestFail = failedIndices.length ? Math.min(...failedIndices) : levels.length;
   if (lowestFail === highestPass + 1) return null;

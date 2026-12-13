@@ -25,7 +25,12 @@ export function dailyActivity(events: readonly ActivityEvent[], now = Date.now()
     const start = dayStart(today - offset * DAY_MS + DAY_MS / 2);
     const end = dayStart(start + DAY_MS + DAY_MS / 2) - 1;
     const inDay = events.filter((event) => event.at >= start && event.at <= end);
-    result.push({ start, minutes: inDay.length ? activeMinutes(inDay as ActivityEvent[]) : 0, events: inDay.length, today: start === today });
+    result.push({
+      start,
+      minutes: inDay.length ? activeMinutes(inDay as ActivityEvent[]) : 0,
+      events: inDay.length,
+      today: start === today,
+    });
   }
   return result;
 }
@@ -39,8 +44,13 @@ export function lifetimeTotals(events: readonly ActivityEvent[]): LifetimeTotals
   if (events.length === 0) return { minutes: 0, daysPractised: 0, sessions: 0 };
   const times = events.map((event) => event.at).sort((a, b) => a - b);
   let sessions = 1;
-  for (let index = 1; index < times.length; index += 1) if (times[index]! - times[index - 1]! > SESSION_GAP_MS) sessions += 1;
-  return { minutes: activeMinutes(events as ActivityEvent[]), daysPractised: new Set(times.map(dayStart)).size, sessions };
+  for (let index = 1; index < times.length; index += 1)
+    if (times[index]! - times[index - 1]! > SESSION_GAP_MS) sessions += 1;
+  return {
+    minutes: activeMinutes(events as ActivityEvent[]),
+    daysPractised: new Set(times.map(dayStart)).size,
+    sessions,
+  };
 }
 
 export type ModeShare = { kind: ActivityKind; count: number; share: number };
@@ -48,7 +58,10 @@ export type ModeShare = { kind: ActivityKind; count: number; share: number };
 /** How often each mode was played since `since`, most played first (bonus events left out). */
 export function modeShares(events: readonly ActivityEvent[], since = 0): ModeShare[] {
   const counts = new Map<ActivityKind, number>();
-  for (const event of events) if (event.at >= since && event.kind !== 'tricky_cleared') counts.set(event.kind, (counts.get(event.kind) ?? 0) + 1);
+  for (const event of events)
+    if (event.at >= since && event.kind !== 'tricky_cleared') counts.set(event.kind, (counts.get(event.kind) ?? 0) + 1);
   const total = [...counts.values()].reduce((sum, count) => sum + count, 0);
-  return [...counts.entries()].map(([kind, count]) => ({ kind, count, share: total ? count / total : 0 })).sort((a, b) => b.count - a.count);
+  return [...counts.entries()]
+    .map(([kind, count]) => ({ kind, count, share: total ? count / total : 0 }))
+    .sort((a, b) => b.count - a.count);
 }

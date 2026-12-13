@@ -9,7 +9,11 @@ describe('activity per learning language', () => {
   });
 
   it('shows one language and keeps untagged older events everywhere', () => {
-    const events = [{ kind: 'vocab' as const, at: 1 }, { kind: 'vocab' as const, at: 2, lang: 'de' as const }, { kind: 'story' as const, at: 3, lang: 'en' as const }];
+    const events = [
+      { kind: 'vocab' as const, at: 1 },
+      { kind: 'vocab' as const, at: 2, lang: 'de' as const },
+      { kind: 'story' as const, at: 3, lang: 'en' as const },
+    ];
     expect(activityFor(events, 'de').map((event) => event.at)).toEqual([1, 2]);
     expect(activityFor(events, 'en').map((event) => event.at)).toEqual([1, 3]);
   });

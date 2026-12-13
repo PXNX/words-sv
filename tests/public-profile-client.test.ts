@@ -6,10 +6,16 @@ const CODE_KEY = 'wordcircle-public-profile-code-v1';
 
 function fakeFetch(status: number) {
   const calls: Array<Record<string, unknown> | null> = [];
-  vi.stubGlobal('fetch', vi.fn(async (_url: string, init?: RequestInit) => {
-    calls.push(init?.body ? (JSON.parse(String(init.body)) as Record<string, unknown>) : null);
-    return new Response(JSON.stringify(status === 200 ? { ok: true, linked: true, code: null } : { ok: false, error: 'server_error' }), { status });
-  }));
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(async (_url: string, init?: RequestInit) => {
+      calls.push(init?.body ? (JSON.parse(String(init.body)) as Record<string, unknown>) : null);
+      return new Response(
+        JSON.stringify(status === 200 ? { ok: true, linked: true, code: null } : { ok: false, error: 'server_error' }),
+        { status },
+      );
+    }),
+  );
   return calls;
 }
 

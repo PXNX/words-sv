@@ -15,7 +15,8 @@ export const backgrounds: Partial<Record<CharacterId, string>> = {
   tom: 'a relaxed young office worker who loves trains, travelling and trying new food',
   kim: 'an energetic young woman who takes photos of everything and knows every concert in town',
   paul: 'a calm older gentleman who reads the newspaper on a park bench and knows the history of the city',
-  lilith: 'a playful, slightly vain cat who loves balls of wool, sunny windowsills and fish, and talks about herself a lot',
+  lilith:
+    'a playful, slightly vain cat who loves balls of wool, sunny windowsills and fish, and talks about herself a lot',
   hans: 'a jolly man from Bavaria who loves the mountains, beer gardens and brass music',
   albert: 'an old-fashioned Berlin gentleman with a monocle, a dry sense of humour and strong opinions',
   sabine: 'a friendly police officer who knows every street, gives directions and cares about safety',
@@ -30,7 +31,7 @@ export const backgrounds: Partial<Record<CharacterId, string>> = {
   selma: 'a caring nurse who works night shifts and gives good advice about health',
   simon: 'a careful engineer with pens in his shirt pocket who loves to plan everything precisely',
   banker: 'a thrifty Swabian banker who likes to save money and gives advice about it',
-  wirt: 'an innkeeper who runs a cosy restaurant and recommends the dish of the day'
+  wirt: 'an innkeeper who runs a cosy restaurant and recommends the dish of the day',
 };
 // Only in German stories: they are not part of the other languages' cast.
 const GERMAN_ONLY: CharacterId[] = ['ludwig', 'ali', 'robert', 'fritz', 'tobias', 'selma', 'simon', 'banker', 'wirt'];
@@ -55,16 +56,24 @@ function storyLines(story: Story, language: Language, learnerName: string, limit
     if (lines.length >= limit) break;
     if (beat.kind !== 'narration' && beat.kind !== 'line') continue;
     // Placeholders a playthrough fills in (the time, …) are left out rather than read as code.
-    const text = fillName(textIn(beat.text, language), learnerName).replace(/\s*\{[^}]+\}\.?/g, '').trim();
+    const text = fillName(textIn(beat.text, language), learnerName)
+      .replace(/\s*\{[^}]+\}\.?/g, '')
+      .trim();
     if (/\p{L}/u.test(text)) lines.push(text);
   }
   return lines;
 }
 
 /** A random partner from a random one of the level's stories, never the one just talked to. */
-export function pickPartner(stories: readonly Story[], language: Language, learnerName: string, previous: CharacterId | null = null, random: () => number = Math.random): Partner | null {
+export function pickPartner(
+  stories: readonly Story[],
+  language: Language,
+  learnerName: string,
+  previous: CharacterId | null = null,
+  random: () => number = Math.random,
+): Partner | null {
   const options = stories.flatMap((story) =>
-    story.cast.filter((id) => canTalk(id, language) && id !== previous).map((id) => ({ story, id }))
+    story.cast.filter((id) => canTalk(id, language) && id !== previous).map((id) => ({ story, id })),
   );
   if (!options.length) return null;
   // options is non-empty thanks to the guard above.
@@ -76,32 +85,38 @@ export function pickPartner(stories: readonly Story[], language: Language, learn
     background: backgrounds[id]!,
     scene: story.scene,
     storyTitle: textIn(story.title, language),
-    memory: storyLines(story, language, learnerName)
+    memory: storyLines(story, language, learnerName),
   };
 }
 
 /** The talkable cast of a language, once each, in the order the stories bring them. */
 export function talkableCast(stories: readonly Story[], language: Language): CharacterId[] {
-	const seen: CharacterId[] = [];
-	for (const story of stories) {
-		for (const id of story.cast) {
-			if (canTalk(id, language) && !seen.includes(id)) seen.push(id);
-		}
-	}
-	return seen;
+  const seen: CharacterId[] = [];
+  for (const story of stories) {
+    for (const id of story.cast) {
+      if (canTalk(id, language) && !seen.includes(id)) seen.push(id);
+    }
+  }
+  return seen;
 }
 
 /** The partner for a chosen character: one of their stories at random, or null when they have none. */
-export function partnerFor(id: CharacterId, stories: readonly Story[], language: Language, learnerName: string, random: () => number = Math.random): Partner | null {
-	const options = stories.filter((story) => story.cast.includes(id) && canTalk(id, language));
-	if (!options.length) return null;
-	const story = withDetails(options[Math.floor(random() * options.length)]!, random);
-	return {
-		id,
-		name: textIn(characterNames[id]!, language),
-		background: backgrounds[id]!,
-		scene: story.scene,
-		storyTitle: textIn(story.title, language),
-		memory: storyLines(story, language, learnerName)
-	};
+export function partnerFor(
+  id: CharacterId,
+  stories: readonly Story[],
+  language: Language,
+  learnerName: string,
+  random: () => number = Math.random,
+): Partner | null {
+  const options = stories.filter((story) => story.cast.includes(id) && canTalk(id, language));
+  if (!options.length) return null;
+  const story = withDetails(options[Math.floor(random() * options.length)]!, random);
+  return {
+    id,
+    name: textIn(characterNames[id]!, language),
+    background: backgrounds[id]!,
+    scene: story.scene,
+    storyTitle: textIn(story.title, language),
+    memory: storyLines(story, language, learnerName),
+  };
 }

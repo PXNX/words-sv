@@ -37,7 +37,7 @@ describe('generated sentences fit their noun', () => {
     const seen = new Set<string>();
     for (let seed = 0; seed < 400; seed += 1) {
       let state = seed * 7919 + 13;
-      const random = () => ((state = (state * 1103515245 + 12345) % 2147483648) / 2147483648);
+      const random = () => (state = (state * 1103515245 + 12345) % 2147483648) / 2147483648;
       const prompt = build(random);
       seen.add(`${prompt.before}___ ${prompt.after}`);
     }
@@ -63,7 +63,9 @@ describe('generated sentences fit their noun', () => {
   });
 
   it('keeps weak masculine nouns declined', () => {
-    const dative = sentences((random) => buildNounCasePrompt('Kollege', 'masculine', random, keep)).filter((sentence) => /helfe|gehört|dankt/u.test(sentence));
+    const dative = sentences((random) => buildNounCasePrompt('Kollege', 'masculine', random, keep)).filter((sentence) =>
+      /helfe|gehört|dankt/u.test(sentence),
+    );
     expect(dative.length).toBeGreaterThan(0);
     for (const sentence of dative) expect(sentence).toContain('Kollegen');
   });

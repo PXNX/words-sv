@@ -7,7 +7,10 @@ const fr = keyboardLayoutFor('fr');
 
 describe('anagram', () => {
   it('only offers words of four to eight letters the keyboard can type', () => {
-    expect(anagramCandidates(['Café', 'Haus', 'Haus', 'Tür', 'ab', 'Straße', 'E-Mail', 'Bahnhofstraße'], de)).toEqual(['HAUS', 'STRASSE']);
+    expect(anagramCandidates(['Café', 'Haus', 'Haus', 'Tür', 'ab', 'Straße', 'E-Mail', 'Bahnhofstraße'], de)).toEqual([
+      'HAUS',
+      'STRASSE',
+    ]);
     expect(anagramCandidates(['café'], fr)).toEqual(['CAFÉ']);
   });
 

@@ -7,12 +7,71 @@ export type EyeStyle = 'dots' | 'big' | 'lashes' | 'tiny' | 'sparkle' | 'sleepy'
 export type NoseStyle = 'curve' | 'button' | 'round' | 'pointy' | 'wide' | 'long' | 'snub' | 'heart' | 'freckles';
 // Afro and braids, and the head coverings many learners wear every day: a headscarf and a turban
 // take the hair colour as their cloth colour.
-export type AvatarHair = 'short' | 'curly' | 'bob' | 'bun' | 'long' | 'messy' | 'spiky' | 'mohawk' | 'bald' | 'afro' | 'braids' | 'hijab' | 'turban';
+export type AvatarHair =
+  | 'short'
+  | 'curly'
+  | 'bob'
+  | 'bun'
+  | 'long'
+  | 'messy'
+  | 'spiky'
+  | 'mohawk'
+  | 'bald'
+  | 'afro'
+  | 'braids'
+  | 'hijab'
+  | 'turban';
 // The last faces, eyes, noses, shirts, extras and colours are rewards for modes, achievements and high scores (see cosmetics.ts).
-export type AvatarShirt = 'plain' | 'stripes' | 'checked' | 'hoodie' | 'shirt' | 'blazer' | 'cardigan' | 'tshirt' | 'waistcoat' | 'tracht' | 'overalls' | 'tie' | 'sweater' | 'bowtie';
-export type AvatarExtra = 'none' | 'glasses' | 'shades' | 'beard' | 'moustache' | 'stubble' | 'headphones' | 'hearingAid' | 'kippah' | 'crown' | 'monocle' | 'tyrolean' | 'pencil' | 'kaiser' | 'toque' | 'straw' | 'wizard' | 'beret' | 'star' | 'party' | 'laurel' | 'mortarboard';
+export type AvatarShirt =
+  | 'plain'
+  | 'stripes'
+  | 'checked'
+  | 'hoodie'
+  | 'shirt'
+  | 'blazer'
+  | 'cardigan'
+  | 'tshirt'
+  | 'waistcoat'
+  | 'tracht'
+  | 'overalls'
+  | 'tie'
+  | 'sweater'
+  | 'bowtie';
+export type AvatarExtra =
+  | 'none'
+  | 'glasses'
+  | 'shades'
+  | 'beard'
+  | 'moustache'
+  | 'stubble'
+  | 'headphones'
+  | 'hearingAid'
+  | 'kippah'
+  | 'crown'
+  | 'monocle'
+  | 'tyrolean'
+  | 'pencil'
+  | 'kaiser'
+  | 'toque'
+  | 'straw'
+  | 'wizard'
+  | 'beret'
+  | 'star'
+  | 'party'
+  | 'laurel'
+  | 'mortarboard';
 
-export type Avatar = { skin: string; face: FaceShape; eyes: EyeStyle; nose: NoseStyle; hairStyle: AvatarHair; hair: string; shirt: AvatarShirt; top: string; extra: AvatarExtra };
+export type Avatar = {
+  skin: string;
+  face: FaceShape;
+  eyes: EyeStyle;
+  nose: NoseStyle;
+  hairStyle: AvatarHair;
+  hair: string;
+  shirt: AvatarShirt;
+  top: string;
+  extra: AvatarExtra;
+};
 
 // Every choice, in the order the editor shows them. Colours are swatches rather than free pickers,
 // so every combination stays in the storybook palette.
@@ -21,17 +80,115 @@ export const avatarChoices = {
   skin: ['#f6d7bd', '#f0c9a8', '#e2b08c', '#d9a07a', '#c99068', '#9a6440', '#7a4a2e', '#5a3624'],
   eyes: ['dots', 'big', 'lashes', 'tiny', 'sparkle', 'sleepy', 'almond', 'wink', 'starry'],
   nose: ['curve', 'button', 'round', 'pointy', 'wide', 'long', 'snub', 'heart', 'freckles'],
-  hairStyle: ['short', 'curly', 'bob', 'bun', 'long', 'messy', 'spiky', 'mohawk', 'bald', 'afro', 'braids', 'hijab', 'turban'],
-  hair: ['#15110e', '#3b2a20', '#7a4a2a', '#c4522e', '#e2c25a', '#d8d4cc', '#5b3a8a', '#3d6fd1', '#e86a9a', '#9fc6e8', '#2fae8f', '#ff7a3d', '#39ff14', '#ff5e62', '#00ced1', '#a64dff'],
-  shirt: ['plain', 'stripes', 'checked', 'hoodie', 'shirt', 'blazer', 'cardigan', 'tshirt', 'waistcoat', 'tracht', 'overalls', 'tie', 'sweater', 'bowtie'],
-  top: ['#e6a527', '#d64b45', '#4b78c2', '#34824d', '#8a62b6', '#3f9a9c', '#172a45', '#fffdf7', '#f19a8a', '#d4af37', '#7fc8a9', '#7a2e4f', '#c0c6cf', '#2aabee', '#98ff98', '#191970', '#b76e79', '#ff6fb5'],
-  extra: ['none', 'glasses', 'shades', 'beard', 'moustache', 'stubble', 'headphones', 'hearingAid', 'kippah', 'crown', 'monocle', 'tyrolean', 'pencil', 'kaiser', 'toque', 'straw', 'wizard', 'beret', 'star', 'party', 'laurel', 'mortarboard']
+  hairStyle: [
+    'short',
+    'curly',
+    'bob',
+    'bun',
+    'long',
+    'messy',
+    'spiky',
+    'mohawk',
+    'bald',
+    'afro',
+    'braids',
+    'hijab',
+    'turban',
+  ],
+  hair: [
+    '#15110e',
+    '#3b2a20',
+    '#7a4a2a',
+    '#c4522e',
+    '#e2c25a',
+    '#d8d4cc',
+    '#5b3a8a',
+    '#3d6fd1',
+    '#e86a9a',
+    '#9fc6e8',
+    '#2fae8f',
+    '#ff7a3d',
+    '#39ff14',
+    '#ff5e62',
+    '#00ced1',
+    '#a64dff',
+  ],
+  shirt: [
+    'plain',
+    'stripes',
+    'checked',
+    'hoodie',
+    'shirt',
+    'blazer',
+    'cardigan',
+    'tshirt',
+    'waistcoat',
+    'tracht',
+    'overalls',
+    'tie',
+    'sweater',
+    'bowtie',
+  ],
+  top: [
+    '#e6a527',
+    '#d64b45',
+    '#4b78c2',
+    '#34824d',
+    '#8a62b6',
+    '#3f9a9c',
+    '#172a45',
+    '#fffdf7',
+    '#f19a8a',
+    '#d4af37',
+    '#7fc8a9',
+    '#7a2e4f',
+    '#c0c6cf',
+    '#2aabee',
+    '#98ff98',
+    '#191970',
+    '#b76e79',
+    '#ff6fb5',
+  ],
+  extra: [
+    'none',
+    'glasses',
+    'shades',
+    'beard',
+    'moustache',
+    'stubble',
+    'headphones',
+    'hearingAid',
+    'kippah',
+    'crown',
+    'monocle',
+    'tyrolean',
+    'pencil',
+    'kaiser',
+    'toque',
+    'straw',
+    'wizard',
+    'beret',
+    'star',
+    'party',
+    'laurel',
+    'mortarboard',
+  ],
 } as const satisfies { [K in keyof Avatar]: readonly Avatar[K][] };
 
 export type AvatarPart = keyof typeof avatarChoices;
 export const avatarParts = Object.keys(avatarChoices) as AvatarPart[];
 
-export const defaultAvatar: Avatar = { skin: '#f0c9a8', face: 'round', eyes: 'dots', nose: 'curve', hairStyle: 'short', hair: '#3b2a20', shirt: 'plain', top: '#e6a527', extra: 'none' };
+export const defaultAvatar: Avatar = {
+  skin: '#f0c9a8',
+  face: 'round',
+  eyes: 'dots',
+  nose: 'curve',
+  hairStyle: 'short',
+  hair: '#3b2a20',
+  shirt: 'plain',
+  top: '#e6a527',
+  extra: 'none',
+};
 
 // Rolls only offer what the learner already has: basic choices and rewards they have unlocked.
 function pick<T>(items: readonly T[], part: AvatarPart, unlocked: readonly RewardId[]): T {
@@ -50,7 +207,7 @@ export function randomAvatar(unlocked: readonly RewardId[] = []): Avatar {
     hair: pick(avatarChoices.hair, 'hair', unlocked),
     shirt: pick(avatarChoices.shirt, 'shirt', unlocked),
     top: pick(avatarChoices.top, 'top', unlocked),
-    extra: Math.random() < 0.4 ? 'none' : pick(avatarChoices.extra, 'extra', unlocked)
+    extra: Math.random() < 0.4 ? 'none' : pick(avatarChoices.extra, 'extra', unlocked),
   };
 }
 
@@ -71,7 +228,7 @@ export function seededAvatar(seed: number): Avatar {
     hair: next(avatarChoices.hair, 'hair'),
     shirt: next(avatarChoices.shirt, 'shirt'),
     top: next(avatarChoices.top, 'top'),
-    extra: 'none'
+    extra: 'none',
   };
 }
 
@@ -84,7 +241,8 @@ export function parseAvatar(raw: string | null): Avatar | null {
     const avatar = { ...defaultAvatar };
     for (const part of avatarParts) {
       const choice = value[part];
-      if ((avatarChoices[part] as readonly unknown[]).includes(choice)) (avatar as Record<AvatarPart, unknown>)[part] = choice;
+      if ((avatarChoices[part] as readonly unknown[]).includes(choice))
+        (avatar as Record<AvatarPart, unknown>)[part] = choice;
     }
     return avatar;
   } catch {

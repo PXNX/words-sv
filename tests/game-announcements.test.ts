@@ -27,13 +27,15 @@ const ANNOUNCEMENTS = [
   'wordle_solved_in',
   'wordle_mark_correct',
   'group_game_best',
-  'group_game_score'
+  'group_game_score',
 ] as const;
 
 describe('game announcements in the learning language', () => {
   for (const language of LANGUAGES) {
     it(`${language} has its own wording for every game announcement`, () => {
-      const messages = JSON.parse(readFileSync(new URL(`../messages/${language}.json`, import.meta.url), 'utf8')) as Record<string, string>;
+      const messages = JSON.parse(
+        readFileSync(new URL(`../messages/${language}.json`, import.meta.url), 'utf8'),
+      ) as Record<string, string>;
       const missing = ANNOUNCEMENTS.filter((key) => typeof messages[key] !== 'string' || !messages[key]!.trim());
       expect(missing).toEqual([]);
     });

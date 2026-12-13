@@ -2,7 +2,12 @@ import { describe, expect, it } from 'vitest';
 import { fillName, moodFor, withDetails, withWeather } from '../src/lib/story/storyKit';
 import type { Story, Text } from '../src/lib/story/stories';
 
-const line = (de: string, mood?: 'happy' | 'sad') => ({ kind: 'line' as const, speaker: 'mia' as const, text: { de, en: de } as Text, ...(mood ? { mood } : {}) });
+const line = (de: string, mood?: 'happy' | 'sad') => ({
+  kind: 'line' as const,
+  speaker: 'mia' as const,
+  text: { de, en: de } as Text,
+  ...(mood ? { mood } : {}),
+});
 
 describe('character moods', () => {
   it('reads the feeling from the line', () => {
@@ -38,16 +43,22 @@ const story = (overrides: Partial<Story> = {}): Story => ({
   beats: [
     { kind: 'narration', text: { de: 'Mia kommt in den Park.', en: 'Mia comes to the park.' } as Text },
     line('Der Ball ist {ball}.'),
-    { kind: 'question', prompt: { de: 'Welche Farbe?', en: 'Which colour?' } as Text, options: [{ de: '{ball}', en: '{ball}' } as Text, { de: 'grau', en: 'grey' } as Text] }
+    {
+      kind: 'question',
+      prompt: { de: 'Welche Farbe?', en: 'Which colour?' } as Text,
+      options: [{ de: '{ball}', en: '{ball}' } as Text, { de: 'grau', en: 'grey' } as Text],
+    },
   ],
-  ...overrides
+  ...overrides,
 });
 
 describe('details vary per playthrough', () => {
-  const details = [[
-    { words: { ball: { de: 'rot', en: 'red' } as Text }, ball: 'rot' },
-    { words: { ball: { de: 'blau', en: 'blue' } as Text }, ball: 'blau' }
-  ]];
+  const details = [
+    [
+      { words: { ball: { de: 'rot', en: 'red' } as Text }, ball: 'rot' },
+      { words: { ball: { de: 'blau', en: 'blue' } as Text }, ball: 'blau' },
+    ],
+  ];
 
   it('fills the placeholders with the drawn variant', () => {
     const first = withDetails(story({ details }), () => 0.99);

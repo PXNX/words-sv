@@ -8,7 +8,7 @@ const h = vi.hoisted(() => ({
   unregisterPeriodicReminders: vi.fn(async () => undefined),
   periodicRemindersRegistered: vi.fn(async () => false),
   publishReminderState: vi.fn(async () => undefined),
-  requestReminderCheck: vi.fn(async () => undefined)
+  requestReminderCheck: vi.fn(async () => undefined),
 }));
 vi.mock('#lib/api/client.js', () => ({ callApi: h.callApi }));
 vi.mock('#lib/pwa/pwaReminders.js', () => ({
@@ -18,21 +18,27 @@ vi.mock('#lib/pwa/pwaReminders.js', () => ({
   periodicRemindersRegistered: h.periodicRemindersRegistered,
   publishReminderState: h.publishReminderState,
   requestReminderCheck: h.requestReminderCheck,
-  reminderLocale: () => 'de'
+  reminderLocale: () => 'de',
 }));
 
 import { disablePush, enablePush, pushEnabled, pushSupported } from '../src/lib/settings/pushClient';
 
 function browser({ permission = 'granted', subscription = null as null | Record<string, unknown> } = {}) {
-  const made = { endpoint: 'https://push.example/1', toJSON: () => ({ endpoint: 'https://push.example/1' }), unsubscribe: vi.fn(async () => true) };
+  const made = {
+    endpoint: 'https://push.example/1',
+    toJSON: () => ({ endpoint: 'https://push.example/1' }),
+    unsubscribe: vi.fn(async () => true),
+  };
   const pushManager = {
     getSubscription: vi.fn(async () => subscription ?? (h.callApi.mock.calls.length ? made : null)),
-    subscribe: vi.fn(async () => made)
+    subscribe: vi.fn(async () => made),
   };
   const registration = { pushManager };
   vi.stubGlobal('window', { PushManager: class {}, Notification: class {} });
   vi.stubGlobal('Notification', { permission, requestPermission: vi.fn(async () => permission) });
-  vi.stubGlobal('navigator', { serviceWorker: { ready: Promise.resolve(registration), getRegistration: vi.fn(async () => registration) } });
+  vi.stubGlobal('navigator', {
+    serviceWorker: { ready: Promise.resolve(registration), getRegistration: vi.fn(async () => registration) },
+  });
   return { registration, made };
 }
 
@@ -61,7 +67,9 @@ describe('push reminders', () => {
   it('uses the server when a subscription is possible, and stops the local path', async () => {
     await withStorage({}, async () => {
       browser();
-      h.callApi.mockImplementation(async (path: string, _schema: unknown, options?: { body?: unknown }) => (options?.body ? { ok: true } : { publicKey: 'BKey' }));
+      h.callApi.mockImplementation(async (path: string, _schema: unknown, options?: { body?: unknown }) =>
+        options?.body ? { ok: true } : { publicKey: 'BKey' },
+      );
       await expect(enablePush()).resolves.toBe(true);
       expect(h.registerPeriodicReminders).not.toHaveBeenCalled();
       expect(h.unregisterPeriodicReminders).toHaveBeenCalled();

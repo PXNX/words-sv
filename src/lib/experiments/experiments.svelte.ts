@@ -9,7 +9,8 @@ function deviceId(): string {
   if (typeof localStorage === 'undefined') return 'server';
   let id = localStorage.getItem(DEVICE_KEY);
   if (!id) {
-    id = typeof crypto !== 'undefined' && 'randomUUID' in crypto ? crypto.randomUUID() : `${Date.now()}-${Math.random()}`;
+    id =
+      typeof crypto !== 'undefined' && 'randomUUID' in crypto ? crypto.randomUUID() : `${Date.now()}-${Math.random()}`;
     localStorage.setItem(DEVICE_KEY, id);
   }
   return id;
@@ -18,11 +19,19 @@ function deviceId(): string {
 function overrides(): Partial<Record<ExperimentKey, string>> {
   if (typeof window === 'undefined') return {};
   let stored: Partial<Record<ExperimentKey, string>> = {};
-  try { stored = JSON.parse(sessionStorage.getItem(OVERRIDE_KEY) ?? '{}') as Partial<Record<ExperimentKey, string>>; } catch { /* a broken entry is ignored */ }
+  try {
+    stored = JSON.parse(sessionStorage.getItem(OVERRIDE_KEY) ?? '{}') as Partial<Record<ExperimentKey, string>>;
+  } catch {
+    /* a broken entry is ignored */
+  }
   const fromUrl = parseOverrides(window.location.search);
   if (Object.keys(fromUrl).length) {
     stored = { ...stored, ...fromUrl };
-    try { sessionStorage.setItem(OVERRIDE_KEY, JSON.stringify(stored)); } catch { /* private mode */ }
+    try {
+      sessionStorage.setItem(OVERRIDE_KEY, JSON.stringify(stored));
+    } catch {
+      /* private mode */
+    }
   }
   return stored;
 }

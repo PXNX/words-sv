@@ -12,7 +12,7 @@
     { x: 96, y: 166, r: 8, letter: 'E' },
     { x: 122, y: 174, r: -6, letter: 'T' },
     { x: 146, y: 168, r: 14, letter: 'S' },
-    { x: 110, y: 161, r: 4, letter: 'O' }
+    { x: 110, y: 161, r: 4, letter: 'O' },
   ];
   const jarTiles = [
     { x: 72, y: 154, r: -10, letter: 'B' },
@@ -22,12 +22,18 @@
     { x: 112, y: 184, r: -8, letter: 'N' },
     { x: 132, y: 176, r: 5, letter: 'S' },
     { x: 96, y: 208, r: -6, letter: 'L' },
-    { x: 122, y: 212, r: 9, letter: 'E' }
+    { x: 122, y: 212, r: 9, letter: 'E' },
   ];
 </script>
 
 {#if part === 'back'}
-  <svg class="scenery scenery-back" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+  <svg
+    class="scenery scenery-back"
+    viewBox="0 0 1200 800"
+    preserveAspectRatio="xMidYMax slice"
+    aria-hidden="true"
+    focusable="false"
+  >
     <!-- wall peg rail with a whisk and a spoon -->
     <g class="sk-line">
       <path d="M92 128 H 304" />
@@ -190,8 +196,20 @@
     --scene-shadow: color-mix(in oklch, var(--ink) 20%, transparent);
     pointer-events: none;
   }
-  .scenery-back { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; opacity: .72; }
-  .scenery-side { display: block; width: 100%; height: auto; overflow: visible; }
+  .scenery-back {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.72;
+  }
+  .scenery-side {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
   :global(html.dark) .scenery {
     --scene-ink: color-mix(in oklch, var(--paper) 62%, transparent);
     --scene-ink-strong: var(--paper);
@@ -204,48 +222,153 @@
     --scene-shadow: rgba(0, 0, 0, .35);
   }
 
-  .sk-line { fill: none; stroke: var(--scene-ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-  .sk-soft { opacity: .55; }
-  .sk-table { fill: var(--scene-wood); }
-  .sk-table-edge { stroke: var(--scene-wood-line); stroke-width: 4; }
-  .sk-grain { fill: none; stroke: var(--scene-wood-line); stroke-width: 2; opacity: .4; }
-  .sk-shadow { fill: var(--scene-shadow); }
+  .sk-line {
+    fill: none;
+    stroke: var(--scene-ink);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .sk-soft {
+    opacity: 0.55;
+  }
+  .sk-table {
+    fill: var(--scene-wood);
+  }
+  .sk-table-edge {
+    stroke: var(--scene-wood-line);
+    stroke-width: 4;
+  }
+  .sk-grain {
+    fill: none;
+    stroke: var(--scene-wood-line);
+    stroke-width: 2;
+    opacity: 0.4;
+  }
+  .sk-shadow {
+    fill: var(--scene-shadow);
+  }
 
-  .sk-tile rect { fill: var(--scene-tile); stroke: var(--scene-tile-edge); stroke-width: 2; }
-  .sk-tile text { fill: var(--scene-ink-strong); font-family: 'DM Serif Display', serif; font-size: 26px; text-anchor: middle; }
-  .sk-tile-sm text { font-size: 16px; }
-  .sk-letter { fill: var(--scene-ink-strong); font-family: 'DM Serif Display', serif; font-size: 30px; }
-  .sk-letter-soft { fill: var(--scene-ink); font-size: 22px; }
+  .sk-tile rect {
+    fill: var(--scene-tile);
+    stroke: var(--scene-tile-edge);
+    stroke-width: 2;
+  }
+  .sk-tile text {
+    fill: var(--scene-ink-strong);
+    font-family: 'DM Serif Display', serif;
+    font-size: 26px;
+    text-anchor: middle;
+  }
+  .sk-tile-sm text {
+    font-size: 16px;
+  }
+  .sk-letter {
+    fill: var(--scene-ink-strong);
+    font-family: 'DM Serif Display', serif;
+    font-size: 30px;
+  }
+  .sk-letter-soft {
+    fill: var(--scene-ink);
+    font-size: 22px;
+  }
 
-  .sk-bowl { fill: var(--scene-bowl); stroke: var(--scene-ink); stroke-width: 3; stroke-linejoin: round; }
-  .sk-bowl-rim { fill: color-mix(in oklch, var(--scene-bowl) 70%, var(--paper)); stroke: var(--scene-ink); stroke-width: 3; }
-  .sk-soup { fill: var(--scene-soup); stroke: color-mix(in oklch, var(--scene-accent) 60%, var(--scene-ink)); stroke-width: 2; }
-  .sk-soup-letters text { fill: color-mix(in oklch, var(--scene-accent) 70%, var(--scene-ink-strong)); font-family: 'DM Serif Display', serif; font-size: 21px; text-anchor: middle; animation: sk-bob 3.6s ease-in-out infinite; }
-  .sk-soup-letters text:nth-child(2) { animation-delay: -1.1s; }
-  .sk-soup-letters text:nth-child(3) { animation-delay: -2.2s; }
-  .sk-soup-letters text:nth-child(4) { animation-delay: -.6s; }
-  .sk-soup-letters text:nth-child(5) { animation-delay: -1.8s; }
+  .sk-bowl {
+    fill: var(--scene-bowl);
+    stroke: var(--scene-ink);
+    stroke-width: 3;
+    stroke-linejoin: round;
+  }
+  .sk-bowl-rim {
+    fill: color-mix(in oklch, var(--scene-bowl) 70%, var(--paper));
+    stroke: var(--scene-ink);
+    stroke-width: 3;
+  }
+  .sk-soup {
+    fill: var(--scene-soup);
+    stroke: color-mix(in oklch, var(--scene-accent) 60%, var(--scene-ink));
+    stroke-width: 2;
+  }
+  .sk-soup-letters text {
+    fill: color-mix(in oklch, var(--scene-accent) 70%, var(--scene-ink-strong));
+    font-family: 'DM Serif Display', serif;
+    font-size: 21px;
+    text-anchor: middle;
+    animation: sk-bob 3.6s ease-in-out infinite;
+  }
+  .sk-soup-letters text:nth-child(2) {
+    animation-delay: -1.1s;
+  }
+  .sk-soup-letters text:nth-child(3) {
+    animation-delay: -2.2s;
+  }
+  .sk-soup-letters text:nth-child(4) {
+    animation-delay: -0.6s;
+  }
+  .sk-soup-letters text:nth-child(5) {
+    animation-delay: -1.8s;
+  }
 
-  .sk-steam { fill: none; stroke: var(--scene-accent); stroke-width: 3; stroke-linecap: round; opacity: .45; }
-  .sk-steam path { animation: sk-rise 6.5s ease-in-out infinite; }
-  .sk-steam path:nth-child(2) { animation-delay: -2.4s; }
-  .sk-steam path:nth-child(3) { animation-delay: -4.1s; }
+  .sk-steam {
+    fill: none;
+    stroke: var(--scene-accent);
+    stroke-width: 3;
+    stroke-linecap: round;
+    opacity: 0.45;
+  }
+  .sk-steam path {
+    animation: sk-rise 6.5s ease-in-out infinite;
+  }
+  .sk-steam path:nth-child(2) {
+    animation-delay: -2.4s;
+  }
+  .sk-steam path:nth-child(3) {
+    animation-delay: -4.1s;
+  }
 
-  .sk-jar rect { fill: color-mix(in oklch, var(--scene-accent) 16%, transparent); stroke: var(--scene-ink); stroke-width: 3; }
-  .sk-jar .sk-jar-lid { fill: var(--scene-wood); }
-  .sk-jar-soft rect { fill: color-mix(in oklch, var(--scene-accent) 12%, transparent); stroke: var(--scene-ink); stroke-width: 2; opacity: .6; }
-  .sk-jar-tiles .sk-tile rect { stroke-width: 1.6; }
+  .sk-jar rect {
+    fill: color-mix(in oklch, var(--scene-accent) 16%, transparent);
+    stroke: var(--scene-ink);
+    stroke-width: 3;
+  }
+  .sk-jar .sk-jar-lid {
+    fill: var(--scene-wood);
+  }
+  .sk-jar-soft rect {
+    fill: color-mix(in oklch, var(--scene-accent) 12%, transparent);
+    stroke: var(--scene-ink);
+    stroke-width: 2;
+    opacity: 0.6;
+  }
+  .sk-jar-tiles .sk-tile rect {
+    stroke-width: 1.6;
+  }
 
   @keyframes sk-rise {
-    0%, 100% { opacity: .2; translate: 0 0; }
-    50% { opacity: .65; translate: 0 -7px; }
+    0%,
+    100% {
+      opacity: 0.2;
+      translate: 0 0;
+    }
+    50% {
+      opacity: 0.65;
+      translate: 0 -7px;
+    }
   }
   @keyframes sk-bob {
-    0%, 100% { translate: 0 0; }
-    50% { translate: 0 -3px; }
+    0%,
+    100% {
+      translate: 0 0;
+    }
+    50% {
+      translate: 0 -3px;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .sk-steam path, .sk-soup-letters text { animation: none; }
+    .sk-steam path,
+    .sk-soup-letters text {
+      animation: none;
+    }
   }
 </style>

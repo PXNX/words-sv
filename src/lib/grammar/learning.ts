@@ -9,7 +9,7 @@ export const grammarArticles: Partial<Record<Language, string[]>> = {
   fr: ['le', 'la', 'l’'],
   it: ['il', 'la', 'l’'],
   es: ['el', 'la'],
-  pt: ['o', 'a']
+  pt: ['o', 'a'],
 };
 
 // The blank always sits at the start of the sentence, directly before the noun.
@@ -18,7 +18,7 @@ export const gapSentenceSuffixes: Partial<Record<Language, (word: string) => str
   fr: (word) => `${word} est ici.`,
   it: (word) => `${word} è qui.`,
   es: (word) => `${word} está aquí.`,
-  pt: (word) => `${word} está aqui.`
+  pt: (word) => `${word} está aqui.`,
 };
 
 export function shuffled<T>(values: T[], random: () => number): T[] {
@@ -30,7 +30,12 @@ export function shuffled<T>(values: T[], random: () => number): T[] {
   return result;
 }
 
-export function articleChoiceOptions(correctArticle: string, universe: string[], random: () => number, size = 3): string[] {
+export function articleChoiceOptions(
+  correctArticle: string,
+  universe: string[],
+  random: () => number,
+  size = 3,
+): string[] {
   const distractors = universe.filter((article) => article !== correctArticle);
   return shuffled([correctArticle, ...shuffled(distractors, random).slice(0, size - 1)], random);
 }
@@ -45,22 +50,32 @@ export function pickRandomSection(keys: string[], random: () => number, size: nu
 export type LanguageGrammarProgress = { itemsPracticed: number; totalRepetitions: number };
 
 // Sums the grammar review progress the grammar page stores per language and level.
-export function readGrammarProgressByLanguage(languages: readonly Language[]): Partial<Record<Language, LanguageGrammarProgress>> {
+export function readGrammarProgressByLanguage(
+  languages: readonly Language[],
+): Partial<Record<Language, LanguageGrammarProgress>> {
   const result: Partial<Record<Language, LanguageGrammarProgress>> = {};
   if (typeof localStorage === 'undefined') return result;
   for (const language of languages) {
     const repetitionsByKey = new Map<string, number>();
     for (const level of vocabularyLevels) {
       let stored: unknown;
-      try { stored = JSON.parse(localStorage.getItem(`${GRAMMAR_REVIEW_STORAGE_PREFIX}:${language}:${level}`) ?? '{}'); } catch { continue; }
+      try {
+        stored = JSON.parse(localStorage.getItem(`${GRAMMAR_REVIEW_STORAGE_PREFIX}:${language}:${level}`) ?? '{}');
+      } catch {
+        continue;
+      }
       if (!stored || typeof stored !== 'object') continue;
       for (const [key, value] of Object.entries(stored)) {
         const repetitions = (value as { repetitions?: unknown })?.repetitions;
-        if (typeof repetitions === 'number' && repetitions > 0) repetitionsByKey.set(key, Math.max(repetitionsByKey.get(key) ?? 0, repetitions));
+        if (typeof repetitions === 'number' && repetitions > 0)
+          repetitionsByKey.set(key, Math.max(repetitionsByKey.get(key) ?? 0, repetitions));
       }
     }
     if (repetitionsByKey.size === 0) continue;
-    result[language] = { itemsPracticed: repetitionsByKey.size, totalRepetitions: [...repetitionsByKey.values()].reduce((sum, count) => sum + count, 0) };
+    result[language] = {
+      itemsPracticed: repetitionsByKey.size,
+      totalRepetitions: [...repetitionsByKey.values()].reduce((sum, count) => sum + count, 0),
+    };
   }
   return result;
 }

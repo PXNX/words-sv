@@ -24,7 +24,10 @@
 
     <!-- ruled lines and the red margin every exercise book has -->
     <path class="art-rule" d="M30 74q40-9 78 0M30 92q40-9 78 0M30 110q40-9 78 0M30 128q40-9 78 0M30 146q40-9 78 0" />
-    <path class="art-rule" d="M132 74q38-9 78 0M132 92q38-9 78 0M132 110q38-9 78 0M132 128q38-9 78 0M132 146q38-9 78 0" />
+    <path
+      class="art-rule"
+      d="M132 74q38-9 78 0M132 92q38-9 78 0M132 110q38-9 78 0M132 128q38-9 78 0M132 146q38-9 78 0"
+    />
     <path class="art-margin" d="M36 60v94M204 60v94" stroke-width="1.4" />
 
     <!-- a few written lines: a heading, a sentence, a crossed-out slip -->
@@ -109,7 +112,11 @@
       linear-gradient(rgba(23, 42, 69, 0.035) 1px, transparent 1px),
       linear-gradient(90deg, rgba(23, 42, 69, 0.028) 1px, transparent 1px),
       repeating-linear-gradient(90deg, transparent 0 6.5rem, rgba(23, 42, 69, 0.03) 6.5rem calc(6.5rem + 1px));
-    background-size: auto, 24px 24px, 24px 24px, auto;
+    background-size:
+      auto,
+      24px 24px,
+      24px 24px,
+      auto;
   }
   .grammar-wall::after {
     content: '';
@@ -124,7 +131,11 @@
       linear-gradient(rgba(255, 253, 247, 0.04) 1px, transparent 1px),
       linear-gradient(90deg, rgba(255, 253, 247, 0.035) 1px, transparent 1px),
       repeating-linear-gradient(90deg, transparent 0 6.5rem, rgba(255, 253, 247, 0.035) 6.5rem calc(6.5rem + 1px));
-    background-size: auto, 24px 24px, 24px 24px, auto;
+    background-size:
+      auto,
+      24px 24px,
+      24px 24px,
+      auto;
   }
   :global(html.dark) .grammar-wall::after {
     box-shadow: inset 0 0 13rem rgba(0, 0, 0, 0.45);
@@ -140,7 +151,9 @@
     animation: grammar-glow-breathe 10s ease-in-out infinite;
   }
   @keyframes grammar-glow-breathe {
-    50% { opacity: 0.7; }
+    50% {
+      opacity: 0.7;
+    }
   }
 
   /* The rounded front edge of the desk the book rests on. */
@@ -151,7 +164,11 @@
     bottom: -2.5rem;
     height: clamp(5.5rem, 17vh, 9rem);
     border-radius: 50% 50% 0 0 / clamp(1.6rem, 4vw, 3.2rem) clamp(1.6rem, 4vw, 3.2rem) 0 0;
-    background: linear-gradient(180deg, color-mix(in oklch, var(--clay) 7%, var(--paper-2)), color-mix(in oklch, var(--clay) 28%, var(--paper-3)));
+    background: linear-gradient(
+      180deg,
+      color-mix(in oklch, var(--clay) 7%, var(--paper-2)),
+      color-mix(in oklch, var(--clay) 28%, var(--paper-3))
+    );
     box-shadow:
       inset 0 4px 0 color-mix(in oklch, var(--clay) 32%, var(--paper)),
       inset 0 12px 20px rgba(23, 42, 69, 0.08);
@@ -166,7 +183,11 @@
     border-radius: 50%;
   }
   :global(html.dark) .grammar-desk {
-    background: linear-gradient(180deg, color-mix(in oklch, var(--clay) 15%, #213a5d), color-mix(in oklch, var(--clay) 26%, #172a45));
+    background: linear-gradient(
+      180deg,
+      color-mix(in oklch, var(--clay) 15%, #213a5d),
+      color-mix(in oklch, var(--clay) 26%, #172a45)
+    );
     box-shadow:
       inset 0 4px 0 rgba(255, 253, 247, 0.08),
       inset 0 12px 20px rgba(0, 0, 0, 0.3);
@@ -191,18 +212,36 @@
     inset: 6px 8px;
     border-bottom: 1.5px dashed color-mix(in oklch, var(--ink) 26%, transparent);
   }
-  .grammar-strip-a { top: 16%; left: max(-1rem, calc(50% - 25rem)); rotate: -7deg; animation: grammar-drift 11s ease-in-out infinite; }
-  .grammar-strip-b { top: 34%; right: max(-1rem, calc(50% - 25rem)); rotate: 5deg; width: clamp(4.5rem, 7vw, 6.5rem); animation: grammar-drift 13s ease-in-out 1.5s infinite reverse; }
-  .grammar-strip-c { top: 9%; right: max(2rem, calc(50% - 18rem)); rotate: -3deg; width: clamp(4rem, 6vw, 5.5rem); opacity: 0.35; animation: grammar-drift 15s ease-in-out 3s infinite; }
+  .grammar-strip-a {
+    top: 16%;
+    left: max(-1rem, calc(50% - 25rem));
+    rotate: -7deg;
+    animation: grammar-drift 11s ease-in-out infinite;
+  }
+  .grammar-strip-b {
+    top: 34%;
+    right: max(-1rem, calc(50% - 25rem));
+    rotate: 5deg;
+    width: clamp(4.5rem, 7vw, 6.5rem);
+    animation: grammar-drift 13s ease-in-out 1.5s infinite reverse;
+  }
+  .grammar-strip-c {
+    top: 9%;
+    right: max(2rem, calc(50% - 18rem));
+    rotate: -3deg;
+    width: clamp(4rem, 6vw, 5.5rem);
+    opacity: 0.35;
+    animation: grammar-drift 15s ease-in-out 3s infinite;
+  }
   :global(html.dark) .grammar-strip {
-    background:
-      repeating-linear-gradient(0deg, transparent 0 7px, rgba(255, 253, 247, 0.08) 7px 8px),
-      #213a5d;
+    background: repeating-linear-gradient(0deg, transparent 0 7px, rgba(255, 253, 247, 0.08) 7px 8px), #213a5d;
     border-color: rgba(255, 253, 247, 0.25);
     box-shadow: 2px 3px 0 rgba(0, 0, 0, 0.3);
   }
   @keyframes grammar-drift {
-    50% { translate: 0 -0.5rem; }
+    50% {
+      translate: 0 -0.5rem;
+    }
   }
 
   /* The book, chart and stamp sit beside the panel, so they only appear when there is room. */
@@ -232,7 +271,9 @@
     filter: drop-shadow(0 8px 8px rgba(23, 42, 69, 0.12));
   }
   @media (max-width: 900px) {
-    .grammar-side { display: none; }
+    .grammar-side {
+      display: none;
+    }
   }
 
   /* One little palette for the hand-drawn pieces, swapped as a whole in dark mode. */
@@ -254,24 +295,77 @@
     --art-wood-deep: color-mix(in oklch, var(--clay) 46%, #172a45);
   }
 
-  .grammar-side :global(.art-line) { fill: none; stroke: var(--art-ink); }
-  .grammar-side :global(.art-paper) { fill: var(--art-paper); stroke: var(--art-ink); }
-  .grammar-side :global(.art-wood) { fill: var(--art-wood); stroke: var(--art-ink); }
-  .grammar-side :global(.art-wood-deep) { fill: var(--art-wood-deep); stroke: var(--art-ink); }
-  .grammar-side :global(.art-inset) { fill: color-mix(in oklch, var(--art-wood) 35%, var(--art-paper)); }
-  .grammar-side :global(.art-accent) { fill: var(--art-accent); stroke: var(--art-ink); }
-  .grammar-side :global(.art-accent-soft) { fill: color-mix(in oklch, var(--art-accent) 45%, var(--art-paper)); stroke: var(--art-ink); }
-  .grammar-side :global(.art-column) { fill: color-mix(in oklch, var(--art-accent) 12%, transparent); }
-  .grammar-side :global(.art-shadow) { fill: color-mix(in oklch, var(--ink) 16%, transparent); }
-  .grammar-side :global(.art-rule) { fill: none; stroke: color-mix(in oklch, var(--art-ink) 32%, transparent); stroke-width: 1.2; }
-  .grammar-side :global(.art-margin) { fill: none; stroke: color-mix(in oklch, #c0392b 55%, transparent); }
-  .grammar-side :global(.art-write) { fill: none; stroke: var(--art-ink); stroke-linecap: round; }
-  .grammar-side :global(.art-write-faint) { fill: none; stroke: color-mix(in oklch, var(--art-ink) 45%, transparent); stroke-linecap: round; }
-  .grammar-side :global(.art-write-no) { fill: none; stroke: color-mix(in oklch, #c0392b 60%, transparent); stroke-linecap: round; }
-  .grammar-side :global(.art-no) { fill: none; stroke: color-mix(in oklch, #c0392b 60%, transparent); stroke-linecap: round; }
-  .grammar-side :global(.art-ring) { fill: none; stroke: color-mix(in oklch, var(--art-accent) 70%, var(--art-ink)); }
+  .grammar-side :global(.art-line) {
+    fill: none;
+    stroke: var(--art-ink);
+  }
+  .grammar-side :global(.art-paper) {
+    fill: var(--art-paper);
+    stroke: var(--art-ink);
+  }
+  .grammar-side :global(.art-wood) {
+    fill: var(--art-wood);
+    stroke: var(--art-ink);
+  }
+  .grammar-side :global(.art-wood-deep) {
+    fill: var(--art-wood-deep);
+    stroke: var(--art-ink);
+  }
+  .grammar-side :global(.art-inset) {
+    fill: color-mix(in oklch, var(--art-wood) 35%, var(--art-paper));
+  }
+  .grammar-side :global(.art-accent) {
+    fill: var(--art-accent);
+    stroke: var(--art-ink);
+  }
+  .grammar-side :global(.art-accent-soft) {
+    fill: color-mix(in oklch, var(--art-accent) 45%, var(--art-paper));
+    stroke: var(--art-ink);
+  }
+  .grammar-side :global(.art-column) {
+    fill: color-mix(in oklch, var(--art-accent) 12%, transparent);
+  }
+  .grammar-side :global(.art-shadow) {
+    fill: color-mix(in oklch, var(--ink) 16%, transparent);
+  }
+  .grammar-side :global(.art-rule) {
+    fill: none;
+    stroke: color-mix(in oklch, var(--art-ink) 32%, transparent);
+    stroke-width: 1.2;
+  }
+  .grammar-side :global(.art-margin) {
+    fill: none;
+    stroke: color-mix(in oklch, #c0392b 55%, transparent);
+  }
+  .grammar-side :global(.art-write) {
+    fill: none;
+    stroke: var(--art-ink);
+    stroke-linecap: round;
+  }
+  .grammar-side :global(.art-write-faint) {
+    fill: none;
+    stroke: color-mix(in oklch, var(--art-ink) 45%, transparent);
+    stroke-linecap: round;
+  }
+  .grammar-side :global(.art-write-no) {
+    fill: none;
+    stroke: color-mix(in oklch, #c0392b 60%, transparent);
+    stroke-linecap: round;
+  }
+  .grammar-side :global(.art-no) {
+    fill: none;
+    stroke: color-mix(in oklch, #c0392b 60%, transparent);
+    stroke-linecap: round;
+  }
+  .grammar-side :global(.art-ring) {
+    fill: none;
+    stroke: color-mix(in oklch, var(--art-accent) 70%, var(--art-ink));
+  }
 
   @media (prefers-reduced-motion: reduce) {
-    .grammar-glow, .grammar-strip { animation: none; }
+    .grammar-glow,
+    .grammar-strip {
+      animation: none;
+    }
   }
 </style>

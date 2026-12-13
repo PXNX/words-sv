@@ -14,22 +14,102 @@ const OUT_DIR = join(import.meta.dirname, '..', 'static', 'voices', 'characters'
 const OUT_FILE = join(import.meta.dirname, '..', 'static', 'voices', 'characters.json');
 
 const CAST = [
-  { id: 'narrator', voice: 'de-DE-KatjaNeural', rate: 0.9, text: 'Willkommen bei den Geschichten. Ich lese dir die Wörter vor, so dass du sie hören und wiederholen kannst.' },
-  { id: 'oma', voice: 'de-DE-KatjaNeural', rate: 0.85, text: 'Komm, mein Lieber, setz dich nieder. Wir zusammen die Wörter an.' },
-  { id: 'mia', voice: 'de-DE-KatjaNeural', rate: 1.15, text: 'Oma, was ist das denn für ein Wort? Ich möchte es ganz genau hören.' },
-  { id: 'jana', voice: 'de-DE-KatjaNeural', rate: 1.05, text: 'Ja, das kenne ich schon. Lass uns das nächste Wort machen, ich bin bereit.' },
-  { id: 'kim', voice: 'de-DE-KatjaNeural', rate: 1.25, text: 'Wow, das ist aber schnell! Ich will das Wort wiederholen, gleich, gleich!' },
-  { id: 'tom', voice: 'de-DE-ConradNeural', rate: 1.0, text: 'Ich habe das Wort verstanden. Soll ich es noch einmal sagen?' },
-  { id: 'paul', voice: 'de-DE-ConradNeural', rate: 0.8, text: 'Ja, das Wort ist richtig. Wiederhole es bitte, damit du es gut einprägst.' },
-  { id: 'becker', voice: 'de-DE-ConradNeural', rate: 0.9, text: 'Hör auf zu fragen. Das Wort ist das Wort, sag es einfach nach.' },
-  { id: 'leo', voice: 'de-DE-ConradNeural', rate: 1.15, text: 'Ich bin bereit! Das nächste Wort, bitte, ich bin hungrig auf neue Wörter.' },
-  { id: 'tobias', voice: 'de-DE-ConradNeural', rate: 0.95, text: 'Hmm, das Wort... ich sage es noch einmal, langsam und klar.' },
-  { id: 'robert', voice: 'de-DE-ConradNeural', rate: 0.88, text: 'Mach dir keine Sorgen. Das Wort ist nicht so schwer, wie es aussieht.' },
-  { id: 'simon', voice: 'de-DE-ConradNeural', rate: 1.1, text: 'Ich habe es verstanden! Das war ja gar nicht so schwierig.' },
-  { id: 'kumar', voice: 'de-DE-ConradNeural', rate: 0.92, text: 'Das Wort ist richtig ausgesprochen. Wiederhole es bitte.' },
-  { id: 'selma', voice: 'de-DE-KatjaNeural', rate: 0.87, text: 'Gut, mein Kind. Das Wort ist korrekt. Wir machen nun das nächste.' },
-  { id: 'sabine', voice: 'de-DE-KatjaNeural', rate: 1.0, text: 'Das Wort ist ausgesprochen. Höre es noch einmal und wiederhole es.' },
-  { id: 'lilith', voice: 'de-DE-KatjaNeural', rate: 0.78, text: 'Das Wort... es ist alt. Sprich es, damit es nicht in Vergessenheit gerät.' }
+  {
+    id: 'narrator',
+    voice: 'de-DE-KatjaNeural',
+    rate: 0.9,
+    text: 'Willkommen bei den Geschichten. Ich lese dir die Wörter vor, so dass du sie hören und wiederholen kannst.',
+  },
+  {
+    id: 'oma',
+    voice: 'de-DE-KatjaNeural',
+    rate: 0.85,
+    text: 'Komm, mein Lieber, setz dich nieder. Wir zusammen die Wörter an.',
+  },
+  {
+    id: 'mia',
+    voice: 'de-DE-KatjaNeural',
+    rate: 1.15,
+    text: 'Oma, was ist das denn für ein Wort? Ich möchte es ganz genau hören.',
+  },
+  {
+    id: 'jana',
+    voice: 'de-DE-KatjaNeural',
+    rate: 1.05,
+    text: 'Ja, das kenne ich schon. Lass uns das nächste Wort machen, ich bin bereit.',
+  },
+  {
+    id: 'kim',
+    voice: 'de-DE-KatjaNeural',
+    rate: 1.25,
+    text: 'Wow, das ist aber schnell! Ich will das Wort wiederholen, gleich, gleich!',
+  },
+  {
+    id: 'tom',
+    voice: 'de-DE-ConradNeural',
+    rate: 1.0,
+    text: 'Ich habe das Wort verstanden. Soll ich es noch einmal sagen?',
+  },
+  {
+    id: 'paul',
+    voice: 'de-DE-ConradNeural',
+    rate: 0.8,
+    text: 'Ja, das Wort ist richtig. Wiederhole es bitte, damit du es gut einprägst.',
+  },
+  {
+    id: 'becker',
+    voice: 'de-DE-ConradNeural',
+    rate: 0.9,
+    text: 'Hör auf zu fragen. Das Wort ist das Wort, sag es einfach nach.',
+  },
+  {
+    id: 'leo',
+    voice: 'de-DE-ConradNeural',
+    rate: 1.15,
+    text: 'Ich bin bereit! Das nächste Wort, bitte, ich bin hungrig auf neue Wörter.',
+  },
+  {
+    id: 'tobias',
+    voice: 'de-DE-ConradNeural',
+    rate: 0.95,
+    text: 'Hmm, das Wort... ich sage es noch einmal, langsam und klar.',
+  },
+  {
+    id: 'robert',
+    voice: 'de-DE-ConradNeural',
+    rate: 0.88,
+    text: 'Mach dir keine Sorgen. Das Wort ist nicht so schwer, wie es aussieht.',
+  },
+  {
+    id: 'simon',
+    voice: 'de-DE-ConradNeural',
+    rate: 1.1,
+    text: 'Ich habe es verstanden! Das war ja gar nicht so schwierig.',
+  },
+  {
+    id: 'kumar',
+    voice: 'de-DE-ConradNeural',
+    rate: 0.92,
+    text: 'Das Wort ist richtig ausgesprochen. Wiederhole es bitte.',
+  },
+  {
+    id: 'selma',
+    voice: 'de-DE-KatjaNeural',
+    rate: 0.87,
+    text: 'Gut, mein Kind. Das Wort ist korrekt. Wir machen nun das nächste.',
+  },
+  {
+    id: 'sabine',
+    voice: 'de-DE-KatjaNeural',
+    rate: 1.0,
+    text: 'Das Wort ist ausgesprochen. Höre es noch einmal und wiederhole es.',
+  },
+  {
+    id: 'lilith',
+    voice: 'de-DE-KatjaNeural',
+    rate: 0.78,
+    text: 'Das Wort... es ist alt. Sprich es, damit es nicht in Vergessenheit gerät.',
+  },
 ];
 
 function uuid() {
@@ -57,7 +137,9 @@ async function synthesize(text: string, voice: string, rate: number): Promise<Bu
       if (settled) return;
       settled = true;
       clearTimeout(timer);
-      try { ws.close(); } catch {}
+      try {
+        ws.close();
+      } catch {}
       if (error) return reject(error);
       resolve(Buffer.concat(chunks));
     }

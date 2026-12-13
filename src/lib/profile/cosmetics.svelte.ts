@@ -6,12 +6,32 @@
  */
 import { readScribbleWins } from '#lib/scribble/scribbleWins.js';
 import type { AvatarPart } from './avatar.js';
-import { COSMETICS_KEY, earnedAchievementRewards, earnedInviteRewards, earnedLanguageRewards, lockedIn, nextHangmanRun, nextRun, parseUnlocked, type CosmeticMode, type RewardId } from './cosmetics.js';
+import {
+  COSMETICS_KEY,
+  earnedAchievementRewards,
+  earnedInviteRewards,
+  earnedLanguageRewards,
+  lockedIn,
+  nextHangmanRun,
+  nextRun,
+  parseUnlocked,
+  type CosmeticMode,
+  type RewardId,
+} from './cosmetics.js';
 import { buildAchievements, readEarnedAchievements, rememberEarnedAchievements } from '#lib/progress/achievements.js';
 import { readActivity } from '#lib/progress/activity.js';
 import type { Language } from '#lib/data/vocabulary.js';
 
-export { cosmetics, cosmeticModes, rewardFor, rewardIds, LISTEN_TARGET, WORDLE_TOP_TRIES, type CosmeticMode, type RewardId } from './cosmetics.js';
+export {
+  cosmetics,
+  cosmeticModes,
+  rewardFor,
+  rewardIds,
+  LISTEN_TARGET,
+  WORDLE_TOP_TRIES,
+  type CosmeticMode,
+  type RewardId,
+} from './cosmetics.js';
 
 const HANGMAN_RUN_KEY = 'wordcircle-hangman-win-run-v1';
 
@@ -24,9 +44,16 @@ function readUnlocked(): RewardId[] {
   }
 }
 
-export const cosmeticState = $state<{ unlocked: RewardId[]; justUnlocked: RewardId | null }>({ unlocked: readUnlocked(), justUnlocked: null });
+export const cosmeticState = $state<{ unlocked: RewardId[]; justUnlocked: RewardId | null }>({
+  unlocked: readUnlocked(),
+  justUnlocked: null,
+});
 
-export function isLocked(part: AvatarPart, choice: string, unlocked: readonly RewardId[] = cosmeticState.unlocked): boolean {
+export function isLocked(
+  part: AvatarPart,
+  choice: string,
+  unlocked: readonly RewardId[] = cosmeticState.unlocked,
+): boolean {
   return lockedIn(part, choice, unlocked);
 }
 
@@ -57,9 +84,17 @@ export function recordAnswer(mode: CosmeticMode, correctFirstTry: boolean): void
 /** Counts a finished Hangman word; five won in a row (across visits) is a high score. */
 export function recordHangmanResult(won: boolean): void {
   let current = 0;
-  try { current = Number(localStorage.getItem(HANGMAN_RUN_KEY)) || 0; } catch { /* starts at zero */ }
+  try {
+    current = Number(localStorage.getItem(HANGMAN_RUN_KEY)) || 0;
+  } catch {
+    /* starts at zero */
+  }
   const { run, reached } = nextHangmanRun(current, won);
-  try { localStorage.setItem(HANGMAN_RUN_KEY, String(run)); } catch { /* only the run is forgotten */ }
+  try {
+    localStorage.setItem(HANGMAN_RUN_KEY, String(run));
+  } catch {
+    /* only the run is forgotten */
+  }
   if (reached) unlockCosmetic('score_hangman_five');
 }
 
@@ -67,8 +102,20 @@ export function recordHangmanResult(won: boolean): void {
  * Unlocks the items of every finished achievement. Runs at startup and after streak changes (every
  * mode updates the streak), and on the progress page with the full count of mastered words.
  */
-export function checkAchievementRewards({ bestStreak, masteredWords }: { bestStreak: number; masteredWords: number }): void {
-  const achievements = buildAchievements({ activity: readActivity(), bestStreak, masteredWords, scribbleWins: readScribbleWins(), earned: readEarnedAchievements() });
+export function checkAchievementRewards({
+  bestStreak,
+  masteredWords,
+}: {
+  bestStreak: number;
+  masteredWords: number;
+}): void {
+  const achievements = buildAchievements({
+    activity: readActivity(),
+    bestStreak,
+    masteredWords,
+    scribbleWins: readScribbleWins(),
+    earned: readEarnedAchievements(),
+  });
   rememberEarnedAchievements(achievements);
   for (const id of earnedAchievementRewards(achievements, cosmeticState.unlocked)) unlockCosmetic(id);
 }

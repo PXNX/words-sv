@@ -11,14 +11,26 @@ export const MASTERY_THRESHOLD = 20;
 // `lapses` counts how often a word was rated as hard. It is the strongest sort key in
 // `prioritizeLearningWords`, so a word marked in reading (or answered wrong) keeps coming back.
 // The remaining fields are the scheduler's memory (review/scheduler.ts).
-export type ReviewProgress = { repetitions: number; dueAt: number; lapses?: number } & Pick<SchedulerState, 'stability' | 'difficulty' | 'lastReviewAt' | 'totalLapses' | 'intervalDays' | 'ease'>;
+export type ReviewProgress = { repetitions: number; dueAt: number; lapses?: number } & Pick<
+  SchedulerState,
+  'stability' | 'difficulty' | 'lastReviewAt' | 'totalLapses' | 'intervalDays' | 'ease'
+>;
 
 export function normalizeReviewProgress(value: unknown): ReviewProgress {
   if (!value || typeof value !== 'object') return { repetitions: 0, dueAt: 0, lapses: 0 };
   const progress = value as Partial<ReviewProgress>;
-  const repetitions = typeof progress.repetitions === 'number' && Number.isSafeInteger(progress.repetitions) && progress.repetitions >= 0 ? progress.repetitions : 0;
-  const dueAt = typeof progress.dueAt === 'number' && Number.isSafeInteger(progress.dueAt) && progress.dueAt >= 0 ? progress.dueAt : 0;
-  const lapses = typeof progress.lapses === 'number' && Number.isSafeInteger(progress.lapses) && progress.lapses >= 0 ? progress.lapses : 0;
+  const repetitions =
+    typeof progress.repetitions === 'number' && Number.isSafeInteger(progress.repetitions) && progress.repetitions >= 0
+      ? progress.repetitions
+      : 0;
+  const dueAt =
+    typeof progress.dueAt === 'number' && Number.isSafeInteger(progress.dueAt) && progress.dueAt >= 0
+      ? progress.dueAt
+      : 0;
+  const lapses =
+    typeof progress.lapses === 'number' && Number.isSafeInteger(progress.lapses) && progress.lapses >= 0
+      ? progress.lapses
+      : 0;
   return { repetitions, dueAt, lapses, ...normalizeMemory(progress) };
 }
 
@@ -26,20 +38,31 @@ export function normalizeReviewProgress(value: unknown): ReviewProgress {
  * Schedules a word after an answer (review/scheduler.ts). Without a grade, right counts as
  * "good" and wrong as "again"; the quiz passes a finer grade from how quickly it was answered.
  */
-export function updateReviewProgress(progressByWord: Record<string, ReviewProgress>, word: string, correct: boolean, now: number = Date.now(), grade: Grade = correct ? 'good' : 'again'): Record<string, ReviewProgress> {
+export function updateReviewProgress(
+  progressByWord: Record<string, ReviewProgress>,
+  word: string,
+  correct: boolean,
+  now: number = Date.now(),
+  grade: Grade = correct ? 'good' : 'again',
+): Record<string, ReviewProgress> {
   const current = normalizeReviewProgress(progressByWord[word]);
   return {
     ...progressByWord,
-    [word]: schedule({ ...current, lapses: current.lapses ?? 0 }, grade, now, word)
+    [word]: schedule({ ...current, lapses: current.lapses ?? 0 }, grade, now, word),
   };
 }
 
-export function prioritizeLearningWords(words: string[], progressByWord: Record<string, ReviewProgress>, now: number = Date.now()): string[] {
+export function prioritizeLearningWords(
+  words: string[],
+  progressByWord: Record<string, ReviewProgress>,
+  now: number = Date.now(),
+): string[] {
   return [...words].sort((left, right) => {
     const leftProgress = normalizeReviewProgress(progressByWord[left]);
     const rightProgress = normalizeReviewProgress(progressByWord[right]);
     // Words marked as hard come first and stay ahead of unseen words until they are answered right.
-    if ((leftProgress.lapses ?? 0) !== (rightProgress.lapses ?? 0)) return (rightProgress.lapses ?? 0) - (leftProgress.lapses ?? 0);
+    if ((leftProgress.lapses ?? 0) !== (rightProgress.lapses ?? 0))
+      return (rightProgress.lapses ?? 0) - (leftProgress.lapses ?? 0);
     const leftDue = leftProgress.dueAt <= now ? 0 : leftProgress.dueAt;
     const rightDue = rightProgress.dueAt <= now ? 0 : rightProgress.dueAt;
     if (leftDue !== rightDue) return leftDue - rightDue;
@@ -77,10 +100,16 @@ function readLevelProgress(language: Language, level: VocabularyLevel): Record<s
 }
 
 /** The scheduler state of every word in a level's pool (undefined for words never answered). */
-export function readLevelStates(language: Language, level: VocabularyLevel): { states: Array<ReviewProgress | undefined>; total: number } {
+export function readLevelStates(
+  language: Language,
+  level: VocabularyLevel,
+): { states: Array<ReviewProgress | undefined>; total: number } {
   const words = wordPools[language]?.[level] ?? [];
   const progress = readLevelProgress(language, level);
-  return { states: words.map((word) => (word in progress ? normalizeReviewProgress(progress[word]) : undefined)), total: words.length };
+  return {
+    states: words.map((word) => (word in progress ? normalizeReviewProgress(progress[word]) : undefined)),
+    total: words.length,
+  };
 }
 
 function writeLevelProgress(language: Language, level: VocabularyLevel, progress: Record<string, unknown>) {
@@ -101,7 +130,12 @@ function levelsWithWord(language: Language, word: string): VocabularyLevel[] {
  * and its lapse count grows, so it moves ahead of unseen words in the next practice session and
  * stays in rotation until it is answered right often enough.
  */
-export function markWordForRepeat(language: Language, word: string, now: number = Date.now(), source: ReviewSource = 'reading') {
+export function markWordForRepeat(
+  language: Language,
+  word: string,
+  now: number = Date.now(),
+  source: ReviewSource = 'reading',
+) {
   const key = word.trim().toLocaleUpperCase();
   for (const level of levelsWithWord(language, key)) {
     const progress = readLevelProgress(language, level);
@@ -130,7 +164,9 @@ export function clearWordRepeat(language: Language, word: string) {
 // learner has practiced) and folds them into one per-language summary. A word's mastery
 // percentage is measured per CEFR level against that level's full word list, then summed
 // into an overall percentage across every level of the language.
-export function readVocabularyProgressByLanguage(languages: readonly Language[]): Record<string, LanguageVocabularyProgress> {
+export function readVocabularyProgressByLanguage(
+  languages: readonly Language[],
+): Record<string, LanguageVocabularyProgress> {
   const result: Record<string, LanguageVocabularyProgress> = {};
   if (typeof localStorage === 'undefined') return result;
   for (const language of languages) {
@@ -152,7 +188,7 @@ export function readVocabularyProgressByLanguage(languages: readonly Language[])
         level,
         masteredWords: levelMastered,
         totalWords: levelWords.length,
-        percentage: Math.round((levelMastered / levelWords.length) * 100)
+        percentage: Math.round((levelMastered / levelWords.length) * 100),
       });
       masteredWords += levelMastered;
       totalWords += levelWords.length;
@@ -169,7 +205,7 @@ export function readVocabularyProgressByLanguage(languages: readonly Language[])
       masteredWords,
       totalWords,
       percentage: totalWords > 0 ? Math.round((masteredWords / totalWords) * 100) : 0,
-      levelBreakdown
+      levelBreakdown,
     };
   }
   return result;

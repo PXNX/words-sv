@@ -64,10 +64,14 @@ describe('preloading destinations', () => {
 
   it('waits for the main thread before each destination', async () => {
     const order: string[] = [];
-    const load = vi.fn(async (href: string) => { order.push(href); });
+    const load = vi.fn(async (href: string) => {
+      order.push(href);
+    });
     await preloadDestinations(['/vocab', '/repeat'], {
       load,
-      idle: async () => { order.push('idle'); }
+      idle: async () => {
+        order.push('idle');
+      },
     });
     expect(order).toEqual(['idle', '/vocab', 'idle', '/repeat']);
   });
@@ -84,7 +88,9 @@ describe('preloading destinations', () => {
 
   it('stops as soon as the page is left', async () => {
     let cancelled = false;
-    const load = vi.fn(async () => { cancelled = true; });
+    const load = vi.fn(async () => {
+      cancelled = true;
+    });
     const loaded = await preloadDestinations(['/vocab', '/repeat'], { load, isCancelled: () => cancelled });
     expect(load).toHaveBeenCalledTimes(1);
     expect(loaded).toEqual(['/vocab']);

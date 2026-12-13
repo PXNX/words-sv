@@ -12,7 +12,7 @@ export const TelegramStatusSchema = v.object({
   connectUrl: v.nullable(v.string()),
   inviteUrl: v.nullable(v.string()),
   invited: count,
-  inviteEmbers: count
+  inviteEmbers: count,
 });
 
 /** Who invites (name and look, once they shared their link) and what the friend gets. */
@@ -21,7 +21,7 @@ export const InviteCardSchema = v.object({
   name: v.nullable(v.string()),
   avatar: v.nullable(v.record(v.string(), v.string())),
   startUrl: v.string(),
-  proDays: count
+  proDays: count,
 });
 
 export const PushKeySchema = v.object({ publicKey: v.pipe(v.string(), v.minLength(1)) });
@@ -54,7 +54,7 @@ export const ServerStreakSchema = v.object({
   freezes: v.optional(count),
   qualifiedDays: v.optional(count),
   rewardCollected: v.optional(v.boolean()),
-  embers: v.optional(count)
+  embers: v.optional(count),
 });
 export type ServerStreak = v.InferOutput<typeof ServerStreakSchema>;
 
@@ -65,7 +65,7 @@ export const SyncReplySchema = v.object({
   linked: v.optional(v.boolean()),
   revision: v.optional(v.number()),
   snapshot: v.optional(v.nullable(v.record(v.string(), v.string()))),
-  error: v.optional(v.string())
+  error: v.optional(v.string()),
 });
 export type SyncReply = v.InferOutput<typeof SyncReplySchema>;
 
@@ -76,7 +76,7 @@ export const OkSchema = v.object({ ok: v.optional(v.boolean()) });
 export const PublicProfilePublishSchema = v.object({
   ok: v.literal(true),
   linked: v.optional(v.boolean()),
-  code: v.optional(v.nullable(v.string()))
+  code: v.optional(v.nullable(v.string())),
 });
 
 /** What another player shows: name, look, streak, levels and finished achievements. */
@@ -85,14 +85,14 @@ export const PlayerCardSchema = v.object({
   avatar: v.record(v.string(), v.string()),
   achievements: v.array(v.string()),
   levels: v.array(v.object({ code: v.string(), level: v.nullable(v.string()) })),
-  streak: count
+  streak: count,
 });
 export const PlayerViewSchema = v.object({ ok: v.literal(true), card: PlayerCardSchema, friend: v.boolean() });
 export const FriendToggleSchema = v.object({ ok: v.literal(true), friend: v.boolean() });
 export const FriendsSchema = v.object({
   ok: v.literal(true),
   linked: v.optional(v.boolean(), true),
-  friends: v.optional(v.array(v.object({ ...PlayerCardSchema.entries, code: v.string(), mutual: v.boolean() })), [])
+  friends: v.optional(v.array(v.object({ ...PlayerCardSchema.entries, code: v.string(), mutual: v.boolean() })), []),
 });
 
 /** The learner's own friend-link code; null when the device has no Telegram account yet. */
@@ -104,6 +104,12 @@ export const FriendViewSchema = v.object({
   avatar: v.record(v.string(), v.string()),
   linked: v.boolean(),
   self: v.boolean(),
-  friend: v.boolean()
+  friend: v.boolean(),
 });
-export const FriendAddSchema = v.object({ ok: v.literal(true), name: v.string(), linked: v.boolean(), self: v.boolean(), friend: v.boolean() });
+export const FriendAddSchema = v.object({
+  ok: v.literal(true),
+  name: v.string(),
+  linked: v.boolean(),
+  self: v.boolean(),
+  friend: v.boolean(),
+});

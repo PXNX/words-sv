@@ -7,7 +7,7 @@ describe('English phonemes for Kokoro and Kitten', () => {
       { punctuation: false, text: 'Good morning' },
       { punctuation: true, text: '! ' },
       { punctuation: false, text: 'Shall we go' },
-      { punctuation: true, text: '?' }
+      { punctuation: true, text: '?' },
     ]);
     expect(splitPunctuation('no marks')).toEqual([{ punctuation: false, text: 'no marks' }]);
   });
@@ -26,7 +26,7 @@ describe('English phonemes for Kokoro and Kitten', () => {
     expect(normalizeEnglish('It’s – „fine“')).toBe('It\'s — "fine“');
   });
 
-  it('maps eSpeak symbols to Kokoro\'s phoneme set', () => {
+  it("maps eSpeak symbols to Kokoro's phoneme set", () => {
     expect(fixPhonemes('rˈɛd', 'en-us')).toBe('ɹˈɛd');
     expect(fixPhonemes('lˈɔx', 'en-gb')).toBe('lˈɔk');
     // American "ninety" is flapped, British is not.

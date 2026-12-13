@@ -45,7 +45,8 @@ export function step(bodies: Body[], world: World, dt: number): void {
     body.angle += body.spin * delta;
   }
   for (let first = 0; first < bodies.length; first += 1) {
-    for (let second = first + 1; second < bodies.length; second += 1) collide(bodies[first]!, bodies[second]!, world.bounce);
+    for (let second = first + 1; second < bodies.length; second += 1)
+      collide(bodies[first]!, bodies[second]!, world.bounce);
   }
   for (const body of bodies) if (!body.held) contain(body, world);
 }
@@ -53,10 +54,17 @@ export function step(bodies: Body[], world: World, dt: number): void {
 function contain(body: Body, world: World): void {
   const maxX = Math.max(body.r, world.width - body.r);
   const maxY = Math.max(body.r, world.height - body.r);
-  if (body.x < body.r) { body.x = body.r; body.vx = Math.abs(body.vx) * world.bounce; }
-  else if (body.x > maxX) { body.x = maxX; body.vx = -Math.abs(body.vx) * world.bounce; }
-  if (body.y < body.r) { body.y = body.r; body.vy = Math.abs(body.vy) * world.bounce; }
-  else if (body.y > maxY) {
+  if (body.x < body.r) {
+    body.x = body.r;
+    body.vx = Math.abs(body.vx) * world.bounce;
+  } else if (body.x > maxX) {
+    body.x = maxX;
+    body.vx = -Math.abs(body.vx) * world.bounce;
+  }
+  if (body.y < body.r) {
+    body.y = body.r;
+    body.vy = Math.abs(body.vy) * world.bounce;
+  } else if (body.y > maxY) {
     body.y = maxY;
     body.vy = -Math.abs(body.vy) * world.bounce;
     // Resting on the floor: stop the jitter of a bounce that gravity keeps feeding, and roll to a halt.
@@ -85,11 +93,17 @@ function collide(a: Body, b: Body, bounce: number): void {
   const approach = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny;
   if (approach >= 0) return;
   const impulse = -(1 + bounce) * approach;
-  if (a.held) { b.vx += impulse * nx; b.vy += impulse * ny; }
-  else if (b.held) { a.vx -= impulse * nx; a.vy -= impulse * ny; }
-  else {
-    a.vx -= (impulse / 2) * nx; a.vy -= (impulse / 2) * ny;
-    b.vx += (impulse / 2) * nx; b.vy += (impulse / 2) * ny;
+  if (a.held) {
+    b.vx += impulse * nx;
+    b.vy += impulse * ny;
+  } else if (b.held) {
+    a.vx -= impulse * nx;
+    a.vy -= impulse * ny;
+  } else {
+    a.vx -= (impulse / 2) * nx;
+    a.vy -= (impulse / 2) * ny;
+    b.vx += (impulse / 2) * nx;
+    b.vy += (impulse / 2) * ny;
   }
   // A glancing hit sets the tiles spinning a little.
   const glance = (b.vx - a.vx) * -ny + (b.vy - a.vy) * nx;
@@ -99,5 +113,7 @@ function collide(a: Body, b: Body, bounce: number): void {
 
 /** True once nothing moves fast enough to be seen, so the animation loop can stop. */
 export function atRest(bodies: readonly Body[], threshold = 6): boolean {
-  return bodies.every((body) => body.held !== true && Math.hypot(body.vx, body.vy) < threshold && Math.abs(body.spin) < threshold);
+  return bodies.every(
+    (body) => body.held !== true && Math.hypot(body.vx, body.vy) < threshold && Math.abs(body.spin) < threshold,
+  );
 }

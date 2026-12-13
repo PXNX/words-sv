@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { definitionAnswerResult, definitionChoiceWords, insertLearningRepeat, pickLearningSection } from '../src/lib/vocab/learning';
+import {
+  definitionAnswerResult,
+  definitionChoiceWords,
+  insertLearningRepeat,
+  pickLearningSection,
+} from '../src/lib/vocab/learning';
 
 const words = ['Apfel', 'Birne', 'Käse', 'Garten', 'Tee', 'Haus', 'Wasser'];
 
@@ -24,7 +29,7 @@ describe('definitionChoiceWords', () => {
     ACTOR: 'Performs in a play.',
     PEN: 'Writes with ink.',
     TEA: 'Hot leaf drink.',
-    ADDRESS: 'Location details.'
+    ADDRESS: 'Location details.',
   };
   const candidates = ['ACTOR', 'PEN', 'TEA', 'ADDRESS'];
 
@@ -38,7 +43,7 @@ describe('definitionChoiceWords', () => {
 
   it('returns an empty list when there is only one or no definition match', () => {
     expect(definitionChoiceWords('ghost', [], {}, () => 0.5)).toEqual([]);
-    const defs = { 'ACTOR': 'In a play', 'PEN': 'Writes' };
+    const defs = { ACTOR: 'In a play', PEN: 'Writes' };
     expect(definitionChoiceWords('actor', ['ACTOR', 'PEN'], defs, () => 0.5)).toEqual([]);
   });
 });
@@ -53,12 +58,28 @@ describe('insertLearningRepeat', () => {
 describe('definitionAnswerResult', () => {
   const queue = ['ACTOR', 'PEN', 'TEA', 'ADDRESS'];
   it('returns the word as correct without requeueing', () => {
-    expect(definitionAnswerResult('ACTOR', 'ACTOR', queue, 0)).toEqual({ isCorrect: true, queue: [...queue], requeued: false });
-    expect(definitionAnswerResult('ACTOR', 'ACTOR', queue, 0, true)).toEqual({ isCorrect: true, queue: [...queue], requeued: true });
+    expect(definitionAnswerResult('ACTOR', 'ACTOR', queue, 0)).toEqual({
+      isCorrect: true,
+      queue: [...queue],
+      requeued: false,
+    });
+    expect(definitionAnswerResult('ACTOR', 'ACTOR', queue, 0, true)).toEqual({
+      isCorrect: true,
+      queue: [...queue],
+      requeued: true,
+    });
   });
 
   it('detects a wrong answer and requeues only the first missed target', () => {
-    expect(definitionAnswerResult('PEN', 'ACTOR', queue, 0)).toEqual({ isCorrect: false, queue: ['ACTOR', 'PEN', 'TEA', 'ACTOR', 'ADDRESS'], requeued: true });
-    expect(definitionAnswerResult('TEA', 'ACTOR', queue, 0, true)).toEqual({ isCorrect: false, queue: [...queue], requeued: true });
+    expect(definitionAnswerResult('PEN', 'ACTOR', queue, 0)).toEqual({
+      isCorrect: false,
+      queue: ['ACTOR', 'PEN', 'TEA', 'ACTOR', 'ADDRESS'],
+      requeued: true,
+    });
+    expect(definitionAnswerResult('TEA', 'ACTOR', queue, 0, true)).toEqual({
+      isCorrect: false,
+      queue: [...queue],
+      requeued: true,
+    });
   });
 });

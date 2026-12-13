@@ -25,7 +25,7 @@ export function memoryStorage(initial: Record<string, string> = {}): Storage & {
     },
     clear() {
       data.clear();
-    }
+    },
   };
 }
 
@@ -33,7 +33,10 @@ export function memoryStorage(initial: Record<string, string> = {}): Storage & {
  * Runs `fn` with `localStorage` (and optionally `sessionStorage`) replaced by in-memory ones, and
  * restores the real globals afterwards - even when `fn` throws.
  */
-export async function withStorage<T>(initial: Record<string, string>, fn: (storage: Storage) => T | Promise<T>): Promise<T> {
+export async function withStorage<T>(
+  initial: Record<string, string>,
+  fn: (storage: Storage) => T | Promise<T>,
+): Promise<T> {
   const storage = memoryStorage(initial);
   vi.stubGlobal('localStorage', storage);
   try {

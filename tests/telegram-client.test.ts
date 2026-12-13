@@ -3,7 +3,17 @@ import { withStorage } from './support/storage';
 import { telegramDevice } from '../src/lib/settings/telegramClient';
 
 const device = 'dev-device-0000000000000000';
-const reply = (overrides: Record<string, unknown> = {}) => JSON.stringify({ ok: true, reminders: false, linked: false, connectUrl: null, inviteUrl: null, invited: 2, inviteEmbers: 3, ...overrides });
+const reply = (overrides: Record<string, unknown> = {}) =>
+  JSON.stringify({
+    ok: true,
+    reminders: false,
+    linked: false,
+    connectUrl: null,
+    inviteUrl: null,
+    invited: 2,
+    inviteEmbers: 3,
+    ...overrides,
+  });
 
 function fakeFetch(answer: () => Response) {
   const calls: Array<{ url: string; body: Record<string, unknown> | null }> = [];

@@ -11,4 +11,4 @@
 <GameToolbar game="hangman">
   {#snippet tutorial({ start, skip })}<HangmanTutorial onstart={start} onskip={skip} />{/snippet}
 </GameToolbar>
-<HangmanMode words={words} language={settings.lang} level={settings.vocabularyLevel} />
+<HangmanMode {words} language={settings.lang} level={settings.vocabularyLevel} />

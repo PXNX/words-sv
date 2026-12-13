@@ -40,7 +40,10 @@ const MAX_INTERVAL_DAYS = 365;
 const DECAY = -0.5;
 const FACTOR = 19 / 81;
 // FSRS-5 default parameters.
-const W = [0.40255, 1.18385, 3.173, 15.69105, 7.1949, 0.5345, 1.4604, 0.0046, 1.54575, 0.1192, 1.01925, 1.9395, 0.11, 0.29605, 2.2698, 0.2315, 2.9898, 0.51655, 0.6621] as const;
+const W = [
+  0.40255, 1.18385, 3.173, 15.69105, 7.1949, 0.5345, 1.4604, 0.0046, 1.54575, 0.1192, 1.01925, 1.9395, 0.11, 0.29605,
+  2.2698, 0.2315, 2.9898, 0.51655, 0.6621,
+] as const;
 const GRADE_VALUE: Record<Grade, 1 | 2 | 3 | 4> = { again: 1, hard: 2, good: 3, easy: 4 };
 
 const w = (index: number) => W[index]!;
@@ -65,8 +68,12 @@ export function intervalFor(stability: number, retention = TARGET_RETENTION): nu
   return (stability / FACTOR) * (retention ** (1 / DECAY) - 1);
 }
 
-function initialStability(grade: number) { return w(grade - 1); }
-function initialDifficulty(grade: number) { return clamp(w(4) - Math.exp(w(5) * (grade - 1)) + 1, 1, 10); }
+function initialStability(grade: number) {
+  return w(grade - 1);
+}
+function initialDifficulty(grade: number) {
+  return clamp(w(4) - Math.exp(w(5) * (grade - 1)) + 1, 1, 10);
+}
 
 function nextDifficulty(difficulty: number, grade: number) {
   const delta = -w(6) * (grade - 3);
@@ -78,7 +85,16 @@ function nextDifficulty(difficulty: number, grade: number) {
 function recallStability(difficulty: number, stability: number, r: number, grade: number) {
   const hardPenalty = grade === 2 ? w(15) : 1;
   const easyBonus = grade === 4 ? w(16) : 1;
-  return stability * (1 + Math.exp(w(8)) * (11 - difficulty) * stability ** -w(9) * (Math.exp(w(10) * (1 - r)) - 1) * hardPenalty * easyBonus);
+  return (
+    stability *
+    (1 +
+      Math.exp(w(8)) *
+        (11 - difficulty) *
+        stability ** -w(9) *
+        (Math.exp(w(10) * (1 - r)) - 1) *
+        hardPenalty *
+        easyBonus)
+  );
 }
 
 function forgetStability(difficulty: number, stability: number, r: number) {
@@ -94,11 +110,19 @@ function shortTermStability(stability: number, grade: number) {
  * FSRS memory for an entry: its own if present, else derived from SM-2 fields (interval as
  * stability, ease mapped onto difficulty), else null for an item never answered.
  */
-export function migrateState(state: SchedulerState, now: number): { stability: number; difficulty: number; lastReviewAt: number } | null {
+export function migrateState(
+  state: SchedulerState,
+  now: number,
+): { stability: number; difficulty: number; lastReviewAt: number } | null {
   if (state.stability && state.stability > 0 && state.difficulty) {
-    return { stability: state.stability, difficulty: clamp(state.difficulty, 1, 10), lastReviewAt: state.lastReviewAt ?? now };
+    return {
+      stability: state.stability,
+      difficulty: clamp(state.difficulty, 1, 10),
+      lastReviewAt: state.lastReviewAt ?? now,
+    };
   }
-  if (state.repetitions <= 0 && !state.intervalDays) return state.lapses > 0 ? { stability: w(0), difficulty: initialDifficulty(1), lastReviewAt: now } : null;
+  if (state.repetitions <= 0 && !state.intervalDays)
+    return state.lapses > 0 ? { stability: w(0), difficulty: initialDifficulty(1), lastReviewAt: now } : null;
   const interval = Math.max(state.intervalDays ?? state.repetitions, 0.5);
   const ease = clamp(state.ease ?? 2.5, 1.3, 3);
   const difficulty = clamp(10 - ((ease - 1.3) / 1.7) * 9, 1, 10);
@@ -120,12 +144,25 @@ export function schedule(state: SchedulerState, grade: Grade, now: number, seed 
     const r = retrievability(elapsedDays, memory.stability);
     difficulty = nextDifficulty(memory.difficulty, g);
     if (elapsedDays < 1) stability = shortTermStability(memory.stability, g);
-    else stability = g === 1 ? forgetStability(memory.difficulty, memory.stability, r) : recallStability(memory.difficulty, memory.stability, r, g);
+    else
+      stability =
+        g === 1
+          ? forgetStability(memory.difficulty, memory.stability, r)
+          : recallStability(memory.difficulty, memory.stability, r, g);
   }
   stability = clamp(stability, 0.1, 36500);
   const totalLapses = (state.totalLapses ?? 0) + (g === 1 ? 1 : 0);
   if (g === 1) {
-    return { repetitions: 0, lapses: state.lapses + 1, totalLapses, stability: round2(stability), difficulty: round2(difficulty), lastReviewAt: now, intervalDays: 0, dueAt: now + RELEARN_MS };
+    return {
+      repetitions: 0,
+      lapses: state.lapses + 1,
+      totalLapses,
+      stability: round2(stability),
+      difficulty: round2(difficulty),
+      lastReviewAt: now,
+      intervalDays: 0,
+      dueAt: now + RELEARN_MS,
+    };
   }
   const repetitions = state.repetitions + 1;
   let days = Math.max(1, intervalFor(stability));
@@ -134,7 +171,16 @@ export function schedule(state: SchedulerState, grade: Grade, now: number, seed 
   days = Math.min(MAX_INTERVAL_DAYS, Math.round(days * 100) / 100);
   // A right answer earns back a lapse, unless it was a struggle.
   const lapses = g === 2 ? state.lapses : Math.max(0, state.lapses - 1);
-  return { repetitions, lapses, totalLapses, stability: round2(stability), difficulty: round2(difficulty), lastReviewAt: now, intervalDays: days, dueAt: now + Math.round(days * DAY_MS) };
+  return {
+    repetitions,
+    lapses,
+    totalLapses,
+    stability: round2(stability),
+    difficulty: round2(difficulty),
+    lastReviewAt: now,
+    intervalDays: days,
+    dueAt: now + Math.round(days * DAY_MS),
+  };
 }
 
 export type ItemStage = 'new' | 'learning' | 'young' | 'mature' | 'leech';
@@ -155,7 +201,10 @@ export function itemStage(state: SchedulerState, now: number): ItemStage {
 export function isKnown(state: SchedulerState, now: number): boolean {
   const memory = migrateState(state, now);
   if (!memory || state.lapses > 0) return false;
-  return memory.stability >= KNOWN_STABILITY_DAYS && retrievability((now - memory.lastReviewAt) / DAY_MS, memory.stability) >= KNOWN_RETRIEVABILITY;
+  return (
+    memory.stability >= KNOWN_STABILITY_DAYS &&
+    retrievability((now - memory.lastReviewAt) / DAY_MS, memory.stability) >= KNOWN_RETRIEVABILITY
+  );
 }
 
 /** Current recall probability (0 for never-answered items). */
@@ -183,7 +232,9 @@ export function gradeFromAnswer(correct: boolean, answerMs: number | null, first
 }
 
 /** The optional scheduler memory fields of a stored entry, validated (used by both stores). */
-export function normalizeMemory(value: Partial<Record<keyof SchedulerState, unknown>>): Pick<SchedulerState, 'stability' | 'difficulty' | 'lastReviewAt' | 'totalLapses' | 'intervalDays' | 'ease'> {
+export function normalizeMemory(
+  value: Partial<Record<keyof SchedulerState, unknown>>,
+): Pick<SchedulerState, 'stability' | 'difficulty' | 'lastReviewAt' | 'totalLapses' | 'intervalDays' | 'ease'> {
   const number = (raw: unknown) => (raw === undefined || raw === null ? Number.NaN : Number(raw));
   const stability = number(value.stability);
   const difficulty = number(value.difficulty);
@@ -197,6 +248,6 @@ export function normalizeMemory(value: Partial<Record<keyof SchedulerState, unkn
     ...(Number.isSafeInteger(lastReviewAt) && lastReviewAt > 0 ? { lastReviewAt } : {}),
     ...(Number.isSafeInteger(totalLapses) && totalLapses >= 0 ? { totalLapses } : {}),
     ...(intervalDays >= 0 && intervalDays <= 3650 ? { intervalDays } : {}),
-    ...(ease >= 1 && ease <= 5 ? { ease } : {})
+    ...(ease >= 1 && ease <= 5 ? { ease } : {}),
   };
 }

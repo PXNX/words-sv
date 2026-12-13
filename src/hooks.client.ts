@@ -11,10 +11,11 @@ import { settings } from '#lib/state/settings.svelte.js';
 // languages are fetched when the learner switches to them. Gameplay announcements are spoken in the
 // language being learnt, so that catalog is loaded as well.
 export const init: ClientInit = async () => {
-	try {
-		await loadLocaleMessages(settings.interfaceLocale);
-	} catch {
-		await loadLocaleMessages(baseLocale).catch(() => undefined);
-	}
-	if (settings.lang !== settings.interfaceLocale) await loadLocaleMessages(learnLocale(settings.lang)).catch(() => undefined);
+  try {
+    await loadLocaleMessages(settings.interfaceLocale);
+  } catch {
+    await loadLocaleMessages(baseLocale).catch(() => undefined);
+  }
+  if (settings.lang !== settings.interfaceLocale)
+    await loadLocaleMessages(learnLocale(settings.lang)).catch(() => undefined);
 };

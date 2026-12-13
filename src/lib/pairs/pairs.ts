@@ -14,7 +14,7 @@ export type PairsPair = { word: string; definition: string };
 export function pairsCandidates(
   words: string[],
   definitions: Record<string, string> | undefined,
-  layout: KeyboardLayout
+  layout: KeyboardLayout,
 ): PairsPair[] {
   const letters = new Set([...layout.rows.flatMap((row) => Array.from(row)), ...layout.extras]);
   const seen = new Set<string>();
@@ -46,7 +46,7 @@ export function pickPairs(
   candidates: readonly PairsPair[],
   count: number,
   recent: readonly string[],
-  random: () => number = Math.random
+  random: () => number = Math.random,
 ): PairsPair[] {
   const fresh = candidates.filter((pair) => !recent.includes(pair.word));
   const pool = fresh.length >= count ? fresh : candidates;

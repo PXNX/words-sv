@@ -35,7 +35,13 @@ describe('false friends', () => {
 
   it('offers the real meaning, the trap and one more', () => {
     const { pairs } = falseFriendsFor('de', 'ru')!;
-    const prompt = buildFalseFriendPrompt(pairs[0]!, pairs, () => 0, (values) => values, 'Q?');
+    const prompt = buildFalseFriendPrompt(
+      pairs[0]!,
+      pairs,
+      () => 0,
+      (values) => values,
+      'Q?',
+    );
     expect(prompt.choices).toEqual(expect.arrayContaining([pairs[0]!.correctMeaning, pairs[0]!.trapMeaning]));
     expect(prompt.choices).toHaveLength(3);
     expect(prompt.question).toBe('Q?');

@@ -7,7 +7,7 @@ describe('sentence grader', () => {
     const result = grade(
       'Heute Morgen bin ich früh aufgestanden und habe einen Kaffee getrunken. Danach ging ich zur Arbeit.',
       'de',
-      'short'
+      'short',
     );
     expect(result.words).toBeGreaterThanOrEqual(10);
     expect(result.sentences).toBe(2);
@@ -30,7 +30,7 @@ describe('sentence grader', () => {
     const text = [
       'In meinem Viertel leben viele ältere Menschen, die jeden Tag zusammen Kaffee trinken.',
       'An der Ecke steht ein kleines Café, in dem es leckere Kuchen gibt. Das Wohngebiet ist sehr ruhig, aber die Hauptstraße ist manchmal laut.',
-      'Ich mag diese Mischung aus Ruhe und Leben und bleibe gern hier.'
+      'Ich mag diese Mischung aus Ruhe und Leben und bleibe gern hier.',
     ].join('\n\n');
     const result = grade(text, 'de', 'full');
     expect(result.paragraphs).toBe(3);

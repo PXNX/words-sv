@@ -1,11 +1,27 @@
 import { describe, expect, it } from 'vitest';
-import { articleItem, examResult, examRound, FORM_PER_LEVEL, grammarItem, meaningItem, MEANING_PER_LEVEL, nextExamLevel, scoreExamLevel, supportsExam, type ExamItem, LISTENING_PER_LEVEL } from '../src/lib/assessment/examItems';
+import {
+  articleItem,
+  examResult,
+  examRound,
+  FORM_PER_LEVEL,
+  grammarItem,
+  meaningItem,
+  MEANING_PER_LEVEL,
+  nextExamLevel,
+  scoreExamLevel,
+  supportsExam,
+  type ExamItem,
+  LISTENING_PER_LEVEL,
+} from '../src/lib/assessment/examItems';
 import { seededRandom } from '../src/lib/assessment/placement';
 import a1 from '../src/lib/data/de.a1.json';
 import b1 from '../src/lib/data/de.b1.json';
 import type { Level } from '../src/lib/domain/types';
 
-type Entries = Record<string, { definition?: string; type?: string; genus?: 'masculine' | 'feminine' | 'neuter'; article?: string }>;
+type Entries = Record<
+  string,
+  { definition?: string; type?: string; genus?: 'masculine' | 'feminine' | 'neuter'; article?: string }
+>;
 const de1 = a1 as Entries;
 const de3 = b1 as Entries;
 
@@ -22,9 +38,16 @@ describe('exam questions', () => {
   });
 
   it('asks for German articles and level-appropriate grammar', () => {
-    expect(articleItem('Abfahrt', de1.Abfahrt!, 'a1', seededRandom(2))).toMatchObject({ correct: 'die', options: expect.arrayContaining(['der', 'die', 'das']) });
+    expect(articleItem('Abfahrt', de1.Abfahrt!, 'a1', seededRandom(2))).toMatchObject({
+      correct: 'die',
+      options: expect.arrayContaining(['der', 'die', 'das']),
+    });
     expect(articleItem('aber', de1.aber!, 'a1', seededRandom(2))).toBeNull();
-    for (const [level, entries] of [['a1', de1], ['a2', de1], ['b1', de3]] as const) {
+    for (const [level, entries] of [
+      ['a1', de1],
+      ['a2', de1],
+      ['b1', de3],
+    ] as const) {
       const item = grammarItem(level, entries, seededRandom(3))!;
       expect(item.options).toContain(item.correct);
       expect(item.before !== undefined || item.after !== undefined).toBe(true);
@@ -49,9 +72,19 @@ describe('exam questions', () => {
 describe('exam scoring', () => {
   const item: ExamItem = { id: 'x', kind: 'meaning', level: 'a1', options: ['a', 'b', 'c', 'd'], correct: 'a' };
   it('cancels random guessing out and does not punish "I don\'t know"', () => {
-    const guessing = scoreExamLevel([{ item, chosen: 'a' }, { item, chosen: 'b' }, { item, chosen: 'c' }, { item, chosen: 'd' }]);
+    const guessing = scoreExamLevel([
+      { item, chosen: 'a' },
+      { item, chosen: 'b' },
+      { item, chosen: 'c' },
+      { item, chosen: 'd' },
+    ]);
     expect(guessing.score).toBeCloseTo(0);
-    const honest = scoreExamLevel([{ item, chosen: 'a' }, { item, chosen: 'a' }, { item, chosen: 'a' }, { item, chosen: null }]);
+    const honest = scoreExamLevel([
+      { item, chosen: 'a' },
+      { item, chosen: 'a' },
+      { item, chosen: 'a' },
+      { item, chosen: null },
+    ]);
     expect(honest).toMatchObject({ right: 3, skipped: 1, score: 0.75, passed: true });
   });
 });

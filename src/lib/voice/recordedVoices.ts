@@ -27,7 +27,7 @@ async function loadMeta() {
   try {
     const response = await fetch('/voices/voices-meta.json', { cache: 'no-store' });
     if (!response.ok) return {};
-    meta = await response.json() as VoiceMeta;
+    meta = (await response.json()) as VoiceMeta;
   } catch {
     meta = {};
   }
@@ -40,7 +40,11 @@ export function recordedVoicesSupported() {
 }
 
 function sameText(left: string, right: string) {
-  const plain = (text: string) => text.toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  const plain = (text: string) =>
+    text
+      .toLocaleLowerCase()
+      .replace(/[^\p{L}\p{N}]+/gu, ' ')
+      .trim();
   return plain(left) === plain(right);
 }
 
@@ -82,7 +86,13 @@ export function playRecorded(clip: RecordedClip, volume = 1) {
     done,
     seconds,
     position: () => Math.max(0, Math.min(seconds, output.currentTime - startedAt)),
-    stop: () => { try { source.stop(); } catch { /* already over */ } }
+    stop: () => {
+      try {
+        source.stop();
+      } catch {
+        /* already over */
+      }
+    },
   };
 }
 

@@ -15,7 +15,7 @@
     lang = undefined,
     index = 0,
     verdictLabel = '',
-    onpick
+    onpick,
   }: {
     choice: string;
     state?: 'idle' | 'correct' | 'wrong' | 'muted';
@@ -43,7 +43,10 @@
 >
   <span class="slip-text min-w-0 wrap-anywhere">{choice}</span>
   {#if flag}
-    <span class="slip-flag absolute end-[0.45rem] top-1/2 -translate-y-1/2 grid place-items-center w-[1.25rem] h-[1.25rem]" aria-hidden="true">
+    <span
+      class="slip-flag absolute end-[0.45rem] top-1/2 -translate-y-1/2 grid place-items-center w-[1.25rem] h-[1.25rem]"
+      aria-hidden="true"
+    >
       {#if flag === 'check'}<IconCheck />{:else}<IconClose />{/if}
     </span>
   {/if}
@@ -53,9 +56,7 @@
   .slip {
     border: 2px solid var(--play-line, #172a45);
     border-radius: 9px 5px 8px 6px / 6px 8px 5px 9px;
-    background:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.5), transparent 50%),
-      #fffdf7;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.5), transparent 50%), #fffdf7;
     color: #172a45;
     box-shadow: 2px 3px 0 var(--play-line, #172a45);
     -webkit-tap-highlight-color: transparent;
@@ -82,9 +83,7 @@
     pointer-events: none;
   }
   :global(html.dark) .slip {
-    background:
-      linear-gradient(180deg, rgba(255, 253, 247, 0.08), transparent 50%),
-      #213a5d;
+    background: linear-gradient(180deg, rgba(255, 253, 247, 0.08), transparent 50%), #213a5d;
     color: #fffdf7;
     border-color: #0b1626;
     box-shadow: 2px 3px 0 #0b1626;
@@ -109,60 +108,84 @@
     outline: 3px dashed var(--sun, #e6a527);
     outline-offset: 3px;
   }
-  .slip:disabled { cursor: default; }
+  .slip:disabled {
+    cursor: default;
+  }
 
   /* The verdict flag: a check or cross inked at the slip's end. */
-  .slip-flag :global(svg) { width: 1.25rem; height: 1.25rem; }
+  .slip-flag :global(svg) {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
 
   /* Right: the slip is stamped green, straightens and pops. */
   .slip-correct {
     border-color: var(--go);
     background:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.25), transparent 55%),
-      color-mix(in oklch, var(--go) 16%, #fffdf7);
+      linear-gradient(180deg, rgba(255, 255, 255, 0.25), transparent 55%), color-mix(in oklch, var(--go) 16%, #fffdf7);
     color: color-mix(in oklch, var(--go) 75%, #172a45);
     box-shadow: 2px 3px 0 color-mix(in oklch, var(--go) 55%, #172a45);
     rotate: 0deg;
     animation: slip-pop 0.42s var(--ease-spring);
   }
-  .slip-correct .slip-flag { color: var(--go); }
+  .slip-correct .slip-flag {
+    color: var(--go);
+  }
   :global(html.dark) .slip-correct {
     background:
-      linear-gradient(180deg, rgba(255, 253, 247, 0.08), transparent 55%),
-      color-mix(in oklch, var(--go) 30%, #213a5d);
+      linear-gradient(180deg, rgba(255, 253, 247, 0.08), transparent 55%), color-mix(in oklch, var(--go) 30%, #213a5d);
     color: #d8f0dd;
     border-color: color-mix(in oklch, var(--go) 65%, #fffdf7);
   }
   @keyframes slip-pop {
-    0% { scale: 1; }
-    42% { scale: 1.06; rotate: -1.2deg; }
-    72% { scale: 0.985; rotate: 0.6deg; }
-    100% { scale: 1; rotate: 0deg; }
+    0% {
+      scale: 1;
+    }
+    42% {
+      scale: 1.06;
+      rotate: -1.2deg;
+    }
+    72% {
+      scale: 0.985;
+      rotate: 0.6deg;
+    }
+    100% {
+      scale: 1;
+      rotate: 0deg;
+    }
   }
 
   /* Wrong: red ink and a short shake, the slip never straightens. */
   .slip-wrong {
     border-color: var(--no);
     background:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.25), transparent 55%),
-      color-mix(in oklch, var(--no) 13%, #fffdf7);
+      linear-gradient(180deg, rgba(255, 255, 255, 0.25), transparent 55%), color-mix(in oklch, var(--no) 13%, #fffdf7);
     color: color-mix(in oklch, var(--no) 78%, #172a45);
     box-shadow: 2px 3px 0 color-mix(in oklch, var(--no) 45%, #172a45);
     animation: slip-shake 0.4s ease;
   }
-  .slip-wrong .slip-flag { color: var(--no); }
+  .slip-wrong .slip-flag {
+    color: var(--no);
+  }
   :global(html.dark) .slip-wrong {
     background:
-      linear-gradient(180deg, rgba(255, 253, 247, 0.08), transparent 55%),
-      color-mix(in oklch, var(--no) 30%, #213a5d);
+      linear-gradient(180deg, rgba(255, 253, 247, 0.08), transparent 55%), color-mix(in oklch, var(--no) 30%, #213a5d);
     color: #ffc2b8;
     border-color: color-mix(in oklch, var(--no) 60%, #fffdf7);
   }
   @keyframes slip-shake {
-    18% { translate: -5px 0; }
-    38% { translate: 4px 0; }
-    58% { translate: -3px 0; }
-    78% { translate: 2px 0; }
+    18% {
+      translate: -5px 0;
+    }
+    38% {
+      translate: 4px 0;
+    }
+    58% {
+      translate: -3px 0;
+    }
+    78% {
+      translate: 2px 0;
+    }
   }
 
   /* Set aside: the other slips fade once the answer is in, so the verdict stands out. */
@@ -174,7 +197,12 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .slip { transition: none; }
-    .slip-correct, .slip-wrong { animation: none; }
+    .slip {
+      transition: none;
+    }
+    .slip-correct,
+    .slip-wrong {
+      animation: none;
+    }
   }
 </style>

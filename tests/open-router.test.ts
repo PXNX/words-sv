@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { chunkText, isUsageLimitError, parseSse, requestError, streamCloudReply } from '../src/lib/conversation/openRouter';
+import {
+  chunkText,
+  isUsageLimitError,
+  parseSse,
+  requestError,
+  streamCloudReply,
+} from '../src/lib/conversation/openRouter';
 
 const chunk = (content: string) => `data: ${JSON.stringify({ choices: [{ delta: { content } }] })}\n\n`;
 
@@ -25,10 +31,24 @@ describe('OpenRouter client', () => {
   });
 
   it('names a spent usage limit, not a rate limit', () => {
-    expect(requestError(403, '{"error":{"message":"You have reached your usage limit","metadata":{"limit_source":"openrouter_key_limit"}}}').message).toBe('openrouter_limit: You have reached your usage limit');
-    expect(requestError(403, '{"error":{"message":"Daily limit reached","metadata":{"limit_source":"openrouter_guardrail_budget"}}}').message).toBe('openrouter_limit: Daily limit reached');
-    expect(requestError(403, '{"error":{"message":"Budget limit exceeded"}}').message).toBe('openrouter_limit: Budget limit exceeded');
-    expect(requestError(429, '{"error":{"message":"Rate limit exceeded"}}').message).toBe('openrouter_rate: Rate limit exceeded');
+    expect(
+      requestError(
+        403,
+        '{"error":{"message":"You have reached your usage limit","metadata":{"limit_source":"openrouter_key_limit"}}}',
+      ).message,
+    ).toBe('openrouter_limit: You have reached your usage limit');
+    expect(
+      requestError(
+        403,
+        '{"error":{"message":"Daily limit reached","metadata":{"limit_source":"openrouter_guardrail_budget"}}}',
+      ).message,
+    ).toBe('openrouter_limit: Daily limit reached');
+    expect(requestError(403, '{"error":{"message":"Budget limit exceeded"}}').message).toBe(
+      'openrouter_limit: Budget limit exceeded',
+    );
+    expect(requestError(429, '{"error":{"message":"Rate limit exceeded"}}').message).toBe(
+      'openrouter_rate: Rate limit exceeded',
+    );
   });
 
   it('flags usage-limit errors for the UI', () => {
@@ -49,12 +69,18 @@ describe('OpenRouter client', () => {
           controller.enqueue(all.slice(0, 20));
           controller.enqueue(all.slice(20));
           controller.close();
-        }
+        },
       });
       return new Response(body, { status: 200 });
     }) as unknown as typeof fetch;
     const seen: string[] = [];
-    const reply = await streamCloudReply({ apiKey: 'sk-test', model: 'some/model', messages: [{ role: 'user', content: 'Hi' }], onText: (text) => seen.push(text), fetchImpl });
+    const reply = await streamCloudReply({
+      apiKey: 'sk-test',
+      model: 'some/model',
+      messages: [{ role: 'user', content: 'Hi' }],
+      onText: (text) => seen.push(text),
+      fetchImpl,
+    });
     expect(reply).toBe('Guten Tag!');
     expect(seen).toEqual(['Guten ', 'Guten Tag!']);
     const request = sent as unknown as { url: string; init: RequestInit };
@@ -63,7 +89,10 @@ describe('OpenRouter client', () => {
   });
 
   it('throws a named error on a bad key', async () => {
-    const fetchImpl = (async () => new Response('{"error":{"message":"Invalid key"}}', { status: 401 })) as unknown as typeof fetch;
-    await expect(streamCloudReply({ apiKey: 'x', model: 'm', messages: [], onText: () => {}, fetchImpl })).rejects.toThrow('openrouter_key');
+    const fetchImpl = (async () =>
+      new Response('{"error":{"message":"Invalid key"}}', { status: 401 })) as unknown as typeof fetch;
+    await expect(
+      streamCloudReply({ apiKey: 'x', model: 'm', messages: [], onText: () => {}, fetchImpl }),
+    ).rejects.toThrow('openrouter_key');
   });
 });

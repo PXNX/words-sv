@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { connectorsFor, LEVEL_TARGETS, scoreRubric, scoreSpokenRubric } from '../src/lib/sentence/levelRubric.js';
 
-const A2_TEXT = 'Am Samstag stehe ich spät auf. Zuerst frühstücke ich mit meiner Familie, dann gehe ich in den Park. Ich spiele dort Fußball, weil das Wetter schön ist. Am Abend koche ich eine Suppe und lese ein Buch. Das Wochenende ist kurz, aber sehr schön.';
+const A2_TEXT =
+  'Am Samstag stehe ich spät auf. Zuerst frühstücke ich mit meiner Familie, dann gehe ich in den Park. Ich spiele dort Fußball, weil das Wetter schön ist. Am Abend koche ich eine Suppe und lese ein Buch. Das Wochenende ist kurz, aber sehr schön.';
 
 describe('level rubric', () => {
   it('asks for longer texts and more linking words the higher the level', () => {
@@ -42,7 +43,8 @@ describe('level rubric', () => {
   });
 
   it('scores a spoken transcript without accuracy and with half the length', () => {
-    const transcript = 'ich heiße anna und ich komme aus spanien ich wohne jetzt in berlin und ich lerne deutsch aber das ist manchmal schwer ich spiele gern fußball und ich koche auch gern';
+    const transcript =
+      'ich heiße anna und ich komme aus spanien ich wohne jetzt in berlin und ich lerne deutsch aber das ist manchmal schwer ich spiele gern fußball und ich koche auch gern';
     const spoken = scoreSpokenRubric(transcript, 'de', 'a1');
     expect(spoken.criteria.map((criterion) => criterion.key)).toEqual(['task', 'range', 'coherence']);
     expect(spoken.band).not.toBe('below');

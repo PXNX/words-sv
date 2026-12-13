@@ -49,7 +49,9 @@ describe('resumable downloads', () => {
     cache.store.set('https://files/model.bin', file);
     const { fetcher } = fakeFetch();
     const seen: Array<[number, number]> = [];
-    await expect(resumableDownload('https://files/model.bin', 'models', (loaded, total) => seen.push([loaded, total]))).resolves.toEqual(file);
+    await expect(
+      resumableDownload('https://files/model.bin', 'models', (loaded, total) => seen.push([loaded, total])),
+    ).resolves.toEqual(file);
     expect(fetcher).not.toHaveBeenCalled();
     expect(seen).toEqual([[100, 100]]);
   });
@@ -58,7 +60,9 @@ describe('resumable downloads', () => {
     const cache = install();
     const { calls } = fakeFetch();
     const seen: number[] = [];
-    await expect(resumableDownload('https://files/chunked.bin', 'models', (loaded) => seen.push(loaded))).resolves.toEqual(file);
+    await expect(
+      resumableDownload('https://files/chunked.bin', 'models', (loaded) => seen.push(loaded)),
+    ).resolves.toEqual(file);
     expect(calls.some((call) => call.method === 'HEAD')).toBe(true);
     expect(calls.some((call) => call.range === 'bytes=0-99')).toBe(true);
     expect(seen.at(-1)).toBe(100);

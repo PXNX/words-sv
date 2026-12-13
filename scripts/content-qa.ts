@@ -31,17 +31,28 @@ for (const file of readdirSync(data).sort()) {
     if (!word.trim()) error(where, 'empty headword');
     const key = word.toLocaleLowerCase();
     // "Morgen" and "morgen" are two words; only an exact repeat in another spelling of spaces counts.
-    if (seen.has(word.trim()) && seen.get(word.trim()) !== word) error(where, `same word as "${seen.get(word.trim())}"`);
+    if (seen.has(word.trim()) && seen.get(word.trim()) !== word)
+      error(where, `same word as "${seen.get(word.trim())}"`);
     seen.set(word.trim(), word);
     if (!entry.type) warning(where, 'no word type');
-    if (match[1] === 'de' && entry.type === 'noun' && (!entry.genus || !entry.article)) warning(where, 'noun without gender or article');
+    if (match[1] === 'de' && entry.type === 'noun' && (!entry.genus || !entry.article))
+      warning(where, 'noun without gender or article');
     const definition = entry.definition;
     if (definition === undefined) continue;
-    if (!definition.trim()) { error(where, 'empty definition'); continue; }
+    if (!definition.trim()) {
+      error(where, 'empty definition');
+      continue;
+    }
     if (/\s{2,}/u.test(definition)) warning(where, 'doubled space in the definition');
     if (!/[.!?…。！？؟।)"”“]$/u.test(definition.trim())) warning(where, 'definition without end punctuation');
     // A definition that contains the word itself is no help in a quiz that asks for the meaning.
-    if (key.length >= 4 && new RegExp(`(?<![\\p{L}])${fold(key).replace(/[.*+?^${}()|[\]\\]/gu, '\\$&')}(?![\\p{L}])`, 'u').test(fold(definition))) warning(where, 'the definition contains the word');
+    if (
+      key.length >= 4 &&
+      new RegExp(`(?<![\\p{L}])${fold(key).replace(/[.*+?^${}()|[\]\\]/gu, '\\$&')}(?![\\p{L}])`, 'u').test(
+        fold(definition),
+      )
+    )
+      warning(where, 'the definition contains the word');
   }
 }
 
@@ -59,7 +70,8 @@ for (const story of germanStories) {
       if (options.some((option) => !option)) error(where, 'empty option');
       if (new Set(options.map(fold)).size !== options.length) error(where, 'the same option twice');
       if (options.length < 2) error(where, 'fewer than two options');
-      if (beat.kind === 'question' && !beat.prompt.de.trim().endsWith('?')) warning(where, 'question without a question mark');
+      if (beat.kind === 'question' && !beat.prompt.de.trim().endsWith('?'))
+        warning(where, 'question without a question mark');
     }
   });
 }
@@ -72,7 +84,8 @@ for (const gap of TENSE_GAPS) {
   if (gap.wrong.includes(gap.correct)) error(where, 'the right answer is among the wrong ones');
   if (new Set(gap.wrong).size !== gap.wrong.length) error(where, 'the same wrong answer twice');
   if (!gap.features.length) warning(where, 'no grammar feature named');
-  if (!/[.!?]$/u.test(`${gap.before}${gap.correct}${gap.after}`.trim())) warning(where, 'sentence without end punctuation');
+  if (!/[.!?]$/u.test(`${gap.before}${gap.correct}${gap.after}`.trim()))
+    warning(where, 'sentence without end punctuation');
 }
 
 for (const language of ['de', 'en'] as const) {
@@ -94,12 +107,16 @@ if (process.argv.includes('--json')) {
   console.log(JSON.stringify({ errors, warnings }, null, 2));
 } else {
   for (const finding of errors) console.log(`error    ${finding.where}: ${finding.problem}`);
-  if (process.argv.includes('--warnings')) for (const finding of warnings) console.log(`warning  ${finding.where}: ${finding.problem}`);
+  if (process.argv.includes('--warnings'))
+    for (const finding of warnings) console.log(`warning  ${finding.where}: ${finding.problem}`);
   else {
     const byProblem = new Map<string, number>();
     for (const finding of warnings) byProblem.set(finding.problem, (byProblem.get(finding.problem) ?? 0) + 1);
-    for (const [problem, count] of [...byProblem].sort((a, b) => b[1] - a[1])) console.log(`warning  ${String(count).padStart(5)} × ${problem}`);
+    for (const [problem, count] of [...byProblem].sort((a, b) => b[1] - a[1]))
+      console.log(`warning  ${String(count).padStart(5)} × ${problem}`);
   }
-  console.log(`\n${errors.length} errors, ${warnings.length} warnings${warnings.length && !process.argv.includes('--warnings') ? ' (list them with --warnings)' : ''}`);
+  console.log(
+    `\n${errors.length} errors, ${warnings.length} warnings${warnings.length && !process.argv.includes('--warnings') ? ' (list them with --warnings)' : ''}`,
+  );
 }
 if (errors.length) process.exit(1);

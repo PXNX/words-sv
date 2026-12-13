@@ -5,7 +5,14 @@ import { isWeeklyRecapDay, unfinishedReadingTitle } from '../src/lib/reminders/r
 import { kumarStandIn, setKumarStandIn } from '../src/lib/story/standIn';
 
 const TELEMETRY_KEY = 'wordcircle-telemetry-v1';
-const bucket = (day: string, mode: string, seconds: number, rounds = 1, correct = 1, wrong = 0) => ({ day, mode, seconds, rounds, correct, wrong });
+const bucket = (day: string, mode: string, seconds: number, rounds = 1, correct = 1, wrong = 0) => ({
+  day,
+  mode,
+  seconds,
+  rounds,
+  correct,
+  wrong,
+});
 const telemetry = (buckets: ReturnType<typeof bucket>[]) => JSON.stringify({ buckets, lastFlushAt: 0 });
 
 describe('telemetry summaries', () => {
@@ -19,20 +26,23 @@ describe('telemetry summaries', () => {
   it('sums today and the last 30 days by mode', async () => {
     const today = new Date().toISOString().slice(0, 10);
     const old = new Date(Date.now() - 40 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
-    await withStorage({
-      [TELEMETRY_KEY]: telemetry([
-        bucket(today, 'vocab', 60, 2, 1, 1),
-        bucket(today, 'vocab', 30),
-        bucket(today, 'pairs', 15),
-        bucket(old, 'vocab', 999)
-      ])
-    }, () => {
-      expect(todayTotals()).toEqual({ seconds: 105, rounds: 4, correct: 3, wrong: 1 });
-      const modes = totalsByMode();
-      expect(modes.map((entry) => entry.mode)).toEqual(['vocab', 'pairs']);
-      expect(modes[0]).toMatchObject({ mode: 'vocab', seconds: 90, rounds: 3 });
-      expect(modes[1]).toMatchObject({ mode: 'pairs', seconds: 15 });
-    });
+    await withStorage(
+      {
+        [TELEMETRY_KEY]: telemetry([
+          bucket(today, 'vocab', 60, 2, 1, 1),
+          bucket(today, 'vocab', 30),
+          bucket(today, 'pairs', 15),
+          bucket(old, 'vocab', 999),
+        ]),
+      },
+      () => {
+        expect(todayTotals()).toEqual({ seconds: 105, rounds: 4, correct: 3, wrong: 1 });
+        const modes = totalsByMode();
+        expect(modes.map((entry) => entry.mode)).toEqual(['vocab', 'pairs']);
+        expect(modes[0]).toMatchObject({ mode: 'vocab', seconds: 90, rounds: 3 });
+        expect(modes[1]).toMatchObject({ mode: 'pairs', seconds: 15 });
+      },
+    );
   });
 
   it('reads an empty or broken log as nothing', async () => {
@@ -50,7 +60,14 @@ describe('reminder snapshot', () => {
   });
 
   it('names the unfinished text only for the current setup', async () => {
-    const saved = (overrides: Record<string, unknown> = {}) => JSON.stringify({ fingerprint: 'de|a1|false', id: 'text-1', title: 'Ein Tag in der Stadt', remaining: 2, ...overrides });
+    const saved = (overrides: Record<string, unknown> = {}) =>
+      JSON.stringify({
+        fingerprint: 'de|a1|false',
+        id: 'text-1',
+        title: 'Ein Tag in der Stadt',
+        remaining: 2,
+        ...overrides,
+      });
     await withStorage({ 'wordcircle-reading-progress-v1': saved() }, () => {
       expect(unfinishedReadingTitle('de', 'a1', false)).toBe('Ein Tag in der Stadt');
       expect(unfinishedReadingTitle('de', 'a1', true)).toBeNull();

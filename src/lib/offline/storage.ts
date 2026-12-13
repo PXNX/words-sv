@@ -5,7 +5,8 @@
  * only knows their names, so keep it in step when an engine changes where it stores things.
  */
 import { formatNumber, learningContext, type FormatContext } from '#lib/format/format.js';
-export type StoredGroup = 'piper' | 'supertonic' | 'supertonic3' | 'kokoro' | 'kitten' | 'conversation' | 'wordAudio' | 'listening';
+export type StoredGroup =
+  'piper' | 'supertonic' | 'supertonic3' | 'kokoro' | 'kitten' | 'conversation' | 'wordAudio' | 'listening';
 
 type CacheStore = { cache: string; match?: (url: string) => boolean };
 type Store = { caches?: CacheStore[]; databases?: string[] };
@@ -23,7 +24,7 @@ export const storedGroups: Record<StoredGroup, Store> = {
   conversation: { caches: [{ cache: 'webllm/model' }, { cache: 'webllm/wasm' }, { cache: 'webllm/config' }] },
   // audio/wordAudioStore.ts and story/audioLibrary.ts
   wordAudio: { databases: ['wordcircle-word-audio-v1'] },
-  listening: { databases: ['wordcircle-audio-v1'] }
+  listening: { databases: ['wordcircle-audio-v1'] },
 };
 export const storedGroupIds = Object.keys(storedGroups) as StoredGroup[];
 
@@ -75,7 +76,10 @@ async function deleteCaches(entries: readonly CacheStore[]) {
 
 // What removed engines left behind: nothing reads it any more, so it only takes up space.
 // VoxCPM2 kept ~1.6 GB of graphs in its own cache and its tokenizer among transformers.js's files.
-const retiredCaches: readonly CacheStore[] = [{ cache: 'voxcpm2-v1' }, { cache: 'transformers-cache', match: (url) => url.includes('VoxCPM') }];
+const retiredCaches: readonly CacheStore[] = [
+  { cache: 'voxcpm2-v1' },
+  { cache: 'transformers-cache', match: (url) => url.includes('VoxCPM') },
+];
 
 /** Frees the space of engines the app no longer has (run once the app is idle). */
 export async function deleteRetiredStorage(): Promise<void> {

@@ -1,6 +1,13 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { withStorage } from './support/storage';
-import { cosmeticState, checkInviteRewards, checkLanguageRewards, dismissUnlock, isLocked, unlockCosmetic } from '../src/lib/profile/cosmetics.svelte';
+import {
+  cosmeticState,
+  checkInviteRewards,
+  checkLanguageRewards,
+  dismissUnlock,
+  isLocked,
+  unlockCosmetic,
+} from '../src/lib/profile/cosmetics.svelte';
 import { INVITE_REWARD_TARGET, LANGUAGE_REWARD_TARGET } from '../src/lib/profile/cosmetics';
 
 const reset = () => {

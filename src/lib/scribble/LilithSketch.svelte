@@ -9,7 +9,21 @@
   import { untrack } from 'svelte';
   import { orderStrokes, outlinePoints, planStrokes, strokeColor, type DifficultyRule, type Stroke } from './scribble';
 
-  let { emoji, rule, duration = 10_000, reveal = false, label, onprogress }: { emoji: string; rule: Pick<DifficultyRule, 'colored' | 'shuffled' | 'detail'>; duration?: number; reveal?: boolean; label: string; onprogress?: (progress: number) => void } = $props();
+  let {
+    emoji,
+    rule,
+    duration = 10_000,
+    reveal = false,
+    label,
+    onprogress,
+  }: {
+    emoji: string;
+    rule: Pick<DifficultyRule, 'colored' | 'shuffled' | 'detail'>;
+    duration?: number;
+    reveal?: boolean;
+    label: string;
+    onprogress?: (progress: number) => void;
+  } = $props();
 
   const SIZE = 320;
   const TRACE = 160;
@@ -30,7 +44,10 @@
     context.font = `${TRACE * 0.78}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;
     context.fillText(picture, TRACE / 2, TRACE / 2 + TRACE * 0.04);
     const data = context.getImageData(0, 0, TRACE, TRACE).data;
-    return planStrokes(orderStrokes(outlinePoints(data, TRACE, TRACE, 2, 70), 5), rule).map((points) => ({ points, color: (rule.colored && strokeColor(data, TRACE, TRACE, points)) || PENCIL }));
+    return planStrokes(orderStrokes(outlinePoints(data, TRACE, TRACE, 2, 70), 5), rule).map((points) => ({
+      points,
+      color: (rule.colored && strokeColor(data, TRACE, TRACE, points)) || PENCIL,
+    }));
   }
 
   function draw(share: number) {
@@ -50,7 +67,9 @@
       budget -= part.length;
       context.strokeStyle = stroke.color;
       context.beginPath();
-      part.forEach(([x, y], index) => (index === 0 ? context.moveTo(x * scale, y * scale) : context.lineTo(x * scale, y * scale)));
+      part.forEach(([x, y], index) =>
+        index === 0 ? context.moveTo(x * scale, y * scale) : context.lineTo(x * scale, y * scale),
+      );
       context.stroke();
     }
     if (share >= 1 && reveal) {
@@ -89,7 +108,12 @@
 
 <div class="sketch" role="img" aria-label={label}>
   <div class="sketch-frame">
-    <div class="sketch-canvas"><canvas bind:this={canvas} width={SIZE} height={SIZE} aria-hidden="true"></canvas><span class="sketch-grain" aria-hidden="true"></span></div>
+    <div class="sketch-canvas">
+      <canvas bind:this={canvas} width={SIZE} height={SIZE} aria-hidden="true"></canvas><span
+        class="sketch-grain"
+        aria-hidden="true"
+      ></span>
+    </div>
     <span class="sketch-tape tape-a" aria-hidden="true"></span>
     <span class="sketch-tape tape-b" aria-hidden="true"></span>
     <span class="sketch-tape tape-c" aria-hidden="true"></span>
@@ -98,43 +122,90 @@
 </div>
 
 <style>
-  .sketch { display: grid; justify-items: center; }
+  .sketch {
+    display: grid;
+    justify-items: center;
+  }
   /* Lilith's page is a canvas clipped to an easel board, not a bare square. */
   .sketch-frame {
     position: relative;
     width: 100%;
     max-width: 24rem;
-    padding: .65rem;
+    padding: 0.65rem;
     border: 2px solid #172a45;
     border-radius: 1rem;
     background:
-      radial-gradient(circle at 18% 12%, rgba(255, 255, 255, .7), transparent 42%),
+      radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.7), transparent 42%),
       linear-gradient(160deg, #f6efdf, #fffdf7 55%, #f0e6d3);
-    box-shadow: 4px 4px 0 #172a45, inset 0 0 0 3px rgba(255, 253, 247, .55);
+    box-shadow:
+      4px 4px 0 #172a45,
+      inset 0 0 0 3px rgba(255, 253, 247, 0.55);
   }
   :global(html.dark) .sketch-frame {
     border-color: #fffdf7;
     background: linear-gradient(160deg, #24466d, #213a5d 55%, #172a45);
-    box-shadow: 4px 4px 0 #0a1626, inset 0 0 0 3px rgba(255, 253, 247, .1);
+    box-shadow:
+      4px 4px 0 #0a1626,
+      inset 0 0 0 3px rgba(255, 253, 247, 0.1);
   }
-  .sketch-canvas { position: relative; overflow: hidden; border: 2px solid #172a45; border-radius: .35rem; background: #fffdf7; box-shadow: inset 0 2px 8px rgba(23, 42, 69, .16); }
-  :global(html.dark) .sketch-canvas { border-color: rgba(255, 253, 247, .65); }
-  canvas { display: block; width: 100%; aspect-ratio: 1; background: #fffdf7; }
+  .sketch-canvas {
+    position: relative;
+    overflow: hidden;
+    border: 2px solid #172a45;
+    border-radius: 0.35rem;
+    background: #fffdf7;
+    box-shadow: inset 0 2px 8px rgba(23, 42, 69, 0.16);
+  }
+  :global(html.dark) .sketch-canvas {
+    border-color: rgba(255, 253, 247, 0.65);
+  }
+  canvas {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    background: #fffdf7;
+  }
   .sketch-grain {
     position: absolute;
     inset: 0;
     pointer-events: none;
     background-image:
-      radial-gradient(circle at 20% 30%, rgba(23, 42, 69, .05) 0 1px, transparent 1.4px),
-      radial-gradient(circle at 70% 60%, rgba(23, 42, 69, .04) 0 1px, transparent 1.5px);
-    background-size: 7px 9px, 11px 13px;
+      radial-gradient(circle at 20% 30%, rgba(23, 42, 69, 0.05) 0 1px, transparent 1.4px),
+      radial-gradient(circle at 70% 60%, rgba(23, 42, 69, 0.04) 0 1px, transparent 1.5px);
+    background-size:
+      7px 9px,
+      11px 13px;
     mix-blend-mode: multiply;
-    opacity: .6;
+    opacity: 0.6;
   }
-  .sketch-tape { position: absolute; width: 2.6rem; height: .85rem; background: rgba(230, 165, 39, .5); box-shadow: inset 0 0 0 1px rgba(164, 94, 56, .25); }
-  .tape-a { top: -.45rem; left: -.7rem; transform: rotate(-38deg); }
-  .tape-b { top: -.45rem; right: -.7rem; transform: rotate(38deg); }
-  .tape-c { bottom: -.45rem; left: -.7rem; transform: rotate(38deg); }
-  .tape-d { bottom: -.45rem; right: -.7rem; transform: rotate(-38deg); }
-  :global(html.dark) .sketch-tape { background: rgba(230, 165, 39, .32); }
+  .sketch-tape {
+    position: absolute;
+    width: 2.6rem;
+    height: 0.85rem;
+    background: rgba(230, 165, 39, 0.5);
+    box-shadow: inset 0 0 0 1px rgba(164, 94, 56, 0.25);
+  }
+  .tape-a {
+    top: -0.45rem;
+    left: -0.7rem;
+    transform: rotate(-38deg);
+  }
+  .tape-b {
+    top: -0.45rem;
+    right: -0.7rem;
+    transform: rotate(38deg);
+  }
+  .tape-c {
+    bottom: -0.45rem;
+    left: -0.7rem;
+    transform: rotate(38deg);
+  }
+  .tape-d {
+    bottom: -0.45rem;
+    right: -0.7rem;
+    transform: rotate(-38deg);
+  }
+  :global(html.dark) .sketch-tape {
+    background: rgba(230, 165, 39, 0.32);
+  }
 </style>

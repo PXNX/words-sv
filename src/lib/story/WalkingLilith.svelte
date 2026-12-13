@@ -11,7 +11,13 @@
   import { soundEffectSeconds } from '#lib/feedback/sounds.js';
   import type { Mood } from './stories.js';
 
-  let { mood = 'happy', from = 'right', label = '', onpet, purring = false }: { mood?: Mood; from?: 'left' | 'right'; label?: string; onpet?: () => void; purring?: boolean } = $props();
+  let {
+    mood = 'happy',
+    from = 'right',
+    label = '',
+    onpet,
+    purring = false,
+  }: { mood?: Mood; from?: 'left' | 'right'; label?: string; onpet?: () => void; purring?: boolean } = $props();
 
   const SPEED_PX_PER_S = 70;
   let area = $state<HTMLDivElement | null>(null);
@@ -71,28 +77,115 @@
 </script>
 
 <div class="walk-area" bind:this={area}>
-  <button type="button" class="walk-cat" bind:this={cat} aria-label={label} onclick={pet}
+  <button
+    type="button"
+    class="walk-cat"
+    bind:this={cat}
+    aria-label={label}
+    onclick={pet}
     style={`transform:translateX(${x}px);transition-duration:${duration}s`}
-    ontransitionend={(event) => { if (event.propertyName === 'transform' && event.target === cat && walking) rest(); }}>
+    ontransitionend={(event) => {
+      if (event.propertyName === 'transform' && event.target === cat && walking) rest();
+    }}
+  >
     <span class="walk-flip" class:left={facingLeft}>
-      {#key petted}<span class="walk-body" class:petted={petted > 0}><StoryCharacter id="lilith" mood={walking || purring || purringNow ? 'happy' : mood} {walking} purring={purring || purringNow} /></span>{/key}
+      {#key petted}<span class="walk-body" class:petted={petted > 0}
+          ><StoryCharacter
+            id="lilith"
+            mood={walking || purring || purringNow ? 'happy' : mood}
+            {walking}
+            purring={purring || purringNow}
+          /></span
+        >{/key}
     </span>
     {#if petted}{#key petted}<span class="walk-hearts" aria-hidden="true"><b>♥</b><b>♥</b></span>{/key}{/if}
   </button>
 </div>
 
 <style>
-  .walk-area { position:relative;width:100%;height:100%; }
-  .walk-cat { position:absolute;bottom:0;left:0;height:100%;aspect-ratio:120 / 150;padding:0;border:0;background:none;cursor:pointer;transition-property:transform;transition-timing-function:linear; }
-  .walk-flip { display:block;height:100%;transition:transform .25s ease; }
-  .walk-flip.left { transform:scaleX(-1); }
-  .walk-body { display:block;height:100%;transform-origin:50% 100%; }
-  .walk-body.petted { animation:walk-squish .5s ease-out; }
-  .walk-hearts { position:absolute;inset:0;pointer-events:none; }
-  .walk-hearts b { position:absolute;top:20%;left:50%;color:#e86a9a;font-size:1rem;opacity:0;animation:walk-heart 1.3s ease-out forwards; }
-  .walk-hearts b:nth-child(2) { --hx:1.6rem;animation-delay:.18s; }
-  .walk-hearts b:nth-child(1) { --hx:-1.6rem; }
-  @keyframes walk-squish { 30% { transform:scale(1.1,.86); } 60% { transform:scale(.95,1.06); } }
-  @keyframes walk-heart { 0% { opacity:0;transform:translate(-50%,0) scale(.4); } 25% { opacity:1; } 100% { opacity:0;transform:translate(calc(-50% + var(--hx)),-2.8rem) scale(1.2); } }
-  @media (prefers-reduced-motion:reduce) { .walk-cat,.walk-flip { transition:none; } .walk-hearts { display:none; } }
+  .walk-area {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+  .walk-cat {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 100%;
+    aspect-ratio: 120 / 150;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    transition-property: transform;
+    transition-timing-function: linear;
+  }
+  .walk-flip {
+    display: block;
+    height: 100%;
+    transition: transform 0.25s ease;
+  }
+  .walk-flip.left {
+    transform: scaleX(-1);
+  }
+  .walk-body {
+    display: block;
+    height: 100%;
+    transform-origin: 50% 100%;
+  }
+  .walk-body.petted {
+    animation: walk-squish 0.5s ease-out;
+  }
+  .walk-hearts {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .walk-hearts b {
+    position: absolute;
+    top: 20%;
+    left: 50%;
+    color: #e86a9a;
+    font-size: 1rem;
+    opacity: 0;
+    animation: walk-heart 1.3s ease-out forwards;
+  }
+  .walk-hearts b:nth-child(2) {
+    --hx: 1.6rem;
+    animation-delay: 0.18s;
+  }
+  .walk-hearts b:nth-child(1) {
+    --hx: -1.6rem;
+  }
+  @keyframes walk-squish {
+    30% {
+      transform: scale(1.1, 0.86);
+    }
+    60% {
+      transform: scale(0.95, 1.06);
+    }
+  }
+  @keyframes walk-heart {
+    0% {
+      opacity: 0;
+      transform: translate(-50%, 0) scale(0.4);
+    }
+    25% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: translate(calc(-50% + var(--hx)), -2.8rem) scale(1.2);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .walk-cat,
+    .walk-flip {
+      transition: none;
+    }
+    .walk-hearts {
+      display: none;
+    }
+  }
 </style>

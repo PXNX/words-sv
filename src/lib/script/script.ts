@@ -44,8 +44,8 @@ const UKRAINIAN: ScriptInfo = {
     { letter: 'Щ', latin: 'shch', name: 'ща' },
     { letter: 'Ь', latin: '’', name: 'м’який знак' },
     { letter: 'Ю', latin: 'iu', name: 'ю' },
-    { letter: 'Я', latin: 'ia', name: 'я' }
-  ]
+    { letter: 'Я', latin: 'ia', name: 'я' },
+  ],
 };
 
 // The Russian alphabet in order, with the practical (BGN/PCGN-style) romanisation: х is kh, ц is
@@ -86,8 +86,8 @@ const RUSSIAN: ScriptInfo = {
     { letter: 'Ь', latin: '’', name: 'мягкий знак' },
     { letter: 'Э', latin: 'e', name: 'э' },
     { letter: 'Ю', latin: 'yu', name: 'ю' },
-    { letter: 'Я', latin: 'ya', name: 'я' }
-  ]
+    { letter: 'Я', latin: 'ya', name: 'я' },
+  ],
 };
 
 // The Greek alphabet in order with the standard (ELOT-style) transliteration: β is v, η and ι are
@@ -129,8 +129,8 @@ const GREEK: ScriptInfo = {
     { letter: 'Ύ', latin: 'y' },
     { letter: 'Ώ', latin: 'o' },
     { letter: 'Ϊ', latin: 'i' },
-    { letter: 'Ϋ', latin: 'y' }
-  ]
+    { letter: 'Ϋ', latin: 'y' },
+  ],
 };
 
 // The Arabic alphabet in the hijāʾī order with a common Latin transliteration: emphatics carry a
@@ -174,8 +174,8 @@ const ARABIC: ScriptInfo = {
     { letter: 'ؤ', latin: 'u' },
     { letter: 'ئ', latin: 'i' },
     { letter: 'ة', latin: 'a' },
-    { letter: 'ى', latin: 'a' }
-  ]
+    { letter: 'ى', latin: 'a' },
+  ],
 };
 
 // The Persian alphabet as taught in Iran (32 letters) with a common transliteration. The four
@@ -217,8 +217,8 @@ const PERSIAN: ScriptInfo = {
     { letter: 'ن', latin: 'n' },
     { letter: 'و', latin: 'v' },
     { letter: 'ه', latin: 'h' },
-    { letter: 'ی', latin: 'y' }
-  ]
+    { letter: 'ی', latin: 'y' },
+  ],
 };
 
 // Kana are written as "kana:romaji" pairs in gojūon order, one line per row. Combination kana
@@ -294,7 +294,7 @@ const JAPANESE: ScriptInfo = {
     ビャ:bya ビュ:byu ビョ:byo
     ピャ:pya ピュ:pyu ピョ:pyo
     ァ:a ィ:i ゥ:u ェ:e ォ:o ャ:ya ュ:yu ョ:yo ッ:
-  `)
+  `),
 };
 
 // Chinese is written in characters, not letters: there is no alphabet, and a character's reading
@@ -309,7 +309,7 @@ const scripts: Partial<Record<Language, ScriptInfo>> = {
   ar: ARABIC,
   fa: PERSIAN,
   ja: JAPANESE,
-  zh: CHINESE
+  zh: CHINESE,
 };
 
 /** A language's writing system, or undefined when it is written in Latin letters. */

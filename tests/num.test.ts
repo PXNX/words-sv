@@ -11,15 +11,18 @@ afterEach(() => vi.unstubAllGlobals());
 
 describe('numbers in interface text', () => {
   it('uses the digits the interface language asks for', async () => {
-    await withStorage({
-      'wordcircle-interface-locale-v1': 'fa',
-      'wordcircle-format-source-v1': 'interface',
-      'wordcircle-interface-digits-v1': 'native'
-    }, async () => {
-      const { num } = await fresh();
-      expect(num(1234)).toMatch(/[۰-۹]/u);
-      expect(num(1234)).not.toMatch(/[0-9]/u);
-    });
+    await withStorage(
+      {
+        'wordcircle-interface-locale-v1': 'fa',
+        'wordcircle-format-source-v1': 'interface',
+        'wordcircle-interface-digits-v1': 'native',
+      },
+      async () => {
+        const { num } = await fresh();
+        expect(num(1234)).toMatch(/[۰-۹]/u);
+        expect(num(1234)).not.toMatch(/[0-9]/u);
+      },
+    );
   });
 
   it('keeps Latin digits by default', async () => {

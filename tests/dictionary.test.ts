@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { buildIndex, fold, search, splitCompound, byLevel, nextHitIndex, randomEntry } from '../src/lib/dictionary/dictionary';
+import {
+  buildIndex,
+  fold,
+  search,
+  splitCompound,
+  byLevel,
+  nextHitIndex,
+  randomEntry,
+} from '../src/lib/dictionary/dictionary';
 import { loadLevel, vocabularyLevels } from '../src/lib/data/vocabulary';
 import { lookupReadingWord } from '../src/lib/story/readingWords';
 
@@ -64,7 +72,9 @@ describe('keyboard through the results', () => {
 
 describe('a random dictionary word', () => {
   it('picks by the random source and handles an empty dictionary', () => {
-    const index = buildIndex('de', [['a1', { Haus: { definition: 'Gebäude' }, Baum: { definition: 'Pflanze' }, Katze: { definition: 'Tier' } }]]);
+    const index = buildIndex('de', [
+      ['a1', { Haus: { definition: 'Gebäude' }, Baum: { definition: 'Pflanze' }, Katze: { definition: 'Tier' } }],
+    ]);
     expect(randomEntry(index.entries, () => 0)?.word).toBe(index.entries[0]?.word);
     expect(randomEntry(index.entries, () => 0.99)?.word).toBe(index.entries.at(-1)?.word);
     expect(randomEntry([], () => 0.5)).toBeNull();
@@ -75,7 +85,7 @@ describe('browsing a level', () => {
   it('lists one level alphabetically, capped, and says its size', () => {
     const index = buildIndex('de', [
       ['a1', { Haus: { definition: 'Gebäude' }, Baum: { definition: 'Pflanze' }, Auto: { definition: 'Fahrzeug' } }],
-      ['a2', { Wohnung: { definition: 'Zuhause' } }]
+      ['a2', { Wohnung: { definition: 'Zuhause' } }],
     ]);
     const all = byLevel(index.entries, 'a1');
     expect(all.total).toBe(3);

@@ -33,11 +33,13 @@ describe('accepting the terms', () => {
     await withStorage({}, async () => {
       vi.stubGlobal('localStorage', {
         getItem: () => null,
-        setItem: () => { throw new Error('blocked'); },
+        setItem: () => {
+          throw new Error('blocked');
+        },
         removeItem: () => {},
         clear: () => {},
         key: () => null,
-        length: 0
+        length: 0,
       });
       const consent = await fresh();
       consent.acceptTerms();

@@ -106,7 +106,19 @@ describe('playable languages', () => {
       expect(label.trim(), code).not.toBe('');
     }
     expect(playableLanguages.map(({ code }) => code)).toEqual([
-      'de', 'en', 'fr', 'it', 'es', 'pt', 'uk', 'ru', 'el', 'ar', 'fa', 'ja', 'zh'
+      'de',
+      'en',
+      'fr',
+      'it',
+      'es',
+      'pt',
+      'uk',
+      'ru',
+      'el',
+      'ar',
+      'fa',
+      'ja',
+      'zh',
     ]);
   });
 });

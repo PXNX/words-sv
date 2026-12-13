@@ -27,7 +27,11 @@ export function editDistance(left: string, right: string, limit = 3): number {
     const current = [i];
     let best = i;
     for (let j = 1; j <= right.length; j += 1) {
-      const value = Math.min(previous[j]! + 1, current[j - 1]! + 1, previous[j - 1]! + (left[i - 1] === right[j - 1] ? 0 : 1));
+      const value = Math.min(
+        previous[j]! + 1,
+        current[j - 1]! + 1,
+        previous[j - 1]! + (left[i - 1] === right[j - 1] ? 0 : 1),
+      );
       current.push(value);
       best = Math.min(best, value);
     }
@@ -54,4 +58,3 @@ export function checkGuess(guess: string, answers: readonly string[]): GuessResu
   }
   return close ? 'close' : 'wrong';
 }
-

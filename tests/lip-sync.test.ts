@@ -12,8 +12,12 @@ function stubFrames() {
   });
   vi.stubGlobal('cancelAnimationFrame', () => {});
   return {
-    run(now: number) { callback?.(now); },
-    get asked() { return asked; }
+    run(now: number) {
+      callback?.(now);
+    },
+    get asked() {
+      return asked;
+    },
   };
 }
 
@@ -50,7 +54,10 @@ describe('the mouth animation', () => {
     const lip = new LipSync();
     lip.start('tom', 1);
     const listeners: Record<string, Array<(event: unknown) => void>> = {};
-    const utterance = { rate: 1, addEventListener: (type: string, listener: (event: unknown) => void) => ((listeners[type] ??= []).push(listener)) };
+    const utterance = {
+      rate: 1,
+      addEventListener: (type: string, listener: (event: unknown) => void) => (listeners[type] ??= []).push(listener),
+    };
     lip.track(utterance as unknown as SpeechSynthesisUtterance, 'Guten Tag!');
     listeners.start![0]!({});
     frames.run(performance.now() + 120);

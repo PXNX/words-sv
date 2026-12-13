@@ -13,7 +13,7 @@ describe('german stories', () => {
         if (beat.kind !== 'question' && beat.kind !== 'reply') return [];
         const [correct, ...wrong] = beat.options.map((option) => option.de.trim());
         return wrong.includes(correct ?? '') ? [`${story.id} #${index}: ${correct}`] : [];
-      })
+      }),
     );
     expect(clashes).toEqual([]);
   });
@@ -23,7 +23,9 @@ describe('german stories', () => {
       let lastSpeaker: string | null = null;
       return story.beats.flatMap((beat, index) => {
         if (beat.kind === 'line') lastSpeaker = beat.speaker;
-        return beat.kind === 'reply' && beat.to !== lastSpeaker ? [`${story.id} #${index}: to ${beat.to}, last spoke ${lastSpeaker}`] : [];
+        return beat.kind === 'reply' && beat.to !== lastSpeaker
+          ? [`${story.id} #${index}: to ${beat.to}, last spoke ${lastSpeaker}`]
+          : [];
       });
     });
     expect(misaddressed).toEqual([]);
@@ -32,13 +34,15 @@ describe('german stories', () => {
   it('tells a story instead of stringing level words together', () => {
     // The old filler stories had six or nine beats and sentences like "Ich habe einen Absatz und einen
     // Ausdruck." – nothing but two nouns from the word list.
-    const wordList = /\b(?:habe|haben|sehe|sehen|über) (?:einen|eine|ein) \p{Lu}\p{L}* und (?:einen|eine|ein) \p{Lu}\p{L}*\.$/u;
+    const wordList =
+      /\b(?:habe|haben|sehe|sehen|über) (?:einen|eine|ein) \p{Lu}\p{L}* und (?:einen|eine|ein) \p{Lu}\p{L}*\.$/u;
     const fillers = germanStories.flatMap((story) => {
       if (story.beats.length < 10) return [`${story.id}: only ${story.beats.length} beats`];
       return story.beats.flatMap((beat, index) =>
-        (beat.kind === 'line' || beat.kind === 'narration') && beat.text.de.split(/(?<=[.!?])\s+/).some((sentence) => wordList.test(sentence))
+        (beat.kind === 'line' || beat.kind === 'narration') &&
+        beat.text.de.split(/(?<=[.!?])\s+/).some((sentence) => wordList.test(sentence))
           ? [`${story.id} #${index}: ${beat.text.de}`]
-          : []
+          : [],
       );
     });
     expect(fillers).toEqual([]);
@@ -49,7 +53,7 @@ describe('german stories', () => {
       story.beats.flatMap((beat, index) => {
         const who = beat.kind === 'line' ? beat.speaker : beat.kind === 'reply' ? beat.to : null;
         return who && !story.cast.includes(who) ? [`${story.id} #${index}: ${who}`] : [];
-      })
+      }),
     );
     expect(strangers).toEqual([]);
   });
@@ -58,9 +62,15 @@ describe('german stories', () => {
     const titles = new Map<string, string>();
     const bodies = new Map<string, string>();
     for (const story of germanStories) {
-      expect(titles.get(story.title.de), `${story.id} repeats the title of ${titles.get(story.title.de)}`).toBeUndefined();
+      expect(
+        titles.get(story.title.de),
+        `${story.id} repeats the title of ${titles.get(story.title.de)}`,
+      ).toBeUndefined();
       titles.set(story.title.de, story.id);
-      const body = story.beats.map((beat) => (beat.kind === 'line' || beat.kind === 'narration' ? beat.text.de : '')).join(' ').slice(0, 160);
+      const body = story.beats
+        .map((beat) => (beat.kind === 'line' || beat.kind === 'narration' ? beat.text.de : ''))
+        .join(' ')
+        .slice(0, 160);
       expect(bodies.get(body), `${story.id} starts like ${bodies.get(body)}`).toBeUndefined();
       bodies.set(body, story.id);
     }

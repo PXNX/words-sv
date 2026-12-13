@@ -22,12 +22,20 @@ let withdrawing: Promise<boolean> | null = null;
 /** Deletes a profile shared earlier; true when one was taken down, false when there was none or it failed (retried next start). */
 export function withdrawSharedProfile(): Promise<boolean> {
   if (!storedCode()) return Promise.resolve(false);
-  withdrawing ??= callApi('/api/profile/public', PublicProfilePublishSchema, { body: { deviceId: deviceId(), action: 'unpublish' } })
+  withdrawing ??= callApi('/api/profile/public', PublicProfilePublishSchema, {
+    body: { deviceId: deviceId(), action: 'unpublish' },
+  })
     .then(() => {
-      try { localStorage.removeItem(CODE_KEY); } catch { /* tried again next start */ }
+      try {
+        localStorage.removeItem(CODE_KEY);
+      } catch {
+        /* tried again next start */
+      }
       return true;
     })
     .catch(() => false)
-    .finally(() => { withdrawing = null; });
+    .finally(() => {
+      withdrawing = null;
+    });
   return withdrawing;
 }

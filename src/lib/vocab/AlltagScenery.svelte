@@ -10,7 +10,12 @@
   <div class="alltag-glow absolute inset-0"></div>
   <div class="alltag-street absolute inset-x-0 bottom-0 h-[clamp(7rem,20vh,11rem)]"></div>
 
-  <svg class="alltag-stop absolute bottom-[clamp(2.4rem,9vh,4rem)] left-[clamp(0.4rem,3vw,2.5rem)] w-[clamp(4rem,6vw,5.5rem)] h-auto overflow-visible" viewBox="0 0 110 170" fill="none" aria-hidden="true">
+  <svg
+    class="alltag-stop absolute bottom-[clamp(2.4rem,9vh,4rem)] left-[clamp(0.4rem,3vw,2.5rem)] w-[clamp(4rem,6vw,5.5rem)] h-auto overflow-visible"
+    viewBox="0 0 110 170"
+    fill="none"
+    aria-hidden="true"
+  >
     <ellipse class="art-shadow" cx="55" cy="164" rx="32" ry="4" />
     <path class="art-line" d="M55 164V64" stroke-width="5" stroke-linecap="round" />
     <!-- the round stop sign: a little tram in the ring -->
@@ -32,7 +37,12 @@
     <path class="art-line" d="M14 131h44" stroke-width="2" opacity=".5" />
   </svg>
 
-  <svg class="alltag-side alltag-bakery absolute bottom-[clamp(1.2rem,6vh,3.2rem)] h-auto overflow-visible w-[clamp(9rem,13vw,12rem)] rotate-[-1.4deg]" viewBox="0 0 220 330" fill="none" aria-hidden="true">
+  <svg
+    class="alltag-side alltag-bakery absolute bottom-[clamp(1.2rem,6vh,3.2rem)] h-auto overflow-visible w-[clamp(9rem,13vw,12rem)] rotate-[-1.4deg]"
+    viewBox="0 0 220 330"
+    fill="none"
+    aria-hidden="true"
+  >
     <ellipse class="art-shadow" cx="110" cy="322" rx="94" ry="7" />
     <path class="art-paper" d="M34 96h152v226H34Z" stroke-width="3" />
     <path class="art-wood-deep" d="M24 86q86-14 172 0v16q-86-10-172 0Z" stroke-width="3" />
@@ -43,13 +53,23 @@
 
     <!-- striped awning over the shop -->
     <path class="art-accent" d="M42 136h136l-9 24H51Z" stroke-width="3" />
-    <path class="art-line" d="M51 160q9 10 18 0 9 10 18 0 9 10 18 0 9 10 18 0 9 10 18 0 9 10 18 0" stroke-width="2" stroke-linecap="round" />
+    <path
+      class="art-line"
+      d="M51 160q9 10 18 0 9 10 18 0 9 10 18 0 9 10 18 0 9 10 18 0 9 10 18 0"
+      stroke-width="2"
+      stroke-linecap="round"
+    />
     <path class="art-line" d="M68 136v24M94 136v24M120 136v24M146 136v24" stroke-width="1.4" opacity=".3" />
 
     <!-- hanging sign with a pretzel -->
     <rect class="art-paper" x="78" y="100" width="64" height="26" rx="8" stroke-width="2.5" />
     <path class="art-line" d="M88 100v-6M132 100v-6" stroke-width="1.5" />
-    <path class="art-accent-line" d="M110 107c-8 0-13 6-11 11 2 5 9 5 11 1 3-5-2-9-6-7-4 3-2 9 3 10 6 1 10-4 9-9" stroke-width="2.4" stroke-linecap="round" />
+    <path
+      class="art-accent-line"
+      d="M110 107c-8 0-13 6-11 11 2 5 9 5 11 1 3-5-2-9-6-7-4 3-2 9 3 10 6 1 10-4 9-9"
+      stroke-width="2.4"
+      stroke-linecap="round"
+    />
 
     <!-- shop window full of bread -->
     <rect class="art-paper" x="48" y="174" width="80" height="72" rx="5" stroke-width="3" />
@@ -69,7 +89,12 @@
 
     <!-- flowers under the window -->
     <rect class="art-wood-deep" x="44" y="248" width="90" height="12" rx="3" stroke-width="2" />
-    <path class="art-line" d="M54 248q0-11 8-11M70 248q0-13 8-13M86 248q0-10 8-10M102 248q0-13 8-13" stroke-width="2" stroke-linecap="round" />
+    <path
+      class="art-line"
+      d="M54 248q0-11 8-11M70 248q0-13 8-13M86 248q0-10 8-10M102 248q0-13 8-13"
+      stroke-width="2"
+      stroke-linecap="round"
+    />
     <circle class="art-accent" cx="62" cy="235" r="3" />
     <circle class="art-accent" cx="78" cy="232" r="3" />
     <circle class="art-accent" cx="94" cy="236" r="3" />
@@ -78,7 +103,12 @@
     <path class="art-line" d="M26 322h168" stroke-width="2" opacity=".3" stroke-linecap="round" />
   </svg>
 
-  <svg class="alltag-side alltag-kiosk absolute bottom-[clamp(1.2rem,6vh,3.2rem)] h-auto overflow-visible w-[clamp(8rem,12vw,11rem)] rotate-[1.2deg]" viewBox="0 0 200 320" fill="none" aria-hidden="true">
+  <svg
+    class="alltag-side alltag-kiosk absolute bottom-[clamp(1.2rem,6vh,3.2rem)] h-auto overflow-visible w-[clamp(8rem,12vw,11rem)] rotate-[1.2deg]"
+    viewBox="0 0 200 320"
+    fill="none"
+    aria-hidden="true"
+  >
     <ellipse class="art-shadow" cx="100" cy="312" rx="84" ry="7" />
     <path class="art-paper" d="M32 112h136v194H32Z" stroke-width="3" />
     <path class="art-wood-deep" d="M22 100q78-12 156 0v14q-78-8-156 0Z" stroke-width="3" />
@@ -87,7 +117,12 @@
 
     <!-- awning -->
     <path class="art-accent" d="M40 148h120l-8 22H48Z" stroke-width="3" />
-    <path class="art-line" d="M48 170q8 9 16 0 8 9 16 0 8 9 16 0 8 9 16 0 8 9 16 0 8 9 16 0" stroke-width="2" stroke-linecap="round" />
+    <path
+      class="art-line"
+      d="M48 170q8 9 16 0 8 9 16 0 8 9 16 0 8 9 16 0 8 9 16 0 8 9 16 0"
+      stroke-width="2"
+      stroke-linecap="round"
+    />
     <path class="art-line" d="M64 148v22M88 148v22M112 148v22M136 148v22" stroke-width="1.3" opacity=".3" />
 
     <!-- open window with three shelves -->
@@ -125,7 +160,9 @@
     background-image:
       radial-gradient(circle at 50% 20%, rgba(255, 255, 255, 0.5), transparent 62%),
       radial-gradient(circle at 0 0, rgba(23, 42, 69, 0.05) 1.3px, transparent 2px);
-    background-size: auto, 1.7rem 1.7rem;
+    background-size:
+      auto,
+      1.7rem 1.7rem;
   }
   .alltag-wall::after {
     content: '';
@@ -151,7 +188,9 @@
     animation: alltag-glow-breathe 9s ease-in-out infinite;
   }
   @keyframes alltag-glow-breathe {
-    50% { opacity: 0.72; }
+    50% {
+      opacity: 0.72;
+    }
   }
 
   /* The street: pavement, curb, road and the two tram rails, all in flat colour bands. */
@@ -171,7 +210,12 @@
     left: 0;
     top: 47%;
     height: 9%;
-    background-image: radial-gradient(ellipse at center, transparent 0 58%, color-mix(in oklch, var(--ink) 12%, transparent) 60% 67%, transparent 70%);
+    background-image: radial-gradient(
+      ellipse at center,
+      transparent 0 58%,
+      color-mix(in oklch, var(--ink) 12%, transparent) 60% 67%,
+      transparent 70%
+    );
     background-size: 2.4rem 1.05rem;
     opacity: 0.7;
   }
@@ -198,7 +242,12 @@
     );
   }
   :global(html.dark) .alltag-street::before {
-    background-image: radial-gradient(ellipse at center, transparent 0 58%, rgba(255, 253, 247, 0.09) 60% 67%, transparent 70%);
+    background-image: radial-gradient(
+      ellipse at center,
+      transparent 0 58%,
+      rgba(255, 253, 247, 0.09) 60% 67%,
+      transparent 70%
+    );
   }
   :global(html.dark) .alltag-street::after {
     border-color: rgba(255, 253, 247, 0.16);
@@ -213,8 +262,12 @@
     animation: alltag-stop-sway 6s ease-in-out infinite alternate;
   }
   @keyframes alltag-stop-sway {
-    from { rotate: -1.2deg; }
-    to { rotate: 1.2deg; }
+    from {
+      rotate: -1.2deg;
+    }
+    to {
+      rotate: 1.2deg;
+    }
   }
 
   /* Bakery and kiosk sit beside the panel, so they only appear when there is room. */
@@ -227,7 +280,9 @@
     filter: drop-shadow(0 10px 12px rgba(23, 42, 69, 0.12));
   }
   @media (max-width: 900px) {
-    .alltag-side { display: none; }
+    .alltag-side {
+      display: none;
+    }
   }
 
   /* One little palette for all the hand-drawn pieces, swapped as a whole in dark mode. */
@@ -251,16 +306,44 @@
     --art-inset: #172a45;
   }
 
-  .art-line { fill: none; stroke: var(--art-ink); }
-  .art-paper { fill: var(--art-paper); stroke: var(--art-ink); }
-  .art-wood { fill: var(--art-wood); stroke: var(--art-ink); }
-  .art-wood-deep { fill: var(--art-wood-deep); stroke: var(--art-ink); }
-  .art-accent { fill: var(--art-accent); stroke: var(--art-ink); }
-  .art-accent-line { fill: none; stroke: var(--art-accent); }
-  .art-accent-soft { fill: color-mix(in oklch, var(--art-accent) 45%, var(--art-paper)); stroke: var(--art-ink); }
-  .art-inset { fill: var(--art-inset); }
-  .art-shadow { fill: color-mix(in oklch, var(--ink) 16%, transparent); }
-  .art-spark { fill: var(--sun); opacity: 0.55; }
+  .art-line {
+    fill: none;
+    stroke: var(--art-ink);
+  }
+  .art-paper {
+    fill: var(--art-paper);
+    stroke: var(--art-ink);
+  }
+  .art-wood {
+    fill: var(--art-wood);
+    stroke: var(--art-ink);
+  }
+  .art-wood-deep {
+    fill: var(--art-wood-deep);
+    stroke: var(--art-ink);
+  }
+  .art-accent {
+    fill: var(--art-accent);
+    stroke: var(--art-ink);
+  }
+  .art-accent-line {
+    fill: none;
+    stroke: var(--art-accent);
+  }
+  .art-accent-soft {
+    fill: color-mix(in oklch, var(--art-accent) 45%, var(--art-paper));
+    stroke: var(--art-ink);
+  }
+  .art-inset {
+    fill: var(--art-inset);
+  }
+  .art-shadow {
+    fill: color-mix(in oklch, var(--ink) 16%, transparent);
+  }
+  .art-spark {
+    fill: var(--sun);
+    opacity: 0.55;
+  }
   .art-smoke {
     fill: none;
     stroke: var(--art-ink);
@@ -268,13 +351,21 @@
     animation: alltag-smoke 6s ease-in-out infinite alternate;
   }
   @keyframes alltag-smoke {
-    from { translate: 0 0; opacity: 0.2; }
-    to { translate: 3px -4px; opacity: 0.4; }
+    from {
+      translate: 0 0;
+      opacity: 0.2;
+    }
+    to {
+      translate: 3px -4px;
+      opacity: 0.4;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .alltag-glow,
     .alltag-stop-tram,
-    .art-smoke { animation: none; }
+    .art-smoke {
+      animation: none;
+    }
   }
 </style>

@@ -34,9 +34,19 @@ export function pickWords<T = string>(pool: readonly T[], count: number, random:
 }
 
 /** The target and `count - 1` other words with a different picture, shuffled. */
-export function answerOptions(target: string, pool: readonly string[], language: string, count = 4, random: Random = Math.random): string[] {
+export function answerOptions(
+  target: string,
+  pool: readonly string[],
+  language: string,
+  count = 4,
+  random: Random = Math.random,
+): string[] {
   const picture = pictureFor(language, target);
-  const others = pickWords(pool.filter((word) => word !== target && pictureFor(language, word) !== picture), count - 1, random);
+  const others = pickWords(
+    pool.filter((word) => word !== target && pictureFor(language, word) !== picture),
+    count - 1,
+    random,
+  );
   return pickWords([target, ...others], count, random);
 }
 
@@ -54,7 +64,13 @@ export type Stroke = Point[];
  * The outline of a picture as points: pixels whose brightness or opacity differs clearly from a
  * neighbour's. `rgba` is canvas ImageData (width × height × 4); `step` thins the grid.
  */
-export function outlinePoints(rgba: ArrayLike<number>, width: number, height: number, step = 2, threshold = 60): Point[] {
+export function outlinePoints(
+  rgba: ArrayLike<number>,
+  width: number,
+  height: number,
+  step = 2,
+  threshold = 60,
+): Point[] {
   const value = (x: number, y: number) => {
     const at = (y * width + x) * 4;
     const alpha = rgba[at + 3]! / 255;
@@ -110,7 +126,9 @@ export function orderStrokes(points: readonly Point[], jump = 6, minLength = 3):
   };
   const strokes: Stroke[] = [];
   // Start each stroke at the top-most, left-most free point, the way people tend to draw.
-  const order = points.map((_, index) => index).sort((a, b) => points[a]![1] - points[b]![1] || points[a]![0] - points[b]![0]);
+  const order = points
+    .map((_, index) => index)
+    .sort((a, b) => points[a]![1] - points[b]![1] || points[a]![0] - points[b]![0]);
   for (const start of order) {
     if (used[start]) continue;
     used[start] = 1;
@@ -130,12 +148,19 @@ export function orderStrokes(points: readonly Point[], jump = 6, minLength = 3):
  * part of the picture. Harder rounds give more time and multiply the points.
  */
 export type Difficulty = 'easy' | 'medium' | 'hard';
-export type DifficultyRule = { seconds: number; drawShare: number; colored: boolean; shuffled: boolean; detail: number; multiplier: number };
+export type DifficultyRule = {
+  seconds: number;
+  drawShare: number;
+  colored: boolean;
+  shuffled: boolean;
+  detail: number;
+  multiplier: number;
+};
 export const DIFFICULTIES: Record<Difficulty, DifficultyRule> = {
   // `drawShare` of the round's time goes on drawing; `detail` is the part of the strokes drawn at all.
   easy: { seconds: 20, drawShare: 0.55, colored: true, shuffled: false, detail: 1, multiplier: 1 },
   medium: { seconds: 25, drawShare: 0.7, colored: true, shuffled: true, detail: 0.85, multiplier: 1.5 },
-  hard: { seconds: 30, drawShare: 0.85, colored: false, shuffled: true, detail: 0.6, multiplier: 2 }
+  hard: { seconds: 30, drawShare: 0.85, colored: false, shuffled: true, detail: 0.6, multiplier: 2 },
 };
 
 /** Mostly easy and medium rounds, every so often a hard one. */
@@ -150,7 +175,11 @@ export function roundPoints(difficulty: Difficulty, timeLeft: number): number {
 }
 
 /** Strokes as a round draws them: jumbled if it says so, and only the longest `detail` share of them. */
-export function planStrokes(strokes: readonly Stroke[], rule: Pick<DifficultyRule, 'shuffled' | 'detail'>, random: Random = Math.random): Stroke[] {
+export function planStrokes(
+  strokes: readonly Stroke[],
+  rule: Pick<DifficultyRule, 'shuffled' | 'detail'>,
+  random: Random = Math.random,
+): Stroke[] {
   // The longest strokes carry the shape; dropping the short ones keeps the drawing recognisable but harder.
   const keep = Math.max(1, Math.round(strokes.length * Math.max(0, Math.min(1, rule.detail))));
   const kept = new Set([...strokes].sort((a, b) => b.length - a.length).slice(0, keep));
@@ -162,7 +191,13 @@ export function planStrokes(strokes: readonly Stroke[], rule: Pick<DifficultyRul
  * A stroke's colour: the average of the picture's opaque pixels around its points, a little darker
  * so it reads as ink. `null` when nothing opaque is near (falls back to pencil).
  */
-export function strokeColor(rgba: ArrayLike<number>, width: number, height: number, stroke: Stroke, radius = 2): string | null {
+export function strokeColor(
+  rgba: ArrayLike<number>,
+  width: number,
+  height: number,
+  stroke: Stroke,
+  radius = 2,
+): string | null {
   let r = 0;
   let g = 0;
   let b = 0;
@@ -197,7 +232,11 @@ const SPEED_FACTOR: Record<ScribbleSpeed, number> = { slow: 1.5, normal: 1, fast
  * A round's length in seconds and how long Lilith takes to draw (ms). She always finishes a little
  * before the clock runs out, so a slow drawing still leaves a moment to guess.
  */
-export function roundTiming(rule: Pick<DifficultyRule, 'seconds' | 'drawShare'>, time: ScribbleTime, speed: ScribbleSpeed): { seconds: number; drawMs: number } {
+export function roundTiming(
+  rule: Pick<DifficultyRule, 'seconds' | 'drawShare'>,
+  time: ScribbleTime,
+  speed: ScribbleSpeed,
+): { seconds: number; drawMs: number } {
   const seconds = Math.round(rule.seconds * TIME_FACTOR[time]);
   const share = Math.min(0.92, rule.drawShare * SPEED_FACTOR[speed]);
   return { seconds, drawMs: Math.round(seconds * share * 1000) };

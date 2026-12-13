@@ -19,7 +19,11 @@ describe('tense gap sentences', () => {
   });
 
   it('builds a prompt with the right answer among the choices', () => {
-    const prompt = buildTenseGapPrompt('k2-haben', () => 0.5, (values) => values)!;
+    const prompt = buildTenseGapPrompt(
+      'k2-haben',
+      () => 0.5,
+      (values) => values,
+    )!;
     expect(prompt.correct).toBe('hätte');
     expect(prompt.choices).toEqual(['hätte', 'hatte', 'habe']);
     expect(buildTenseGapPrompt('missing', Math.random, (values) => values)).toBeNull();

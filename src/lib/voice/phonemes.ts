@@ -34,12 +34,7 @@ export function splitPunctuation(text: string): { punctuation: boolean; text: st
 
 /** Typographic quotes and dashes the phonemizer would read out or drop, as the plain marks the models know. */
 export function normalizeEnglish(text: string): string {
-  return text
-    .replace(/[‘’]/g, "'")
-    .replace(/[„‟]/g, '"')
-    .replace(/[–]/g, '—')
-    .replace(/\s+/g, ' ')
-    .trim();
+  return text.replace(/[‘’]/g, "'").replace(/[„‟]/g, '"').replace(/[–]/g, '—').replace(/\s+/g, ' ').trim();
 }
 
 /** kokoro-js's corrections of eSpeak's output to Kokoro's phoneme set. */
@@ -60,6 +55,10 @@ export function fixPhonemes(phonemes: string, accent: EnglishAccent): string {
 /** The phonemes of `text` in the given accent, punctuation kept in place. */
 export async function englishPhonemes(text: string, accent: EnglishAccent, phonemize: Phonemize): Promise<string> {
   const sections = splitPunctuation(normalizeEnglish(text));
-  const parts = await Promise.all(sections.map(async (section) => (section.punctuation ? section.text : (await phonemize(section.text, ESPEAK_VOICE[accent])).join(' '))));
+  const parts = await Promise.all(
+    sections.map(async (section) =>
+      section.punctuation ? section.text : (await phonemize(section.text, ESPEAK_VOICE[accent])).join(' '),
+    ),
+  );
   return fixPhonemes(parts.join(''), accent);
 }

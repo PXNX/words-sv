@@ -17,8 +17,18 @@ describe('local telemetry', () => {
       recordModeSeconds('vocab', 0);
       recordModeSeconds('vocab', Number.NaN);
       const buckets = readLocalTelemetry();
-      expect(buckets.find((entry) => entry.mode === 'vocab')).toMatchObject({ rounds: 2, correct: 1, wrong: 1, seconds: 42 });
-      expect(buckets.find((entry) => entry.mode === 'pairs')).toMatchObject({ rounds: 1, correct: 0, wrong: 0, seconds: 0 });
+      expect(buckets.find((entry) => entry.mode === 'vocab')).toMatchObject({
+        rounds: 2,
+        correct: 1,
+        wrong: 1,
+        seconds: 42,
+      });
+      expect(buckets.find((entry) => entry.mode === 'pairs')).toMatchObject({
+        rounds: 1,
+        correct: 0,
+        wrong: 0,
+        seconds: 0,
+      });
     });
   });
 

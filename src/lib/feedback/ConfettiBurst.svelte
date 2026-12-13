@@ -42,7 +42,7 @@
         color: COLORS[i % COLORS.length] ?? '#58a86a',
         life: 0,
         maxLife: 0.9 + Math.random() * 0.5,
-        shape: i % 3 === 0 ? 'circle' : 'rect'
+        shape: i % 3 === 0 ? 'circle' : 'rect',
       });
     }
     return pieces;
@@ -129,6 +129,8 @@
     overflow: visible;
   }
   @media (prefers-reduced-motion: reduce) {
-    .confetti { display: none; }
+    .confetti {
+      display: none;
+    }
   }
 </style>

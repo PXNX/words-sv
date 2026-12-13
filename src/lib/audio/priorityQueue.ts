@@ -16,10 +16,13 @@ export function createPriorityQueue() {
     const next = queues.foreground.shift() ?? queues.background.shift();
     if (!next) return;
     busy = true;
-    next.run().then(next.resolve, next.reject).finally(() => {
-      busy = false;
-      pump();
-    });
+    next
+      .run()
+      .then(next.resolve, next.reject)
+      .finally(() => {
+        busy = false;
+        pump();
+      });
   }
 
   return {
@@ -37,6 +40,6 @@ export function createPriorityQueue() {
     },
     get size() {
       return queues.foreground.length + queues.background.length + (busy ? 1 : 0);
-    }
+    },
   };
 }

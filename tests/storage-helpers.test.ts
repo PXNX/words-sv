@@ -15,10 +15,12 @@ describe('the test storage helpers', () => {
   });
 
   it('installs and restores the global, even after a throw', async () => {
-    await expect(withStorage({ x: 'y' }, () => {
-      expect(localStorage.getItem('x')).toBe('y');
-      throw new Error('boom');
-    })).rejects.toThrow('boom');
+    await expect(
+      withStorage({ x: 'y' }, () => {
+        expect(localStorage.getItem('x')).toBe('y');
+        throw new Error('boom');
+      }),
+    ).rejects.toThrow('boom');
     expect(typeof localStorage).toBe('undefined');
   });
 

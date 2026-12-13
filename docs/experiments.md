@@ -37,6 +37,6 @@ pictured words are the concrete, easier ones.
 
 ## Running experiments
 
-| Key | Variants | Question |
-|---|---|---|
+| Key                   | Variants            | Question                                                                                                           |
+| --------------------- | ------------------- | ------------------------------------------------------------------------------------------------------------------ |
 | `teaching-animations` | `on`, `off` (50/50) | Does the animated rule chain after a case answer raise the share of right answers the next time the item comes up? |

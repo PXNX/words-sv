@@ -17,13 +17,23 @@ export type DictionaryEntry = {
 export type DictionaryIndex = { language: Language; entries: DictionaryEntry[]; byWord: Map<string, DictionaryEntry> };
 
 /** One index over all levels; a word listed at two levels keeps the lower one. */
-export function buildIndex(language: Language, levels: ReadonlyArray<readonly [VocabularyLevel, Readonly<Record<string, VocabularyEntry>>]>): DictionaryIndex {
+export function buildIndex(
+  language: Language,
+  levels: ReadonlyArray<readonly [VocabularyLevel, Readonly<Record<string, VocabularyEntry>>]>,
+): DictionaryIndex {
   const byWord = new Map<string, DictionaryEntry>();
   for (const [level, words] of levels) {
     for (const [spelling, entry] of Object.entries(words)) {
       const word = spelling.toLocaleUpperCase();
       if (byWord.has(word)) continue;
-      byWord.set(word, { word, spelling, level, type: entry.type ?? '', article: entry.article, definition: entry.definition ?? '' });
+      byWord.set(word, {
+        word,
+        spelling,
+        level,
+        type: entry.type ?? '',
+        article: entry.article,
+        definition: entry.definition ?? '',
+      });
     }
   }
   const entries = [...byWord.values()].sort((a, b) => a.spelling.localeCompare(b.spelling, language));
@@ -42,7 +52,12 @@ export type SearchHit = { entry: DictionaryEntry; match: 'exact' | 'form' | 'pre
  * the reading lookup), then words starting with it, containing it, and finally meanings that
  * mention it. At most `limit` hits.
  */
-export function search(index: DictionaryIndex, query: string, baseOf: (value: string) => string | null = () => null, limit = 40): SearchHit[] {
+export function search(
+  index: DictionaryIndex,
+  query: string,
+  baseOf: (value: string) => string | null = () => null,
+  limit = 40,
+): SearchHit[] {
   const needle = fold(query.trim().replace(/^(der|die|das|the|a|an|le|la|les|el|los|las|il|lo|gli|o|os|as)\s+/iu, ''));
   if (!needle) return [];
   const hits: SearchHit[] = [];
@@ -113,7 +128,10 @@ export function nextHitIndex(current: number, delta: number, count: number): num
 }
 
 /** A random entry from the dictionary, or null when it has none; `random` keeps it testable. */
-export function randomEntry(entries: readonly DictionaryEntry[], random: () => number = Math.random): DictionaryEntry | null {
+export function randomEntry(
+  entries: readonly DictionaryEntry[],
+  random: () => number = Math.random,
+): DictionaryEntry | null {
   if (!entries.length) return null;
   return entries[Math.min(entries.length - 1, Math.floor(random() * entries.length))] ?? null;
 }
@@ -122,7 +140,11 @@ export function randomEntry(entries: readonly DictionaryEntry[], random: () => n
  * The dictionary of one level for browsing, alphabetically and capped, so a level can be read
  * like a word list instead of only searched. `total` says how many the level really has.
  */
-export function byLevel(entries: readonly DictionaryEntry[], level: string, limit = 60): { list: DictionaryEntry[]; total: number } {
+export function byLevel(
+  entries: readonly DictionaryEntry[],
+  level: string,
+  limit = 60,
+): { list: DictionaryEntry[]; total: number } {
   const ofLevel = entries.filter((entry) => entry.level === level);
   const sorted = [...ofLevel].sort((left, right) => left.word.localeCompare(right.word));
   return { list: sorted.slice(0, Math.max(0, limit)), total: ofLevel.length };

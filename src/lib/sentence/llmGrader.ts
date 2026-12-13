@@ -41,7 +41,7 @@ export async function gradeWithLlm(
   text: string,
   language: string,
   mode: GradeMode,
-  topic: string
+  topic: string,
 ): Promise<GradeResult> {
   const rules = grade(text, language as Parameters<typeof grade>[1], mode);
   const raw = await generateReply(buildGradeMessages(text, mode, topic, language), () => {});

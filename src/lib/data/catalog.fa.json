@@ -1,404 +1,270 @@
 {
   "آب": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "مایع شفاف برای نوشیدن."
   },
   "احساس": {
-    "levels": [
-      "b1"
-    ],
+    "levels": ["b1"],
     "definition": "آنچه در دل حس می‌کنیم."
   },
   "اعتماد": {
-    "levels": [
-      "b1"
-    ],
+    "levels": ["b1"],
     "definition": "باور به کسی."
   },
   "امروز": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "این روز."
   },
   "امید": {
-    "levels": [
-      "b1"
-    ],
+    "levels": ["b1"],
     "definition": "انتظار خوبی در آینده."
   },
   "انتخاب": {
-    "levels": [
-      "b1"
-    ],
+    "levels": ["b1"],
     "definition": "برداشتن یکی از چند چیز."
   },
   "باران": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "آبی که از ابر می‌بارد."
   },
   "بچه": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "انسان کوچک و جوان."
   },
   "برادر": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "پسر همان پدر و مادر."
   },
   "برف": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "آب سفید و سرد از آسمان."
   },
   "بزرگ": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "اندازه‌ی زیاد."
   },
   "پاسخ": {
-    "levels": [
-      "b1"
-    ],
+    "levels": ["b1"],
     "definition": "چیزی که به پرسش می‌گوییم."
   },
   "پاییز": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "فصلی که برگ‌ها می‌ریزند."
   },
   "پدر": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "مردی که فرزند دارد."
   },
   "پرسش": {
-    "levels": [
-      "b1"
-    ],
+    "levels": ["b1"],
     "definition": "جمله‌ای برای گرفتن جواب."
   },
   "پسر": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "بچه‌ای که مرد می‌شود."
   },
   "پیشرفت": {
-    "levels": [
-      "b1"
-    ],
+    "levels": ["b1"],
     "definition": "بهتر شدن در کاری."
   },
   "تابستان": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "گرم‌ترین فصل سال."
   },
   "تجربه": {
-    "levels": [
-      "b1"
-    ],
+    "levels": ["b1"],
     "definition": "دانش از کار کردن."
   },
   "تصمیم": {
-    "levels": [
-      "b1"
-    ],
+    "levels": ["b1"],
     "definition": "انتخاب پس از فکر."
   },
   "چای": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "نوشیدنی گرم گیاهی."
   },
   "چشم": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "بخشی از بدن برای دیدن."
   },
   "حقیقت": {
-    "levels": [
-      "b1"
-    ],
+    "levels": ["b1"],
     "definition": "آنچه درست است."
   },
   "خانه": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "جایی که مردم زندگی می‌کنند."
   },
   "خواهر": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "دختر همان پدر و مادر."
   },
   "خورشید": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "منبع گرما و روشنایی روز."
   },
   "دختر": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "بچه‌ای که زن می‌شود."
   },
   "دریا": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "آب شور و بزرگ."
   },
   "دست": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "بخشی از بدن برای کار کردن."
   },
   "دل": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "مرکز احساسات و عشق."
   },
   "دلیل": {
-    "levels": [
-      "b1"
-    ],
+    "levels": ["b1"],
     "definition": "آنچه باعث کار می‌شود."
   },
   "دوست": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "کسی که با او رابطه‌ی نزدیک داریم."
   },
   "دیروز": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "روز قبل."
   },
   "رفتن": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "حرکت کردن به جایی."
   },
   "روز": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "وقتی که خورشید در آسمان است."
   },
   "زمستان": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "سردترین فصل سال."
   },
   "زن": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "انسان بزرگسالی که مرد نیست."
   },
   "ساعت": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "ابزار برای دیدن زمان."
   },
   "سال": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "دوازده ماه."
   },
   "سفید": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "رنگ برف."
   },
   "سگ": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "حیوان خانگی وفادار."
   },
   "سیاه": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "رنگ شب."
   },
   "شب": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "وقت تاریکی و خواب."
   },
   "شهر": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "جای بزرگی که مردم در آن زندگی می‌کنند."
   },
   "غذا": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "چیزی که می‌خوریم."
   },
   "فردا": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "روز بعد."
   },
   "فهمیدن": {
-    "levels": [
-      "b1"
-    ],
+    "levels": ["b1"],
     "definition": "معنی چیزی را دانستن."
   },
   "کار": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "فعالیتی برای پول یا هدف."
   },
   "کتاب": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "چیزی که می‌خوانیم."
   },
   "کوچک": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "اندازه‌ی کم."
   },
   "گربه": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "حیوان خانگی کوچک."
   },
   "گل": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "بخش رنگی گیاه."
   },
   "گوشت": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "خوراکی از حیوان."
   },
   "مادر": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "زنی که فرزند دارد."
   },
   "ماه": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "جسم روشن در آسمان شب."
   },
   "مثال": {
-    "levels": [
-      "b1"
-    ],
+    "levels": ["b1"],
     "definition": "نمونه برای توضیح."
   },
   "مدرسه": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "جای درس خواندن."
   },
   "مرد": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "انسان بزرگسالی که زن نیست."
   },
   "موفق": {
-    "levels": [
-      "b1"
-    ],
+    "levels": ["b1"],
     "definition": "کسی که به هدف می‌رسد."
   },
   "میوه": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "بخش خوراکی گیاه."
   },
   "نام": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "واژه برای شناختن کس یا چیز."
   },
   "نان": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "غذای پخته از آرد."
   },
   "وقت": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "زمان برای کاری."
   },
   "هدف": {
-    "levels": [
-      "b1"
-    ],
+    "levels": ["b1"],
     "definition": "آنچه می‌خواهیم به آن برسیم."
   },
   "هفته": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "هفت روز."
   },
   "همکاری": {
-    "levels": [
-      "b1"
-    ],
+    "levels": ["b1"],
     "definition": "کار کردن با دیگران."
   },
   "همیشه": {
-    "levels": [
-      "b1"
-    ],
+    "levels": ["b1"],
     "definition": "در همه‌ی وقت‌ها."
   }
 }

@@ -17,7 +17,7 @@ export const LLM_ISSUES = [
   'variety',
   'structure',
   'spacing',
-  'grammar'
+  'grammar',
 ] as const;
 
 export type LlmIssue = (typeof LLM_ISSUES)[number];
@@ -32,7 +32,7 @@ const ISSUE_KEYS: Record<LlmIssue, GradeFactorKey> = {
   variety: 'llmVariety',
   structure: 'llmStructure',
   spacing: 'llmSpacing',
-  grammar: 'llmGrammar'
+  grammar: 'llmGrammar',
 };
 
 /**
@@ -42,15 +42,16 @@ const ISSUE_KEYS: Record<LlmIssue, GradeFactorKey> = {
 const LlmGradeSchema = v.object({
   score: v.pipe(v.union([v.number(), v.pipe(v.string(), v.trim(), v.nonEmpty(), v.transform(Number))]), v.finite()),
   issues: v.optional(v.fallback(v.array(v.unknown()), []), []),
-  comment: v.optional(v.fallback(v.string(), ''), '')
+  comment: v.optional(v.fallback(v.string(), ''), ''),
 });
 export type LlmGradePayload = v.InferOutput<typeof LlmGradeSchema>;
 
 /** The messages sent to the model. */
 export function buildGradeMessages(text: string, mode: GradeMode, topic: string, language: string): ChatMessage[] {
-  const shape = mode === 'short'
-    ? 'The learner wrote one or two sentences.'
-    : 'The learner wrote a whole text; aim for about 60 words and, if it is long, more than one paragraph.';
+  const shape =
+    mode === 'short'
+      ? 'The learner wrote one or two sentences.'
+      : 'The learner wrote a whole text; aim for about 60 words and, if it is long, more than one paragraph.';
   return [
     {
       role: 'system',
@@ -60,13 +61,13 @@ export function buildGradeMessages(text: string, mode: GradeMode, topic: string,
         'Grade only the German text. Reply with JSON only, no prose and no markdown fences.',
         'Schema: {"score": <integer 0-100>, "issues": [<codes>], "comment": "<one short sentence in the interface language>"}.',
         `Allowed issue codes: ${LLM_ISSUES.join(', ')}.`,
-        'Use an empty issues list when the text is fine. Never invent codes.'
-      ].join(' ')
+        'Use an empty issues list when the text is fine. Never invent codes.',
+      ].join(' '),
     },
     {
       role: 'user',
-      content: `Mode: ${shape}\nTopic: ${topic}\n\nText to grade:\n${text}`
-    }
+      content: `Mode: ${shape}\nTopic: ${topic}\n\nText to grade:\n${text}`,
+    },
   ];
 }
 
@@ -112,6 +113,6 @@ export function parseLlmGrade(raw: string, fallback: GradeResult): GradeResult {
     sentences: fallback.sentences,
     paragraphs: fallback.paragraphs,
     source: 'llm',
-    ...(comment ? { comment } : {})
+    ...(comment ? { comment } : {}),
   };
 }

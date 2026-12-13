@@ -2,7 +2,8 @@ import { isMethod, readJson, respond } from '../_lib/http.js';
 import { getDatabase } from '../_lib/database.js';
 import type { ApiRequest, ApiResponse } from '../_lib/http.js';
 
-const validDeviceId = (value: unknown): value is string => typeof value === 'string' && /^[a-zA-Z0-9_-]{16,64}$/.test(value);
+const validDeviceId = (value: unknown): value is string =>
+  typeof value === 'string' && /^[a-zA-Z0-9_-]{16,64}$/.test(value);
 const DAY_MS = 24 * 60 * 60 * 1000;
 // A real calendar day within the client's 45-day window (one day of slack for time zones).
 const validDay = (value: unknown): value is string => {
@@ -16,7 +17,8 @@ const validDay = (value: unknown): value is string => {
 const RETENTION_DAYS = 400;
 let lastPruneAt = 0;
 const validMode = (value: unknown): value is string => typeof value === 'string' && /^[a-z_]{2,32}$/.test(value);
-const num = (value: unknown, max: number) => typeof value === 'number' && Number.isFinite(value) ? Math.max(0, Math.min(max, Math.round(value))) : 0;
+const num = (value: unknown, max: number) =>
+  typeof value === 'number' && Number.isFinite(value) ? Math.max(0, Math.min(max, Math.round(value))) : 0;
 
 type TelemetryEvent = { day: string; mode: string; seconds: number; rounds: number; correct: number; wrong: number };
 
@@ -33,7 +35,7 @@ function parseEvents(value: unknown): TelemetryEvent[] {
       seconds: num(e.seconds, 24 * 60 * 60),
       rounds: num(e.rounds, 100000),
       correct: num(e.correct, 100000),
-      wrong: num(e.wrong, 100000)
+      wrong: num(e.wrong, 100000),
     });
   }
   return out;
@@ -60,7 +62,7 @@ export default async function statsIngest(req: ApiRequest, res: ApiResponse) {
            correct = GREATEST(wordcircle_telemetry_daily.correct, EXCLUDED.correct),
            wrong = GREATEST(wordcircle_telemetry_daily.wrong, EXCLUDED.wrong),
            updated_at = now()`,
-        [body.deviceId, e.day, e.mode, e.seconds, e.rounds, e.correct, e.wrong]
+        [body.deviceId, e.day, e.mode, e.seconds, e.rounds, e.correct, e.wrong],
       );
     }
     if (Date.now() - lastPruneAt > DAY_MS) {

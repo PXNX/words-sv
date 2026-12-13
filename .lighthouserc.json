@@ -2,11 +2,7 @@
   "ci": {
     "collect": {
       "staticDistDir": "./build",
-      "url": [
-        "http://localhost/",
-        "http://localhost/settings/",
-        "http://localhost/stories/"
-      ],
+      "url": ["http://localhost/", "http://localhost/settings/", "http://localhost/stories/"],
       "numberOfRuns": 3
     },
     "assert": {

@@ -6,7 +6,8 @@ async function fresh() {
   vi.resetModules();
   return await import('../src/lib/settings/telegramMiniApp');
 }
-const initData = (user: Record<string, unknown>) => `user=${encodeURIComponent(JSON.stringify(user))}&auth_date=1&hash=x`;
+const initData = (user: Record<string, unknown>) =>
+  `user=${encodeURIComponent(JSON.stringify(user))}&auth_date=1&hash=x`;
 const withHash = (data: string) => ({ hash: `#tgWebAppData=${encodeURIComponent(data)}` });
 
 afterEach(() => {
@@ -31,7 +32,10 @@ describe('the Mini App launch', () => {
   });
 
   it('falls back to the stored launch data when the hash is gone', async () => {
-    vi.stubGlobal('sessionStorage', memoryStorage({ 'wordcircle-telegram-init-data-v1': initData({ id: 7, first_name: 'Mia' }) }));
+    vi.stubGlobal(
+      'sessionStorage',
+      memoryStorage({ 'wordcircle-telegram-init-data-v1': initData({ id: 7, first_name: 'Mia' }) }),
+    );
     vi.stubGlobal('location', { hash: '' });
     const module = await fresh();
     expect(module.miniAppLaunch()?.user.id).toBe(7);

@@ -31,7 +31,13 @@ export function levelCoverage(states: Iterable<SchedulerState | undefined>, tota
     started += 1;
     if (isKnown(state, now)) known += 1;
   }
-  return { coverage: total ? Math.min(1, started / total) : 0, mastery: total ? Math.min(1, known / total) : 0, total, started, known };
+  return {
+    coverage: total ? Math.min(1, started / total) : 0,
+    mastery: total ? Math.min(1, known / total) : 0,
+    total,
+    started,
+    known,
+  };
 }
 
 export interface AccuracyEstimate {
@@ -41,7 +47,11 @@ export interface AccuracyEstimate {
 }
 
 /** Success rate over the last 30 days, weighted towards recent answers (10-day half-life). */
-export function retainedAccuracy(events: readonly LearningEvent[], now: number, filter: { skill?: Skill; level?: Level } = {}): AccuracyEstimate {
+export function retainedAccuracy(
+  events: readonly LearningEvent[],
+  now: number,
+  filter: { skill?: Skill; level?: Level } = {},
+): AccuracyEstimate {
   const since = now - ACCURACY_WINDOW_DAYS * DAY_MS;
   let weight = 0;
   let correct = 0;
@@ -60,7 +70,10 @@ export function retainedAccuracy(events: readonly LearningEvent[], now: number, 
 
 /** Average of the last three rubric scores (writing, speaking), or null. */
 export function rubricAverage(events: readonly LearningEvent[], skill: Skill): number | null {
-  const scores = events.filter((event) => event.skill === skill && event.score !== undefined).sort((a, b) => b.ts - a.ts).slice(0, 3);
+  const scores = events
+    .filter((event) => event.skill === skill && event.score !== undefined)
+    .sort((a, b) => b.ts - a.ts)
+    .slice(0, 3);
   return scores.length ? scores.reduce((sum, event) => sum + event.score!, 0) / scores.length : null;
 }
 
@@ -82,11 +95,15 @@ const PRODUCTIVE: ReadonlySet<Skill> = new Set(['writing', 'speaking']);
  * readiness = coverage × retained accuracy for receptive skills and grammar; writing and speaking
  * blend in the rubric average. The range is ±25 points with no data and narrows with confidence.
  */
-export function readiness(skill: Skill, input: { coverage: number; accuracy: number | null; attempts: number; rubric?: number | null }): ReadinessRange {
+export function readiness(
+  skill: Skill,
+  input: { coverage: number; accuracy: number | null; attempts: number; rubric?: number | null },
+): ReadinessRange {
   const confidence = confidenceFor(input.attempts);
   const accuracy = input.accuracy ?? 0.5;
   let point = input.coverage * accuracy;
-  if (PRODUCTIVE.has(skill) && input.rubric !== undefined && input.rubric !== null) point = point * 0.5 + input.rubric * 0.5;
+  if (PRODUCTIVE.has(skill) && input.rubric !== undefined && input.rubric !== null)
+    point = point * 0.5 + input.rubric * 0.5;
   else if (PRODUCTIVE.has(skill) && input.attempts === 0) point = input.coverage * 0.5;
   const spread = 0.05 + 0.2 * (1 - confidence);
   const clamp = (value: number) => Math.min(1, Math.max(0, value));
@@ -100,7 +117,10 @@ export type SkillWeights = Partial<Record<Skill, number>>;
 export const EQUAL_WEIGHTS: SkillWeights = Object.fromEntries(SKILLS.map((skill) => [skill, 1 / SKILLS.length]));
 
 /** Weighted readiness over the skills; missing skills count as zero with low confidence. */
-export function levelReadiness(perSkill: Partial<Record<Skill, ReadinessRange>>, weights: SkillWeights = EQUAL_WEIGHTS): ReadinessRange {
+export function levelReadiness(
+  perSkill: Partial<Record<Skill, ReadinessRange>>,
+  weights: SkillWeights = EQUAL_WEIGHTS,
+): ReadinessRange {
   let low = 0;
   let high = 0;
   let point = 0;
@@ -114,14 +134,19 @@ export function levelReadiness(perSkill: Partial<Record<Skill, ReadinessRange>>,
     confidence += range.confidence * weight;
     total += weight;
   }
-  return total ? { low: low / total, high: high / total, point: point / total, confidence: confidence / total } : { low: 0, high: 0, point: 0, confidence: 0 };
+  return total
+    ? { low: low / total, high: high / total, point: point / total, confidence: confidence / total }
+    : { low: 0, high: 0, point: 0, confidence: 0 };
 }
 
 /**
  * Weeks until `target` at the current pace, from weekly samples (oldest first) of the metric.
  * Returns null without a positive trend; the range spans the slowest and fastest recent week.
  */
-export function forecastWeeks(weekly: readonly number[], target: number): { weeks: number; low: number; high: number } | null {
+export function forecastWeeks(
+  weekly: readonly number[],
+  target: number,
+): { weeks: number; low: number; high: number } | null {
   if (weekly.length < 2) return null;
   const current = weekly.at(-1)!;
   if (current >= target) return { weeks: 0, low: 0, high: 0 };

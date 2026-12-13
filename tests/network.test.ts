@@ -15,7 +15,7 @@ function fakeWindow() {
     },
     fire(type: string) {
       for (const listener of listeners[type] ?? []) listener();
-    }
+    },
   };
 }
 

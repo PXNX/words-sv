@@ -18,7 +18,7 @@ export type LevelPacks<Item> = {
 
 export function createLevelPacks<Item extends { level: VocabularyLevel }>(
   loaders: Readonly<Record<VocabularyLevel, () => Promise<readonly Item[]>>>,
-  onLoad: () => void = () => undefined
+  onLoad: () => void = () => undefined,
 ): LevelPacks<Item> {
   const loaded = new Map<VocabularyLevel, readonly Item[]>();
   const pending = new Map<VocabularyLevel, Promise<void>>();
@@ -30,14 +30,17 @@ export function createLevelPacks<Item extends { level: VocabularyLevel }>(
     const request = loaders[level]().then(
       (items) => {
         // A loader may hand over more than its level (an unsliced corpus); only the level is kept.
-        loaded.set(level, items.filter((item) => item.level === level));
+        loaded.set(
+          level,
+          items.filter((item) => item.level === level),
+        );
         pending.delete(level);
         onLoad();
       },
       (error: unknown) => {
         pending.delete(level);
         throw error;
-      }
+      },
     );
     pending.set(level, request);
     return request;
@@ -46,6 +49,6 @@ export function createLevelPacks<Item extends { level: VocabularyLevel }>(
   return {
     load: (levels) => Promise.all(levels.map(loadLevel)).then(() => undefined),
     has: (level) => loaded.has(level),
-    items: () => vocabularyLevels.flatMap((level) => loaded.get(level) ?? [])
+    items: () => vocabularyLevels.flatMap((level) => loaded.get(level) ?? []),
   };
 }

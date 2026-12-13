@@ -12,7 +12,7 @@ let valid = true;
 for (const language of ['de', 'en']) {
   for (const level of levels) {
     const words = JSON.parse(
-      await readFile(resolve(projectRoot, 'src', 'lib', 'data', `words.${language}.${level}.json`), 'utf8')
+      await readFile(resolve(projectRoot, 'src', 'lib', 'data', `words.${language}.${level}.json`), 'utf8'),
     ) as string[];
     const entries = provenance.levels[level]?.[language] ?? [];
     const missing = words.filter((word) => !entries.some((entry) => entry.word === word));

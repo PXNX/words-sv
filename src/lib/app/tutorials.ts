@@ -6,7 +6,7 @@ const KEYS: Record<TutorialGame, string> = {
   circle: 'wordcircle-tutorial-state-v1',
   wordle: 'wordcircle-wordle-tutorial-v1',
   hangman: 'wordcircle-hangman-tutorial-v1',
-  taboo: 'wordcircle-taboo-tutorial-v1'
+  taboo: 'wordcircle-taboo-tutorial-v1',
 };
 
 export function tutorialSeen(game: TutorialGame): boolean {

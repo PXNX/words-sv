@@ -42,10 +42,11 @@ export function parseCheckpoints(raw: string | null): CheckpointResult[] {
       const { at, lang, level, scores } = entry as Record<string, unknown>;
       if (!Number.isSafeInteger(at) || !isLanguage(lang) || !isLevel(level)) return [];
       const clean: Partial<Record<Level, number>> = {};
-      if (scores && typeof scores === 'object') for (const key of LEVELS) {
-        const score = Number((scores as Record<string, unknown>)[key]);
-        if (Number.isFinite(score) && score >= -1 && score <= 1) clean[key] = score;
-      }
+      if (scores && typeof scores === 'object')
+        for (const key of LEVELS) {
+          const score = Number((scores as Record<string, unknown>)[key]);
+          if (Number.isFinite(score) && score >= -1 && score <= 1) clean[key] = score;
+        }
       return [{ at: at as number, lang, level, scores: clean }];
     });
   } catch {
@@ -59,7 +60,12 @@ export function checkpointsFor(results: readonly CheckpointResult[], lang: LangC
 }
 
 /** Due when there is no result yet or the interval for the daily goal has passed. */
-export function checkpointDue(results: readonly CheckpointResult[], lang: LangCode, now: number, dailyGoal = 8): boolean {
+export function checkpointDue(
+  results: readonly CheckpointResult[],
+  lang: LangCode,
+  now: number,
+  dailyGoal = 8,
+): boolean {
   const last = checkpointsFor(results, lang)[0];
   return !last || now - last.at >= checkpointIntervalDays(dailyGoal) * DAY_MS;
 }
@@ -71,9 +77,15 @@ export function nextCheckpointAt(results: readonly CheckpointResult[], lang: Lan
 }
 
 /** The last three results, oldest first, with the change from one to the next in levels. */
-export function checkpointTrend(results: readonly CheckpointResult[], lang: LangCode): Array<CheckpointResult & { change: number }> {
+export function checkpointTrend(
+  results: readonly CheckpointResult[],
+  lang: LangCode,
+): Array<CheckpointResult & { change: number }> {
   const recent = checkpointsFor(results, lang).slice(0, 3).reverse();
-  return recent.map((result, index) => ({ ...result, change: index ? LEVELS.indexOf(result.level) - LEVELS.indexOf(recent[index - 1]!.level) : 0 }));
+  return recent.map((result, index) => ({
+    ...result,
+    change: index ? LEVELS.indexOf(result.level) - LEVELS.indexOf(recent[index - 1]!.level) : 0,
+  }));
 }
 
 export function readCheckpoints(): CheckpointResult[] {

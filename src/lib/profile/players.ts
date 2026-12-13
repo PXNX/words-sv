@@ -5,7 +5,16 @@
  */
 import * as v from 'valibot';
 import { callApi } from '#lib/api/client.js';
-import { FriendAddSchema, FriendCodeSchema, FriendsSchema, FriendToggleSchema, FriendViewSchema, OkSchema, PlayerViewSchema, type PlayerCardSchema } from '#lib/api/schemas.js';
+import {
+  FriendAddSchema,
+  FriendCodeSchema,
+  FriendsSchema,
+  FriendToggleSchema,
+  FriendViewSchema,
+  OkSchema,
+  PlayerViewSchema,
+  type PlayerCardSchema,
+} from '#lib/api/schemas.js';
 import { settings } from '#lib/state/settings.svelte.js';
 import { deviceId } from '#lib/streak/clientStreak.js';
 import { readEarnedAchievements } from '#lib/progress/achievements.js';
@@ -22,7 +31,7 @@ export function myCard(): PlayerCard & { avatar: Record<string, string> } {
     avatar: { ...(settings.avatar ?? {}) } as Record<string, string>,
     achievements: readEarnedAchievements(),
     levels: [{ code: settings.lang, level: settings.vocabularyLevel }],
-    streak: settings.streak.streakCount
+    streak: settings.streak.streakCount,
   };
 }
 
@@ -32,8 +41,15 @@ export async function publishMyCard(from: { session: string } | { device: true }
   const card = myCard();
   const key = JSON.stringify(card);
   if (key === sentCard) return;
-  const body = 'session' in from ? { action: 'card', session: from.session, card } : { action: 'card', deviceId: deviceId(), card };
-  await callApi('/api/profile/players', OkSchema, { body }).then(() => { sentCard = key; }).catch(() => undefined);
+  const body =
+    'session' in from
+      ? { action: 'card', session: from.session, card }
+      : { action: 'card', deviceId: deviceId(), card };
+  await callApi('/api/profile/players', OkSchema, { body })
+    .then(() => {
+      sentCard = key;
+    })
+    .catch(() => undefined);
 }
 
 export function viewPlayer({ session, player }: Tablemate) {
@@ -41,7 +57,9 @@ export function viewPlayer({ session, player }: Tablemate) {
 }
 
 export function setFriend({ session, player }: Tablemate, friend: boolean) {
-  return callApi('/api/profile/players', FriendToggleSchema, { body: { action: friend ? 'add' : 'remove', session, player } });
+  return callApi('/api/profile/players', FriendToggleSchema, {
+    body: { action: friend ? 'add' : 'remove', session, player },
+  });
 }
 
 export function listFriends() {
@@ -54,18 +72,24 @@ export function removeFriend(code: string) {
 
 /** The code in the learner's own friend link; null until the device is signed in to Telegram. */
 export async function myFriendCode(): Promise<string | null> {
-  const reply = await callApi('/api/profile/players', FriendCodeSchema, { body: { action: 'code', deviceId: deviceId() } });
+  const reply = await callApi('/api/profile/players', FriendCodeSchema, {
+    body: { action: 'code', deviceId: deviceId() },
+  });
   return reply.code;
 }
 
 /** Who a friend link belongs to, and whether this device may add them. */
 export function viewFriendInvite(code: string) {
-  return callApi('/api/profile/players', FriendViewSchema, { body: { action: 'friendView', code, deviceId: deviceId() } });
+  return callApi('/api/profile/players', FriendViewSchema, {
+    body: { action: 'friendView', code, deviceId: deviceId() },
+  });
 }
 
 /** Adds the friend link's owner and is added back, so both sides see the friendship. */
 export function addFriendByCode(code: string) {
-  return callApi('/api/profile/players', FriendAddSchema, { body: { action: 'friendAdd', code, deviceId: deviceId() } });
+  return callApi('/api/profile/players', FriendAddSchema, {
+    body: { action: 'friendAdd', code, deviceId: deviceId() },
+  });
 }
 
 export type FriendInvite = v.InferOutput<typeof FriendViewSchema>;

@@ -4,7 +4,7 @@
  */
 export function shelfProgress(
   solved: Readonly<Record<string, Record<number, true>>>,
-  item: { id: string; questions: readonly unknown[] }
+  item: { id: string; questions: readonly unknown[] },
 ): { answered: number; total: number; done: boolean } {
   const total = item.questions.length;
   // Only indexes the text really has count, so stale saved progress cannot overshoot.

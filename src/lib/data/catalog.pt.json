@@ -1,553 +1,377 @@
 {
   "ABORDAGEM": {
-    "levels": [
-      "c1"
-    ]
+    "levels": ["c1"]
   },
   "ABRIR": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "Fazer uma porta deixar de estar fechada."
   },
   "ACEITAR": {
-    "levels": [
-      "b1"
-    ],
+    "levels": ["b1"],
     "definition": "Dizer sim a algo."
   },
   "ÁGUA": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "Líquido que se bebe.",
     "article": "a",
     "type": "Substantiv"
   },
   "ALCANÇAR": {
-    "levels": [
-      "b2"
-    ]
+    "levels": ["b2"]
   },
   "AMBIGUIDADE": {
-    "levels": [
-      "c2"
-    ]
+    "levels": ["c2"]
   },
   "AMIGO": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "Pessoa de quem gostamos.",
     "article": "o",
     "type": "Substantiv"
   },
   "ANO": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "Doze meses.",
     "article": "o",
     "type": "Substantiv"
   },
   "APOIAR": {
-    "levels": [
-      "b1"
-    ],
+    "levels": ["b1"],
     "definition": "Dar ajuda a alguém ou algo."
   },
   "ÁRVORE": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "Planta com tronco e ramos.",
     "article": "a",
     "type": "Substantiv"
   },
   "AVALIAR": {
-    "levels": [
-      "b1"
-    ],
+    "levels": ["b1"],
     "definition": "Julgar o valor de algo."
   },
   "BEBER": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "Engolir um líquido."
   },
   "CÃO": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "Animal doméstico que late.",
     "article": "o",
     "type": "Substantiv"
   },
   "CASA": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "Lugar onde uma pessoa mora.",
     "article": "a",
     "type": "Substantiv"
   },
   "CIDADE": {
-    "levels": [
-      "a2"
-    ]
+    "levels": ["a2"]
   },
   "COERÊNCIA": {
-    "levels": [
-      "c1"
-    ]
+    "levels": ["c1"]
   },
   "COMER": {
-    "levels": [
-      "a2"
-    ]
+    "levels": ["a2"]
   },
   "COMPRAR": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "Tomar algo pagando."
   },
   "CONCILIAR": {
-    "levels": [
-      "c2"
-    ]
+    "levels": ["c2"]
   },
   "CONFIAR": {
-    "levels": [
-      "b1"
-    ],
+    "levels": ["b1"],
     "definition": "Ter fé em alguém."
   },
   "CONSEQUÊNCIA": {
-    "levels": [
-      "b2"
-    ]
+    "levels": ["b2"]
   },
   "CONTROVÉRSIA": {
-    "levels": [
-      "c2"
-    ]
+    "levels": ["c2"]
   },
   "COSTUME": {
-    "levels": [
-      "b2"
-    ]
+    "levels": ["b2"]
   },
   "COZINHA": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "Lugar onde se prepara a comida.",
     "article": "a",
     "type": "Substantiv"
   },
   "CULTURA": {
-    "levels": [
-      "b2"
-    ]
+    "levels": ["b2"]
   },
   "DECIDIR": {
-    "levels": [
-      "b1"
-    ],
+    "levels": ["b1"],
     "definition": "Escolher depois de pensar."
   },
   "DESENVOLVER": {
-    "levels": [
-      "b2"
-    ]
+    "levels": ["b2"]
   },
   "DIA": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "Tempo de luz entre duas noites.",
     "article": "o",
     "type": "Substantiv"
   },
   "DORMIR": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "Descansar com os olhos fechados."
   },
   "EMPRESA": {
-    "levels": [
-      "b1"
-    ],
+    "levels": ["b1"],
     "definition": "Organização que produz bens ou serviços.",
     "article": "a",
     "type": "Substantiv"
   },
   "ENTENDER": {
-    "levels": [
-      "b1"
-    ]
+    "levels": ["b1"]
   },
   "ESCOLA": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "Lugar onde estudantes aprendem.",
     "article": "a",
     "type": "Substantiv"
   },
   "ESCOLHER": {
-    "levels": [
-      "b1"
-    ]
+    "levels": ["b1"]
   },
   "EVITAR": {
-    "levels": [
-      "b1"
-    ],
+    "levels": ["b1"],
     "definition": "Fazer com que algo não aconteça."
   },
   "EXIGÊNCIA": {
-    "levels": [
-      "c2"
-    ]
+    "levels": ["c2"]
   },
   "FALAR": {
-    "levels": [
-      "a2"
-    ]
+    "levels": ["a2"]
   },
   "FAMÍLIA": {
-    "levels": [
-      "a2"
-    ]
+    "levels": ["a2"]
   },
   "FECHAR": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "Deixar uma porta sem abertura."
   },
   "FUTURO": {
-    "levels": [
-      "b1"
-    ]
+    "levels": ["b1"]
   },
   "GATO": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "Pequeno animal doméstico que mia.",
     "article": "o",
     "type": "Substantiv"
   },
   "GATOS": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "Animais domésticos pequenos que miam."
   },
   "GRANDE": {
-    "levels": [
-      "a2"
-    ]
+    "levels": ["a2"]
   },
   "HOMEM": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "Pessoa adulta do sexo masculino.",
     "article": "o",
     "type": "Substantiv"
   },
   "HORA": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "Sessenta minutos.",
     "article": "a",
     "type": "Substantiv"
   },
   "IRMÃO": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "Filho dos mesmos pais.",
     "article": "o",
     "type": "Substantiv"
   },
   "JANELA": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "Abertura na parede para a luz.",
     "article": "a",
     "type": "Substantiv"
   },
   "LATA": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "Recipiente de metal.",
     "article": "a",
     "type": "Substantiv"
   },
   "LER": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "Entender um texto escrito."
   },
   "LIMA": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "Fruta cítrica verde; também uma ferramenta de metal."
   },
   "LIVRO": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "Conjunto de páginas para ler.",
     "article": "o",
     "type": "Substantiv"
   },
   "MÃE": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "Mulher que tem filhos.",
     "article": "a",
     "type": "Substantiv"
   },
   "MALA": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "Bolsa para levar objetos em uma viagem.",
     "article": "a",
     "type": "Substantiv"
   },
   "MANHÃ": {
-    "levels": [
-      "a2"
-    ]
+    "levels": ["a2"]
   },
   "MAR": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "Grande extensão de água salgada.",
     "article": "o",
     "type": "Substantiv"
   },
   "MATA": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "Conjunto de árvores e vegetação.",
     "article": "a",
     "type": "Substantiv"
   },
   "MATAR": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "Tirar a vida de alguém ou algo."
   },
   "MATERIAL": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "Substância ou conjunto de coisas usadas para uma atividade.",
     "article": "o",
     "type": "Substantiv"
   },
   "MIRA": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "Ponto para o qual se dirige a vista ou uma ação."
   },
   "MOTIVO": {
-    "levels": [
-      "b1"
-    ]
+    "levels": ["b1"]
   },
   "MUDAR": {
-    "levels": [
-      "b1"
-    ],
+    "levels": ["b1"],
     "definition": "Fazer algo diferente."
   },
   "MULHER": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "Pessoa adulta do sexo feminino.",
     "article": "a",
     "type": "Substantiv"
   },
   "NOITE": {
-    "levels": [
-      "a2"
-    ]
+    "levels": ["a2"]
   },
   "NUANCE": {
-    "levels": [
-      "c1"
-    ]
+    "levels": ["c1"]
   },
   "PAGAR": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "Dar dinheiro por algo."
   },
   "PAI": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "Homem que tem filhos.",
     "article": "o",
     "type": "Substantiv"
   },
   "PAÍS": {
-    "levels": [
-      "a2"
-    ]
+    "levels": ["a2"]
   },
   "PENSAR": {
-    "levels": [
-      "b1"
-    ],
+    "levels": ["b1"],
     "definition": "Usar a mente."
   },
   "PEQUENO": {
-    "levels": [
-      "a2"
-    ]
+    "levels": ["a2"]
   },
   "PREVER": {
-    "levels": [
-      "b1"
-    ],
+    "levels": ["b1"],
     "definition": "Pensar em algo antes que aconteça."
   },
   "PROJETO": {
-    "levels": [
-      "b1"
-    ]
+    "levels": ["b1"]
   },
   "QUESTÃO": {
-    "levels": [
-      "c1"
-    ]
+    "levels": ["c1"]
   },
   "RELEVANTE": {
-    "levels": [
-      "c1"
-    ]
+    "levels": ["c1"]
   },
   "REUNIÃO": {
-    "levels": [
-      "b1"
-    ],
+    "levels": ["b1"],
     "definition": "Encontro para falar de um tema.",
     "article": "a",
     "type": "Substantiv"
   },
   "RIMA": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "Semelhança de som no fim de palavras.",
     "article": "a",
     "type": "Substantiv"
   },
   "RIMAR": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "Ter som parecido no fim das palavras."
   },
   "SALÁRIO": {
-    "levels": [
-      "b1"
-    ],
+    "levels": ["b1"],
     "definition": "Dinheiro recebido pelo trabalho.",
     "article": "o",
     "type": "Substantiv"
   },
   "SEMANA": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "Sete dias seguidos.",
     "article": "a",
     "type": "Substantiv"
   },
   "SINTETIZAR": {
-    "levels": [
-      "c2"
-    ]
+    "levels": ["c2"]
   },
   "SOCIEDADE": {
-    "levels": [
-      "b2"
-    ]
+    "levels": ["b2"]
   },
   "SUSTENTÁVEL": {
-    "levels": [
-      "c1"
-    ]
+    "levels": ["c1"]
   },
   "SUTILEZA": {
-    "levels": [
-      "c2"
-    ]
+    "levels": ["c2"]
   },
   "TAMBÉM": {
-    "levels": [
-      "b1"
-    ]
+    "levels": ["b1"]
   },
   "TEMA": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "Assunto principal de um texto ou conversa.",
     "article": "o",
     "type": "Substantiv"
   },
   "TEMAS": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "Assuntos principais de um texto."
   },
   "TIRA": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "Puxa algo para perto de si."
   },
   "TIRAR": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "Puxar algo para perto de si."
   },
   "TRABALHO": {
-    "levels": [
-      "b1"
-    ]
+    "levels": ["b1"]
   },
   "VIAGEM": {
-    "levels": [
-      "a2"
-    ]
+    "levels": ["a2"]
   }
 }

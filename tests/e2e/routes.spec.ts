@@ -12,7 +12,7 @@ const routes = [
   '/grammar/topics',
   '/shadowing',
   '/speaking',
-  '/listening-lab'
+  '/listening-lab',
 ];
 
 test.describe('routes', () => {

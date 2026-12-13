@@ -6,15 +6,17 @@ const h = vi.hoisted(() => {
   return {
     model,
     checkLocalModel: vi.fn(async () => undefined),
-    loadLocalModel: vi.fn(async () => { model.status = 'ready'; }),
-    generateReply: vi.fn(async () => '{"score": 90, "issues": ["article"], "comment": "Gut geschrieben."}')
+    loadLocalModel: vi.fn(async () => {
+      model.status = 'ready';
+    }),
+    generateReply: vi.fn(async () => '{"score": 90, "issues": ["article"], "comment": "Gut geschrieben."}'),
   };
 });
 vi.mock('#lib/conversation/localModel.svelte.js', () => ({
   localModel: h.model,
   checkLocalModel: h.checkLocalModel,
   loadLocalModel: h.loadLocalModel,
-  generateReply: h.generateReply
+  generateReply: h.generateReply,
 }));
 
 import { ensureLlmGraderLoaded, gradeWithLlm, llmGraderReady } from '../src/lib/sentence/llmGrader';

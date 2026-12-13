@@ -18,7 +18,7 @@
     status = null,
     mode = 'fill',
     class: className = '',
-    children
+    children,
   }: {
     tag?: string | null;
     before?: string;
@@ -40,23 +40,35 @@
   class:is-wrong={status === 'wrong'}
   data-mode={mode}
 >
-  <span class="worksheet-holes absolute top-1/2 left-[clamp(0.5rem,2vw,0.7rem)] grid gap-[clamp(1.6rem,5vw,2.2rem)] -translate-y-1/2" aria-hidden="true"></span>
+  <span
+    class="worksheet-holes absolute top-1/2 left-[clamp(0.5rem,2vw,0.7rem)] grid gap-[clamp(1.6rem,5vw,2.2rem)] -translate-y-1/2"
+    aria-hidden="true"
+  ></span>
 
   {#if tag}
     <p class="worksheet-tag relative z-[1] m-0 inline-flex"><span>{tag}</span></p>
   {/if}
 
-  <p class="worksheet-line relative z-[1] m-0 max-w-full text-base-content text-[clamp(1.45rem,6.4vw,2.4rem)] font-normal tracking-[0.03em] leading-[1.35] wrap-anywhere" lang={lang} dir={direction}>
+  <p
+    class="worksheet-line relative z-[1] m-0 max-w-full text-base-content text-[clamp(1.45rem,6.4vw,2.4rem)] font-normal tracking-[0.03em] leading-[1.35] wrap-anywhere"
+    {lang}
+    dir={direction}
+  >
     {#if before}{before}{/if}
     {#if question}
       {#if highlight && after.includes(highlight)}
         {@const highlightIndex = after.indexOf(highlight)}
-        {after.slice(0, highlightIndex)}<mark class="worksheet-mark px-[0.12em] py-0">{highlight}</mark>{after.slice(highlightIndex + highlight.length)}
+        {after.slice(0, highlightIndex)}<mark class="worksheet-mark px-[0.12em] py-0">{highlight}</mark>{after.slice(
+          highlightIndex + highlight.length,
+        )}
       {:else}
         {after}
       {/if}
     {:else}
-      <span class="worksheet-gap relative inline-block z-0 min-w-[2.4ch] px-[0.35rem] py-0 text-[var(--mode-accent,var(--skill-grammar))] font-normal leading-[1.1]">___</span>{(/^[.,!?]/u).test(after) ? '' : ' '}{after}
+      <span
+        class="worksheet-gap relative inline-block z-0 min-w-[2.4ch] px-[0.35rem] py-0 text-[var(--mode-accent,var(--skill-grammar))] font-normal leading-[1.1]"
+        >___</span
+      >{(/^[.,!?]/u.test(after) ? '' : ' ')}{after}
     {/if}
   </p>
 
@@ -64,7 +76,12 @@
 
   {#if status}
     <!-- The verdict is announced by the feedback card below; this corner mark is only the stamp. -->
-    <span class="worksheet-stamp absolute top-[0.9rem] right-[0.9rem] z-[2] grid place-items-center w-[2.1rem] h-[2.1rem] text-[1.15rem] font-black leading-none rotate-[-12deg]" class:worksheet-stamp-right={status === 'correct'} class:worksheet-stamp-wrong={status === 'wrong'} aria-hidden="true">
+    <span
+      class="worksheet-stamp absolute top-[0.9rem] right-[0.9rem] z-[2] grid place-items-center w-[2.1rem] h-[2.1rem] text-[1.15rem] font-black leading-none rotate-[-12deg]"
+      class:worksheet-stamp-right={status === 'correct'}
+      class:worksheet-stamp-wrong={status === 'wrong'}
+      aria-hidden="true"
+    >
       {status === 'correct' ? '✓' : '✗'}
     </span>
   {/if}
@@ -79,7 +96,9 @@
       linear-gradient(180deg, rgba(255, 255, 255, 0.55), transparent 38%),
       repeating-linear-gradient(0deg, transparent 0 1.85rem, rgba(23, 42, 69, 0.055) 1.85rem calc(1.85rem + 1px));
     box-shadow: 4px 4px 0 var(--play-line, #172a45);
-    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    transition:
+      box-shadow 0.2s ease,
+      border-color 0.2s ease;
   }
   /* The red margin line of a ruled page, just inside the punched holes. */
   .worksheet::before {
@@ -106,7 +125,9 @@
       linear-gradient(180deg, rgba(255, 253, 247, 0.08), transparent 38%),
       repeating-linear-gradient(0deg, transparent 0 1.85rem, rgba(255, 253, 247, 0.055) 1.85rem calc(1.85rem + 1px));
   }
-  :global(html.dark) .worksheet::after { border-color: rgba(255, 253, 247, 0.14); }
+  :global(html.dark) .worksheet::after {
+    border-color: rgba(255, 253, 247, 0.14);
+  }
 
   /* Two punched holes down the margin. */
   .worksheet-holes::before,
@@ -118,7 +139,9 @@
     background: color-mix(in oklch, var(--ink) 10%, transparent);
     box-shadow: inset 1px 1px 2px rgba(23, 42, 69, 0.22);
   }
-  .worksheet-holes::before { order: -1; }
+  .worksheet-holes::before {
+    order: -1;
+  }
   :global(html.dark) .worksheet-holes::before,
   :global(html.dark) .worksheet-holes::after {
     background: rgba(0, 0, 0, 0.28);
@@ -164,7 +187,9 @@
     rotate: -1.5deg;
   }
   @keyframes worksheet-gap-pulse {
-    50% { border-bottom-color: color-mix(in oklch, var(--mode-accent, var(--skill-grammar)) 55%, transparent); }
+    50% {
+      border-bottom-color: color-mix(in oklch, var(--mode-accent, var(--skill-grammar)) 55%, transparent);
+    }
   }
 
   /* A word to notice inside a full sentence: a highlighter stroke. */
@@ -193,13 +218,29 @@
       4px 4px 0 color-mix(in oklch, var(--no) 40%, var(--play-line, #172a45));
     animation: worksheet-shake 0.38s ease;
   }
-  :global(html.dark) .worksheet.is-correct { box-shadow: 0 0 0 3px color-mix(in oklch, var(--go) 35%, transparent), 4px 4px 0 #0b1626; }
-  :global(html.dark) .worksheet.is-wrong { box-shadow: 0 0 0 3px color-mix(in oklch, var(--no) 30%, transparent), 4px 4px 0 #0b1626; }
+  :global(html.dark) .worksheet.is-correct {
+    box-shadow:
+      0 0 0 3px color-mix(in oklch, var(--go) 35%, transparent),
+      4px 4px 0 #0b1626;
+  }
+  :global(html.dark) .worksheet.is-wrong {
+    box-shadow:
+      0 0 0 3px color-mix(in oklch, var(--no) 30%, transparent),
+      4px 4px 0 #0b1626;
+  }
   @keyframes worksheet-shake {
-    20% { translate: -6px 0; }
-    40% { translate: 5px 0; }
-    60% { translate: -3px 0; }
-    80% { translate: 2px 0; }
+    20% {
+      translate: -6px 0;
+    }
+    40% {
+      translate: 5px 0;
+    }
+    60% {
+      translate: -3px 0;
+    }
+    80% {
+      translate: 2px 0;
+    }
   }
 
   /* The corner stamp: a round ink mark that lands with a small turn. */
@@ -209,9 +250,16 @@
     color: var(--no);
     animation: worksheet-stamp-in 0.4s var(--ease-spring) both;
   }
-  .worksheet-stamp-right { color: var(--go); rotate: 8deg; }
+  .worksheet-stamp-right {
+    color: var(--go);
+    rotate: 8deg;
+  }
   @keyframes worksheet-stamp-in {
-    from { opacity: 0; scale: 1.8; rotate: -30deg; }
+    from {
+      opacity: 0;
+      scale: 1.8;
+      rotate: -30deg;
+    }
   }
 
   /* Word order reads as a line of written text, so it sits left like a sentence on the page. */
@@ -227,16 +275,26 @@
   }
 
   @media (max-width: 420px) {
-    .worksheet { padding-inline-start: 1.6rem; }
-    .worksheet::before { inset-inline-start: 1.15rem; }
+    .worksheet {
+      padding-inline-start: 1.6rem;
+    }
+    .worksheet::before {
+      inset-inline-start: 1.15rem;
+    }
   }
 
   /* The page column is wide on a desktop; let the exercise page use it too. */
   @media (min-width: 1024px) {
-    .worksheet { width: min(100%, 36rem); }
+    .worksheet {
+      width: min(100%, 36rem);
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .worksheet-gap, .worksheet.is-wrong, .worksheet-stamp { animation: none; }
+    .worksheet-gap,
+    .worksheet.is-wrong,
+    .worksheet-stamp {
+      animation: none;
+    }
   }
 </style>

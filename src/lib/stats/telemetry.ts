@@ -12,7 +12,11 @@ const FLUSH_MS = 60_000;
 /** Usage statistics are on unless the learner objected in the settings (Art. 21 GDPR). */
 export function telemetryEnabled(): boolean {
   if (typeof localStorage === 'undefined') return false;
-  try { return localStorage.getItem(OFF_KEY) !== '1'; } catch { return true; }
+  try {
+    return localStorage.getItem(OFF_KEY) !== '1';
+  } catch {
+    return true;
+  }
 }
 
 /** Turning statistics off also drops what was collected locally and not sent yet. */
@@ -20,13 +24,26 @@ export function setTelemetryEnabled(enabled: boolean) {
   if (typeof localStorage === 'undefined') return;
   try {
     if (enabled) localStorage.removeItem(OFF_KEY);
-    else { localStorage.setItem(OFF_KEY, '1'); localStorage.removeItem(KEY); }
-  } catch { /* storage blocked */ }
+    else {
+      localStorage.setItem(OFF_KEY, '1');
+      localStorage.removeItem(KEY);
+    }
+  } catch {
+    /* storage blocked */
+  }
 }
 
 // `changedAt` marks buckets that grew since the last successful flush. Buckets are sent as absolute
 // day totals and the server keeps the larger value, so a retry or a lost response never counts twice.
-type Bucket = { day: string; mode: string; seconds: number; rounds: number; correct: number; wrong: number; changedAt?: number };
+type Bucket = {
+  day: string;
+  mode: string;
+  seconds: number;
+  rounds: number;
+  correct: number;
+  wrong: number;
+  changedAt?: number;
+};
 type Store = { buckets: Bucket[]; lastFlushAt: number };
 
 /** The learner's local calendar day (the streak uses the same), not the UTC one. */
@@ -50,7 +67,11 @@ function read(): Store {
 
 function write(store: Store) {
   if (typeof localStorage === 'undefined') return;
-  try { localStorage.setItem(KEY, JSON.stringify(store)); } catch { /* quota */ }
+  try {
+    localStorage.setItem(KEY, JSON.stringify(store));
+  } catch {
+    /* quota */
+  }
 }
 
 function upsert(mode: string, patch: Partial<Pick<Bucket, 'seconds' | 'rounds' | 'correct' | 'wrong'>>) {
@@ -58,7 +79,10 @@ function upsert(mode: string, patch: Partial<Pick<Bucket, 'seconds' | 'rounds' |
   const store = read();
   const day = dayKey();
   let b = store.buckets.find((x) => x.day === day && x.mode === mode);
-  if (!b) { b = { day, mode, seconds: 0, rounds: 0, correct: 0, wrong: 0 }; store.buckets.push(b); }
+  if (!b) {
+    b = { day, mode, seconds: 0, rounds: 0, correct: 0, wrong: 0 };
+    store.buckets.push(b);
+  }
   b.seconds += Math.max(0, Math.round(patch.seconds ?? 0));
   b.rounds += Math.max(0, Math.round(patch.rounds ?? 0));
   b.correct += Math.max(0, Math.round(patch.correct ?? 0));
@@ -93,11 +117,18 @@ async function maybeFlush(force = false) {
   if (changed.length === 0) return;
   flushing = true;
   try {
-    const events = changed.map(({ day, mode, seconds, rounds, correct, wrong }) => ({ day, mode, seconds, rounds, correct, wrong }));
+    const events = changed.map(({ day, mode, seconds, rounds, correct, wrong }) => ({
+      day,
+      mode,
+      seconds,
+      rounds,
+      correct,
+      wrong,
+    }));
     const res = await fetch('/api/stats/ingest', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ deviceId: deviceId(), events })
+      body: JSON.stringify({ deviceId: deviceId(), events }),
     });
     if (res.ok) {
       // Re-read: answers recorded while the request ran must not be overwritten by the old copy.
@@ -127,7 +158,10 @@ export function startModeTimer(mode: string) {
   const onVis = () => {
     if (document.visibilityState !== 'visible') {
       const start = timers.get(mode);
-      if (start) { recordModeSeconds(mode, (Date.now() - start) / 1000); timers.set(mode, Date.now()); }
+      if (start) {
+        recordModeSeconds(mode, (Date.now() - start) / 1000);
+        timers.set(mode, Date.now());
+      }
     } else {
       timers.set(mode, Date.now());
     }

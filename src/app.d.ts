@@ -3,7 +3,7 @@
 
 // `wawoff2` ships no types; the build scripts only decompress woff2 fonts with it.
 declare module 'wawoff2' {
-	export function decompress(input: Uint8Array): Promise<Uint8Array>;
+  export function decompress(input: Uint8Array): Promise<Uint8Array>;
 }
 
 // Injected by vite.config.ts from package.json.

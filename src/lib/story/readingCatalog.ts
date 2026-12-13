@@ -23,7 +23,12 @@ export type ReadingItem = {
  * lists are already chosen for the language and level (see levelSelect.ts); this file stays free
  * of the corpus so pages that only need the catalog's shape do not load every story.
  */
-export function readingCatalog(readingTexts: readonly ReadingText[], levelStories: readonly Story[], language: Language, name: string): ReadingItem[] {
+export function readingCatalog(
+  readingTexts: readonly ReadingText[],
+  levelStories: readonly Story[],
+  language: Language,
+  name: string,
+): ReadingItem[] {
   const texts: ReadingItem[] = readingTexts.map((text) => ({
     id: text.id,
     kind: 'text',
@@ -34,8 +39,10 @@ export function readingCatalog(readingTexts: readonly ReadingText[], levelStorie
     subtitle: text.subtitle,
     language,
     blocks: text.blocks,
-    questions: text.questions.map((question, index) => questionView(question.prompt, question.options, `${text.id}:${index}`)),
-    keyWords: text.keyWords ?? []
+    questions: text.questions.map((question, index) =>
+      questionView(question.prompt, question.options, `${text.id}:${index}`),
+    ),
+    keyWords: text.keyWords ?? [],
   }));
 
   const stories: ReadingItem[] = levelStories
@@ -53,7 +60,7 @@ export function readingCatalog(readingTexts: readonly ReadingText[], levelStorie
         language,
         blocks: prose.blocks,
         questions: prose.questions,
-        keyWords: []
+        keyWords: [],
       } satisfies ReadingItem;
     });
 

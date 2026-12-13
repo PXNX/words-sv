@@ -51,7 +51,11 @@ export function pick() { return items; }
   });
 
   it('reports a file without levelled entries', () => {
-    expect(sliceByLevel('export const list = [1, 2];', 'a1')).toEqual({ code: 'export const list = [1, 2];', kept: 0, dropped: 0 });
+    expect(sliceByLevel('export const list = [1, 2];', 'a1')).toEqual({
+      code: 'export const list = [1, 2];',
+      kept: 0,
+      dropped: 0,
+    });
   });
 });
 
@@ -59,7 +63,7 @@ describe('the corpus, cut by level', () => {
   const corpora = [
     { name: 'stories', all: stories.filter((story) => !germanStories.includes(story)) },
     { name: 'germanStories', all: germanStories },
-    { name: 'readingTexts', all: readingTexts }
+    { name: 'readingTexts', all: readingTexts },
   ];
 
   for (const { name, all } of corpora) {
@@ -71,8 +75,13 @@ describe('the corpus, cut by level', () => {
         const sliced = sliceByLevel(source, level);
         expect(sliced.kept, `${name} ${level}`).toBe(expected.length);
         // Entry ids sit on their own line; nested objects have none.
-        expect(idsIn(sliced.code).filter((id) => expected.includes(id)).sort()).toEqual([...expected].sort());
-        for (const other of all.filter((entry) => entry.level !== level)) expect(sliced.code.includes(`id: '${other.id}'`), `${other.id} in ${level}`).toBe(false);
+        expect(
+          idsIn(sliced.code)
+            .filter((id) => expected.includes(id))
+            .sort(),
+        ).toEqual([...expected].sort());
+        for (const other of all.filter((entry) => entry.level !== level))
+          expect(sliced.code.includes(`id: '${other.id}'`), `${other.id} in ${level}`).toBe(false);
         total += sliced.kept;
       }
       expect(total).toBe(all.length);

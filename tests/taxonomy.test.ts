@@ -1,5 +1,13 @@
 import { describe, expect, expectTypeOf, it } from 'vitest';
-import { ALL_FEATURE_KEYS, featureKey, isFeatureKey, labelKey, migrateFeatureKey, parseFeatureKey, type FeatureKey } from '../src/lib/grammar/taxonomy';
+import {
+  ALL_FEATURE_KEYS,
+  featureKey,
+  isFeatureKey,
+  labelKey,
+  migrateFeatureKey,
+  parseFeatureKey,
+  type FeatureKey,
+} from '../src/lib/grammar/taxonomy';
 import { assertNever, isItemId, isLevel, itemId, type ItemId, type Skill } from '../src/lib/domain/types';
 
 describe('grammar taxonomy', () => {
@@ -92,7 +100,9 @@ describe('grammar taxonomy', () => {
     expect(parseFeatureKey(key)).toEqual({ lang: 'de', pos: 'adjective', category: 'declension', value: 'schwach' });
     expect(migrateFeatureKey(key)).toBe(key);
     expect(migrateFeatureKey('de:verb:mood:conjunctive')).toBeNull();
-    expect(labelKey(featureKey('de', 'verb', 'mood', 'konjunktiv-ii'))).toBe('grammar_feature_de_verb_mood_konjunktiv_ii');
+    expect(labelKey(featureKey('de', 'verb', 'mood', 'konjunktiv-ii'))).toBe(
+      'grammar_feature_de_verb_mood_konjunktiv_ii',
+    );
   });
 });
 
@@ -111,8 +121,15 @@ describe('domain types', () => {
     expect(isLevel('B2')).toBe(false);
     const describeSkill = (skill: Skill) => {
       switch (skill) {
-        case 'vocab': case 'grammar': case 'reading': case 'listening': case 'speaking': case 'writing': return skill;
-        default: return assertNever(skill);
+        case 'vocab':
+        case 'grammar':
+        case 'reading':
+        case 'listening':
+        case 'speaking':
+        case 'writing':
+          return skill;
+        default:
+          return assertNever(skill);
       }
     };
     expect(describeSkill('reading')).toBe('reading');
@@ -125,8 +142,12 @@ describe('feature labels', () => {
     const { readFileSync } = await import('node:fs');
     const { labelKeys } = await import('../src/lib/grammar/taxonomy');
     for (const locale of ['de', 'en']) {
-      const messages = JSON.parse(readFileSync(new URL(`../messages/${locale}.json`, import.meta.url), 'utf8')) as Record<string, string>;
-      const missing = ALL_FEATURE_KEYS.flatMap((key) => Object.values(labelKeys(key)).filter((label) => !messages[label]));
+      const messages = JSON.parse(
+        readFileSync(new URL(`../messages/${locale}.json`, import.meta.url), 'utf8'),
+      ) as Record<string, string>;
+      const missing = ALL_FEATURE_KEYS.flatMap((key) =>
+        Object.values(labelKeys(key)).filter((label) => !messages[label]),
+      );
       expect(missing).toEqual([]);
     }
   });

@@ -4,13 +4,23 @@ import { reviewKey, type ReviewEntry, type ReviewLedger } from '../src/lib/revie
 import { DAY_MS } from '../src/lib/review/scheduler';
 
 const now = Date.UTC(2026, 10, 11);
-const entry = (overrides: Partial<ReviewEntry>): ReviewEntry => ({ repetitions: 3, dueAt: now + DAY_MS, lapses: 0, source: 'vocab', updatedAt: now, stability: 5, difficulty: 5, lastReviewAt: now - DAY_MS, ...overrides });
+const entry = (overrides: Partial<ReviewEntry>): ReviewEntry => ({
+  repetitions: 3,
+  dueAt: now + DAY_MS,
+  lapses: 0,
+  source: 'vocab',
+  updatedAt: now,
+  stability: 5,
+  difficulty: 5,
+  lastReviewAt: now - DAY_MS,
+  ...overrides,
+});
 const ledger: ReviewLedger = {
   [reviewKey('de', 'HAUS')]: entry({ stability: 40 }),
   [reviewKey('de', 'BAUM')]: entry({ stability: 5 }),
   [reviewKey('de', 'AUTO')]: entry({ repetitions: 1, stability: 0.5, dueAt: now - 1000 }),
   [reviewKey('de', 'ZUG')]: entry({ totalLapses: 7 }),
-  [reviewKey('en', 'TREE')]: entry({ stability: 40 })
+  [reviewKey('en', 'TREE')]: entry({ stability: 40 }),
 };
 
 describe('memory map', () => {
@@ -33,7 +43,7 @@ describe('memory map', () => {
     expect(fresh).toMatchObject({ stage: 'new', strength: 0, dueAt: null, due: false });
   });
 
-  it('only reads the learner\'s language', () => {
+  it("only reads the learner's language", () => {
     expect(buildMemoryMap('en', ['tree', 'house'], ledger, now).counts).toMatchObject({ mature: 1, new: 1 });
     expect(buildMemoryMap('de', [], ledger, now)).toMatchObject({ tiles: [], due: 0, covered: 0 });
   });

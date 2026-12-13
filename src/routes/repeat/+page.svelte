@@ -27,7 +27,7 @@
     grammar: m.repeat_group_grammar({}, { locale: settings.interfaceLocale }),
     pronunciation: m.repeat_group_pronunciation({}, { locale: settings.interfaceLocale }),
     story: m.repeat_group_story({}, { locale: settings.interfaceLocale }),
-    listening: m.repeat_group_listening({}, { locale: settings.interfaceLocale })
+    listening: m.repeat_group_listening({}, { locale: settings.interfaceLocale }),
   });
 
   let entries = $state<DueEntry[]>([]);
@@ -76,9 +76,18 @@
   <title>{labels.title} · WordCircle</title>
 </svelte:head>
 
-<section class="flex-1 min-h-0 m-0 px-[clamp(1rem,5vw,2rem)] pb-[clamp(1rem,5vw,2rem)] pt-[clamp(2.9rem,10vw,3.6rem)] overflow-x-hidden overflow-y-auto bg-transparent" dir={interfaceDirection} lang={settings.interfaceLocale} aria-label={labels.title}>
+<section
+  class="flex-1 min-h-0 m-0 px-[clamp(1rem,5vw,2rem)] pb-[clamp(1rem,5vw,2rem)] pt-[clamp(2.9rem,10vw,3.6rem)] overflow-x-hidden overflow-y-auto bg-transparent"
+  dir={interfaceDirection}
+  lang={settings.interfaceLocale}
+  aria-label={labels.title}
+>
   <p class="m-0 text-center text-accent text-[.8125rem] font-black tracking-[.14em] uppercase">{labels.kicker}</p>
-  <h1 class="m-0 mt-[.2rem] text-center text-base-content font-['DM_Serif_Display',serif] text-[clamp(1.7rem,7vw,2.4rem)] font-normal tracking-[-.03em] leading-none">{labels.title}</h1>
+  <h1
+    class="m-0 mt-[.2rem] text-center text-base-content font-['DM_Serif_Display',serif] text-[clamp(1.7rem,7vw,2.4rem)] font-normal tracking-[-.03em] leading-none"
+  >
+    {labels.title}
+  </h1>
 
   {#if ready && entries.length === 0}
     <div class="panel-play mt-[1.2rem] px-[.9rem] py-[.8rem]">
@@ -86,9 +95,13 @@
     </div>
   {:else}
     <div class="panel-play mt-[1.2rem] px-4 pt-[.9rem] pb-4">
-      <p class="m-0 text-base-content font-['DM_Serif_Display',serif] text-[1.6rem] font-normal leading-tight">{labels.due(entries.length)}</p>
+      <p class="m-0 text-base-content font-['DM_Serif_Display',serif] text-[1.6rem] font-normal leading-tight">
+        {labels.due(entries.length)}
+      </p>
       {#if sessionWords > 0}
-        <a class="btn-play btn-play-ink mt-[.8rem] w-full justify-center" href="/vocab?due=1"><IconReplay class="w-[1rem] h-[1rem]" aria-hidden="true" />{labels.mixed(sessionWords)}</a>
+        <a class="btn-play btn-play-ink mt-[.8rem] w-full justify-center" href="/vocab?due=1"
+          ><IconReplay class="w-[1rem] h-[1rem]" aria-hidden="true" />{labels.mixed(sessionWords)}</a
+        >
       {:else}
         <p class="m-0 mt-[.8rem] text-base-content/60 text-[.84rem] font-bold leading-[1.4]">{labels.noWords}</p>
       {/if}
@@ -98,10 +111,15 @@
       {#each groups as group, groupIndex (group.source)}
         {@const groupEntries = entries.filter(({ entry }) => entry.source === group.source)}
         <li style={`--i:${groupIndex}`}>
-          <a class="card-play flex w-full items-center justify-between gap-3 px-[.8rem] py-[.65rem]" href={sourceHref(group.source)}>
+          <a
+            class="card-play flex w-full items-center justify-between gap-3 px-[.8rem] py-[.65rem]"
+            href={sourceHref(group.source)}
+          >
             <span class="min-w-0">
               <strong class="block text-base-content text-[.95rem] font-extrabold">{sourceLabel(group.source)}</strong>
-              <small class="block mt-[.1rem] text-base-content/55 text-[.8125rem] font-bold">{labels.groupCount(group.count)}</small>
+              <small class="block mt-[.1rem] text-base-content/55 text-[.8125rem] font-bold"
+                >{labels.groupCount(group.count)}</small
+              >
             </span>
             <IconChevronRight class="w-[1.1rem] h-[1.1rem] flex-none text-accent rtl:rotate-180" aria-hidden="true" />
           </a>
@@ -109,13 +127,21 @@
             {#each groupEntries.slice(0, 8) as { item } (item)}
               <li>
                 {#if group.source === 'vocab' || group.source === 'reading'}
-                  <a class="repeat-word" href={`/dictionary?word=${encodeURIComponent(itemLabel(item))}`}><GenderedWord word={itemLabel(item)} language={settings.lang} /></a>
+                  <a class="repeat-word" href={`/dictionary?word=${encodeURIComponent(itemLabel(item))}`}
+                    ><GenderedWord word={itemLabel(item)} language={settings.lang} /></a
+                  >
                 {:else}
-                  <span class="repeat-word" lang={settings.lang} dir={scriptDirection(settings.lang)}>{spokenWord(settings.lang, itemLabel(item))}</span>
+                  <span class="repeat-word" lang={settings.lang} dir={scriptDirection(settings.lang)}
+                    >{spokenWord(settings.lang, itemLabel(item))}</span
+                  >
                 {/if}
               </li>
             {/each}
-            {#if groupEntries.length > 8}<li class="px-[.45rem] py-[.14rem] text-base-content/50 text-[.8125rem] font-bold">+{groupEntries.length - 8}</li>{/if}
+            {#if groupEntries.length > 8}<li
+                class="px-[.45rem] py-[.14rem] text-base-content/50 text-[.8125rem] font-bold"
+              >
+                +{groupEntries.length - 8}
+              </li>{/if}
           </ul>
         </li>
       {/each}
@@ -125,10 +151,37 @@
 
 <style>
   /* Tablets and desktops put the groups side by side; phones keep one card per row. */
-  @media (min-width:900px) { .repeat-groups { grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; column-gap:.7rem; } }
+  @media (min-width: 900px) {
+    .repeat-groups {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+      column-gap: 0.7rem;
+    }
+  }
   /* At least 24px tall, so a chip is a comfortable target on a phone. */
-  .repeat-word { display:inline-block;padding:.25rem .45rem;border:1px solid color-mix(in oklch,currentColor 15%,transparent);border-radius:999px;background:color-mix(in oklch,currentColor 6%,transparent);color:color-mix(in oklch,currentColor 70%,transparent);font-size:.8125rem;font-weight:700;line-height:1.2;text-decoration:none;transition:background-color .15s ease,color .15s ease; }
-  a.repeat-word:hover { background:color-mix(in oklch,currentColor 12%,transparent);color:inherit; }
+  .repeat-word {
+    display: inline-block;
+    padding: 0.25rem 0.45rem;
+    border: 1px solid color-mix(in oklch, currentColor 15%, transparent);
+    border-radius: 999px;
+    background: color-mix(in oklch, currentColor 6%, transparent);
+    color: color-mix(in oklch, currentColor 70%, transparent);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: none;
+    transition:
+      background-color 0.15s ease,
+      color 0.15s ease;
+  }
+  a.repeat-word:hover {
+    background: color-mix(in oklch, currentColor 12%, transparent);
+    color: inherit;
+  }
   /* Only the linked chips open the dictionary; a plain word drops the button look. */
-  span.repeat-word { border-color:transparent;background:none;padding-inline:.2rem; }
+  span.repeat-word {
+    border-color: transparent;
+    background: none;
+    padding-inline: 0.2rem;
+  }
 </style>

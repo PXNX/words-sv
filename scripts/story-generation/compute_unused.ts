@@ -11,7 +11,9 @@ const content = readFileSync('src/lib/story/germanStories.ts', 'utf8');
 
 const levels = ['a1', 'a2', 'b1', 'b2', 'c1', 'c2'];
 const used: Record<string, Set<string>> = {};
-levels.forEach((l) => { used[l] = new Set<string>(); });
+levels.forEach((l) => {
+  used[l] = new Set<string>();
+});
 
 let currentLevel: string | null = null;
 // Process line by line

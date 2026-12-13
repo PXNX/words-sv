@@ -31,11 +31,16 @@
           friend = reply.friend;
           status = 'ready';
         })
-        .catch(() => { if (mine === token) status = 'failed'; });
+        .catch(() => {
+          if (mine === token) status = 'failed';
+        });
     });
   });
   $effect(() => {
-    if (!open) untrack(() => { player = null; });
+    if (!open)
+      untrack(() => {
+        player = null;
+      });
   });
 
   async function toggle(next: boolean) {

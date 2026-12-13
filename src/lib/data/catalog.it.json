@@ -1,539 +1,371 @@
 {
   "ABITUDINE": {
-    "levels": [
-      "b2"
-    ]
+    "levels": ["b2"]
   },
   "ALBERO": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "Pianta con tronco e rami.",
     "article": "l’",
     "type": "Substantiv"
   },
   "AMARE": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "Provare affetto profondo per qualcuno o qualcosa."
   },
   "AMBIGUITÀ": {
-    "levels": [
-      "c2"
-    ]
+    "levels": ["c2"]
   },
   "AMICO": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "Persona a cui si vuole bene.",
     "article": "l’",
     "type": "Substantiv"
   },
   "ANNO": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "Dodici mesi.",
     "article": "l’",
     "type": "Substantiv"
   },
   "APRIRE": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "Rendere una porta non chiusa."
   },
   "AREA": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "Spazio o zona delimitata.",
     "article": "l’",
     "type": "Substantiv"
   },
   "ARTE": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "Espressione creativa con forme, suoni o immagini.",
     "article": "l’",
     "type": "Substantiv"
   },
   "AZIENDA": {
-    "levels": [
-      "b1"
-    ],
+    "levels": ["b1"],
     "definition": "Impresa che produce beni o servizi.",
     "article": "l’",
     "type": "Substantiv"
   },
   "BERE": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "Mandare giù un liquido."
   },
   "CANE": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "Animale domestico che abbaia.",
     "article": "il",
     "type": "Substantiv"
   },
   "CAPIRE": {
-    "levels": [
-      "b1"
-    ]
+    "levels": ["b1"]
   },
   "CASA": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "Luogo in cui si abita.",
     "article": "la",
     "type": "Substantiv"
   },
   "CERCARE": {
-    "levels": [
-      "b1"
-    ],
+    "levels": ["b1"],
     "definition": "Provare a trovare qualcosa."
   },
   "CITTÀ": {
-    "levels": [
-      "a2"
-    ]
+    "levels": ["a2"]
   },
   "COERENZA": {
-    "levels": [
-      "c1"
-    ]
+    "levels": ["c1"]
   },
   "CONCILIARE": {
-    "levels": [
-      "c2"
-    ]
+    "levels": ["c2"]
   },
   "CONSEGUENZA": {
-    "levels": [
-      "b2"
-    ]
+    "levels": ["b2"]
   },
   "CONTROVERSIA": {
-    "levels": [
-      "c2"
-    ]
+    "levels": ["c2"]
   },
   "CREDERE": {
-    "levels": [
-      "b1"
-    ],
+    "levels": ["b1"],
     "definition": "Pensare che sia vero."
   },
   "CUCINA": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "Stanza dove si prepara il cibo.",
     "article": "la",
     "type": "Substantiv"
   },
   "CULTURA": {
-    "levels": [
-      "b2"
-    ]
+    "levels": ["b2"]
   },
   "DONNA": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "Persona adulta di sesso femminile.",
     "article": "la",
     "type": "Substantiv"
   },
   "DORMIRE": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "Riposare con gli occhi chiusi."
   },
   "DUBBIO": {
-    "levels": [
-      "b1"
-    ],
+    "levels": ["b1"],
     "definition": "Incertezza tra due cose.",
     "article": "il",
     "type": "Substantiv"
   },
   "DUREVOLE": {
-    "levels": [
-      "c1"
-    ]
+    "levels": ["c1"]
   },
   "ERRORE": {
-    "levels": [
-      "b1"
-    ],
+    "levels": ["b1"],
     "definition": "Cosa fatta in modo sbagliato.",
     "article": "l’",
     "type": "Substantiv"
   },
   "ESIGENZA": {
-    "levels": [
-      "c2"
-    ]
+    "levels": ["c2"]
   },
   "FACILE": {
-    "levels": [
-      "b1"
-    ],
+    "levels": ["b1"],
     "definition": "Semplice da fare."
   },
   "FAMIGLIA": {
-    "levels": [
-      "a2"
-    ]
+    "levels": ["a2"]
   },
   "FELICE": {
-    "levels": [
-      "b1"
-    ],
+    "levels": ["b1"],
     "definition": "Che prova gioia."
   },
   "FIDUCIA": {
-    "levels": [
-      "b1"
-    ],
+    "levels": ["b1"],
     "definition": "Fede in una persona.",
     "article": "la",
     "type": "Substantiv"
   },
   "FIGLIO": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "Bambino di un genitore.",
     "article": "il",
     "type": "Substantiv"
   },
   "FUTURO": {
-    "levels": [
-      "b1"
-    ]
+    "levels": ["b1"]
   },
   "GATTO": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "Piccolo animale domestico che miagola.",
     "article": "il",
     "type": "Substantiv"
   },
   "GIORNO": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "Tempo di luce tra due notti.",
     "article": "il",
     "type": "Substantiv"
   },
   "GRANDE": {
-    "levels": [
-      "a2"
-    ]
+    "levels": ["a2"]
   },
   "LAVORO": {
-    "levels": [
-      "b1"
-    ]
+    "levels": ["b1"]
   },
   "LEGGERE": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "Capire un testo scritto."
   },
   "LIBERO": {
-    "levels": [
-      "b1"
-    ],
+    "levels": ["b1"],
     "definition": "Che può fare ciò che vuole."
   },
   "LIBRO": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "Insieme di pagine da leggere.",
     "article": "il",
     "type": "Substantiv"
   },
   "MANGIARE": {
-    "levels": [
-      "a2"
-    ]
+    "levels": ["a2"]
   },
   "MARE": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "Grande distesa di acqua salata.",
     "article": "il",
     "type": "Substantiv"
   },
   "MAREA": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "Movimento periodico del livello del mare."
   },
   "MARITO": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "Uomo sposato.",
     "article": "il",
     "type": "Substantiv"
   },
   "MATERIA": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "Argomento o sostanza di cui si parla.",
     "article": "la",
     "type": "Substantiv"
   },
   "MATTINA": {
-    "levels": [
-      "a2"
-    ]
+    "levels": ["a2"]
   },
   "MESE": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "Una parte dell’anno.",
     "article": "il",
     "type": "Substantiv"
   },
   "MIRA": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "Punto verso cui si dirige uno sguardo o un’azione."
   },
   "MOGLIE": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "Donna sposata.",
     "article": "la",
     "type": "Substantiv"
   },
   "MOTIVO": {
-    "levels": [
-      "b1"
-    ]
+    "levels": ["b1"]
   },
   "NONNA": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "Madre di un genitore.",
     "article": "la",
     "type": "Substantiv"
   },
   "NONNO": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "Padre di un genitore.",
     "article": "il",
     "type": "Substantiv"
   },
   "ORA": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "Sessanta minuti.",
     "article": "l’",
     "type": "Substantiv"
   },
   "PAESE": {
-    "levels": [
-      "a2"
-    ]
+    "levels": ["a2"]
   },
   "PAGARE": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "Dare soldi per qualcosa."
   },
   "PARLARE": {
-    "levels": [
-      "a2"
-    ]
+    "levels": ["a2"]
   },
   "PAURA": {
-    "levels": [
-      "b1"
-    ],
+    "levels": ["b1"],
     "definition": "Sensazione davanti a un pericolo.",
     "article": "la",
     "type": "Substantiv"
   },
   "PERCORSO": {
-    "levels": [
-      "c1"
-    ]
+    "levels": ["c1"]
   },
   "PICCOLO": {
-    "levels": [
-      "a2"
-    ]
+    "levels": ["a2"]
   },
   "PROGETTO": {
-    "levels": [
-      "b1"
-    ]
+    "levels": ["b1"]
   },
   "QUESTIONE": {
-    "levels": [
-      "c1"
-    ]
+    "levels": ["c1"]
   },
   "RATA": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "Roditore notturno che rosicchia il cibo."
   },
   "RILEVANTE": {
-    "levels": [
-      "c1"
-    ]
+    "levels": ["c1"]
   },
   "RIMA": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "Somiglianza di suono alla fine di due parole.",
     "article": "la",
     "type": "Substantiv"
   },
   "RIUSCIRE": {
-    "levels": [
-      "b2"
-    ]
+    "levels": ["b2"]
   },
   "SCEGLIERE": {
-    "levels": [
-      "b1"
-    ]
+    "levels": ["b1"]
   },
   "SCELTA": {
-    "levels": [
-      "b1"
-    ],
+    "levels": ["b1"],
     "definition": "Decisione tra più cose.",
     "article": "la",
     "type": "Substantiv"
   },
   "SCUOLA": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "Luogo in cui gli studenti imparano.",
     "article": "la",
     "type": "Substantiv"
   },
   "SERA": {
-    "levels": [
-      "a2"
-    ]
+    "levels": ["a2"]
   },
   "SFUMATURA": {
-    "levels": [
-      "c1"
-    ]
+    "levels": ["c1"]
   },
   "SINTETIZZARE": {
-    "levels": [
-      "c2"
-    ]
+    "levels": ["c2"]
   },
   "SOCIETÀ": {
-    "levels": [
-      "b2"
-    ]
+    "levels": ["b2"]
   },
   "SOLDI": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "Moneta per comprare cose.",
     "article": "i",
     "type": "Substantiv"
   },
   "SORELLA": {
-    "levels": [
-      "a2"
-    ],
+    "levels": ["a2"],
     "definition": "Figlia degli stessi genitori.",
     "article": "la",
     "type": "Substantiv"
   },
   "SOTTIGLIEZZA": {
-    "levels": [
-      "c2"
-    ]
+    "levels": ["c2"]
   },
   "SPESSO": {
-    "levels": [
-      "b1"
-    ]
+    "levels": ["b1"]
   },
   "SVILUPPO": {
-    "levels": [
-      "b2"
-    ]
+    "levels": ["b2"]
   },
   "TEMA": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "Argomento principale di un discorso o di un testo.",
     "article": "il",
     "type": "Substantiv"
   },
   "TIRA": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "Muove qualcosa verso di sé."
   },
   "UFFICIO": {
-    "levels": [
-      "b1"
-    ],
+    "levels": ["b1"],
     "definition": "Luogo dove si lavora.",
     "article": "l’",
     "type": "Substantiv"
   },
   "UOMO": {
-    "levels": [
-      "a1"
-    ],
+    "levels": ["a1"],
     "definition": "Persona adulta di sesso maschile.",
     "article": "l’",
     "type": "Substantiv"
   },
   "VIAGGIO": {
-    "levels": [
-      "a2"
-    ]
+    "levels": ["a2"]
   }
 }

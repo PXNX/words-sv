@@ -5,7 +5,10 @@
  */
 export type PronunciationKeyAction = 'play' | 'mic' | 'next' | 'definition' | null;
 
-export function pronunciationKeyAction(key: string, state: { speaking: boolean; micSupported: boolean }): PronunciationKeyAction {
+export function pronunciationKeyAction(
+  key: string,
+  state: { speaking: boolean; micSupported: boolean },
+): PronunciationKeyAction {
   if (key === ' ') return state.speaking ? null : 'play';
   switch (key.toLowerCase()) {
     case 'l':

@@ -28,7 +28,12 @@ export type MemoryMap = {
 export const MEMORY_STAGES: readonly ItemStage[] = ['mature', 'young', 'learning', 'leech', 'new'];
 const STAGE_ORDER: Record<ItemStage, number> = { mature: 0, young: 1, learning: 2, leech: 3, new: 4 };
 
-export function buildMemoryMap(language: string, words: readonly string[], ledger: ReviewLedger, now: number = Date.now()): MemoryMap {
+export function buildMemoryMap(
+  language: string,
+  words: readonly string[],
+  ledger: ReviewLedger,
+  now: number = Date.now(),
+): MemoryMap {
   const counts: Record<ItemStage, number> = { new: 0, learning: 0, young: 0, mature: 0, leech: 0 };
   const seen = new Set<string>();
   const tiles: MemoryTile[] = [];
@@ -44,16 +49,18 @@ export function buildMemoryMap(language: string, words: readonly string[], ledge
       stage,
       strength: entry ? currentRetrievability(entry, now) : 0,
       dueAt: entry ? entry.dueAt : null,
-      due: Boolean(entry) && stage !== 'new' && entry!.dueAt <= now
+      due: Boolean(entry) && stage !== 'new' && entry!.dueAt <= now,
     });
   }
   // Strongest first inside a stage, so fading tiles gather at each band's end; new words keep their order.
-  tiles.sort((a, b) => STAGE_ORDER[a.stage] - STAGE_ORDER[b.stage] || (a.stage === 'new' ? 0 : b.strength - a.strength));
+  tiles.sort(
+    (a, b) => STAGE_ORDER[a.stage] - STAGE_ORDER[b.stage] || (a.stage === 'new' ? 0 : b.strength - a.strength),
+  );
   return {
     tiles,
     counts,
     due: tiles.filter((tile) => tile.due).length,
-    covered: tiles.length ? (counts.mature + counts.young) / tiles.length : 0
+    covered: tiles.length ? (counts.mature + counts.young) / tiles.length : 0,
   };
 }
 

@@ -17,9 +17,12 @@ export const EXPERIMENTS = {
   // V7 of the visual layer: does the animated rule chain after a case answer help the rule stick?
   'teaching-animations': {
     key: 'teaching-animations',
-    variants: [{ id: 'on', weight: 1 }, { id: 'off', weight: 1 }],
-    question: 'Do animated explanations after an answer raise the share of right answers on the next meeting?'
-  }
+    variants: [
+      { id: 'on', weight: 1 },
+      { id: 'off', weight: 1 },
+    ],
+    question: 'Do animated explanations after an answer raise the share of right answers on the next meeting?',
+  },
 } as const satisfies Record<string, Experiment>;
 
 export type ExperimentKey = keyof typeof EXPERIMENTS;
@@ -59,10 +62,18 @@ export function parseOverrides(search: string): Partial<Record<ExperimentKey, st
 }
 
 export type ArmResult = { answers: number; correct: number; accuracy: number | null };
-export type PresentationReport = { with: ArmResult; without: ArmResult; /** with − without, in points of accuracy; null until both arms have answers. */ lift: number | null };
+export type PresentationReport = {
+  with: ArmResult;
+  without: ArmResult;
+  /** with − without, in points of accuracy; null until both arms have answers. */ lift: number | null;
+};
 
 const MIN_GAP_MS = 12 * 60 * 60 * 1000;
-const arm = (answers: number, correct: number): ArmResult => ({ answers, correct, accuracy: answers ? correct / answers : null });
+const arm = (answers: number, correct: number): ArmResult => ({
+  answers,
+  correct,
+  accuracy: answers ? correct / answers : null,
+});
 
 /**
  * Retention by presentation: for every item, each answer that comes at least half a day after
@@ -70,7 +81,11 @@ const arm = (answers: number, correct: number): ArmResult => ({ answers, correct
  * or animation). That is the delayed effect the experiment asks about, not the answer on the
  * card that carried the treatment.
  */
-export function presentationReport(events: readonly LearningEvent[], treatment: 'image' | 'animation', minGapMs = MIN_GAP_MS): PresentationReport {
+export function presentationReport(
+  events: readonly LearningEvent[],
+  treatment: 'image' | 'animation',
+  minGapMs = MIN_GAP_MS,
+): PresentationReport {
   const byItem = new Map<string, LearningEvent[]>();
   for (const event of events) {
     if (event.correct === null) continue;
@@ -92,5 +107,9 @@ export function presentationReport(events: readonly LearningEvent[], treatment: 
   }
   const withArm = arm(tally.with.answers, tally.with.correct);
   const withoutArm = arm(tally.without.answers, tally.without.correct);
-  return { with: withArm, without: withoutArm, lift: withArm.accuracy !== null && withoutArm.accuracy !== null ? withArm.accuracy - withoutArm.accuracy : null };
+  return {
+    with: withArm,
+    without: withoutArm,
+    lift: withArm.accuracy !== null && withoutArm.accuracy !== null ? withArm.accuracy - withoutArm.accuracy : null,
+  };
 }

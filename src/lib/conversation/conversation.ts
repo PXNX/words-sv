@@ -15,8 +15,19 @@ export const TARGET_WORD_COUNT = 5;
 export const HISTORY_TURNS = 12;
 
 const languageNames: Record<Language, string> = {
-  de: 'German', en: 'English', fr: 'French', it: 'Italian', es: 'Spanish', pt: 'Portuguese', uk: 'Ukrainian',
-  ru: 'Russian', el: 'Greek', ar: 'Arabic', fa: 'Persian', ja: 'Japanese', zh: 'Chinese'
+  de: 'German',
+  en: 'English',
+  fr: 'French',
+  it: 'Italian',
+  es: 'Spanish',
+  pt: 'Portuguese',
+  uk: 'Ukrainian',
+  ru: 'Russian',
+  el: 'Greek',
+  ar: 'Arabic',
+  fa: 'Persian',
+  ja: 'Japanese',
+  zh: 'Chinese',
 };
 
 const levelStyle: Record<VocabularyLevel, string> = {
@@ -25,11 +36,15 @@ const levelStyle: Record<VocabularyLevel, string> = {
   b1: 'Use clear sentences of medium length (B1 level).',
   b2: 'Speak naturally at B2 level, with some varied sentence structures.',
   c1: 'Speak fluently at C1 level, with idiomatic expressions where they fit.',
-  c2: 'Speak like an educated native speaker (C2 level).'
+  c2: 'Speak like an educated native speaker (C2 level).',
 };
 
 /** Picks `count` distinct words at random. */
-export function pickTargetWords(pool: readonly string[], count = TARGET_WORD_COUNT, random: () => number = Math.random): string[] {
+export function pickTargetWords(
+  pool: readonly string[],
+  count = TARGET_WORD_COUNT,
+  random: () => number = Math.random,
+): string[] {
   const unique = [...new Set(pool)];
   for (let index = unique.length - 1; index > 0; index -= 1) {
     const swap = Math.floor(random() * (index + 1));
@@ -54,7 +69,14 @@ export type PromptSetup = {
 
 export const LEVEL_WORD_SAMPLE = 40;
 
-export function systemPrompt({ language, level, targetWords, levelWords = [], learnerName = '', partner = null }: PromptSetup): string {
+export function systemPrompt({
+  language,
+  level,
+  targetWords,
+  levelWords = [],
+  learnerName = '',
+  partner = null,
+}: PromptSetup): string {
   const name = languageNames[language];
   return [
     partner
@@ -62,14 +84,20 @@ export function systemPrompt({ language, level, targetWords, levelWords = [], le
       : `You are a friendly conversation partner helping someone practise ${name}.`,
     `Speak only ${name}, never any other language.`,
     levelStyle[level],
-    partner && partner.memory.length ? `You both remember this moment from the story "${partner.storyTitle}": ${partner.memory.join(' ')} You may bring it up.` : '',
+    partner && partner.memory.length
+      ? `You both remember this moment from the story "${partner.storyTitle}": ${partner.memory.join(' ')} You may bring it up.`
+      : '',
     `This conversation practises these words: ${targetWords.join(', ')}. Build the topic around them and use one or two of them naturally in each reply, so the learner hears them and gets chances to use them too.`,
-    levelWords.length ? `Otherwise prefer simple, common words like these from the learner's level: ${levelWords.join(', ')}. Avoid rare or advanced words.` : '',
+    levelWords.length
+      ? `Otherwise prefer simple, common words like these from the learner's level: ${levelWords.join(', ')}. Avoid rare or advanced words.`
+      : '',
     'Reply with one to three sentences and end with a question that keeps the conversation going.',
     'If the learner made a mistake, first repeat their sentence correctly in a few words, then continue. Do not explain grammar.',
     'This is a spoken conversation: no lists, no emojis, no markdown, no translations.',
-    learnerName ? `The learner's name is ${learnerName}.` : ''
-  ].filter(Boolean).join('\n');
+    learnerName ? `The learner's name is ${learnerName}.` : '',
+  ]
+    .filter(Boolean)
+    .join('\n');
 }
 
 // Asks the model for the very first line. It is not part of the transcript.
@@ -84,7 +112,8 @@ export function chatMessages(setup: PromptSetup, turns: readonly Turn[]): ChatMe
   // Chat models expect the user to speak first; when the history starts with the partner (or was
   // cut so it does), the hidden opening request stands in front of it.
   if (recent[0]?.speaker !== 'learner') messages.push({ role: 'user', content: openingRequest(setup.language) });
-  for (const turn of recent) messages.push({ role: turn.speaker === 'learner' ? 'user' : 'assistant', content: turn.text });
+  for (const turn of recent)
+    messages.push({ role: turn.speaker === 'learner' ? 'user' : 'assistant', content: turn.text });
   return messages;
 }
 
@@ -116,7 +145,15 @@ export function usesWord(text: string, word: string, language: Language): boolea
 }
 
 /** The target words the learner has used so far, in their original order. */
-export function usedWords(turns: readonly Turn[], targetWords: readonly string[], spellingOf: (word: string) => string, language: Language): string[] {
-  const said = turns.filter((turn) => turn.speaker === 'learner').map((turn) => turn.text).join(' ');
+export function usedWords(
+  turns: readonly Turn[],
+  targetWords: readonly string[],
+  spellingOf: (word: string) => string,
+  language: Language,
+): string[] {
+  const said = turns
+    .filter((turn) => turn.speaker === 'learner')
+    .map((turn) => turn.text)
+    .join(' ');
   return targetWords.filter((word) => usesWord(said, spellingOf(word), language));
 }

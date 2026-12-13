@@ -13,7 +13,9 @@ const levels = ['a1', 'a2', 'b1', 'b2', 'c1', 'c2'];
 // Collect all german('...') strings per level by scanning lines with level tracking.
 const lines = content.split(/\r?\n/);
 const textsByLevel: Record<string, string[]> = {};
-levels.forEach((l) => { textsByLevel[l] = []; });
+levels.forEach((l) => {
+  textsByLevel[l] = [];
+});
 let currentLevel: string | null = null;
 for (const line of lines) {
   const levelMatch = line.match(/level:\s*'([a-z0-9]+)'/);

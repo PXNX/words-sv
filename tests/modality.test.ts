@@ -1,18 +1,36 @@
 import { describe, expect, it } from 'vitest';
-import { checkTyped, editDistance, isBuildable, isRecall, pickPromptKind, scrambleLetters, type PromptInput } from '../src/lib/learn/modality';
+import {
+  checkTyped,
+  editDistance,
+  isBuildable,
+  isRecall,
+  pickPromptKind,
+  scrambleLetters,
+  type PromptInput,
+} from '../src/lib/learn/modality';
 import { hasPictures, pictureFor, picturedWords } from '../src/lib/learn/pictures';
 
-const base: PromptInput = { style: 'mixed', pass: 1, index: 0, repetitions: 0, hasPicture: true, canHear: true, buildable: true };
+const base: PromptInput = {
+  style: 'mixed',
+  pass: 1,
+  index: 0,
+  repetitions: 0,
+  hasPicture: true,
+  canHear: true,
+  buildable: true,
+};
 
 describe('prompt kinds', () => {
   it('asks a first card as recognition', () => {
     for (const style of ['mixed', 'hear', 'see', 'write', 'do'] as const) {
-      for (let index = 0; index < 12; index += 1) expect(isRecall(pickPromptKind({ ...base, style, index, repetitions: 5 }))).toBe(false);
+      for (let index = 0; index < 12; index += 1)
+        expect(isRecall(pickPromptKind({ ...base, style, index, repetitions: 5 }))).toBe(false);
     }
   });
 
-  it('leads with the learner\'s channel and still mixes in others', () => {
-    const kinds = (style: PromptInput['style']) => Array.from({ length: 12 }, (_, index) => pickPromptKind({ ...base, style, index }));
+  it("leads with the learner's channel and still mixes in others", () => {
+    const kinds = (style: PromptInput['style']) =>
+      Array.from({ length: 12 }, (_, index) => pickPromptKind({ ...base, style, index }));
     expect(kinds('hear').filter((kind) => kind === 'listen').length).toBeGreaterThanOrEqual(8);
     expect(new Set(kinds('hear')).size).toBeGreaterThan(1);
     expect(kinds('see').filter((kind) => kind === 'picture').length).toBeGreaterThanOrEqual(8);
@@ -23,8 +41,12 @@ describe('prompt kinds', () => {
     for (let index = 0; index < 12; index += 1) {
       expect(pickPromptKind({ ...base, style: 'see', index, hasPicture: false })).not.toBe('picture');
       expect(pickPromptKind({ ...base, style: 'hear', index, canHear: false })).not.toBe('listen');
-      expect(pickPromptKind({ ...base, style: 'hear', index, pass: 2, repetitions: 3, canHear: false })).not.toBe('dictation');
-      expect(pickPromptKind({ ...base, style: 'do', index, pass: 2, repetitions: 3, buildable: false })).not.toBe('build');
+      expect(pickPromptKind({ ...base, style: 'hear', index, pass: 2, repetitions: 3, canHear: false })).not.toBe(
+        'dictation',
+      );
+      expect(pickPromptKind({ ...base, style: 'do', index, pass: 2, repetitions: 3, buildable: false })).not.toBe(
+        'build',
+      );
     }
     expect(pickPromptKind({ ...base, hasPicture: false, canHear: false })).toBe('meaning');
   });

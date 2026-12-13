@@ -1,11 +1,27 @@
 import type { Language } from '#lib/data/vocabulary.js';
 import type { Mood } from './stories';
-import { accentShape, animals, moodShape, priority, profiles, sharedPitch, type Speaker, type VoiceGender } from './voices';
+import {
+  accentShape,
+  animals,
+  moodShape,
+  priority,
+  profiles,
+  sharedPitch,
+  type Speaker,
+  type VoiceGender,
+} from './voices';
 import { speechChunks } from './speech';
 import { settings, type NaturalModel } from '#lib/state/settings.svelte.js';
 import { loadRecordedVoice, useRecordedVoices } from '#lib/voice/recordedVoices.js';
 import { edgeConfigured, listEdgeVoices, speakEdge, type EdgeVoice } from '#lib/voice/edgeTts.js';
-import { castEngineVoices, engineFootprint, engineFor, voiceEngines, type EngineVoice, type VoiceEngineId } from '#lib/voice/engines.js';
+import {
+  castEngineVoices,
+  engineFootprint,
+  engineFor,
+  voiceEngines,
+  type EngineVoice,
+  type VoiceEngineId,
+} from '#lib/voice/engines.js';
 import { prepareSupertonic, speakSupertonic } from '#lib/voice/supertonic.js';
 import { prepareStyleTts, speakStyleTts } from '#lib/voice/styleTts.js';
 import { createPriorityQueue, type Priority } from '#lib/audio/priorityQueue.js';
@@ -52,18 +68,27 @@ const UKRAINIAN = 'uk/uk_UA/ukrainian_tts/medium/uk_UA-ukrainian_tts-medium.onnx
 // Pitch is the speaker's measured f0 in Hz, which is what the casting code uses to pair a
 // character with a voice that suits them.
 const mlsFemale = [
-  { model: MLS, speaker: 2, f0: 178 },   // warm, clear mid woman — Oma, Lilith, Selma, Sabine
-  { model: MLS, speaker: 4, f0: 192 },   // bright, lively — Mia, Jana, Kim
-  { model: MLS, speaker: 5, f0: 193 },   // very bright, quick — Kim
-  { model: MLS, speaker: 0, f0: 167 }    // calm, lower woman — Oma
+  { model: MLS, speaker: 2, f0: 178 }, // warm, clear mid woman — Oma, Lilith, Selma, Sabine
+  { model: MLS, speaker: 4, f0: 192 }, // bright, lively — Mia, Jana, Kim
+  { model: MLS, speaker: 5, f0: 193 }, // very bright, quick — Kim
+  { model: MLS, speaker: 0, f0: 167 }, // calm, lower woman — Oma
 ];
 const mlsMale = [
-  { model: MLS, speaker: 1, f0: 119 },   // steady mid man — Tom, Paul, Becker, Robert, Simon
-  { model: MLS, speaker: 3, f0: 148 }    // lighter, quicker — Leo, Enzo, Tobias, Kumar
+  { model: MLS, speaker: 1, f0: 119 }, // steady mid man — Tom, Paul, Becker, Robert, Simon
+  { model: MLS, speaker: 3, f0: 148 }, // lighter, quicker — Leo, Enzo, Tobias, Kumar
 ];
-const semanaFemale = [{ model: SEMANA, speaker: 0 }, { model: SEMANA, speaker: 3 }];
-const semanaMale = [{ model: SEMANA, speaker: 1 }, { model: SEMANA, speaker: 2 }];
-const ukrainianFemale = [{ model: UKRAINIAN, speaker: 0 }, { model: UKRAINIAN, speaker: 2 }];
+const semanaFemale = [
+  { model: SEMANA, speaker: 0 },
+  { model: SEMANA, speaker: 3 },
+];
+const semanaMale = [
+  { model: SEMANA, speaker: 1 },
+  { model: SEMANA, speaker: 2 },
+];
+const ukrainianFemale = [
+  { model: UKRAINIAN, speaker: 0 },
+  { model: UKRAINIAN, speaker: 2 },
+];
 const ukrainianMale = [{ model: UKRAINIAN, speaker: 1 }];
 
 const voices: Record<NaturalModel, Record<Language, LanguageVoices>> = {
@@ -71,35 +96,35 @@ const voices: Record<NaturalModel, Record<Language, LanguageVoices>> = {
     de: {
       narrator: { model: THORSTEN_HIGH, speaker: 0 },
       female: mlsFemale,
-      male: mlsMale
+      male: mlsMale,
     },
     en: {
       narrator: { model: CORI },
       female: semanaFemale,
-      male: semanaMale
+      male: semanaMale,
     },
     fr: {
       female: [{ model: UPMC, speaker: 0 }],
-      male: [{ model: UPMC, speaker: 1 }]
+      male: [{ model: UPMC, speaker: 1 }],
     },
     it: {
       narrator: { model: SERENA },
       female: [{ model: PAOLA }],
-      male: [{ model: RICCARDO }]
+      male: [{ model: RICCARDO }],
     },
     es: {
       female: [{ model: SHARVARD, speaker: 1 }],
-      male: [{ model: SHARVARD, speaker: 0 }]
+      male: [{ model: SHARVARD, speaker: 0 }],
     },
     // There is no Brazilian Portuguese female voice yet; the women borrow the male one, pitched up.
     pt: {
       female: [],
-      male: [{ model: FABER }]
+      male: [{ model: FABER }],
     },
     uk: {
       narrator: { model: TETIANA },
       female: ukrainianFemale,
-      male: ukrainianMale
+      male: ukrainianMale,
     },
     // No Piper voice exists for these yet: the edge voices (see edgeLocales below) read them.
     ru: { female: [], male: [] },
@@ -107,40 +132,40 @@ const voices: Record<NaturalModel, Record<Language, LanguageVoices>> = {
     ar: { female: [], male: [] },
     fa: { female: [], male: [] },
     ja: { female: [], male: [] },
-    zh: { female: [], male: [] }
+    zh: { female: [], male: [] },
   },
   standard: {
     de: {
       narrator: { model: THORSTEN, speaker: 0 },
       female: mlsFemale,
-      male: mlsMale
+      male: mlsMale,
     },
     en: {
       narrator: { model: SEMANA, speaker: 0 },
       female: semanaFemale,
-      male: semanaMale
+      male: semanaMale,
     },
     fr: {
       female: [{ model: UPMC, speaker: 0 }],
-      male: [{ model: UPMC, speaker: 1 }]
+      male: [{ model: UPMC, speaker: 1 }],
     },
     it: {
       narrator: { model: PAOLA },
       female: [{ model: PAOLA }],
-      male: [{ model: RICCARDO }]
+      male: [{ model: RICCARDO }],
     },
     es: {
       female: [{ model: SHARVARD, speaker: 1 }],
-      male: [{ model: SHARVARD, speaker: 0 }]
+      male: [{ model: SHARVARD, speaker: 0 }],
     },
     pt: {
       female: [],
-      male: [{ model: FABER }]
+      male: [{ model: FABER }],
     },
     uk: {
       narrator: { model: UKRAINIAN, speaker: 0 },
       female: ukrainianFemale,
-      male: ukrainianMale
+      male: ukrainianMale,
     },
     // No Piper voice exists for these yet: the edge voices (see edgeLocales below) read them.
     ru: { female: [], male: [] },
@@ -148,8 +173,8 @@ const voices: Record<NaturalModel, Record<Language, LanguageVoices>> = {
     ar: { female: [], male: [] },
     fa: { female: [], male: [] },
     ja: { female: [], male: [] },
-    zh: { female: [], male: [] }
-  }
+    zh: { female: [], male: [] },
+  },
 };
 // Download sizes in MB, plus about 30 MB of runtime (speech engine and phonemizer) shared by all languages.
 const modelMegabytes: Record<string, number> = {
@@ -165,7 +190,7 @@ const modelMegabytes: Record<string, number> = {
   [SHARVARD]: 77,
   [FABER]: 63,
   [TETIANA]: 109,
-  [UKRAINIAN]: 77
+  [UKRAINIAN]: 77,
 };
 const RUNTIME_MEGABYTES = 30;
 
@@ -209,12 +234,12 @@ const voiceNames: Record<string, string> = {
   [SHARVARD]: 'Sharvard',
   [FABER]: 'Faber',
   [TETIANA]: 'Tetiana',
-  [UKRAINIAN]: 'Ukrainian'
+  [UKRAINIAN]: 'Ukrainian',
 };
 
 export function naturalNarratorVoice(language: Language, model: NaturalModel = settings.naturalModel) {
   const narrator = voices[model][language].narrator;
-  return narrator ? voiceNames[narrator.model] ?? '' : '';
+  return narrator ? (voiceNames[narrator.model] ?? '') : '';
 }
 
 export function naturalSupported() {
@@ -237,7 +262,10 @@ export const naturalState = $state<{
   error: Partial<Record<Language, string>>;
 }>({ status: {}, model: {}, progress: {}, downloaded: {}, total: {}, remaining: {}, bytesPerSecond: {}, error: {} });
 
-type Reply = { type: 'progress'; loaded: number; total: number } | { type: 'done'; pcm?: Float32Array; sampleRate?: number } | { type: 'error'; message: string };
+type Reply =
+  | { type: 'progress'; loaded: number; total: number }
+  | { type: 'done'; pcm?: Float32Array; sampleRate?: number }
+  | { type: 'error'; message: string };
 let worker: Worker | null = null;
 let nextId = 0;
 const pending = new Map<number, (reply: Reply) => void>();
@@ -260,10 +288,16 @@ function requestSpeech(message: Record<string, unknown>, timeoutMs: number, prio
   return speakQueue.push(() => request(message, undefined, timeoutMs), priority);
 }
 
-function request(message: Record<string, unknown>, onProgress?: (loaded: number, total: number) => void, timeoutMs = 0) {
+function request(
+  message: Record<string, unknown>,
+  onProgress?: (loaded: number, total: number) => void,
+  timeoutMs = 0,
+) {
   worker ??= (() => {
     const created = new Worker('/voices/piper-worker.js');
-    created.addEventListener('message', ({ data }: MessageEvent<Reply & { id: number }>) => pending.get(data.id)?.(data));
+    created.addEventListener('message', ({ data }: MessageEvent<Reply & { id: number }>) =>
+      pending.get(data.id)?.(data),
+    );
     return created;
   })();
   const id = ++nextId;
@@ -286,7 +320,8 @@ const preparation = new Map<Language, Promise<void>>();
 export function prepareNatural(language: Language): Promise<void> {
   // Edge voices are rendered by Microsoft's service; there is nothing to download first.
   if (!naturalSupported() || settings.voiceQuality === 'edge') return Promise.resolve();
-  if (naturalState.status[language] === 'ready' && naturalState.model[language] === voicesKey(language)) return Promise.resolve();
+  if (naturalState.status[language] === 'ready' && naturalState.model[language] === voicesKey(language))
+    return Promise.resolve();
   const running = preparation.get(language);
   if (running) return running;
   const task = loadNatural(language).finally(() => preparation.delete(language));
@@ -319,7 +354,8 @@ async function loadNatural(language: Language) {
     naturalState.bytesPerSecond[language] = speed.sample(megabytes * 1_000_000);
     const elapsed = (now - startedAt) / 1000;
     // Too little data at the very beginning gives wild estimates; wait for a real sample.
-    if (fraction >= 0.02 && elapsed >= 0.8) naturalState.remaining[language] = Math.max(0, elapsed / fraction - elapsed);
+    if (fraction >= 0.02 && elapsed >= 0.8)
+      naturalState.remaining[language] = Math.max(0, elapsed / fraction - elapsed);
   };
   try {
     for (const [index, name] of models.entries()) {
@@ -347,29 +383,41 @@ async function loadNatural(language: Language) {
 // with mono PCM; casting, speed and pitch are the same for all of them (synthesizeModel).
 type ModelEngine = {
   prepare: (onProgress: (loaded: number, total: number) => void) => Promise<void>;
-  speak: (text: string, language: Language, voice: string, speed: number, priority: SpeechPriority) => Promise<{ pcm: Float32Array; sampleRate: number }>;
+  speak: (
+    text: string,
+    language: Language,
+    voice: string,
+    speed: number,
+    priority: SpeechPriority,
+  ) => Promise<{ pcm: Float32Array; sampleRate: number }>;
 };
 const modelEngines: Partial<Record<VoiceEngineId, ModelEngine>> = {
   supertonic: {
     prepare: (onProgress) => prepareSupertonic(onProgress, 'supertonic'),
-    speak: (text, language, voice, speed, priority) => speakSupertonic(text, language, voice, speed, priority, 'supertonic')
+    speak: (text, language, voice, speed, priority) =>
+      speakSupertonic(text, language, voice, speed, priority, 'supertonic'),
   },
   supertonic3: {
     prepare: (onProgress) => prepareSupertonic(onProgress, 'supertonic3'),
-    speak: (text, language, voice, speed, priority) => speakSupertonic(text, language, voice, speed, priority, 'supertonic3')
+    speak: (text, language, voice, speed, priority) =>
+      speakSupertonic(text, language, voice, speed, priority, 'supertonic3'),
   },
   kokoro: {
     prepare: (onProgress) => prepareStyleTts('kokoro', onProgress),
-    speak: (text, _language, voice, speed, priority) => speakStyleTts('kokoro', text, voice, speed, priority)
+    speak: (text, _language, voice, speed, priority) => speakStyleTts('kokoro', text, voice, speed, priority),
   },
   kitten: {
     prepare: (onProgress) => prepareStyleTts('kitten', onProgress),
-    speak: (text, _language, voice, speed, priority) => speakStyleTts('kitten', text, voice, speed, priority)
-  }
+    speak: (text, _language, voice, speed, priority) => speakStyleTts('kitten', text, voice, speed, priority),
+  },
 };
 
 // Engines with one model for every language (Supertonic, Kokoro): one download, shown per language.
-async function loadModelEngine(language: Language, engine: VoiceEngineId, prepare: (onProgress: (loaded: number, total: number) => void) => Promise<void>) {
+async function loadModelEngine(
+  language: Language,
+  engine: VoiceEngineId,
+  prepare: (onProgress: (loaded: number, total: number) => void) => Promise<void>,
+) {
   const totalMegabytes = engineFootprint(engine)?.megabytes ?? 0;
   naturalState.status[language] = 'loading';
   delete naturalState.error[language];
@@ -388,7 +436,8 @@ async function loadModelEngine(language: Language, engine: VoiceEngineId, prepar
       naturalState.downloaded[language] = Math.min(totalMegabytes, loaded / 1_000_000);
       naturalState.bytesPerSecond[language] = speed.sample(loaded);
       const elapsed = (performance.now() - startedAt) / 1000;
-      if (fraction >= 0.02 && elapsed >= 0.8) naturalState.remaining[language] = Math.max(0, elapsed / fraction - elapsed);
+      if (fraction >= 0.02 && elapsed >= 0.8)
+        naturalState.remaining[language] = Math.max(0, elapsed / fraction - elapsed);
     });
     naturalState.downloaded[language] = totalMegabytes;
     naturalState.remaining[language] = 0;
@@ -404,7 +453,14 @@ async function loadModelEngine(language: Language, engine: VoiceEngineId, prepar
 }
 
 /** Engines downloading in the settings without being chosen, with their progress (or why they failed). */
-export const voiceDownloads = $state<Partial<Record<VoiceEngineId, { progress: number; downloaded: number; total: number; bytesPerSecond: number; error?: string }>>>({});
+export const voiceDownloads = $state<
+  Partial<
+    Record<
+      VoiceEngineId,
+      { progress: number; downloaded: number; total: number; bytesPerSecond: number; error?: string }
+    >
+  >
+>({});
 const engineDownloads = new Map<VoiceEngineId, Promise<void>>();
 
 /**
@@ -417,7 +473,7 @@ export function downloadVoiceEngine(engine: VoiceEngineId, language: Language): 
   if (running) return running;
   const modelEngine = modelEngines[engine];
   const models = modelEngine ? [] : modelsOf(language);
-  const total = modelEngine ? engineFootprint(engine)?.megabytes ?? 0 : piperMegabytes(language);
+  const total = modelEngine ? (engineFootprint(engine)?.megabytes ?? 0) : piperMegabytes(language);
   const speed = createSpeedMeter();
   voiceDownloads[engine] = { progress: 0, downloaded: 0, total, bytesPerSecond: 0 };
   const report = (fraction: number, megabytes: number) => {
@@ -430,7 +486,8 @@ export function downloadVoiceEngine(engine: VoiceEngineId, language: Language): 
   };
   const task = (async () => {
     try {
-      if (modelEngine) await modelEngine.prepare((loaded, size) => report(size ? loaded / size : 0, loaded / 1_000_000));
+      if (modelEngine)
+        await modelEngine.prepare((loaded, size) => report(size ? loaded / size : 0, loaded / 1_000_000));
       else {
         let finished = 0;
         for (const [index, name] of models.entries()) {
@@ -444,7 +501,13 @@ export function downloadVoiceEngine(engine: VoiceEngineId, language: Language): 
       delete voiceDownloads[engine];
     } catch (error) {
       console.error(`Voices of ${engine} failed to download`, error);
-      voiceDownloads[engine] = { progress: 0, downloaded: 0, total, bytesPerSecond: 0, error: error instanceof Error ? error.message : String(error) };
+      voiceDownloads[engine] = {
+        progress: 0,
+        downloaded: 0,
+        total,
+        bytesPerSecond: 0,
+        error: error instanceof Error ? error.message : String(error),
+      };
     }
   })().finally(() => engineDownloads.delete(engine));
   engineDownloads.set(engine, task);
@@ -490,7 +553,9 @@ function castNatural(cast: Speaker[], language: Language): Casting {
     const pool = borrowed ? voices[model][language][profiles[speaker].gender === 'female' ? 'male' : 'female'] : own;
     const target = typicalPitch[profiles[speaker].gender] * profiles[speaker].pitch;
     const distance = (candidate: NaturalVoice) => (candidate.f0 ? Math.abs(Math.log(candidate.f0 / target)) : 0);
-    const unused = pool.filter((candidate) => !uses.has(candidate)).sort((left, right) => distance(left) - distance(right));
+    const unused = pool
+      .filter((candidate) => !uses.has(candidate))
+      .sort((left, right) => distance(left) - distance(right));
     const voice = unused[0] ?? [...pool].sort((left, right) => (uses.get(left) ?? 0) - (uses.get(right) ?? 0))[0];
     // A language without any Piper voice in either gender is not castable; skip it.
     if (!voice) continue;
@@ -521,7 +586,7 @@ const SPEAK_TIMEOUT_MS = 30000;
 // exact rather than left to the voice's punctuation handling.
 const THINKING_BREAK = 0.35;
 
-export type NaturalClip ={ buffer: AudioBuffer; playbackRate: number; volume: number };
+export type NaturalClip = { buffer: AudioBuffer; playbackRate: number; volume: number };
 
 const renderedAudio = new Map<string, Promise<NaturalClip>>();
 
@@ -531,7 +596,15 @@ export function clearNaturalAudio() {
 }
 
 /** Renders a line without keeping it in the story cache: the word bank stores its own clips. */
-export function synthesizeNaturalOnce(text: string, speaker: Speaker, mood: Mood, cast: Speaker[], language: Language, baseRate: number, priority: SpeechPriority = 'foreground'): Promise<NaturalClip> {
+export function synthesizeNaturalOnce(
+  text: string,
+  speaker: Speaker,
+  mood: Mood,
+  cast: Speaker[],
+  language: Language,
+  baseRate: number,
+  priority: SpeechPriority = 'foreground',
+): Promise<NaturalClip> {
   return renderNatural(text, speaker, mood, cast, language, baseRate, priority);
 }
 
@@ -554,7 +627,15 @@ export function clipFromPcm(samples: Int16Array, sampleRate: number, playbackRat
 }
 
 /** Speaks a sentence in the speaker's natural voice; resolves with audio ready to play. */
-export function synthesizeNatural(text: string, speaker: Speaker, mood: Mood, cast: Speaker[], language: Language, baseRate: number, priority: SpeechPriority = 'foreground'): Promise<NaturalClip> {
+export function synthesizeNatural(
+  text: string,
+  speaker: Speaker,
+  mood: Mood,
+  cast: Speaker[],
+  language: Language,
+  baseRate: number,
+  priority: SpeechPriority = 'foreground',
+): Promise<NaturalClip> {
   const key = `${settings.voiceQuality}|${settings.clipVoiceKey}|${language}|${baseRate}|${speaker}|${mood}|${cast.join()}|${text}`;
   const cached = renderedAudio.get(key);
   if (cached) return cached;
@@ -566,7 +647,15 @@ export function synthesizeNatural(text: string, speaker: Speaker, mood: Mood, ca
   return task;
 }
 
-async function renderNatural(text: string, speaker: Speaker, mood: Mood, cast: Speaker[], language: Language, baseRate: number, priority: SpeechPriority): Promise<NaturalClip> {
+async function renderNatural(
+  text: string,
+  speaker: Speaker,
+  mood: Mood,
+  cast: Speaker[],
+  language: Language,
+  baseRate: number,
+  priority: SpeechPriority,
+): Promise<NaturalClip> {
   // Pre-recorded clips (one MP3 per character, generated offline) play back instantly and never
   // need the Piper worker. A clip only holds the character's reference sentence, so every other
   // line is still synthesized on the device.
@@ -577,29 +666,55 @@ async function renderNatural(text: string, speaker: Speaker, mood: Mood, cast: S
   const chunks = speechChunks(text);
   if (chunks.length < 2) return synthesizeChunk(text, speaker, mood, cast, language, baseRate, priority);
   const clips: NaturalClip[] = [];
-  for (const chunk of chunks) clips.push(await synthesizeChunk(chunk, speaker, mood, cast, language, baseRate, priority));
+  for (const chunk of chunks)
+    clips.push(await synthesizeChunk(chunk, speaker, mood, cast, language, baseRate, priority));
   const gaps = clips.map((_, index) => (index === clips.length - 1 ? 0 : THINKING_BREAK));
   const buffer = await combineNatural(clips, gaps);
   return { buffer, playbackRate: 1, volume: 1 };
 }
 
-async function synthesizeChunk(text: string, speaker: Speaker, mood: Mood, cast: Speaker[], language: Language, baseRate: number, priority: SpeechPriority): Promise<NaturalClip> {
+async function synthesizeChunk(
+  text: string,
+  speaker: Speaker,
+  mood: Mood,
+  cast: Speaker[],
+  language: Language,
+  baseRate: number,
+  priority: SpeechPriority,
+): Promise<NaturalClip> {
   if (settings.voiceQuality === 'edge') return synthesizeEdge(text, speaker, mood, cast, language, baseRate);
   const engine = activeEngine(language);
   const modelEngine = modelEngines[engine];
   if (modelEngine) return synthesizeModel(engine, modelEngine, text, speaker, mood, cast, language, baseRate, priority);
   const profile = profiles[speaker];
-  const { voice, shared, borrowed } = castNatural(cast, language).get(speaker) ?? castNatural([speaker], language).get(speaker)!;
+  const { voice, shared, borrowed } =
+    castNatural(cast, language).get(speaker) ?? castNatural([speaker], language).get(speaker)!;
   const shape = moodShape[mood];
   // People keep their voice's own pitch unless they share it; animals sound like cartoon animals.
   // A character with an age treatment (Oma) also shifts the selected speaker slightly, and Enzo's
   // Italian accent adds a light melodic lift while dialects are on.
   const agePitch = profile.natural?.pitch ?? 1;
   const accent = accentShape(profile.dialect, settings.dialects);
-  const ownPitch = animals.includes(speaker) ? Math.min(1.4, Math.max(0.75, profile.pitch)) : (shared ? sharedPitch(profile.pitch) : 1) * agePitch * accent.pitch;
-  const playbackRate = ownPitch * (borrowed ? Math.min(1.08, Math.max(0.95, 1 + (borrowedPitch[profile.gender] - 1) * 0.3)) : 1);
-  const rate = Math.max(0.85, Math.min(1.15, baseRate * (profile.natural?.rate ?? profile.rate) * shape.rate * accent.rate));
-  const reply = await requestSpeech({ type: 'speak', model: voice.model, text, speaker: voice.speaker ?? 0, lengthScale: Math.max(0.85, Math.min(1.15, playbackRate / rate)) }, SPEAK_TIMEOUT_MS, priority);
+  const ownPitch = animals.includes(speaker)
+    ? Math.min(1.4, Math.max(0.75, profile.pitch))
+    : (shared ? sharedPitch(profile.pitch) : 1) * agePitch * accent.pitch;
+  const playbackRate =
+    ownPitch * (borrowed ? Math.min(1.08, Math.max(0.95, 1 + (borrowedPitch[profile.gender] - 1) * 0.3)) : 1);
+  const rate = Math.max(
+    0.85,
+    Math.min(1.15, baseRate * (profile.natural?.rate ?? profile.rate) * shape.rate * accent.rate),
+  );
+  const reply = await requestSpeech(
+    {
+      type: 'speak',
+      model: voice.model,
+      text,
+      speaker: voice.speaker ?? 0,
+      lengthScale: Math.max(0.85, Math.min(1.15, playbackRate / rate)),
+    },
+    SPEAK_TIMEOUT_MS,
+    priority,
+  );
   const pcm = reply.pcm!;
   const buffer = audio().createBuffer(1, pcm.length, reply.sampleRate!);
   buffer.copyToChannel(pcm as Float32Array<ArrayBuffer>, 0);
@@ -609,8 +724,19 @@ async function synthesizeChunk(text: string, speaker: Speaker, mood: Mood, cast:
 // Edge voices: the locale each language prefers, then its regional variants (de-AT, de-CH), which
 // give the cast more distinct people.
 const edgeLocales: Record<Language, string> = {
-  de: 'de-DE', en: 'en-GB', fr: 'fr-FR', it: 'it-IT', es: 'es-ES', pt: 'pt-BR', uk: 'uk-UA',
-  ru: 'ru-RU', el: 'el-GR', ar: 'ar-SA', fa: 'fa-IR', ja: 'ja-JP', zh: 'zh-CN'
+  de: 'de-DE',
+  en: 'en-GB',
+  fr: 'fr-FR',
+  it: 'it-IT',
+  es: 'es-ES',
+  pt: 'pt-BR',
+  uk: 'uk-UA',
+  ru: 'ru-RU',
+  el: 'el-GR',
+  ar: 'ar-SA',
+  fa: 'fa-IR',
+  ja: 'ja-JP',
+  zh: 'zh-CN',
 };
 type EdgeCasting = Map<Speaker, { voice: EdgeVoice; shared: boolean }>;
 let edgeCached: { key: string; casting: EdgeCasting } | null = null;
@@ -631,7 +757,9 @@ async function castEdge(cast: Speaker[], language: Language): Promise<EdgeCastin
   for (const speaker of speakers) {
     const own = all.filter((voice) => voice.gender === profiles[speaker].gender);
     const pool = own.length ? own : all;
-    const voice = pool.reduce((best, candidate) => ((uses.get(candidate) ?? 0) < (uses.get(best) ?? 0) ? candidate : best));
+    const voice = pool.reduce((best, candidate) =>
+      (uses.get(candidate) ?? 0) < (uses.get(best) ?? 0) ? candidate : best,
+    );
     uses.set(voice, (uses.get(voice) ?? 0) + 1);
     casting.set(speaker, { voice, shared: false });
   }
@@ -640,13 +768,26 @@ async function castEdge(cast: Speaker[], language: Language): Promise<EdgeCastin
   return casting;
 }
 
-async function synthesizeEdge(text: string, speaker: Speaker, mood: Mood, cast: Speaker[], language: Language, baseRate: number): Promise<NaturalClip> {
+async function synthesizeEdge(
+  text: string,
+  speaker: Speaker,
+  mood: Mood,
+  cast: Speaker[],
+  language: Language,
+  baseRate: number,
+): Promise<NaturalClip> {
   const profile = profiles[speaker];
-  const { voice, shared } = (await castEdge(cast, language)).get(speaker) ?? (await castEdge([speaker], language)).get(speaker)!;
+  const { voice, shared } =
+    (await castEdge(cast, language)).get(speaker) ?? (await castEdge([speaker], language)).get(speaker)!;
   const shape = moodShape[mood];
   const accent = accentShape(profile.dialect, settings.dialects);
-  const pitch = animals.includes(speaker) ? Math.min(1.4, Math.max(0.75, profile.pitch)) : (shared ? sharedPitch(profile.pitch) : 1) * (profile.natural?.pitch ?? 1) * accent.pitch;
-  const rate = Math.max(0.85, Math.min(1.15, baseRate * (profile.natural?.rate ?? profile.rate) * shape.rate * accent.rate));
+  const pitch = animals.includes(speaker)
+    ? Math.min(1.4, Math.max(0.75, profile.pitch))
+    : (shared ? sharedPitch(profile.pitch) : 1) * (profile.natural?.pitch ?? 1) * accent.pitch;
+  const rate = Math.max(
+    0.85,
+    Math.min(1.15, baseRate * (profile.natural?.rate ?? profile.rate) * shape.rate * accent.rate),
+  );
   const mp3 = await speakEdge(text, voice, rate, pitch);
   const buffer = await audio().decodeAudioData(mp3);
   return { buffer, playbackRate: 1, volume: Math.min(1, profile.volume * shape.volume) };
@@ -656,7 +797,10 @@ async function synthesizeEdge(text: string, speaker: Speaker, mood: Mood, cast: 
 // cast take turns through them in casting order, so the main characters never share one.
 function castModelVoices(cast: Speaker[], voices: readonly EngineVoice[]): Map<Speaker, string> {
   const speakers = priority.filter((speaker) => speaker === 'narrator' || cast.includes(speaker));
-  return castEngineVoices(speakers.map((id) => ({ id, gender: profiles[id].gender })), voices);
+  return castEngineVoices(
+    speakers.map((id) => ({ id, gender: profiles[id].gender })),
+    voices,
+  );
 }
 /** The voice `speaker` speaks with in a model engine, given the rest of the cast. */
 function modelVoice(speaker: Speaker, cast: Speaker[], voices: readonly EngineVoice[]): string {
@@ -665,14 +809,29 @@ function modelVoice(speaker: Speaker, cast: Speaker[], voices: readonly EngineVo
   return voice;
 }
 
-async function synthesizeModel(engine: VoiceEngineId, modelEngine: ModelEngine, text: string, speaker: Speaker, mood: Mood, cast: Speaker[], language: Language, baseRate: number, priority: SpeechPriority): Promise<NaturalClip> {
+async function synthesizeModel(
+  engine: VoiceEngineId,
+  modelEngine: ModelEngine,
+  text: string,
+  speaker: Speaker,
+  mood: Mood,
+  cast: Speaker[],
+  language: Language,
+  baseRate: number,
+  priority: SpeechPriority,
+): Promise<NaturalClip> {
   const profile = profiles[speaker];
   const voice = modelVoice(speaker, cast, voiceEngines[engine].voices ?? []);
   const shape = moodShape[mood];
   const accent = accentShape(profile.dialect, settings.dialects);
-  const speed = Math.max(0.8, Math.min(1.2, baseRate * (profile.natural?.rate ?? profile.rate) * shape.rate * accent.rate));
+  const speed = Math.max(
+    0.8,
+    Math.min(1.2, baseRate * (profile.natural?.rate ?? profile.rate) * shape.rate * accent.rate),
+  );
   // Pitch is shifted on playback, like Piper's shared voices; animals keep their cartoon pitch.
-  const playbackRate = animals.includes(speaker) ? Math.min(1.4, Math.max(0.75, profile.pitch)) : (profile.natural?.pitch ?? 1) * accent.pitch;
+  const playbackRate = animals.includes(speaker)
+    ? Math.min(1.4, Math.max(0.75, profile.pitch))
+    : (profile.natural?.pitch ?? 1) * accent.pitch;
   const { pcm, sampleRate } = await modelEngine.speak(text, language, voice, speed, priority);
   const buffer = audio().createBuffer(1, pcm.length, sampleRate);
   buffer.copyToChannel(pcm as Float32Array<ArrayBuffer>, 0);
@@ -684,7 +843,10 @@ export async function combineNatural(clips: NaturalClip[], gaps: number[], leads
   if (!clips.length) throw new Error('no clips');
   const sampleRate = clips[0]!.buffer.sampleRate;
   const durations = clips.map((clip) => clip.buffer.duration / clip.playbackRate);
-  const total = durations.reduce((sum, duration, index) => sum + (leads[index] ?? 0) + duration + (gaps[index] ?? 0), 0);
+  const total = durations.reduce(
+    (sum, duration, index) => sum + (leads[index] ?? 0) + duration + (gaps[index] ?? 0),
+    0,
+  );
   const offline = new OfflineAudioContext(1, Math.max(1, Math.ceil(total * sampleRate)), sampleRate);
   let at = 0;
   clips.forEach((clip, index) => {
@@ -718,7 +880,13 @@ export function playNatural(clip: NaturalClip, volume = 1) {
     done,
     seconds,
     position: () => Math.max(0, Math.min(seconds, output.currentTime - startedAt)),
-    stop: () => { try { source.stop(); } catch { /* already over */ } }
+    stop: () => {
+      try {
+        source.stop();
+      } catch {
+        /* already over */
+      }
+    },
   };
 }
 

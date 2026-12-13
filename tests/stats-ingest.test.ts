@@ -8,7 +8,15 @@ vi.mock('../server/_lib/database.js', () => ({ getDatabase: () => ({ execute }) 
 import statsIngest from '../server/stats/ingest.js';
 
 const deviceId = 'device-0123456789abcdef';
-const event = (overrides: Record<string, unknown> = {}) => ({ day: '2026-12-07', mode: 'vocab', seconds: 61.4, rounds: 2, correct: 1, wrong: 1, ...overrides });
+const event = (overrides: Record<string, unknown> = {}) => ({
+  day: '2026-12-07',
+  mode: 'vocab',
+  seconds: 61.4,
+  rounds: 2,
+  correct: 1,
+  wrong: 1,
+  ...overrides,
+});
 
 async function call(req: { method: string; body?: unknown }) {
   const res = responseCapture();
@@ -32,12 +40,18 @@ describe('telemetry ingest', () => {
   });
 
   it('stores nothing without usable events', async () => {
-    expect(await call({ method: 'POST', body: { deviceId, events: [{ day: 'yesterday', mode: 'vocab' }] } })).toEqual({ status: 200, body: { ok: true, stored: 0 } });
+    expect(await call({ method: 'POST', body: { deviceId, events: [{ day: 'yesterday', mode: 'vocab' }] } })).toEqual({
+      status: 200,
+      body: { ok: true, stored: 0 },
+    });
     expect(execute).not.toHaveBeenCalled();
   });
 
   it('writes the events, clamped and rounded', async () => {
-    const answer = await call({ method: 'POST', body: { deviceId, events: [event(), event({ mode: 'pairs', seconds: -5, rounds: 1e9, correct: 1.6 })] } });
+    const answer = await call({
+      method: 'POST',
+      body: { deviceId, events: [event(), event({ mode: 'pairs', seconds: -5, rounds: 1e9, correct: 1.6 })] },
+    });
     expect(answer).toEqual({ status: 200, body: { ok: true, stored: 2 } });
     const inserts = execute.mock.calls.filter(([sql]) => sql.includes('INSERT'));
     expect(inserts).toHaveLength(2);
@@ -49,13 +63,19 @@ describe('telemetry ingest', () => {
 
   it('keeps the mock server database-free', async () => {
     vi.stubEnv('TELEGRAM_MOCK', '1');
-    expect(await call({ method: 'POST', body: { deviceId, events: [event()] } })).toEqual({ status: 200, body: { ok: true, stored: 1, mock: true } });
+    expect(await call({ method: 'POST', body: { deviceId, events: [event()] } })).toEqual({
+      status: 200,
+      body: { ok: true, stored: 1, mock: true },
+    });
     expect(execute).not.toHaveBeenCalled();
   });
 
   it('answers a fixed code without the database error when the database fails', async () => {
     execute.mockRejectedValueOnce(new Error('down'));
     vi.spyOn(console, 'error').mockImplementation(() => undefined);
-    expect(await call({ method: 'POST', body: { deviceId, events: [event()] } })).toEqual({ status: 503, body: { ok: false, error: 'telemetry_unavailable' } });
+    expect(await call({ method: 'POST', body: { deviceId, events: [event()] } })).toEqual({
+      status: 503,
+      body: { ok: false, error: 'telemetry_unavailable' },
+    });
   });
 });

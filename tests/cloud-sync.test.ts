@@ -36,10 +36,13 @@ describe('saving progress to the account', () => {
   it('sends the changed progress and keeps the revision it gets back', async () => {
     await withStorage({ 'wordcircle-first-name-v1': 'Alex' }, async () => {
       const bodies: Array<Record<string, unknown>> = [];
-      vi.stubGlobal('fetch', vi.fn(async (_url: string, init?: RequestInit) => {
-        bodies.push(JSON.parse(String(init?.body)) as Record<string, unknown>);
-        return new Response(JSON.stringify({ ok: true, linked: true, revision: 4 }), { status: 200 });
-      }));
+      vi.stubGlobal(
+        'fetch',
+        vi.fn(async (_url: string, init?: RequestInit) => {
+          bodies.push(JSON.parse(String(init?.body)) as Record<string, unknown>);
+          return new Response(JSON.stringify({ ok: true, linked: true, revision: 4 }), { status: 200 });
+        }),
+      );
       cloudSync.linked = true;
       localStorage.setItem(META_KEY, JSON.stringify({ revision: 3, fingerprint: 'old', savedAt: null }));
       await pushIfChanged();

@@ -1,5 +1,18 @@
 import { describe, expect, it } from 'vitest';
-import { avatarAllowed, cosmeticModeIds, cosmetics, earnedAchievementRewards, earnedLanguageRewards, LANGUAGE_REWARD_TARGET, lockedIn, nextHangmanRun, nextRun, parseUnlocked, rewardFor, rewardIds } from '../src/lib/profile/cosmetics.js';
+import {
+  avatarAllowed,
+  cosmeticModeIds,
+  cosmetics,
+  earnedAchievementRewards,
+  earnedLanguageRewards,
+  LANGUAGE_REWARD_TARGET,
+  lockedIn,
+  nextHangmanRun,
+  nextRun,
+  parseUnlocked,
+  rewardFor,
+  rewardIds,
+} from '../src/lib/profile/cosmetics.js';
 import { avatarChoices, defaultAvatar, seededAvatar } from '../src/lib/profile/avatar.js';
 import { buildAchievements } from '../src/lib/progress/achievements.js';
 
@@ -13,7 +26,8 @@ describe('cosmetic rewards', () => {
     }
     expect(cosmeticModeIds).toHaveLength(12);
     // Every achievement brings an item.
-    for (const achievement of buildAchievements({ activity: [], bestStreak: 0, masteredWords: 0 })) expect(rewardIds).toContain(`achievement_${achievement.id}`);
+    for (const achievement of buildAchievements({ activity: [], bestStreak: 0, masteredWords: 0 }))
+      expect(rewardIds).toContain(`achievement_${achievement.id}`);
   });
 
   it('locks reward choices until they are unlocked', () => {
@@ -28,7 +42,11 @@ describe('cosmetic rewards', () => {
   });
 
   it('reads only known rewards from storage, old mode unlocks included', () => {
-    expect(parseUnlocked('["vocab","nonsense","story","score_wordle_two"]')).toEqual(['vocab', 'story', 'score_wordle_two']);
+    expect(parseUnlocked('["vocab","nonsense","story","score_wordle_two"]')).toEqual([
+      'vocab',
+      'story',
+      'score_wordle_two',
+    ]);
     expect(parseUnlocked('not json')).toEqual([]);
     expect(parseUnlocked(null)).toEqual([]);
   });
@@ -62,7 +80,11 @@ describe('cosmetic rewards', () => {
     // The basic choices stay free.
     for (const nose of ['curve', 'button', 'round']) expect(lockedIn('nose', nose, [])).toBe(false);
     expect(lockedIn('eyes', 'wink', [])).toBe(true);
-    expect(cosmetics.language_en).toMatchObject({ part: 'eyes', choice: 'wink', source: { kind: 'language', language: 'en' } });
+    expect(cosmetics.language_en).toMatchObject({
+      part: 'eyes',
+      choice: 'wink',
+      source: { kind: 'language', language: 'en' },
+    });
   });
 
   it('bundles several items into one achievement, unlocked together', () => {
@@ -74,7 +96,7 @@ describe('cosmetic rewards', () => {
       ['hair', '#5b3a8a', 'achievement_mastered_200'],
       ['hairStyle', 'mohawk', 'achievement_mastered_200'],
       ['extra', 'crown', 'achievement_all_rounder'],
-      ['top', '#172a45', 'achievement_mastered_50']
+      ['top', '#172a45', 'achievement_mastered_50'],
     ] as const) {
       expect(rewardFor(part, choice)).toBe(id);
       expect(lockedIn(part, choice, [])).toBe(true);
@@ -90,7 +112,9 @@ describe('cosmetic rewards', () => {
   });
 
   it('unlocks a language item once enough words of that language are practised', () => {
-    expect(earnedLanguageRewards({ fr: LANGUAGE_REWARD_TARGET - 1, it: LANGUAGE_REWARD_TARGET }, [])).toEqual(['language_it']);
+    expect(earnedLanguageRewards({ fr: LANGUAGE_REWARD_TARGET - 1, it: LANGUAGE_REWARD_TARGET }, [])).toEqual([
+      'language_it',
+    ]);
     expect(earnedLanguageRewards({ it: 500, de: 80 }, ['language_it'])).toEqual(['language_de']);
   });
 });
@@ -110,7 +134,8 @@ describe('seeded avatars for other players', () => {
     expect(seededAvatar(123456)).toEqual(seededAvatar(123456));
     for (const seed of [1, 42, 99999, 4294967295]) {
       const avatar = seededAvatar(seed);
-      for (const [part, choice] of Object.entries(avatar)) expect(lockedIn(part as keyof typeof avatarChoices, String(choice), [])).toBe(false);
+      for (const [part, choice] of Object.entries(avatar))
+        expect(lockedIn(part as keyof typeof avatarChoices, String(choice), [])).toBe(false);
     }
   });
 });

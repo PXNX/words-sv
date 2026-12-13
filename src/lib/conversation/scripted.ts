@@ -1,6 +1,14 @@
 import type { Language, VocabularyLevel } from '#lib/data/vocabulary.js';
 import { usesWord } from './conversation.js';
-import { dialogueContent, partnerTopics, type DialogueContent, type DialogueStep, type Expect, type Lexicon, type TopicId } from './dialogues.js';
+import {
+  dialogueContent,
+  partnerTopics,
+  type DialogueContent,
+  type DialogueStep,
+  type Expect,
+  type Lexicon,
+  type TopicId,
+} from './dialogues.js';
 
 /*
  * The conversation without AI: a scripted dialogue that needs no model and no download. The
@@ -12,7 +20,12 @@ import { dialogueContent, partnerTopics, type DialogueContent, type DialogueStep
  * and asks again, or moves on after a second miss. Pure and serialisable, so it can be tested.
  */
 
-export type ScriptWord = { word: string; type?: string | undefined; article?: string | undefined; definition?: string | undefined };
+export type ScriptWord = {
+  word: string;
+  type?: string | undefined;
+  article?: string | undefined;
+  definition?: string | undefined;
+};
 
 export type ScriptSetup = {
   language: Language;
@@ -87,12 +100,19 @@ function phraseAt(text: string, phrase: string, language: Language): number {
 }
 
 export function wordCount(text: string): number {
-  return text.trim().split(/\s+/u).filter((part) => /[\p{L}\p{N}]/u.test(part)).length;
+  return text
+    .trim()
+    .split(/\s+/u)
+    .filter((part) => /[\p{L}\p{N}]/u.test(part)).length;
 }
 
 /** Whether the answer says yes or no; whichever comes first wins ("Nein, ich koche nicht gern"). */
 export function yesOrNo(text: string, lexicon: Lexicon, language: Language): 'yes' | 'no' | null {
-  const first = (phrases: readonly string[]) => phrases.map((phrase) => phraseAt(text, phrase, language)).filter((at) => at >= 0).reduce((low, at) => Math.min(low, at), Infinity);
+  const first = (phrases: readonly string[]) =>
+    phrases
+      .map((phrase) => phraseAt(text, phrase, language))
+      .filter((at) => at >= 0)
+      .reduce((low, at) => Math.min(low, at), Infinity);
   const yes = first(lexicon.yes);
   const no = first(lexicon.no);
   if (yes === Infinity && no === Infinity) return null;
@@ -123,7 +143,10 @@ export function checkAnswer(text: string, expect: Expect, lexicon: Lexicon, lang
 
 function modelLine(step: DialogueStep, text: string, lexicon: Lexicon, language: Language): string {
   if (!step.model) return '';
-  const answer = text.trim().replace(/[.!?。]+$/u, '').trim();
+  const answer = text
+    .trim()
+    .replace(/[.!?。]+$/u, '')
+    .trim();
   if (!answer) return '';
   if (step.modelWhen === 'number') {
     if (wordCount(answer) !== 1 || !hasNumber(answer, lexicon, language)) return '';
@@ -143,8 +166,10 @@ function askLine(item: PlanItem, lexicon: Lexicon, language: Language, random: (
   return [
     fill(pick(lexicon.wordIntro, random), values, language),
     item.word.definition ? fill(lexicon.wordMeaning, { definition: item.word.definition.trim() }, language) : '',
-    fill(pick(lexicon.wordAsk, random), values, language)
-  ].filter(Boolean).join(' ');
+    fill(pick(lexicon.wordAsk, random), values, language),
+  ]
+    .filter(Boolean)
+    .join(' ');
 }
 
 /** Reply suggestions with a target word, from frames that fit its word type. */
@@ -154,7 +179,9 @@ export function wordChoices(word: ScriptWord, lexicon: Lexicon, language: Langua
   // French and Italian elide the article ("l'"): no space after it then.
   const article = word.article ?? '';
   const values = { word: word.word, art: article };
-  const filled = [...(typed ?? []), ...frames.any].map((frame) => fill(frame, values, language).replace(/(['’]) (?=\p{L})/u, '$1'));
+  const filled = [...(typed ?? []), ...frames.any].map((frame) =>
+    fill(frame, values, language).replace(/(['’]) (?=\p{L})/u, '$1'),
+  );
   return filled.slice(0, 3);
 }
 
@@ -187,14 +214,30 @@ export function startScript(setup: ScriptSetup, random: () => number = Math.rand
     const word = words.shift();
     if (word) plan.push({ kind: 'word', word });
   }
-  const state: ScriptState = { language, level: setup.level, topic: topic.id, plan, index: 0, attempts: 0, used: [], words: setup.words, done: plan.length === 0 };
+  const state: ScriptState = {
+    language,
+    level: setup.level,
+    topic: topic.id,
+    plan,
+    index: 0,
+    attempts: 0,
+    used: [],
+    words: setup.words,
+    done: plan.length === 0,
+  };
   const name = setup.learnerName?.trim();
   const line = [
-    fill(pick(name ? lexicon.hello : lexicon.helloAnon, random), { learner: name ?? '', partner: setup.partnerName }, language),
+    fill(
+      pick(name ? lexicon.hello : lexicon.helloAnon, random),
+      { learner: name ?? '', partner: setup.partnerName },
+      language,
+    ),
     setup.storyTitle ? fill(lexicon.story, { story: setup.storyTitle }, language) : '',
     topic.intro,
-    plan[0] ? askLine(plan[0], lexicon, language, random) : pick(lexicon.closing, random)
-  ].filter(Boolean).join(' ');
+    plan[0] ? askLine(plan[0], lexicon, language, random) : pick(lexicon.closing, random),
+  ]
+    .filter(Boolean)
+    .join(' ');
   return { state, line, verdict: state.done ? 'done' : 'good' };
 }
 
@@ -204,7 +247,9 @@ export function respond(state: ScriptState, text: string, random: () => number =
   if (state.done || !item) return { state: { ...state, done: true }, line: '', verdict: 'done' };
   const { language } = state;
   const { lexicon } = content(language);
-  const fresh = state.words.filter((word) => !state.used.includes(word.word) && usesWord(text, word.word, language)).map((word) => word.word);
+  const fresh = state.words
+    .filter((word) => !state.used.includes(word.word) && usesWord(text, word.word, language))
+    .map((word) => word.word);
   const used = [...state.used, ...fresh];
   const wordNote = fresh.length ? fill(pick(lexicon.wordPraise, random), { word: fresh[0]! }, language) : '';
 
@@ -217,7 +262,13 @@ export function respond(state: ScriptState, text: string, random: () => number =
       parts.push(wordNote || pick(lexicon.praise, random));
     } else if (state.attempts + 1 < MAX_ATTEMPTS) {
       verdict = 'retry';
-      parts.push(fill(lexicon.wordRetry, { word: item.word.word, example: wordChoices(item.word, lexicon, language)[0] ?? item.word.word }, language));
+      parts.push(
+        fill(
+          lexicon.wordRetry,
+          { word: item.word.word, example: wordChoices(item.word, lexicon, language)[0] ?? item.word.word },
+          language,
+        ),
+      );
     } else {
       verdict = 'skip';
       parts.push(pick(lexicon.moveOn, random), wordNote);
@@ -231,7 +282,8 @@ export function respond(state: ScriptState, text: string, random: () => number =
       parts.push(pick(lexicon.praise, random), model, step.react ?? '', wordNote);
       // A yes/no question branches into its follow-up.
       const follow = check === 'yes' ? step.yes : check === 'no' ? step.no : undefined;
-      if (follow) plan = [...plan.slice(0, state.index + 1), { kind: 'topic', step: follow }, ...plan.slice(state.index + 1)];
+      if (follow)
+        plan = [...plan.slice(0, state.index + 1), { kind: 'topic', step: follow }, ...plan.slice(state.index + 1)];
     } else if (check === 'sentence') {
       verdict = 'ok';
       parts.push(wordNote || pick(lexicon.ack, random));
@@ -246,7 +298,11 @@ export function respond(state: ScriptState, text: string, random: () => number =
 
   if (verdict === 'retry') {
     const next: ScriptState = { ...state, used, attempts: state.attempts + 1 };
-    return { state: next, line: [...parts, item.kind === 'topic' ? item.step.ask : ''].filter(Boolean).join(' '), verdict };
+    return {
+      state: next,
+      line: [...parts, item.kind === 'topic' ? item.step.ask : ''].filter(Boolean).join(' '),
+      verdict,
+    };
   }
   const advanced: ScriptState = { ...state, plan, used, attempts: 0 };
   const index = nextIndex(plan, state.index + 1, used);

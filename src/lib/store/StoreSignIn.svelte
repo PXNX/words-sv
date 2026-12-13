@@ -34,12 +34,30 @@
 
 <div class="store-signin">
   <p>{m.store_web_hint({}, locale)}</p>
-  <button type="button" class="btn-play btn-play-ink btn-play-sm" disabled={busy || !network.online} onclick={connect}>{m.store_sign_in_button({}, locale)}</button>
+  <button type="button" class="btn-play btn-play-ink btn-play-sm" disabled={busy || !network.online} onclick={connect}
+    >{m.store_sign_in_button({}, locale)}</button
+  >
   {#if failed}<small role="status">{m.store_sign_in_failed({}, locale)}</small>{/if}
 </div>
 
 <style>
-  .store-signin { display:grid;justify-items:start;gap:.35rem;min-width:0; }
-  .store-signin p { margin:0;color:inherit;font-size:.84rem;font-weight:700;line-height:1.4;opacity:.85; }
-  .store-signin small { color:#c4522e;font-size:.8rem;font-weight:800; }
+  .store-signin {
+    display: grid;
+    justify-items: start;
+    gap: 0.35rem;
+    min-width: 0;
+  }
+  .store-signin p {
+    margin: 0;
+    color: inherit;
+    font-size: 0.84rem;
+    font-weight: 700;
+    line-height: 1.4;
+    opacity: 0.85;
+  }
+  .store-signin small {
+    color: #c4522e;
+    font-size: 0.8rem;
+    font-weight: 800;
+  }
 </style>

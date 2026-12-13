@@ -107,7 +107,9 @@
     pointer-events: none;
   }
   /* Neutral ink for the mock exam: --text is ink on paper and paper on the dark sheet. */
-  .exam-hall[data-tone='ink'] { --hall-accent: var(--text); }
+  .exam-hall[data-tone='ink'] {
+    --hall-accent: var(--text);
+  }
   :global(html.dark) .exam-hall {
     --hall-ink: color-mix(in oklch, var(--paper) 68%, transparent);
     --hall-paper: #213a5d;
@@ -121,20 +123,30 @@
     inset: 0;
     background-color: #f3ebdb;
     background-image:
-      radial-gradient(circle at 50% 24%, rgba(255, 255, 255, .55), transparent 62%),
-      radial-gradient(circle at 0 0, rgba(23, 42, 69, .05) 1.4px, transparent 2px),
-      repeating-linear-gradient(90deg, transparent 0 6rem, rgba(23, 42, 69, .035) 6rem calc(6rem + 1px));
-    background-size: auto, 1.7rem 1.7rem, auto;
+      radial-gradient(circle at 50% 24%, rgba(255, 255, 255, 0.55), transparent 62%),
+      radial-gradient(circle at 0 0, rgba(23, 42, 69, 0.05) 1.4px, transparent 2px),
+      repeating-linear-gradient(90deg, transparent 0 6rem, rgba(23, 42, 69, 0.035) 6rem calc(6rem + 1px));
+    background-size:
+      auto,
+      1.7rem 1.7rem,
+      auto;
   }
-  .hall-wall::after { content: ''; position: absolute; inset: 0; box-shadow: inset 0 0 10rem rgba(23, 42, 69, .1); }
+  .hall-wall::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    box-shadow: inset 0 0 10rem rgba(23, 42, 69, 0.1);
+  }
   :global(html.dark) .hall-wall {
     background-color: #172a45;
     background-image:
-      radial-gradient(circle at 50% 22%, rgba(230, 165, 39, .1), transparent 62%),
-      radial-gradient(circle at 0 0, rgba(255, 253, 247, .05) 1.4px, transparent 2px),
-      repeating-linear-gradient(90deg, transparent 0 6rem, rgba(255, 253, 247, .04) 6rem calc(6rem + 1px));
+      radial-gradient(circle at 50% 22%, rgba(230, 165, 39, 0.1), transparent 62%),
+      radial-gradient(circle at 0 0, rgba(255, 253, 247, 0.05) 1.4px, transparent 2px),
+      repeating-linear-gradient(90deg, transparent 0 6rem, rgba(255, 253, 247, 0.04) 6rem calc(6rem + 1px));
   }
-  :global(html.dark) .hall-wall::after { box-shadow: inset 0 0 12rem rgba(0, 0, 0, .42); }
+  :global(html.dark) .hall-wall::after {
+    box-shadow: inset 0 0 12rem rgba(0, 0, 0, 0.42);
+  }
 
   /* Warm light from above, a cooler spill from the desk below. */
   .hall-glow {
@@ -145,7 +157,11 @@
       radial-gradient(46% 38% at 50% 106%, color-mix(in oklch, var(--hall-accent) 15%, transparent), transparent 72%);
     animation: hall-breathe 10s ease-in-out infinite;
   }
-  @keyframes hall-breathe { 50% { opacity: .72; } }
+  @keyframes hall-breathe {
+    50% {
+      opacity: 0.72;
+    }
+  }
 
   /* The front edge of the desk the whole page rests on. */
   .hall-desk {
@@ -155,45 +171,113 @@
     bottom: -2.5rem;
     height: clamp(5.5rem, 16vh, 8.5rem);
     border-radius: 50% 50% 0 0 / clamp(1.6rem, 4vw, 3.2rem) clamp(1.6rem, 4vw, 3.2rem) 0 0;
-    background: linear-gradient(180deg, color-mix(in oklch, var(--clay) 8%, var(--paper-2)), color-mix(in oklch, var(--clay) 28%, var(--paper-3)));
+    background: linear-gradient(
+      180deg,
+      color-mix(in oklch, var(--clay) 8%, var(--paper-2)),
+      color-mix(in oklch, var(--clay) 28%, var(--paper-3))
+    );
     box-shadow:
       inset 0 4px 0 color-mix(in oklch, var(--clay) 32%, var(--paper)),
-      inset 0 12px 20px rgba(23, 42, 69, .08);
+      inset 0 12px 20px rgba(23, 42, 69, 0.08);
   }
   .hall-desk::before {
     content: '';
     position: absolute;
     left: 9%;
     right: 9%;
-    top: .6rem;
+    top: 0.6rem;
     border-top: 2px dashed color-mix(in oklch, var(--clay) 35%, transparent);
     border-radius: 50%;
   }
   :global(html.dark) .hall-desk {
-    background: linear-gradient(180deg, color-mix(in oklch, var(--clay) 16%, #213a5d), color-mix(in oklch, var(--clay) 28%, #172a45));
+    background: linear-gradient(
+      180deg,
+      color-mix(in oklch, var(--clay) 16%, #213a5d),
+      color-mix(in oklch, var(--clay) 28%, #172a45)
+    );
     box-shadow:
-      inset 0 4px 0 rgba(255, 253, 247, .08),
-      inset 0 12px 20px rgba(0, 0, 0, .3);
+      inset 0 4px 0 rgba(255, 253, 247, 0.08),
+      inset 0 12px 20px rgba(0, 0, 0, 0.3);
   }
 
   /* The side pieces sit beside the test panel, so they only appear when there is room. */
-  .hall-art { position: absolute; bottom: clamp(1rem, 4vh, 2.4rem); height: auto; overflow: visible; display: none; }
-  .hall-art-left { left: max(0px, calc(50% - 24.5rem)); width: clamp(8.5rem, 13vw, 11.5rem); rotate: -1.4deg; filter: drop-shadow(0 12px 10px rgba(23, 42, 69, .14)); }
-  .hall-art-right { right: max(0px, calc(50% - 24.5rem)); width: clamp(8rem, 12vw, 10.5rem); rotate: 1.6deg; filter: drop-shadow(0 10px 12px rgba(23, 42, 69, .12)); }
-  @media (min-width: 1024px) { .hall-art { display: block; } }
+  .hall-art {
+    position: absolute;
+    bottom: clamp(1rem, 4vh, 2.4rem);
+    height: auto;
+    overflow: visible;
+    display: none;
+  }
+  .hall-art-left {
+    left: max(0px, calc(50% - 24.5rem));
+    width: clamp(8.5rem, 13vw, 11.5rem);
+    rotate: -1.4deg;
+    filter: drop-shadow(0 12px 10px rgba(23, 42, 69, 0.14));
+  }
+  .hall-art-right {
+    right: max(0px, calc(50% - 24.5rem));
+    width: clamp(8rem, 12vw, 10.5rem);
+    rotate: 1.6deg;
+    filter: drop-shadow(0 10px 12px rgba(23, 42, 69, 0.12));
+  }
+  @media (min-width: 1024px) {
+    .hall-art {
+      display: block;
+    }
+  }
 
-  .exam-hall .art-line { fill: none; stroke: var(--hall-ink); }
-  .exam-hall .art-paper { fill: var(--hall-paper); stroke: var(--hall-ink); }
-  .exam-hall .art-wood { fill: var(--hall-wood); stroke: var(--hall-ink); }
-  .exam-hall .art-wood-deep { fill: var(--hall-wood-deep); stroke: var(--hall-ink); }
-  .exam-hall .art-accent { fill: var(--hall-accent); stroke: var(--hall-ink); }
-  .exam-hall .art-accent-soft { fill: color-mix(in oklch, var(--hall-accent) 30%, var(--hall-paper)); stroke: var(--hall-ink); }
-  .exam-hall .art-shadow { fill: color-mix(in oklch, var(--ink) 15%, transparent); }
-  .exam-hall .art-spark { fill: var(--sun); opacity: .6; }
-  .exam-hall .art-bubble { fill: var(--hall-paper); stroke: var(--hall-ink); stroke-width: 1.2; }
-  .exam-hall .art-num { fill: var(--hall-ink); font: 800 9px 'DM Sans', sans-serif; }
-  .exam-hall .art-seal-star { fill: var(--hall-paper); }
-  :global(html.dark) .exam-hall .art-shadow { fill: rgba(0, 0, 0, .3); }
+  .exam-hall .art-line {
+    fill: none;
+    stroke: var(--hall-ink);
+  }
+  .exam-hall .art-paper {
+    fill: var(--hall-paper);
+    stroke: var(--hall-ink);
+  }
+  .exam-hall .art-wood {
+    fill: var(--hall-wood);
+    stroke: var(--hall-ink);
+  }
+  .exam-hall .art-wood-deep {
+    fill: var(--hall-wood-deep);
+    stroke: var(--hall-ink);
+  }
+  .exam-hall .art-accent {
+    fill: var(--hall-accent);
+    stroke: var(--hall-ink);
+  }
+  .exam-hall .art-accent-soft {
+    fill: color-mix(in oklch, var(--hall-accent) 30%, var(--hall-paper));
+    stroke: var(--hall-ink);
+  }
+  .exam-hall .art-shadow {
+    fill: color-mix(in oklch, var(--ink) 15%, transparent);
+  }
+  .exam-hall .art-spark {
+    fill: var(--sun);
+    opacity: 0.6;
+  }
+  .exam-hall .art-bubble {
+    fill: var(--hall-paper);
+    stroke: var(--hall-ink);
+    stroke-width: 1.2;
+  }
+  .exam-hall .art-num {
+    fill: var(--hall-ink);
+    font:
+      800 9px 'DM Sans',
+      sans-serif;
+  }
+  .exam-hall .art-seal-star {
+    fill: var(--hall-paper);
+  }
+  :global(html.dark) .exam-hall .art-shadow {
+    fill: rgba(0, 0, 0, 0.3);
+  }
 
-  @media (prefers-reduced-motion: reduce) { .hall-glow { animation: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .hall-glow {
+      animation: none;
+    }
+  }
 </style>

@@ -5,7 +5,10 @@
  */
 export type LabKeyAction = 'play' | 'slow' | 'next' | 'check' | 'reveal' | null;
 
-export function labKeyAction(key: string, state: { playing: boolean; hasText: boolean; revealed: boolean }): LabKeyAction {
+export function labKeyAction(
+  key: string,
+  state: { playing: boolean; hasText: boolean; revealed: boolean },
+): LabKeyAction {
   if (key === ' ') return state.playing ? null : 'play';
   switch (key.toLowerCase()) {
     case 'p':

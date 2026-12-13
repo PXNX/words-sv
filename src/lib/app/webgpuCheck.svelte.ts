@@ -26,10 +26,16 @@ export function checkWebGpu(force = false): Promise<WebGpuResult> {
     webgpu.running = true;
     try {
       const gpu = typeof navigator === 'undefined' ? undefined : (navigator as Navigator & { gpu?: GpuLike }).gpu;
-      const result = await runWebGpuCheck(gpu, { userAgent: typeof navigator === 'undefined' ? '' : navigator.userAgent });
+      const result = await runWebGpuCheck(gpu, {
+        userAgent: typeof navigator === 'undefined' ? '' : navigator.userAgent,
+      });
       webgpu.result = result;
       setWebGpuUsable(result.status === 'ok');
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(result)); } catch { /* checked again next time */ }
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(result));
+      } catch {
+        /* checked again next time */
+      }
       return result;
     } finally {
       webgpu.running = false;

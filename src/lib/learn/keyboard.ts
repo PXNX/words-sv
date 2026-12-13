@@ -3,10 +3,7 @@
  * Pure, so the mapping is tested without a DOM.
  */
 export type QuizKeyAction =
-  | { type: 'choose'; index: number }
-  | { type: 'continue' }
-  | { type: 'rate'; grade: 'again' | 'hard' | 'good' }
-  | null;
+  { type: 'choose'; index: number } | { type: 'continue' } | { type: 'rate'; grade: 'again' | 'hard' | 'good' } | null;
 
 /**
  * What a key does in a quiz:
@@ -14,7 +11,10 @@ export type QuizKeyAction =
  * - Enter rates a right answer as known, continues after a wrong one, and submits a typed answer,
  * - anything else (and every key while typing in a field) does nothing.
  */
-export function quizKeyAction(key: string, state: { choices: number; answer: 'correct' | 'wrong' | null; typing?: boolean }): QuizKeyAction {
+export function quizKeyAction(
+  key: string,
+  state: { choices: number; answer: 'correct' | 'wrong' | null; typing?: boolean },
+): QuizKeyAction {
   if (key === 'Enter') {
     if (state.answer === 'correct') return { type: 'rate', grade: 'good' };
     if (state.answer === 'wrong') return { type: 'continue' };

@@ -8,12 +8,33 @@ export type Channel = (typeof CHANNELS)[number];
 export type HomeGroup = 'games' | 'stories' | 'writing' | 'vocabulary' | 'grammar';
 
 export type HomeModeId =
-  | 'circle' | 'definitions' | 'wordle' | 'hangman' | 'anagram' | 'pairs' | 'taboo' | 'scribble'
-  | 'stories' | 'reading' | 'listen' | 'conversation'
-  | 'sentence' | 'fullText'
-  | 'vocab' | 'pronunciation' | 'script' | 'alltag' | 'falseFriends'
-  | 'grammarFill' | 'grammarDetermine' | 'grammarOrder' | 'grammarForms' | 'grammarTopics'
-  | 'shadowing' | 'listeningLab' | 'speakingPrompts';
+  | 'circle'
+  | 'definitions'
+  | 'wordle'
+  | 'hangman'
+  | 'anagram'
+  | 'pairs'
+  | 'taboo'
+  | 'scribble'
+  | 'stories'
+  | 'reading'
+  | 'listen'
+  | 'conversation'
+  | 'sentence'
+  | 'fullText'
+  | 'vocab'
+  | 'pronunciation'
+  | 'script'
+  | 'alltag'
+  | 'falseFriends'
+  | 'grammarFill'
+  | 'grammarDetermine'
+  | 'grammarOrder'
+  | 'grammarForms'
+  | 'grammarTopics'
+  | 'shadowing'
+  | 'listeningLab'
+  | 'speakingPrompts';
 
 export type HomeMode = {
   id: HomeModeId;
@@ -33,14 +54,34 @@ export type HomeMode = {
 const CROSSWORD_WHEEL_LANGUAGES = ['de', 'en', 'fr', 'it', 'es', 'pt', 'uk', 'ru', 'el', 'ar', 'fa', 'ja'] as const;
 
 export const HOME_MODES: readonly HomeMode[] = [
-  { id: 'circle', href: '/circle', group: 'games', channels: ['play', 'words'], streak: 'circle', languages: CROSSWORD_WHEEL_LANGUAGES },
-  { id: 'definitions', href: '/circle/definitions', group: 'games', channels: ['play', 'read', 'words'], streak: 'definitions' },
+  {
+    id: 'circle',
+    href: '/circle',
+    group: 'games',
+    channels: ['play', 'words'],
+    streak: 'circle',
+    languages: CROSSWORD_WHEEL_LANGUAGES,
+  },
+  {
+    id: 'definitions',
+    href: '/circle/definitions',
+    group: 'games',
+    channels: ['play', 'read', 'words'],
+    streak: 'definitions',
+  },
   { id: 'wordle', href: '/wordle', group: 'games', channels: ['play', 'write'], streak: 'wordle' },
   { id: 'hangman', href: '/hangman', group: 'games', channels: ['play', 'words'], streak: 'hangman' },
   { id: 'anagram', href: '/anagram', group: 'games', channels: ['play', 'words'], streak: 'anagram' },
   { id: 'pairs', href: '/pairs', group: 'games', channels: ['play', 'words'], streak: 'pairs' },
   { id: 'taboo', href: '/taboo', group: 'games', channels: ['play', 'write', 'speak'], streak: 'taboo' },
-  { id: 'scribble', href: '/scribble', group: 'games', channels: ['play', 'words'], streak: null, languages: ['de', 'en'] },
+  {
+    id: 'scribble',
+    href: '/scribble',
+    group: 'games',
+    channels: ['play', 'words'],
+    streak: null,
+    languages: ['de', 'en'],
+  },
   { id: 'stories', href: '/stories', group: 'stories', channels: ['read', 'hear'], streak: 'story' },
   { id: 'reading', href: '/reading', group: 'stories', channels: ['read'], streak: 'reading' },
   { id: 'listen', href: '/listen', group: 'stories', channels: ['hear'], streak: 'listen' },
@@ -49,17 +90,68 @@ export const HOME_MODES: readonly HomeMode[] = [
   { id: 'sentence', href: '/sentence', group: 'writing', channels: ['write'], streak: 'sentence' },
   { id: 'fullText', href: '/sentence/full', group: 'writing', channels: ['write'], streak: 'sentence' },
   { id: 'vocab', href: '/vocab', group: 'vocabulary', channels: ['words', 'hear', 'read'], streak: 'vocab' },
-  { id: 'pronunciation', href: '/pronunciation', group: 'vocabulary', channels: ['speak', 'hear'], streak: 'pronunciation' },
+  {
+    id: 'pronunciation',
+    href: '/pronunciation',
+    group: 'vocabulary',
+    channels: ['speak', 'hear'],
+    streak: 'pronunciation',
+  },
   { id: 'shadowing', href: '/shadowing', group: 'vocabulary', channels: ['speak', 'hear'], streak: 'pronunciation' },
-  { id: 'speakingPrompts', href: '/speaking', group: 'vocabulary', channels: ['speak', 'hear'], streak: 'pronunciation' },
-  { id: 'script', href: '/script', group: 'vocabulary', channels: ['read', 'words'], streak: null, languages: ['uk', 'ru', 'el', 'ar', 'fa', 'ja', 'zh'] },
+  {
+    id: 'speakingPrompts',
+    href: '/speaking',
+    group: 'vocabulary',
+    channels: ['speak', 'hear'],
+    streak: 'pronunciation',
+  },
+  {
+    id: 'script',
+    href: '/script',
+    group: 'vocabulary',
+    channels: ['read', 'words'],
+    streak: null,
+    languages: ['uk', 'ru', 'el', 'ar', 'fa', 'ja', 'zh'],
+  },
   { id: 'alltag', href: '/alltag', group: 'vocabulary', channels: ['words'], streak: 'alltag' },
-  { id: 'falseFriends', href: '/grammar?mode=falsefriends', group: 'vocabulary', channels: ['words'], streak: 'grammar' },
+  {
+    id: 'falseFriends',
+    href: '/grammar?mode=falsefriends',
+    group: 'vocabulary',
+    channels: ['words'],
+    streak: 'grammar',
+  },
   { id: 'grammarFill', href: '/grammar?mode=fill', group: 'grammar', channels: ['grammar'], streak: 'grammar' },
-  { id: 'grammarDetermine', href: '/grammar?mode=determine', group: 'grammar', channels: ['grammar', 'read'], streak: 'grammar' },
-  { id: 'grammarOrder', href: '/grammar?mode=order', group: 'grammar', channels: ['grammar', 'write'], streak: 'grammar' },
-  { id: 'grammarForms', href: '/grammar?mode=forms', group: 'grammar', channels: ['grammar', 'write'], streak: 'grammar', languages: ['de'] },
-  { id: 'grammarTopics', href: '/grammar/topics', group: 'grammar', channels: ['grammar', 'read'], streak: 'grammar', languages: ['de', 'en'] }
+  {
+    id: 'grammarDetermine',
+    href: '/grammar?mode=determine',
+    group: 'grammar',
+    channels: ['grammar', 'read'],
+    streak: 'grammar',
+  },
+  {
+    id: 'grammarOrder',
+    href: '/grammar?mode=order',
+    group: 'grammar',
+    channels: ['grammar', 'write'],
+    streak: 'grammar',
+  },
+  {
+    id: 'grammarForms',
+    href: '/grammar?mode=forms',
+    group: 'grammar',
+    channels: ['grammar', 'write'],
+    streak: 'grammar',
+    languages: ['de'],
+  },
+  {
+    id: 'grammarTopics',
+    href: '/grammar/topics',
+    group: 'grammar',
+    channels: ['grammar', 'read'],
+    streak: 'grammar',
+    languages: ['de', 'en'],
+  },
 ];
 
 export const HOME_GROUPS: readonly HomeGroup[] = ['games', 'stories', 'writing', 'vocabulary', 'grammar'];
@@ -73,7 +165,10 @@ export function modesForChannel(channel: Channel | 'all', language: string): Hom
   const modes = modesForLanguage(language);
   if (channel === 'all') return modes;
   const matching = modes.filter((mode) => mode.channels.includes(channel));
-  return [...matching.filter((mode) => mode.channels[0] === channel), ...matching.filter((mode) => mode.channels[0] !== channel)];
+  return [
+    ...matching.filter((mode) => mode.channels[0] === channel),
+    ...matching.filter((mode) => mode.channels[0] !== channel),
+  ];
 }
 
 // How the learner likes to take things in. It only weights what is offered first; every style still
@@ -91,12 +186,12 @@ export type MixEntry = { step: MixStep; mode: HomeMode; done: boolean };
 const MIX_CANDIDATES: Record<MixStep, readonly HomeModeId[]> = {
   hear: ['listen', 'pronunciation', 'stories', 'listeningLab', 'shadowing', 'speakingPrompts'],
   see: ['vocab', 'reading', 'definitions', 'alltag', 'grammarTopics', 'listeningLab'],
-  do: ['grammarOrder', 'sentence', 'circle', 'wordle', 'grammarForms', 'hangman', 'anagram', 'pairs', 'grammarTopics']
+  do: ['grammarOrder', 'sentence', 'circle', 'wordle', 'grammarForms', 'hangman', 'anagram', 'pairs', 'grammarTopics'],
 };
 const STYLE_FIRST: Record<LearningStyle, MixStep> = { mixed: 'see', hear: 'hear', see: 'see', write: 'do', do: 'do' };
 const STYLE_DO: Partial<Record<LearningStyle, readonly HomeModeId[]>> = {
   write: ['sentence', 'grammarForms', 'grammarOrder', 'wordle', 'circle', 'hangman', 'anagram'],
-  do: ['grammarOrder', 'circle', 'wordle', 'hangman', 'anagram', 'pairs', 'grammarTopics', 'sentence', 'grammarForms']
+  do: ['grammarOrder', 'circle', 'wordle', 'hangman', 'anagram', 'pairs', 'grammarTopics', 'sentence', 'grammarForms'],
 };
 
 /** A stable number per calendar day, so the mix changes daily but not on every visit. */
@@ -120,11 +215,14 @@ export function dailyMix(input: {
 }): MixEntry[] {
   const available = new Map(modesForLanguage(input.language).map((mode) => [mode.id, mode]));
   const rotation = dayIndex(input.dateKey);
-  const order: MixStep[] = [STYLE_FIRST[input.style], ...(['see', 'hear', 'do'] as const).filter((step) => step !== STYLE_FIRST[input.style])];
+  const order: MixStep[] = [
+    STYLE_FIRST[input.style],
+    ...(['see', 'hear', 'do'] as const).filter((step) => step !== STYLE_FIRST[input.style]),
+  ];
   const used = new Set<StreakMode>();
   const entries: MixEntry[] = [];
   for (const step of order) {
-    const ids = step === 'do' ? STYLE_DO[input.style] ?? MIX_CANDIDATES.do : MIX_CANDIDATES[step];
+    const ids = step === 'do' ? (STYLE_DO[input.style] ?? MIX_CANDIDATES.do) : MIX_CANDIDATES[step];
     const candidates = ids.map((id) => available.get(id)).filter((mode): mode is HomeMode => Boolean(mode));
     if (!candidates.length) continue;
     const start = step === 'see' && input.dueWords > 0 ? 0 : rotation % candidates.length;

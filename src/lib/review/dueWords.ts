@@ -7,11 +7,17 @@ import { dueReviewEntries, readReviewLedger, type ReviewLedger } from './ledger.
 /** How many due words one `/vocab?due=1` session asks before topping up with fresh ones. */
 export const DUE_SESSION_SIZE = 4;
 
-export function dueLevelWords(language: Language, level: VocabularyLevel, now: number = Date.now(), ledger: ReviewLedger = readReviewLedger()): string[] {
+export function dueLevelWords(
+  language: Language,
+  level: VocabularyLevel,
+  now: number = Date.now(),
+  ledger: ReviewLedger = readReviewLedger(),
+): string[] {
   const due = dueReviewEntries(language, now, ledger);
   const pool = new Set(wordPools[language]?.[level] ?? []);
   // Before the level's words have loaded, the word-sourced entries are the best estimate.
-  if (pool.size === 0) return due.filter(({ entry }) => entry.source === 'vocab' || entry.source === 'reading').map(({ item }) => item);
+  if (pool.size === 0)
+    return due.filter(({ entry }) => entry.source === 'vocab' || entry.source === 'reading').map(({ item }) => item);
   const definitions = wordDefinitions[language] ?? {};
   return due.filter(({ item }) => pool.has(item) && Boolean(definitions[item])).map(({ item }) => item);
 }

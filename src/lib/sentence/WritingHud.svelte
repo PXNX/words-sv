@@ -19,19 +19,41 @@
 </script>
 
 <div class="whud flex flex-wrap items-center gap-[0.4rem]" role="group" aria-label={m.skill_writing({}, locale)}>
-  <span class="whud-slip whud-level relative inline-flex items-center gap-[0.28rem] min-h-[1.7rem] px-2 py-[0.16rem] rounded-[7px_4px_7px_5px] text-[0.75rem] font-black tracking-[0.05em]" role="img" aria-label={`${m.mock_level_label({}, locale)}: ${level}`}>
+  <span
+    class="whud-slip whud-level relative inline-flex items-center gap-[0.28rem] min-h-[1.7rem] px-2 py-[0.16rem] rounded-[7px_4px_7px_5px] text-[0.75rem] font-black tracking-[0.05em]"
+    role="img"
+    aria-label={`${m.mock_level_label({}, locale)}: ${level}`}
+  >
     <span class="whud-level-mark" aria-hidden="true">{level}</span>
   </span>
-  <span class="whud-slip relative inline-flex items-center gap-[0.28rem] min-h-[1.7rem] px-2 py-[0.16rem] rounded-[7px_4px_7px_5px] text-[0.75rem] font-black tracking-[0.05em]" role="img" aria-label={m.scribble_rounds({ count: num(rounds) }, locale)}>
-    <span class="whud-icon inline-grid place-items-center w-[0.95rem] h-[0.95rem] flex-none" aria-hidden="true"><IconArticle /></span>
+  <span
+    class="whud-slip relative inline-flex items-center gap-[0.28rem] min-h-[1.7rem] px-2 py-[0.16rem] rounded-[7px_4px_7px_5px] text-[0.75rem] font-black tracking-[0.05em]"
+    role="img"
+    aria-label={m.scribble_rounds({ count: num(rounds) }, locale)}
+  >
+    <span class="whud-icon inline-grid place-items-center w-[0.95rem] h-[0.95rem] flex-none" aria-hidden="true"
+      ><IconArticle /></span
+    >
     <b aria-hidden="true">{rounds}</b>
   </span>
-  <span class="whud-slip whud-streak relative inline-flex items-center gap-[0.28rem] min-h-[1.7rem] px-2 py-[0.16rem] rounded-[7px_4px_7px_5px] text-[0.75rem] font-black tracking-[0.05em]" role="img" aria-label={`${m.streak({}, locale)}: ${streak}`}>
-    <span class="whud-icon inline-grid place-items-center w-[0.95rem] h-[0.95rem] flex-none" aria-hidden="true"><IconFire /></span>
+  <span
+    class="whud-slip whud-streak relative inline-flex items-center gap-[0.28rem] min-h-[1.7rem] px-2 py-[0.16rem] rounded-[7px_4px_7px_5px] text-[0.75rem] font-black tracking-[0.05em]"
+    role="img"
+    aria-label={`${m.streak({}, locale)}: ${streak}`}
+  >
+    <span class="whud-icon inline-grid place-items-center w-[0.95rem] h-[0.95rem] flex-none" aria-hidden="true"
+      ><IconFire /></span
+    >
     <b aria-hidden="true">{streak}</b>
   </span>
-  <span class="whud-slip whud-words relative inline-flex items-center gap-[0.28rem] min-h-[1.7rem] px-2 py-[0.16rem] rounded-[7px_4px_7px_5px] text-[0.75rem] font-black tracking-[0.05em] ms-auto" role="img" aria-label={m.sentence_words({ count: num(words) }, locale)}>
-    <span class="whud-icon inline-grid place-items-center w-[0.95rem] h-[0.95rem] flex-none" aria-hidden="true"><IconEditNote /></span>
+  <span
+    class="whud-slip whud-words relative inline-flex items-center gap-[0.28rem] min-h-[1.7rem] px-2 py-[0.16rem] rounded-[7px_4px_7px_5px] text-[0.75rem] font-black tracking-[0.05em] ms-auto"
+    role="img"
+    aria-label={m.sentence_words({ count: num(words) }, locale)}
+  >
+    <span class="whud-icon inline-grid place-items-center w-[0.95rem] h-[0.95rem] flex-none" aria-hidden="true"
+      ><IconEditNote /></span
+    >
     <b aria-hidden="true">{words}</b>
   </span>
 </div>
@@ -41,14 +63,22 @@
   .whud-slip {
     border: 1.5px solid rgba(23, 42, 69, 0.55);
     background: linear-gradient(180deg, #fffdf7, #f3ead8);
-    box-shadow: inset 0 1px 0 #fff, 0 2px 0 rgba(23, 42, 69, 0.18);
+    box-shadow:
+      inset 0 1px 0 #fff,
+      0 2px 0 rgba(23, 42, 69, 0.18);
     color: #172a45;
     font-family: 'DM Sans', sans-serif;
     animation: whud-in 0.4s var(--ease-spring) both;
   }
-  .whud-slip:nth-child(2) { animation-delay: 50ms; }
-  .whud-slip:nth-child(3) { animation-delay: 100ms; }
-  .whud-slip:nth-child(4) { animation-delay: 150ms; }
+  .whud-slip:nth-child(2) {
+    animation-delay: 50ms;
+  }
+  .whud-slip:nth-child(3) {
+    animation-delay: 100ms;
+  }
+  .whud-slip:nth-child(4) {
+    animation-delay: 150ms;
+  }
   .whud-slip::after {
     content: '';
     position: absolute;
@@ -57,10 +87,17 @@
     background: repeating-linear-gradient(0deg, rgba(23, 42, 69, 0.045) 0 1px, transparent 1px 3px);
     pointer-events: none;
   }
-  .whud-icon :global(svg) { width: 100%; height: 100%; }
+  .whud-icon :global(svg) {
+    width: 100%;
+    height: 100%;
+  }
   .whud-level {
     border-color: color-mix(in oklch, var(--skill-write) 60%, #172a45);
-    background: linear-gradient(180deg, color-mix(in oklch, var(--skill-write) 22%, #fffdf7), color-mix(in oklch, var(--skill-write) 10%, #fffdf7));
+    background: linear-gradient(
+      180deg,
+      color-mix(in oklch, var(--skill-write) 22%, #fffdf7),
+      color-mix(in oklch, var(--skill-write) 10%, #fffdf7)
+    );
   }
   .whud-level-mark {
     font-family: 'DM Serif Display', serif;
@@ -75,7 +112,9 @@
   :global(html.dark) .whud-slip {
     border-color: rgba(255, 253, 247, 0.35);
     background: linear-gradient(180deg, #2b4a73, #213a5d);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 2px 0 rgba(0, 0, 0, 0.25);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.12),
+      0 2px 0 rgba(0, 0, 0, 0.25);
     color: #fffdf7;
   }
   :global(html.dark) .whud-level {
@@ -86,10 +125,15 @@
   }
 
   @keyframes whud-in {
-    from { opacity: 0; translate: 0 -0.35rem; }
+    from {
+      opacity: 0;
+      translate: 0 -0.35rem;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .whud-slip { animation: none; }
+    .whud-slip {
+      animation: none;
+    }
   }
 </style>

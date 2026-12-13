@@ -8,7 +8,7 @@
     ['H', 'I', 'J', 'K'],
     ['L', 'M', '', 'N'],
     ['O', 'P', 'Q', 'R'],
-    ['S', 'T', 'U', 'V']
+    ['S', 'T', 'U', 'V'],
   ];
 </script>
 
@@ -103,7 +103,7 @@
       {#each row as letter, c}
         {@const x = 17 + c * 30}
         {@const y = 17 + r * 30}
-        <rect class="cell" x={x} y={y} width="24" height="24" rx="3" />
+        <rect class="cell" {x} {y} width="24" height="24" rx="3" />
         {#if letter}<text class="case-letter" x={x + 12} y={y + 17} text-anchor="middle">{letter}</text>{/if}
       {/each}
     {/each}
@@ -119,65 +119,263 @@
 </div>
 
 <style>
-  .scenery { position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none; }
-  .scenery-glow { position:absolute;inset:0;background:radial-gradient(60% 50% at 84% 6%,color-mix(in oklch,var(--sun) 28%,transparent),transparent 70%),radial-gradient(50% 45% at 8% 92%,color-mix(in oklch,var(--skill-play) 20%,transparent),transparent 70%); }
+  .scenery {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .scenery-glow {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(60% 50% at 84% 6%, color-mix(in oklch, var(--sun) 28%, transparent), transparent 70%),
+      radial-gradient(50% 45% at 8% 92%, color-mix(in oklch, var(--skill-play) 20%, transparent), transparent 70%);
+  }
   /* Faint printed grid, like graph paper under the scene. */
-  .scenery::before { content:'';position:absolute;inset:0;background-image:linear-gradient(90deg,color-mix(in oklch,var(--text) 5%,transparent) 1px,transparent 1px),linear-gradient(0deg,color-mix(in oklch,var(--text) 4%,transparent) 1px,transparent 1px);background-size:42px 42px;opacity:.7; }
-  .scenery-desk { position:absolute;left:0;right:0;bottom:0;height:26%;border-top:2px dashed color-mix(in oklch,var(--text) 14%,transparent);background:linear-gradient(180deg,transparent,color-mix(in oklch,var(--clay) 10%,transparent)); }
+  .scenery::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(90deg, color-mix(in oklch, var(--text) 5%, transparent) 1px, transparent 1px),
+      linear-gradient(0deg, color-mix(in oklch, var(--text) 4%, transparent) 1px, transparent 1px);
+    background-size: 42px 42px;
+    opacity: 0.7;
+  }
+  .scenery-desk {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 26%;
+    border-top: 2px dashed color-mix(in oklch, var(--text) 14%, transparent);
+    background: linear-gradient(180deg, transparent, color-mix(in oklch, var(--clay) 10%, transparent));
+  }
 
-  .piece { position:absolute;height:auto;overflow:visible; }
-  .watermark { left:50%;top:46%;translate:-50% -50%;width:min(64vw,24rem);opacity:.05; }
-  .mark-text { fill:var(--text);font-family:'DM Serif Display',serif;font-size:180px; }
+  .piece {
+    position: absolute;
+    height: auto;
+    overflow: visible;
+  }
+  .watermark {
+    left: 50%;
+    top: 46%;
+    translate: -50% -50%;
+    width: min(64vw, 24rem);
+    opacity: 0.05;
+  }
+  .mark-text {
+    fill: var(--text);
+    font-family: 'DM Serif Display', serif;
+    font-size: 180px;
+  }
 
-  .paper { fill:color-mix(in oklch,var(--surface) 82%,transparent);stroke:color-mix(in oklch,var(--text) 26%,transparent);stroke-width:1.5; }
-  .paper-fold { fill:none;stroke:color-mix(in oklch,var(--text) 30%,transparent);stroke-width:1.5; }
-  .rule { stroke:color-mix(in oklch,var(--text) 20%,transparent);stroke-width:2;stroke-linecap:round; }
-  .rule-strong { stroke:color-mix(in oklch,var(--text) 30%,transparent);stroke-width:3.5;stroke-linecap:round; }
-  .pin { fill:var(--clay); }
+  .paper {
+    fill: color-mix(in oklch, var(--surface) 82%, transparent);
+    stroke: color-mix(in oklch, var(--text) 26%, transparent);
+    stroke-width: 1.5;
+  }
+  .paper-fold {
+    fill: none;
+    stroke: color-mix(in oklch, var(--text) 30%, transparent);
+    stroke-width: 1.5;
+  }
+  .rule {
+    stroke: color-mix(in oklch, var(--text) 20%, transparent);
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+  .rule-strong {
+    stroke: color-mix(in oklch, var(--text) 30%, transparent);
+    stroke-width: 3.5;
+    stroke-linecap: round;
+  }
+  .pin {
+    fill: var(--clay);
+  }
 
-  .stamp { fill:none;stroke:var(--clay);stroke-width:3; }
-  .stamp-thin { fill:none;stroke:var(--clay);stroke-width:1.6; }
-  .stamp-text { fill:var(--clay);font-family:'DM Serif Display',serif;font-size:36px; }
+  .stamp {
+    fill: none;
+    stroke: var(--clay);
+    stroke-width: 3;
+  }
+  .stamp-thin {
+    fill: none;
+    stroke: var(--clay);
+    stroke-width: 1.6;
+  }
+  .stamp-text {
+    fill: var(--clay);
+    font-family: 'DM Serif Display', serif;
+    font-size: 36px;
+  }
 
-  .tile { fill:var(--surface);stroke:color-mix(in oklch,var(--text) 55%,transparent);stroke-width:2; }
-  .tile-sun { fill:color-mix(in oklch,var(--sun) 42%,var(--surface)); }
-  .tile-play { fill:color-mix(in oklch,var(--skill-play) 38%,var(--surface)); }
-  .tile-letter { fill:var(--text);font-family:'DM Sans',sans-serif;font-size:30px;font-weight:900; }
+  .tile {
+    fill: var(--surface);
+    stroke: color-mix(in oklch, var(--text) 55%, transparent);
+    stroke-width: 2;
+  }
+  .tile-sun {
+    fill: color-mix(in oklch, var(--sun) 42%, var(--surface));
+  }
+  .tile-play {
+    fill: color-mix(in oklch, var(--skill-play) 38%, var(--surface));
+  }
+  .tile-letter {
+    fill: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 30px;
+    font-weight: 900;
+  }
 
-  .ink-body, .ink-neck { fill:color-mix(in oklch,var(--skill-play) 55%,var(--surface));stroke:color-mix(in oklch,var(--text) 45%,transparent);stroke-width:2; }
-  .ink-cap { fill:var(--ink); }
-  .ink-label { stroke:color-mix(in oklch,var(--paper) 80%,transparent);stroke-width:2.5;stroke-linecap:round; }
-  .ink-drip { fill:var(--skill-play); }
+  .ink-body,
+  .ink-neck {
+    fill: color-mix(in oklch, var(--skill-play) 55%, var(--surface));
+    stroke: color-mix(in oklch, var(--text) 45%, transparent);
+    stroke-width: 2;
+  }
+  .ink-cap {
+    fill: var(--ink);
+  }
+  .ink-label {
+    stroke: color-mix(in oklch, var(--paper) 80%, transparent);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+  }
+  .ink-drip {
+    fill: var(--skill-play);
+  }
 
-  .tray { fill:color-mix(in oklch,var(--surface) 76%,transparent);stroke:color-mix(in oklch,var(--text) 30%,transparent);stroke-width:1.5; }
-  .cell { fill:color-mix(in oklch,var(--text) 6%,transparent);stroke:color-mix(in oklch,var(--text) 18%,transparent);stroke-width:1; }
-  .case-letter { fill:color-mix(in oklch,var(--text) 70%,transparent);font-family:'DM Sans',sans-serif;font-size:12px;font-weight:900; }
-  .tick { stroke:color-mix(in oklch,var(--text) 35%,transparent);stroke-width:1.5;stroke-linecap:round; }
+  .tray {
+    fill: color-mix(in oklch, var(--surface) 76%, transparent);
+    stroke: color-mix(in oklch, var(--text) 30%, transparent);
+    stroke-width: 1.5;
+  }
+  .cell {
+    fill: color-mix(in oklch, var(--text) 6%, transparent);
+    stroke: color-mix(in oklch, var(--text) 18%, transparent);
+    stroke-width: 1;
+  }
+  .case-letter {
+    fill: color-mix(in oklch, var(--text) 70%, transparent);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 900;
+  }
+  .tick {
+    stroke: color-mix(in oklch, var(--text) 35%, transparent);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+  }
 
-  :global(html.dark) .stamp, :global(html.dark) .stamp-thin { stroke:var(--sun); }
-  :global(html.dark) .stamp-text { fill:var(--sun); }
-  :global(html.dark) .pin { fill:var(--sun); }
-  :global(html.dark) .ink-cap { fill:var(--paper); }
+  :global(html.dark) .stamp,
+  :global(html.dark) .stamp-thin {
+    stroke: var(--sun);
+  }
+  :global(html.dark) .stamp-text {
+    fill: var(--sun);
+  }
+  :global(html.dark) .pin {
+    fill: var(--sun);
+  }
+  :global(html.dark) .ink-cap {
+    fill: var(--paper);
+  }
 
   /* Placements: corners and edges, leaving the middle free for the board. On wide screens the
      flanking pieces keep a steady distance from the centre instead of drifting to the edges. */
-  .sheet-left { left:max(1.5%,calc(50% - 29rem));top:16%;width:clamp(5.5rem,13vw,9.5rem);rotate:-8deg;opacity:.8;animation:scenery-drift 11s ease-in-out infinite alternate; }
-  .sheet-right { right:max(1.5%,calc(50% - 29rem));bottom:16%;width:clamp(5rem,12vw,8.5rem);rotate:7deg;opacity:.7;animation:scenery-drift 13s ease-in-out infinite alternate-reverse; }
-  .stamp-top { left:6%;top:6%;width:clamp(3rem,7vw,4.8rem);rotate:-10deg;opacity:.85; }
-  .tiles-left { left:max(3%,calc(50% - 27rem));bottom:6%;width:clamp(4.2rem,9vw,6.6rem);rotate:-3deg;animation:scenery-drift 9s ease-in-out infinite alternate; }
-  .ink-right { right:max(3%,calc(50% - 27rem));top:12%;width:clamp(4.4rem,10vw,7rem);rotate:4deg; }
-  .type-case { right:max(2%,calc(50% - 24rem));top:36%;width:clamp(4rem,8vw,6rem);rotate:3deg;opacity:.75;display:none; }
-  .ruler { left:max(2%,calc(50% - 23rem));top:46%;width:clamp(1.2rem,2.4vw,2rem);opacity:.5;display:none; }
-  @media (min-width: 1024px) { .type-case, .ruler { display:block; } }
+  .sheet-left {
+    left: max(1.5%, calc(50% - 29rem));
+    top: 16%;
+    width: clamp(5.5rem, 13vw, 9.5rem);
+    rotate: -8deg;
+    opacity: 0.8;
+    animation: scenery-drift 11s ease-in-out infinite alternate;
+  }
+  .sheet-right {
+    right: max(1.5%, calc(50% - 29rem));
+    bottom: 16%;
+    width: clamp(5rem, 12vw, 8.5rem);
+    rotate: 7deg;
+    opacity: 0.7;
+    animation: scenery-drift 13s ease-in-out infinite alternate-reverse;
+  }
+  .stamp-top {
+    left: 6%;
+    top: 6%;
+    width: clamp(3rem, 7vw, 4.8rem);
+    rotate: -10deg;
+    opacity: 0.85;
+  }
+  .tiles-left {
+    left: max(3%, calc(50% - 27rem));
+    bottom: 6%;
+    width: clamp(4.2rem, 9vw, 6.6rem);
+    rotate: -3deg;
+    animation: scenery-drift 9s ease-in-out infinite alternate;
+  }
+  .ink-right {
+    right: max(3%, calc(50% - 27rem));
+    top: 12%;
+    width: clamp(4.4rem, 10vw, 7rem);
+    rotate: 4deg;
+  }
+  .type-case {
+    right: max(2%, calc(50% - 24rem));
+    top: 36%;
+    width: clamp(4rem, 8vw, 6rem);
+    rotate: 3deg;
+    opacity: 0.75;
+    display: none;
+  }
+  .ruler {
+    left: max(2%, calc(50% - 23rem));
+    top: 46%;
+    width: clamp(1.2rem, 2.4vw, 2rem);
+    opacity: 0.5;
+    display: none;
+  }
+  @media (min-width: 1024px) {
+    .type-case,
+    .ruler {
+      display: block;
+    }
+  }
 
   /* Phones: fewer pieces, fainter, tucked into the corners so the board stays clear. */
   @media (max-width: 760px) {
-    .sheet-right, .ink-right { display:none; }
-    .sheet-left { width:4.6rem;left:-1.2rem;top:8%;opacity:.5; }
-    .stamp-top { width:2.6rem;opacity:.6; }
-    .tiles-left { width:3.8rem;left:-.6rem;bottom:3%;opacity:.55; }
+    .sheet-right,
+    .ink-right {
+      display: none;
+    }
+    .sheet-left {
+      width: 4.6rem;
+      left: -1.2rem;
+      top: 8%;
+      opacity: 0.5;
+    }
+    .stamp-top {
+      width: 2.6rem;
+      opacity: 0.6;
+    }
+    .tiles-left {
+      width: 3.8rem;
+      left: -0.6rem;
+      bottom: 3%;
+      opacity: 0.55;
+    }
   }
 
-  @keyframes scenery-drift { to { translate:0 -7px; } }
-  @media (prefers-reduced-motion: reduce) { .piece { animation:none !important; } }
+  @keyframes scenery-drift {
+    to {
+      translate: 0 -7px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .piece {
+      animation: none !important;
+    }
+  }
 </style>

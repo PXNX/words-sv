@@ -13,7 +13,9 @@ describe('L1 error priors', () => {
     expect(priorsFor('ar', 'de').map((prior) => prior.feature)).toContain(NEUTER);
     expect(priorsFor('de', 'de')).toEqual([]);
     expect(priorsFor('xx', 'de')).toEqual([]);
-    expect(priorsFor('de', 'en').map((prior) => prior.feature)).toContain(featureKey('en', 'verb', 'aspect', 'continuous'));
+    expect(priorsFor('de', 'en').map((prior) => prior.feature)).toContain(
+      featureKey('en', 'verb', 'aspect', 'continuous'),
+    );
   });
 
   it('puts a prior feature first for a new learner', () => {
@@ -24,7 +26,10 @@ describe('L1 error priors', () => {
   });
 
   it('lets real answers outweigh the prior', () => {
-    const raw: FeatureStat[] = [{ feature: NEUTER, attempts: 20, errors: 0, accuracy: 1 }, { feature: PERFEKT, attempts: 6, errors: 4, accuracy: 1 / 3 }];
+    const raw: FeatureStat[] = [
+      { feature: NEUTER, attempts: 20, errors: 0, accuracy: 1 },
+      { feature: PERFEKT, attempts: 6, errors: 4, accuracy: 1 / 3 },
+    ];
     const blended = blendPriors(raw, priorsFor('ar', 'de'));
     const neuter = blended.find((stat) => stat.feature === NEUTER)!;
     expect(neuter.accuracy).toBeGreaterThan(0.9);
@@ -33,7 +38,10 @@ describe('L1 error priors', () => {
   });
 
   it('keeps the minimum number of real answers for features without a prior', () => {
-    const raw: FeatureStat[] = [{ feature: PERFEKT, attempts: 1, errors: 1, accuracy: 0 }, { feature: DATIVE, attempts: 1, errors: 1, accuracy: 0 }];
+    const raw: FeatureStat[] = [
+      { feature: PERFEKT, attempts: 1, errors: 1, accuracy: 0 },
+      { feature: DATIVE, attempts: 1, errors: 1, accuracy: 0 },
+    ];
     const blended = blendPriors(raw, priorsFor('ar', 'de'));
     expect(blended.some((stat) => stat.feature === PERFEKT)).toBe(false);
     expect(blended.find((stat) => stat.feature === DATIVE)?.observed).toBe(1);

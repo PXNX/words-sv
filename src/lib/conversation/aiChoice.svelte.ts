@@ -24,7 +24,12 @@ const withoutAi = $state<Partial<Record<AiMode, boolean>>>(load());
 
 /** Whether the chosen model can run here and is downloaded (or already in memory). */
 export function aiAvailable(): boolean {
-  return localModel.status !== 'unsupported' && localModel.status !== 'loading' && localModel.status !== 'checking' && (localModel.status === 'ready' || localModel.cached);
+  return (
+    localModel.status !== 'unsupported' &&
+    localModel.status !== 'loading' &&
+    localModel.status !== 'checking' &&
+    (localModel.status === 'ready' || localModel.cached)
+  );
 }
 
 /** Whether the learner picked "without AI" for this mode. */

@@ -55,9 +55,17 @@
     </svg>
   </aside>
 
-  <div class="wd-panel panel-play relative z-[1] grid gap-[0.8rem] w-[min(100%,44rem)] p-[clamp(0.85rem,2.6vw,1.25rem)] rotate-[-0.2deg]">
-    <span class="wd-tape absolute -top-[0.65rem] left-1/2 z-[2] w-[5.5rem] h-5 -translate-x-1/2 rotate-[-1.6deg] opacity-[0.85]" aria-hidden="true"></span>
-    <span class="wd-staple absolute top-[0.55rem] end-[0.8rem] w-[1.2rem] h-[0.35rem] border-2 border-[var(--ink-soft)] rounded-[2px] rotate-[8deg] opacity-[0.45]" aria-hidden="true"></span>
+  <div
+    class="wd-panel panel-play relative z-[1] grid gap-[0.8rem] w-[min(100%,44rem)] p-[clamp(0.85rem,2.6vw,1.25rem)] rotate-[-0.2deg]"
+  >
+    <span
+      class="wd-tape absolute -top-[0.65rem] left-1/2 z-[2] w-[5.5rem] h-5 -translate-x-1/2 rotate-[-1.6deg] opacity-[0.85]"
+      aria-hidden="true"
+    ></span>
+    <span
+      class="wd-staple absolute top-[0.55rem] end-[0.8rem] w-[1.2rem] h-[0.35rem] border-2 border-[var(--ink-soft)] rounded-[2px] rotate-[8deg] opacity-[0.45]"
+      aria-hidden="true"
+    ></span>
     {@render children()}
   </div>
 
@@ -171,75 +179,233 @@
     border-inline: 1px dashed rgba(164, 94, 56, 0.28);
     background: color-mix(in oklch, var(--sun-soft) 85%, transparent);
   }
-  :global(html.dark) .wd-tape { background: rgba(230, 165, 39, 0.28); border-color: rgba(230, 165, 39, 0.4); }
+  :global(html.dark) .wd-tape {
+    background: rgba(230, 165, 39, 0.28);
+    border-color: rgba(230, 165, 39, 0.4);
+  }
 
   /* ---- scenery ---------------------------------------------------------------------------- */
   /* The wings are decoration, but the writing sheet is 44rem and the paper column tops out
      near 900px, so there is never room for them beside it: hidden rather than squeezed to a
      sliver. */
-  .wd-art { filter: drop-shadow(0 10px 12px rgba(23, 42, 69, 0.12)); }
-  :global(html.dark) .wd-art { filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.35)); }
+  .wd-art {
+    filter: drop-shadow(0 10px 12px rgba(23, 42, 69, 0.12));
+  }
+  :global(html.dark) .wd-art {
+    filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.35));
+  }
 
-  .wd-shadow ellipse, .wd-shadow-sm { fill: var(--wd-shadow); }
-  .wd-page { fill: var(--wd-paper); stroke: var(--wd-ink); stroke-width: 1.6; stroke-linejoin: round; }
-  .wd-page-back { opacity: 0.7; }
-  .wd-page-mid { opacity: 0.85; }
-  .wd-script { fill: none; stroke: var(--wd-accent); stroke-width: 2; stroke-linecap: round; opacity: 0.8; }
-  .wd-curl { fill: none; stroke: var(--wd-ink); stroke-width: 1.4; }
-  .wd-bar { fill: var(--wd-ink); }
-  .wd-knob { fill: var(--wd-paper); stroke: var(--wd-ink); stroke-width: 2; }
-  .wd-knob-line { stroke: var(--wd-ink); stroke-width: 1.4; }
-  .wd-body { fill: var(--wd-ink); }
-  .wd-body-top { fill: color-mix(in oklch, var(--wd-ink) 70%, var(--wd-paper)); }
-  .wd-typebars path { stroke: var(--wd-paper); stroke-width: 1.6; opacity: 0.5; }
-  .wd-spool { fill: var(--wd-accent); }
-  .wd-spool-sm { fill: var(--wd-paper); stroke: var(--wd-accent); stroke-width: 2; }
-  .wd-ribbon { fill: none; stroke: var(--wd-accent); stroke-width: 2; }
-  .wd-keys circle, .wd-keys rect { fill: var(--wd-paper); stroke: var(--wd-ink); stroke-width: 1.8; }
-  .wd-handle { fill: none; stroke: var(--wd-ink); stroke-width: 4; }
-  .wd-cup-body { fill: var(--wd-paper); stroke: var(--wd-ink); stroke-width: 2; }
-  .wd-cup-rim { fill: none; stroke: var(--wd-ink); stroke-width: 2; }
-  .wd-coffee { fill: var(--wd-wood); opacity: 0.75; }
-  .wd-steam path { fill: none; stroke: var(--wd-ink); stroke-width: 2; stroke-linecap: round; opacity: 0.35; }
-  .wd-pen-body { fill: var(--wd-ink); }
-  .wd-pen-nib { fill: var(--wd-accent); stroke: var(--wd-ink); stroke-width: 1.6; }
-  .wd-pen-slit { stroke: var(--wd-paper); stroke-width: 1.6; }
-  .wd-pen-band { fill: var(--wd-paper); }
-  .wd-inkwell { fill: var(--wd-ink); }
-  .wd-ink-rim { fill: var(--wd-accent); opacity: 0.8; }
-  .wd-drop { fill: var(--wd-accent); }
-  .wd-wax { fill: var(--wd-accent); }
-  .wd-wax-mark { fill: none; stroke: var(--wd-paper); stroke-width: 2; stroke-linecap: round; }
-  .wd-fold { fill: none; stroke: var(--wd-ink); stroke-width: 1.6; opacity: 0.6; }
-  .wd-spark path { fill: var(--wd-accent); opacity: 0.5; }
+  .wd-shadow ellipse,
+  .wd-shadow-sm {
+    fill: var(--wd-shadow);
+  }
+  .wd-page {
+    fill: var(--wd-paper);
+    stroke: var(--wd-ink);
+    stroke-width: 1.6;
+    stroke-linejoin: round;
+  }
+  .wd-page-back {
+    opacity: 0.7;
+  }
+  .wd-page-mid {
+    opacity: 0.85;
+  }
+  .wd-script {
+    fill: none;
+    stroke: var(--wd-accent);
+    stroke-width: 2;
+    stroke-linecap: round;
+    opacity: 0.8;
+  }
+  .wd-curl {
+    fill: none;
+    stroke: var(--wd-ink);
+    stroke-width: 1.4;
+  }
+  .wd-bar {
+    fill: var(--wd-ink);
+  }
+  .wd-knob {
+    fill: var(--wd-paper);
+    stroke: var(--wd-ink);
+    stroke-width: 2;
+  }
+  .wd-knob-line {
+    stroke: var(--wd-ink);
+    stroke-width: 1.4;
+  }
+  .wd-body {
+    fill: var(--wd-ink);
+  }
+  .wd-body-top {
+    fill: color-mix(in oklch, var(--wd-ink) 70%, var(--wd-paper));
+  }
+  .wd-typebars path {
+    stroke: var(--wd-paper);
+    stroke-width: 1.6;
+    opacity: 0.5;
+  }
+  .wd-spool {
+    fill: var(--wd-accent);
+  }
+  .wd-spool-sm {
+    fill: var(--wd-paper);
+    stroke: var(--wd-accent);
+    stroke-width: 2;
+  }
+  .wd-ribbon {
+    fill: none;
+    stroke: var(--wd-accent);
+    stroke-width: 2;
+  }
+  .wd-keys circle,
+  .wd-keys rect {
+    fill: var(--wd-paper);
+    stroke: var(--wd-ink);
+    stroke-width: 1.8;
+  }
+  .wd-handle {
+    fill: none;
+    stroke: var(--wd-ink);
+    stroke-width: 4;
+  }
+  .wd-cup-body {
+    fill: var(--wd-paper);
+    stroke: var(--wd-ink);
+    stroke-width: 2;
+  }
+  .wd-cup-rim {
+    fill: none;
+    stroke: var(--wd-ink);
+    stroke-width: 2;
+  }
+  .wd-coffee {
+    fill: var(--wd-wood);
+    opacity: 0.75;
+  }
+  .wd-steam path {
+    fill: none;
+    stroke: var(--wd-ink);
+    stroke-width: 2;
+    stroke-linecap: round;
+    opacity: 0.35;
+  }
+  .wd-pen-body {
+    fill: var(--wd-ink);
+  }
+  .wd-pen-nib {
+    fill: var(--wd-accent);
+    stroke: var(--wd-ink);
+    stroke-width: 1.6;
+  }
+  .wd-pen-slit {
+    stroke: var(--wd-paper);
+    stroke-width: 1.6;
+  }
+  .wd-pen-band {
+    fill: var(--wd-paper);
+  }
+  .wd-inkwell {
+    fill: var(--wd-ink);
+  }
+  .wd-ink-rim {
+    fill: var(--wd-accent);
+    opacity: 0.8;
+  }
+  .wd-drop {
+    fill: var(--wd-accent);
+  }
+  .wd-wax {
+    fill: var(--wd-accent);
+  }
+  .wd-wax-mark {
+    fill: none;
+    stroke: var(--wd-paper);
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+  .wd-fold {
+    fill: none;
+    stroke: var(--wd-ink);
+    stroke-width: 1.6;
+    opacity: 0.6;
+  }
+  .wd-spark path {
+    fill: var(--wd-accent);
+    opacity: 0.5;
+  }
 
   /* Small idle movement, so the desk feels alive without pulling the eye from the text. */
-  .wd-steam { animation: wd-steam 4.5s ease-in-out infinite; }
-  .wd-steam path:nth-child(2) { animation-delay: 0.9s; }
-  .wd-steam path:nth-child(3) { animation-delay: 1.7s; }
-  .wd-pen { animation: wd-pen 7s ease-in-out infinite; }
-  .wd-letter { animation: wd-letter 6s ease-in-out infinite; }
-  .wd-pages { animation: wd-pages 7s ease-in-out infinite; }
-  .wd-letter, .wd-pages { transform-box: fill-box; transform-origin: center; }
+  .wd-steam {
+    animation: wd-steam 4.5s ease-in-out infinite;
+  }
+  .wd-steam path:nth-child(2) {
+    animation-delay: 0.9s;
+  }
+  .wd-steam path:nth-child(3) {
+    animation-delay: 1.7s;
+  }
+  .wd-pen {
+    animation: wd-pen 7s ease-in-out infinite;
+  }
+  .wd-letter {
+    animation: wd-letter 6s ease-in-out infinite;
+  }
+  .wd-pages {
+    animation: wd-pages 7s ease-in-out infinite;
+  }
+  .wd-letter,
+  .wd-pages {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
 
   @keyframes wd-steam {
-    0%, 100% { opacity: 0.2; translate: 0 2px; }
-    50% { opacity: 0.6; translate: 0 -4px; }
+    0%,
+    100% {
+      opacity: 0.2;
+      translate: 0 2px;
+    }
+    50% {
+      opacity: 0.6;
+      translate: 0 -4px;
+    }
   }
   @keyframes wd-pen {
-    0%, 100% { translate: 0 0; }
-    50% { translate: 0 -3px; }
+    0%,
+    100% {
+      translate: 0 0;
+    }
+    50% {
+      translate: 0 -3px;
+    }
   }
   @keyframes wd-letter {
-    0%, 100% { rotate: 0deg; }
-    50% { rotate: 0.8deg; }
+    0%,
+    100% {
+      rotate: 0deg;
+    }
+    50% {
+      rotate: 0.8deg;
+    }
   }
   @keyframes wd-pages {
-    0%, 100% { rotate: 0deg; }
-    50% { rotate: -0.6deg; }
+    0%,
+    100% {
+      rotate: 0deg;
+    }
+    50% {
+      rotate: -0.6deg;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .wd-steam, .wd-pen, .wd-letter, .wd-pages { animation: none; }
+    .wd-steam,
+    .wd-pen,
+    .wd-letter,
+    .wd-pages {
+      animation: none;
+    }
   }
 </style>

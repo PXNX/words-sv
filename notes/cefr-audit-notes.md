@@ -32,10 +32,10 @@ The Open Language Profiles CEFR-J release is a reproducible secondary English so
 
 ## Source availability summary
 
-| Language | Levels with strongest primary evidence | Supplementary evidence required |
-| --- | --- | --- |
-| German | Goethe A1, A2, B1 published examination word lists | GerVLPro for B2–C2, because no comparable open Goethe B2–C2 lexicon was found |
-| English | English Vocabulary Profile lookup across A1–C2 | CEFR-J and Octanove open profiles for reproducible candidate generation and coverage |
+| Language | Levels with strongest primary evidence             | Supplementary evidence required                                                      |
+| -------- | -------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| German   | Goethe A1, A2, B1 published examination word lists | GerVLPro for B2–C2, because no comparable open Goethe B2–C2 lexicon was found        |
+| English  | English Vocabulary Profile lookup across A1–C2     | CEFR-J and Octanove open profiles for reproducible candidate generation and coverage |
 
 ## Local application checks
 

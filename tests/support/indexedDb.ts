@@ -23,7 +23,10 @@ class FakeTransaction {
   error: unknown = null;
   #pending = 0;
   #settled = false;
-  constructor(private stores: Map<string, Store>, private keyPaths: Map<string, string | undefined>) {}
+  constructor(
+    private stores: Map<string, Store>,
+    private keyPaths: Map<string, string | undefined>,
+  ) {}
 
   objectStore(name: string) {
     const store = this.stores.get(name);
@@ -32,13 +35,14 @@ class FakeTransaction {
       getAll: () => this.#request(() => [...store.values()]),
       getAllKeys: () => this.#request(() => [...store.keys()]),
       get: (key: unknown) => this.#request(() => store.get(key)),
-      put: (value: unknown, key?: unknown) => this.#request(() => {
-        const keyPath = this.keyPaths.get(name);
-        const at = key ?? (keyPath ? (value as Record<string, unknown>)[keyPath] : undefined);
-        store.set(at, value);
-        return at;
-      }),
-      delete: (key: unknown) => this.#request(() => store.delete(key))
+      put: (value: unknown, key?: unknown) =>
+        this.#request(() => {
+          const keyPath = this.keyPaths.get(name);
+          const at = key ?? (keyPath ? (value as Record<string, unknown>)[keyPath] : undefined);
+          store.set(at, value);
+          return at;
+        }),
+      delete: (key: unknown) => this.#request(() => store.delete(key)),
     };
   }
 
@@ -97,6 +101,6 @@ export function fakeIndexedDb() {
         request.onsuccess?.({ target: request });
       });
       return request;
-    }
+    },
   };
 }

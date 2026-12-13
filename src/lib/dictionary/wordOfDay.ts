@@ -29,7 +29,13 @@ export function dayHash(value: string): number {
  * Words worth offering today, best first: words answered wrong (more misses first), then words
  * due for review, then words never practised, then the shaky ones. Fully mastered words are left out.
  */
-export function wordOfDayPool(words: readonly string[], states: ReadonlyArray<ReviewProgress | undefined>, missed: ReadonlyMap<string, number>, masteredAt: number, now = Date.now()): WordOfDayPick[] {
+export function wordOfDayPool(
+  words: readonly string[],
+  states: ReadonlyArray<ReviewProgress | undefined>,
+  missed: ReadonlyMap<string, number>,
+  masteredAt: number,
+  now = Date.now(),
+): WordOfDayPick[] {
   const pool: Array<WordOfDayPick & { rank: number }> = [];
   for (const [index, word] of words.entries()) {
     const state = states[index];
@@ -41,7 +47,13 @@ export function wordOfDayPool(words: readonly string[], states: ReadonlyArray<Re
     pool.push({ word, missed: wrong > 0, due, repetitions, rank });
   }
   return pool
-    .sort((left, right) => right.rank - left.rank || (missed.get(right.word) ?? 0) - (missed.get(left.word) ?? 0) || left.repetitions - right.repetitions || left.word.localeCompare(right.word))
+    .sort(
+      (left, right) =>
+        right.rank - left.rank ||
+        (missed.get(right.word) ?? 0) - (missed.get(left.word) ?? 0) ||
+        left.repetitions - right.repetitions ||
+        left.word.localeCompare(right.word),
+    )
     .map(({ rank: _rank, ...pick }) => pick);
 }
 
@@ -51,7 +63,8 @@ export function wordOfDayPool(words: readonly string[], states: ReadonlyArray<Re
  */
 export function pickWordOfDay(pool: readonly WordOfDayPick[], dateKey: string, salt = ''): WordOfDayPick | null {
   if (!pool.length) return null;
-  const tier = (pick: WordOfDayPick) => pick.missed ? 3 : pick.due && pick.repetitions > 0 ? 2 : pick.repetitions === 0 ? 1 : 0;
+  const tier = (pick: WordOfDayPick) =>
+    pick.missed ? 3 : pick.due && pick.repetitions > 0 ? 2 : pick.repetitions === 0 ? 1 : 0;
   const best = tier(pool[0]!);
   const candidates = pool.filter((pick) => tier(pick) === best);
   return candidates[dayHash(`${dateKey}|${salt}`) % candidates.length] ?? null;

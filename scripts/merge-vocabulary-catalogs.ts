@@ -35,7 +35,8 @@ type CatalogEntry = {
 
 function loadAddedPacks(): Record<string, LanguagePack> {
   const raw = fs.readFileSync(join(dataDir, 'languagePacks.ts'), 'utf8');
-  const source = raw.slice(0, raw.indexOf('export const existingArticles'))
+  const source = raw
+    .slice(0, raw.indexOf('export const existingArticles'))
     .replace(/^export const addedLanguagePacks = /, 'const addedLanguagePacks = ')
     .replace(/\s+as const;\s*$/, ';');
   const context: Record<string, unknown> = {};
@@ -97,7 +98,11 @@ const added = loadAddedPacks();
 const sources: Record<string, LanguagePack> = {
   de: buildSourceFromLevelFiles('de'),
   en: buildSourceFromLevelFiles('en'),
-  ...Object.fromEntries(languages.filter((language) => language !== 'de' && language !== 'en').map((language) => [language, added[language]]))
+  ...Object.fromEntries(
+    languages
+      .filter((language) => language !== 'de' && language !== 'en')
+      .map((language) => [language, added[language]]),
+  ),
 };
 
 for (const language of languages) {

@@ -18,7 +18,13 @@ export function readMissedWords(language: string): MissedWord[] {
   try {
     const parsed: unknown = JSON.parse(localStorage.getItem(storageKey(language)) ?? '[]');
     if (!Array.isArray(parsed)) return [];
-    return parsed.filter((entry): entry is MissedWord => Boolean(entry) && typeof entry.word === 'string' && typeof entry.count === 'number' && typeof entry.at === 'number');
+    return parsed.filter(
+      (entry): entry is MissedWord =>
+        Boolean(entry) &&
+        typeof entry.word === 'string' &&
+        typeof entry.count === 'number' &&
+        typeof entry.at === 'number',
+    );
   } catch {
     return [];
   }
@@ -27,7 +33,9 @@ export function readMissedWords(language: string): MissedWord[] {
 function writeMissedWords(language: string, words: MissedWord[]) {
   try {
     localStorage.setItem(storageKey(language), JSON.stringify(words.slice(0, MAX_MISSED_WORDS)));
-  } catch { /* Storage is a convenience; a full quota must not break play. */ }
+  } catch {
+    /* Storage is a convenience; a full quota must not break play. */
+  }
 }
 
 export function recordMissedWord(language: string, word: string) {
@@ -44,7 +52,10 @@ export function clearMissedWord(language: string, word: string, learned = false)
   const key = word.toLocaleUpperCase();
   const words = readMissedWords(language);
   if (words.some((entry) => entry.word === key)) {
-    writeMissedWords(language, words.filter((entry) => entry.word !== key));
+    writeMissedWords(
+      language,
+      words.filter((entry) => entry.word !== key),
+    );
     // Answered right somewhere that practises the word, so it counts toward the "tricky words
     // cleared" milestone. Un-marking a word by hand does not.
     if (learned) recordActivity('tricky_cleared');

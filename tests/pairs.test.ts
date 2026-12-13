@@ -11,7 +11,7 @@ describe('pairs', () => {
     const result = pairsCandidates(['Haus', 'Baum', 'Café', 'Xyz'], defs, de);
     expect(result).toEqual([
       { word: 'HAUS', definition: 'ein Gebäude' },
-      { word: 'BAUM', definition: 'eine Pflanze' }
+      { word: 'BAUM', definition: 'eine Pflanze' },
     ]);
   });
 
@@ -19,7 +19,7 @@ describe('pairs', () => {
     const candidates = [
       { word: 'HAUS', definition: 'a' },
       { word: 'BAUM', definition: 'b' },
-      { word: 'KIND', definition: 'c' }
+      { word: 'KIND', definition: 'c' },
     ];
     const picked = pickPairs(candidates, 2, ['HAUS'], () => 0);
     expect(picked).toHaveLength(2);
@@ -43,9 +43,9 @@ describe('pairs', () => {
     const deck = buildDeck(
       [
         { word: 'HAUS', definition: 'Gebäude' },
-        { word: 'BAUM', definition: 'Pflanze' }
+        { word: 'BAUM', definition: 'Pflanze' },
       ],
-      () => 0
+      () => 0,
     );
     const hausWord = deck.find((c) => c.pairId === 'HAUS' && c.kind === 'word')!;
     const baumDef = deck.find((c) => c.pairId === 'BAUM' && c.kind === 'definition')!;
@@ -62,7 +62,7 @@ describe('pairs', () => {
   it('falls back to recent words when not enough fresh candidates', () => {
     const candidates = [
       { word: 'HAUS', definition: 'a' },
-      { word: 'BAUM', definition: 'b' }
+      { word: 'BAUM', definition: 'b' },
     ];
     const picked = pickPairs(candidates, 2, ['HAUS', 'BAUM'], () => 0);
     expect(picked).toHaveLength(2);
@@ -76,7 +76,7 @@ describe('pairs', () => {
   it('builds deterministic deck with rng', () => {
     const pairs = [
       { word: 'A', definition: '1' },
-      { word: 'B', definition: '2' }
+      { word: 'B', definition: '2' },
     ];
     const a = buildDeck(pairs, () => 0);
     const b = buildDeck(pairs, () => 0);
