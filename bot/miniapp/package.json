@@ -3,8 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "build": "bun build web/app.ts --outdir web --target browser",
     "status": "tgcloud status",
-    "deploy": "tgcloud push"
+    "deploy": "bun run build && tgcloud push"
   },
   "devDependencies": {
     "@tgcloud/cli": "^0.2.0"

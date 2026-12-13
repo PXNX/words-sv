@@ -120,6 +120,9 @@ client/public/__manus__/version.json
 src/lib/paraglide
 project.inlang/cache/
 
+# Donation Mini App: built from bot/miniapp/web/app.ts
+bot/miniapp/web/app.js
+
 # Worktrees of parallel agent sessions
 .claude/worktrees/
 .lighthouseci/
