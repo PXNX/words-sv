@@ -59,8 +59,9 @@ its feature's main component.
   keys (`mode_grammarTopics` becomes `mode_grammartopics1`), and the lazy message lookup in
   `src/lib/i18n/messages.ts` then cannot find them and renders an empty string.
 - `bun run lint`, `bun run check`, `bun run test` and `bun run build` are clean on `main`, and CI
-  runs the same four. `bun lint` reads `eslint.config.ts`; the app, tests, scripts, the API server
-  in `server/` and the Vercel proxy in `api/` are all TypeScript.
+  runs the same four. `bun lint` and `bun fmt` are Bun's built-in linter and formatter (configured
+  in `bunfig.toml`); the app, tests, scripts, the API server in `server/` and the Vercel proxy in
+  `api/` are all TypeScript.
 - Never claim a run is clean without seeing it: run `bun run lint` and `bun run test` too, not only
   `bun run check` - lint catches unused imports/`any`, and the tests catch message, SEO, RTL and
   changelog problems.

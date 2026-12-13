@@ -151,6 +151,7 @@ tests/build, a focused commit and a push to `main`.
 - [x] Add ESLint and a CI gate that fails on `check` errors (`eslint.config.ts`,
   `.github/workflows/ci.yml`: lint → check → tests → build).
 - [x] Run the linter through Bun's built-in `bun lint` (same config, rules run natively).
+- [x] Drop ESLint and Prettier entirely: `bun lint` and `bun fmt` from Bun, configured in `bunfig.toml`.
 - [x] Move the app, tests, configs and build scripts to TypeScript: `src/lib/seo.ts`,
   `scripts/og.ts`, the six vocabulary/brand scripts, the three `.mjs` test suites and
   `tests/vitest.server.config.ts`. `tsconfig.json` now type-checks `scripts/*.ts` and

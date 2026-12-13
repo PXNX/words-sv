@@ -20,8 +20,8 @@ with their own secrets. Keep those out of the repository; the web app only ever 
 
 ```bash
 bun install --frozen-lockfile
-bun run lint        # ESLint, via bun lint
-bun run fmt         # bun fmt — formats the working tree
+bun run lint        # Bun's built-in linter
+bun run fmt         # Bun's built-in formatter
 bun run fmt:check   # fails if a file is not formatted
 bun run check       # svelte-check
 bun run test        # Vitest
