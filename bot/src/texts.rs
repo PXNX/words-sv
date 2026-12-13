@@ -23,7 +23,6 @@ pub fn t(cfg: &Config, lang: &str, key: &str, args: TextArgs<'_>) -> String {
     let template = match (lang, key) {
         ("de", "start") => "👋 <b>Willkommen bei WordCircle!</b>\n\nLerne Wörter mit Spielen, Geschichten und einer täglichen Aufgabe – direkt hier in Telegram.\n\n💛 Mit /spenden kannst du die Entwicklung freiwillig mit Telegram Stars unterstützen.\n\n<a href=\"{terms}\">Bedingungen</a> · <a href=\"{privacy}\">Datenschutz</a> · <a href=\"{imprint}\">Impressum</a>",
         ("de", "open_app") => "📚 WordCircle öffnen",
-        ("de", "open_donate_app") => "💛 Spenden-App öffnen",
         ("de", "donate") => "💛 <b>WordCircle unterstützen</b>\n\nWähle einen Betrag in Telegram Stars. Eine Spende ist freiwillig, du erhältst dafür keine Gegenleistung, und sie wird <b>nicht erstattet</b>. Es gelten die <a href=\"{terms}\">Spendenbedingungen</a>.",
         ("de", "tier") => "⭐ {amount}",
         ("de", "tier_custom") => "⭐ {min}+",
@@ -61,7 +60,6 @@ pub fn t(cfg: &Config, lang: &str, key: &str, args: TextArgs<'_>) -> String {
 
         ("en", "start") => "👋 <b>Welcome to WordCircle!</b>\n\nLearn words with games, stories and a daily challenge – right here in Telegram.\n\n💛 With /donate you can voluntarily support development with Telegram Stars.\n\n<a href=\"{terms}\">Terms</a> · <a href=\"{privacy}\">Privacy</a> · <a href=\"{imprint}\">Legal notice</a> (German)",
         ("en", "open_app") => "📚 Open WordCircle",
-        ("en", "open_donate_app") => "💛 Open donation app",
         ("en", "donate") => "💛 <b>Support WordCircle</b>\n\nPick an amount in Telegram Stars. A donation is voluntary, gives you nothing in return and is <b>not refunded</b>. The <a href=\"{terms}\">donation terms</a> (German) apply.",
         ("en", "tier") => "⭐ {amount}",
         ("en", "tier_custom") => "⭐ {min}+",

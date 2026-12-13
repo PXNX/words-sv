@@ -10,7 +10,6 @@ pub struct Config {
     pub words_url: String,
     pub words_api_url: String,
     pub bridge_secret: String,
-    pub miniapp_url: String,
     pub legal_base_url: String,
     pub support_contact: String,
 }
@@ -34,7 +33,6 @@ impl Config {
             .filter(|v| !v.is_empty())
             .unwrap_or_else(|| words_url.clone());
         let bridge_secret = env::var("TELEGRAM_BRIDGE_SECRET").unwrap_or_default();
-        let miniapp_url = env::var("MINIAPP_URL").unwrap_or_default();
         let legal_base_url = env::var("LEGAL_BASE_URL")
             .unwrap_or_else(|_| words_url.clone())
             .trim_end_matches('/')
@@ -50,7 +48,6 @@ impl Config {
             words_url,
             words_api_url,
             bridge_secret,
-            miniapp_url,
             legal_base_url,
             support_contact,
         }

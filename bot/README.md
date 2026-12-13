@@ -35,12 +35,6 @@ Telegram bot [@word_circle_bot](https://t.me/word_circle_bot) for the WordCircle
 | --- | --- |
 | `src/` | Rust bot (long polling). Owns every update, including `pre_checkout_query` and `successful_payment`. |
 | `res/` | Bot profile assets (photo used by `/set_cmd`). |
-| `miniapp/` | Donation Mini App on [Telegram Serverless](https://core.telegram.org/bots/serverless): static page in `web/`, endpoints `me` and `donate` in `tgcloud/endpoints/`. |
-
-Why the split: Serverless hosts the Mini App front-end and verifies `initData` before an endpoint runs,
-so `me` is the whole login and `donate` can create an invoice link for the verified user. The bot
-keeps polling for updates and deletes any Serverless webhook on start, so the two never compete
-for updates. The `miniapp` project therefore has no `handlers/`.
 
 ## Run locally
 
@@ -68,17 +62,3 @@ docker build -f bot/Dockerfile --build-arg APP_VERSION=$(node -p "require('./pac
 docker run --env-file bot/.env ptb-words
 ```
 
-## Deploy the Mini App on Telegram Serverless
-
-Serverless is still behind a waitlist for this bot. Until it is enabled, `MINIAPP_URL` stays empty,
-`/start` shows only the WordCircle button and donations run through the bot chat.
-
-1. @BotFather → the bot → enable **Serverless** and copy the CLI token (`app<id>:<secret>`).
-2. `cd miniapp && npm install && npx tgcloud login` (or set `TGCLOUD_TOKEN`).
-3. `npm run deploy` — prints `https://app<id>.tgcloud.ai/`.
-4. Put that URL into `MINIAPP_URL` in the bot's `.env` and restart the bot. `/start` then shows a
-   "Spenden-App öffnen" button.
-
-Enabling Serverless may point the bot's webhook at Telegram's platform; the bot removes it again on
-start (`delete_webhook`) so polling keeps working. Don't run `npx tgcloud webhook sync` while the bot
-is running.

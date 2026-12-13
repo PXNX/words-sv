@@ -113,8 +113,6 @@ impl AppState {
 
     fn open_app_markup(&self, lang: &str, is_private: bool) -> Value {
         let rows = vec![vec![app_button(&texts::t(&self.cfg, lang, "open_app", TextArgs::default()), &self.cfg.words_url, is_private)]];
-        // maybe add miniapp button
-        // caller will add miniapp if needed
         json!({"inline_keyboard": rows})
     }
 
@@ -238,9 +236,6 @@ impl AppState {
         }
 
         let mut rows: Vec<Vec<Value>> = vec![vec![app_button(&texts::t(&self.cfg, lang, "open_app", TextArgs::default()), &self.cfg.words_url, is_private)]];
-        if !self.cfg.miniapp_url.is_empty() {
-            rows.push(vec![app_button(&texts::t(&self.cfg, lang, "open_donate_app", TextArgs::default()), &self.cfg.miniapp_url, is_private)]);
-        }
         let text = texts::t(&self.cfg, lang, "start", TextArgs::default());
         let _ = self.bot.call("sendMessage", &json!({
             "chat_id": chat_id,
