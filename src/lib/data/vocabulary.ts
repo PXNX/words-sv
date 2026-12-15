@@ -82,6 +82,42 @@ function entriesFor(language: Language, level: VocabularyLevel): Record<string, 
   return cache.get(`${language}.${level}`) ?? {};
 }
 
+// The views below are rebuilt only when the data behind them changes. A level loads once and
+// loadLevel then replaces its cache entry, so the entry's identity is the level's version: same
+// entry, same view. Without this every read of a language's definitions or a level's pool rebuilt
+// and re-uppercased thousands of entries, and components read them on every answer.
+type LevelView<T> = { source: Record<string, VocabularyEntry> | undefined; value: T };
+type LanguageView<T> = {
+  sources: ReadonlyArray<Record<string, VocabularyEntry> | undefined>;
+  value: T;
+};
+
+function levelSources(language: Language): Array<Record<string, VocabularyEntry> | undefined> {
+  return vocabularyLevels.map((level) => cache.get(`${language}.${level}`));
+}
+
+function unchanged<T>(
+  view: LanguageView<T> | undefined,
+  sources: ReadonlyArray<Record<string, VocabularyEntry> | undefined>,
+): view is LanguageView<T> {
+  if (!view || view.sources.length !== sources.length) return false;
+  return view.sources.every((source, index) => source === sources[index]);
+}
+
+const poolViews = new Map<string, LevelView<string[]>>();
+
+function poolFor(language: Language, level: VocabularyLevel): string[] {
+  const key = `${language}.${level}`;
+  const source = cache.get(key);
+  const view = poolViews.get(key);
+  if (view && view.source === source) return view.value;
+  const value = Object.keys(source ?? {}).map((word) => word.toLocaleUpperCase());
+  poolViews.set(key, { source, value });
+  return value;
+}
+
+const languageAccessors = new Map<Language, Record<VocabularyLevel, string[]>>();
+
 // Game logic (crossword letter wheels, wordle guesses) matches words case-insensitively and
 // normalizes to uppercase, so pools, definitions and metadata are all indexed by the
 // uppercased word; the original properly-cased spelling is preserved on the metadata entry.
@@ -91,16 +127,22 @@ export const wordPools: Record<Language, Record<VocabularyLevel, string[]>> = ne
     get(_target, prop) {
       if (typeof prop !== 'string') return undefined;
       const language = prop as Language;
-      return new Proxy({} as Record<VocabularyLevel, string[]>, {
-        get(_t, p) {
-          if (typeof p !== 'string') return undefined;
-          const level = p as VocabularyLevel;
-          return Object.keys(entriesFor(language, level)).map((word) => word.toLocaleUpperCase());
-        },
-      });
+      let accessor = languageAccessors.get(language);
+      if (!accessor) {
+        accessor = new Proxy({} as Record<VocabularyLevel, string[]>, {
+          get(_t, p) {
+            if (typeof p !== 'string') return undefined;
+            return poolFor(language, p as VocabularyLevel);
+          },
+        });
+        languageAccessors.set(language, accessor);
+      }
+      return accessor;
     },
   },
 );
+
+const definitionViews = new Map<Language, LanguageView<Record<string, string>>>();
 
 export const wordDefinitions: Record<Language, Record<string, string>> = new Proxy(
   {} as Record<Language, Record<string, string>>,
@@ -108,16 +150,22 @@ export const wordDefinitions: Record<Language, Record<string, string>> = new Pro
     get(_target, prop) {
       if (typeof prop !== 'string') return undefined;
       const language = prop as Language;
-      const result: Record<string, string> = {};
-      for (const level of vocabularyLevels) {
-        for (const [word, entry] of Object.entries(entriesFor(language, level))) {
-          if (typeof entry.definition === 'string') result[word.toLocaleUpperCase()] = entry.definition;
+      const sources = levelSources(language);
+      const view = definitionViews.get(language);
+      if (unchanged(view, sources)) return view.value;
+      const value: Record<string, string> = {};
+      for (const source of sources) {
+        for (const [word, entry] of Object.entries(source ?? {})) {
+          if (typeof entry.definition === 'string') value[word.toLocaleUpperCase()] = entry.definition;
         }
       }
-      return result;
+      definitionViews.set(language, { sources, value });
+      return value;
     },
   },
 );
+
+const metadataViews = new Map<Language, LanguageView<Record<string, VocabularyMetadata>>>();
 
 export const wordMetadata: Record<Language, Record<string, VocabularyMetadata>> = new Proxy(
   {} as Record<Language, Record<string, VocabularyMetadata>>,
@@ -125,10 +173,13 @@ export const wordMetadata: Record<Language, Record<string, VocabularyMetadata>> 
     get(_target, prop) {
       if (typeof prop !== 'string') return undefined;
       const language = prop as Language;
-      const result: Record<string, VocabularyMetadata> = {};
-      for (const level of vocabularyLevels) {
-        for (const [word, entry] of Object.entries(entriesFor(language, level))) {
-          result[word.toLocaleUpperCase()] = {
+      const sources = levelSources(language);
+      const view = metadataViews.get(language);
+      if (unchanged(view, sources)) return view.value;
+      const value: Record<string, VocabularyMetadata> = {};
+      for (const source of sources) {
+        for (const [word, entry] of Object.entries(source ?? {})) {
+          value[word.toLocaleUpperCase()] = {
             spelling: word,
             type: entry.type ?? '',
             gender: entry.genus,
@@ -136,7 +187,8 @@ export const wordMetadata: Record<Language, Record<string, VocabularyMetadata>> 
           };
         }
       }
-      return result;
+      metadataViews.set(language, { sources, value });
+      return value;
     },
   },
 );
