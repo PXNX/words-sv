@@ -123,3 +123,7 @@ project.inlang/cache/
 # Worktrees of parallel agent sessions
 .claude/worktrees/
 .lighthouseci/
+
+# Playwright artifacts
+test-results/
+playwright-report/
