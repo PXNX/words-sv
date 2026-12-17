@@ -1,0 +1,19 @@
+name: Setup Bun
+description: Installs Bun, restores its install cache keyed on bun.lock and installs dependencies.
+
+runs:
+  using: composite
+  steps:
+    - uses: oven-sh/setup-bun@v2
+      with:
+        bun-version: latest
+    # The cache holds the downloaded packages, not node_modules: a lockfile change refetches only
+    # what is new, and restore-keys keeps older entries usable.
+    - uses: actions/cache@v4
+      with:
+        path: ~/.bun/install/cache
+        key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+        restore-keys: bun-${{ runner.os }}-
+    - name: Install dependencies
+      shell: bash
+      run: bun install --frozen-lockfile

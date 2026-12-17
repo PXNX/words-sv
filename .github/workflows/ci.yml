@@ -3,29 +3,62 @@ name: CI
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - '**/*.md'
+      - 'docs/**'
+      - 'notes/**'
   pull_request:
+    paths-ignore:
+      - '**/*.md'
+      - 'docs/**'
+      - 'notes/**'
+
+# A newer push to the same branch or PR makes the older run pointless; cancel it.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
-  check:
+  lint:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - uses: oven-sh/setup-bun@v2
-        with:
-          bun-version: latest
-      - run: bun install --frozen-lockfile
-      - name: Lint
-        run: bun run lint
-      - name: Type and Svelte check
-        run: bun run check
-      - name: Tests
-        run: bun run test
-      - name: Content QA
-        run: bun run qa:content
-      - name: Build
-        run: bun run build
-      - name: Bundle and pack budgets
-        run: bun run budget
+      - uses: ./.github/actions/setup-bun
+      - run: bun run lint
+
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-bun
+      - run: bun run check
+
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-bun
+      - run: bun run test
+
+  content:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-bun
+      - run: bun run qa:content
+
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-bun
+      - run: bun run build
+      - run: bun run budget
       # Lighthouse against the static build; its assertions only warn (.lighthouserc.json) until they
       # have been watched over a few runs, so a slow runner cannot fail the build.
       - name: Lighthouse
