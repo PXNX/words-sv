@@ -253,16 +253,22 @@ export function startNoise(ctx: AudioContext, env: NoiseEnv): { stop: () => void
     stop: () => {
       try {
         source.stop();
-      } catch {}
+      } catch {
+        /* nodes may already be stopped */
+      }
       try {
         lfo?.stop();
-      } catch {}
+      } catch {
+        /* nodes may already be stopped */
+      }
       try {
         source.disconnect();
         gain.disconnect();
         lfo?.disconnect();
         lfoGain?.disconnect();
-      } catch {}
+      } catch {
+        /* nodes may already be disconnected */
+      }
     },
   };
 }

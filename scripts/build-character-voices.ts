@@ -139,7 +139,9 @@ async function synthesize(text: string, voice: string, rate: number): Promise<Bu
       clearTimeout(timer);
       try {
         ws.close();
-      } catch {}
+      } catch {
+        /* the socket may already be closed */
+      }
       if (error) return reject(error);
       resolve(Buffer.concat(chunks));
     }

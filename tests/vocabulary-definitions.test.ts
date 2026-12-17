@@ -2,11 +2,12 @@ import { test } from 'vitest';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
-/** @param {string} name */
-const load = (name: string): any =>
+type Entry = { definition: string; type: string };
+
+const load = (name: string): Record<string, Entry> =>
   JSON.parse(readFileSync(new URL(`../src/lib/data/${name}`, import.meta.url), 'utf8'));
 
-const a1 = load('de.a1.json') as Record<string, any>;
+const a1 = load('de.a1.json');
 
 test('every German A1 word has a definition', () => {
   const missing = Object.entries(a1)

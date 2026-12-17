@@ -20,7 +20,9 @@ export function tutorialSeen(game: TutorialGame): boolean {
 export function markTutorialSeen(game: TutorialGame) {
   try {
     localStorage.setItem(KEYS[game], 'complete');
-  } catch {}
+  } catch {
+    /* storage is best effort: the tutorial just shows again */
+  }
 }
 
 /** The guided practice rounds use example words in German and English only. */

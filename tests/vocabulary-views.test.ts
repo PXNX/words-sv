@@ -3,14 +3,14 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { loadLevel, wordDefinitions, wordMetadata, wordPools } from '../src/lib/data/vocabulary.js';
 
-const load = (name: string): Record<string, any> =>
+const load = (name: string): Record<string, { definition?: string }> =>
   JSON.parse(readFileSync(new URL(`../src/lib/data/${name}`, import.meta.url), 'utf8'));
 
 // The three views are cached between reads (their data only changes when a level loads), so the
 // one thing that must never break: a level loaded after a first read still shows up in them.
 // The dictionary and the word of the day read them right after loadLevel.
 test('pools, definitions and metadata pick up a level loaded after the first read', async () => {
-  const a1 = load('en.a1.json') as Record<string, Record<string, any>>;
+  const a1 = load('en.a1.json');
   assert.deepEqual(wordPools.en.a1, []);
   assert.deepEqual(wordDefinitions.en, {});
   assert.deepEqual(wordMetadata.en, {});

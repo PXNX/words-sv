@@ -83,6 +83,8 @@ export function storeSnapshot(lang: LangCode, level: Level, mastery: number, now
   try {
     history = recordSnapshot(parseHistory(localStorage.getItem(MASTERY_HISTORY_KEY)), lang, level, mastery, now);
     localStorage.setItem(MASTERY_HISTORY_KEY, JSON.stringify(history));
-  } catch {}
+  } catch {
+    /* an unreadable history: start over */
+  }
   return history;
 }

@@ -1,6 +1,6 @@
-// One-off helper: writes `unused_words.json` — per level, the words no story uses yet.
+// One-off helper: prints, per level, the words no story uses yet.
 // Run with `bun scripts/story-generation/compute_unused.ts`.
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 

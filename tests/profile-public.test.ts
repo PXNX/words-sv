@@ -6,7 +6,9 @@ function fakeDatabase(linkedUser: number | null = 42) {
   const rows = new Map<number, { code: string; name: string; avatar: string; levels: string; streak: number }>();
   return {
     rows,
-    async execute(sql: string, params: any[] = []): Promise<any> {
+    // SQL parameters are positional and untyped, like the Database interface they stand in for.
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    async execute(sql: string, params: any[] = []) {
       if (/^(CREATE|ALTER)/u.test(sql)) return [{}];
       if (sql.startsWith('SELECT telegram_user_id FROM wordcircle_telegram_links'))
         return [linkedUser ? [{ telegram_user_id: linkedUser }] : []];
@@ -41,7 +43,7 @@ const call = (
 ) => {
   const res = responseCapture();
   return createPublicProfileEndpoint({ databaseProvider: () => database as never })({ ...req }, res as never).then(
-    () => res.result.body as Record<string, any>,
+    () => res.result.body as Record<string, unknown>,
   );
 };
 
@@ -71,7 +73,7 @@ describe('public profile', () => {
     const published = await call(database, { method: 'POST', body: { deviceId, action: 'publish', profile } });
     expect(published.ok).toBe(true);
     expect(published.code).toMatch(/^[a-zA-Z0-9_-]{8,16}$/u);
-    const read = await call(database, { method: 'GET', query: { code: published.code } });
+    const read = await call(database, { method: 'GET', query: { code: published.code as string } });
     expect(read).toMatchObject({
       ok: true,
       profile: {
@@ -91,7 +93,8 @@ describe('public profile', () => {
       body: { deviceId, action: 'publish', profile: { ...profile, name: 'Alexa' } },
     });
     expect(again.code).toBe(published.code);
-    expect((await call(database, { method: 'GET', query: { code: published.code } })).profile.name).toBe('Alexa');
+    const reread = await call(database, { method: 'GET', query: { code: published.code as string } });
+    expect((reread.profile as { name: string }).name).toBe('Alexa');
   });
 
   it('unpublishes, and answers unknown or invalid codes', async () => {
@@ -101,7 +104,7 @@ describe('public profile', () => {
       ok: true,
       code: null,
     });
-    expect(await call(database, { method: 'GET', query: { code: published.code } })).toMatchObject({
+    expect(await call(database, { method: 'GET', query: { code: published.code as string } })).toMatchObject({
       ok: false,
       error: 'not_found',
     });

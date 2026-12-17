@@ -44,7 +44,9 @@ export function initGroupGame(url: URL) {
           ),
         );
     }
-  } catch {}
+  } catch {
+    /* the session still works in memory */
+  }
   groupGame.session = session;
 }
 
@@ -53,7 +55,9 @@ export function leaveGroupGame() {
   groupGame.session = null;
   try {
     sessionStorage.removeItem(KEY);
-  } catch {}
+  } catch {
+    /* the in-memory reset is enough */
+  }
 }
 
 /** Sends a finished round's score when this page plays `game` for a group; no-op otherwise. */

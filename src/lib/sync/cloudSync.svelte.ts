@@ -45,7 +45,9 @@ function readMeta(): Meta {
   try {
     const parsed = v.safeParse(MetaSchema, JSON.parse(localStorage.getItem(META_KEY) ?? 'null'));
     if (parsed.success) return parsed.output;
-  } catch {}
+  } catch {
+    /* unreadable meta: start from scratch */
+  }
   return { revision: 0, fingerprint: '', savedAt: null };
 }
 
@@ -65,7 +67,9 @@ async function call(body: Record<string, unknown>): Promise<Reply> {
       accept: [409],
     });
   } catch (error) {
-    throw new Error(error instanceof ApiError && error.code !== 'unavailable' ? error.code : 'sync_unavailable');
+    throw new Error(error instanceof ApiError && error.code !== 'unavailable' ? error.code : 'sync_unavailable', {
+      cause: error,
+    });
   }
 }
 

@@ -159,7 +159,9 @@ export async function readAggregates(): Promise<Map<string, DailyAggregate>> {
       const aggregate = normalizeDailyAggregate(row);
       if (aggregate) result.set(aggregateKey(aggregate), aggregate);
     }
-  } catch {}
+  } catch {
+    /* an unreadable log: keep whatever parsed */
+  }
   return result;
 }
 

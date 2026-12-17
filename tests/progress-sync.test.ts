@@ -12,6 +12,8 @@ type Fakes = {
 function fakeDatabase({ links = {}, snapshots = {} }: Fakes = {}) {
   return {
     snapshots,
+    // SQL parameters are positional and untyped, like the Database interface they stand in for.
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     async execute(sql: string, params: any[] = []) {
       if (/^\s*(CREATE|ALTER)/.test(sql)) return [{}];
       if (sql.startsWith('SELECT telegram_user_id FROM wordcircle_telegram_links'))

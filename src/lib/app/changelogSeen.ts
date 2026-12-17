@@ -15,5 +15,7 @@ export function lastSeenVersion(): string | null {
 export function markVersionSeen(date: string) {
   try {
     localStorage.setItem(LAST_SEEN_KEY, date);
-  } catch {}
+  } catch {
+    /* storage is best effort: the marker only saves a repeat visit */
+  }
 }

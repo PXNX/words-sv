@@ -18,7 +18,9 @@ export function markModeVisited(id: string) {
   seen.add(id);
   try {
     localStorage.setItem(KEY, JSON.stringify([...seen]));
-  } catch {}
+  } catch {
+    /* storage is best effort: a mode simply counts as unvisited */
+  }
 }
 
 export function hasVisitedMode(id: string): boolean {

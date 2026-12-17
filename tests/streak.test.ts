@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
   applyStreakEvent,
+  type StreakState,
+  type StoredStreak,
   collectReward,
   reminderTypes,
   streakSummary,
@@ -14,7 +16,7 @@ process.env.CRON_SECRET ??= 'cron-secret-for-tests-0123456789abcdef';
 
 describe('streak basic qualification', () => {
   it('eight correct vocabulary answers qualify the local day exactly once', () => {
-    let state: any = { day_key: '2026-08-26', streak_count: 0, last_qualified_day: null };
+    let state: StoredStreak = { day_key: '2026-08-26', streak_count: 0, last_qualified_day: null };
     for (let index = 0; index < VOCABULARY_GOAL; index += 1)
       state = applyStreakEvent(state, 'UTC', 'vocab_correct', new Date('2026-08-26T12:00:00Z'));
     expect(state.vocabCorrect).toBe(VOCABULARY_GOAL);
@@ -39,7 +41,7 @@ describe('streak basic qualification', () => {
   });
 
   it('Alltag qualifies at five correct answers', () => {
-    let state: any = { day_key: '2026-08-26', streak_count: 0, last_qualified_day: null };
+    let state: StoredStreak = { day_key: '2026-08-26', streak_count: 0, last_qualified_day: null };
     for (let index = 0; index < ALLTAG_GOAL - 1; index += 1)
       state = applyStreakEvent(state, 'UTC', 'alltag_correct', new Date('2026-08-26T12:00:00Z'));
     expect(state.qualified).toBe(false);
@@ -60,14 +62,14 @@ describe('streak basic qualification', () => {
 
   it('grammar qualifies at five correct answers and pronunciation at ten attempts', () => {
     const base = { day_key: '2026-08-26', streak_count: 0, last_qualified_day: null };
-    let grammar: any = base;
+    let grammar: StoredStreak = base;
     for (let index = 0; index < GRAMMAR_GOAL - 1; index += 1)
       grammar = applyStreakEvent(grammar, 'UTC', 'grammar_correct', new Date('2026-08-26T12:00:00Z'));
     expect(grammar.qualified).toBe(false);
     grammar = applyStreakEvent(grammar, 'UTC', 'grammar_correct', new Date('2026-08-26T12:00:00Z'));
     expect(grammar.qualified).toBe(true);
 
-    let pronunciation: any = base;
+    let pronunciation: StoredStreak = base;
     for (let index = 0; index < PRONUNCIATION_GOAL - 1; index += 1)
       pronunciation = applyStreakEvent(
         pronunciation,
@@ -81,7 +83,7 @@ describe('streak basic qualification', () => {
   });
 
   it('a selected daily goal of five words qualifies with five correct answers', () => {
-    let state: any = { day_key: '2026-08-26', streak_count: 0, last_qualified_day: null, vocabulary_goal: 5 };
+    let state: StoredStreak = { day_key: '2026-08-26', streak_count: 0, last_qualified_day: null, vocabulary_goal: 5 };
     for (let index = 0; index < 5; index += 1)
       state = applyStreakEvent(state, 'UTC', 'vocab_correct', new Date('2026-08-26T12:00:00Z'));
     expect(state.qualified).toBe(true);
@@ -134,7 +136,7 @@ describe('streak basic qualification', () => {
 
   it('collecting the daily reward adds an ember once and a full set forges a freeze', () => {
     const now = new Date('2026-08-26T12:00:00Z');
-    let state: any = applyStreakEvent(
+    let state: StreakState = applyStreakEvent(
       { day_key: '2026-08-26', streak_count: 0, last_qualified_day: null, qualified_days: 6, freezes: 0 },
       'UTC',
       'wordle_completed',

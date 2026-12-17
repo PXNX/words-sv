@@ -5,6 +5,8 @@ import type { ApiResponse } from '../../server/_lib/http.js';
  * captured `result` for assertions. `status()` and `json()` return the same object, as Vercel's do.
  */
 export function responseCapture() {
+  // The captured body is arbitrary JSON; each test narrows it where it reads it.
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const result: { statusCode: number; body: any } = { statusCode: 200, body: null };
   const res = {
     result,

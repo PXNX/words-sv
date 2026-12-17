@@ -96,7 +96,9 @@ describe('leaving a live Scribble table', () => {
       guesser_name: string | null;
     }> = round ? [{ ...round, solved_by: null, solved_at: null, guesser_name: 'somebody' }] : [];
     const db = {
-      async execute(sql: string, params: unknown[] = []): Promise<any> {
+      // SQL parameters are positional and untyped, like the Database interface they stand in for.
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      async execute(sql: string, params: any[] = []) {
         if (sql.startsWith('DELETE FROM wordcircle_scribble_players')) {
           const remaining = rows.filter((row) => !(row.user_id === params[1]));
           rows.splice(0, rows.length, ...remaining);

@@ -356,7 +356,9 @@ export function roundAnswers(round: Row): string[] {
   try {
     const answers = JSON.parse(round.answers ?? '[]') as unknown;
     if (Array.isArray(answers)) return answers.filter((answer): answer is string => typeof answer === 'string');
-  } catch {}
+  } catch {
+    /* malformed answers: fall back to the round word */
+  }
   return [String(round.word ?? '')];
 }
 

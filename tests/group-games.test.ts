@@ -10,7 +10,9 @@ function fakeDatabase() {
   const sessions = new Map<string, Record<string, unknown>>();
   return {
     sessions,
-    async execute(sql: string, params: unknown[] = []): Promise<any> {
+    // SQL parameters are positional and untyped, like the Database interface they stand in for.
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    async execute(sql: string, params: any[] = []) {
       if (sql.startsWith('CREATE') || sql.startsWith('DELETE')) return [{}];
       if (sql.startsWith('INSERT INTO wordcircle_game_sessions')) {
         const [id, telegram_user_id, first_name, game, chat_id, message_id, inline_message_id] = params;

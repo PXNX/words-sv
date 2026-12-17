@@ -29,7 +29,7 @@ describe('listening lab', () => {
 
   it('envById falls back to clean', () => {
     expect(envById('airport').id).toBe('airport');
-    expect(envById('nope' as any).id).toBe('clean');
+    expect(envById('nope' as never).id).toBe('clean');
   });
 
   it('pickVoice prefers matching hint', () => {

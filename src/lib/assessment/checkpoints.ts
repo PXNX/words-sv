@@ -100,6 +100,8 @@ export function saveCheckpoint(result: CheckpointResult): CheckpointResult[] {
   const next = [...readCheckpoints(), result].slice(-MAX_STORED);
   try {
     localStorage.setItem(CHECKPOINTS_KEY, JSON.stringify(next));
-  } catch {}
+  } catch {
+    /* storage is best effort: the in-memory list is still returned */
+  }
   return next;
 }

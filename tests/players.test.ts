@@ -29,7 +29,9 @@ function fakeDatabase() {
     links,
     cards,
     friends,
-    async execute(sql: string, params: unknown[] = []): Promise<any> {
+    // SQL parameters are positional and untyped, like the Database interface they stand in for.
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    async execute(sql: string, params: any[] = []) {
       const text = sql.replace(/\s+/g, ' ').trim();
       if (/^(CREATE|ALTER)/.test(text)) return [{}];
       if (text.startsWith('SELECT telegram_user_id, game, chat_id'))
