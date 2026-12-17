@@ -27,7 +27,8 @@ impl Config {
             .unwrap_or_default();
         let res_path = env::var("RES_PATH").unwrap_or_else(|_| "./res".into());
         let database_url = env::var("DATABASE_URL").unwrap_or_default();
-        let words_url = env::var("WORDS_URL").unwrap_or_else(|_| "https://words-sv.vercel.app".into());
+        let words_url =
+            env::var("WORDS_URL").unwrap_or_else(|_| "https://words-sv.vercel.app".into());
         let words_api_url = env::var("WORDS_API_URL")
             .ok()
             .filter(|v| !v.is_empty())
@@ -37,8 +38,8 @@ impl Config {
             .unwrap_or_else(|_| words_url.clone())
             .trim_end_matches('/')
             .to_string();
-        let support_contact = env::var("SUPPORT_CONTACT")
-            .unwrap_or_else(|_| format!("{legal_base_url}/imprint"));
+        let support_contact =
+            env::var("SUPPORT_CONTACT").unwrap_or_else(|_| format!("{legal_base_url}/imprint"));
         Self {
             token,
             container,

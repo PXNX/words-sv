@@ -14,7 +14,11 @@ pub fn find_version(start: Option<&Path>, env: Option<&str>) -> Option<String> {
         Some(p) => p.to_path_buf(),
         None => std::env::current_dir().ok()?,
     };
-    let here = if here.is_file() { here } else { here.join("dummy") };
+    let here = if here.is_file() {
+        here
+    } else {
+        here.join("dummy")
+    };
     for folder in here.ancestors().skip(1) {
         let package = folder.join("package.json");
         if package.is_file() {

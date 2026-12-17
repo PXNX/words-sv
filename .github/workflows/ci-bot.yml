@@ -5,10 +5,12 @@ on:
     branches: [main]
     paths:
       - 'bot/**'
+      - 'services/bot-api/**'
       - '.github/workflows/ci-bot.yml'
   pull_request:
     paths:
       - 'bot/**'
+      - 'services/bot-api/**'
       - '.github/workflows/ci-bot.yml'
 
 # A newer push to the same branch or PR makes the older run pointless; cancel it. Keying on the PR
@@ -18,6 +20,24 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  fmt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt
+
+      - name: Format the bot
+        run: cargo fmt --check --manifest-path bot/Cargo.toml
+
+      - name: Format the bot API
+        run: cargo fmt --check --manifest-path services/bot-api/Cargo.toml
+
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 20

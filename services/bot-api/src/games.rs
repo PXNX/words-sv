@@ -149,10 +149,26 @@ mod tests {
     #[test]
     fn format_top_escapes_and_limits() {
         let scores = vec![
-            TopScore { position: 1, first_name: "A<&>".into(), score: 10 },
-            TopScore { position: 2, first_name: "B".into(), score: 9 },
-            TopScore { position: 3, first_name: "C".into(), score: 8 },
-            TopScore { position: 4, first_name: "".into(), score: 7 },
+            TopScore {
+                position: 1,
+                first_name: "A<&>".into(),
+                score: 10,
+            },
+            TopScore {
+                position: 2,
+                first_name: "B".into(),
+                score: 9,
+            },
+            TopScore {
+                position: 3,
+                first_name: "C".into(),
+                score: 8,
+            },
+            TopScore {
+                position: 4,
+                first_name: "".into(),
+                score: 7,
+            },
         ];
         let out = format_top("Wordle", &scores, 3);
         assert!(out.contains("<b>Wordle</b>"));

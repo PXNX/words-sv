@@ -34,7 +34,12 @@ pub async fn connect(database_url: &str) -> Result<Db, Box<dyn std::error::Error
     Ok(pool)
 }
 
-pub async fn record_donation(pool: &Db, charge_id: &str, user_id: i64, amount: i64) -> Result<bool, Box<dyn std::error::Error + Send + Sync>> {
+pub async fn record_donation(
+    pool: &Db,
+    charge_id: &str,
+    user_id: i64,
+    amount: i64,
+) -> Result<bool, Box<dyn std::error::Error + Send + Sync>> {
     let client = pool.get().await?;
     let n = client
         .execute(
@@ -52,7 +57,12 @@ pub struct PostedGame {
     pub message_id: i64,
 }
 
-pub async fn remember_game(pool: &Db, chat_id: i64, game: &str, message_id: i64) -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
+pub async fn remember_game(
+    pool: &Db,
+    chat_id: i64,
+    game: &str,
+    message_id: i64,
+) -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
     let client = pool.get().await?;
     client
         .execute(
@@ -64,7 +74,10 @@ pub async fn remember_game(pool: &Db, chat_id: i64, game: &str, message_id: i64)
     Ok(())
 }
 
-pub async fn posted_games(pool: &Db, chat_id: i64) -> Result<Vec<PostedGame>, Box<dyn std::error::Error + Send + Sync>> {
+pub async fn posted_games(
+    pool: &Db,
+    chat_id: i64,
+) -> Result<Vec<PostedGame>, Box<dyn std::error::Error + Send + Sync>> {
     let client = pool.get().await?;
     let rows = client
         .query(
@@ -87,18 +100,26 @@ mod tests {
     use std::time::{SystemTime, UNIX_EPOCH};
 
     fn unique() -> i64 {
-        SystemTime::now().duration_since(UNIX_EPOCH).unwrap().as_nanos() as i64
+        SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .unwrap()
+            .as_nanos() as i64
     }
 
     // Needs a throwaway Postgres, like the CI notes describe: set TEST_DATABASE_URL to run it.
     #[tokio::test]
     async fn donations_are_recorded_once_and_games_are_remembered() {
-        let Ok(url) = std::env::var("TEST_DATABASE_URL") else { return };
+        let Ok(url) = std::env::var("TEST_DATABASE_URL") else {
+            return;
+        };
         let db = connect(&url).await.unwrap();
 
         let charge = format!("test-{}", unique());
         assert!(record_donation(&db, &charge, 42, 100).await.unwrap());
-        assert!(!record_donation(&db, &charge, 42, 100).await.unwrap(), "a repeated charge must not count twice");
+        assert!(
+            !record_donation(&db, &charge, 42, 100).await.unwrap(),
+            "a repeated charge must not count twice"
+        );
 
         let chat = -unique();
         remember_game(&db, chat, "wordle", 11).await.unwrap();
@@ -107,6 +128,9 @@ mod tests {
         let posted = posted_games(&db, chat).await.unwrap();
         assert_eq!(posted.len(), 2);
         let wordle = posted.iter().find(|p| p.game == "wordle").unwrap();
-        assert_eq!(wordle.message_id, 12, "the latest message replaces the old one");
+        assert_eq!(
+            wordle.message_id, 12,
+            "the latest message replaces the old one"
+        );
     }
 }

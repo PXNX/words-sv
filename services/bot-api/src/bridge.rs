@@ -24,10 +24,16 @@ pub fn parse_bridge_payload(payload: &str) -> Option<BridgePayload> {
     if !(8..=40).contains(&len) {
         return None;
     }
-    if !rest.chars().all(|c| c.is_ascii_alphanumeric() || c == '_' || c == '-') {
+    if !rest
+        .chars()
+        .all(|c| c.is_ascii_alphanumeric() || c == '_' || c == '-')
+    {
         return None;
     }
-    Some(BridgePayload { kind: first.to_string(), code: rest })
+    Some(BridgePayload {
+        kind: first.to_string(),
+        code: rest,
+    })
 }
 
 /// Cuts `value` to at most `units` UTF-16 code units, matching the python bot behavior.

@@ -35,7 +35,12 @@ fn legal(ctx: &TextContext) -> HashMap<&'static str, String> {
     ])
 }
 
-pub fn text(lang: &str, key: &str, ctx: &TextContext, vars: &HashMap<String, String>) -> Option<String> {
+pub fn text(
+    lang: &str,
+    key: &str,
+    ctx: &TextContext,
+    vars: &HashMap<String, String>,
+) -> Option<String> {
     let lang = supported_lang(lang);
     let template = template(lang, key)?;
     let mut out = template.to_string();
@@ -54,24 +59,46 @@ fn template(lang: &str, key: &str) -> Option<&'static str> {
     match (lang, key) {
         ("de", "open_app") => Some("📚 WordCircle öffnen"),
         ("en", "open_app") => Some("📚 Open WordCircle"),
-        ("de", "games_only_groups") => Some("Spiele mit Bestenliste gibt es in Gruppen: Füge mich einer Gruppe hinzu und schreib dort /games."),
-        ("en", "games_only_groups") => Some("Games with a leaderboard are for groups: add me to a group and send /games there."),
+        ("de", "games_only_groups") => Some(
+            "Spiele mit Bestenliste gibt es in Gruppen: Füge mich einer Gruppe hinzu und schreib dort /games.",
+        ),
+        ("en", "games_only_groups") => Some(
+            "Games with a leaderboard are for groups: add me to a group and send /games there.",
+        ),
         ("de", "games_pick_group") => Some("🎮 Gruppe wählen"),
         ("en", "games_pick_group") => Some("🎮 Pick a group"),
-        ("de", "games_unavailable") => Some("Das Spiel lässt sich gerade nicht öffnen. Bitte gleich noch einmal versuchen."),
-        ("en", "games_unavailable") => Some("The game can't be opened right now. Please try again in a moment."),
-        ("de", "games_no_scores") => Some("Noch keine Punkte. Startet mit /games ein Spiel und tippt auf „Spielen“!"),
+        ("de", "games_unavailable") => {
+            Some("Das Spiel lässt sich gerade nicht öffnen. Bitte gleich noch einmal versuchen.")
+        }
+        ("en", "games_unavailable") => {
+            Some("The game can't be opened right now. Please try again in a moment.")
+        }
+        ("de", "games_no_scores") => {
+            Some("Noch keine Punkte. Startet mit /games ein Spiel und tippt auf „Spielen“!")
+        }
         ("en", "games_no_scores") => Some("No scores yet. Post a game with /games and tap “Play”!"),
         ("de", "bridge_unknown") => Some("🤔 Diesen Link kenne ich nicht."),
         ("en", "bridge_unknown") => Some("🤔 I don't know this link."),
-        ("de", "bridge_failed") => Some("⚠️ WordCircle ist gerade nicht erreichbar. Bitte versuch es gleich noch einmal."),
-        ("en", "bridge_failed") => Some("⚠️ WordCircle can't be reached right now. Please try again in a moment."),
-        ("de", "bridge_expired") => Some("⌛ Dieser Link ist abgelaufen. Tippe in WordCircle noch einmal auf den Knopf."),
-        ("en", "bridge_expired") => Some("⌛ This link has expired. Tap the button in WordCircle again."),
+        ("de", "bridge_failed") => {
+            Some("⚠️ WordCircle ist gerade nicht erreichbar. Bitte versuch es gleich noch einmal.")
+        }
+        ("en", "bridge_failed") => {
+            Some("⚠️ WordCircle can't be reached right now. Please try again in a moment.")
+        }
+        ("de", "bridge_expired") => {
+            Some("⌛ Dieser Link ist abgelaufen. Tippe in WordCircle noch einmal auf den Knopf.")
+        }
+        ("en", "bridge_expired") => {
+            Some("⌛ This link has expired. Tap the button in WordCircle again.")
+        }
         ("de", "version_unknown") => Some("🏷️ Die Version ist auf diesem Server nicht bekannt."),
         ("en", "version_unknown") => Some("🏷️ The version is not known on this server."),
-        ("de", "version") => Some("🏷️ WordCircle <b>v{version}</b>\n<a href=\"{changelog}\">Was ist neu?</a>"),
-        ("en", "version") => Some("🏷️ WordCircle <b>v{version}</b>\n<a href=\"{changelog}\">What's new?</a>"),
+        ("de", "version") => {
+            Some("🏷️ WordCircle <b>v{version}</b>\n<a href=\"{changelog}\">Was ist neu?</a>")
+        }
+        ("en", "version") => {
+            Some("🏷️ WordCircle <b>v{version}</b>\n<a href=\"{changelog}\">What's new?</a>")
+        }
         _ => None,
     }
 }

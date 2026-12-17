@@ -37,7 +37,13 @@ pub fn find_game(game_id: &str) -> Option<&'static GameDef> {
 
 pub fn game_name(game_id: &str, lang: &str) -> String {
     match find_game(game_id) {
-        Some(g) => if lang == "de" { g.de.to_string() } else { g.en.to_string() },
+        Some(g) => {
+            if lang == "de" {
+                g.de.to_string()
+            } else {
+                g.en.to_string()
+            }
+        }
         None => game_id.to_string(),
     }
 }
@@ -59,7 +65,9 @@ pub fn matching_games(query: &str, lang: &str) -> Vec<&'static GameDef> {
 }
 
 pub fn escape_html(text: &str) -> String {
-    text.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;")
+    text.replace('&', "&amp;")
+        .replace('<', "&lt;")
+        .replace('>', "&gt;")
 }
 
 #[derive(Debug, Clone)]
@@ -78,7 +86,11 @@ pub fn format_top(name: &str, scores: &[ScoreEntry], limit: i64) -> String {
             3 => "🥉".to_string(),
             p => format!("{p}."),
         };
-        let name = if entry.first_name.is_empty() { "–".to_string() } else { escape_html(&entry.first_name) };
+        let name = if entry.first_name.is_empty() {
+            "–".to_string()
+        } else {
+            escape_html(&entry.first_name)
+        };
         lines.push(format!("{} {} – {}", medal, name, entry.score));
     }
     lines.join("\n")
@@ -104,9 +116,21 @@ mod tests {
     #[test]
     fn format_top_basic() {
         let scores = vec![
-            ScoreEntry { position: 1, first_name: "Anna".into(), score: 600 },
-            ScoreEntry { position: 2, first_name: "Bob".into(), score: 500 },
-            ScoreEntry { position: 4, first_name: "Zoe".into(), score: 100 },
+            ScoreEntry {
+                position: 1,
+                first_name: "Anna".into(),
+                score: 600,
+            },
+            ScoreEntry {
+                position: 2,
+                first_name: "Bob".into(),
+                score: 500,
+            },
+            ScoreEntry {
+                position: 4,
+                first_name: "Zoe".into(),
+                score: 100,
+            },
         ];
         let out = format_top("Wordle", &scores, 10);
         assert!(out.contains("🥇 Anna – 600"));
@@ -132,9 +156,21 @@ mod tests {
     #[test]
     fn format_top_escapes_names_and_respects_the_limit() {
         let scores = vec![
-            ScoreEntry { position: 1, first_name: "A<&>".into(), score: 10 },
-            ScoreEntry { position: 2, first_name: "".into(), score: 9 },
-            ScoreEntry { position: 3, first_name: "C".into(), score: 8 },
+            ScoreEntry {
+                position: 1,
+                first_name: "A<&>".into(),
+                score: 10,
+            },
+            ScoreEntry {
+                position: 2,
+                first_name: "".into(),
+                score: 9,
+            },
+            ScoreEntry {
+                position: 3,
+                first_name: "C".into(),
+                score: 8,
+            },
         ];
         let out = format_top("Wordle", &scores, 2);
         assert!(out.starts_with("<b>Wordle</b>"));

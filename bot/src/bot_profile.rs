@@ -1,4 +1,4 @@
-use serde_json::{json, Value};
+use serde_json::{Value, json};
 
 use crate::config::Config;
 use crate::tg;
@@ -7,15 +7,23 @@ pub const BOT_DISPLAY_NAME: &str = "WordCircle";
 
 pub fn description(lang: &str) -> &'static str {
     match lang {
-        "de" => "WordCircle ist dein spielerisches Worttraining 🎯\n\nWortkreis, Wordle, Hangman, Geschichten, Lesen, Hören, Aussprache und Grammatik – mit einer täglichen Aufgabe, deiner Serie und Glut für Serienschutz.\n\nTippe auf Start und öffne die App. Kostenlos und ohne Werbung; freiwillig unterstützen kannst du mit Telegram Stars über /spenden.",
-        _ => "WordCircle is your playful word training 🎯\n\nWord circle, Wordle, hangman, stories, reading, listening, pronunciation and grammar – with a daily challenge, your streak and embers that forge streak freezes.\n\nPress Start and open the app. Free and ad-free; you can support it voluntarily with Telegram Stars via /donate.",
+        "de" => {
+            "WordCircle ist dein spielerisches Worttraining 🎯\n\nWortkreis, Wordle, Hangman, Geschichten, Lesen, Hören, Aussprache und Grammatik – mit einer täglichen Aufgabe, deiner Serie und Glut für Serienschutz.\n\nTippe auf Start und öffne die App. Kostenlos und ohne Werbung; freiwillig unterstützen kannst du mit Telegram Stars über /spenden."
+        }
+        _ => {
+            "WordCircle is your playful word training 🎯\n\nWord circle, Wordle, hangman, stories, reading, listening, pronunciation and grammar – with a daily challenge, your streak and embers that forge streak freezes.\n\nPress Start and open the app. Free and ad-free; you can support it voluntarily with Telegram Stars via /donate."
+        }
     }
 }
 
 pub fn short_description(lang: &str) -> &'static str {
     match lang {
-        "de" => "Spielerisch Wörter lernen: Wortkreis, Wordle, Geschichten und eine tägliche Aufgabe. Kostenlos, ohne Werbung.",
-        _ => "Learn words through play: word circle, Wordle, stories and a daily challenge. Free and ad-free.",
+        "de" => {
+            "Spielerisch Wörter lernen: Wortkreis, Wordle, Geschichten und eine tägliche Aufgabe. Kostenlos, ohne Werbung."
+        }
+        _ => {
+            "Learn words through play: word circle, Wordle, stories and a daily challenge. Free and ad-free."
+        }
     }
 }
 
@@ -30,7 +38,8 @@ pub async fn apply_profile(bot: &tg::BotApi, cfg: &Config) -> Vec<String> {
                 .file_name("profile.jpg")
                 .mime_str("image/jpeg")
                 .unwrap_or_else(|_| reqwest::multipart::Part::bytes(vec![]));
-            let photo_json = serde_json::to_string(&json!({"type":"static","photo":"attach://photo"})).unwrap();
+            let photo_json =
+                serde_json::to_string(&json!({"type":"static","photo":"attach://photo"})).unwrap();
             let form = reqwest::multipart::Form::new()
                 .text("photo", photo_json)
                 .part("photo", part);
@@ -55,8 +64,16 @@ pub async fn apply_profile(bot: &tg::BotApi, cfg: &Config) -> Vec<String> {
         }
         for (label, method, body) in [
             (format!("Name ({lang})"), "setMyName", name_body),
-            (format!("Beschreibung ({lang})"), "setMyDescription", desc_body),
-            (format!("Kurzbeschreibung ({lang})"), "setMyShortDescription", short_body),
+            (
+                format!("Beschreibung ({lang})"),
+                "setMyDescription",
+                desc_body,
+            ),
+            (
+                format!("Kurzbeschreibung ({lang})"),
+                "setMyShortDescription",
+                short_body,
+            ),
         ] {
             match bot.call(method, &body).await {
                 Ok(v) if v.get("ok").and_then(Value::as_bool).unwrap_or(false) => {}

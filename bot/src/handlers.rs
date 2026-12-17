@@ -2,7 +2,7 @@ use std::collections::HashMap;
 use std::sync::Mutex;
 use std::time::{Duration, Instant};
 
-use serde_json::{json, Value};
+use serde_json::{Value, json};
 
 use crate::bot_profile;
 use crate::bridge;
@@ -85,7 +85,10 @@ fn mention_html(user_id: i64, name: &str) -> String {
 }
 
 fn full_name(user: &Value) -> String {
-    let first = user.get("first_name").and_then(|v| v.as_str()).unwrap_or("");
+    let first = user
+        .get("first_name")
+        .and_then(|v| v.as_str())
+        .unwrap_or("");
     let last = user.get("last_name").and_then(|v| v.as_str());
     match last {
         Some(l) if !l.is_empty() => format!("{first} {l}"),
@@ -112,7 +115,11 @@ impl AppState {
     }
 
     fn open_app_markup(&self, lang: &str, is_private: bool) -> Value {
-        let rows = vec![vec![app_button(&texts::t(&self.cfg, lang, "open_app", TextArgs::default()), &self.cfg.words_url, is_private)]];
+        let rows = vec![vec![app_button(
+            &texts::t(&self.cfg, lang, "open_app", TextArgs::default()),
+            &self.cfg.words_url,
+            is_private,
+        )]];
         json!({"inline_keyboard": rows})
     }
 
@@ -147,7 +154,9 @@ impl AppState {
         }
 
         let text = msg.get("text").and_then(|v| v.as_str()).unwrap_or("");
-        if text.is_empty() { return; }
+        if text.is_empty() {
+            return;
+        }
         let chat_id = get_i64(msg, "/chat/id").unwrap_or(0);
         let chat_type = get_str(msg, "/chat/type");
         let is_private = chat_type == Some("private");
@@ -161,31 +170,66 @@ impl AppState {
         let cmd = cmd_token.split('@').next().unwrap_or(cmd_token);
 
         match cmd {
-            "/start" => self.cmd_start(update, msg, lang, is_private, args_str).await,
+            "/start" => {
+                self.cmd_start(update, msg, lang, is_private, args_str)
+                    .await
+            }
             "/donate" | "/spenden" => self.cmd_donate(msg, lang, args_str).await,
             "/paysupport" => {
-                self.send(chat_id, &texts::t(&self.cfg, lang, "paysupport", TextArgs::default()), None).await;
+                self.send(
+                    chat_id,
+                    &texts::t(&self.cfg, lang, "paysupport", TextArgs::default()),
+                    None,
+                )
+                .await;
             }
             "/bedingungen" | "/terms" => {
-                self.send(chat_id, &texts::t(&self.cfg, lang, "legal_terms", TextArgs::default()), None).await;
+                self.send(
+                    chat_id,
+                    &texts::t(&self.cfg, lang, "legal_terms", TextArgs::default()),
+                    None,
+                )
+                .await;
             }
             "/datenschutz" | "/privacy" => {
-                self.send(chat_id, &texts::t(&self.cfg, lang, "legal_privacy", TextArgs::default()), None).await;
+                self.send(
+                    chat_id,
+                    &texts::t(&self.cfg, lang, "legal_privacy", TextArgs::default()),
+                    None,
+                )
+                .await;
             }
             "/impressum" | "/imprint" => {
-                self.send(chat_id, &texts::t(&self.cfg, lang, "legal_imprint", TextArgs::default()), None).await;
+                self.send(
+                    chat_id,
+                    &texts::t(&self.cfg, lang, "legal_imprint", TextArgs::default()),
+                    None,
+                )
+                .await;
             }
             "/version" => self.cmd_version(chat_id, lang).await,
             "/set_cmd" => {
                 if self.cfg.admins.contains(&from_id) {
                     let errors = bot_profile::apply_profile(&self.bot, &self.cfg).await;
                     if errors.is_empty() {
-                        let msg = format!("✅ Profilbild, Name („{}“), Beschreibung und Info aktualisiert!", bot_profile::BOT_DISPLAY_NAME);
-                        let _ = self.bot.call("sendMessage", &json!({"chat_id": chat_id, "text": msg})).await;
+                        let msg = format!(
+                            "✅ Profilbild, Name („{}“), Beschreibung und Info aktualisiert!",
+                            bot_profile::BOT_DISPLAY_NAME
+                        );
+                        let _ = self
+                            .bot
+                            .call("sendMessage", &json!({"chat_id": chat_id, "text": msg}))
+                            .await;
                         tracing::info!("[setup] Bot profile updated");
                     } else {
-                        let msg = format!("⚠️ Nicht alles konnte gesetzt werden:\n{}", errors.join("\n"));
-                        let _ = self.bot.call("sendMessage", &json!({"chat_id": chat_id, "text": msg})).await;
+                        let msg = format!(
+                            "⚠️ Nicht alles konnte gesetzt werden:\n{}",
+                            errors.join("\n")
+                        );
+                        let _ = self
+                            .bot
+                            .call("sendMessage", &json!({"chat_id": chat_id, "text": msg}))
+                            .await;
                     }
                 }
             }
@@ -202,7 +246,14 @@ impl AppState {
         }
     }
 
-    async fn cmd_start(&self, update: &Value, msg: &Value, lang: &str, is_private: bool, args_str: &str) {
+    async fn cmd_start(
+        &self,
+        update: &Value,
+        msg: &Value,
+        lang: &str,
+        is_private: bool,
+        args_str: &str,
+    ) {
         let chat_id = get_i64(msg, "/chat/id").unwrap_or(0);
         let arg = args_str.split_whitespace().next().unwrap_or("");
         if arg == "donate" {
@@ -237,13 +288,19 @@ impl AppState {
 
         let markup = self.open_app_markup(lang, is_private);
         let text = texts::t(&self.cfg, lang, "start", TextArgs::default());
-        let _ = self.bot.call("sendMessage", &json!({
-            "chat_id": chat_id,
-            "text": text,
-            "parse_mode": "HTML",
-            "disable_web_page_preview": true,
-            "reply_markup": markup,
-        })).await;
+        let _ = self
+            .bot
+            .call(
+                "sendMessage",
+                &json!({
+                    "chat_id": chat_id,
+                    "text": text,
+                    "parse_mode": "HTML",
+                    "disable_web_page_preview": true,
+                    "reply_markup": markup,
+                }),
+            )
+            .await;
     }
 
     async fn cmd_donate(&self, msg: &Value, lang: &str, args_str: &str) {
@@ -254,7 +311,16 @@ impl AppState {
         if !arg.is_empty() && arg != "donate" {
             let amount: i64 = arg.parse().unwrap_or(0);
             if !donations::valid_amount(amount) {
-                let text = texts::t(&self.cfg, lang, "donate_custom_range", TextArgs { min: Some(CUSTOM_MIN), max: Some(CUSTOM_MAX), ..Default::default() });
+                let text = texts::t(
+                    &self.cfg,
+                    lang,
+                    "donate_custom_range",
+                    TextArgs {
+                        min: Some(CUSTOM_MIN),
+                        max: Some(CUSTOM_MAX),
+                        ..Default::default()
+                    },
+                );
                 self.send(chat_id, &text, None).await;
                 return;
             }
@@ -269,13 +335,19 @@ impl AppState {
         let mut keyboard: Vec<Vec<Value>> = vec![buttons[..3].to_vec(), buttons[3..].to_vec()];
         keyboard.last_mut().unwrap().push(json!({"text": texts::t(&self.cfg, lang, "tier_custom", TextArgs { min: Some(CUSTOM_MIN), ..Default::default() }), "callback_data": "donate:custom"}));
         let text = texts::t(&self.cfg, lang, "donate", TextArgs::default());
-        let _ = self.bot.call("sendMessage", &json!({
-            "chat_id": chat_id,
-            "text": text,
-            "parse_mode": "HTML",
-            "disable_web_page_preview": true,
-            "reply_markup": {"inline_keyboard": keyboard},
-        })).await;
+        let _ = self
+            .bot
+            .call(
+                "sendMessage",
+                &json!({
+                    "chat_id": chat_id,
+                    "text": text,
+                    "parse_mode": "HTML",
+                    "disable_web_page_preview": true,
+                    "reply_markup": {"inline_keyboard": keyboard},
+                }),
+            )
+            .await;
     }
 
     async fn send_invoice(&self, chat_id: i64, user_id: i64, lang: &str, amount: i64) {
@@ -284,17 +356,31 @@ impl AppState {
             Err(_) => return,
         };
         let title = texts::t(&self.cfg, lang, "invoice_title", TextArgs::default());
-        let description = texts::t(&self.cfg, lang, "invoice_description", TextArgs { amount: Some(amount), ..Default::default() });
+        let description = texts::t(
+            &self.cfg,
+            lang,
+            "invoice_description",
+            TextArgs {
+                amount: Some(amount),
+                ..Default::default()
+            },
+        );
         let label = texts::t(&self.cfg, lang, "invoice_label", TextArgs::default());
-        let _ = self.bot.call("sendInvoice", &json!({
-            "chat_id": chat_id,
-            "title": title,
-            "description": description,
-            "payload": payload,
-            "provider_token": "",
-            "currency": donations::CURRENCY,
-            "prices": [{"label": label, "amount": amount}],
-        })).await;
+        let _ = self
+            .bot
+            .call(
+                "sendInvoice",
+                &json!({
+                    "chat_id": chat_id,
+                    "title": title,
+                    "description": description,
+                    "payload": payload,
+                    "provider_token": "",
+                    "currency": donations::CURRENCY,
+                    "prices": [{"label": label, "amount": amount}],
+                }),
+            )
+            .await;
     }
 
     async fn handle_callback_query(&self, update: &Value, q: &Value) {
@@ -308,10 +394,29 @@ impl AppState {
             let chat_id = message.and_then(|m| get_i64(m, "/chat/id"));
             let message_id = message.and_then(|m| get_i64(m, "/message_id"));
             let inline_message_id = q.get("inline_message_id").and_then(|v| v.as_str());
-            let first_name = q.pointer("/from/first_name").and_then(|v| v.as_str()).unwrap_or("");
-            let url = bridge::open_game(&self.cfg, &self.http, game_short_name, from_id, first_name, chat_id, message_id, inline_message_id).await;
+            let first_name = q
+                .pointer("/from/first_name")
+                .and_then(|v| v.as_str())
+                .unwrap_or("");
+            let url = bridge::open_game(
+                &self.cfg,
+                &self.http,
+                game_short_name,
+                from_id,
+                first_name,
+                chat_id,
+                message_id,
+                inline_message_id,
+            )
+            .await;
             if let Some(url) = url {
-                let _ = self.bot.call("answerCallbackQuery", &json!({"callback_query_id": query_id, "url": url})).await;
+                let _ = self
+                    .bot
+                    .call(
+                        "answerCallbackQuery",
+                        &json!({"callback_query_id": query_id, "url": url}),
+                    )
+                    .await;
             } else {
                 let _ = self.bot.call("answerCallbackQuery", &json!({"callback_query_id": query_id, "text": texts::t(&self.cfg, lang, "games_unavailable", TextArgs::default()), "show_alert": true})).await;
             }
@@ -320,10 +425,25 @@ impl AppState {
 
         let data = q.get("data").and_then(|v| v.as_str()).unwrap_or("");
         if let Some(rest) = data.strip_prefix("donate:") {
-            let _ = self.bot.call("answerCallbackQuery", &json!({"callback_query_id": query_id})).await;
+            let _ = self
+                .bot
+                .call(
+                    "answerCallbackQuery",
+                    &json!({"callback_query_id": query_id}),
+                )
+                .await;
             if rest == "custom" {
                 let chat_id = get_i64(q, "/message/chat/id").unwrap_or(from_id);
-                let text = texts::t(&self.cfg, lang, "donate_custom", TextArgs { min: Some(CUSTOM_MIN), max: Some(CUSTOM_MAX), ..Default::default() });
+                let text = texts::t(
+                    &self.cfg,
+                    lang,
+                    "donate_custom",
+                    TextArgs {
+                        min: Some(CUSTOM_MIN),
+                        max: Some(CUSTOM_MAX),
+                        ..Default::default()
+                    },
+                );
                 self.send(chat_id, &text, None).await;
                 return;
             }
@@ -337,7 +457,13 @@ impl AppState {
         }
 
         // unknown callback
-        let _ = self.bot.call("answerCallbackQuery", &json!({"callback_query_id": query_id})).await;
+        let _ = self
+            .bot
+            .call(
+                "answerCallbackQuery",
+                &json!({"callback_query_id": query_id}),
+            )
+            .await;
     }
 
     async fn handle_pre_checkout(&self, q: &Value) {
@@ -349,16 +475,33 @@ impl AppState {
         let lang = texts::lang_of(get_str(q, "/from/language_code"));
 
         if payload.starts_with("shop:") {
-            let problem = bridge::check_purchase(&self.cfg, &self.http, payload, currency, total_amount, from_id).await;
+            let problem = bridge::check_purchase(
+                &self.cfg,
+                &self.http,
+                payload,
+                currency,
+                total_amount,
+                from_id,
+            )
+            .await;
             if problem.is_some() {
-                tracing::warn!("Rejected store checkout from {from_id}: {:?} ({payload})", problem);
+                tracing::warn!(
+                    "Rejected store checkout from {from_id}: {:?} ({payload})",
+                    problem
+                );
                 let _ = self.bot.call("answerPreCheckoutQuery", &json!({
                     "pre_checkout_query_id": query_id,
                     "ok": false,
                     "error_message": texts::t(&self.cfg, lang, "checkout_error_store", TextArgs::default()),
                 })).await;
             } else {
-                let _ = self.bot.call("answerPreCheckoutQuery", &json!({"pre_checkout_query_id": query_id, "ok": true})).await;
+                let _ = self
+                    .bot
+                    .call(
+                        "answerPreCheckoutQuery",
+                        &json!({"pre_checkout_query_id": query_id, "ok": true}),
+                    )
+                    .await;
             }
             return;
         }
@@ -373,7 +516,13 @@ impl AppState {
             })).await;
             return;
         }
-        let _ = self.bot.call("answerPreCheckoutQuery", &json!({"pre_checkout_query_id": query_id, "ok": true})).await;
+        let _ = self
+            .bot
+            .call(
+                "answerPreCheckoutQuery",
+                &json!({"pre_checkout_query_id": query_id, "ok": true}),
+            )
+            .await;
     }
 
     async fn handle_successful_payment(&self, update: &Value, msg: &Value, payment: &Value) {
@@ -381,19 +530,54 @@ impl AppState {
         let lang = self.lang_of_update(update);
         let user = msg.get("from").cloned().unwrap_or_else(|| json!({}));
         let user_id = user.get("id").and_then(|v| v.as_i64()).unwrap_or(0);
-        let payload = payment.get("invoice_payload").and_then(|v| v.as_str()).unwrap_or("");
-        let currency = payment.get("currency").and_then(|v| v.as_str()).unwrap_or("");
-        let total_amount = payment.get("total_amount").and_then(|v| v.as_i64()).unwrap_or(0);
-        let charge_id = payment.get("telegram_payment_charge_id").and_then(|v| v.as_str()).unwrap_or("");
+        let payload = payment
+            .get("invoice_payload")
+            .and_then(|v| v.as_str())
+            .unwrap_or("");
+        let currency = payment
+            .get("currency")
+            .and_then(|v| v.as_str())
+            .unwrap_or("");
+        let total_amount = payment
+            .get("total_amount")
+            .and_then(|v| v.as_i64())
+            .unwrap_or(0);
+        let charge_id = payment
+            .get("telegram_payment_charge_id")
+            .and_then(|v| v.as_str())
+            .unwrap_or("");
 
         if payload.starts_with("shop:") {
-            let expiration = payment.get("subscription_expiration_date").and_then(|v| v.as_i64());
-            let stored = bridge::record_purchase(&self.cfg, &self.http, payload, currency, total_amount, user_id, charge_id, expiration).await;
+            let expiration = payment
+                .get("subscription_expiration_date")
+                .and_then(|v| v.as_i64());
+            let stored = bridge::record_purchase(
+                &self.cfg,
+                &self.http,
+                payload,
+                currency,
+                total_amount,
+                user_id,
+                charge_id,
+                expiration,
+            )
+            .await;
             if !stored {
-                tracing::error!("Store payment {charge_id} by {user_id} for {payload} not recorded");
+                tracing::error!(
+                    "Store payment {charge_id} by {user_id} for {payload} not recorded"
+                );
             }
-            let key = if stored { "store_thanks" } else { "store_pending" };
-            self.send(chat_id, &texts::t(&self.cfg, lang, key, TextArgs::default()), None).await;
+            let key = if stored {
+                "store_thanks"
+            } else {
+                "store_pending"
+            };
+            self.send(
+                chat_id,
+                &texts::t(&self.cfg, lang, key, TextArgs::default()),
+                None,
+            )
+            .await;
             return;
         }
 
@@ -409,17 +593,36 @@ impl AppState {
         if !stored {
             return;
         }
-        self.send(chat_id, &texts::t(&self.cfg, lang, "thanks", TextArgs { amount: Some(amount), ..Default::default() }), None).await;
+        self.send(
+            chat_id,
+            &texts::t(
+                &self.cfg,
+                lang,
+                "thanks",
+                TextArgs {
+                    amount: Some(amount),
+                    ..Default::default()
+                },
+            ),
+            None,
+        )
+        .await;
 
         let name = full_name(&user);
         let mention = mention_html(user_id, &name);
         let admin_msg = format!("💛 Spende: {amount} ⭐ von {mention} (ID {user_id})");
         for admin in &self.cfg.admins {
-            let res = self.bot.call("sendMessage", &json!({
-                "chat_id": admin,
-                "text": admin_msg,
-                "parse_mode": "HTML",
-            })).await;
+            let res = self
+                .bot
+                .call(
+                    "sendMessage",
+                    &json!({
+                        "chat_id": admin,
+                        "text": admin_msg,
+                        "parse_mode": "HTML",
+                    }),
+                )
+                .await;
             if let Err(e) = res {
                 tracing::warn!("Could not notify admin {admin}: {e}");
             }
@@ -429,31 +632,66 @@ impl AppState {
     async fn cmd_version(&self, chat_id: i64, lang: &str) {
         match &self.app_version {
             None => {
-                self.send(chat_id, &texts::t(&self.cfg, lang, "version_unknown", TextArgs::default()), None).await;
+                self.send(
+                    chat_id,
+                    &texts::t(&self.cfg, lang, "version_unknown", TextArgs::default()),
+                    None,
+                )
+                .await;
             }
             Some(ver) => {
-                let changelog = format!("{}/changelog#v{ver}", self.cfg.words_url.trim_end_matches('/'));
-                let text = texts::t(&self.cfg, lang, "version", TextArgs { version: Some(ver), changelog: Some(&changelog), ..Default::default() });
-                let _ = self.bot.call("sendMessage", &json!({
-                    "chat_id": chat_id,
-                    "text": text,
-                    "parse_mode": "HTML",
-                    "disable_web_page_preview": true,
-                })).await;
+                let changelog = format!(
+                    "{}/changelog#v{ver}",
+                    self.cfg.words_url.trim_end_matches('/')
+                );
+                let text = texts::t(
+                    &self.cfg,
+                    lang,
+                    "version",
+                    TextArgs {
+                        version: Some(ver),
+                        changelog: Some(&changelog),
+                        ..Default::default()
+                    },
+                );
+                let _ = self
+                    .bot
+                    .call(
+                        "sendMessage",
+                        &json!({
+                            "chat_id": chat_id,
+                            "text": text,
+                            "parse_mode": "HTML",
+                            "disable_web_page_preview": true,
+                        }),
+                    )
+                    .await;
             }
         }
     }
-
 }
 
 fn is_not_registered_error(resp: &Value) -> bool {
-    let desc = resp.get("description").and_then(|v| v.as_str()).unwrap_or("").to_lowercase();
-    desc.contains("game_invalid") || desc.contains("game short name") || desc.contains("game_shortname")
+    let desc = resp
+        .get("description")
+        .and_then(|v| v.as_str())
+        .unwrap_or("")
+        .to_lowercase();
+    desc.contains("game_invalid")
+        || desc.contains("game short name")
+        || desc.contains("game_shortname")
 }
 
 impl AppState {
     async fn post_game(&self, chat_id: i64, game_id: &str) -> bool {
-        let resp = match self.bot.call("sendGame", &json!({"chat_id": chat_id, "game_short_name": game_id})).await {
+        let resp = match self
+            .bot
+            .call(
+                "sendGame",
+                &json!({"chat_id": chat_id, "game_short_name": game_id}),
+            )
+            .await
+        {
             Ok(v) => v,
             Err(e) => {
                 tracing::error!("sendGame failed for {game_id}: {e}");
@@ -485,11 +723,17 @@ impl AppState {
         if !is_group_chat(chat_type) {
             let text = texts::t(&self.cfg, lang, "games_only_groups", TextArgs::default());
             let button = json!({"text": texts::t(&self.cfg, lang, "games_pick_group", TextArgs::default()), "switch_inline_query": ""});
-            let _ = self.bot.call("sendMessage", &json!({
-                "chat_id": chat_id,
-                "text": text,
-                "reply_markup": {"inline_keyboard": [[button]]}
-            })).await;
+            let _ = self
+                .bot
+                .call(
+                    "sendMessage",
+                    &json!({
+                        "chat_id": chat_id,
+                        "text": text,
+                        "reply_markup": {"inline_keyboard": [[button]]}
+                    }),
+                )
+                .await;
             return;
         }
         let arg = args_str.split_whitespace().next().unwrap_or("");
@@ -510,7 +754,12 @@ impl AppState {
         let chat_id = get_i64(msg, "/chat/id").unwrap_or(0);
         let chat_type = get_str(msg, "/chat/type");
         if !is_group_chat(chat_type) {
-            self.send(chat_id, &texts::t(&self.cfg, lang, "games_only_groups", TextArgs::default()), None).await;
+            self.send(
+                chat_id,
+                &texts::t(&self.cfg, lang, "games_only_groups", TextArgs::default()),
+                None,
+            )
+            .await;
             return;
         }
         self.post_game(chat_id, "scribble").await;
@@ -520,11 +769,20 @@ impl AppState {
         let chat_id = get_i64(msg, "/chat/id").unwrap_or(0);
         let chat_type = get_str(msg, "/chat/type");
         if !is_group_chat(chat_type) {
-            self.send(chat_id, &texts::t(&self.cfg, lang, "games_only_groups", TextArgs::default()), None).await;
+            self.send(
+                chat_id,
+                &texts::t(&self.cfg, lang, "games_only_groups", TextArgs::default()),
+                None,
+            )
+            .await;
             return;
         }
         let arg = args_str.split_whitespace().next().unwrap_or("");
-        let wanted = if arg.is_empty() { None } else { games::find_game(arg) };
+        let wanted = if arg.is_empty() {
+            None
+        } else {
+            games::find_game(arg)
+        };
 
         let posted = match store::posted_games(&self.db, chat_id).await {
             Ok(v) => v,
@@ -538,13 +796,21 @@ impl AppState {
         let mut boards: Vec<String> = Vec::new();
         for p in posted {
             if let Some(w) = wanted {
-                if p.game != w.id { continue; }
+                if p.game != w.id {
+                    continue;
+                }
             }
-            let resp = self.bot.call("getGameHighScores", &json!({
-                "user_id": from_id,
-                "chat_id": chat_id,
-                "message_id": p.message_id,
-            })).await;
+            let resp = self
+                .bot
+                .call(
+                    "getGameHighScores",
+                    &json!({
+                        "user_id": from_id,
+                        "chat_id": chat_id,
+                        "message_id": p.message_id,
+                    }),
+                )
+                .await;
             let resp = match resp {
                 Ok(v) => v,
                 Err(e) => {
@@ -556,16 +822,34 @@ impl AppState {
                 tracing::info!("No scoreboard for {} in {}: {}", p.game, chat_id, resp);
                 continue;
             }
-            let scores_val = resp.get("result").and_then(|v| v.as_array()).cloned().unwrap_or_default();
-            if scores_val.is_empty() { continue; }
+            let scores_val = resp
+                .get("result")
+                .and_then(|v| v.as_array())
+                .cloned()
+                .unwrap_or_default();
+            if scores_val.is_empty() {
+                continue;
+            }
             let mut entries: Vec<games::ScoreEntry> = Vec::new();
             for s in scores_val {
                 let position = s.get("position").and_then(|v| v.as_i64()).unwrap_or(0);
                 let score = s.get("score").and_then(|v| v.as_i64()).unwrap_or(0);
-                let first_name = s.pointer("/user/first_name").and_then(|v| v.as_str()).unwrap_or("–").to_string();
-                entries.push(games::ScoreEntry { position, first_name, score });
+                let first_name = s
+                    .pointer("/user/first_name")
+                    .and_then(|v| v.as_str())
+                    .unwrap_or("–")
+                    .to_string();
+                entries.push(games::ScoreEntry {
+                    position,
+                    first_name,
+                    score,
+                });
             }
-            boards.push(games::format_top(&games::game_name(&p.game, lang), &entries, TOP_LIMIT));
+            boards.push(games::format_top(
+                &games::game_name(&p.game, lang),
+                &entries,
+                TOP_LIMIT,
+            ));
         }
 
         let text = if boards.is_empty() {
@@ -614,17 +898,25 @@ impl AppState {
                     .iter()
                     .map(|id| json!({"type": "game", "id": id, "game_short_name": id}))
                     .collect();
-                let resp = self.bot.call("answerInlineQuery", &json!({
-                    "inline_query_id": query_id,
-                    "results": results,
-                    "cache_time": 300,
-                })).await;
+                let resp = self
+                    .bot
+                    .call(
+                        "answerInlineQuery",
+                        &json!({
+                            "inline_query_id": query_id,
+                            "results": results,
+                            "cache_time": 300,
+                        }),
+                    )
+                    .await;
                 match resp {
                     Ok(v) if v.get("ok").and_then(|x| x.as_bool()).unwrap_or(false) => {
                         // mark excluded as missing
                         for id in &candidates {
                             if !subset.contains(id) {
-                                tracing::error!("Game {id:?} is not registered with @BotFather (/newgame)");
+                                tracing::error!(
+                                    "Game {id:?} is not registered with @BotFather (/newgame)"
+                                );
                                 self.mark_missing(id);
                             }
                         }
@@ -647,11 +939,17 @@ impl AppState {
         }
 
         // nothing worked (or no candidates)
-        let _ = self.bot.call("answerInlineQuery", &json!({
-            "inline_query_id": query_id,
-            "results": [],
-            "cache_time": 60,
-        })).await;
+        let _ = self
+            .bot
+            .call(
+                "answerInlineQuery",
+                &json!({
+                    "inline_query_id": query_id,
+                    "results": [],
+                    "cache_time": 60,
+                }),
+            )
+            .await;
     }
 }
 
@@ -661,21 +959,33 @@ mod tests {
 
     #[test]
     fn combinations_walks_subsets_in_order() {
-        assert_eq!(combinations(&[1, 2, 3], 2), vec![vec![1, 2], vec![1, 3], vec![2, 3]]);
+        assert_eq!(
+            combinations(&[1, 2, 3], 2),
+            vec![vec![1, 2], vec![1, 3], vec![2, 3]]
+        );
         assert_eq!(combinations(&[1], 0), vec![Vec::<i32>::new()]);
         assert!(combinations(&[1, 2], 3).is_empty());
     }
 
     #[test]
     fn mention_escapes_the_name() {
-        assert_eq!(mention_html(7, "A<&>"), "<a href=\"tg://user?id=7\">A&lt;&amp;&gt;</a>");
+        assert_eq!(
+            mention_html(7, "A<&>"),
+            "<a href=\"tg://user?id=7\">A&lt;&amp;&gt;</a>"
+        );
     }
 
     #[test]
     fn full_name_joins_the_last_name() {
         assert_eq!(full_name(&json!({"first_name": "Anna"})), "Anna");
-        assert_eq!(full_name(&json!({"first_name": "Anna", "last_name": "Lee"})), "Anna Lee");
-        assert_eq!(full_name(&json!({"first_name": "Anna", "last_name": ""})), "Anna");
+        assert_eq!(
+            full_name(&json!({"first_name": "Anna", "last_name": "Lee"})),
+            "Anna Lee"
+        );
+        assert_eq!(
+            full_name(&json!({"first_name": "Anna", "last_name": ""})),
+            "Anna"
+        );
     }
 
     #[test]
@@ -688,16 +998,32 @@ mod tests {
 
     #[test]
     fn unregistered_game_errors_are_recognized() {
-        assert!(is_not_registered_error(&json!({"description": "GAME_INVALID"})));
-        assert!(is_not_registered_error(&json!({"description": "Bad Request: game short name is invalid"})));
-        assert!(!is_not_registered_error(&json!({"description": "Bad Request: chat not found"})));
+        assert!(is_not_registered_error(
+            &json!({"description": "GAME_INVALID"})
+        ));
+        assert!(is_not_registered_error(
+            &json!({"description": "Bad Request: game short name is invalid"})
+        ));
+        assert!(!is_not_registered_error(
+            &json!({"description": "Bad Request: chat not found"})
+        ));
         assert!(!is_not_registered_error(&json!({})));
     }
 
     #[test]
     fn app_button_embeds_the_app_only_in_private_chats() {
-        assert_eq!(app_button("open", "https://x.test", true)["web_app"]["url"], "https://x.test");
-        assert_eq!(app_button("open", "https://x.test", false)["url"], "https://x.test");
-        assert!(app_button("open", "https://x.test", false).get("web_app").is_none());
+        assert_eq!(
+            app_button("open", "https://x.test", true)["web_app"]["url"],
+            "https://x.test"
+        );
+        assert_eq!(
+            app_button("open", "https://x.test", false)["url"],
+            "https://x.test"
+        );
+        assert!(
+            app_button("open", "https://x.test", false)
+                .get("web_app")
+                .is_none()
+        );
     }
 }

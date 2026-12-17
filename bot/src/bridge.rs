@@ -1,5 +1,5 @@
 use regex::Regex;
-use serde_json::{json, Value};
+use serde_json::{Value, json};
 use std::sync::OnceLock;
 
 use crate::config::Config;
@@ -62,7 +62,13 @@ async fn post(cfg: &Config, client: &reqwest::Client, path: &str, data: Value) -
     }
 }
 
-pub async fn forward_start(cfg: &Config, client: &reqwest::Client, payload: &str, user_id: i64, chat_id: i64) -> Option<String> {
+pub async fn forward_start(
+    cfg: &Config,
+    client: &reqwest::Client,
+    payload: &str,
+    user_id: i64,
+    chat_id: i64,
+) -> Option<String> {
     let body = post(
         cfg,
         client,
@@ -70,7 +76,9 @@ pub async fn forward_start(cfg: &Config, client: &reqwest::Client, payload: &str
         json!({"payload": payload, "userId": user_id, "chatId": chat_id}),
     )
     .await?;
-    body.get("result").and_then(|v| v.as_str()).map(|s| s.to_string())
+    body.get("result")
+        .and_then(|v| v.as_str())
+        .map(|s| s.to_string())
 }
 
 pub async fn open_game(
@@ -91,8 +99,12 @@ pub async fn open_game(
     if let Some(imid) = inline_message_id {
         data["inlineMessageId"] = json!(imid);
     } else {
-        if let Some(cid) = chat_id { data["chatId"] = json!(cid); }
-        if let Some(mid) = message_id { data["messageId"] = json!(mid); }
+        if let Some(cid) = chat_id {
+            data["chatId"] = json!(cid);
+        }
+        if let Some(mid) = message_id {
+            data["messageId"] = json!(mid);
+        }
     }
     let body = post(cfg, client, "/api/telegram/game", data).await?;
     let url = body.get("url").and_then(|v| v.as_str())?;
@@ -115,7 +127,10 @@ pub async fn check_purchase(
     )
     .await;
     match body {
-        Some(v) => v.get("problem").and_then(|p| p.as_str()).map(|s| s.to_string()),
+        Some(v) => v
+            .get("problem")
+            .and_then(|p| p.as_str())
+            .map(|s| s.to_string()),
         None => Some("unreachable".to_string()),
     }
 }
@@ -146,7 +161,9 @@ pub async fn record_purchase(
     )
     .await;
     match body {
-        Some(v) => v.get("problem").is_none() || v.get("problem").map(|p| p.is_null()).unwrap_or(false),
+        Some(v) => {
+            v.get("problem").is_none() || v.get("problem").map(|p| p.is_null()).unwrap_or(false)
+        }
         None => false,
     }
 }

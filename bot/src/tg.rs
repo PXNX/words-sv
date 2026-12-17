@@ -1,5 +1,5 @@
 use anyhow::Result;
-use serde_json::{json, Value};
+use serde_json::{Value, json};
 
 #[derive(Clone)]
 pub struct BotApi {
@@ -33,7 +33,11 @@ impl BotApi {
         Ok(value)
     }
 
-    pub async fn call_multipart(&self, method: &str, form: reqwest::multipart::Form) -> Result<Value> {
+    pub async fn call_multipart(
+        &self,
+        method: &str,
+        form: reqwest::multipart::Form,
+    ) -> Result<Value> {
         let resp = self
             .client
             .post(format!("{}/{}", self.api, method))
@@ -47,7 +51,12 @@ impl BotApi {
         Ok(value)
     }
 
-    pub async fn send_message(&self, chat_id: i64, text: &str, reply_markup: Option<Value>) -> Result<Value> {
+    pub async fn send_message(
+        &self,
+        chat_id: i64,
+        text: &str,
+        reply_markup: Option<Value>,
+    ) -> Result<Value> {
         let mut body = json!({
             "chat_id": chat_id,
             "text": text,

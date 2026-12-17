@@ -26,7 +26,9 @@ pub fn parse_payload(payload: &str) -> Option<Donation> {
     if parts.len() != 3 || parts[0] != PREFIX {
         return None;
     }
-    if !parts[1].chars().all(|c| c.is_ascii_digit()) || !parts[2].chars().all(|c| c.is_ascii_digit()) {
+    if !parts[1].chars().all(|c| c.is_ascii_digit())
+        || !parts[2].chars().all(|c| c.is_ascii_digit())
+    {
         return None;
     }
     let amount: i64 = parts[1].parse().ok()?;
@@ -37,7 +39,12 @@ pub fn parse_payload(payload: &str) -> Option<Donation> {
     Some(Donation { amount, user_id })
 }
 
-pub fn check_checkout(payload: &str, currency: &str, total_amount: i64, from_user_id: i64) -> Option<&'static str> {
+pub fn check_checkout(
+    payload: &str,
+    currency: &str,
+    total_amount: i64,
+    from_user_id: i64,
+) -> Option<&'static str> {
     let donation = match parse_payload(payload) {
         Some(d) => d,
         None => return Some("unknown_payload"),
@@ -63,7 +70,13 @@ mod tests {
     fn payload_round_trip() {
         let payload = build_payload(50, 42).unwrap();
         assert_eq!(payload, "donation:50:42");
-        assert_eq!(parse_payload(&payload), Some(Donation { amount: 50, user_id: 42 }));
+        assert_eq!(
+            parse_payload(&payload),
+            Some(Donation {
+                amount: 50,
+                user_id: 42
+            })
+        );
     }
 
     #[test]
@@ -74,7 +87,14 @@ mod tests {
 
     #[test]
     fn foreign_payloads_are_ignored() {
-        for payload in ["", "donation", "donation:50", "gift:50:42", "donation:x:42", "donation:50:-1"] {
+        for payload in [
+            "",
+            "donation",
+            "donation:50",
+            "gift:50:42",
+            "donation:x:42",
+            "donation:50:-1",
+        ] {
             assert_eq!(parse_payload(payload), None, "{payload}");
         }
     }
@@ -82,7 +102,13 @@ mod tests {
     #[test]
     fn custom_amounts_from_500() {
         assert_eq!(build_payload(750, 42).unwrap(), "donation:750:42");
-        assert_eq!(parse_payload("donation:750:42"), Some(Donation { amount: 750, user_id: 42 }));
+        assert_eq!(
+            parse_payload("donation:750:42"),
+            Some(Donation {
+                amount: 750,
+                user_id: 42
+            })
+        );
         assert_eq!(parse_payload("donation:499:42"), None);
         assert_eq!(parse_payload("donation:10001:42"), None);
     }
@@ -90,7 +116,10 @@ mod tests {
     #[test]
     fn app_links_without_account_take_any_payer() {
         assert_eq!(check_checkout("donation:600:0", "XTR", 600, 99), None);
-        assert_eq!(check_checkout("donation:600:0", "XTR", 500, 99), Some("wrong_amount"));
+        assert_eq!(
+            check_checkout("donation:600:0", "XTR", 500, 99),
+            Some("wrong_amount")
+        );
     }
 
     #[test]

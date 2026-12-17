@@ -12,7 +12,7 @@ mod version;
 #[cfg(test)]
 mod e2e_tests;
 
-use serde_json::{json, Value};
+use serde_json::{Value, json};
 use std::time::Duration;
 use tracing_subscriber::EnvFilter;
 
@@ -30,7 +30,9 @@ fn init_logging(_container: bool) {
 
 async fn post_init(bot: &BotApi, cfg: &Config, db: &store::Db) {
     // delete webhook so polling works
-    let _ = bot.call("deleteWebhook", &json!({"drop_pending_updates": false})).await;
+    let _ = bot
+        .call("deleteWebhook", &json!({"drop_pending_updates": false}))
+        .await;
 
     let commands_de = json!([
         {"command": "start", "description": "WordCircle öffnen"},
@@ -59,19 +61,41 @@ async fn post_init(bot: &BotApi, cfg: &Config, db: &store::Db) {
         {"command": "top", "description": "The group's leaderboard"}
     ]);
 
-    let _ = bot.call("setMyCommands", &json!({"commands": commands_en, "scope": {"type": "default"}})).await;
-    let _ = bot.call("setMyCommands", &json!({"commands": commands_de, "scope": {"type": "default"}, "language_code": "de"})).await;
-    let _ = bot.call("setMyCommands", &json!({"commands": group_commands_en, "scope": {"type": "all_group_chats"}})).await;
+    let _ = bot
+        .call(
+            "setMyCommands",
+            &json!({"commands": commands_en, "scope": {"type": "default"}}),
+        )
+        .await;
+    let _ = bot
+        .call(
+            "setMyCommands",
+            &json!({"commands": commands_de, "scope": {"type": "default"}, "language_code": "de"}),
+        )
+        .await;
+    let _ = bot
+        .call(
+            "setMyCommands",
+            &json!({"commands": group_commands_en, "scope": {"type": "all_group_chats"}}),
+        )
+        .await;
     let _ = bot.call("setMyCommands", &json!({"commands": group_commands_de, "scope": {"type": "all_group_chats"}, "language_code": "de"})).await;
 
     // Admin commands (extra /set_cmd)
     let mut admin_commands = commands_de.as_array().cloned().unwrap_or_default();
-    admin_commands.push(json!({"command": "set_cmd", "description": "Profilbild, Name und Beschreibung setzen"}));
+    admin_commands.push(
+        json!({"command": "set_cmd", "description": "Profilbild, Name und Beschreibung setzen"}),
+    );
     for admin_id in &cfg.admins {
-        let res = bot.call("setMyCommands", &json!({
-            "commands": admin_commands,
-            "scope": {"type": "chat", "chat_id": admin_id}
-        })).await;
+        let res = bot
+            .call(
+                "setMyCommands",
+                &json!({
+                    "commands": admin_commands,
+                    "scope": {"type": "chat", "chat_id": admin_id}
+                }),
+            )
+            .await;
         if let Err(e) = res {
             tracing::warn!("[main] Could not set command menu for admin {admin_id}: {e}");
         }
@@ -100,7 +124,11 @@ async fn poll(state: AppState) {
                 let body: Result<Value, _> = r.json().await;
                 match body {
                     Ok(v) => {
-                        let updates = v.get("result").and_then(|x| x.as_array()).cloned().unwrap_or_default();
+                        let updates = v
+                            .get("result")
+                            .and_then(|x| x.as_array())
+                            .cloned()
+                            .unwrap_or_default();
                         if v.get("ok").and_then(|x| x.as_bool()).unwrap_or(false) {
                             backoff = 1;
                             for update in updates {
@@ -147,7 +175,9 @@ async fn main() {
     }
 
     let bot = BotApi::new(&cfg.token).expect("failed to create bot client");
-    let db = store::connect(&cfg.database_url).await.expect("failed to connect to database");
+    let db = store::connect(&cfg.database_url)
+        .await
+        .expect("failed to connect to database");
 
     post_init(&bot, &cfg, &db).await;
 
