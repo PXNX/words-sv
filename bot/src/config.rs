@@ -53,3 +53,22 @@ impl Config {
         }
     }
 }
+
+#[cfg(test)]
+impl Config {
+    /// A configuration for tests, pointing at local mock servers.
+    pub fn test() -> Self {
+        Self {
+            token: "TEST".into(),
+            container: false,
+            admins: Vec::new(),
+            res_path: "./res".into(),
+            database_url: String::new(),
+            words_url: "https://words.test".into(),
+            words_api_url: "https://words.test".into(),
+            bridge_secret: "secret".into(),
+            legal_base_url: "https://words.test".into(),
+            support_contact: "https://words.test/imprint".into(),
+        }
+    }
+}

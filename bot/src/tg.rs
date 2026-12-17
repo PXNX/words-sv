@@ -1,4 +1,4 @@
-use anyhow::{anyhow, Result};
+use anyhow::Result;
 use serde_json::{json, Value};
 
 #[derive(Clone)]
@@ -59,19 +59,15 @@ impl BotApi {
         }
         self.call("sendMessage", &body).await
     }
+}
 
-    pub async fn send_message_no_preview(&self, chat_id: i64, text: &str, reply_markup: Option<Value>, disable_preview: bool) -> Result<Value> {
-        let mut body = json!({
-            "chat_id": chat_id,
-            "text": text,
-            "parse_mode": "HTML",
-        });
-        if disable_preview {
-            body["disable_web_page_preview"] = json!(true);
-        }
-        if let Some(m) = reply_markup {
-            body["reply_markup"] = m;
-        }
-        self.call("sendMessage", &body).await
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn api_url_embeds_the_token() {
+        let bot = BotApi::new("123:abc").unwrap();
+        assert_eq!(bot.api, "https://api.telegram.org/bot123:abc");
     }
 }

@@ -190,10 +190,10 @@ impl AppState {
                 }
             }
             "/games" | "/game" | "/spiele" | "/spiel" => {
-                self.cmd_games(update, msg, lang, args_str).await;
+                self.cmd_games(msg, lang, args_str).await;
             }
             "/top" | "/leaderboard" | "/bestenliste" => {
-                self.cmd_top(update, msg, lang, args_str).await;
+                self.cmd_top(msg, lang, args_str).await;
             }
             "/scribble" | "/zeichnen" | "/draw" => {
                 self.cmd_scribble(update, msg, lang).await;
@@ -230,19 +230,19 @@ impl AppState {
                 _ => "bridge_failed",
             };
             let text = texts::t(&self.cfg, lang, key, TextArgs::default());
-            let markup = json!({"inline_keyboard": [[app_button(&texts::t(&self.cfg, lang, "open_app", TextArgs::default()), &self.cfg.words_url, is_private)]]});
+            let markup = self.open_app_markup(lang, is_private);
             self.send(chat_id, &text, Some(markup)).await;
             return;
         }
 
-        let mut rows: Vec<Vec<Value>> = vec![vec![app_button(&texts::t(&self.cfg, lang, "open_app", TextArgs::default()), &self.cfg.words_url, is_private)]];
+        let markup = self.open_app_markup(lang, is_private);
         let text = texts::t(&self.cfg, lang, "start", TextArgs::default());
         let _ = self.bot.call("sendMessage", &json!({
             "chat_id": chat_id,
             "text": text,
             "parse_mode": "HTML",
             "disable_web_page_preview": true,
-            "reply_markup": {"inline_keyboard": rows},
+            "reply_markup": markup,
         })).await;
     }
 
@@ -479,7 +479,7 @@ impl AppState {
         true
     }
 
-    async fn cmd_games(&self, update: &Value, msg: &Value, lang: &str, args_str: &str) {
+    async fn cmd_games(&self, msg: &Value, lang: &str, args_str: &str) {
         let chat_id = get_i64(msg, "/chat/id").unwrap_or(0);
         let chat_type = get_str(msg, "/chat/type");
         if !is_group_chat(chat_type) {
@@ -516,7 +516,7 @@ impl AppState {
         self.post_game(chat_id, "scribble").await;
     }
 
-    async fn cmd_top(&self, update: &Value, msg: &Value, lang: &str, args_str: &str) {
+    async fn cmd_top(&self, msg: &Value, lang: &str, args_str: &str) {
         let chat_id = get_i64(msg, "/chat/id").unwrap_or(0);
         let chat_type = get_str(msg, "/chat/type");
         if !is_group_chat(chat_type) {
@@ -601,18 +601,11 @@ impl AppState {
         let from_lang = texts::lang_of(get_str(q, "/from/language_code"));
         let query_text = get_str(q, "/query").unwrap_or("");
 
-        // prune & copy missing
-        let missing: HashMap<String, Instant> = {
-            let mut map = self.missing_games.lock().unwrap();
-            let now = Instant::now();
-            map.retain(|_, at| now.duration_since(*at) < Duration::from_secs(MISSING_RETRY_SECONDS));
-            map.clone()
-        };
-
+        // Games whose short name Telegram rejected recently are skipped until the retry window ends.
         let candidates: Vec<String> = games::matching_games(query_text, from_lang)
             .into_iter()
             .map(|g| g.id.to_string())
-            .filter(|id| !missing.contains_key(id))
+            .filter(|id| !self.is_missing_cached(id))
             .collect();
 
         for size in (1..=candidates.len()).rev() {
@@ -659,5 +652,52 @@ impl AppState {
             "results": [],
             "cache_time": 60,
         })).await;
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn combinations_walks_subsets_in_order() {
+        assert_eq!(combinations(&[1, 2, 3], 2), vec![vec![1, 2], vec![1, 3], vec![2, 3]]);
+        assert_eq!(combinations(&[1], 0), vec![Vec::<i32>::new()]);
+        assert!(combinations(&[1, 2], 3).is_empty());
+    }
+
+    #[test]
+    fn mention_escapes_the_name() {
+        assert_eq!(mention_html(7, "A<&>"), "<a href=\"tg://user?id=7\">A&lt;&amp;&gt;</a>");
+    }
+
+    #[test]
+    fn full_name_joins_the_last_name() {
+        assert_eq!(full_name(&json!({"first_name": "Anna"})), "Anna");
+        assert_eq!(full_name(&json!({"first_name": "Anna", "last_name": "Lee"})), "Anna Lee");
+        assert_eq!(full_name(&json!({"first_name": "Anna", "last_name": ""})), "Anna");
+    }
+
+    #[test]
+    fn group_chats_are_recognized() {
+        assert!(is_group_chat(Some("group")));
+        assert!(is_group_chat(Some("supergroup")));
+        assert!(!is_group_chat(Some("private")));
+        assert!(!is_group_chat(None));
+    }
+
+    #[test]
+    fn unregistered_game_errors_are_recognized() {
+        assert!(is_not_registered_error(&json!({"description": "GAME_INVALID"})));
+        assert!(is_not_registered_error(&json!({"description": "Bad Request: game short name is invalid"})));
+        assert!(!is_not_registered_error(&json!({"description": "Bad Request: chat not found"})));
+        assert!(!is_not_registered_error(&json!({})));
+    }
+
+    #[test]
+    fn app_button_embeds_the_app_only_in_private_chats() {
+        assert_eq!(app_button("open", "https://x.test", true)["web_app"]["url"], "https://x.test");
+        assert_eq!(app_button("open", "https://x.test", false)["url"], "https://x.test");
+        assert!(app_button("open", "https://x.test", false).get("web_app").is_none());
     }
 }

@@ -113,3 +113,55 @@ pub fn t(cfg: &Config, lang: &str, key: &str, args: TextArgs<'_>) -> String {
     if let Some(v) = args.changelog { out = out.replace("{changelog}", v); }
     out
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn lang_of_falls_back_to_english() {
+        assert_eq!(lang_of(Some("de")), "de");
+        assert_eq!(lang_of(Some("de-AT")), "de");
+        assert_eq!(lang_of(Some("fr")), "en");
+        assert_eq!(lang_of(None), "en");
+    }
+
+    #[test]
+    fn unknown_keys_come_back_unchanged() {
+        let cfg = Config::test();
+        assert_eq!(t(&cfg, "en", "nope", TextArgs::default()), "nope");
+        assert_eq!(t(&cfg, "de", "nope", TextArgs::default()), "nope");
+    }
+
+    #[test]
+    fn links_and_placeholders_are_filled_in() {
+        let cfg = Config::test();
+        let terms = t(&cfg, "de", "legal_terms", TextArgs::default());
+        assert!(terms.contains("https://words.test/terms"));
+        let version = t(&cfg, "en", "version", TextArgs { version: Some("1.2.3"), changelog: Some("https://words.test/changelog"), ..Default::default() });
+        assert!(version.contains("v1.2.3"));
+        assert!(version.contains("https://words.test/changelog"));
+        let tier = t(&cfg, "en", "tier", TextArgs { amount: Some(50), ..Default::default() });
+        assert_eq!(tier, "⭐ 50");
+    }
+
+    #[test]
+    fn every_key_used_by_the_handlers_exists_in_both_languages() {
+        // Keep in sync with the texts::t calls in handlers.rs.
+        const KEYS: &[&str] = &[
+            "start", "open_app", "donate", "tier", "tier_custom", "donate_custom", "donate_custom_range",
+            "invoice_title", "invoice_description", "invoice_label", "checkout_error", "thanks", "paysupport",
+            "legal_terms", "legal_privacy", "legal_imprint", "checkout_error_store", "store_thanks",
+            "store_pending", "games_only_groups", "games_pick_group", "games_unavailable", "games_no_scores",
+            "bridge_signed_in", "bridge_reminders_on", "bridge_expired", "bridge_invited", "bridge_known",
+            "bridge_own_invite", "bridge_gifted", "bridge_gift_used", "bridge_own_gift", "bridge_unknown",
+            "bridge_failed", "version", "version_unknown",
+        ];
+        let cfg = Config::test();
+        for lang in ["de", "en"] {
+            for key in KEYS {
+                assert_ne!(t(&cfg, lang, key, TextArgs::default()), *key, "{lang}/{key} is missing");
+            }
+        }
+    }
+}

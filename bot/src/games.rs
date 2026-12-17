@@ -5,8 +5,6 @@ pub struct GameDef {
     pub id: &'static str,
     pub de: &'static str,
     pub en: &'static str,
-    pub de_about: &'static str,
-    pub en_about: &'static str,
 }
 
 pub const GAMES: &[GameDef] = &[
@@ -14,29 +12,21 @@ pub const GAMES: &[GameDef] = &[
         id: "wordle",
         de: "Wordle",
         en: "Wordle",
-        de_about: "Errate das Wort in sechs Versuchen. Je weniger Versuche, desto höher in der Bestenliste.",
-        en_about: "Guess the word in six tries. The fewer tries, the higher on the leaderboard.",
     },
     GameDef {
         id: "hangman",
         de: "Galgenmännchen",
         en: "Hangman",
-        de_about: "Finde das Wort Buchstabe für Buchstabe, bevor die Zeichnung fertig ist.",
-        en_about: "Find the word letter by letter before the drawing is done.",
     },
     GameDef {
         id: "vocab",
         de: "Wortquiz",
         en: "Word quiz",
-        de_about: "Wähle die richtige Bedeutung. Deine längste Serie ist deine Punktzahl.",
-        en_about: "Pick the right meaning. Your longest run of right answers is your score.",
     },
     GameDef {
         id: "scribble",
         de: "Scribble",
         en: "Scribble",
-        de_about: "Reihum zeichnet einer ein Wort, die anderen raten. Wer zuerst richtig rät, punktet.",
-        en_about: "Take turns: one draws a word, the others guess. The first right guess scores.",
     },
 ];
 
@@ -49,13 +39,6 @@ pub fn game_name(game_id: &str, lang: &str) -> String {
     match find_game(game_id) {
         Some(g) => if lang == "de" { g.de.to_string() } else { g.en.to_string() },
         None => game_id.to_string(),
-    }
-}
-
-pub fn game_about(game_id: &str, lang: &str) -> String {
-    match find_game(game_id) {
-        Some(g) => if lang == "de" { g.de_about.to_string() } else { g.en_about.to_string() },
-        None => String::new(),
     }
 }
 
@@ -129,5 +112,34 @@ mod tests {
         assert!(out.contains("🥇 Anna – 600"));
         assert!(out.contains("🥈 Bob – 500"));
         assert!(out.contains("4. Zoe – 100"));
+    }
+
+    #[test]
+    fn game_names_follow_the_language_and_fall_back_to_the_id() {
+        assert_eq!(game_name("hangman", "de"), "Galgenmännchen");
+        assert_eq!(game_name("hangman", "en"), "Hangman");
+        assert_eq!(game_name("nope", "de"), "nope");
+    }
+
+    #[test]
+    fn matching_games_speaks_the_display_language() {
+        let de = matching_games("galgen", "de");
+        assert_eq!(de.len(), 1);
+        assert_eq!(de[0].id, "hangman");
+        assert!(matching_games("nope", "en").is_empty());
+    }
+
+    #[test]
+    fn format_top_escapes_names_and_respects_the_limit() {
+        let scores = vec![
+            ScoreEntry { position: 1, first_name: "A<&>".into(), score: 10 },
+            ScoreEntry { position: 2, first_name: "".into(), score: 9 },
+            ScoreEntry { position: 3, first_name: "C".into(), score: 8 },
+        ];
+        let out = format_top("Wordle", &scores, 2);
+        assert!(out.starts_with("<b>Wordle</b>"));
+        assert!(out.contains("🥇 A&lt;&amp;&gt; – 10"));
+        assert!(out.contains("🥈 – – 9"));
+        assert!(!out.contains("3. C"));
     }
 }

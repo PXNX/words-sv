@@ -46,18 +46,6 @@ pub async fn record_donation(pool: &Db, charge_id: &str, user_id: i64, amount: i
     Ok(n == 1)
 }
 
-pub async fn total_for(pool: &Db, user_id: i64) -> Result<i64, Box<dyn std::error::Error + Send + Sync>> {
-    let client = pool.get().await?;
-    let row = client
-        .query_one(
-            "SELECT COALESCE(SUM(amount), 0)::bigint AS total FROM donations WHERE telegram_user_id = $1",
-            &[&user_id],
-        )
-        .await?;
-    let total: i64 = row.get("total");
-    Ok(total)
-}
-
 #[derive(Debug, Clone)]
 pub struct PostedGame {
     pub game: String,
@@ -91,4 +79,34 @@ pub async fn posted_games(pool: &Db, chat_id: i64) -> Result<Vec<PostedGame>, Bo
             message_id: r.get("message_id"),
         })
         .collect())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::time::{SystemTime, UNIX_EPOCH};
+
+    fn unique() -> i64 {
+        SystemTime::now().duration_since(UNIX_EPOCH).unwrap().as_nanos() as i64
+    }
+
+    // Needs a throwaway Postgres, like the CI notes describe: set TEST_DATABASE_URL to run it.
+    #[tokio::test]
+    async fn donations_are_recorded_once_and_games_are_remembered() {
+        let Ok(url) = std::env::var("TEST_DATABASE_URL") else { return };
+        let db = connect(&url).await.unwrap();
+
+        let charge = format!("test-{}", unique());
+        assert!(record_donation(&db, &charge, 42, 100).await.unwrap());
+        assert!(!record_donation(&db, &charge, 42, 100).await.unwrap(), "a repeated charge must not count twice");
+
+        let chat = -unique();
+        remember_game(&db, chat, "wordle", 11).await.unwrap();
+        remember_game(&db, chat, "wordle", 12).await.unwrap();
+        remember_game(&db, chat, "hangman", 13).await.unwrap();
+        let posted = posted_games(&db, chat).await.unwrap();
+        assert_eq!(posted.len(), 2);
+        let wordle = posted.iter().find(|p| p.game == "wordle").unwrap();
+        assert_eq!(wordle.message_id, 12, "the latest message replaces the old one");
+    }
 }

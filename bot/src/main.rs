@@ -9,6 +9,9 @@ mod texts;
 mod tg;
 mod version;
 
+#[cfg(test)]
+mod e2e_tests;
+
 use serde_json::{json, Value};
 use std::time::Duration;
 use tracing_subscriber::EnvFilter;
