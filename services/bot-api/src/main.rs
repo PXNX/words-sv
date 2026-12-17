@@ -43,7 +43,7 @@ async fn get_game(Path(id): Path<String>, Query(q): Query<GameQuery>) -> (Status
     match games::find_game(&id) {
         Some(g) => {
             let name = if lang == "de" { g.de.clone() } else { g.en.clone() };
-            let about = if lang == "de" { g.de_about.clone() } else { g.en_about.clone() };
+            let about = games::game_about(&id, lang);
             (
                 StatusCode::OK,
                 Json(serde_json::json!({
@@ -144,11 +144,11 @@ async fn lang(Query(q): Query<LangQuery>) -> Json<serde_json::Value> {
     Json(serde_json::json!({ "lang": lang }))
 }
 
-async fn get_version() -> Json<serde_json::Value> {
+async fn get_version() -> Json<version::VersionInfo> {
     let env = std::env::var("APP_VERSION").ok();
     let cwd = std::env::current_dir().ok();
     let v = version::find_version(cwd.as_deref(), env.as_deref());
-    Json(serde_json::json!({ "version": v }))
+    Json(version::VersionInfo { version: v })
 }
 
 fn app() -> Router {
@@ -286,6 +286,42 @@ mod tests {
         let app = app();
         let resp = app.oneshot(Request::builder().uri("/games/nope").body(Body::empty()).unwrap()).await.unwrap();
         assert_eq!(resp.status(), StatusCode::NOT_FOUND);
+    }
+
+    #[tokio::test]
+    async fn game_about_is_localized() {
+        let app = app();
+        let resp = app.oneshot(Request::builder().uri("/games/scribble?lang=de").body(Body::empty()).unwrap()).await.unwrap();
+        let json = body_json(resp).await;
+        assert!(json["about"].as_str().unwrap().contains("zeichnet"));
+
+        let app = super::app();
+        let resp = app.oneshot(Request::builder().uri("/games/scribble?lang=en").body(Body::empty()).unwrap()).await.unwrap();
+        let json = body_json(resp).await;
+        assert!(json["about"].as_str().unwrap().contains("draws"));
+    }
+
+    #[tokio::test]
+    async fn text_endpoint_defaults_the_context() {
+        let app = app();
+        let req = Request::builder().method("POST").uri("/text")
+            .header("content-type", "application/json")
+            .body(Body::from(r#"{"lang":"de","key":"open_app"}"#)).unwrap();
+        let resp = app.oneshot(req).await.unwrap();
+        assert_eq!(resp.status(), StatusCode::OK);
+        let json = body_json(resp).await;
+        assert_eq!(json["text"], "📚 WordCircle öffnen");
+    }
+
+    #[tokio::test]
+    async fn bridge_cut_keeps_whole_units() {
+        let app = app();
+        let req = Request::builder().method("POST").uri("/bridge/cut")
+            .header("content-type", "application/json")
+            .body(Body::from(r#"{"value":"a😀b","units":2}"#)).unwrap();
+        let resp = app.oneshot(req).await.unwrap();
+        let json = body_json(resp).await;
+        assert_eq!(json["value"], "a");
     }
 
     #[tokio::test]

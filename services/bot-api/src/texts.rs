@@ -36,7 +36,7 @@ fn legal(ctx: &TextContext) -> HashMap<&'static str, String> {
 }
 
 pub fn text(lang: &str, key: &str, ctx: &TextContext, vars: &HashMap<String, String>) -> Option<String> {
-    let lang = if lang == "de" { "de" } else { "en" };
+    let lang = supported_lang(lang);
     let template = template(lang, key)?;
     let mut out = template.to_string();
     let l = legal(ctx);
@@ -103,5 +103,12 @@ mod tests {
     fn unknown_key_returns_none() {
         let ctx = TextContext::default();
         assert!(text("en", "nope", &ctx, &HashMap::new()).is_none());
+    }
+
+    #[test]
+    fn supported_lang_falls_back_to_english() {
+        assert_eq!(supported_lang("de"), "de");
+        assert_eq!(supported_lang("en"), "en");
+        assert_eq!(supported_lang("fr"), "en");
     }
 }
