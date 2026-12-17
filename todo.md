@@ -396,6 +396,13 @@ wired in" list instead (commit `bed3a0d`). What would unblock each:
       and their MTP layer only speeds up speculative decoding there - none of it runs in a browser.
       The AI page offers it as an OpenRouter cloud model instead. Unblocked for on-device by: an
       MLC build in the `mlc-ai` organization plus a phone-sized (≤ ~3 GB) variant.
+- [ ] `SebastianBodza/Kartoffel-TinyVoca-v0.4` (TTS, asked for on 2026-12-17): German-only
+      31.5M-parameter Conformer with a two-step rectified-flow mel generator, an NSF-iSTFTNet
+      vocoder and 73 named voices. Only the vocoder is exported to ONNX; the rest is PyTorch
+      safetensors with Python inference code, and the G2P is the Python `dizione` package. No
+      browser runtime or demo (the Space is Gradio). CC-BY-4.0. Unblocked by: a full ONNX export
+      and a JavaScript G2P port, plus a listening comparison against Supertonic 3, which already
+      speaks German with distinct voices.
 - [ ] `FluidVoice-Labs/fluid-speech-pro` (ASR, not TTS): speech-to-text, and the app has no feature
       that transcribes speech. The Transformers weights need Transformers 5.22+ (the app runs
       transformers.js 4.3.2); the ONNX build targets onnx-asr / sherpa-onnx (Python and C++ runtimes),

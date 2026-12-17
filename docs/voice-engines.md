@@ -111,6 +111,14 @@ non-commercial licence, so it cannot be reused. Stored `voxcpm` settings now use
   package, an NVIDIA GPU and four auxiliary models fetched outside the repo; there is no ONNX export
   and no browser example. The bilibili licence is a click-through agreement under Chinese law that
   also forbids using the model to improve other AI models.
+- **Kartoffel-TinyVoca-v0.4** (`SebastianBodza/Kartoffel-TinyVoca-v0.4`, CC-BY-4.0, 31.5M
+  parameters, German only): a Conformer-RoPE stack (text encoder, duration, prosody and acoustic
+  decoders) with a two-step rectified-flow mel generator and an NSF-iSTFTNet vocoder, 60.1 MB
+  fp16, 73 named German voices. Only the vocoder is ONNX (`onnx/vocoder.onnx`); the rest is
+  PyTorch safetensors with Python inference code (`kartoffel_tinyvoca_v4.py`, `src/tiny_voca`),
+  and its German G2P is the Python `dizione` package. Its one demo is a Python Gradio Space.
+  Unblocked by: a full ONNX export of the pipeline plus a JavaScript port of `dizione` (or an
+  official browser demo).
 - **Qwen3-TTS, Orpheus, CosyVoice and other large models** with WebGPU builds under
   `danyalmalik/*-ONNX-WebGPU`: made for Quick Inference's patched runtime, as VoxCPM was.
 - **OmniVoice** (`Gigsu/vocoloco-onnx`): the browser weights are licensed CC-BY-NC (non-commercial),
