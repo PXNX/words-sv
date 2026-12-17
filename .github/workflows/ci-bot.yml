@@ -11,8 +11,10 @@ on:
       - 'bot/**'
       - '.github/workflows/ci-bot.yml'
 
+# A newer push to the same branch or PR makes the older run pointless; cancel it. Keying on the PR
+# number also dedupes the push and pull_request runs a PR branch produces.
 concurrency:
-  group: ci-bot-${{ github.ref }}
+  group: ci-bot-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -22,6 +24,12 @@ jobs:
     defaults:
       run:
         working-directory: bot
+    env:
+      # CI restores a cold target directory, so incremental artifacts never pay off, and full debug
+      # info only slows codegen, linking and cache traffic; line tables keep backtraces readable.
+      CARGO_INCREMENTAL: 0
+      CARGO_PROFILE_DEV_DEBUG: line-tables-only
+      CARGO_PROFILE_TEST_DEBUG: line-tables-only
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -29,18 +37,14 @@ jobs:
       - name: Set up Rust
         uses: dtolnay/rust-toolchain@stable
 
+      # Prunes the target directory, splits cache entries and keys them on the toolchain, the
+      # lockfile and the build environment, instead of archiving all of bot/target as one blob.
       - name: Cache Cargo
-        uses: actions/cache@v4
+        uses: Swatinem/rust-cache@v2
         with:
-          path: |
-            ~/.cargo/registry
-            ~/.cargo/git
-            bot/target
-          key: cargo-bot-${{ runner.os }}-${{ hashFiles('bot/Cargo.lock') }}
-          restore-keys: cargo-bot-${{ runner.os }}-
+          workspaces: bot
 
-      - name: Check
-        run: cargo check --locked
-
+      # cargo test also compiles the library and binaries, so a separate cargo check only compiles
+      # the same code a second time.
       - name: Test
         run: cargo test --locked
