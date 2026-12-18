@@ -81,6 +81,7 @@
     supertonic3: () => voiceEngines.supertonic3.name,
     kokoro: () => voiceEngines.kokoro.name,
     kitten: () => voiceEngines.kitten.name,
+    kartoffel: () => voiceEngines.kartoffel.name,
     edge: () => 'Edge',
   };
   const groupNames: Record<StoredGroup, () => string> = {
@@ -151,6 +152,7 @@
     if (id === 'supertonic3') return m.voice_quality_supertonic3_hint({ size }, { locale });
     if (id === 'kokoro') return m.voice_quality_kokoro_hint({ size }, { locale });
     if (id === 'kitten') return m.voice_quality_kitten_hint({ size }, { locale });
+    if (id === 'kartoffel') return m.voice_quality_kartoffel_hint({ size }, { locale });
     if (id === 'edge') return m.voice_quality_edge_hint({}, { locale });
     return m.voice_quality_natural_hint({ size }, { locale });
   }
@@ -339,7 +341,10 @@
                     >{/if}</span
                 >
                 <span class="model-facts"
-                  >{[group ? mb(voiceDownloadMB(id)) : m.models_no_download({}, { locale }), voiceMeta(id)]
+                  >{[
+                    voiceDownloadMB(id) ? mb(voiceDownloadMB(id)) : m.models_no_download({}, { locale }),
+                    voiceMeta(id),
+                  ]
                     .filter(Boolean)
                     .join(' · ')}</span
                 >

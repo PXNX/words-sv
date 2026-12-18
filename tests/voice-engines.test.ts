@@ -49,6 +49,13 @@ describe('voice engines', () => {
     expect(ownsClipKey('edge')).toBe(true);
     expect(ownsClipKey('natural')).toBe(false);
     expect(ownsClipKey('recorded')).toBe(false);
+    expect(ownsClipKey('kartoffel')).toBe(true);
+  });
+
+  it('speaks German with the recorded Kartoffel voice and other languages with Piper', () => {
+    expect(engineFor('kartoffel', 'de')).toBe('kartoffel');
+    expect(engineFor('kartoffel', 'en')).toBe('natural');
+    expect(voiceEngines.kartoffel.runtime).toBe('recorded');
   });
 
   it('speaks every app language with Supertonic 3, on WebAssembly too', () => {

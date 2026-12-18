@@ -55,4 +55,14 @@ describe('voice sizes', () => {
       expect(naturalNarratorVoice('de').length).toBeGreaterThan(0);
     });
   });
+
+  it('downloads nothing for the recorded Kartoffel voice', async () => {
+    await withStorage({}, () => {
+      settings.setVoiceQuality('kartoffel');
+      expect(naturalMegabytes('de')).toBe(0);
+      expect(naturalNarratorVoice('de')).toBe('Kartoffel-TinyVoca');
+      // Another language falls back to Piper, which does download.
+      expect(naturalMegabytes('en')).toBe(piperMegabytes('en'));
+    });
+  });
 });

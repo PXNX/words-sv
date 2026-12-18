@@ -3,11 +3,13 @@ import { requiresCumulativePool } from '#lib/circle/engine.js';
 import { chatModel, DEFAULT_CHAT_MODEL, type ChatModelId } from '#lib/conversation/models.js';
 import {
   engineFor,
+  kartoffelModels,
   ownsClipKey,
   setBrowserVoicesUsable,
   storedVoiceEngine,
   voiceEngineIds,
   voiceEngines,
+  type KartoffelModel,
   type VoiceEngineId,
 } from '#lib/voice/engines.js';
 import {
@@ -106,6 +108,7 @@ const VOICE_QUALITY_KEY = 'wordcircle-voice-quality-v1';
 const EDGE_SPEECH_KEY = 'wordcircle-edge-speech-key-v1';
 const EDGE_SPEECH_REGION_KEY = 'wordcircle-edge-speech-region-v1';
 const NATURAL_MODEL_KEY = 'wordcircle-natural-model-v1';
+const KARTOFFEL_MODEL_KEY = 'wordcircle-kartoffel-model-v1';
 const CHAT_MODEL_KEY = 'wordcircle-chat-model-v1';
 const DIALECTS_KEY = 'wordcircle-dialects-v1';
 const BACKWARD_WORDS_KEY = 'wordcircle-backward-words-v1';
@@ -198,6 +201,8 @@ class SettingsStore {
     (typeof localStorage === 'undefined' ? '' : localStorage.getItem(EDGE_SPEECH_REGION_KEY)) || 'westeurope',
   );
   naturalModel = $state<NaturalModel>(readNaturalModel());
+  // Which Kartoffel-TinyVoca release speaks (engines.ts kartoffelModels); each has its own bank.
+  kartoffelModel = $state<KartoffelModel>(readStored(KARTOFFEL_MODEL_KEY, kartoffelModels, '0.6'));
   // Whether the browser's own voices can speak at all (voice/browserVoices.ts reports it once at
   // startup); without them the `standard` engine hands over to a rendered one. Optimistic until
   // then, so a slow voice list never pulls a model download.
@@ -265,7 +270,9 @@ class SettingsStore {
   }
   // Which voices rendered clips belong to, so caches never mix one engine's audio with another's.
   get clipVoiceKey() {
-    return ownsClipKey(this.voiceQuality) ? this.voiceQuality : this.naturalModel;
+    if (!ownsClipKey(this.voiceQuality)) return this.naturalModel;
+    // Every Kartoffel release has its own recorded bank, so each needs its own key.
+    return this.voiceQuality === 'kartoffel' ? `kartoffel-${this.kartoffelModel}` : this.voiceQuality;
   }
   setBrowserVoices(usable: boolean) {
     this.browserVoices = usable;
@@ -290,6 +297,10 @@ class SettingsStore {
   setNaturalModel(next: NaturalModel) {
     this.naturalModel = next;
     localStorage.setItem(NATURAL_MODEL_KEY, next);
+  }
+  setKartoffelModel(next: KartoffelModel) {
+    this.kartoffelModel = next;
+    localStorage.setItem(KARTOFFEL_MODEL_KEY, next);
   }
   setDialects(next: boolean) {
     this.dialects = next;

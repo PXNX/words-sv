@@ -17,6 +17,7 @@ stuck behind background rendering (word bank, listening stories).
 | `supertonic3` | Supertonic 3, the same worker                                  | all (31 languages) | ~205 / ~210 MB           | 5 female, 5 male                                            |
 | `kokoro`      | Kokoro-82M, `voice/styleTts.worker.ts`                         | en                 | ~330 / ~95 MB            | 15 female, 13 male (American and British)                   |
 | `kitten`      | Kitten TTS nano 0.1, the same worker                           | en                 | ~25 MB (WASM only)       | 4 female, 4 male                                            |
+| `kartoffel`   | pre-recorded MP3s, `static/voices/kartoffel-<version>/`        | de                 | ~40 MB per version, once | 73 German voices (the bank casts one per character)         |
 | `edge`        | Microsoft Azure Speech (network, learner's own key and region) | all                | none                     | the service's                                               |
 
 The model engines all run on the transformers.js already in the app (4.3.2), on WebGPU where the
@@ -41,6 +42,28 @@ Kokoro and Kitten read phonemes: `voice/phonemes.ts` turns English into them wit
 keeps the punctuation that eSpeak drops. British voices use eSpeak's `en` voice, since
 phonemizer's `en-gb` reads American English.
 
+## Pre-recorded engines
+
+A model that cannot run in a browser but is wanted anyway can still be heard: its lines are
+rendered once on a development machine and shipped as MP3s. These engines have
+`runtime: 'recorded'`; `voice/recordedVoices.ts` fetches `static/voices/<set>/manifest.json`,
+which maps every speaker and line to its clip, and plays the matching clip instead of
+synthesizing. Lines that are not in the bank (and every other language) go to the engine's
+`fallback` (Piper), so a recorded engine never breaks a story. The clips are fetched on demand,
+not precached (see `ON_DEMAND` in `src/service-worker.ts`).
+
+- **Kartoffel-TinyVoca** (`SebastianBodza/Kartoffel-TinyVoca-v0.4`, `-v0.5`, `-v0.6`,
+  CC-BY-4.0, German only): a Conformer-RoPE stack (text encoder, duration, prosody and acoustic
+  decoders) with a rectified-flow mel generator and an NSF-iSTFTNet vocoder, 73 German voices.
+  v0.4 is the 31.5M teacher with two flow steps; v0.5 is its pruned, 1-step MeanFlow student
+  (12.96M); v0.6 (13.06M) adds emotion conditioning. Only the vocoder is ONNX; the rest is
+  PyTorch with Python inference code, and the G2P is the Python `dizione` package, so none of
+  them can run in the browser. Each version has its own bank (`kartoffel-0.4`, `-0.5`, `-0.6`,
+  chosen by `settings.kartoffelModel`) holding the German story lines, rendered by
+  `scripts/recorded-voices/` (see their header for setup); the settings' voice test sample is
+  in every bank too. Voices are cast by gender and pitch, preferring the ones Whisper
+  transcribes most cleanly.
+
 ## The registry
 
 `voiceEngines` in `engines.ts` is the single source of truth for the settings' model list. Each
@@ -49,7 +72,7 @@ entry has:
 | Field                   | Meaning                                                                                                                                                            |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `id`, `name`            | the setting's value; the product name, shown as is                                                                                                                 |
-| `runtime`               | `browser` (speaks live), `piper` (downloads per language), `model` (one model, own worker), `network`                                                              |
+| `runtime`               | `browser` (speaks live), `piper` (downloads per language), `model` (one model, own worker), `recorded` (pre-rendered clips shipped with the app), `network`        |
 | `onDevice`, `clips`     | generated locally; rendered into audio clips                                                                                                                       |
 | `languages`, `fallback` | what it speaks (`'all'` or a list); the engine that speaks the rest                                                                                                |
 | `tier`                  | download size class like the conversation models': `small` < 100 MB, `medium` < 500 MB, `large` above                                                              |
@@ -111,14 +134,6 @@ non-commercial licence, so it cannot be reused. Stored `voxcpm` settings now use
   package, an NVIDIA GPU and four auxiliary models fetched outside the repo; there is no ONNX export
   and no browser example. The bilibili licence is a click-through agreement under Chinese law that
   also forbids using the model to improve other AI models.
-- **Kartoffel-TinyVoca-v0.4** (`SebastianBodza/Kartoffel-TinyVoca-v0.4`, CC-BY-4.0, 31.5M
-  parameters, German only): a Conformer-RoPE stack (text encoder, duration, prosody and acoustic
-  decoders) with a two-step rectified-flow mel generator and an NSF-iSTFTNet vocoder, 60.1 MB
-  fp16, 73 named German voices. Only the vocoder is ONNX (`onnx/vocoder.onnx`); the rest is
-  PyTorch safetensors with Python inference code (`kartoffel_tinyvoca_v4.py`, `src/tiny_voca`),
-  and its German G2P is the Python `dizione` package. Its one demo is a Python Gradio Space.
-  Unblocked by: a full ONNX export of the pipeline plus a JavaScript port of `dizione` (or an
-  official browser demo).
 - **Qwen3-TTS, Orpheus, CosyVoice and other large models** with WebGPU builds under
   `danyalmalik/*-ONNX-WebGPU`: made for Quick Inference's patched runtime, as VoxCPM was.
 - **OmniVoice** (`Gigsu/vocoloco-onnx`): the browser weights are licensed CC-BY-NC (non-commercial),
@@ -138,4 +153,7 @@ non-commercial licence, so it cannot be reused. Stored `voxcpm` settings now use
    `src/service-worker.ts`.
 4. Only add a model with good evidence it runs in a stock browser runtime (an official
    transformers.js / onnx-community example or demo), and check its output before wiring it in.
+   A model that cannot run in the browser can still be recorded instead: render its lines on a
+   development machine (`scripts/recorded-voices/`), give the engine `runtime: 'recorded'` and a
+   `fallback`, and ship the clips with a manifest under `static/voices/<set>/`.
 5. Large files: download them with `offline/resumableDownload.ts` so bad connections resume.

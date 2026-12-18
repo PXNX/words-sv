@@ -20,6 +20,7 @@
     prepareNatural,
     synthesizeNatural,
   } from '#lib/story/naturalVoices.svelte.js';
+  import { kartoffelModels } from '#lib/voice/engines.js';
   import IconVolume from '~icons/material-symbols/volume-up-rounded';
   import IconChevronLeft from '~icons/material-symbols/chevron-left-rounded';
 
@@ -32,6 +33,7 @@
     { value: 'standard' as const, label: m.voice_model_standard({}, locale) },
     { value: 'high' as const, label: m.voice_model_high({}, locale) },
   ]);
+  const kartoffelModelOptions = kartoffelModels.map((model) => ({ value: model, label: `v${model}` }));
   // Unknown until mount: rendering the "unavailable" note before the check would flash it on
   // browsers that do support natural voices.
   let voicesSupported = $state<boolean | null>(null);
@@ -67,6 +69,10 @@
     stopVoiceTest();
     settings.setNaturalModel(next);
     if (piperVoices) void prepareNatural(settings.lang);
+  }
+  function selectKartoffelModel(next: typeof settings.kartoffelModel) {
+    stopVoiceTest();
+    settings.setKartoffelModel(next);
   }
   async function testVoice() {
     stopVoiceTest();
@@ -127,6 +133,16 @@
               options={voiceModelOptions}
               label={m.voice_model({}, locale)}
               onchange={selectNaturalModel}
+            /></SettingRow
+          >
+        {/if}
+        {#if settings.voiceQuality === 'kartoffel'}
+          <SettingRow label={m.kartoffel_model({}, locale)} hint={m.kartoffel_model_hint({}, locale)}
+            ><Segmented
+              value={settings.kartoffelModel}
+              options={kartoffelModelOptions}
+              label={m.kartoffel_model({}, locale)}
+              onchange={selectKartoffelModel}
             /></SettingRow
           >
         {/if}

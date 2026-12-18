@@ -3,9 +3,12 @@ import { loadRecordedVoice, recordedVoicesSupported, useRecordedVoices } from '.
 import { settings } from '../src/lib/state/settings.svelte';
 import { withStorage } from './support/storage';
 
-const meta = {
-  lilith: { model: 'piper', speaker: 0, rate: 1, text: 'Hallo Welt!', bytes: 10 },
-  mia: { model: 'piper', speaker: 1, rate: 1, text: 'Guten Morgen.', bytes: 10 },
+const manifest = {
+  clips: [
+    { speaker: 'lilith', text: 'Hallo Welt!', file: 'lilith-0000.mp3' },
+    { speaker: 'mia', text: 'Guten Morgen.', file: 'mia-0001.mp3' },
+    { speaker: 'tom', text: 'Bis später!', file: 'tom-0002.mp3' },
+  ],
 };
 
 function stubBrowser({ withAudio = true, fetchOk = true } = {}) {
@@ -25,7 +28,7 @@ function stubBrowser({ withAudio = true, fetchOk = true } = {}) {
   const fetched: string[] = [];
   vi.stubGlobal('fetch', async (url: string) => {
     fetched.push(url);
-    if (url.endsWith('voices-meta.json')) return new Response(JSON.stringify(meta), { status: 200 });
+    if (url.endsWith('manifest.json')) return new Response(JSON.stringify(manifest), { status: 200 });
     return new Response(fetchOk ? new Uint8Array([1, 2, 3]) : null, { status: fetchOk ? 200 : 404 });
   });
   return fetched;
@@ -41,10 +44,12 @@ describe('recorded character voices', () => {
     expect(recordedVoicesSupported()).toBe(true);
   });
 
-  it('only uses the clips for the recorded voice setting', async () => {
+  it('only uses the clips for engines with a recorded bank', async () => {
     stubBrowser();
     await withStorage({}, () => {
       settings.setVoiceQuality('recorded');
+      expect(useRecordedVoices()).toBe(true);
+      settings.setVoiceQuality('kartoffel');
       expect(useRecordedVoices()).toBe(true);
       settings.setVoiceQuality('standard');
       expect(useRecordedVoices()).toBe(false);
@@ -53,21 +58,41 @@ describe('recorded character voices', () => {
 
   it('loads a clip when the text matches, ignoring punctuation and case', async () => {
     const fetched = stubBrowser();
-    const buffer = await loadRecordedVoice('mia', 'guten morgen');
-    expect(buffer).not.toBeNull();
-    expect(fetched).toContain('/voices/mia.mp3');
-    // Cached: a second ask does not fetch the mp3 again.
-    const count = fetched.filter((url) => url === '/voices/mia.mp3').length;
-    await loadRecordedVoice('mia', 'Guten Morgen.');
-    expect(fetched.filter((url) => url === '/voices/mia.mp3')).toHaveLength(count);
+    await withStorage({}, async () => {
+      settings.setVoiceQuality('recorded');
+      const buffer = await loadRecordedVoice('mia', 'guten morgen');
+      expect(buffer).not.toBeNull();
+      expect(fetched).toContain('/voices/characters/mia-0001.mp3');
+      // Cached: a second ask does not fetch the mp3 again.
+      const count = fetched.filter((url) => url === '/voices/characters/mia-0001.mp3').length;
+      await loadRecordedVoice('mia', 'Guten Morgen.');
+      expect(fetched.filter((url) => url === '/voices/characters/mia-0001.mp3')).toHaveLength(count);
+    });
+  });
+
+  it('reads the chosen engine and Kartoffel version their own bank', async () => {
+    const fetched = stubBrowser();
+    await withStorage({}, async () => {
+      settings.setVoiceQuality('kartoffel');
+      settings.setKartoffelModel('0.5');
+      expect(await loadRecordedVoice('lilith', 'Hallo Welt!')).not.toBeNull();
+      expect(fetched).toContain('/voices/kartoffel-0.5/manifest.json');
+      expect(fetched).toContain('/voices/kartoffel-0.5/lilith-0000.mp3');
+    });
   });
 
   it('gives nothing for another text, an unknown character or a failed download', async () => {
     stubBrowser();
-    expect(await loadRecordedVoice('lilith', 'etwas anderes')).toBeNull();
-    expect(await loadRecordedVoice('niemand', 'Hallo Welt')).toBeNull();
+    await withStorage({}, async () => {
+      settings.setVoiceQuality('recorded');
+      expect(await loadRecordedVoice('lilith', 'etwas anderes')).toBeNull();
+      expect(await loadRecordedVoice('niemand', 'Hallo Welt')).toBeNull();
+    });
     vi.unstubAllGlobals();
     stubBrowser({ fetchOk: false });
-    expect(await loadRecordedVoice('lilith', 'Hallo Welt')).toBeNull();
+    await withStorage({}, async () => {
+      settings.setVoiceQuality('recorded');
+      expect(await loadRecordedVoice('tom', 'Bis später!')).toBeNull();
+    });
   });
 });

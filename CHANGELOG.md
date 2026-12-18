@@ -12,6 +12,12 @@ translated.
 
 ## Unreleased
 
+### New
+
+#### voices
+
+- Kartoffel-TinyVoca joins the story voices for German: recorded German lines in three versions (v0.4, v0.5, v0.6, picked in the voice settings), with Piper speaking everything not recorded
+
 ### Improved
 
 #### app

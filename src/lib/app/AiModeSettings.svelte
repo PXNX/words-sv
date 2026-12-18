@@ -46,6 +46,7 @@
     supertonic3: () => voiceEngines.supertonic3.name,
     kokoro: () => voiceEngines.kokoro.name,
     kitten: () => voiceEngines.kitten.name,
+    kartoffel: () => voiceEngines.kartoffel.name,
     edge: () => 'Edge',
   };
   // The same engines the settings page offers for this language and device, plus the current one.

@@ -15,6 +15,8 @@
  *   supertonic3 – Supertonic 3, the same worker: every language the app teaches, ten voices.
  *   kokoro     – Kokoro-82M (hexgrad), English, 28 American and British voices, voice/styleTts.worker.ts.
  *   kitten     – Kitten TTS nano (KittenML), English, eight voices, ~24 MB, the same worker.
+ *   kartoffel  – Kartoffel-TinyVoca (German), pre-recorded MP3s in static/voices/kartoffel/ (the
+ *                model itself runs in PyTorch, not the browser; see docs/voice-engines.md).
  *   edge       – Microsoft's neural voices over the network, with the learner's Azure Speech key
  *                (the only engine that is not local).
  *
@@ -27,9 +29,14 @@
 import type { Language } from '#lib/data/vocabulary.js';
 
 export type VoiceEngineId =
-  'standard' | 'natural' | 'recorded' | 'supertonic' | 'supertonic3' | 'kokoro' | 'kitten' | 'edge';
+  'standard' | 'natural' | 'recorded' | 'supertonic' | 'supertonic3' | 'kokoro' | 'kitten' | 'kartoffel' | 'edge';
 
 export type VoiceGender = 'female' | 'male';
+
+// The Kartoffel-TinyVoca releases the settings offer; each has its own recorded bank under
+// static/voices/kartoffel-<model>/ (settings.kartoffelModel picks one).
+export const kartoffelModels = ['0.4', '0.5', '0.6'] as const;
+export type KartoffelModel = (typeof kartoffelModels)[number];
 
 /** One named voice of a model; characters are cast from these (castEngineVoices). */
 export type EngineVoice = {
@@ -50,9 +57,10 @@ export type QualityTier = 'small' | 'medium' | 'large';
  *   browser – the browser speaks live (speechSynthesis), nothing is rendered or downloaded;
  *   piper   – Piper voices, a download per language (naturalVoices.svelte.ts knows their sizes);
  *   model   – one neural model for every language it speaks, run in its own worker;
+ *   recorded – pre-rendered clips shipped with the app (voice/recordedVoices.ts plays them);
  *   network – rendered by an online service.
  */
-export type EngineRuntime = 'browser' | 'piper' | 'model' | 'network';
+export type EngineRuntime = 'browser' | 'piper' | 'model' | 'recorded' | 'network';
 
 /** One-time download and rough memory (RAM or GPU) while loaded, both in MB. */
 export type Footprint = { megabytes: number; memoryMB: number };
@@ -190,6 +198,21 @@ export const voiceEngines: Record<VoiceEngineId, VoiceEngine> = {
     fallback: 'natural',
     tier: 'small',
   },
+  // The browser cannot run Kartoffel-TinyVoca (PyTorch weights, a Python G2P), so its German voice
+  // is recorded offline by scripts/recorded-voices/ and served as MP3s, one bank per release
+  // (settings.kartoffelModel). Everything not in the recorded bank is still spoken by Piper.
+  kartoffel: {
+    id: 'kartoffel',
+    name: 'Kartoffel-TinyVoca',
+    runtime: 'recorded',
+    onDevice: true,
+    clips: true,
+    languages: ['de'],
+    fallback: 'natural',
+    megabytes: 43,
+    model: 'SebastianBodza/Kartoffel-TinyVoca-v0.6',
+    licence: 'CC-BY-4.0',
+  },
   supertonic: {
     id: 'supertonic',
     name: 'Supertonic 2',
@@ -281,10 +304,10 @@ export function storedVoiceEngine(value: string | null): VoiceEngineId {
   return value && Object.hasOwn(retiredVoiceEngines, value) ? retiredVoiceEngines[value]! : 'standard';
 }
 
-/** Whether audio rendered by `engine` is keyed by the engine itself (models, Edge) rather than by the Piper pack. */
+/** Whether audio rendered by `engine` is keyed by the engine itself (models, recorded clips, Edge) rather than by the Piper pack. */
 export function ownsClipKey(engine: VoiceEngineId): boolean {
   const { runtime } = voiceEngines[engine];
-  return runtime === 'model' || runtime === 'network';
+  return runtime === 'model' || runtime === 'recorded' || runtime === 'network';
 }
 
 export function speaksLanguage(engine: VoiceEngineId, language: Language): boolean {

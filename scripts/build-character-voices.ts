@@ -2,8 +2,8 @@
 /*
  * Generates character voice recordings using Microsoft Edge TTS (free, no API key).
  * Each character gets a reference sentence spoken in a voice that suits them.
- * The MP3s are committed to the repo and played back from raw.githubusercontent.com when
- * the "NeuTTS" model is selected in settings.
+ * The MP3s are committed to the repo and played by the "recorded" story voice
+ * (voice/recordedVoices.ts, docs/voice-engines.md).
  *
  *   bun run voices:build
  */
@@ -11,7 +11,7 @@ import { writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 
 const OUT_DIR = join(import.meta.dirname, '..', 'static', 'voices', 'characters');
-const OUT_FILE = join(import.meta.dirname, '..', 'static', 'voices', 'characters.json');
+const OUT_FILE = join(OUT_DIR, 'manifest.json');
 
 const CAST = [
   {
@@ -166,18 +166,18 @@ async function synthesize(text: string, voice: string, rate: number): Promise<Bu
 async function main() {
   if (!existsSync(OUT_DIR)) mkdirSync(OUT_DIR, { recursive: true });
 
-  const voices: Record<string, { voice: string; rate: number; text: string; file: string }> = {};
+  const clips: { speaker: string; text: string; file: string; voice: string; rate: number }[] = [];
   for (const { id, voice, rate, text } of CAST) {
     process.stdout.write(`synthesizing ${id} (${voice}, rate=${rate})...`);
     const mp3 = await synthesize(text, voice, rate);
     const file = `${id}.mp3`;
     writeFileSync(join(OUT_DIR, file), mp3);
-    voices[id] = { voice, rate, text, file };
+    clips.push({ speaker: id, text, file, voice, rate });
     process.stdout.write(` ${mp3.length} bytes\n`);
   }
 
-  writeFileSync(OUT_FILE, JSON.stringify(voices, null, 2));
-  console.log(`wrote ${OUT_FILE} (${Object.keys(voices).length} voices)`);
+  writeFileSync(OUT_FILE, JSON.stringify({ model: 'edge', clips }, null, 1));
+  console.log(`wrote ${OUT_FILE} (${clips.length} clips)`);
 }
 
 main().catch((error) => {

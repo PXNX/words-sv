@@ -12,7 +12,7 @@ import {
 } from './voices';
 import { speechChunks } from './speech';
 import { settings, type NaturalModel } from '#lib/state/settings.svelte.js';
-import { loadRecordedVoice, useRecordedVoices } from '#lib/voice/recordedVoices.js';
+import { loadRecordedVoice, recordedVoicesSupported, useRecordedVoices } from '#lib/voice/recordedVoices.js';
 import { edgeConfigured, listEdgeVoices, speakEdge, type EdgeVoice } from '#lib/voice/edgeTts.js';
 import {
   castEngineVoices,
@@ -212,6 +212,7 @@ function voicesKey(language: Language) {
 export function naturalMegabytes(language: Language, model: NaturalModel = settings.naturalModel) {
   const engine = activeEngine(language);
   if (voiceEngines[engine].runtime === 'model') return engineFootprint(engine)?.megabytes ?? 0;
+  if (voiceEngines[engine].runtime === 'recorded') return 0;
   return piperMegabytes(language, model);
 }
 
@@ -238,6 +239,8 @@ const voiceNames: Record<string, string> = {
 };
 
 export function naturalNarratorVoice(language: Language, model: NaturalModel = settings.naturalModel) {
+  const engine = activeEngine(language);
+  if (voiceEngines[engine].runtime === 'recorded') return voiceEngines[engine].name;
   const narrator = voices[model][language].narrator;
   return narrator ? (voiceNames[narrator.model] ?? '') : '';
 }
@@ -318,8 +321,10 @@ const preparation = new Map<Language, Promise<void>>();
 
 /** Downloads (once) and loads the voice models of a language, reporting progress in `naturalState`. */
 export function prepareNatural(language: Language): Promise<void> {
-  // Edge voices are rendered by Microsoft's service; there is nothing to download first.
-  if (!naturalSupported() || settings.voiceQuality === 'edge') return Promise.resolve();
+  // Edge voices are rendered by Microsoft's service and recorded voices are shipped as clips;
+  // there is nothing to download first for either.
+  const engine = activeEngine(language);
+  if (!naturalSupported() || engine === 'edge' || voiceEngines[engine].runtime === 'recorded') return Promise.resolve();
   if (naturalState.status[language] === 'ready' && naturalState.model[language] === voicesKey(language))
     return Promise.resolve();
   const running = preparation.get(language);
@@ -515,7 +520,9 @@ export function downloadVoiceEngine(engine: VoiceEngineId, language: Language): 
 }
 
 export function naturalReady(language: Language) {
-  if (settings.voiceQuality === 'edge') return naturalSupported() && edgeConfigured();
+  const engine = activeEngine(language);
+  if (engine === 'edge') return naturalSupported() && edgeConfigured();
+  if (voiceEngines[engine].runtime === 'recorded') return recordedVoicesSupported();
   return naturalState.status[language] === 'ready' && naturalState.model[language] === voicesKey(language);
 }
 
