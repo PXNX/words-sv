@@ -1,6 +1,7 @@
 import type { ChatMessage } from './conversation.js';
 import type { GenerationStats, LlmProtocol } from './llm.worker.js';
 import { createWorkerClient } from '#lib/workers/protocol.js';
+import { releaseWhenIdle } from '#lib/workers/idleRelease.js';
 import { webgpuUsable } from '#lib/app/webgpuCheck.svelte.js';
 import { cancelJob, runJob } from '#lib/audio/backgroundJobs.svelte.js';
 import { createSpeedMeter } from '#lib/offline/downloadSpeed.js';
@@ -69,9 +70,22 @@ const running = new Map<ChatModelId, Promise<void>>();
 
 const speed = createSpeedMeter();
 
-// Started on the first request; WebLLM (6 MB) is only ever loaded inside it.
-const worker = createWorkerClient<LlmProtocol>(
-  () => new Worker(new URL('./llm.worker.ts', import.meta.url), { type: 'module' }),
+// Started on the first request; WebLLM (6 MB) is only ever loaded inside it. Left unused for a
+// few minutes, the worker is stopped so the model's GPU and page memory is freed; the next reply
+// loads it again from the cache (see generateReply).
+let releasedWhenIdle = false;
+const worker = releaseWhenIdle(
+  createWorkerClient<LlmProtocol>(() => new Worker(new URL('./llm.worker.ts', import.meta.url), { type: 'module' })),
+  {
+    onRelease() {
+      loading = null;
+      if (localModel.provider === 'local' && localModel.loaded) {
+        releasedWhenIdle = true;
+        localModel.loaded = null;
+        if (localModel.status === 'ready') localModel.status = 'idle';
+      }
+    },
+  },
 );
 let loading: Promise<void> | null = null;
 
@@ -204,6 +218,7 @@ export function loadLocalModel(): Promise<void> {
       );
       localModel.status = 'ready';
       localModel.loaded = model.id;
+      releasedWhenIdle = false;
       localModel.cached = true;
       if (!localModel.downloaded.includes(model.id)) localModel.downloaded = [...localModel.downloaded, model.id];
     } catch (error) {
@@ -314,6 +329,8 @@ function dropLostEngine() {
  */
 export async function generateReply(messages: ChatMessage[], onText: (text: string) => void): Promise<string> {
   if (localModel.provider === 'cloud') return generateInCloud(messages, onText);
+  // Freed after a while without use: load it again (from the cache) before answering.
+  if (releasedWhenIdle && localModel.status === 'idle') await loadLocalModel();
   try {
     return await generateOnce(messages, onText);
   } catch (error) {

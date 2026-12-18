@@ -4,7 +4,8 @@
  * and a few lines of the story they come from, which the on-device model gets as shared memory.
  */
 import type { Language } from '#lib/data/vocabulary.js';
-import { textIn, type CharacterId, type SceneId, type Story } from '#lib/story/stories.js';
+import type { CharacterId, SceneId, Story } from '#lib/story/stories.js';
+import { textIn } from '#lib/story/storyText.js';
 import { characterNames, fillName, withDetails } from '#lib/story/storyKit.js';
 
 // Written for the model (in English, whatever the learner's language); kept short for its 4k context.

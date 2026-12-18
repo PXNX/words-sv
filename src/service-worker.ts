@@ -41,11 +41,17 @@ const onDemandPaths = new Set(
 );
 // How long a navigation waits for the network before showing the cached page.
 const NAVIGATION_TIMEOUT_MS = 1200;
+// Pictures the Telegram bot sends (static/telegram/); the app itself never shows them.
+const NOT_PRECACHED = [/^\/telegram\//];
 const precached = new Set(
   [...immutable, ...assets]
     .map(({ path }) => pathnameOf(path))
-    .filter((path) => !ON_DEMAND.some((pattern) => pattern.test(path))),
+    .filter((path) => !ON_DEMAND.some((pattern) => pattern.test(path)))
+    .filter((path) => !NOT_PRECACHED.some((pattern) => pattern.test(path))),
 );
+// Build output under /_app/immutable/ has a content hash in its name, so a file a previous
+// version already cached is byte for byte the one this version needs.
+const HASHED = /^\/_app\/immutable\//;
 
 // Tells open tabs how far the new version's download is (UpdateAppHint shows it while Lilith fetches it).
 // `bytes` are the payload bytes cached so far, so the page can show a download speed.
@@ -58,7 +64,16 @@ async function reportInstallProgress(done: number, total: number, bytes: number)
 const INSTALL_BATCH = 4;
 
 // Caches one file and returns the bytes it took; the length is unknown for some servers, then 0.
+// A hashed file an earlier version already cached is copied over instead of downloaded again, so
+// an update only fetches what changed (those copies count as 0 bytes: nothing came over the network).
 async function cacheFile(cache: Cache, file: string): Promise<number> {
+  if (HASHED.test(file)) {
+    const kept = await caches.match(file).catch(() => undefined);
+    if (kept?.ok) {
+      await cache.put(file, kept);
+      return 0;
+    }
+  }
   const response = await fetch(file);
   if (!response.ok) throw new Error(`Failed to fetch ${file}: ${response.status}`);
   const bytes = Number(response.headers.get('content-length')) || 0;

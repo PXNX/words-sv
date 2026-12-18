@@ -1,6 +1,7 @@
 import type { Language } from '#lib/data/vocabulary.js';
 import { characterNames, fillName, withDetails } from './storyKit';
-import { textIn, type CharacterId, type Story, type StoryBeat } from './stories';
+import type { CharacterId, Story, StoryBeat } from './stories';
+import { textIn } from './storyText';
 import type { ReadingBlock, ReadingQuestion, SpeechStyle } from './readingTexts';
 
 export type ReadingQuestionView = ReadingQuestion & { answer: string };

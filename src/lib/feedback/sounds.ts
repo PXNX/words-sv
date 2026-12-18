@@ -14,13 +14,13 @@ const errorNoteSets: Record<ErrorSound, number[]> = {
   grammar: [329.63, 246.94],
 };
 
+// Uses the one shared audio context (see `audioContext` below) rather than a new one per answer:
+// browsers cap how many contexts a page may open, and each holds an audio thread while it lives.
 function playNotes(enabled: boolean, notes: number[]) {
-  if (!enabled || typeof window === 'undefined') return;
-  const legacyWindow = window as typeof window & { webkitAudioContext?: typeof AudioContext };
-  const AudioContextClass = window.AudioContext ?? legacyWindow.webkitAudioContext;
-  if (!AudioContextClass) return;
+  if (!enabled) return;
   try {
-    const context = new AudioContextClass();
+    const context = audioContext();
+    if (!context) return;
     const start = context.currentTime;
     notes.forEach((frequency, index) => {
       const oscillator = context.createOscillator();
@@ -34,7 +34,6 @@ function playNotes(enabled: boolean, notes: number[]) {
       oscillator.start(start + index * 0.075);
       oscillator.stop(start + index * 0.075 + 0.18);
     });
-    window.setTimeout(() => void context.close(), 430);
   } catch {
     /* Audio is optional and must never block play. */
   }

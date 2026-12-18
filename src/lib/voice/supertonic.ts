@@ -8,6 +8,7 @@
 import { createPriorityQueue, type Priority } from '#lib/audio/priorityQueue.js';
 import { webgpuUsable } from '#lib/app/webgpuCheck.svelte.js';
 import { createWorkerClient } from '#lib/workers/protocol.js';
+import { releaseWhenIdle } from '#lib/workers/idleRelease.js';
 import type { SupertonicModel, SupertonicProtocol } from './supertonic.worker.js';
 
 export type { SupertonicModel };
@@ -16,14 +17,18 @@ const SPEAK_TIMEOUT_MS = 60_000;
 const queue = createPriorityQueue();
 const loading = new Map<SupertonicModel, Promise<void>>();
 const loaded = new Set<SupertonicModel>();
-const engine = createWorkerClient<SupertonicProtocol>(
-  () => new Worker(new URL('./supertonic.worker.ts', import.meta.url), { type: 'module' }),
-  {
-    onRestart(reason) {
-      loaded.clear();
-      queue.clear(reason);
+// Stopped after a few minutes without use, so the ONNX sessions do not hold memory until the tab
+// closes; onRestart then forgets the loaded models and the next request loads them again.
+const engine = releaseWhenIdle(
+  createWorkerClient<SupertonicProtocol>(
+    () => new Worker(new URL('./supertonic.worker.ts', import.meta.url), { type: 'module' }),
+    {
+      onRestart(reason) {
+        loaded.clear();
+        queue.clear(reason);
+      },
     },
-  },
+  ),
 );
 
 export function supertonicSupported() {

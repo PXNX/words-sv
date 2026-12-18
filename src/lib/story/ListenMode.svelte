@@ -6,7 +6,8 @@
   import { m } from '#lib/paraglide/messages.js';
   import { getTextDirection } from '#lib/paraglide/runtime.js';
   import { settings } from '#lib/state/settings.svelte.js';
-  import { textIn, type CharacterId, type Mood, type SceneId, type Story, type StoryBeat } from './stories';
+  import type { CharacterId, Mood, SceneId, Story, StoryBeat } from './stories';
+  import { textIn } from './storyText';
   import { characterNames, fillName, moodFor, withDetails, withWeather } from './storyKit';
   import { storiesFor } from './storyPacks.svelte';
   import type { Language, VocabularyLevel } from '#lib/data/vocabulary.js';

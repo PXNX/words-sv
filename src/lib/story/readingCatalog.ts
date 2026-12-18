@@ -1,5 +1,6 @@
 import type { Language, VocabularyLevel } from '#lib/data/vocabulary.js';
-import { textIn, type CharacterId, type SceneId, type Story } from './stories';
+import type { CharacterId, SceneId, Story } from './stories';
+import { textIn } from './storyText';
 import type { ReadingBlock, ReadingText } from './readingTexts';
 import { characterNames } from './storyKit';
 import { questionView, storyProse, type ReadingQuestionView } from './prose';

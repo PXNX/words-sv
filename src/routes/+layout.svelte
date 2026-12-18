@@ -213,14 +213,13 @@
     // Fetch the learner's vocabulary in the background so game modes that need it don't
     // block on the first render. Other languages stay out of the bundle entirely.
     void warmLanguage(settings.lang).then(refreshHintableBaseWords);
+    // Pinch zoom is blocked by CSS touch-action (app.css); iOS Safari ignores that for zooming and
+    // needs its gesture events cancelled. No touchmove listener: a non-passive one on the document
+    // makes every scroll wait for the main thread.
     const blockGesture = (event: Event) => event.preventDefault();
-    const blockPinch = (event: TouchEvent) => {
-      if (event.touches.length > 1) event.preventDefault();
-    };
     document.addEventListener('gesturestart', blockGesture, { passive: false });
     document.addEventListener('gesturechange', blockGesture, { passive: false });
     document.addEventListener('gestureend', blockGesture, { passive: false });
-    document.addEventListener('touchmove', blockPinch, { passive: false });
     // iOS Safari only renders :active styles on elements with a touch listener in their ancestry;
     // this no-op listener enables the app-wide button press-down animations on touch devices.
     const enableActiveStates = () => {};
@@ -241,7 +240,6 @@
       document.removeEventListener('gesturestart', blockGesture);
       document.removeEventListener('gesturechange', blockGesture);
       document.removeEventListener('gestureend', blockGesture);
-      document.removeEventListener('touchmove', blockPinch);
       document.removeEventListener('touchstart', enableActiveStates);
       document.removeEventListener('pointerdown', tickOnPress);
     };

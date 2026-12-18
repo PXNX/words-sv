@@ -24,7 +24,8 @@
     type ReadingWordInfo,
   } from './readingWords';
   import { characterNames } from './storyKit';
-  import { textIn, type CharacterId } from './stories';
+  import type { CharacterId } from './stories';
+  import { textIn } from './storyText';
   import StoryCharacter from './StoryCharacter.svelte';
   import { clearMissedWord, readMissedWords, recordMissedWord } from './missedWords';
   import { recordActivity } from '#lib/progress/activity.js';
@@ -437,12 +438,16 @@
     const requested = page.url.searchParams.get('text');
     if (requested && catalog.some((item) => item.id === requested)) currentId = requested;
     speechSupported = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
-    if (speechSupported) {
-      const refreshVoices = () => (voices = window.speechSynthesis.getVoices());
-      refreshVoices();
-      window.speechSynthesis.addEventListener('voiceschanged', refreshVoices);
+    if (!speechSupported) {
+      ready = true;
+      return;
     }
+    const synth = window.speechSynthesis;
+    const refreshVoices = () => (voices = synth.getVoices());
+    refreshVoices();
+    synth.addEventListener('voiceschanged', refreshVoices);
     ready = true;
+    return () => synth.removeEventListener('voiceschanged', refreshVoices);
   });
 
   // The chosen text and the answers survive leaving the page; the list is rebuilt per language and level.

@@ -8,6 +8,7 @@
 import { createPriorityQueue, type Priority } from '#lib/audio/priorityQueue.js';
 import { webgpuUsable } from '#lib/app/webgpuCheck.svelte.js';
 import { createWorkerClient } from '#lib/workers/protocol.js';
+import { releaseWhenIdle } from '#lib/workers/idleRelease.js';
 import { voiceEngines } from './engines.js';
 import type { EnglishAccent } from './phonemes.js';
 import type { StyleTtsModel, StyleTtsProtocol } from './styleTts.worker.js';
@@ -18,14 +19,18 @@ const SPEAK_TIMEOUT_MS = 60_000;
 const queue = createPriorityQueue();
 const loading = new Map<StyleTtsModel, Promise<void>>();
 const loaded = new Set<StyleTtsModel>();
-const engine = createWorkerClient<StyleTtsProtocol>(
-  () => new Worker(new URL('./styleTts.worker.ts', import.meta.url), { type: 'module' }),
-  {
-    onRestart(reason) {
-      loaded.clear();
-      queue.clear(reason);
+// Stopped after a few minutes without use, so the ONNX sessions do not hold memory until the tab
+// closes; onRestart then forgets the loaded models and the next request loads them again.
+const engine = releaseWhenIdle(
+  createWorkerClient<StyleTtsProtocol>(
+    () => new Worker(new URL('./styleTts.worker.ts', import.meta.url), { type: 'module' }),
+    {
+      onRestart(reason) {
+        loaded.clear();
+        queue.clear(reason);
+      },
     },
-  },
+  ),
 );
 
 /** Downloads (once) and loads a model; `onProgress` gets bytes loaded and total. */

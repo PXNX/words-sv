@@ -5,7 +5,6 @@
   import { m } from '#lib/paraglide/messages.js';
   import { getTextDirection } from '#lib/paraglide/runtime.js';
   import { settings } from '#lib/state/settings.svelte.js';
-  import WelcomeFlow from '#lib/app/WelcomeFlow.svelte';
   import HomeCast from '#lib/home/HomeCast.svelte';
   import HomeMix from '#lib/home/HomeMix.svelte';
   import InstallAppHint from '#lib/pwa/InstallAppHint.svelte';
@@ -434,11 +433,16 @@
       if (!readingCatalog) {
         if (!catalogLoading) {
           catalogLoading = true;
-          void import('#lib/story/storyPacks.svelte.js').then(async (module) => {
-            await module.ensureStoryPacks(settings.lang, settings.vocabularyLevel, settings.includeLowerVocabulary);
-            readingCatalog = module.readingCatalog;
-            refreshToday();
-          });
+          void import('#lib/story/storyPacks.svelte.js')
+            .then(async (module) => {
+              await module.ensureStoryPacks(settings.lang, settings.vocabularyLevel, settings.includeLowerVocabulary);
+              readingCatalog = module.readingCatalog;
+              refreshToday();
+            })
+            .catch(() => {
+              // Offline or a failed chunk: the reading card stays hidden, and the next refresh tries again.
+              catalogLoading = false;
+            });
         }
         return null;
       }
@@ -556,11 +560,14 @@
   aria-label={labels.homeTitle}
 >
   {#if rootOnboarding || needsName || pickingLook}
-    <WelcomeFlow
-      start={rootOnboarding ? 'hello' : 'name'}
-      onlanguage={chooseLearningLanguage}
-      onfinish={finishWelcome}
-    />
+    <!-- Loaded only when shown: most visits are by learners who finished the welcome long ago. -->
+    {#await import('#lib/app/WelcomeFlow.svelte') then { default: WelcomeFlow }}
+      <WelcomeFlow
+        start={rootOnboarding ? 'hello' : 'name'}
+        onlanguage={chooseLearningLanguage}
+        onfinish={finishWelcome}
+      />
+    {/await}
   {:else}
     <!-- Side and main are invisible wrappers on phones (display: contents); a landscape tablet turns
          them into a sticky left column (cast, daily card, mix) beside the exercise cards. -->

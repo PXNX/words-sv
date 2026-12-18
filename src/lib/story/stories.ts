@@ -13,10 +13,7 @@ export type StoryLanguage = (typeof storyLanguages)[number];
 // back instead of handing `undefined` to the page.
 export type Text = Record<StoryLanguage, string> & Partial<Record<Language, string>>;
 
-/** The text in `language`, or the German original for learners of a language stories are not written in. */
-export function textIn(text: Text, language: Language): string {
-  return text[language] ?? text.de;
-}
+export { textIn } from './storyText';
 export type CharacterId =
   | 'crow'
   | 'seagull'

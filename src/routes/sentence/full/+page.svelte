@@ -74,6 +74,7 @@
 
   async function submit() {
     if (!canSubmit || grader.busy) return;
+    saveDraft();
     result = await runGrade(answer, settings.lang, 'full', prompt.topic);
     rubric = scoreRubric(answer, settings.lang, settings.vocabularyLevel);
     // The score feeds the writing readiness on /progress: the grade and the level rubric count half each.
@@ -90,6 +91,23 @@
     rubric = null;
   }
 
+  // Keep the draft across visits without a save button. Written half a second after typing stops
+  // rather than on every keystroke; a pending write is flushed on submit, on leaving the page and
+  // when the tab is closed (pagehide).
+  const DRAFT_SAVE_DELAY_MS = 500;
+  let draftTimer: ReturnType<typeof setTimeout> | undefined;
+  function saveDraft() {
+    if (draftTimer === undefined) return;
+    clearTimeout(draftTimer);
+    draftTimer = undefined;
+    try {
+      if (answer.trim()) localStorage.setItem(DRAFT_KEY, answer);
+      else localStorage.removeItem(DRAFT_KEY);
+    } catch {
+      // Ignore quota or privacy-mode failures.
+    }
+  }
+
   onMount(() => {
     try {
       const draft = localStorage.getItem(DRAFT_KEY);
@@ -97,17 +115,17 @@
     } catch {
       // A blocked storage just means no draft.
     }
+    window.addEventListener('pagehide', saveDraft);
+    return () => {
+      window.removeEventListener('pagehide', saveDraft);
+      saveDraft();
+    };
   });
 
-  // Keep the draft across visits without a save button.
   $effect(() => {
-    const text = answer;
-    try {
-      if (text.trim()) localStorage.setItem(DRAFT_KEY, text);
-      else localStorage.removeItem(DRAFT_KEY);
-    } catch {
-      // Ignore quota or privacy-mode failures.
-    }
+    void answer;
+    clearTimeout(draftTimer);
+    draftTimer = setTimeout(saveDraft, DRAFT_SAVE_DELAY_MS);
   });
 </script>
 

@@ -5,6 +5,8 @@
 //   - packs: each per-level word file (src/lib/data/<lang>.<level>.json), loaded on demand;
 //   - stories: each level of the story corpus and of the reading texts (src/lib/story/storyCorpus.ts),
 //     loaded by the story pages for the learner's level;
+//   - corpus: no other chunk may carry corpus text, which would bring every level back onto a page
+//     (a runtime import of stories.ts instead of a type-only one is enough to do that);
 //   - locales: each interface language's messages with the German base they fall back to; the
 //     first visit loads one of them on top of the shell, a language switch fetches another.
 // Workers and the on-device model runtimes are left out: they load only when a model is used.
@@ -80,6 +82,27 @@ const storyPacks = Object.entries(manifest)
     size: gzipped(chunk.file),
   }))
   .sort((a, b) => b.size - a.size);
+// The corpus text belongs in the per-level chunks only. Their longest string literals serve as
+// markers (taken from the build itself, so they follow the content); any other JavaScript chunk
+// containing one of them carries corpus text it should not. The minifier writes strings as
+// template literals; double-quoted ones are taken too in case that changes.
+const levelChunkFiles = new Set(
+  Object.entries(manifest)
+    .filter(([key]) => /\?level=[a-c][12]$/u.test(key))
+    .map(([, chunk]) => chunk.file),
+);
+const corpusMarkers = [...levelChunkFiles].flatMap((file) =>
+  [...readFileSync(join(client, file), 'utf8').matchAll(/`((?:[^`\\$]|\\.){80,})`|"((?:[^"`\\\n]|\\.){80,})"/gu)]
+    .map((match) => match[1] ?? match[2] ?? '')
+    .sort((a, b) => b.length - a.length)
+    .slice(0, 3),
+);
+const corpusLeaks = [...new Set(Object.values(manifest).map((chunk) => chunk.file))]
+  .filter((file) => file.endsWith('.js') && !levelChunkFiles.has(file))
+  .filter((file) => {
+    const code = readFileSync(join(client, file), 'utf8');
+    return corpusMarkers.some((marker) => code.includes(marker));
+  });
 const locales = Object.keys(manifest)
   .filter((key) => /^src\/lib\/paraglide\/messages\/[a-z-]+\.js$/iu.test(key) && manifest[key]!.isDynamicEntry)
   .map((key) => ({
@@ -102,6 +125,8 @@ const over = [
   ...(storyPacks.length
     ? []
     : ['no per-level story chunks found: the story corpus is no longer loaded one level at a time']),
+  ...corpusLeaks.map((file) => `corpus text in ${file}, outside the per-level story chunks`),
+  ...(corpusMarkers.length ? [] : ['no corpus markers found in the per-level story chunks']),
   ...locales
     .filter((entry) => kb(entry.size) > BUDGETS_KB.locale)
     .map((entry) => `locale ${entry.locale} ${kb(entry.size)} KB > ${BUDGETS_KB.locale} KB`),
@@ -112,7 +137,9 @@ const over = [
 ];
 
 if (process.argv.includes('--json')) {
-  console.log(JSON.stringify({ shell, routes, packs, storyPacks, locales, budgetsKb: BUDGETS_KB, over }, null, 2));
+  console.log(
+    JSON.stringify({ shell, routes, packs, storyPacks, corpusLeaks, locales, budgetsKb: BUDGETS_KB, over }, null, 2),
+  );
 } else {
   console.log(`shell (entry + layout): ${kb(shell)} KB gzip (budget ${BUDGETS_KB.shell})`);
   console.log(

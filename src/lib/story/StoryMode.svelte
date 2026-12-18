@@ -20,15 +20,8 @@
     startCrackle,
     stopSoundEffects,
   } from '#lib/feedback/sounds.js';
-  import {
-    textIn,
-    type CharacterId,
-    type HeldItem,
-    type Lights,
-    type Mood,
-    type Story,
-    type StoryBeat,
-  } from './stories';
+  import type { CharacterId, HeldItem, Lights, Mood, Story, StoryBeat } from './stories';
+  import { textIn } from './storyText';
   import { characterNames, fillName, moodFor, withDetails, withWeather } from './storyKit';
   import { storiesFor } from './storyPacks.svelte';
   import type { SoundEffect } from '#lib/feedback/sounds.js';

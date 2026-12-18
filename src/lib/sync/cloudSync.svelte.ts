@@ -184,7 +184,11 @@ export function startCloudSync() {
   started = true;
   cloudSync.savedAt = readMeta().savedAt;
   void syncNow({ reload: true });
-  window.setInterval(() => void pushIfChanged(), PUSH_EVERY_MS);
+  // A hidden tab changes nothing to push (and was pushed when it went hidden, below), so the poll
+  // skips it rather than serialising and hashing every synced key once a minute in the background.
+  window.setInterval(() => {
+    if (document.visibilityState !== 'hidden') void pushIfChanged();
+  }, PUSH_EVERY_MS);
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'hidden') void pushIfChanged();
   });
