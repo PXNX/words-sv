@@ -6,10 +6,14 @@ The same four things CI runs (`.github/workflows/ci.yml`), in this order:
 
 ```bash
 bun run lint        # ESLint
-bun run check       # svelte-kit sync + svelte-check
+bun run check       # svelte-kit sync + Bun's type checker + svelte-check
 bun run test        # Vitest
 bun run build       # production build + Open Graph images
 ```
+
+For a quick inner loop, `bun run check:fast` runs only Bun's built-in TypeScript checker
+(incremental, well under a second); it does not check `.svelte` files, so `bun run check` is
+still the gate.
 
 CI also runs `bun run qa:content` and `bun run budget` (bundle and pack size limits) and an
 advisory Lighthouse pass. Never report a change as clean without having seen at least `lint`,

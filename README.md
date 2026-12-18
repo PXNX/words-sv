@@ -45,16 +45,17 @@ VITE_TELEGRAM_MOCK=1 bun run dev     # the app calls that server instead of refu
 
 ## Commands
 
-| Command                     | What it does                                     |
-| --------------------------- | ------------------------------------------------ |
-| `bun run dev`               | Dev server on port 5317                          |
-| `bun run build`             | Production build (static) plus Open Graph images |
-| `bun run check`             | Svelte and TypeScript check                      |
-| `bun run test`              | Vitest unit tests                                |
-| `bun run lint`              | ESLint                                           |
-| `bun run fmt` / `fmt:check` | Format / verify formatting                       |
-| `bun run qa:content`        | Vocabulary definition checks                     |
-| `bun run test:e2e`          | Playwright end-to-end tests                      |
+| Command                     | What it does                                      |
+| --------------------------- | ------------------------------------------------- |
+| `bun run dev`               | Dev server on port 5317                           |
+| `bun run build`             | Production build (static) plus Open Graph images  |
+| `bun run check`             | Svelte and TypeScript check                       |
+| `bun run check:fast`        | TypeScript-only check with Bun's built-in checker |
+| `bun run test`              | Vitest unit tests                                 |
+| `bun run lint`              | ESLint                                            |
+| `bun run fmt` / `fmt:check` | Format / verify formatting                        |
+| `bun run qa:content`        | Vocabulary definition checks                      |
+| `bun run test:e2e`          | Playwright end-to-end tests                       |
 
 `bun run ci` runs lint, checks and tests. On a memory-tight machine, run heavy commands one at a
 time under `bun --smol` and a `timeout`.
