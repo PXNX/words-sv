@@ -27,11 +27,23 @@
     "type": "adjective",
     "definition": "Nicht frei; auf jemanden oder etwas angewiesen sein."
   },
+  "Abhängigkeit": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Wenn man von jemandem oder etwas abhängig ist."
+  },
   "Abitur": {
     "type": "noun",
     "genus": "neuter",
     "article": "das",
     "definition": "Die Abschlussprüfung am Ende der Gymnasialzeit."
+  },
+  "Abnahme": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Wenn etwas weniger wird."
   },
   "abnehmen": {
     "type": "verb",
@@ -46,6 +58,10 @@
     "genus": "masculine",
     "article": "der",
     "definition": "Das Verlassen einer Person oder eines Ortes, oft mit Trauer."
+  },
+  "abschließend": {
+    "type": "adjective",
+    "definition": "Am Ende; zum Schluss."
   },
   "Abschluss": {
     "type": "noun",
@@ -71,11 +87,45 @@
     "article": "die",
     "definition": "Ein Ziel, das jemand bewusst erreichen will."
   },
+  "Abstand": {
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der",
+    "definition": "Die Entfernung zwischen zwei Dingen."
+  },
   "Abteilung": {
     "type": "noun",
     "genus": "feminine",
     "article": "die",
     "definition": "Ein Teilbereich einer größeren Organisation oder eines Geschäfts."
+  },
+  "abwägen": {
+    "type": "verb",
+    "definition": "Vorteile und Nachteile vergleichen und dann entscheiden."
+  },
+  "Abwechslung": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Verschiedenes hintereinander, damit es nicht langweilig wird."
+  },
+  "Adjektiv": {
+    "type": "noun",
+    "genus": "neuter",
+    "article": "das",
+    "definition": "Ein Wort, das beschreibt, wie etwas ist, wie schön oder schnell."
+  },
+  "Agentur": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Eine Firma, die für andere bestimmte Aufgaben macht, wie Werbung."
+  },
+  "Ähnlichkeit": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Wenn zwei Dinge fast gleich aussehen."
   },
   "Aktion": {
     "type": "noun",
@@ -109,11 +159,19 @@
     "article": "der",
     "definition": "Ein Rauschmittel, das in bestimmten Getränken enthalten ist."
   },
+  "allgemein": {
+    "type": "adjective",
+    "definition": "Für alle geltend; nicht besonders."
+  },
   "Alltag": {
     "type": "noun",
     "genus": "masculine",
     "article": "der",
     "definition": "Das gewöhnliche Leben mit seinen täglichen Aufgaben."
+  },
+  "alltäglich": {
+    "type": "adjective",
+    "definition": "Jeden Tag so; gewöhnlich."
   },
   "Alphabet": {
     "type": "noun",
@@ -155,6 +213,26 @@
     "article": "die",
     "definition": "Eine Veränderung an etwas Bestehendem."
   },
+  "andeuten": {
+    "type": "verb",
+    "definition": "Etwas leicht erwähnen, ohne es direkt zu sagen."
+  },
+  "aneignen": {
+    "type": "verb",
+    "definition": "Sich etwas zu eigen machen; lernen."
+  },
+  "Anerkennung": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Wenn andere sehen und anerkennen, was man leistet."
+  },
+  "Anforderung": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Was von jemandem verlangt wird; eine Aufgabe mit hohem Maßstab."
+  },
   "Angabe": {
     "type": "noun",
     "genus": "feminine",
@@ -164,6 +242,16 @@
   "angeben": {
     "type": "verb",
     "definition": "Eine Information nennen, z. B. in einem Formular; auch: sich wichtig machen."
+  },
+  "angehen": {
+    "type": "verb",
+    "definition": "Ein Problem anfassen; auch: Mit etwas beginnen."
+  },
+  "Angelegenheit": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Eine Sache, um die es geht; ein Geschäft."
   },
   "Anlage": {
     "type": "noun",
@@ -189,11 +277,33 @@
     "article": "der",
     "definition": "Ein Recht auf etwas, das man einfordern kann."
   },
+  "ansteigen": {
+    "type": "verb",
+    "definition": "Höher werden; mehr werden."
+  },
+  "anstellen": {
+    "type": "verb",
+    "definition": "Jemanden einstellen; auch: etwas tun oder aufdrehen."
+  },
+  "Anstieg": {
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der",
+    "definition": "Wenn es bergauf geht; das Mehrwerden."
+  },
+  "anstrengend": {
+    "type": "adjective",
+    "definition": "So, dass es viel Mühe kostet."
+  },
   "Antrag": {
     "type": "noun",
     "genus": "masculine",
     "article": "der",
     "definition": "Ein schriftliches Gesuch an eine Behörde oder Institution."
+  },
+  "anweisen": {
+    "type": "verb",
+    "definition": "Jemandem sagen, was er tun soll; anleiten."
   },
   "Apotheke": {
     "type": "noun",
@@ -213,11 +323,35 @@
     "article": "die",
     "definition": "Eine Frau, die körperlich für Lohn arbeitet."
   },
+  "Arbeitsbedingung": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Ein Umstand, unter dem man arbeitet, wie Lohn oder Zeit."
+  },
+  "Arbeitskraft": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Die Menschen, die arbeiten können; ihre Arbeitsleistung."
+  },
   "Arbeitsstelle": {
     "type": "noun",
     "genus": "feminine",
     "article": "die",
     "definition": "Der Ort, an dem jemand beruflich tätig ist."
+  },
+  "Arbeitstag": {
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der",
+    "definition": "Ein Tag, an dem man arbeitet."
+  },
+  "Arbeitszeit": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Die Zeit, in der man arbeitet."
   },
   "Ärger": {
     "type": "noun",
@@ -237,6 +371,10 @@
     "article": "der",
     "definition": "Ein einzelnes Produkt aus einem Warenangebot oder ein Zeitungstext."
   },
+  "assoziieren": {
+    "type": "verb",
+    "definition": "Etwas mit etwas anderem im Kopf verbinden."
+  },
   "Asyl": {
     "type": "noun",
     "genus": "neuter",
@@ -247,11 +385,19 @@
     "type": "verb",
     "definition": "Luft in die Lunge holen und wieder ausstoßen."
   },
+  "aufbauen": {
+    "type": "verb",
+    "definition": "Etwas Stück für Stück aufstellen oder entwickeln."
+  },
   "Aufenthalt": {
     "type": "noun",
     "genus": "masculine",
     "article": "der",
     "definition": "Die Zeit, die jemand an einem bestimmten Ort verbringt."
+  },
+  "auffallen": {
+    "type": "verb",
+    "definition": "So sein, dass es bemerkt wird."
   },
   "Aufforderung": {
     "type": "noun",
@@ -259,15 +405,33 @@
     "article": "die",
     "definition": "Eine deutliche Bitte, etwas Bestimmtes zu tun."
   },
+  "aufgeschlossen": {
+    "type": "adjective",
+    "definition": "Offen für Neues und für andere Menschen."
+  },
+  "aufklären": {
+    "type": "verb",
+    "definition": "Erklären und Wissen vermitteln; auch: ein Verbrechen lösen."
+  },
   "auflösen": {
     "type": "verb",
     "definition": "Etwas in Flüssigkeit verschwinden lassen; auch: etwas beenden oder klären."
+  },
+  "Aufmerksamkeit": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Wenn man sich ganz auf etwas konzentriert."
   },
   "Aufnahme": {
     "type": "noun",
     "genus": "feminine",
     "article": "die",
     "definition": "Das Festhalten von Bild oder Ton mit einem Gerät."
+  },
+  "aufnehmen": {
+    "type": "verb",
+    "definition": "Etwas hineinnehmen; auch: mit einem Gerät aufzeichnen."
   },
   "aufschreiben": {
     "type": "verb",
@@ -290,6 +454,12 @@
     "genus": "feminine",
     "article": "die",
     "definition": "Die berufliche Vorbereitung auf eine bestimmte Tätigkeit."
+  },
+  "Auseinandersetzung": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Ein Streit oder eine gründliche Beschäftigung mit etwas."
   },
   "Ausfahrt": {
     "type": "noun",
@@ -315,11 +485,21 @@
     "article": "die",
     "definition": "Eine Frau, die aus einem anderen Land stammt."
   },
+  "Ausmaß": {
+    "type": "noun",
+    "genus": "neuter",
+    "article": "das",
+    "definition": "Wie groß etwas ist; das ganze Ausmaß."
+  },
   "Ausnahme": {
     "type": "noun",
     "genus": "feminine",
     "article": "die",
     "definition": "Ein Fall, der von der üblichen Regel abweicht."
+  },
+  "ausnutzen": {
+    "type": "verb",
+    "definition": "Einen Vorteil zu Lasten anderer ziehen; voll gebrauchen."
   },
   "ausruhen": {
     "type": "verb",
@@ -329,11 +509,23 @@
     "type": "adverb",
     "definition": "Auf der äußeren Seite; nicht drinnen."
   },
+  "äußern": {
+    "type": "verb",
+    "definition": "Sagen, was man denkt; ausdrücken."
+  },
   "Aussicht": {
     "type": "noun",
     "genus": "feminine",
     "article": "die",
     "definition": "Der Blick über eine Landschaft von einem bestimmten Punkt aus."
+  },
+  "aussterben": {
+    "type": "verb",
+    "definition": "Aufhören zu existieren, z. B. bei Tierarten."
+  },
+  "aussuchen": {
+    "type": "verb",
+    "definition": "Aus mehreren Dingen das passende wählen."
   },
   "Auswahl": {
     "type": "noun",
@@ -341,11 +533,33 @@
     "article": "die",
     "definition": "Die Möglichkeit, zwischen mehreren Dingen zu wählen."
   },
+  "auswirken": {
+    "type": "verb",
+    "definition": "Eine Wirkung haben; Folgen haben."
+  },
+  "Auswirkung": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Was eine Sache bewirkt; die Folge."
+  },
+  "Autorität": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Die Macht, gehört zu werden; eine Person mit Ansehen."
+  },
   "Badewanne": {
     "type": "noun",
     "genus": "feminine",
     "article": "die",
     "definition": "Ein großes Gefäß im Badezimmer, in dem man sich wäscht."
+  },
+  "Balance": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Das Gleichgewicht zwischen zwei Dingen."
   },
   "Ballett": {
     "type": "noun",
@@ -389,6 +603,12 @@
     "article": "der",
     "definition": "Ein landwirtschaftlicher Betrieb mit Tieren und Feldern."
   },
+  "Beamter": {
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der",
+    "definition": "Jemand, der beim Staat arbeitet und fest angestellt ist."
+  },
   "beantragen": {
     "type": "verb",
     "definition": "Bei einem Amt oder einer Stelle offiziell um etwas bitten."
@@ -398,6 +618,10 @@
     "genus": "masculine",
     "article": "der",
     "definition": "Das, was für einen bestimmten Zweck benötigt wird."
+  },
+  "bedenken": {
+    "type": "verb",
+    "definition": "Über etwas nachdenken, bevor man handelt."
   },
   "Bedeutung": {
     "type": "noun",
@@ -421,13 +645,27 @@
     "article": "die",
     "definition": "Eine Voraussetzung, die erfüllt sein muss."
   },
+  "bedrohen": {
+    "type": "verb",
+    "definition": "Jemandem Angst machen; Gefahr ankündigen."
+  },
   "beeinflussen": {
     "type": "verb",
     "definition": "Eine Wirkung auf jemanden oder etwas haben und es dadurch verändern."
   },
+  "Beförderung": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Wenn man im Beruf höher kommt; auch: das Transportieren."
+  },
   "begegnen": {
     "type": "verb",
     "definition": "Jemanden zufällig treffen."
+  },
+  "begeistern": {
+    "type": "verb",
+    "definition": "Große Freude und Interesse wecken."
   },
   "Beginn": {
     "type": "noun",
@@ -438,6 +676,10 @@
   "begleiten": {
     "type": "verb",
     "definition": "Mit jemandem zusammen irgendwohin gehen."
+  },
+  "begrenzen": {
+    "type": "verb",
+    "definition": "Eine Grenze setzen; nicht mehr zulassen."
   },
   "Begründung": {
     "type": "noun",
@@ -461,6 +703,12 @@
     "type": "verb",
     "definition": "Etwas als wahr darstellen, ohne es zu beweisen."
   },
+  "Beherrschung": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Wenn man etwas voll im Griff hat."
+  },
   "Behörde": {
     "type": "noun",
     "genus": "feminine",
@@ -481,6 +729,10 @@
     "article": "der",
     "definition": "Ein Anteil oder eine Leistung zu einer gemeinsamen Sache."
   },
+  "bekennen": {
+    "type": "verb",
+    "definition": "Offen sagen, dass man etwas glaubt oder getan hat."
+  },
   "Beleg": {
     "type": "noun",
     "genus": "masculine",
@@ -499,9 +751,31 @@
     "type": "verb",
     "definition": "Etwas sehen oder merken; auch: kurz etwas sagen."
   },
+  "Bemerkung": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Ein kurzer gesprochener oder geschriebener Kommentar."
+  },
+  "benennen": {
+    "type": "verb",
+    "definition": "Einen Namen geben; aussprechen, wie etwas heißt."
+  },
   "benötigen": {
     "type": "verb",
     "definition": "Etwas brauchen, weil man es nicht entbehren kann."
+  },
+  "Benutzer": {
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der",
+    "definition": "Jemand, der ein Gerät oder Programm benutzt."
+  },
+  "Benutzung": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Wenn man etwas gebraucht."
   },
   "Benzin": {
     "type": "noun",
@@ -523,6 +797,10 @@
     "type": "verb",
     "definition": "Mit Zahlen ein Ergebnis ermitteln."
   },
+  "berechtigen": {
+    "type": "verb",
+    "definition": "Jemandem das Recht geben, etwas zu tun."
+  },
   "Bereich": {
     "type": "noun",
     "genus": "masculine",
@@ -535,9 +813,21 @@
     "article": "der",
     "definition": "Eine sachliche Beschreibung von Ereignissen oder Ergebnissen."
   },
+  "Berufserfahrung": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Die Zeit, die man in einem Beruf gearbeitet hat."
+  },
   "beruhigen": {
     "type": "verb",
     "definition": "Jemanden ruhiger machen; wieder ruhig werden."
+  },
+  "Berühmtheit": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Eine sehr bekannte Person; auch: der Ruhm."
   },
   "beschädigen": {
     "type": "verb",
@@ -561,6 +851,12 @@
     "type": "verb",
     "definition": "Etwas auf ein bestimmtes Maß begrenzen."
   },
+  "Beschwerde": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Wenn man sagt, dass etwas stört oder falsch ist."
+  },
   "besetzen": {
     "type": "verb",
     "definition": "Einen Platz oder Ort belegen oder einnehmen."
@@ -569,9 +865,21 @@
     "type": "verb",
     "definition": "Etwas als Eigentum haben."
   },
+  "Besitzer": {
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der",
+    "definition": "Jemand, dem etwas gehört."
+  },
   "besorgen": {
     "type": "verb",
     "definition": "Etwas kaufen oder holen und bringen."
+  },
+  "Besorgnis": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Das Gefühl der Sorge."
   },
   "besprechen": {
     "type": "verb",
@@ -599,11 +907,33 @@
     "type": "verb",
     "definition": "Jemandem wegen eines Fehlers oder Verbrechens eine Strafe geben."
   },
+  "beteiligen": {
+    "type": "verb",
+    "definition": "Jemanden mitmachen lassen; Teil von etwas sein."
+  },
+  "betonen": {
+    "type": "verb",
+    "definition": "Etwas besonders hervorheben oder laut sagen."
+  },
+  "beträchtlich": {
+    "type": "adjective",
+    "definition": "Recht groß; nicht zu übersehen."
+  },
   "Betrag": {
     "type": "noun",
     "genus": "masculine",
     "article": "der",
     "definition": "Eine bestimmte Summe Geld."
+  },
+  "Betreff": {
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der",
+    "definition": "Die Zeile, die sagt, worum es in einer Mail geht."
+  },
+  "betreffen": {
+    "type": "verb",
+    "definition": "Etwas angehen; zu etwas gehören; berühren."
   },
   "betreuen": {
     "type": "verb",
@@ -633,6 +963,10 @@
     "article": "der",
     "definition": "Ein Unternehmen, in dem Menschen arbeiten."
   },
+  "betroffen": {
+    "type": "adjective",
+    "definition": "Persönlich berührt, oft negativ."
+  },
   "betrügen": {
     "type": "verb",
     "definition": "Jemanden täuschen, um sich einen Vorteil zu verschaffen."
@@ -646,6 +980,10 @@
     "genus": "feminine",
     "article": "die",
     "definition": "Alle Menschen, die in einem Gebiet leben."
+  },
+  "bewältigen": {
+    "type": "verb",
+    "definition": "Eine schwierige Aufgabe schaffen."
   },
   "bewegen": {
     "type": "verb",
@@ -661,6 +999,12 @@
     "type": "verb",
     "definition": "Zeigen, dass etwas wirklich wahr ist."
   },
+  "Bewerber": {
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der",
+    "definition": "Jemand, der sich um eine Stelle bewirbt."
+  },
   "Bewohner": {
     "type": "noun",
     "genus": "masculine",
@@ -673,11 +1017,31 @@
     "article": "die",
     "definition": "Eine Frau, die an einem bestimmten Ort wohnt."
   },
+  "bewundern": {
+    "type": "verb",
+    "definition": "Jemanden für etwas sehr schätzen."
+  },
+  "bewusst": {
+    "type": "adjective",
+    "definition": "Mit Absicht; auch: sich einer Sache klar sein."
+  },
+  "Bezahlung": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Das Geld, das man für eine Arbeit bekommt."
+  },
   "Beziehung": {
     "type": "noun",
     "genus": "feminine",
     "article": "die",
     "definition": "Eine Verbindung zwischen Menschen oder Dingen."
+  },
+  "Bezirk": {
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der",
+    "definition": "Ein Teil einer Stadt oder eines Landes."
   },
   "Bibliothek": {
     "type": "noun",
@@ -694,6 +1058,10 @@
     "genus": "masculine",
     "article": "der",
     "definition": "Die Fläche eines Geräts, auf der Bilder oder Texte angezeigt werden."
+  },
+  "biologisch": {
+    "type": "adjective",
+    "definition": "Die Natur und Lebewesen betreffend; ohne Chemie."
   },
   "blitzen": {
     "type": "verb",
@@ -731,9 +1099,21 @@
     "article": "die",
     "definition": "Eine wichtige Mitteilung oder die Vertretung eines Staates im Ausland."
   },
+  "Branche": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Ein Bereich der Wirtschaft, z. B. die Gastronomie."
+  },
   "braten": {
     "type": "verb",
     "definition": "Essen in einer Pfanne mit heißem Fett garen."
+  },
+  "Brauch": {
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der",
+    "definition": "Eine Gewohnheit, die viele so machen, oft bei Festen."
   },
   "brechen": {
     "type": "verb",
@@ -764,6 +1144,16 @@
     "genus": "feminine",
     "article": "die",
     "definition": "Eine Sehhilfe aus Glas oder Kunststoff, die man auf der Nase trägt."
+  },
+  "Brite": {
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der",
+    "definition": "Ein Mann aus Großbritannien."
+  },
+  "britisch": {
+    "type": "adjective",
+    "definition": "Aus Großbritannien."
   },
   "Broschüre": {
     "type": "noun",
@@ -855,6 +1245,10 @@
     "article": "die",
     "definition": "Gesammelte Informationen, die gespeichert oder verarbeitet werden."
   },
+  "dauerhaft": {
+    "type": "adjective",
+    "definition": "Über lange Zeit bleibend."
+  },
   "Decke": {
     "type": "noun",
     "genus": "feminine",
@@ -865,11 +1259,19 @@
     "type": "verb",
     "definition": "Einen Raum oder Gegenstand schön schmücken."
   },
+  "dementsprechend": {
+    "type": "adverb",
+    "definition": "Entsprechend dem, was gerade gesagt wurde."
+  },
   "Denkmal": {
     "type": "noun",
     "genus": "neuter",
     "article": "das",
     "definition": "Ein Bauwerk zur Erinnerung an eine Person oder ein Ereignis."
+  },
+  "derzeitig": {
+    "type": "adjective",
+    "definition": "Jetzt gerade; aktuell."
   },
   "deswegen": {
     "type": "adverb",
@@ -886,6 +1288,12 @@
     "definition": "Eine Person, die aus Deutschland stammt.",
     "genus": "masculine",
     "article": "der"
+  },
+  "Deutschkenntnis": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Das Wissen und Können in der deutschen Sprache."
   },
   "Dialekt": {
     "type": "noun",
@@ -933,6 +1341,10 @@
     "article": "die",
     "definition": "Ein Lokal, in dem zu Musik getanzt wird."
   },
+  "diskriminieren": {
+    "type": "verb",
+    "definition": "Jemanden wegen seiner Herkunft, Religion oder anderer Merkmale ungerecht behandeln."
+  },
   "Diskussion": {
     "type": "noun",
     "genus": "feminine",
@@ -951,6 +1363,10 @@
     "article": "das",
     "definition": "Eine schriftliche Unterlage mit wichtigem Inhalt."
   },
+  "dominieren": {
+    "type": "verb",
+    "definition": "Stärker sein als alles andere; beherrschen."
+  },
   "Donner": {
     "type": "noun",
     "genus": "masculine",
@@ -964,6 +1380,12 @@
   "doppelt": {
     "type": "adjective",
     "definition": "Zweimal so viel; zweifach vorhanden."
+  },
+  "Dosis": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Die Menge, die man von etwas nimmt, z. B. von Medizin."
   },
   "Dreck": {
     "type": "noun",
@@ -1007,6 +1429,16 @@
     "type": "adverb",
     "definition": "Vor kurzer Zeit; auch: flach und ohne Hügel."
   },
+  "Effekt": {
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der",
+    "definition": "Die Wirkung, die etwas hat."
+  },
+  "effektiv": {
+    "type": "adjective",
+    "definition": "So, dass es wirklich wirkt; wirkungsvoll."
+  },
   "Ehe": {
     "type": "noun",
     "genus": "feminine",
@@ -1047,11 +1479,19 @@
     "article": "der",
     "definition": "Das gewaltsame Eindringen in ein Gebäude, um zu stehlen."
   },
+  "eindeutig": {
+    "type": "adjective",
+    "definition": "Ganz klar; ohne Zweifel."
+  },
   "Eindruck": {
     "type": "noun",
     "genus": "masculine",
     "article": "der",
     "definition": "Die Wirkung, die etwas oder jemand auf einen hinterlässt."
+  },
+  "einfahren": {
+    "type": "verb",
+    "definition": "Mit einem Fahrzeug in etwas hineinfahren; auch: Ernte nach Hause bringen."
   },
   "Einfahrt": {
     "type": "noun",
@@ -1071,11 +1511,19 @@
     "article": "der",
     "definition": "Die Wirkung, die jemand oder etwas auf andere ausübt."
   },
+  "einflussreich": {
+    "type": "adjective",
+    "definition": "Mit viel Einfluss; mächtig."
+  },
   "Einführung": {
     "type": "noun",
     "genus": "feminine",
     "article": "die",
     "definition": "Eine erste Erklärung, die in ein Thema hineinführt."
+  },
+  "eingreifen": {
+    "type": "verb",
+    "definition": "Sich in eine Lage einmischen, meist um zu helfen."
   },
   "einig": {
     "type": "adjective",
@@ -1086,6 +1534,16 @@
     "genus": "neuter",
     "article": "das",
     "definition": "Das Geld, das jemand regelmäßig verdient."
+  },
+  "einleben": {
+    "type": "verb",
+    "definition": "Sich an eine neue Umgebung gewöhnen."
+  },
+  "Einleitung": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Der Anfang eines Textes oder Vortrags."
   },
   "Einnahme": {
     "type": "noun",
@@ -1099,11 +1557,35 @@
     "article": "die",
     "definition": "Die Möbel eines Raumes oder eine Institution mit einer bestimmten Aufgabe."
   },
+  "Einschätzung": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Was man über eine Lage denkt, nachdem man sie beurteilt hat."
+  },
+  "einschließen": {
+    "type": "verb",
+    "definition": "Mit dazunehmen; auch: abschließen."
+  },
+  "Einschränkung": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Etwas, das weniger möglich macht; eine Begrenzung."
+  },
   "Einschreiben": {
     "type": "noun",
     "genus": "neuter",
     "article": "das",
     "definition": "Ein Brief, dessen Zustellung besonders gesichert und bestätigt wird."
+  },
+  "einseitig": {
+    "type": "adjective",
+    "definition": "Nur eine Seite betreffend; nicht ausgewogen."
+  },
+  "einsetzen": {
+    "type": "verb",
+    "definition": "Benutzen; für etwas verwenden; auch: sich für etwas stark machen."
   },
   "Einwohner": {
     "type": "noun",
@@ -1133,6 +1615,10 @@
     "article": "die",
     "definition": "Ein Verkehrsmittel, das auf Schienen fährt."
   },
+  "elektronisch": {
+    "type": "adjective",
+    "definition": "Mit Strom betrieben; digital."
+  },
   "empfangen": {
     "type": "verb",
     "definition": "Etwas bekommen; Gäste begrüßen und hereinlassen."
@@ -1148,6 +1634,12 @@
     "genus": "feminine",
     "article": "die",
     "definition": "Die Kraft, die für Bewegung, Wärme oder Licht nötig ist."
+  },
+  "Engländer": {
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der",
+    "definition": "Ein Mann aus England."
   },
   "englisch": {
     "type": "adjective",
@@ -1269,6 +1761,18 @@
     "article": "die",
     "definition": "Etwas Neues, das erstmals von jemandem entwickelt wurde."
   },
+  "erfolgen": {
+    "type": "verb",
+    "definition": "Geschehen; gemacht werden."
+  },
+  "erfolgreich": {
+    "type": "adjective",
+    "definition": "Mit Erfolg; so, dass etwas gelingt."
+  },
+  "erforderlich": {
+    "type": "adjective",
+    "definition": "Nötig, um etwas zu erreichen."
+  },
   "erfordern": {
     "type": "verb",
     "definition": "Etwas nötig machen; verlangen."
@@ -1315,6 +1819,18 @@
     "type": "verb",
     "definition": "Wissen, wer oder was etwas ist, wenn man es sieht."
   },
+  "Erkenntnis": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Etwas, das man verstanden hat; ein Wissen."
+  },
+  "Erkrankung": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Eine Krankheit."
+  },
   "erkundigen": {
     "type": "verb",
     "definition": "Nach Informationen fragen."
@@ -1324,6 +1840,10 @@
     "genus": "feminine",
     "article": "die",
     "definition": "Die Zustimmung, etwas Bestimmtes tun zu dürfen."
+  },
+  "erläutern": {
+    "type": "verb",
+    "definition": "Genau erklären."
   },
   "erleben": {
     "type": "verb",
@@ -1342,6 +1862,10 @@
     "genus": "feminine",
     "article": "die",
     "definition": "Ein reduzierter Preis für eine bestimmte Gruppe von Menschen."
+  },
+  "ermutigen": {
+    "type": "verb",
+    "definition": "Jemandem Mut machen."
   },
   "ernähren": {
     "type": "verb",
@@ -1375,6 +1899,18 @@
     "article": "der",
     "definition": "Etwas, das an die Stelle von etwas Fehlendem oder Kaputtem tritt."
   },
+  "erschaffen": {
+    "type": "verb",
+    "definition": "Etwas Neues hervorbringen; schöpfen."
+  },
+  "erscheinen": {
+    "type": "verb",
+    "definition": "Zu sehen sein; auf den Markt kommen."
+  },
+  "ersehen": {
+    "type": "verb",
+    "definition": "Aus etwas erkennen; sehen können."
+  },
   "ersetzen": {
     "type": "verb",
     "definition": "Etwas durch etwas anderes austauschen."
@@ -1383,19 +1919,43 @@
     "type": "verb",
     "definition": "Etwas machen oder anfertigen, z. B. eine Liste."
   },
+  "ertragen": {
+    "type": "verb",
+    "definition": "Etwas Schwieriges aushalten können."
+  },
   "erwachsen": {
     "type": "adjective",
     "definition": "Kein Kind mehr; vollständig groß geworden."
   },
+  "Erwachsener": {
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der",
+    "definition": "Ein Mensch, der nicht mehr Kind ist."
+  },
   "erwarten": {
     "type": "verb",
     "definition": "Glauben, dass etwas passiert; auf jemanden warten."
+  },
+  "Erwartung": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Was man sich von etwas erhofft oder fürchtet."
+  },
+  "erweitern": {
+    "type": "verb",
+    "definition": "Etwas größer oder breiter machen."
   },
   "Erzählung": {
     "type": "noun",
     "genus": "feminine",
     "article": "die",
     "definition": "Ein berichteter Text über ein Geschehen."
+  },
+  "erzeugen": {
+    "type": "verb",
+    "definition": "Hervorbringen; herstellen."
   },
   "erziehen": {
     "type": "verb",
@@ -1418,6 +1978,20 @@
     "genus": "masculine",
     "article": "der",
     "definition": "Ein Mann, der aus Europa stammt."
+  },
+  "europäisch": {
+    "type": "adjective",
+    "definition": "Aus Europa; zu Europa gehörend."
+  },
+  "Evolution": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Die langsame Entwicklung von Lebewesen über viele Generationen."
+  },
+  "existieren": {
+    "type": "verb",
+    "definition": "Da sein; wirklich vorhanden sein."
   },
   "Experte": {
     "type": "noun",
@@ -1449,6 +2023,10 @@
     "article": "der",
     "definition": "Ein Mann mit besonderem Fachwissen auf einem Gebiet."
   },
+  "fähig": {
+    "type": "adjective",
+    "definition": "So, dass man etwas gut kann."
+  },
   "Fähigkeit": {
     "type": "noun",
     "genus": "feminine",
@@ -1479,6 +2057,10 @@
     "article": "der",
     "definition": "Ein bestimmtes Ereignis oder eine bestimmte Situation."
   },
+  "familiär": {
+    "type": "adjective",
+    "definition": "Die Familie betreffend; wie in einer Familie."
+  },
   "fangen": {
     "type": "verb",
     "definition": "Etwas, das fliegt oder läuft, mit den Händen festhalten."
@@ -1503,9 +2085,19 @@
     "article": "die",
     "definition": "Ein Gerät, mit dem man ein anderes Gerät aus der Ferne steuert."
   },
+  "Fernsehsendung": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Eine einzelne Ausstrahlung im Fernsehen."
+  },
   "festhalten": {
     "type": "verb",
     "definition": "Etwas oder jemanden gut halten, damit es nicht wegkommt."
+  },
+  "festlegen": {
+    "type": "verb",
+    "definition": "Entscheiden und bestimmen, wie etwas sein soll."
   },
   "Festplatte": {
     "type": "noun",
@@ -1529,6 +2121,12 @@
     "type": "verb",
     "definition": "Das Geld für etwas bezahlen oder besorgen."
   },
+  "Finanzierung": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Das Geld und die Art, wie etwas bezahlt wird."
+  },
   "Finger": {
     "type": "noun",
     "genus": "masculine",
@@ -1550,6 +2148,12 @@
   "flexibel": {
     "type": "adjective",
     "definition": "Leicht anpassungsfähig; nicht starr."
+  },
+  "Flexibilität": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Die Fähigkeit, sich leicht anzupassen."
   },
   "fliehen": {
     "type": "verb",
@@ -1584,6 +2188,10 @@
   "folgende": {
     "type": "adjective",
     "definition": "Als Nächstes kommend; danach stehend."
+  },
+  "folglich": {
+    "type": "adverb",
+    "definition": "Deshalb; als Folge davon."
   },
   "fordern": {
     "type": "verb",
@@ -1629,6 +2237,10 @@
     "article": "der",
     "definition": "Eine positive Entwicklung hin zu einem besseren Zustand."
   },
+  "fortsetzen": {
+    "type": "verb",
+    "definition": "Weitermachen; nicht unterbrechen."
+  },
   "Forum": {
     "type": "noun",
     "genus": "neuter",
@@ -1647,11 +2259,25 @@
     "article": "der",
     "definition": "Ein Mann, der beruflich Fotos macht."
   },
+  "französisch": {
+    "type": "adjective",
+    "definition": "Aus Frankreich."
+  },
   "Freiheit": {
     "type": "noun",
     "genus": "feminine",
     "article": "die",
     "definition": "Der Zustand, frei von Zwang handeln zu können."
+  },
+  "Fremdsprache": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Eine Sprache, die man lernt und die nicht die eigene ist."
+  },
+  "fremdsprachlich": {
+    "type": "adjective",
+    "definition": "Eine Fremdsprache betreffend."
   },
   "fressen": {
     "type": "verb",
@@ -1705,9 +2331,29 @@
     "article": "das",
     "definition": "Eine Stelle, bei der verlorene Gegenstände abgegeben werden."
   },
+  "fünft": {
+    "type": "adjective",
+    "definition": "An der fünften Stelle."
+  },
   "funktionieren": {
     "type": "verb",
     "definition": "Richtig arbeiten oder laufen, wie es soll."
+  },
+  "funktionierend": {
+    "type": "adjective",
+    "definition": "So, dass es klappt und arbeitet."
+  },
+  "Furcht": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Das Gefühl der Angst."
+  },
+  "Fußballspieler": {
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der",
+    "definition": "Jemand, der Fußball spielt."
   },
   "Fußgänger": {
     "type": "noun",
@@ -1770,6 +2416,12 @@
     "genus": "neuter",
     "article": "das",
     "definition": "Ein Stoff, der weder fest noch flüssig ist und sich ausbreitet."
+  },
+  "Gastarbeiter": {
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der",
+    "definition": "Ein Arbeiter, der früher aus dem Ausland nach Deutschland kam, um dort zu arbeiten."
   },
   "Gasthaus": {
     "type": "noun",
@@ -1883,6 +2535,10 @@
     "article": "das",
     "definition": "Das genaue Umgekehrte von etwas."
   },
+  "gegenwärtig": {
+    "type": "adjective",
+    "definition": "Gerade jetzt; aktuell."
+  },
   "Gehalt": {
     "type": "noun",
     "genus": "neuter",
@@ -1894,6 +2550,18 @@
     "genus": "neuter",
     "article": "das",
     "definition": "Etwas, das nur wenigen bekannt ist und verborgen bleibt."
+  },
+  "Gehirn": {
+    "type": "noun",
+    "genus": "neuter",
+    "article": "das",
+    "definition": "Das Organ im Kopf, mit dem wir denken."
+  },
+  "Geist": {
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der",
+    "definition": "Das Denken des Menschen; auch: ein Wesen ohne Körper."
   },
   "Gelegenheit": {
     "type": "noun",
@@ -2049,6 +2717,12 @@
     "type": "adjective",
     "definition": "Genau so wie etwas anderes; nicht verschieden."
   },
+  "Globalisierung": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Dass Länder und Firmen auf der ganzen Welt miteinander handeln und verbunden sind."
+  },
   "Gold": {
     "type": "noun",
     "genus": "neuter",
@@ -2116,6 +2790,12 @@
   "gründen": {
     "type": "verb",
     "definition": "Etwas Neues schaffen, z. B. eine Firma oder einen Verein."
+  },
+  "Grundsprache": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Die Sprache, die man als Basis lernt."
   },
   "Grundstück": {
     "type": "noun",
@@ -2207,6 +2887,12 @@
     "type": "adjective",
     "definition": "Oft; viele Male hintereinander."
   },
+  "Hauptgrund": {
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der",
+    "definition": "Der wichtigste Grund für etwas."
+  },
   "Hausmeister": {
     "type": "noun",
     "genus": "masculine",
@@ -2235,6 +2921,10 @@
     "type": "verb",
     "definition": "Etwas von unten nach oben bewegen."
   },
+  "heikel": {
+    "type": "adjective",
+    "definition": "Schwierig und leicht falsch zu machen."
+  },
   "Heim": {
     "type": "noun",
     "genus": "neuter",
@@ -2257,6 +2947,10 @@
     "article": "der",
     "definition": "Eine Person, die durch mutige Taten bewundert wird."
   },
+  "herausfinden": {
+    "type": "verb",
+    "definition": "Etwas Neues entdecken; eine Antwort finden."
+  },
   "Herkunft": {
     "type": "noun",
     "genus": "feminine",
@@ -2269,11 +2963,23 @@
     "article": "der",
     "definition": "Ein Unternehmen, das Produkte produziert."
   },
+  "herunterladen": {
+    "type": "verb",
+    "definition": "Eine Datei aus dem Internet auf das Gerät holen."
+  },
   "Herz": {
     "type": "noun",
     "genus": "neuter",
     "article": "das",
     "definition": "Das Organ, das das Blut durch den Körper pumpt."
+  },
+  "hilfreich": {
+    "type": "adjective",
+    "definition": "So, dass es hilft; nützlich."
+  },
+  "hilfsbereit": {
+    "type": "adjective",
+    "definition": "Gern bereit, anderen zu helfen."
   },
   "hinterlassen": {
     "type": "verb",
@@ -2284,6 +2990,10 @@
     "genus": "masculine",
     "article": "der",
     "definition": "Eine Information, die auf etwas Wichtiges aufmerksam macht."
+  },
+  "hinweisen": {
+    "type": "verb",
+    "definition": "Jemanden auf etwas aufmerksam machen."
   },
   "Hitze": {
     "type": "noun",
@@ -2303,6 +3013,10 @@
     "article": "die",
     "definition": "Der Abstand von unten nach oben."
   },
+  "höhen": {
+    "type": "verb",
+    "definition": "Höher machen; steigern."
+  },
   "Holz": {
     "type": "noun",
     "genus": "neuter",
@@ -2314,6 +3028,12 @@
     "genus": "masculine",
     "article": "der",
     "definition": "Eine süße Substanz, die von Bienen hergestellt wird."
+  },
+  "Horizont": {
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der",
+    "definition": "Die Linie, wo Himmel und Erde sich zu treffen scheinen; auch: sein Wissen und seine Erfahrungen."
   },
   "Hügel": {
     "type": "noun",
@@ -2343,11 +3063,41 @@
     "article": "die",
     "definition": "Ein kleines, einfaches Gebäude, oft aus Holz."
   },
+  "Idol": {
+    "type": "noun",
+    "genus": "neuter",
+    "article": "das",
+    "definition": "Jemand, den man bewundert und nachahmen will."
+  },
+  "ignorieren": {
+    "type": "verb",
+    "definition": "So tun, als ob man etwas nicht merkt."
+  },
+  "Image": {
+    "type": "noun",
+    "genus": "neuter",
+    "article": "das",
+    "definition": "Das Bild, das andere von einer Person oder Firma haben."
+  },
+  "imitieren": {
+    "type": "verb",
+    "definition": "Nachmachen; wie ein anderer tun."
+  },
   "Import": {
     "type": "noun",
     "genus": "masculine",
     "article": "der",
     "definition": "Die Einfuhr von Waren aus dem Ausland."
+  },
+  "Individualität": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Das Besondere an jedem einzelnen Menschen."
+  },
+  "individuell": {
+    "type": "adjective",
+    "definition": "Auf einen einzelnen Menschen zugeschnitten."
   },
   "Industrie": {
     "type": "noun",
@@ -2355,11 +3105,27 @@
     "article": "die",
     "definition": "Der Wirtschaftszweig, der Waren in großen Mengen herstellt."
   },
+  "industriell": {
+    "type": "adjective",
+    "definition": "Die Industrie betreffend; mit Maschinen gemacht."
+  },
   "Infektion": {
     "type": "noun",
     "genus": "feminine",
     "article": "die",
     "definition": "Das Eindringen von Krankheitserregern in den Körper."
+  },
+  "Info": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Kurzinformation; eine kurze Auskunft."
+  },
+  "Informatik": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Die Wissenschaft von Computern und Programmen."
   },
   "informieren": {
     "type": "verb",
@@ -2380,6 +3146,12 @@
   "innen": {
     "type": "adverb",
     "definition": "Auf der inneren Seite; drinnen."
+  },
+  "Innovation": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Eine neue Idee oder Erfindung, die etwas besser macht."
   },
   "Inserat": {
     "type": "noun",
@@ -2425,9 +3197,21 @@
     "article": "der",
     "definition": "Ein Kurs, der in kurzer Zeit besonders viel Stoff vermittelt."
   },
+  "investieren": {
+    "type": "verb",
+    "definition": "Geld oder Zeit einsetzen, um später mehr zu bekommen."
+  },
   "inzwischen": {
     "type": "adverb",
     "definition": "In der Zeit dazwischen; mittlerweile."
+  },
+  "jährig": {
+    "type": "adjective",
+    "definition": "Ein Jahr alt oder dauernd."
+  },
+  "jetzig": {
+    "type": "adjective",
+    "definition": "Jetzt gerade so; aktuell."
   },
   "Jugend": {
     "type": "noun",
@@ -2440,6 +3224,10 @@
     "genus": "feminine",
     "article": "die",
     "definition": "Eine preiswerte Unterkunft, meist für junge Reisende."
+  },
+  "jugendlich": {
+    "type": "adjective",
+    "definition": "Im Teenager-Alter; jung aussehend."
   },
   "Kabel": {
     "type": "noun",
@@ -2470,6 +3258,12 @@
     "genus": "feminine",
     "article": "die",
     "definition": "Eine sehr niedrige Temperatur."
+  },
+  "Kampagne": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Eine geplante Aktion über längere Zeit, oft für Werbung oder Politik."
   },
   "Kampf": {
     "type": "noun",
@@ -2535,6 +3329,12 @@
     "article": "die",
     "definition": "Ein sehr schweres, oft plötzliches Unglück."
   },
+  "Kategorie": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Eine Gruppe, in die man Dinge nach gemeinsamen Merkmalen ordnet."
+  },
   "Kauf": {
     "type": "noun",
     "genus": "masculine",
@@ -2553,6 +3353,12 @@
     "article": "die",
     "definition": "Eine Frau, die etwas kauft."
   },
+  "Kenntnis": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Das Wissen über etwas."
+  },
   "Kenntnisse": {
     "type": "noun",
     "genus": "feminine",
@@ -2570,6 +3376,18 @@
     "genus": "feminine",
     "article": "die",
     "definition": "Ein Stab aus Wachs mit einem Docht zum Anzünden."
+  },
+  "Kinderarzt": {
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der",
+    "definition": "Ein Arzt für Kinder."
+  },
+  "Kinderbetreuung": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Wenn jemand auf die Kinder aufpasst, während die Eltern arbeiten."
   },
   "Kindheit": {
     "type": "noun",
@@ -2673,17 +3491,43 @@
     "article": "der",
     "definition": "Ein kleiner runder Verschluss an Kleidung oder ein Schaltelement."
   },
+  "knüpfen": {
+    "type": "verb",
+    "definition": "Kontakte verbinden; auch: Knoten machen."
+  },
+  "Kombination": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Mehrere Dinge zusammen, die gut zueinanderpassen."
+  },
   "Kommunikation": {
     "type": "noun",
     "genus": "feminine",
     "article": "die",
     "definition": "Der Austausch von Informationen zwischen Menschen."
   },
+  "Kommunikationsfähigkeit": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Die Fähigkeit, gut mit anderen zu sprechen und zu verstehen."
+  },
+  "komplex": {
+    "type": "adjective",
+    "definition": "Aus vielen Teilen bestehend; nicht einfach."
+  },
   "Kompromiss": {
     "type": "noun",
     "genus": "masculine",
     "article": "der",
     "definition": "Eine Einigung, bei der beide Seiten nachgeben."
+  },
+  "Kondition": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Die körperliche Verfassung; auch: eine Bedingung."
   },
   "Konferenz": {
     "type": "noun",
@@ -2709,6 +3553,12 @@
     "article": "die",
     "definition": "Andere Anbieter oder Personen, die um dasselbe Ziel wetteifern."
   },
+  "Konstruktion": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Der Aufbau oder die Bauweise von etwas."
+  },
   "Konsulat": {
     "type": "noun",
     "genus": "neuter",
@@ -2719,6 +3569,28 @@
     "type": "verb",
     "definition": "Waren kaufen und verbrauchen."
   },
+  "Kontrolle": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Wenn man prüft, ob alles richtig ist; auch: die Macht über etwas."
+  },
+  "kontrovers": {
+    "type": "adjective",
+    "definition": "So, dass die Meinungen weit auseinandergehen."
+  },
+  "Kontroverse": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Ein Streit über eine strittige Frage."
+  },
+  "Konzentration": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Wenn man seine Aufmerksamkeit ganz auf etwas richtet."
+  },
   "kopieren": {
     "type": "verb",
     "definition": "Etwas genau nachmachen oder vervielfältigen."
@@ -2728,6 +3600,14 @@
     "genus": "masculine",
     "article": "der",
     "definition": "Der physische Leib eines Menschen oder Tieres."
+  },
+  "körperlich": {
+    "type": "adjective",
+    "definition": "Den Körper betreffend."
+  },
+  "kostenlos": {
+    "type": "adjective",
+    "definition": "Ohne Geld bezahlen zu müssen; gratis."
   },
   "Kostüm": {
     "type": "noun",
@@ -2770,6 +3650,18 @@
     "genus": "masculine",
     "article": "der",
     "definition": "Ein Fahrzeug, das kranke oder verletzte Menschen ins Krankenhaus bringt."
+  },
+  "Krankheit": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Wenn Körper oder Seele nicht gesund sind."
+  },
+  "Kreativität": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Die Fähigkeit, neue Ideen zu haben."
   },
   "Kreis": {
     "type": "noun",
@@ -2935,6 +3827,12 @@
     "article": "der",
     "definition": "Eine schriftliche Übersicht über den bisherigen beruflichen und schulischen Werdegang."
   },
+  "Lebewesen": {
+    "type": "noun",
+    "genus": "neuter",
+    "article": "das",
+    "definition": "Ein Tier, eine Pflanze oder ein Mensch; alles, was lebt."
+  },
   "Leder": {
     "type": "noun",
     "genus": "neuter",
@@ -3001,6 +3899,10 @@
     "article": "die",
     "definition": "Eine Frau, die etwas lernt."
   },
+  "leugnen": {
+    "type": "verb",
+    "definition": "Sagen, dass etwas nicht wahr ist, obwohl es stimmt."
+  },
   "Lexikon": {
     "type": "noun",
     "genus": "neuter",
@@ -3063,6 +3965,12 @@
     "type": "verb",
     "definition": "Für eine Aufgabe oder ein Problem die Antwort finden."
   },
+  "Lücke": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Eine Öffnung; auch: etwas, das fehlt."
+  },
   "Luft": {
     "type": "noun",
     "genus": "feminine",
@@ -3075,11 +3983,21 @@
     "article": "die",
     "definition": "Das Verlangen oder die Freude, etwas zu tun."
   },
+  "Luxus": {
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der",
+    "definition": "Teure, schöne Dinge, die man nicht unbedingt braucht."
+  },
   "Macht": {
     "type": "noun",
     "genus": "feminine",
     "article": "die",
     "definition": "Die Fähigkeit, andere zu beeinflussen oder zu beherrschen."
+  },
+  "mächtig": {
+    "type": "adjective",
+    "definition": "Mit viel Macht oder Kraft."
   },
   "Magazin": {
     "type": "noun",
@@ -3105,11 +4023,25 @@
     "article": "die",
     "definition": "Die umgangssprachliche, vertraute Bezeichnung für die Mutter."
   },
+  "Management": {
+    "type": "noun",
+    "genus": "neuter",
+    "article": "das",
+    "definition": "Die Leitung und Planung einer Firma."
+  },
   "Mangel": {
     "type": "noun",
     "genus": "masculine",
     "article": "der",
     "definition": "Das Fehlen einer notwendigen Sache oder Eigenschaft."
+  },
+  "mangeln": {
+    "type": "verb",
+    "definition": "Fehlen; nicht genug vorhanden sein."
+  },
+  "manipulieren": {
+    "type": "verb",
+    "definition": "Jemanden heimlich so beeinflussen, dass er tut, was man will."
   },
   "Mannschaft": {
     "type": "noun",
@@ -3151,6 +4083,10 @@
     "article": "die",
     "definition": "Ein süßer Aufstrich aus gekochtem Obst."
   },
+  "massiv": {
+    "type": "adjective",
+    "definition": "Sehr groß, schwer oder stark."
+  },
   "Material": {
     "type": "noun",
     "genus": "neuter",
@@ -3186,6 +4122,12 @@
     "genus": "neuter",
     "article": "das",
     "definition": "Ein Mittel zur Behandlung von Krankheiten."
+  },
+  "Medium": {
+    "type": "noun",
+    "genus": "neuter",
+    "article": "das",
+    "definition": "Ein Mittel, um Informationen zu verbreiten, wie Zeitung oder Internet."
   },
   "Medizin": {
     "type": "noun",
@@ -3244,6 +4186,26 @@
     "genus": "feminine",
     "article": "die",
     "definition": "Die Kantine an einer Universität, in der Studierende essen."
+  },
+  "menschlich": {
+    "type": "adjective",
+    "definition": "Zum Menschen gehörend; wie ein Mensch."
+  },
+  "Menschlichkeit": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Mitmenschliche Freundlichkeit und Verständnis."
+  },
+  "mental": {
+    "type": "adjective",
+    "definition": "Das Denken und die Seele betreffend."
+  },
+  "Mentalität": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Die typische Denkweise einer Person oder eines Volkes."
   },
   "Menü": {
     "type": "noun",
@@ -3307,6 +4269,12 @@
     "type": "verb",
     "definition": "Verschiedene Dinge zusammentun, sodass sie sich verbinden."
   },
+  "Mischung": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Mehrere Dinge zusammengemischt."
+  },
   "Mitarbeiter": {
     "type": "noun",
     "genus": "masculine",
@@ -3324,6 +4292,10 @@
     "genus": "neuter",
     "article": "das",
     "definition": "Jemand, der zu einer Gruppe oder Organisation gehört."
+  },
+  "mitteilen": {
+    "type": "verb",
+    "definition": "Jemandem etwas sagen; informieren."
   },
   "mitten": {
     "type": "adverb",
@@ -3347,6 +4319,18 @@
     "article": "das",
     "definition": "Ein vereinfachtes Abbild oder ein Vorbild für etwas."
   },
+  "Moderne": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Die heutige, neue Zeit und ihre Kunst."
+  },
+  "Möglichkeit": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Etwas, das man tun kann; ein Weg, wie etwas geht."
+  },
   "Mond": {
     "type": "noun",
     "genus": "masculine",
@@ -3358,6 +4342,12 @@
     "genus": "masculine",
     "article": "der",
     "definition": "Der Bildschirm eines Computers oder Geräts."
+  },
+  "Motiv": {
+    "type": "noun",
+    "genus": "neuter",
+    "article": "das",
+    "definition": "Der Grund, warum jemand etwas tut; auch: das Thema eines Bildes."
   },
   "Motor": {
     "type": "noun",
@@ -3383,6 +4373,10 @@
     "article": "die",
     "definition": "Die regelmäßige Abholung des Mülls durch die Gemeinde."
   },
+  "multikulturell": {
+    "type": "adjective",
+    "definition": "Mit vielen Kulturen zusammen."
+  },
   "Münze": {
     "type": "noun",
     "genus": "feminine",
@@ -3406,6 +4400,20 @@
     "genus": "masculine",
     "article": "der",
     "definition": "Die Fähigkeit, sich trotz Angst einer Gefahr zu stellen."
+  },
+  "Muttersprache": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Die Sprache, die man als erstes gelernt hat."
+  },
+  "nachahmen": {
+    "type": "verb",
+    "definition": "Genau so tun wie ein anderer."
+  },
+  "nachdenken": {
+    "type": "verb",
+    "definition": "Über etwas gründlich nachdenken; sich Gedanken machen."
   },
   "Nachfrage": {
     "type": "noun",
@@ -3459,11 +4467,23 @@
     "article": "die",
     "definition": "Der Körperteil zum Riechen und Atmen."
   },
+  "Nazi": {
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der",
+    "definition": "Ein Anhänger der Nationalsozialisten im Deutschland der 1930er und 1940er Jahre."
+  },
   "Nebel": {
     "type": "noun",
     "genus": "masculine",
     "article": "der",
     "definition": "Feine Wassertröpfchen in der Luft, die die Sicht einschränken."
+  },
+  "Nebenwirkung": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Eine ungewollte Wirkung, oft von Medikamenten."
   },
   "Neffe": {
     "type": "noun",
@@ -3517,6 +4537,12 @@
     "article": "die",
     "definition": "Eine Frau, die nicht raucht."
   },
+  "Niveau": {
+    "type": "noun",
+    "genus": "neuter",
+    "article": "das",
+    "definition": "Die Höhe oder Qualität von etwas."
+  },
   "Nomen": {
     "type": "noun",
     "genus": "neuter",
@@ -3545,6 +4571,10 @@
     "article": "die",
     "definition": "Eine kurze schriftliche Aufzeichnung."
   },
+  "notwendig": {
+    "type": "adjective",
+    "definition": "So, dass man es unbedingt braucht."
+  },
   "Nudel": {
     "type": "noun",
     "genus": "feminine",
@@ -3563,9 +4593,25 @@
     "type": "adjective",
     "definition": "So, dass es hilft und einen Vorteil bringt."
   },
+  "Nutzung": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Wenn man etwas benutzt."
+  },
+  "obligatorisch": {
+    "type": "adjective",
+    "definition": "Pflicht; man muss es tun."
+  },
   "offen": {
     "type": "adjective",
     "definition": "Nicht geschlossen; man kann hinein oder hinaus."
+  },
+  "Ökonomie": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Die Wirtschaft und die Wissenschaft davon."
   },
   "Onkel": {
     "type": "noun",
@@ -3595,6 +4641,12 @@
     "article": "das",
     "definition": "Jemand, der durch eine Tat oder ein Unglück geschädigt wurde."
   },
+  "Option": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Eine von mehreren Möglichkeiten."
+  },
   "Orange": {
     "type": "noun",
     "genus": "feminine",
@@ -3621,6 +4673,16 @@
     "type": "verb",
     "definition": "Etwas planen und vorbereiten, damit es gut abläuft."
   },
+  "Organismus": {
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der",
+    "definition": "Ein lebendiger Körper mit allen seinen Teilen."
+  },
+  "orientieren": {
+    "type": "verb",
+    "definition": "Sich zurechtfinden; sich an etwas ausrichten."
+  },
   "Original": {
     "type": "noun",
     "genus": "neuter",
@@ -3633,11 +4695,31 @@
     "article": "der",
     "definition": "Ein sehr großes Meer."
   },
+  "Pädagoge": {
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der",
+    "definition": "Jemand, der beruflich Kindern oder Erwachsenen etwas beibringt."
+  },
+  "pädagogisch": {
+    "type": "adjective",
+    "definition": "Die Erziehung und Bildung betreffend."
+  },
+  "Panik": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Plötzliche große Angst mit unkontrollierten Reaktionen."
+  },
   "Panne": {
     "type": "noun",
     "genus": "feminine",
     "article": "die",
     "definition": "Ein technischer Defekt, meist an einem Fahrzeug."
+  },
+  "passend": {
+    "type": "adjective",
+    "definition": "Gut zu etwas passend; richtig ausgesucht."
   },
   "Pech": {
     "type": "noun",
@@ -3666,6 +4748,22 @@
     "genus": "feminine",
     "article": "die",
     "definition": "Die persönlichen Daten wie Name, Geburtsdatum und Adresse."
+  },
+  "persönlich": {
+    "type": "adjective",
+    "definition": "Zu einer Person gehörend; privat und eigen."
+  },
+  "Persönlichkeit": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Die Eigenart eines Menschen; seine ganze Art."
+  },
+  "Pestizid": {
+    "type": "noun",
+    "genus": "neuter",
+    "article": "das",
+    "definition": "Ein Gift, das Schädlinge von Pflanzen fernhält."
   },
   "Pfeffer": {
     "type": "noun",
@@ -3719,6 +4817,12 @@
     "article": "das",
     "definition": "Eine Gewichtseinheit von einem halben Kilogramm."
   },
+  "Phrase": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Eine feste Wendung aus mehreren Wörtern."
+  },
   "Planung": {
     "type": "noun",
     "genus": "feminine",
@@ -3753,6 +4857,18 @@
     "type": "adjective",
     "definition": "Bei vielen Menschen sehr beliebt und bekannt."
   },
+  "Popularität": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Wie bekannt und beliebt etwas ist."
+  },
+  "Population": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Alle Lebewesen einer Art in einem Gebiet."
+  },
   "Portion": {
     "type": "noun",
     "genus": "feminine",
@@ -3762,6 +4878,16 @@
   "positiv": {
     "type": "adjective",
     "definition": "Gut, angenehm oder zustimmend; nicht negativ."
+  },
+  "potenziell": {
+    "type": "adjective",
+    "definition": "Möglich; eventuell vorhanden."
+  },
+  "Praktikantin": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Eine Frau, die ein Praktikum macht."
   },
   "Präsentation": {
     "type": "noun",
@@ -3783,15 +4909,39 @@
     "type": "adjective",
     "definition": "Nur für eine Person oder Familie; nicht öffentlich."
   },
+  "Privatleben": {
+    "type": "noun",
+    "genus": "neuter",
+    "article": "das",
+    "definition": "Das Leben außerhalb der Arbeit und der Öffentlichkeit."
+  },
   "probieren": {
     "type": "verb",
     "definition": "Etwas versuchen; Essen kosten, um den Geschmack zu prüfen."
+  },
+  "problematisch": {
+    "type": "adjective",
+    "definition": "So, dass es Schwierigkeiten macht."
+  },
+  "problemlos": {
+    "type": "adjective",
+    "definition": "Ohne Schwierigkeiten."
   },
   "Produktion": {
     "type": "noun",
     "genus": "feminine",
     "article": "die",
     "definition": "Die Herstellung von Waren oder Gütern."
+  },
+  "produktiv": {
+    "type": "adjective",
+    "definition": "So, dass es etwas Nützliches hervorbringt."
+  },
+  "Produktivität": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Wie viel man in einer bestimmten Zeit schafft."
   },
   "produzieren": {
     "type": "verb",
@@ -3815,9 +4965,19 @@
     "article": "die",
     "definition": "Eine Sportlerin, die ihren Sport beruflich ausübt."
   },
+  "profitieren": {
+    "type": "verb",
+    "definition": "Einen Vorteil aus etwas ziehen."
+  },
   "protestieren": {
     "type": "verb",
     "definition": "Laut sagen oder zeigen, dass man gegen etwas ist."
+  },
+  "Prozentzahl": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Eine Zahl in Prozent, wie 25 %."
   },
   "Prozess": {
     "type": "noun",
@@ -3828,6 +4988,10 @@
   "prüfen": {
     "type": "verb",
     "definition": "Genau ansehen, ob etwas richtig oder in Ordnung ist."
+  },
+  "psychisch": {
+    "type": "adjective",
+    "definition": "Die Seele oder das Denken betreffend."
   },
   "Publikum": {
     "type": "noun",
@@ -3889,11 +5053,27 @@
     "article": "der",
     "definition": "Die äußerste Kante einer Fläche oder eines Gegenstands."
   },
+  "rasant": {
+    "type": "adjective",
+    "definition": "Sehr schnell."
+  },
   "Rasen": {
     "type": "noun",
     "genus": "masculine",
     "article": "der",
     "definition": "Eine mit kurzem Gras bewachsene Fläche."
+  },
+  "Rassismus": {
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der",
+    "definition": "Wenn Menschen wegen ihrer Herkunft oder Hautfarbe schlecht behandelt werden."
+  },
+  "Ratschlag": {
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der",
+    "definition": "Ein Hinweis, was man in einer Lage tun sollte."
   },
   "reagieren": {
     "type": "verb",
@@ -3924,6 +5104,12 @@
   "rechnen": {
     "type": "verb",
     "definition": "Mit Zahlen arbeiten, um ein Ergebnis zu finden."
+  },
+  "Reduktion": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Wenn etwas weniger oder kleiner wird."
   },
   "reduzieren": {
     "type": "verb",
@@ -3956,6 +5142,12 @@
   "regeln": {
     "type": "verb",
     "definition": "Etwas in Ordnung bringen oder festlegen, wie es läuft."
+  },
+  "Regierung": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Die Gruppe von Menschen, die ein Land führt."
   },
   "Region": {
     "type": "noun",
@@ -4103,6 +5295,10 @@
     "article": "die",
     "definition": "Die Nummer, unter der man jemanden telefonisch erreicht."
   },
+  "ruinieren": {
+    "type": "verb",
+    "definition": "Kaputt machen; zerstören."
+  },
   "Rundfunk": {
     "type": "noun",
     "genus": "masculine",
@@ -4173,6 +5369,10 @@
     "article": "der",
     "definition": "Etwas, das kaputt oder schlechter geworden ist; ein Verlust."
   },
+  "schädlich": {
+    "type": "adjective",
+    "definition": "So, dass es Schaden macht; gefährlich für etwas."
+  },
   "schaffen": {
     "type": "verb",
     "definition": "Eine schwierige Aufgabe erfolgreich zu Ende bringen."
@@ -4190,6 +5390,12 @@
   "schätzen": {
     "type": "verb",
     "definition": "Ungefähr sagen, wie viel etwas ist; auch: jemanden mögen."
+  },
+  "Schaubild": {
+    "type": "noun",
+    "genus": "neuter",
+    "article": "das",
+    "definition": "Ein Bild, das Zahlen oder Zusammenhänge zeigt."
   },
   "schauen": {
     "type": "verb",
@@ -4234,6 +5440,12 @@
     "genus": "feminine",
     "article": "die",
     "definition": "Ein Werkzeug mit zwei Klingen zum Schneiden."
+  },
+  "Schicht": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Eine Lage über oder unter einer anderen; auch: die Arbeitszeit in einem Betrieb."
   },
   "schieben": {
     "type": "verb",
@@ -4327,6 +5539,10 @@
     "article": "der",
     "definition": "Eine einzelne Bewegung der Beine beim Gehen."
   },
+  "schüchtern": {
+    "type": "adjective",
+    "definition": "Unsicher im Kontakt mit anderen; leise."
+  },
   "Schuld": {
     "type": "noun",
     "genus": "feminine",
@@ -4344,6 +5560,18 @@
     "genus": "feminine",
     "article": "die",
     "definition": "Ein Mädchen oder eine Frau, die eine Schule besucht."
+  },
+  "Schulkind": {
+    "type": "noun",
+    "genus": "neuter",
+    "article": "das",
+    "definition": "Ein Kind, das zur Schule geht."
+  },
+  "Schulsystem": {
+    "type": "noun",
+    "genus": "neuter",
+    "article": "das",
+    "definition": "Alle Schulen eines Landes und wie sie organisiert sind."
   },
   "Schulter": {
     "type": "noun",
@@ -4375,6 +5603,10 @@
     "type": "adjective",
     "definition": "Mit wenig Kraft; nicht stark."
   },
+  "schwächen": {
+    "type": "verb",
+    "definition": "Schwächer machen."
+  },
   "Schwangerschaft": {
     "type": "noun",
     "genus": "feminine",
@@ -4384,6 +5616,16 @@
   "schweigen": {
     "type": "verb",
     "definition": "Nichts sagen; ruhig sein."
+  },
+  "Schwerpunkt": {
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der",
+    "definition": "Der wichtigste Teil, auf den man achtet."
+  },
+  "schwierig": {
+    "type": "adjective",
+    "definition": "Nicht einfach; es braucht viel Mühe."
   },
   "Schwierigkeit": {
     "type": "noun",
@@ -4431,11 +5673,21 @@
     "article": "die",
     "definition": "Ältere Menschen, meist im Rentenalter."
   },
+  "Senkung": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Wenn etwas weniger wird oder tiefer geht."
+  },
   "Serie": {
     "type": "noun",
     "genus": "feminine",
     "article": "die",
     "definition": "Eine Reihe von zusammengehörenden Folgen oder Ausgaben."
+  },
+  "seriös": {
+    "type": "adjective",
+    "definition": "Ernsthaft und vertrauenswürdig."
   },
   "sichern": {
     "type": "verb",
@@ -4477,11 +5729,33 @@
     "type": "adjective",
     "definition": "So, dass es Sinn ergibt und nützlich ist."
   },
+  "Sitte": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Eine Gewohnheit oder Regel, wie man sich verhält."
+  },
   "Sitz": {
     "type": "noun",
     "genus": "masculine",
     "article": "der",
     "definition": "Ein Platz zum Sitzen oder der Standort einer Einrichtung."
+  },
+  "Skandal": {
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der",
+    "definition": "Ein Ereignis, das viele empörend finden."
+  },
+  "skeptisch": {
+    "type": "adjective",
+    "definition": "Voller Zweifel; nicht leicht überzeugt."
+  },
+  "Slogan": {
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der",
+    "definition": "Ein kurzer Satz, der sich leicht merken lässt, oft für Werbung."
   },
   "Socke": {
     "type": "noun",
@@ -4494,6 +5768,12 @@
     "genus": "feminine",
     "article": "die",
     "definition": "Die Programme, die auf einem Computer laufen."
+  },
+  "Solidarität": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Dass man zu anderen hält und sie unterstützt."
   },
   "sondern": {
     "type": "conjunction",
@@ -4531,17 +5811,35 @@
     "type": "adjective",
     "definition": "Aus Spanien oder zur Sprache Spaniens gehörend."
   },
+  "Spannung": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Das Gefühl, dass etwas passieren wird; auch: elektrische Kraft."
+  },
   "Speisewagen": {
     "type": "noun",
     "genus": "masculine",
     "article": "der",
     "definition": "Ein Zugwagen, in dem man essen und trinken kann."
   },
+  "Spezialist": {
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der",
+    "definition": "Jemand, der auf einem Gebiet besonders viel weiß."
+  },
   "Spiegel": {
     "type": "noun",
     "genus": "masculine",
     "article": "der",
     "definition": "Eine glatte Fläche, in der man sich selbst sehen kann."
+  },
+  "Spielplatz": {
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der",
+    "definition": "Ein Ort mit Spielgeräten, besonders für Kinder."
   },
   "Spielzeug": {
     "type": "noun",
@@ -4561,6 +5859,18 @@
     "article": "die",
     "definition": "Eine Frau, die aktiv und regelmäßig Sport treibt."
   },
+  "Sprachkenntnis": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Das Wissen und Können in einer Sprache."
+  },
+  "Sprachkurs": {
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der",
+    "definition": "Ein Kurs, in dem man eine Sprache lernt."
+  },
   "springen": {
     "type": "verb",
     "definition": "Sich mit den Beinen kräftig vom Boden abdrücken."
@@ -4570,6 +5880,12 @@
     "genus": "feminine",
     "article": "die",
     "definition": "Ein medizinisches Gerät zum Verabreichen von Flüssigkeit unter die Haut."
+  },
+  "Spruch": {
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der",
+    "definition": "Ein kurzer Satz mit Bedeutung; auch ein Merksatz."
   },
   "spülen": {
     "type": "verb",
@@ -4584,6 +5900,10 @@
   "spüren": {
     "type": "verb",
     "definition": "Etwas mit dem Körper oder mit den Gefühlen merken."
+  },
+  "stabil": {
+    "type": "adjective",
+    "definition": "Fest und nicht leicht kaputt zu machen."
   },
   "Stadion": {
     "type": "noun",
@@ -4633,6 +5953,10 @@
     "article": "die",
     "definition": "Eine Zusammenstellung von Zahlen und Daten zu einem Thema."
   },
+  "stattfinden": {
+    "type": "verb",
+    "definition": "An einem Ort und zu einer Zeit geschehen."
+  },
   "Stau": {
     "type": "noun",
     "genus": "masculine",
@@ -4676,6 +6000,16 @@
   "steigen": {
     "type": "verb",
     "definition": "Nach oben gehen; höher oder mehr werden."
+  },
+  "steigend": {
+    "type": "adjective",
+    "definition": "Immer höher werdend."
+  },
+  "Steigerung": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Wenn etwas mehr oder besser wird."
   },
   "Stein": {
     "type": "noun",
@@ -4807,6 +6141,10 @@
     "article": "der",
     "definition": "Eine starke körperliche oder seelische Belastung."
   },
+  "stressig": {
+    "type": "adjective",
+    "definition": "Voller Stress; anstrengend."
+  },
   "Strom": {
     "type": "noun",
     "genus": "masculine",
@@ -4824,6 +6162,12 @@
     "genus": "feminine",
     "article": "die",
     "definition": "Eine wissenschaftliche Untersuchung zu einem bestimmten Thema."
+  },
+  "Studiengebühr": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Geld, das man für ein Studium bezahlen muss."
   },
   "Studio": {
     "type": "noun",
@@ -4882,6 +6226,10 @@
     "genus": "neuter",
     "article": "das",
     "definition": "Ein geordnetes Ganzes aus zusammenwirkenden Teilen."
+  },
+  "systematisch": {
+    "type": "adjective",
+    "definition": "Nach einem klaren Plan vorgehend."
   },
   "Szene": {
     "type": "noun",
@@ -4969,11 +6317,25 @@
     "article": "die",
     "definition": "Die Anwendung wissenschaftlicher Erkenntnisse zur Herstellung von Geräten."
   },
+  "technisch": {
+    "type": "adjective",
+    "definition": "Die Technik betreffend; mit Maschinen zu tun habend."
+  },
   "Technologie": {
     "type": "noun",
     "genus": "feminine",
     "article": "die",
     "definition": "Die Gesamtheit technischer Verfahren und Kenntnisse eines Bereichs."
+  },
+  "technologisch": {
+    "type": "adjective",
+    "definition": "Die Technologie betreffend."
+  },
+  "Teenager": {
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der",
+    "definition": "Ein junger Mensch zwischen 13 und 19 Jahren."
   },
   "Teilnahme": {
     "type": "noun",
@@ -5032,6 +6394,12 @@
   "testen": {
     "type": "verb",
     "definition": "Ausprobieren, ob etwas funktioniert oder gut ist."
+  },
+  "Teufelskreis": {
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der",
+    "definition": "Eine Lage, in der ein Problem das nächste auslöst und wieder zum ersten führt."
   },
   "Theorie": {
     "type": "noun",
@@ -5163,6 +6531,10 @@
     "type": "verb",
     "definition": "Mit einem Fahrzeug über jemanden oder etwas fahren."
   },
+  "übergewichtig": {
+    "type": "adjective",
+    "definition": "Mehr wiegend, als gesund ist."
+  },
   "überholen": {
     "type": "verb",
     "definition": "An einem langsameren Fahrzeug vorbeifahren."
@@ -5170,6 +6542,10 @@
   "überlegen": {
     "type": "verb",
     "definition": "Über etwas nachdenken, bevor man entscheidet."
+  },
+  "übermitteln": {
+    "type": "verb",
+    "definition": "Eine Nachricht weitergeben."
   },
   "Übernachtung": {
     "type": "noun",
@@ -5188,6 +6564,10 @@
   "überraschen": {
     "type": "verb",
     "definition": "Etwas Unerwartetes tun oder bringen."
+  },
+  "überraschend": {
+    "type": "adjective",
+    "definition": "So, dass man nicht damit gerechnet hat."
   },
   "überreden": {
     "type": "verb",
@@ -5217,13 +6597,29 @@
     "article": "die",
     "definition": "Eine über die reguläre Arbeitszeit hinaus geleistete Arbeitsstunde."
   },
+  "übertragen": {
+    "type": "verb",
+    "definition": "Von einem auf etwas anderes weitergeben; auch: eine Sendung ausstrahlen."
+  },
   "übertreiben": {
     "type": "verb",
     "definition": "Zu viel oder zu stark; mehr als normal."
   },
+  "überwachen": {
+    "type": "verb",
+    "definition": "Ständig beobachten, ob alles richtig läuft."
+  },
+  "überwinden": {
+    "type": "verb",
+    "definition": "Ein Hindernis schaffen; darüber hinwegkommen."
+  },
   "überzeugen": {
     "type": "verb",
     "definition": "Mit guten Gründen bewirken, dass jemand etwas glaubt."
+  },
+  "überzeugt": {
+    "type": "adjective",
+    "definition": "Sicher, dass etwas richtig ist; voller Überzeugung."
   },
   "Übung": {
     "type": "noun",
@@ -5240,6 +6636,12 @@
   "umarmen": {
     "type": "verb",
     "definition": "Die Arme um jemanden legen."
+  },
+  "Umfang": {
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der",
+    "definition": "Wie groß etwas ist; der Anteil."
   },
   "Umfrage": {
     "type": "noun",
@@ -5287,11 +6689,43 @@
     "article": "die",
     "definition": "Die Verunreinigung von Luft, Wasser oder Boden durch Schadstoffe."
   },
+  "unangenehm": {
+    "type": "adjective",
+    "definition": "So, dass man es nicht mag; peinlich oder störend."
+  },
+  "unbekannt": {
+    "type": "adjective",
+    "definition": "Nicht bekannt; noch nicht vertraut."
+  },
+  "unfair": {
+    "type": "adjective",
+    "definition": "Nicht gerecht; gegen die Regeln."
+  },
+  "ungarisch": {
+    "type": "adjective",
+    "definition": "Aus Ungarn."
+  },
+  "ungesund": {
+    "type": "adjective",
+    "definition": "So, dass es der Gesundheit schadet."
+  },
+  "unglaublich": {
+    "type": "adjective",
+    "definition": "So überraschend, dass man es kaum glaubt."
+  },
   "Unglück": {
     "type": "noun",
     "genus": "neuter",
     "article": "das",
     "definition": "Ein plötzliches Ereignis mit schweren negativen Folgen."
+  },
+  "unglücklich": {
+    "type": "adjective",
+    "definition": "Traurig; mit unglücklichem Ausgang."
+  },
+  "ungünstig": {
+    "type": "adjective",
+    "definition": "Nicht vorteilhaft; schlecht für etwas."
   },
   "Uni": {
     "type": "noun",
@@ -5310,6 +6744,14 @@
     "genus": "feminine",
     "article": "die",
     "definition": "Eine Hochschule für wissenschaftliche Ausbildung und Forschung."
+  },
+  "unklar": {
+    "type": "adjective",
+    "definition": "Nicht deutlich; man versteht es nicht genau."
+  },
+  "unnötig": {
+    "type": "adjective",
+    "definition": "Nicht nötig; man könnte es auch lassen."
   },
   "unterbrechen": {
     "type": "verb",
@@ -5377,6 +6819,28 @@
     "article": "die",
     "definition": "Eine genaue Prüfung, oft medizinischer oder wissenschaftlicher Art."
   },
+  "Untertitel": {
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der",
+    "definition": "Der Text am unteren Bildrand bei Filmen."
+  },
+  "unvermeidlich": {
+    "type": "adjective",
+    "definition": "So, dass es nicht zu verhindern ist."
+  },
+  "unverzichtbar": {
+    "type": "adjective",
+    "definition": "So wichtig, dass man nicht darauf verzichten kann."
+  },
+  "unwahrscheinlich": {
+    "type": "adjective",
+    "definition": "So, dass es kaum zu erwarten ist."
+  },
+  "unzufrieden": {
+    "type": "adjective",
+    "definition": "Nicht zufrieden; es könnte besser sein."
+  },
   "Urkunde": {
     "type": "noun",
     "genus": "feminine",
@@ -5407,9 +6871,27 @@
     "article": "die",
     "definition": "Die Pflicht, für die Folgen des eigenen Handelns einzustehen."
   },
+  "Verb": {
+    "type": "noun",
+    "genus": "neuter",
+    "article": "das",
+    "definition": "Ein Wort für eine Tätigkeit, wie gehen oder essen."
+  },
+  "Verbesserung": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Wenn etwas besser wird."
+  },
   "verbinden": {
     "type": "verb",
     "definition": "Zwei Dinge zusammenbringen; eine Wunde mit Stoff bedecken."
+  },
+  "Verbindung": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Etwas, das zwei Dinge zusammenhält oder verbindet."
   },
   "Verbot": {
     "type": "noun",
@@ -5433,6 +6915,16 @@
     "article": "die",
     "definition": "Eine Frau, die eine schwere Straftat begangen hat."
   },
+  "verbreiten": {
+    "type": "verb",
+    "definition": "Überall bekannt machen; weiterverteilen."
+  },
+  "Verbreitung": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Wie weit etwas verbreitet ist."
+  },
   "verbringen": {
     "type": "verb",
     "definition": "Zeit an einem Ort oder mit etwas zubringen."
@@ -5443,11 +6935,31 @@
     "article": "der",
     "definition": "Die Vermutung, dass jemand etwas Unrechtes getan hat."
   },
+  "verdeutlichen": {
+    "type": "verb",
+    "definition": "Klarer machen; deutlich zeigen."
+  },
+  "Verfügung": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Erlaubnis, etwas zu benutzen; auch: das Bereitstellen."
+  },
+  "vergangen": {
+    "type": "adjective",
+    "definition": "In der Zeit vorbei; früher gewesen."
+  },
   "Vergangenheit": {
     "type": "noun",
     "genus": "feminine",
     "article": "die",
     "definition": "Die Zeit, die vor der Gegenwart liegt."
+  },
+  "Vergleich": {
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der",
+    "definition": "Wenn man zwei Dinge nebeneinander betrachtet, um Unterschiede zu sehen."
   },
   "vergrößern": {
     "type": "verb",
@@ -5473,6 +6985,12 @@
     "type": "verb",
     "definition": "Dafür sorgen, dass etwas nicht passiert."
   },
+  "Verkauf": {
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der",
+    "definition": "Wenn Ware für Geld an Kunden geht."
+  },
   "Verkäuferin": {
     "type": "noun",
     "genus": "feminine",
@@ -5484,6 +7002,10 @@
     "genus": "neuter",
     "article": "das",
     "definition": "Ein Schild mit Regeln oder Hinweisen für den Straßenverkehr."
+  },
+  "verkleinern": {
+    "type": "verb",
+    "definition": "Kleiner machen."
   },
   "Verlag": {
     "type": "noun",
@@ -5502,6 +7024,16 @@
   "verlassen": {
     "type": "verb",
     "definition": "Von einem Ort oder einer Person weggehen."
+  },
+  "Verlauf": {
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der",
+    "definition": "Wie etwas über die Zeit abläuft."
+  },
+  "verleihen": {
+    "type": "verb",
+    "definition": "Jemandem etwas geben, oft feierlich; ausleihen."
   },
   "Verletzung": {
     "type": "noun",
@@ -5527,6 +7059,10 @@
     "article": "der",
     "definition": "Der Wegfall von etwas Wertvollem oder Wichtigem."
   },
+  "vermehren": {
+    "type": "verb",
+    "definition": "Mehr machen; größer machen."
+  },
   "vermeiden": {
     "type": "verb",
     "definition": "Etwas absichtlich nicht tun oder geschehen lassen."
@@ -5542,6 +7078,10 @@
     "genus": "feminine",
     "article": "die",
     "definition": "Die Überlassung einer Wohnung oder Sache gegen Bezahlung."
+  },
+  "vermischen": {
+    "type": "verb",
+    "definition": "Mehrere Dinge zusammenbringen und durcheinanderbringen."
   },
   "vermissen": {
     "type": "verb",
@@ -5573,6 +7113,10 @@
     "type": "verb",
     "definition": "Ein Geheimnis weitersagen; jemanden im Stich lassen."
   },
+  "verringern": {
+    "type": "verb",
+    "definition": "Weniger machen; verkleinern."
+  },
   "Versammlung": {
     "type": "noun",
     "genus": "feminine",
@@ -5582,6 +7126,10 @@
   "versäumen": {
     "type": "verb",
     "definition": "Etwas verpassen oder nicht rechtzeitig tun."
+  },
+  "verschließen": {
+    "type": "verb",
+    "definition": "Zumachen und absperren."
   },
   "verschmutzen": {
     "type": "verb",
@@ -5599,6 +7147,16 @@
     "type": "verb",
     "definition": "Einen Vertrag gegen Schäden abschließen; fest zusagen."
   },
+  "Versicherung": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Eine Firma, die bei Schäden zahlt, wenn man regelmäßig Beiträge zahlt."
+  },
+  "versorgen": {
+    "type": "verb",
+    "definition": "Jemandem geben, was er braucht; sich kümmern."
+  },
   "Verspätung": {
     "type": "noun",
     "genus": "feminine",
@@ -5608,6 +7166,12 @@
   "versprechen": {
     "type": "verb",
     "definition": "Jemandem fest sagen, dass man etwas tun wird."
+  },
+  "Verständnis": {
+    "type": "noun",
+    "genus": "neuter",
+    "article": "das",
+    "definition": "Dass man etwas begreift; auch: Mitgefühl für andere."
   },
   "verteilen": {
     "type": "verb",
@@ -5659,6 +7223,12 @@
     "type": "verb",
     "definition": "Etwas für einen bestimmten Zweck benutzen."
   },
+  "Verwirrung": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Wenn man nicht mehr weiß, was richtig ist."
+  },
   "verzeihen": {
     "type": "verb",
     "definition": "Jemandem einen Fehler nicht mehr übel nehmen."
@@ -5676,6 +7246,14 @@
     "genus": "neuter",
     "article": "das",
     "definition": "Aufgezeichnete bewegte Bilder, meist mit Ton."
+  },
+  "vielfältig": {
+    "type": "adjective",
+    "definition": "Mit vielen verschiedenen Arten oder Möglichkeiten."
+  },
+  "vielseitig": {
+    "type": "adjective",
+    "definition": "In vielen Bereichen gut; mit vielen Seiten."
   },
   "Virus": {
     "type": "noun",
@@ -5695,11 +7273,31 @@
     "article": "das",
     "definition": "Eine offizielle Erlaubnis zur Einreise in ein fremdes Land."
   },
+  "vital": {
+    "type": "adjective",
+    "definition": "Voller Lebenskraft; energiegeladen."
+  },
   "Vitamin": {
     "type": "noun",
     "genus": "neuter",
     "article": "das",
     "definition": "Ein für den Körper lebensnotwendiger Nährstoff."
+  },
+  "Vokabular": {
+    "type": "noun",
+    "genus": "neuter",
+    "article": "das",
+    "definition": "Die Wörter, die man kennt; der Wortschatz."
+  },
+  "Volk": {
+    "type": "noun",
+    "genus": "neuter",
+    "article": "das",
+    "definition": "Alle Menschen eines Landes; auch eine Gruppe mit gemeinsamer Kultur."
+  },
+  "voraussetzen": {
+    "type": "verb",
+    "definition": "Annehmen, dass etwas vorhanden ist."
   },
   "Voraussetzung": {
     "type": "noun",
@@ -5717,6 +7315,12 @@
     "article": "die",
     "definition": "Die Handlungen, die einem Ereignis vorausgehen und es planen."
   },
+  "Vordergrund": {
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der",
+    "definition": "Der vordere Teil eines Bildes; auch: was gerade wichtig ist."
+  },
   "Vorfahrt": {
     "type": "noun",
     "genus": "feminine",
@@ -5733,6 +7337,14 @@
     "article": "das",
     "definition": "Eine geplante Handlung oder Absicht."
   },
+  "vorherig": {
+    "type": "adjective",
+    "definition": "Davor gewesen; früher."
+  },
+  "vorig": {
+    "type": "adjective",
+    "definition": "Vom letzten Mal; vorherig."
+  },
   "Vorort": {
     "type": "noun",
     "genus": "masculine",
@@ -5745,11 +7357,21 @@
     "article": "der",
     "definition": "Eine Idee, die jemandem zur Entscheidung angeboten wird."
   },
+  "vorschlagen": {
+    "type": "verb",
+    "definition": "Eine Idee nennen, was man machen könnte."
+  },
   "Vorschrift": {
     "type": "noun",
     "genus": "feminine",
     "article": "die",
     "definition": "Eine verbindliche Regel oder Anweisung."
+  },
+  "Vorsprung": {
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der",
+    "definition": "Ein Abstand, weil man weiter oder besser ist als andere."
   },
   "Vorstellung": {
     "type": "noun",
@@ -5784,6 +7406,16 @@
   "wachsen": {
     "type": "verb",
     "definition": "Größer werden, z. B. als Kind oder Pflanze."
+  },
+  "wachsend": {
+    "type": "adjective",
+    "definition": "Immer größer werdend."
+  },
+  "Wachstum": {
+    "type": "noun",
+    "genus": "neuter",
+    "article": "das",
+    "definition": "Wenn etwas größer wird."
   },
   "wählen": {
     "type": "verb",
@@ -5839,6 +7471,12 @@
     "article": "die",
     "definition": "Ein Angebot oder eine Seite im Internet."
   },
+  "Wechsel": {
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der",
+    "definition": "Wenn etwas durch etwas anderes ersetzt wird; die Veränderung."
+  },
   "wechseln": {
     "type": "verb",
     "definition": "Etwas durch etwas anderes ersetzen; ändern."
@@ -5855,6 +7493,12 @@
     "article": "die",
     "definition": "Eine zusätzliche Ausbildung nach der ursprünglichen Ausbildung."
   },
+  "Weltmeisterschaft": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Ein Wettkampf, bei dem die besten der Welt gegeneinander spielen."
+  },
   "weltweit": {
     "type": "adjective",
     "definition": "Auf der ganzen Erde; in allen Ländern."
@@ -5862,6 +7506,10 @@
   "wenden": {
     "type": "verb",
     "definition": "Etwas auf die andere Seite drehen; umkehren."
+  },
+  "werben": {
+    "type": "verb",
+    "definition": "Werbung machen; für etwas gewinnen wollen."
   },
   "Werbung": {
     "type": "noun",
@@ -5893,6 +7541,10 @@
     "article": "der",
     "definition": "Die Bedeutung oder der Preis, den etwas hat."
   },
+  "wesentlich": {
+    "type": "adjective",
+    "definition": "Sehr wichtig; das Wichtigste an einer Sache."
+  },
   "Wettbewerb": {
     "type": "noun",
     "genus": "masculine",
@@ -5915,9 +7567,19 @@
     "article": "die",
     "definition": "Eine Voraussage über die zu erwartende Wetterlage."
   },
+  "Wichtigkeit": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Wie wichtig etwas ist."
+  },
   "widersprechen": {
     "type": "verb",
     "definition": "Sagen, dass man anderer Meinung ist."
+  },
+  "widmen": {
+    "type": "verb",
+    "definition": "Zeit und Mühe für etwas einsetzen."
   },
   "Wiederholung": {
     "type": "noun",
@@ -5942,6 +7604,10 @@
   "wirken": {
     "type": "verb",
     "definition": "Eine Wirkung haben; einen bestimmten Eindruck machen."
+  },
+  "wirksam": {
+    "type": "adjective",
+    "definition": "So, dass es wirklich etwas bewirkt."
   },
   "Wirkung": {
     "type": "noun",
@@ -5973,11 +7639,23 @@
     "article": "die",
     "definition": "Eine Frau, die beruflich wissenschaftlich forscht."
   },
+  "Wohnheim": {
+    "type": "noun",
+    "genus": "neuter",
+    "article": "das",
+    "definition": "Ein Haus mit vielen kleinen Zimmern für Studenten oder Arbeiter."
+  },
   "Wohnsitz": {
     "type": "noun",
     "genus": "masculine",
     "article": "der",
     "definition": "Der Ort, an dem jemand offiziell gemeldet ist und wohnt."
+  },
+  "Wohnungsmarkt": {
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der",
+    "definition": "Alle Wohnungen, die man mieten oder kaufen kann, und ihre Preise."
   },
   "Wohnzimmer": {
     "type": "noun",
@@ -5996,6 +7674,12 @@
     "genus": "neuter",
     "article": "das",
     "definition": "Ein Nachschlagewerk mit Wörtern und ihren Bedeutungen."
+  },
+  "Wortschatz": {
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der",
+    "definition": "Alle Wörter, die eine Person oder eine Sprache hat."
   },
   "Wunde": {
     "type": "noun",
@@ -6051,6 +7735,12 @@
     "type": "verb",
     "definition": "Etwas so kaputt machen, dass man es nicht mehr benutzen kann."
   },
+  "Zerstörung": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Wenn etwas kaputt gemacht wird."
+  },
   "Zertifikat": {
     "type": "noun",
     "genus": "neuter",
@@ -6062,6 +7752,16 @@
     "genus": "neuter",
     "article": "das",
     "definition": "Eine schriftliche Bewertung schulischer oder beruflicher Leistungen."
+  },
+  "zielen": {
+    "type": "verb",
+    "definition": "Auf etwas abzielen; beabsichtigen."
+  },
+  "Zielgruppe": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Die Menschen, für die ein Angebot gemacht ist."
   },
   "Zinsen": {
     "type": "noun",
@@ -6105,6 +7805,10 @@
     "article": "der",
     "definition": "Die Möglichkeit, an einen Ort oder zu etwas zu gelangen."
   },
+  "zugänglich": {
+    "type": "adjective",
+    "definition": "So, dass man hinkommt oder es benutzen kann; offen."
+  },
   "Zuhause": {
     "type": "noun",
     "genus": "neuter",
@@ -6129,17 +7833,61 @@
     "article": "die",
     "definition": "Die Zeit, die noch kommen wird."
   },
+  "zukünftig": {
+    "type": "adjective",
+    "definition": "In der Zukunft liegend."
+  },
+  "Zunahme": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Wenn etwas mehr wird."
+  },
+  "zunehmend": {
+    "type": "adjective",
+    "definition": "Immer mehr werdend."
+  },
+  "zurechtkommen": {
+    "type": "verb",
+    "definition": "Mit einer Situation gut umgehen."
+  },
+  "zurückführen": {
+    "type": "verb",
+    "definition": "Zu einer Ursache in Beziehung setzen; zurückbringen."
+  },
+  "zurückkehren": {
+    "type": "verb",
+    "definition": "An einen Ort zurückkommen."
+  },
+  "zurückzahlen": {
+    "type": "verb",
+    "definition": "Geld, das man bekommen hat, wieder zurückgeben."
+  },
   "Zusammenarbeit": {
     "type": "noun",
     "genus": "feminine",
     "article": "die",
     "definition": "Das gemeinsame Arbeiten mehrerer Personen an einer Aufgabe."
   },
+  "Zusammenfassung": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Kurz gesagt, was das Wichtigste ist."
+  },
   "Zusammenhang": {
     "type": "noun",
     "genus": "masculine",
     "article": "der",
     "definition": "Eine Verbindung zwischen mehreren Dingen oder Ereignissen."
+  },
+  "zusammenhängen": {
+    "type": "verb",
+    "definition": "Miteinander verbunden sein; eine Ursache haben."
+  },
+  "zusätzlich": {
+    "type": "adjective",
+    "definition": "Noch obendrauf; als Extra."
   },
   "zuschauen": {
     "type": "verb",
@@ -6169,6 +7917,10 @@
     "article": "der",
     "definition": "Die momentane Beschaffenheit einer Person oder Sache."
   },
+  "zuständig": {
+    "type": "adjective",
+    "definition": "Verantwortlich für einen bestimmten Bereich."
+  },
   "Zustimmung": {
     "type": "noun",
     "genus": "feminine",
@@ -6180,6 +7932,22 @@
     "genus": "feminine",
     "article": "die",
     "definition": "Die Bestandteile, aus denen ein Gericht zubereitet wird."
+  },
+  "zuverlässig": {
+    "type": "adjective",
+    "definition": "So, dass man sich darauf verlassen kann."
+  },
+  "Zuverlässigkeit": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Dass man sich auf jemanden oder etwas verlassen kann."
+  },
+  "Zuwachs": {
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der",
+    "definition": "Wenn etwas mehr wird; das Plus."
   },
   "Zweck": {
     "type": "noun",

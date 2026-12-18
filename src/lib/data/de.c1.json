@@ -1,9 +1,69 @@
 {
+  "abgeschlossen": {
+    "type": "adjective",
+    "definition": "Zu Ende gebracht; fertig."
+  },
+  "Abschaffung": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Wenn etwas endgültig abgeschafft wird, oft ein Gesetz."
+  },
+  "Aggression": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Ein feindseliges, angreifendes Verhalten."
+  },
+  "Angehörige": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Eine Person aus der Familie oder dem engen Umfeld."
+  },
+  "Angeklagter": {
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der",
+    "definition": "Jemand, gegen den vor Gericht verhandelt wird."
+  },
   "Anwalt": {
     "type": "noun",
     "genus": "masculine",
     "article": "der",
     "definition": "Eine Person, die andere in rechtlichen Angelegenheiten vertritt und berät."
+  },
+  "Arbeitsleben": {
+    "type": "noun",
+    "genus": "neuter",
+    "article": "das",
+    "definition": "Die Zeit im Beruf, von der Ausbildung bis zur Rente."
+  },
+  "Arbeitslose": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Eine Frau ohne Arbeit, die arbeiten möchte."
+  },
+  "Arbeitslosigkeit": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Wenn Menschen ohne Arbeit sind, obwohl sie arbeiten wollen."
+  },
+  "Arbeitsmarkt": {
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der",
+    "definition": "Alle Stellen und Menschen, die Arbeit suchen, zusammen."
+  },
+  "argumentieren": {
+    "type": "verb",
+    "definition": "Gründe für eine Meinung nennen."
+  },
+  "ausschließen": {
+    "type": "verb",
+    "definition": "Nicht zulassen; unmöglich machen."
   },
   "ausüben": {
     "type": "verb",
@@ -13,6 +73,40 @@
     "type": "adjective",
     "definition": "Selbstständig und unabhängig; über sich selbst entscheidend."
   },
+  "Behauptung": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Etwas, das jemand als wahr sagt, ohne Beweis."
+  },
+  "beinhalten": {
+    "type": "verb",
+    "definition": "Als Teil enthalten."
+  },
+  "beitragen": {
+    "type": "verb",
+    "definition": "Einen Teil zu etwas beitragen; mithelfen."
+  },
+  "Besonderes": {
+    "type": "noun",
+    "genus": "neuter",
+    "article": "das",
+    "definition": "Etwas, das anders und bemerkenswert ist."
+  },
+  "bestehend": {
+    "type": "adjective",
+    "definition": "Schon vorhanden; existierend."
+  },
+  "bestreiten": {
+    "type": "verb",
+    "definition": "Sagen, dass etwas nicht stimmt; auch: etwas finanzieren."
+  },
+  "Bezeichnung": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Der Name oder das Wort für etwas."
+  },
   "binden": {
     "type": "verb",
     "definition": "Mit einem Band oder Seil fest verbinden; auch: jemanden verpflichten."
@@ -21,11 +115,37 @@
     "type": "adjective",
     "definition": "Sehr grausam und gewalttätig; ohne Rücksicht."
   },
+  "Bundeskanzler": {
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der",
+    "definition": "Der Regierungschef in Deutschland und Österreich."
+  },
+  "Bundesverfassungsgericht": {
+    "type": "noun",
+    "genus": "neuter",
+    "article": "das",
+    "definition": "Das höchste Gericht in Deutschland, das über das Grundgesetz wacht."
+  },
   "Dativ": {
     "type": "noun",
     "genus": "masculine",
     "article": "der",
     "definition": "Ein grammatischer Fall, der meist das Objekt bezeichnet, dem etwas gegeben wird."
+  },
+  "Diskretion": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Die Eigenschaft, Dinge für sich zu behalten und rücksichtsvoll zu sein."
+  },
+  "distanzieren": {
+    "type": "verb",
+    "definition": "Sich von etwas fernhalten und klar sagen, dass man es nicht gutheißt."
+  },
+  "durchsetzen": {
+    "type": "verb",
+    "definition": "Es schaffen, dass etwas gilt oder gemacht wird."
   },
   "Einheit": {
     "type": "noun",
@@ -33,19 +153,49 @@
     "article": "die",
     "definition": "Ein Ganzes, das aus mehreren zusammengehörigen Teilen besteht."
   },
+  "einrichten": {
+    "type": "verb",
+    "definition": "Einrichten und ausstatten; ein System in Betrieb nehmen."
+  },
   "Einsatz": {
     "type": "noun",
     "genus": "masculine",
     "article": "der",
     "definition": "Der Gebrauch von Kraft, Mitteln oder Zeit für ein bestimmtes Ziel."
   },
+  "einschätzen": {
+    "type": "verb",
+    "definition": "Beurteilen, wie etwas wohl ist oder wird."
+  },
   "enorm": {
     "type": "adjective",
     "definition": "Sehr groß oder sehr stark; außergewöhnlich viel."
   },
+  "entlohnen": {
+    "type": "verb",
+    "definition": "Jemandem Geld für seine Arbeit zahlen."
+  },
+  "Ergänzung": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Etwas, das hinzukommt, damit es vollständig ist."
+  },
+  "erkennbar": {
+    "type": "adjective",
+    "definition": "So, dass man es sehen oder verstehen kann."
+  },
   "erörtern": {
     "type": "verb",
     "definition": "Ein Thema gründlich besprechen und von allen Seiten betrachten."
+  },
+  "erschießen": {
+    "type": "verb",
+    "definition": "Mit einer Schusswaffe töten."
+  },
+  "erschließen": {
+    "type": "verb",
+    "definition": "Etwas Neues zugänglich machen; aus Hinweisen verstehen."
   },
   "erwähnt": {
     "type": "adjective",
@@ -67,15 +217,43 @@
     "type": "adjective",
     "definition": "Die Moral betreffend; das, was richtig und gut ist."
   },
+  "existierend": {
+    "type": "adjective",
+    "definition": "Schon vorhanden."
+  },
+  "extremistisch": {
+    "type": "adjective",
+    "definition": "Mit radikalen, oft gewaltsamen Ansichten."
+  },
   "fehlend": {
     "type": "adjective",
     "definition": "Nicht vorhanden, obwohl es da sein sollte."
+  },
+  "Finanzkrise": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Eine schwere Störung des Geld- und Bankensystems."
+  },
+  "formulieren": {
+    "type": "verb",
+    "definition": "In Worte fassen."
+  },
+  "freiwillig": {
+    "type": "adjective",
+    "definition": "Aus eigenem Willen, ohne Zwang."
   },
   "Funktion": {
     "type": "noun",
     "genus": "feminine",
     "article": "die",
     "definition": "Die Aufgabe oder Wirkungsweise einer Sache oder Person."
+  },
+  "Fußballmannschaft": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Die Gruppe von Spielern einer Fußballelf."
   },
   "ganze": {
     "type": "adjective",
@@ -87,13 +265,65 @@
     "article": "das",
     "definition": "Etwas, das aus mehreren Teilen zu einer bestimmten Form zusammengesetzt ist."
   },
+  "Gegenargument": {
+    "type": "noun",
+    "genus": "neuter",
+    "article": "das",
+    "definition": "Ein Argument gegen eine Meinung."
+  },
+  "Gegenwart": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Die heutige Zeit, jetzt."
+  },
+  "genetisch": {
+    "type": "adjective",
+    "definition": "Mit den Genen und der Vererbung zu tun habend."
+  },
   "gerecht": {
     "type": "adjective",
     "definition": "Fair; so, dass alle gleich behandelt werden."
   },
+  "gerechtfertigt": {
+    "type": "adjective",
+    "definition": "Durch gute Gründe zu erklären."
+  },
+  "Gerechtigkeit": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Dass jeder das bekommt, was ihm zusteht."
+  },
   "gesamt": {
     "type": "adjective",
     "definition": "Ganz; alle Teile zusammen."
+  },
+  "Geschlossenheit": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Dass eine Gruppe zusammensteht und keinen Ausblick auf Lücken lässt."
+  },
+  "gesetzlich": {
+    "type": "adjective",
+    "definition": "Vom Gesetz so bestimmt."
+  },
+  "Gesichtspunkt": {
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der",
+    "definition": "Eine bestimmte Sicht auf eine Sache."
+  },
+  "gestalten": {
+    "type": "verb",
+    "definition": "Form und Inhalt geben; aktiv etwas machen."
+  },
+  "Gesundheitssystem": {
+    "type": "noun",
+    "genus": "neuter",
+    "article": "das",
+    "definition": "Alle Ärzte, Kliniken und Versicherungen eines Landes zusammen."
   },
   "gewählt": {
     "type": "adjective",
@@ -102,6 +332,18 @@
   "gewaltig": {
     "type": "adjective",
     "definition": "Sehr groß und mächtig; enorm."
+  },
+  "gewalttätig": {
+    "type": "adjective",
+    "definition": "Bereit, Gewalt zu benutzen."
+  },
+  "gleichberechtigt": {
+    "type": "adjective",
+    "definition": "Mit denselben Rechten ausgestattet."
+  },
+  "grundsätzlich": {
+    "type": "adjective",
+    "definition": "Im Prinzip; von der Grundlage her."
   },
   "Handlung": {
     "type": "noun",
@@ -117,11 +359,53 @@
     "type": "adjective",
     "definition": "Voller Eile und Unruhe; ohne Ruhe."
   },
+  "herrschen": {
+    "type": "verb",
+    "definition": "Die Macht haben; vorhanden sein (z. B. es herrscht Stille)."
+  },
+  "Hochschule": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Eine Universität oder Fachhochschule."
+  },
+  "Individuum": {
+    "type": "noun",
+    "genus": "neuter",
+    "article": "das",
+    "definition": "Ein einzelner Mensch mit eigener Persönlichkeit."
+  },
+  "interpretieren": {
+    "type": "verb",
+    "definition": "Eine Bedeutung geben; auslegen."
+  },
+  "Isolation": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Wenn jemand allein und getrennt von anderen ist."
+  },
+  "Jahrzehnt": {
+    "type": "noun",
+    "genus": "neuter",
+    "article": "das",
+    "definition": "Ein Zeitraum von zehn Jahren."
+  },
   "Jura": {
     "type": "noun",
     "genus": "neuter",
     "article": "das",
     "definition": "Die Wissenschaft vom Recht, die an Universitäten studiert wird."
+  },
+  "Kapitalismus": {
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der",
+    "definition": "Eine Wirtschaftsordnung, in der Firmen und Private Eigentum haben und Gewinn machen wollen."
+  },
+  "kapitalistisch": {
+    "type": "adjective",
+    "definition": "Nach den Regeln des Kapitalismus."
   },
   "Kasus": {
     "type": "noun",
@@ -129,21 +413,59 @@
     "article": "der",
     "definition": "Die grammatische Form eines Wortes, die seine Rolle im Satz zeigt."
   },
+  "Klassenzimmer": {
+    "type": "noun",
+    "genus": "neuter",
+    "article": "das",
+    "definition": "Der Raum, in dem Schulklassen lernen."
+  },
   "Kluft": {
     "type": "noun",
     "genus": "feminine",
     "article": "die",
     "definition": "Ein tiefer Unterschied oder Abstand zwischen zwei Seiten."
   },
+  "kommunikativ": {
+    "type": "adjective",
+    "definition": "Gut im Kontakt und im Austausch mit anderen."
+  },
   "konstant": {
     "type": "adjective",
     "definition": "Immer gleich bleibend; ohne Veränderung."
+  },
+  "konstituieren": {
+    "type": "verb",
+    "definition": "Gründen oder festlegen; ausmachen."
+  },
+  "kontinuierlich": {
+    "type": "adjective",
+    "definition": "Ohne Unterbrechung, immer weiter."
   },
   "Kontrast": {
     "type": "noun",
     "genus": "masculine",
     "article": "der",
     "definition": "Ein auffälliger Unterschied zwischen zwei Dingen."
+  },
+  "Konvention": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Eine übliche Regel oder Gewohnheit."
+  },
+  "konventionell": {
+    "type": "adjective",
+    "definition": "Nach der üblichen Art; traditionell."
+  },
+  "kriminell": {
+    "type": "adjective",
+    "definition": "Straftaten begehend; gegen das Gesetz."
+  },
+  "Kriterium": {
+    "type": "noun",
+    "genus": "neuter",
+    "article": "das",
+    "definition": "Ein Maßstab, nach dem man beurteilt."
   },
   "kritisch": {
     "type": "adjective",
@@ -153,9 +475,17 @@
     "type": "adjective",
     "definition": "In der Zukunft; von jetzt an."
   },
+  "kurzfristig": {
+    "type": "adjective",
+    "definition": "Sehr bald; nur für kurze Zeit geplant."
+  },
   "landen": {
     "type": "verb",
     "definition": "Mit einem Flugzeug auf dem Boden ankommen; auch: irgendwo ankommen."
+  },
+  "langfristig": {
+    "type": "adjective",
+    "definition": "Über eine lange Zeit gedacht."
   },
   "Last": {
     "type": "noun",
@@ -167,11 +497,57 @@
     "type": "adjective",
     "definition": "Am Leben; noch nicht gestorben."
   },
+  "Lebensjahr": {
+    "type": "noun",
+    "genus": "neuter",
+    "article": "das",
+    "definition": "Ein Jahr des Lebens, gezählt seit der Geburt."
+  },
+  "Legalisierung": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Wenn etwas verbotenes erlaubt wird."
+  },
+  "literarisch": {
+    "type": "adjective",
+    "definition": "Die Literatur betreffend."
+  },
+  "Literaturgeschichte": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Die Entwicklung der Literatur über die Zeit."
+  },
+  "Marktwirtschaft": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Eine Wirtschaftsform, in der Angebot und Nachfrage den Preis bestimmen."
+  },
+  "medizinisch": {
+    "type": "adjective",
+    "definition": "Die Medizin betreffend."
+  },
   "Menschen": {
     "type": "noun",
     "genus": "masculine",
     "article": "der",
     "definition": "Plural von \"der Mensch\": Lebewesen mit Verstand, Sprache und Kultur."
+  },
+  "Mitmensch": {
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der",
+    "definition": "Ein anderer Mensch, mit dem man zusammen lebt."
+  },
+  "modernisieren": {
+    "type": "verb",
+    "definition": "Moderner machen."
+  },
+  "nachfragen": {
+    "type": "verb",
+    "definition": "Noch einmal fragen, wenn etwas unklar ist."
   },
   "neigen": {
     "type": "verb",
@@ -182,6 +558,20 @@
     "genus": "feminine",
     "article": "die",
     "definition": "Die geschichtliche Epoche seit etwa dem fünfzehnten Jahrhundert bis heute."
+  },
+  "Nominativ": {
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der",
+    "definition": "Der 1. Fall im Deutschen, die Grundform des Wortes."
+  },
+  "ökonomisch": {
+    "type": "adjective",
+    "definition": "Die Wirtschaft betreffend; sparsam."
+  },
+  "ostdeutsch": {
+    "type": "adjective",
+    "definition": "Aus dem Osten Deutschlands."
   },
   "paradox": {
     "type": "adjective",
@@ -213,11 +603,25 @@
     "type": "adjective",
     "definition": "Wie ein Gedicht; schön und voller Gefühl ausgedrückt."
   },
+  "pragmatisch": {
+    "type": "adjective",
+    "definition": "So handelnd, wie es praktisch am besten funktioniert."
+  },
+  "praktisch": {
+    "type": "adjective",
+    "definition": "In der Praxis nützlich; fast so gut wie richtig."
+  },
   "Prinzip": {
     "type": "noun",
     "genus": "neuter",
     "article": "das",
     "definition": "Ein Grundsatz, nach dem jemand handelt oder etwas aufgebaut ist."
+  },
+  "Pünktlichkeit": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Dass man genau zur richtigen Zeit kommt."
   },
   "Rache": {
     "type": "noun",
@@ -225,11 +629,31 @@
     "article": "die",
     "definition": "Eine Handlung, mit der man erlittenes Unrecht vergelten will."
   },
+  "rassistisch": {
+    "type": "adjective",
+    "definition": "Menschen wegen ihrer Herkunft oder Hautfarbe abwertend."
+  },
   "Raucher": {
     "type": "noun",
     "genus": "masculine",
     "article": "der",
     "definition": "Eine Person, die regelmäßig raucht."
+  },
+  "Rauchverbot": {
+    "type": "noun",
+    "genus": "neuter",
+    "article": "das",
+    "definition": "Die Regel, dass man an einem Ort nicht rauchen darf."
+  },
+  "Realismus": {
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der",
+    "definition": "Die Sicht, die von der Wirklichkeit ausgeht; eine Kunstrichtung."
+  },
+  "rechtfertigen": {
+    "type": "verb",
+    "definition": "Gute Gründe für etwas vorbringen."
   },
   "Regelung": {
     "type": "noun",
@@ -245,6 +669,20 @@
     "type": "verb",
     "definition": "Etwas in eine Richtung bringen; nach etwas orientieren."
   },
+  "schildern": {
+    "type": "verb",
+    "definition": "Genau und lebendig beschreiben."
+  },
+  "Selbstbewusstsein": {
+    "type": "noun",
+    "genus": "neuter",
+    "article": "das",
+    "definition": "Das Wissen um den eigenen Wert."
+  },
+  "semantisch": {
+    "type": "adjective",
+    "definition": "Die Bedeutung von Wörtern betreffend."
+  },
   "senken": {
     "type": "verb",
     "definition": "Etwas niedriger machen oder nach unten bewegen, zum Beispiel Preise."
@@ -254,6 +692,14 @@
     "genus": "masculine",
     "article": "der",
     "definition": "Eine Person, die ohne festen Partner lebt."
+  },
+  "staatlich": {
+    "type": "adjective",
+    "definition": "Vom Staat gemacht oder kontrolliert."
+  },
+  "standardisiert": {
+    "type": "adjective",
+    "definition": "Nach einer einheitlichen Norm."
   },
   "strafen": {
     "type": "verb",
@@ -265,11 +711,21 @@
     "article": "die",
     "definition": "Eine gerichtete Bewegung von Wasser, Luft oder Ideen."
   },
+  "syntaktisch": {
+    "type": "adjective",
+    "definition": "Den Satzbau betreffend."
+  },
   "Teilung": {
     "type": "noun",
     "genus": "feminine",
     "article": "die",
     "definition": "Das Zerlegen von etwas Ganzem in mehrere Teile."
+  },
+  "Todesstrafe": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Wenn der Staat einen Menschen als Strafe tötet."
   },
   "tödlich": {
     "type": "adjective",
@@ -283,15 +739,89 @@
     "type": "verb",
     "definition": "Jemandem vertrauen; den Mut haben, etwas zu tun."
   },
+  "Überlegung": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Wenn man gründlich über etwas nachdenkt."
+  },
+  "Überwachung": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Wenn Menschen oder Orte ständig beobachtet werden."
+  },
+  "Überwachungskamera": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Eine Kamera, die einen Ort dauernd filmt."
+  },
+  "unerträglich": {
+    "type": "adjective",
+    "definition": "So schwer, dass man es nicht mehr aushält."
+  },
   "unfähig": {
     "type": "adjective",
     "definition": "Nicht in der Lage, etwas zu tun; ohne die nötigen Fähigkeiten."
+  },
+  "Ungerechtigkeit": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Wenn jemand nicht das bekommt, was ihm zusteht."
+  },
+  "unheimlich": {
+    "type": "adjective",
+    "definition": "So unklar, dass es Angst macht; umgangssprachlich auch: sehr."
+  },
+  "Universitätsausbildung": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Ein Studium an einer Universität."
   },
   "Unrecht": {
     "type": "noun",
     "genus": "neuter",
     "article": "das",
     "definition": "Ein Verhalten oder Zustand, der gegen Recht und Gerechtigkeit verstößt."
+  },
+  "Unterscheidung": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Wenn man merkt, wie zwei Dinge verschieden sind."
+  },
+  "verabschieden": {
+    "type": "verb",
+    "definition": "Abschied nehmen; ein Gesetz beschließen."
+  },
+  "verändert": {
+    "type": "adjective",
+    "definition": "Anders geworden; modifiziert."
+  },
+  "Verantwortlichkeit": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Dass man für etwas einstehen muss."
+  },
+  "Verfahren": {
+    "type": "noun",
+    "genus": "neuter",
+    "article": "das",
+    "definition": "Ein festgelegter Ablauf; auch: ein Gerichtsfall."
+  },
+  "verständigen": {
+    "type": "verb",
+    "definition": "Sich mit jemandem verständigen; sich abstimmen."
+  },
+  "Wahrscheinlichkeit": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Wie sicher etwas eintreten wird, oft in Prozent."
   },
   "Wandel": {
     "type": "noun",
@@ -305,16 +835,48 @@
     "article": "die",
     "definition": "Ein plötzlicher, entscheidender Wechsel der Richtung oder Lage."
   },
+  "Wiedervereinigung": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Wenn zwei getrennte Teile wieder zusammenkommen, 1990 für Deutschland."
+  },
+  "Wirklichkeit": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Alles, was wirklich existiert, nicht nur gedacht ist."
+  },
+  "wissenschaftlich": {
+    "type": "adjective",
+    "definition": "Nach den Regeln der Wissenschaft."
+  },
   "Wohnraum": {
     "type": "noun",
     "genus": "masculine",
     "article": "der",
     "definition": "Fläche oder Räume, die zum Wohnen genutzt werden."
   },
+  "Wortbedeutung": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Was ein Wort meint."
+  },
   "Würde": {
     "type": "noun",
     "genus": "feminine",
     "article": "die",
     "definition": "Der Wert und Respekt, der jedem Menschen zusteht."
+  },
+  "Zuordnung": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Wenn man Dinge in Gruppen einteilt oder jemandem etwas zuweist."
+  },
+  "zuschreiben": {
+    "type": "verb",
+    "definition": "Jemandem etwas als Grund oder Eigenschaft zuteilen."
   }
 }

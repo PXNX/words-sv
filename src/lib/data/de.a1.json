@@ -57,6 +57,10 @@
     "article": "die",
     "definition": "Straße, Hausnummer und Ort, wo jemand wohnt."
   },
+  "aggressiv": {
+    "type": "adjective",
+    "definition": "Wütend und bereit anzugreifen."
+  },
   "allein": {
     "type": "adjective",
     "definition": "Ohne andere Personen; ohne Hilfe."
@@ -78,6 +82,10 @@
     "genus": "neuter",
     "article": "das",
     "definition": "Die Anzahl der Lebensjahre einer Person."
+  },
+  "alternativ": {
+    "type": "adjective",
+    "definition": "Als andere Möglichkeit."
   },
   "am": {
     "type": "preposition",
@@ -106,6 +114,12 @@
     "genus": "neuter",
     "article": "das",
     "definition": "Eine Ware oder Leistung zu einem besonderen Preis."
+  },
+  "Angestellte": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Jemand, der in einer Firma arbeitet und fest angestellt ist."
   },
   "anklicken": {
     "type": "verb",
@@ -167,6 +181,10 @@
     "article": "die",
     "definition": "Eine kurze gesprochene Information, oft über Lautsprecher."
   },
+  "anschließen": {
+    "type": "verb",
+    "definition": "Ein Gerät mit Strom oder mit anderen verbinden; auch: sich jemandem anschließen."
+  },
   "Anschluss": {
     "type": "noun",
     "genus": "masculine",
@@ -221,6 +239,18 @@
     "definition": "Eine Tätigkeit ausüben, oft beruflich.",
     "type": "verb"
   },
+  "Arbeitgeber": {
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der",
+    "definition": "Eine Person oder Firma, die andere beschäftigt und bezahlt."
+  },
+  "Arbeitnehmer": {
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der",
+    "definition": "Jemand, der für einen Betrieb arbeitet und dafür bezahlt wird."
+  },
   "arbeitslos": {
     "type": "adjective",
     "definition": "Ohne Arbeit und ohne Einkommen."
@@ -242,6 +272,12 @@
     "genus": "masculine",
     "article": "der",
     "definition": "Eine Person, die Kranke behandelt."
+  },
+  "Aspekt": {
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der",
+    "definition": "Eine Seite oder ein Gesichtspunkt einer Sache."
   },
   "auch": {
     "type": "adverb",
@@ -296,6 +332,14 @@
     "genus": "masculine",
     "article": "der",
     "definition": "Die Tür, durch die man einen Ort verlässt."
+  },
+  "ausgeben": {
+    "type": "verb",
+    "definition": "Geld für etwas hergeben; auch: etwas verteilen."
+  },
+  "ausgehen": {
+    "type": "verb",
+    "definition": "Das Haus verlassen, um etwas zu unternehmen; auch: zu Ende gehen."
   },
   "Auskunft": {
     "type": "noun",
@@ -374,6 +418,12 @@
     "genus": "neuter",
     "article": "das",
     "definition": "Ein sehr kleines Kind."
+  },
+  "Bäcker": {
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der",
+    "definition": "Jemand, der Brot und Brötchen backt."
   },
   "Bäckerei": {
     "type": "noun",
@@ -463,6 +513,12 @@
     "type": "verb",
     "definition": "Mit etwas anfangen; starten."
   },
+  "Begriff": {
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der",
+    "definition": "Ein Wort oder Gedanke mit einer bestimmten Bedeutung."
+  },
   "bei": {
     "type": "preposition",
     "definition": "Bezeichnet die Nähe zu einer Person oder einem Ort."
@@ -495,11 +551,19 @@
     "type": "verb",
     "definition": "Etwas für einen Zweck verwenden."
   },
+  "bequem": {
+    "type": "adjective",
+    "definition": "Angenehm, ohne Anstrengung."
+  },
   "Beruf": {
     "type": "noun",
     "genus": "masculine",
     "article": "der",
     "definition": "Die Tätigkeit, mit der jemand Geld verdient."
+  },
+  "beruflich": {
+    "type": "adjective",
+    "definition": "Den Beruf betreffend."
   },
   "besetzt": {
     "type": "adjective",
@@ -520,6 +584,10 @@
   "besuchen": {
     "definition": "Zu einer Person, einem Ort oder einer Veranstaltung gehen.",
     "type": "verb"
+  },
+  "betragen": {
+    "type": "verb",
+    "definition": "Eine Summe oder Menge sein; sich belaufen auf."
   },
   "Bett": {
     "type": "noun",
@@ -590,6 +658,14 @@
     "genus": "masculine",
     "article": "der",
     "definition": "Das kurze Schauen in eine Richtung."
+  },
+  "blockieren": {
+    "type": "verb",
+    "definition": "Verhindern, dass etwas weitergeht."
+  },
+  "blöd": {
+    "type": "adjective",
+    "definition": "Dumm oder unangenehm."
   },
   "Blume": {
     "type": "noun",
@@ -705,6 +781,12 @@
     "article": "der",
     "definition": "Ein elektronisches Gerät zum Rechnen und Arbeiten."
   },
+  "Cousin": {
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der",
+    "definition": "Der Sohn von Onkel oder Tante."
+  },
   "da": {
     "type": "adverb",
     "definition": "An dieser Stelle; dort."
@@ -767,6 +849,10 @@
     "type": "article",
     "definition": "Bestimmter Artikel für männliche Wörter; zum Beispiel „der Tisch“."
   },
+  "deutlich": {
+    "type": "adjective",
+    "definition": "Klar und gut zu verstehen oder zu sehen."
+  },
   "dich": {
     "type": "pronoun",
     "definition": "Form von „du“ im Akkusativ."
@@ -774,6 +860,12 @@
   "diesen": {
     "type": "pronoun",
     "definition": "Form von „dieser“ für männliche Wörter im Akkusativ."
+  },
+  "Direktor": {
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der",
+    "definition": "Der Leiter einer Schule oder einer Firma."
   },
   "Disco": {
     "type": "noun",
@@ -806,6 +898,10 @@
   "drei": {
     "type": "numeral",
     "definition": "Die Zahl zwischen zwei und vier; 3."
+  },
+  "dritt": {
+    "type": "adjective",
+    "definition": "An der dritten Stelle in einer Reihenfolge."
   },
   "drucken": {
     "type": "verb",
@@ -861,6 +957,10 @@
     "article": "die",
     "definition": "Eine elektronische Nachricht."
   },
+  "echt": {
+    "type": "adjective",
+    "definition": "Wirklich und nicht falsch oder nachgemacht."
+  },
   "Ecke": {
     "type": "noun",
     "genus": "feminine",
@@ -878,6 +978,10 @@
     "genus": "masculine",
     "article": "der",
     "definition": "Der Mann, mit dem jemand verheiratet ist."
+  },
+  "ehrlich": {
+    "type": "adjective",
+    "definition": "Wahr und ohne zu lügen."
   },
   "Ei": {
     "type": "noun",
@@ -907,6 +1011,16 @@
     "article": "der",
     "definition": "Die Tür, durch die man einen Ort betritt."
   },
+  "einhalten": {
+    "type": "verb",
+    "definition": "Etwas genau so tun, wie es vereinbart ist; auch: aufhören."
+  },
+  "Einkauf": {
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der",
+    "definition": "Das Kaufen von Dingen, meist im Geschäft."
+  },
   "einkaufen": {
     "type": "verb",
     "definition": "Waren in einem Geschäft kaufen."
@@ -928,6 +1042,10 @@
   "einsteigen": {
     "type": "verb",
     "definition": "In ein Fahrzeug steigen, um mitzufahren."
+  },
+  "eintreten": {
+    "type": "verb",
+    "definition": "Hereingehen; auch: geschehen."
   },
   "Eintritt": {
     "type": "noun",
@@ -981,11 +1099,27 @@
     "type": "pronoun",
     "definition": "Pronomen für eine männliche Person oder Sache, über die man spricht."
   },
+  "Erdbeere": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Eine rote, süße Frucht mit kleinen Kernen auf der Oberfläche."
+  },
+  "Erfahrung": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Das Wissen, das man durch eigenes Erleben gewinnt."
+  },
   "Ergebnis": {
     "type": "noun",
     "genus": "neuter",
     "article": "das",
     "definition": "Das, was am Ende eines Vorgangs herauskommt."
+  },
+  "erholen": {
+    "type": "verb",
+    "definition": "Nach Anstrengung wieder zu Kräften kommen."
   },
   "erklären": {
     "type": "verb",
@@ -999,11 +1133,21 @@
     "type": "adverb",
     "definition": "Als Erstes; vor allen anderen."
   },
+  "Ertrag": {
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der",
+    "definition": "Was eine Arbeit oder ein Feld hervorbringt; der Gewinn."
+  },
   "Erwachsene": {
     "type": "noun",
     "genus": "masculine",
     "article": "der",
     "definition": "Eine Person, die kein Kind mehr ist."
+  },
+  "erwähnen": {
+    "type": "verb",
+    "definition": "Etwas kurz sagen oder darauf hinweisen."
   },
   "erzählen": {
     "type": "verb",
@@ -1077,6 +1221,12 @@
     "article": "das",
     "definition": "Eine Methode, Dokumente über die Telefonleitung zu senden."
   },
+  "Fazit": {
+    "type": "noun",
+    "genus": "neuter",
+    "article": "das",
+    "definition": "Das Ergebnis nach einer Überlegung; die Zusammenfassung."
+  },
   "fehlen": {
     "type": "verb",
     "definition": "Nicht da sein; nicht vorhanden sein."
@@ -1106,6 +1256,12 @@
     "genus": "neuter",
     "article": "das",
     "definition": "Die heiße, brennende Flamme."
+  },
+  "Feuerwerk": {
+    "type": "noun",
+    "genus": "neuter",
+    "article": "das",
+    "definition": "Viele bunte Explosionen am Himmel bei einem Fest."
   },
   "Fieber": {
     "type": "noun",
@@ -1167,6 +1323,10 @@
     "type": "verb",
     "definition": "Hinter jemandem oder etwas hergehen."
   },
+  "folgend": {
+    "type": "adjective",
+    "definition": "Danach kommend; als Nächstes."
+  },
   "Formular": {
     "type": "noun",
     "genus": "neuter",
@@ -1209,6 +1369,12 @@
     "type": "adjective",
     "definition": "Nicht bekannt; aus einem anderen Land oder von anderen Leuten."
   },
+  "Fremde": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Eine Person, die man nicht kennt."
+  },
   "freuen": {
     "type": "verb",
     "definition": "Freude über etwas empfinden."
@@ -1224,6 +1390,14 @@
     "type": "noun",
     "genus": "feminine",
     "article": "die"
+  },
+  "freundlich": {
+    "type": "adjective",
+    "definition": "Nett und höflich zu anderen Menschen."
+  },
+  "froh": {
+    "type": "adjective",
+    "definition": "Glücklich und gut gelaunt."
   },
   "früher": {
     "type": "adverb",
@@ -1285,6 +1459,10 @@
     "article": "der",
     "definition": "Eine Person, die zu Besuch ist."
   },
+  "gebären": {
+    "type": "verb",
+    "definition": "Ein Kind zur Welt bringen."
+  },
   "geben": {
     "definition": "Jemandem etwas überreichen oder zukommen lassen.",
     "type": "verb"
@@ -1315,6 +1493,10 @@
     "type": "adjective",
     "definition": "Höfliche Form der Anrede in Briefen; zum Beispiel vor einem Namen."
   },
+  "gefährlich": {
+    "type": "adjective",
+    "definition": "Mit Gefahr verbunden; es kann jemandem schaden."
+  },
   "gefallen": {
     "type": "verb",
     "definition": "Jemandem angenehm sein; Freude machen."
@@ -1337,11 +1519,21 @@
     "article": "das",
     "definition": "Münzen und Scheine, mit denen man bezahlt."
   },
+  "gemeinsam": {
+    "type": "adjective",
+    "definition": "Zusammen mit anderen."
+  },
   "Gemüse": {
     "type": "noun",
     "genus": "neuter",
     "article": "das",
     "definition": "Pflanzliche Nahrungsmittel wie Karotten oder Tomaten."
+  },
+  "Gemüsesorte": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Eine bestimmte Art von Gemüse, zum Beispiel Karotte oder Kohl."
   },
   "geöffnet": {
     "type": "adjective",
@@ -1383,6 +1575,10 @@
     "article": "die",
     "definition": "Brüder und Schwestern zusammen."
   },
+  "gesellschaftlich": {
+    "type": "adjective",
+    "definition": "Die Gesellschaft betreffend."
+  },
   "Gespräch": {
     "type": "noun",
     "genus": "neuter",
@@ -1396,6 +1592,12 @@
   "gestorben": {
     "type": "adjective",
     "definition": "Nicht mehr am Leben; tot."
+  },
+  "Gesundheit": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Der Zustand, gesund zu sein; das Wohl des Körpers."
   },
   "Getränk": {
     "type": "noun",
@@ -1438,6 +1640,10 @@
     "genus": "neuter",
     "article": "das",
     "definition": "Ein Zustand der Zufriedenheit oder ein positiver Zufall."
+  },
+  "glücken": {
+    "type": "verb",
+    "definition": "Gelingen; gut ausgehen."
   },
   "glücklich": {
     "type": "adjective",
@@ -1566,6 +1772,10 @@
     "genus": "neuter",
     "article": "das",
     "definition": "Ein tragbares Telefon."
+  },
+  "hart": {
+    "type": "adjective",
+    "definition": "Nicht weich; schwer zu drücken oder zu brechen."
   },
   "Haus": {
     "type": "noun",
@@ -1705,6 +1915,10 @@
     "type": "preposition",
     "definition": "Bezeichnet die Lage innerhalb von etwas."
   },
+  "industrialisieren": {
+    "type": "verb",
+    "definition": "Eine Region mit Fabriken und Industrie ausbauen."
+  },
   "Information": {
     "type": "noun",
     "genus": "feminine",
@@ -1714,6 +1928,12 @@
   "ins": {
     "type": "preposition",
     "definition": "Kurzform von „in das“; zum Beispiel „ins Haus“."
+  },
+  "Insekt": {
+    "type": "noun",
+    "genus": "neuter",
+    "article": "das",
+    "definition": "Ein kleines Tier mit sechs Beinen, wie eine Biene oder ein Käfer."
   },
   "international": {
     "type": "adjective",
@@ -1799,6 +2019,12 @@
     "article": "die",
     "definition": "Der Ort, an dem man bezahlt."
   },
+  "Kassiererin": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Eine Frau, die an der Kasse das Geld annimmt."
+  },
   "kaufen": {
     "type": "verb",
     "definition": "Etwas gegen Geld erwerben."
@@ -1839,6 +2065,12 @@
     "article": "der",
     "definition": "Ein kleiner Laden, oft für Zeitungen und Getränke."
   },
+  "Kirsche": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Eine kleine rote Frucht mit einem Kern."
+  },
   "klar": {
     "type": "adjective",
     "definition": "Leicht zu verstehen; ohne Zweifel."
@@ -1875,6 +2107,10 @@
     "article": "der",
     "definition": "Eine Person, mit der man zusammenarbeitet."
   },
+  "komisch": {
+    "type": "adjective",
+    "definition": "Merkwürdig; auch: lustig."
+  },
   "kommen": {
     "type": "verb",
     "definition": "Sich auf einen Ort zu bewegen; ankommen."
@@ -1888,6 +2124,10 @@
     "genus": "neuter",
     "article": "das",
     "definition": "Ein Bankkonto für Geld."
+  },
+  "konzentrieren": {
+    "type": "verb",
+    "definition": "Seine ganze Aufmerksamkeit auf eine Sache richten."
   },
   "Kopf": {
     "type": "noun",
@@ -1971,6 +2211,12 @@
     "article": "das",
     "definition": "Ein Staat oder ländliche Gegend."
   },
+  "Landwirt": {
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der",
+    "definition": "Jemand, der auf einem Hof Tiere hält oder Felder bewirtschaftet."
+  },
   "lang": {
     "type": "adjective",
     "definition": "Von großer Länge oder Dauer; nicht kurz."
@@ -1983,6 +2229,10 @@
     "type": "adjective",
     "definition": "Mit geringer Geschwindigkeit; nicht schnell."
   },
+  "langweilig": {
+    "type": "adjective",
+    "definition": "Ohne Spannung; man wünscht sich etwas anderes."
+  },
   "lassen": {
     "type": "verb",
     "definition": "Etwas nicht verändern; so beibehalten, wie es ist."
@@ -1994,6 +2244,10 @@
   "laut": {
     "type": "adjective",
     "definition": "Gut hörbar; mit starker Stimme."
+  },
+  "lauten": {
+    "type": "verb",
+    "definition": "Einen bestimmten Text oder Inhalt haben; gesagt werden."
   },
   "leben": {
     "definition": "Existieren und seinen Alltag führen.",
@@ -2217,6 +2471,10 @@
     "article": "die",
     "definition": "Gegenstände zur Einrichtung eines Raumes, wie Tisch oder Schrank."
   },
+  "mobil": {
+    "type": "adjective",
+    "definition": "Leicht zu bewegen; auch: mit dem Handy unterwegs."
+  },
   "möchten": {
     "type": "verb",
     "definition": "Höflicher Wunsch; etwas haben oder tun wollen."
@@ -2228,6 +2486,12 @@
   "möglich": {
     "type": "adjective",
     "definition": "So, dass es geschehen kann; machbar."
+  },
+  "Möhre": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Ein orangefarbenes Gemüse, das im Boden wächst."
   },
   "Moment": {
     "type": "noun",
@@ -2244,6 +2508,16 @@
   "morgen": {
     "type": "adverb",
     "definition": "Am Tag nach heute."
+  },
+  "Motivation": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Der Antrieb, etwas zu tun."
+  },
+  "motiviert": {
+    "type": "adjective",
+    "definition": "Voller Motivation; bereit, etwas zu tun."
   },
   "müde": {
     "type": "adjective",
@@ -2273,11 +2547,29 @@
     "type": "adjective",
     "definition": "Form von „nah“ im Superlativ; der folgende."
   },
+  "nah": {
+    "type": "adjective",
+    "definition": "Nur eine kleine Entfernung entfernt."
+  },
+  "Nahrung": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Alles, was Menschen oder Tiere essen können."
+  },
   "Name": {
     "type": "noun",
     "genus": "masculine",
     "article": "der",
     "definition": "Die Bezeichnung einer Person oder Sache."
+  },
+  "natürlich": {
+    "type": "adjective",
+    "definition": "Wie es in der Natur vorkommt; auch: selbstverständlich."
+  },
+  "negativ": {
+    "type": "adjective",
+    "definition": "Schlecht oder ablehnend; das Gegenteil von positiv."
   },
   "nehmen": {
     "type": "verb",
@@ -2310,6 +2602,10 @@
   "nie": {
     "type": "adverb",
     "definition": "Zu keiner Zeit; niemals."
+  },
+  "niedrig": {
+    "type": "adjective",
+    "definition": "Nicht hoch; klein in der Höhe oder im Wert."
   },
   "noch": {
     "type": "adverb",
@@ -2355,6 +2651,10 @@
     "type": "preposition",
     "definition": "Nicht zusammen mit; nicht mit etwas."
   },
+  "ok": {
+    "type": "interjection",
+    "definition": "Gut; einverstanden."
+  },
   "Öl": {
     "type": "noun",
     "genus": "neuter",
@@ -2366,6 +2666,10 @@
     "genus": "feminine",
     "article": "die",
     "definition": "Die Mutter eines Elternteils, in der Kindersprache."
+  },
+  "online": {
+    "type": "adjective",
+    "definition": "Mit dem Internet verbunden."
   },
   "Opa": {
     "type": "noun",
@@ -2427,6 +2731,12 @@
     "article": "der",
     "definition": "Ein Dokument zur Identifikation bei Reisen."
   },
+  "Pasta": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Italienische Teigwaren, wie Nudeln."
+  },
   "Pause": {
     "type": "noun",
     "genus": "feminine",
@@ -2450,6 +2760,10 @@
     "genus": "masculine",
     "article": "der",
     "definition": "Ein freier Raum oder ein öffentlicher Ort in der Stadt."
+  },
+  "plötzlich": {
+    "type": "adjective",
+    "definition": "Ohne Vorwarnung und sehr schnell."
   },
   "Polizei": {
     "type": "noun",
@@ -2493,11 +2807,27 @@
     "article": "der",
     "definition": "Der Geldbetrag, den etwas kostet."
   },
+  "prima": {
+    "type": "adjective",
+    "definition": "Sehr gut."
+  },
   "Problem": {
     "type": "noun",
     "genus": "neuter",
     "article": "das",
     "definition": "Eine Schwierigkeit, die gelöst werden muss."
+  },
+  "Produkt": {
+    "type": "noun",
+    "genus": "neuter",
+    "article": "das",
+    "definition": "Etwas, das hergestellt und angeboten wird."
+  },
+  "Profil": {
+    "type": "noun",
+    "genus": "neuter",
+    "article": "das",
+    "definition": "Die Angaben zu einer Person, zum Beispiel in einer App."
   },
   "Prospekt": {
     "type": "noun",
@@ -2536,6 +2866,10 @@
     "genus": "masculine",
     "article": "der",
     "definition": "Ein abgeschlossener Bereich innerhalb eines Gebäudes."
+  },
+  "real": {
+    "type": "adjective",
+    "definition": "Wirklich vorhanden, nicht nur gedacht."
   },
   "Rechnung": {
     "type": "noun",
@@ -2624,6 +2958,12 @@
   "ruhig": {
     "type": "adjective",
     "definition": "Ohne Lärm; ohne Bewegung oder Aufregung."
+  },
+  "Runde": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Ein Teil eines Spiels oder Gesprächs; auch: ein Kreis."
   },
   "S-Bahn": {
     "type": "noun",
@@ -2718,6 +3058,10 @@
   "schön": {
     "type": "adjective",
     "definition": "Gut aussehend oder angenehm; ästhetisch."
+  },
+  "schonen": {
+    "type": "verb",
+    "definition": "Vorsichtig behandeln, damit nichts kaputtgeht."
   },
   "Schrank": {
     "type": "noun",
@@ -2817,6 +3161,10 @@
     "type": "pronoun",
     "definition": "Reflexivpronomen; verweist auf das Subjekt zurück."
   },
+  "sicher": {
+    "type": "adjective",
+    "definition": "Ohne Gefahr; auch: bestimmt, ohne Zweifel."
+  },
   "sie": {
     "type": "pronoun",
     "definition": "Pronomen für eine weibliche Person; auch für mehrere Personen."
@@ -2869,11 +3217,23 @@
     "type": "adverb",
     "definition": "Nach einem bestimmten Zeitpunkt; in der Zukunft."
   },
+  "spazieren": {
+    "type": "verb",
+    "definition": "Ohne Ziel und langsam zu Fuß gehen."
+  },
   "Speisekarte": {
     "type": "noun",
     "genus": "feminine",
     "article": "die",
     "definition": "Eine Liste der Gerichte in einem Restaurant."
+  },
+  "spenden": {
+    "type": "verb",
+    "definition": "Geld geben, um zu helfen."
+  },
+  "spiegeln": {
+    "type": "verb",
+    "definition": "Ein Bild zurückwerfen, wie ein Spiegel."
   },
   "Spiel": {
     "type": "noun",
@@ -2939,6 +3299,12 @@
     "article": "die",
     "definition": "Eine Bahn, die auf Schienen durch die Stadt fährt."
   },
+  "Struktur": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Der Aufbau aus einzelnen Teilen."
+  },
   "Stück": {
     "type": "noun",
     "genus": "neuter",
@@ -2970,6 +3336,10 @@
   "suchen": {
     "type": "verb",
     "definition": "Sich bemühen, etwas zu finden."
+  },
+  "super": {
+    "type": "adjective",
+    "definition": "Sehr gut; toll."
   },
   "Tag": {
     "type": "noun",
@@ -3071,6 +3441,10 @@
     "article": "die",
     "definition": "Ein Raum oder Gegenstand zur Verrichtung der Notdurft."
   },
+  "toll": {
+    "type": "adjective",
+    "definition": "Sehr gut; großartig."
+  },
   "Tomate": {
     "type": "noun",
     "genus": "feminine",
@@ -3080,6 +3454,10 @@
   "tot": {
     "type": "adjective",
     "definition": "Nicht mehr lebend."
+  },
+  "traurig": {
+    "type": "adjective",
+    "definition": "Betrübt; man möchte weinen."
   },
   "treffen": {
     "type": "verb",
@@ -3125,6 +3503,12 @@
     "type": "preposition",
     "definition": "Bezeichnet die genaue Uhrzeit; auch: rings um etwas herum."
   },
+  "Umfeld": {
+    "type": "noun",
+    "genus": "neuter",
+    "article": "das",
+    "definition": "Alles, was um einen herum ist; die Umgebung."
+  },
   "umziehen": {
     "type": "verb",
     "definition": "In eine andere Wohnung ziehen."
@@ -3133,15 +3517,19 @@
     "type": "conjunction",
     "definition": "Verbindet Wörter, Satzteile oder Sätze; auch: plus."
   },
+  "unmöglich": {
+    "type": "adjective",
+    "definition": "So, dass es nicht sein oder geschehen kann."
+  },
   "uns": {
     "type": "pronoun",
     "definition": "Form von „wir“ im Dativ und Akkusativ."
   },
-  "unsere": {
+  "unser": {
     "type": "pronoun",
     "definition": "Besitzanzeigendes Wort für Dinge, die zu „wir“ gehören."
   },
-  "unser": {
+  "unsere": {
     "type": "pronoun",
     "definition": "Besitzanzeigendes Wort für Dinge, die zu „wir“ gehören."
   },
@@ -3158,6 +3546,10 @@
     "genus": "masculine",
     "article": "der",
     "definition": "Das Lehren und Lernen in der Schule."
+  },
+  "unterschiedlich": {
+    "type": "adjective",
+    "definition": "Nicht gleich; jeder auf seine eigene Art."
   },
   "unterschreiben": {
     "type": "verb",
@@ -3181,6 +3573,10 @@
     "article": "der",
     "definition": "Eine erwachsene Person männlichen Geschlechts, die ein Kind hat."
   },
+  "verbessern": {
+    "type": "verb",
+    "definition": "Etwas besser machen."
+  },
   "verboten": {
     "type": "adjective",
     "definition": "Nicht erlaubt."
@@ -3194,6 +3590,10 @@
     "genus": "masculine",
     "article": "der",
     "definition": "Eine organisierte Gruppe mit gemeinsamem Ziel."
+  },
+  "verheiraten": {
+    "type": "verb",
+    "definition": "Mit jemandem die Ehe schließen."
   },
   "verheiratet": {
     "type": "adjective",
@@ -3219,6 +3619,14 @@
     "article": "der",
     "definition": "Eine Person, die eine Wohnung vermietet."
   },
+  "verscheiden": {
+    "type": "verb",
+    "definition": "Sterben."
+  },
+  "verstecken": {
+    "type": "verb",
+    "definition": "An einen Platz legen, wo es niemand sieht."
+  },
   "verstehen": {
     "type": "verb",
     "definition": "Den Sinn von etwas erfassen; hören und begreifen."
@@ -3229,6 +3637,12 @@
     "article": "der",
     "definition": "Eine Person aus der gleichen Familie."
   },
+  "Verwendung": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Der Gebrauch von etwas; wozu man etwas benutzt."
+  },
   "viel": {
     "type": "adjective",
     "definition": "Eine große Menge oder Anzahl."
@@ -3236,6 +3650,14 @@
   "vielleicht": {
     "type": "adverb",
     "definition": "Möglicherweise; es kann sein."
+  },
+  "viert": {
+    "type": "adjective",
+    "definition": "An der vierten Stelle in einer Reihenfolge."
+  },
+  "virtuell": {
+    "type": "adjective",
+    "definition": "Nur am Computer vorhanden, nicht in der echten Welt."
   },
   "von": {
     "type": "preposition",
@@ -3257,15 +3679,29 @@
     "article": "die",
     "definition": "Ein Ausruf, der zur Achtsamkeit auffordert."
   },
+  "vorsichtig": {
+    "type": "adjective",
+    "definition": "Auf Gefahr achtend; nicht leichtsinnig."
+  },
   "vorstellen": {
     "type": "verb",
     "definition": "Sich oder jemanden bekannt machen; auch: etwas präsentieren."
+  },
+  "vorteilhaft": {
+    "type": "adjective",
+    "definition": "Mit einem Vorteil; gut für jemanden."
   },
   "Vorwahl": {
     "type": "noun",
     "genus": "feminine",
     "article": "die",
     "definition": "Die Ziffernfolge vor einer Telefonnummer."
+  },
+  "Wahl": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Wenn man aus mehreren Möglichkeiten eine aussucht; auch die Abstimmung."
   },
   "wandern": {
     "type": "verb",
@@ -3274,6 +3710,10 @@
   "wann": {
     "type": "adverb",
     "definition": "Fragt nach dem Zeitpunkt."
+  },
+  "warm": {
+    "type": "adjective",
+    "definition": "Mit angenehmer Temperatur, nicht kalt."
   },
   "warten": {
     "type": "verb",
@@ -3316,6 +3756,10 @@
     "genus": "masculine",
     "article": "der",
     "definition": "Ein alkoholisches Getränk aus Weintrauben."
+  },
+  "weisen": {
+    "type": "verb",
+    "definition": "Auf etwas zeigen oder hinweisen; auch: nachweisen."
   },
   "weit": {
     "type": "adjective",
@@ -3413,6 +3857,12 @@
     "article": "die",
     "definition": "Ein Raum oder mehrere Räume zum Wohnen."
   },
+  "Wohnungssuche": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Das Suchen nach einer Wohnung."
+  },
   "wollen": {
     "type": "verb",
     "definition": "Etwas tun möchten; einen festen Wunsch haben."
@@ -3479,6 +3929,10 @@
     "article": "der",
     "definition": "Ein Fahrzeug auf Schienen für viele Fahrgäste."
   },
+  "zugeben": {
+    "type": "verb",
+    "definition": "Sagen, dass etwas wahr ist, auch wenn es unangenehm ist."
+  },
   "zum": {
     "type": "preposition",
     "definition": "Kurzform von „zu dem“; zum Beispiel „zum Bahnhof“."
@@ -3487,6 +3941,10 @@
     "type": "adverb",
     "definition": "Wieder an den Ausgangspunkt."
   },
+  "zurückgehen": {
+    "type": "verb",
+    "definition": "Wieder nach hinten oder nach Hause gehen; auch: weniger werden."
+  },
   "zurzeit": {
     "type": "adverb",
     "definition": "Im Moment; aktuell."
@@ -3494,6 +3952,14 @@
   "zusammen": {
     "type": "adverb",
     "definition": "Gemeinsam; mit anderen."
+  },
+  "zustimmen": {
+    "type": "verb",
+    "definition": "Sagen, dass man mit etwas einverstanden ist."
+  },
+  "zweit": {
+    "type": "adjective",
+    "definition": "An der zweiten Stelle in einer Reihenfolge."
   },
   "zwischen": {
     "type": "preposition",
