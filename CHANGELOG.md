@@ -12,6 +12,28 @@ translated.
 
 ## Unreleased
 
+### Improved
+
+#### app
+
+- Story, reading and conversation screens load much less up front, and updates download only what changed
+- Voices and the on-device chat model free their memory after a few idle minutes
+- Smoother scrolling on phones and quicker answer sounds
+
+### Fixed
+
+#### app
+
+- The dictionary, word of the day and mock test recover from a failed load instead of hanging
+- Wordle no longer swaps the word during the win celebration
+- A paid streak freeze no longer marks the new day as already done
+- Pronunciation shows a clear message with a retry when the microphone is blocked
+
+#### security
+
+- Personal API keys stay on the device and are no longer synced
+- Telegram sign-in links expire after 15 minutes and can't silently move a device to another account
+
 ## 2026-12-12
 
 A visual pass over the learning screens, sturdier desktop input, and a lighter first load
