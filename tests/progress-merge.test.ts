@@ -175,3 +175,110 @@ describe('progress merge', () => {
     expect(snapshotFingerprint({ a: '1' })).not.toBe(snapshotFingerprint({ a: '2' }));
   });
 });
+
+describe('credentials stay on the device', () => {
+  const secrets = {
+    'wordcircle-openrouter-v1': JSON.stringify({ apiKey: 'sk-or-secret', model: 'x' }),
+    'wordcircle-edge-speech-key-v1': 'edge-secret',
+    'wordcircle-edge-speech-region-v1': 'westeurope',
+    'wordcircle-admin-stats-key': 'admin-secret',
+  };
+
+  it('never puts an API key into the snapshot', () => {
+    const snapshot = collectSnapshot(storage({ ...secrets, 'wordcircle-first-name-v1': 'Ana' }));
+    expect(snapshot).toEqual({ 'wordcircle-first-name-v1': 'Ana' });
+    for (const key of Object.keys(secrets)) expect(isSyncedKey(key)).toBe(false);
+  });
+
+  it('treats any credential-like key name as device-only', () => {
+    expect(isSyncedKey('wordcircle-some-service-token-v1')).toBe(false);
+    expect(isSyncedKey('wordcircle-other-api-key')).toBe(false);
+    expect(isSyncedKey('wordcircle-keyboard-layout-v1')).toBe(true);
+  });
+
+  it('ignores credentials an older snapshot of the account still carries', () => {
+    const local = { 'wordcircle-first-name-v1': 'Ana' };
+    const remote = {
+      'wordcircle-openrouter-v1': JSON.stringify({ apiKey: 'sk-or-someone-else' }),
+      'wordcircle-edge-speech-key-v1': 'other-edge-key',
+      'wordcircle-edge-speech-region-v1': 'eastus',
+      'wordcircle-first-name-v1': 'Ana',
+    };
+    const merged = mergeSnapshots(local, remote);
+    expect(merged).toEqual(local);
+    expect(changedEntries(local, merged)).toEqual({});
+  });
+});
+
+describe('a shared streak day', () => {
+  const day = '2026-11-05';
+  const streak = (overrides: Record<string, unknown>) =>
+    JSON.stringify({
+      dateKey: day,
+      vocabCorrect: 0,
+      circleCompleted: false,
+      qualified: false,
+      streakCount: 10,
+      bestStreak: 10,
+      lastQualifiedDay: '2026-11-04',
+      freezes: 0,
+      embers: 0,
+      rewardCollected: false,
+      qualifiedDays: 30,
+      ...overrides,
+    });
+
+  it('takes embers, freezes and the reward from one side instead of the best of each', () => {
+    // This device forged a freeze from its embers today; the account still has the full embers.
+    const local = streak({
+      qualified: true,
+      circleCompleted: true,
+      streakCount: 11,
+      bestStreak: 11,
+      lastQualifiedDay: day,
+      qualifiedDays: 31,
+      rewardCollected: true,
+      embers: 0,
+      freezes: 1,
+    });
+    const remote = streak({ vocabCorrect: 3, embers: 6, freezes: 0 });
+    const merged = JSON.parse(mergeEntry('wordcircle-streak-state-v1', local, remote));
+    expect(merged).toMatchObject({ embers: 0, freezes: 1, rewardCollected: true, qualifiedDays: 31 });
+    expect(merged).toMatchObject({ vocabCorrect: 3, circleCompleted: true, qualified: true, streakCount: 11 });
+  });
+
+  it('takes the ledger of the side that is further along, even when it is the account', () => {
+    const local = streak({ embers: 6, freezes: 0, vocabCorrect: 5 });
+    const remote = streak({
+      qualified: true,
+      wordleCompleted: true,
+      streakCount: 11,
+      bestStreak: 11,
+      lastQualifiedDay: day,
+      qualifiedDays: 31,
+      rewardCollected: true,
+      embers: 0,
+      freezes: 1,
+    });
+    const merged = JSON.parse(mergeEntry('wordcircle-streak-state-v1', local, remote));
+    expect(merged).toMatchObject({
+      embers: 0,
+      freezes: 1,
+      rewardCollected: true,
+      qualifiedDays: 31,
+      streakCount: 11,
+      lastQualifiedDay: day,
+      vocabCorrect: 5,
+      wordleCompleted: true,
+      qualified: true,
+    });
+  });
+
+  it('prefers the side that collected the reward when both qualified', () => {
+    const base = { qualified: true, qualifiedDays: 31, streakCount: 11, lastQualifiedDay: day };
+    const local = streak({ ...base, rewardCollected: false, embers: 6, freezes: 0 });
+    const remote = streak({ ...base, rewardCollected: true, embers: 0, freezes: 1 });
+    const merged = JSON.parse(mergeEntry('wordcircle-streak-state-v1', local, remote));
+    expect(merged).toMatchObject({ rewardCollected: true, embers: 0, freezes: 1 });
+  });
+});

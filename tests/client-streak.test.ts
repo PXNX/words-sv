@@ -91,6 +91,26 @@ describe('streak repair', () => {
     expect(repairCandidate(NOW)).toBeNull();
   });
 
+  test('a spent Stars-bought freeze stores today fresh, not yesterday’s progress', () => {
+    seed({ freezes: 0, circleCompleted: true, rewardCollected: true, vocabCorrect: 8, embers: 3 });
+    store.set('wordcircle-paid-freezes-v1', '1');
+    const state = readStreak(NOW);
+    const stored = JSON.parse(store.get('wordcircle-streak-state-v1')!) as Record<string, unknown>;
+    expect(stored).toMatchObject({
+      dateKey: TODAY,
+      qualified: false,
+      circleCompleted: false,
+      rewardCollected: false,
+      vocabCorrect: 0,
+      streakCount: 12,
+      lastQualifiedDay: YESTERDAY,
+      embers: 3,
+      paidFreezes: 0,
+    });
+    // Reading again neither spends another freeze nor changes the day.
+    expect(readStreak(NOW)).toEqual(state);
+  });
+
   test('repairing restores the count and qualifies today', () => {
     seed();
     const repaired = repairStreak(NOW);
@@ -267,6 +287,39 @@ describe('server streak merge', async () => {
       streakCount: 5,
       lastQualifiedDay: TODAY,
     });
+  });
+});
+
+describe('server replies that lag behind', async () => {
+  const { mergeServerStreak, collectReward } = await import('../src/lib/streak/clientStreak.js');
+  test('a reply that has not seen the collected reward does not take it back', () => {
+    store.clear();
+    const qualified = applyLocalEvent(readStreak(NOW), 'circle_completed', NOW);
+    const collected = collectReward({ ...qualified, embers: 2 });
+    const merged = mergeServerStreak(collected, {
+      dateKey: TODAY,
+      qualified: true,
+      streakCount: collected.streakCount,
+      lastQualifiedDay: TODAY,
+      rewardCollected: false,
+      embers: 2,
+      freezes: 0,
+    });
+    expect(merged).toMatchObject({ rewardCollected: true, embers: 3 });
+  });
+
+  test('a new day from the server still starts without a collected reward', () => {
+    const local = { ...readStreak(NOW), rewardCollected: true, embers: 3 };
+    const tomorrow = '2099-01-01';
+    const merged = mergeServerStreak(local, {
+      dateKey: tomorrow,
+      qualified: false,
+      streakCount: 0,
+      lastQualifiedDay: null,
+      rewardCollected: false,
+      embers: 3,
+    });
+    expect(merged.rewardCollected).toBe(false);
   });
 });
 

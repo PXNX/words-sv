@@ -270,6 +270,7 @@ export function readStreak(now = new Date()) {
       let freezes = Math.min(MAX_FREEZES, numberField(saved.freezes));
       let paidFreezes = readPaidFreezes();
       let proShieldWeek = typeof saved.proShieldWeek === 'string' ? saved.proShieldWeek : null;
+      let spentPaidFreeze = false;
       const missedYesterday = Boolean(
         lastQualifiedDay && lastQualifiedDay < yesterday && daysBetween(lastQualifiedDay, yesterday) === 1,
       );
@@ -285,21 +286,13 @@ export function readStreak(now = new Date()) {
         paidFreezes -= 1;
         writePaidFreezes(paidFreezes);
         lastQualifiedDay = yesterday;
-        // Persist the bridged day: a second read in the same session must not spend it twice.
-        writeStreak({
-          ...defaultState(now),
-          ...saved,
-          dateKey: today,
-          lastQualifiedDay,
-          freezes,
-          paidFreezes,
-        } as ClientStreak);
+        spentPaidFreeze = true;
       } else if (missedYesterday) {
         // One missed day is repairable with a short session later that day instead of losing months.
         rememberRepair(today, saved);
       }
       const streakCount = lastQualifiedDay && lastQualifiedDay >= yesterday ? numberField(saved.streakCount) : 0;
-      return {
+      const rolledOver: ClientStreak = {
         ...defaultState(now),
         vocabularyGoal: goal,
         streakCount,
@@ -311,6 +304,10 @@ export function readStreak(now = new Date()) {
         qualifiedDays: numberField(saved.qualifiedDays),
         embers: embersField(saved),
       };
+      // Persist the bridged day: a second read in the same session must not spend a bought freeze
+      // twice. What is stored is today's fresh state, not yesterday's progress under today's date.
+      if (spentPaidFreeze) writeStreak(rolledOver);
+      return rolledOver;
     }
     return {
       ...defaultState(now),
@@ -370,6 +367,13 @@ export function mergeServerStreak(local: ClientStreak, server: ServerStreak): Cl
   for (const [key, value] of Object.entries(server)) if (value !== undefined) values[key] = value;
   const merged = values as ClientStreak;
   if (merged.dateKey !== local.dateKey) return merged;
+  // A reply that has not seen today's collected reward yet (sent before it, or overtaken by a newer
+  // one) must not take it back: the reward and the ember and freeze it paid out stay as they are.
+  if (local.rewardCollected && !merged.rewardCollected) {
+    merged.rewardCollected = true;
+    merged.embers = local.embers;
+    merged.freezes = local.freezes;
+  }
   let ahead = false;
   for (const key of DAY_COUNTERS) {
     if (local[key] > merged[key]) {
@@ -570,6 +574,29 @@ export function modeDone(state: ClientStreak, mode: StreakMode): boolean {
   return state.pronunciationAttempts >= PRONUNCIATION_GOAL;
 }
 
+// Streak requests are numbered as they leave; a reply older than one already applied describes an
+// older server state (replies can arrive out of order) and is dropped instead of undoing the newer one.
+let requestSequence = 0;
+let appliedSequence = 0;
+
+/** Sends the device's streak and merges the server's reply into what the device stores by then. */
+async function sendStreak(event: StreakEvent, snapshot: ClientStreak): Promise<ClientStreak | null> {
+  const sequence = ++requestSequence;
+  const { streak } = await callApi('/api/streak/progress', StreakReplySchema, {
+    body: {
+      deviceId: deviceId(),
+      timeZone: timeZone(),
+      locale: reminderLocale(),
+      nativeDigits: reminderNativeDigits(),
+      event,
+      snapshot,
+    },
+  });
+  if (sequence < appliedSequence) return null;
+  appliedSequence = sequence;
+  return writeStreak(mergeServerStreak(readStreak(), streak));
+}
+
 /**
  * Sends an event that `applyLocalEvent` already counted on the device. The reply is merged into
  * what the device stores by then, not into the state the request left with, so events recorded
@@ -580,19 +607,11 @@ export async function pushStreak(event: StreakEvent, optimistic: ClientStreak) {
   // The /api functions only exist on Vercel; under `vite dev` every call would just 404.
   if (import.meta.env?.DEV) return optimistic;
   try {
-    const { streak } = await callApi('/api/streak/progress', StreakReplySchema, {
-      body: {
-        deviceId: deviceId(),
-        timeZone: timeZone(),
-        locale: reminderLocale(),
-        nativeDigits: reminderNativeDigits(),
-        event,
-        snapshot: optimistic,
-      },
-    });
-    const saved = writeStreak(mergeServerStreak(readStreak(), streak));
-    void publishReminderState(saved);
-    return saved;
+    const saved = await sendStreak(event, optimistic);
+    if (saved) {
+      void publishReminderState(saved);
+      return saved;
+    }
   } catch {
     /* Offline play retains the local cache and retries with the next event. */
   }
@@ -608,19 +627,12 @@ export async function syncStreakGoal(goal: number, fallback = readStreak()) {
   void publishReminderState(optimistic);
   if (import.meta.env?.DEV) return optimistic;
   try {
-    const { streak } = await callApi('/api/streak/progress', StreakReplySchema, {
-      body: {
-        deviceId: deviceId(),
-        timeZone: timeZone(),
-        locale: reminderLocale(),
-        nativeDigits: reminderNativeDigits(),
-        event: 'sync',
-        snapshot: optimistic,
-      },
-    });
-    return writeStreak(mergeServerStreak(optimistic, streak));
+    // Merged into what the device stores by the time the reply arrives, like pushStreak, so events
+    // counted meanwhile are not overwritten by the state the request left with.
+    const saved = await sendStreak('sync', optimistic);
+    if (saved) return saved;
   } catch {
     /* Local goal still applies; the next event retries it. */
   }
-  return optimistic;
+  return readStreak();
 }

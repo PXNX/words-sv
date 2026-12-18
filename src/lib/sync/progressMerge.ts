@@ -10,9 +10,14 @@ export type ProgressSnapshot = Record<string, string>;
 
 export const SYNC_PREFIX = 'wordcircle-';
 
-// Device-only: ids, downloads and caches, hardware choices, per-device look and feel, bookkeeping.
+// Device-only: ids, downloads and caches, hardware choices, per-device look and feel, bookkeeping,
+// and credentials the learner entered on this device (their own API keys must never leave it).
 const DEVICE_ONLY = new Set([
   'wordcircle-streak-device-v1',
+  'wordcircle-openrouter-v1',
+  'wordcircle-edge-speech-key-v1',
+  'wordcircle-edge-speech-region-v1',
+  'wordcircle-admin-stats-key',
   'wordcircle-install-hint-dismissed-v1',
   'wordcircle-chat-model-v1',
   'wordcircle-voice-quality-v1',
@@ -35,9 +40,18 @@ const COUNTERS = new Set(['wordcircle-completed-rounds-v1']);
 // The activity log's cap (progress/activity.ts); joined logs keep the most recent events.
 const MAX_TIMELINE = 4000;
 
+// A safety net for credentials added later without being listed above: a key named like one
+// (…-key, …-api-key-v1, …-token-…, …-secret, …-password) is never synced either.
+const CREDENTIAL_NAME = /-(?:api-?key|key|token|secret|password|credentials?)(?:-|$)/;
+
 export function isSyncedKey(key: string): boolean {
   // The sync's own bookkeeping (wordcircle-sync-…) stays on the device too.
-  return key.startsWith(SYNC_PREFIX) && !key.startsWith('wordcircle-sync-') && !DEVICE_ONLY.has(key);
+  return (
+    key.startsWith(SYNC_PREFIX) &&
+    !key.startsWith('wordcircle-sync-') &&
+    !DEVICE_ONLY.has(key) &&
+    !CREDENTIAL_NAME.test(key)
+  );
 }
 
 /** The synced entries of a storage-like object. */
@@ -128,12 +142,80 @@ export function mergeJson(local: Json, remote: Json): Json {
   return local;
 }
 
+const STREAK_KEY = 'wordcircle-streak-state-v1';
+// The streak's per-day progress: counters keep the higher value, finished modes stay finished.
+const STREAK_DAY_COUNTERS = ['vocabCorrect', 'grammarCorrect', 'pronunciationAttempts', 'alltagCorrect'];
+const STREAK_DAY_FLAGS = [
+  'circleCompleted',
+  'definitionsCompleted',
+  'wordleCompleted',
+  'readingCompleted',
+  'storyCompleted',
+  'listenCompleted',
+  'hangmanCompleted',
+  'anagramCompleted',
+  'pairsCompleted',
+  'tabooCompleted',
+  'sentenceCompleted',
+  'qualified',
+];
+// The streak's ledger: these depend on each other (an ember turns into a freeze, a collected reward
+// added an ember), so they come as one set from one side. Taking the maximum of each on its own would
+// mint freezes and embers that were never earned.
+const STREAK_LEDGER = [
+  'streakCount',
+  'lastQualifiedDay',
+  'proShieldWeek',
+  'freezes',
+  'embers',
+  'rewardCollected',
+  'qualifiedDays',
+];
+
+/** Two streak states of the same day: the day's progress is joined, the ledger comes from one side. */
+function mergeStreakDay(local: Record<string, Json>, remote: Record<string, Json>): Record<string, Json> {
+  const num = (value: Json | undefined) => Number(value) || 0;
+  // The side further along: more qualified days, then a qualified today, then a collected reward,
+  // then the longer streak; on a full tie this device's.
+  const rank = (side: Record<string, Json>) => [
+    num(side.qualifiedDays),
+    side.qualified ? 1 : 0,
+    side.rewardCollected ? 1 : 0,
+    num(side.streakCount),
+  ];
+  const [l, r] = [rank(local), rank(remote)];
+  const index = l.findIndex((value, at) => value !== r[at]);
+  const ledger = index >= 0 && r[index]! > l[index]! ? remote : local;
+  const merged: Record<string, Json> = { ...remote, ...local };
+  for (const key of STREAK_LEDGER) {
+    if (key in ledger) merged[key] = ledger[key]!;
+    else delete merged[key];
+  }
+  for (const key of STREAK_DAY_COUNTERS)
+    if (key in local || key in remote) merged[key] = Math.max(num(local[key]), num(remote[key]));
+  for (const key of STREAK_DAY_FLAGS)
+    if (key in local || key in remote) merged[key] = Boolean(local[key]) || Boolean(remote[key]);
+  if ('bestStreak' in local || 'bestStreak' in remote)
+    merged.bestStreak = Math.max(num(local.bestStreak), num(remote.bestStreak), num(merged.streakCount));
+  return merged;
+}
+
 /** Merges one stored entry. */
 export function mergeEntry(key: string, local: string, remote: string): string {
   if (local === remote) return local;
   const a = parse(local);
   const b = parse(remote);
   if (!a.ok || !b.ok) return local;
+  if (
+    key === STREAK_KEY &&
+    isObject(a.value) &&
+    isObject(b.value) &&
+    isDay(a.value.dateKey) &&
+    a.value.dateKey === b.value.dateKey
+  ) {
+    const merged = mergeStreakDay(a.value, b.value);
+    return JSON.stringify(merged) === JSON.stringify(a.value) ? local : JSON.stringify(merged);
+  }
   // A single top-level value is a setting (this device's choice), unless it is a counter.
   if (!isObject(a.value) && !Array.isArray(a.value)) {
     if (COUNTERS.has(key) && typeof a.value === 'number' && typeof b.value === 'number')
