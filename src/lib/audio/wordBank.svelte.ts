@@ -19,6 +19,7 @@ import {
 } from './wordAudioStore.js';
 import { orderWords } from './wordBankWords.js';
 import { ownsClipKey, voiceEngines, type VoiceEngineId } from '#lib/voice/engines.js';
+import { hasRecordedVoice, loadRecordedVoice, useRecordedVoices } from '#lib/voice/recordedVoices.js';
 
 /*
  * The shared word bank: every word of a level, spoken once by the natural voice model and kept on
@@ -117,19 +118,30 @@ export function hasWordAudio(language: Language, word: string) {
   return known.has(key) || memory.has(key);
 }
 
-/** Reads a word clip from the in-memory cache or the persistent store. */
+/** Reads a word clip from the in-memory cache, the persistent store or a pre-recorded bank. */
 export async function loadWordClip(language: Language, word: string): Promise<NaturalClip | null> {
   const key = wordAudioKey(language, word);
   const cached = memory.get(key);
   if (cached) return cached;
   const stored = await readWordAudio(key);
-  if (!stored) return null;
-  const samples =
-    stored.samples instanceof Int16Array ? stored.samples : new Int16Array(stored.samples as unknown as number[]);
-  const clip = clipFromPcm(samples, stored.sampleRate, stored.playbackRate, stored.volume);
-  rememberClip(key, clip);
-  known.add(key);
-  return clip;
+  if (stored) {
+    const samples =
+      stored.samples instanceof Int16Array ? stored.samples : new Int16Array(stored.samples as unknown as number[]);
+    const clip = clipFromPcm(samples, stored.sampleRate, stored.playbackRate, stored.volume);
+    rememberClip(key, clip);
+    known.add(key);
+    return clip;
+  }
+  // Pre-recorded words ship as files, so they are never stored on the device.
+  if (useRecordedVoices()) {
+    const buffer = await loadRecordedVoice('narrator', spokenWord(language, word), language);
+    if (buffer) {
+      const clip: NaturalClip = { buffer, playbackRate: 1, volume: 1 };
+      rememberClip(key, clip);
+      return clip;
+    }
+  }
+  return null;
 }
 
 /** Plays a word in the narrator's natural voice; null lets the caller fall back to the browser voice. */
@@ -174,6 +186,13 @@ export async function prepareWordBank(language: Language, level: VocabularyLevel
       if (!owned()) return generated;
       const audioKey = wordAudioKey(language, word);
       if (known.has(audioKey)) continue;
+      // A pre-recorded word needs no generation: the bank plays it from its own files.
+      if (useRecordedVoices() && (await hasRecordedVoice('narrator', spokenWord(language, word), language))) {
+        known.add(audioKey);
+        done += 1;
+        wordBankState.done[key] = done;
+        continue;
+      }
       try {
         // Background priority: a line the open mode wants to say right now is never stuck behind the bank.
         const clip = await synthesizeNaturalOnce(

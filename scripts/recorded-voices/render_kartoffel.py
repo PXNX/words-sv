@@ -23,8 +23,9 @@ Usage:
 
 --version picks the release (0.4, 0.5 or 0.6; 0.6 loads kartoffel_tinyvoca_v6.py). --quality is a
 JSON { voice: CER } from transcribe.ts + a character error rate, so clearer voices are cast first.
-Existing clips are kept, so an interrupted run resumes (delete the folder to re-render with other
-voices).
+--shard i/n renders only every n-th line for parallel runs; run once more without it at the end so
+the manifest lists every clip. Existing clips are kept, so an interrupted run resumes (delete the
+folder to re-render with other voices).
 """
 import argparse
 import hashlib
@@ -105,6 +106,7 @@ def main():
     parser.add_argument('--bitrate', type=int, default=32, help='MP3 bitrate in kbps (default 32)')
     parser.add_argument('--quality', help='JSON { voice: CER } to prefer clearer voices (lower is better)')
     parser.add_argument('--pitches', help='JSON { voice: Hz } measured earlier, to skip the probe')
+    parser.add_argument('--shard', help='render every n-th line only, e.g. 0/4 for parallel runs')
     parser.add_argument('--only', help='render one speaker only (for a quick check)')
     args = parser.parse_args()
 
@@ -117,6 +119,9 @@ def main():
 
     data = json.loads(Path(args.lines).read_text())
     lines = sorted(data['lines'], key=lambda line: (line['speaker'], line['text']))
+    if args.shard:
+        index, count = (int(part) for part in args.shard.split('/'))
+        lines = [line for at, line in enumerate(lines) if at % count == index]
     if args.only:
         lines = [line for line in lines if line['speaker'] == args.only]
     out = Path(args.out)

@@ -1,11 +1,13 @@
 /*
- * Pre-recorded character voices: MP3 clips rendered offline by a TTS model the browser cannot run
- * (Kartoffel-TinyVoca for German, see scripts/recorded-voices/), shipped in static/voices/<set>/
- * with a manifest.json that maps each speaker and line to its clip. A line that is not in the bank
- * is synthesized on the device instead, so a missing recording never breaks a story, it just
- * sounds less natural.
+ * Pre-recorded character voices: MP3 clips rendered offline by TTS models the browser cannot run
+ * (Kartoffel-TinyVoca for German, Kokoro for English, see scripts/recorded-voices/), shipped in
+ * static/voices/<set>/ with a manifest.json that maps each speaker and line to its clip. An engine
+ * may draw from several sets (the "Recorded" choice mixes the languages' story banks and the word
+ * bank); a line that is in none of them is synthesized on the device instead, so a missing
+ * recording never breaks a story, it just sounds less natural.
  */
 import { settings } from '#lib/state/settings.svelte.js';
+import type { Language } from '#lib/data/vocabulary.js';
 import type { VoiceEngineId } from '#lib/voice/engines.js';
 
 type Clip = { speaker: string; text: string; file: string };
@@ -23,11 +25,17 @@ function audio() {
   return context;
 }
 
-/** The clip set an engine plays, as the folder under static/voices/; null for engines without one. */
-export function recordedSet(engine: VoiceEngineId = settings.voiceQuality): string | null {
-  if (engine === 'kartoffel') return `kartoffel-${settings.kartoffelModel}`;
-  if (engine === 'recorded') return 'characters';
-  return null;
+/**
+ * The clip sets an engine plays, as folders under static/voices/, best first; empty for engines
+ * without any. The word bank of a language is only read for lines in that language.
+ */
+export function recordedSets(engine: VoiceEngineId = settings.voiceQuality, language?: Language): string[] {
+  const german = `kartoffel-${settings.kartoffelModel}`;
+  const words = language === 'de' || language === 'en' ? [`words-${language}`] : [];
+  // Kartoffel speaks German only (engines.ts); the Recorded choice has a bank for each language.
+  if (engine === 'kartoffel') return language && language !== 'de' ? [] : [german, ...words];
+  if (engine === 'recorded') return ['english', ...words, german];
+  return [];
 }
 
 /** True when pre-recorded character clips can be played on this device. */
@@ -65,25 +73,41 @@ async function loadSet(set: string): Promise<ClipSet | null> {
   return task;
 }
 
-/** Loads the clip for a character's line into an AudioBuffer (cached). Null if the bank has none. */
-export async function loadRecordedVoice(character: string, text: string): Promise<AudioBuffer | null> {
-  if (!recordedVoicesSupported()) return null;
-  const set = recordedSet();
-  if (!set) return null;
-  const clip = (await loadSet(set))?.get(character)?.get(sameText(text));
-  if (!clip) return null;
-  const key = `${set}|${clip.file}`;
-  const cached = buffers.get(key);
-  if (cached) return cached;
-  try {
-    const response = await fetch(`/voices/${set}/${clip.file}`, { cache: 'force-cache' });
-    if (!response.ok) return null;
-    const buffer = await audio().decodeAudioData(await response.arrayBuffer());
-    buffers.set(key, buffer);
-    return buffer;
-  } catch {
-    return null;
+/** Whether a bank has a clip for a character's line, without downloading it. */
+export async function hasRecordedVoice(character: string, text: string, language?: Language): Promise<boolean> {
+  if (!recordedVoicesSupported()) return false;
+  const wanted = sameText(text);
+  for (const set of recordedSets(settings.voiceQuality, language)) {
+    if ((await loadSet(set))?.get(character)?.get(wanted)) return true;
   }
+  return false;
+}
+
+/** Loads the clip for a character's line into an AudioBuffer (cached). Null if no bank has one. */
+export async function loadRecordedVoice(
+  character: string,
+  text: string,
+  language?: Language,
+): Promise<AudioBuffer | null> {
+  if (!recordedVoicesSupported()) return null;
+  const wanted = sameText(text);
+  for (const set of recordedSets(settings.voiceQuality, language)) {
+    const clip = (await loadSet(set))?.get(character)?.get(wanted);
+    if (!clip) continue;
+    const key = `${set}|${clip.file}`;
+    const cached = buffers.get(key);
+    if (cached) return cached;
+    try {
+      const response = await fetch(`/voices/${set}/${clip.file}`, { cache: 'force-cache' });
+      if (!response.ok) return null;
+      const buffer = await audio().decodeAudioData(await response.arrayBuffer());
+      buffers.set(key, buffer);
+      return buffer;
+    } catch {
+      return null;
+    }
+  }
+  return null;
 }
 
 export type RecordedClip = { buffer: AudioBuffer; playbackRate: number; volume: number };
@@ -117,5 +141,14 @@ export function playRecorded(clip: RecordedClip, volume = 1) {
 
 /** Whether the story should use pre-recorded clips instead of synthesizing on the fly. */
 export function useRecordedVoices() {
-  return recordedSet() !== null && recordedVoicesSupported();
+  return recordedSets().length > 0 && recordedVoicesSupported();
+}
+
+/**
+ * Whether stories in `language` play from recordings. They then play one fixed variant (see
+ * pinnedPlaythrough): the recordings hold exactly one draw of the random details.
+ */
+export function recordedStories(language: Language) {
+  if (!useRecordedVoices()) return false;
+  return recordedSets(settings.voiceQuality, language).some((set) => !set.startsWith('words-'));
 }

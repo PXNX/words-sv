@@ -591,7 +591,7 @@
   "models_voices_none": "These voices need no download.",
   "models_downloads": "Downloads",
   "voice_quality_recorded": "Recorded",
-  "voice_quality_recorded_hint": "Pre-recorded Piper clips for each character's reference sentence; every other line is generated on your device like Natural.",
+  "voice_quality_recorded_hint": "Pre-recorded stories and words: a recorded story always plays the same version (its details don't change), and every line that isn't recorded is generated on your device like Natural.",
   "voice_quality_edge_hint": "Microsoft's neural voices over the internet. Needs your own Azure Speech key; nothing is downloaded.",
   "edge_key": "Microsoft speech key",
   "edge_key_hint": "From your Azure Speech resource. It stays in this browser.",

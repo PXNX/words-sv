@@ -284,6 +284,15 @@ export function withDetails(story: Story, random: () => number = Math.random): S
 }
 
 /**
+ * The fixed playthrough of a story whose audio was pre-recorded: every detail takes its first
+ * variant and no weather line is added, so the text is exactly what the recordings hold (the
+ * recorded bank is rendered from this same draw, see scripts/recorded-voices/).
+ */
+export function pinnedPlaythrough(story: Story): Story {
+  return withDetails(story, () => 0);
+}
+
+/**
  * Every playthrough gets its own weather: the scene shows it and a line after the opening narration
  * describes it, so the same story reads a little differently each time.
  */

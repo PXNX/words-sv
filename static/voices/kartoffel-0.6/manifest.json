@@ -118,10 +118,24 @@
     },
     {
       "speaker": "albert",
+      "text": "Aha. Der Zug ist verspätet, weil der Zug verspätet ist. Eine Begründung von bestechender Logik.",
+      "file": "albert-b1b716fdba.mp3",
+      "voice": "m13",
+      "bytes": 27063
+    },
+    {
+      "speaker": "albert",
       "text": "Bei mir? Das Wasser steht doch für jedermann sichtbar in der Duschwanne!",
       "file": "albert-2042aa3373.mp3",
       "voice": "m13",
       "bytes": 17763
+    },
+    {
+      "speaker": "albert",
+      "text": "Bis zwölf? Wer hat sich denn diese Regel ausgedacht? Das klingt mir nach typisch bayerischer Unordnung.",
+      "file": "albert-2f11c0c31d.mp3",
+      "voice": "m13",
+      "bytes": 26018
     },
     {
       "speaker": "albert",
@@ -202,6 +216,13 @@
     },
     {
       "speaker": "albert",
+      "text": "Hm. Ihre Argumentation ist bestechend logisch. Na schön – den Antrag auf Fahrgastrechte reiche ich trotzdem ein. Ordnung muss sein.",
+      "file": "albert-100b29f059.mp3",
+      "voice": "m13",
+      "bytes": 34900
+    },
+    {
+      "speaker": "albert",
       "text": "Ich würde bei der Bildung anfangen. Wer gelernt hat, Quellen zu prüfen und Argumente zu unterscheiden, ist weniger anfällig für einfache Parolen.",
       "file": "albert-d43882df33.mp3",
       "voice": "m13",
@@ -237,6 +258,13 @@
     },
     {
       "speaker": "albert",
+      "text": "Na jut, ick geb’s ja zu: Das schmeckt gar nicht übel. Aber der Senf ist entschieden zu süß.",
+      "file": "albert-e6a7bd30cd.mp3",
+      "voice": "m13",
+      "bytes": 23510
+    },
+    {
+      "speaker": "albert",
       "text": "Na schön. Aber ich bestehe darauf, dass jede Änderung lückenlos dokumentiert wird. Ordnung muss sein.",
       "file": "albert-43a42d2b8d.mp3",
       "voice": "m13",
@@ -251,10 +279,24 @@
     },
     {
       "speaker": "albert",
+      "text": "Neunzig Minuten! Ick fass es nicht. Pünktlichkeit ist die Höflichkeit der Könige – aber davon hat die Bahn offenbar noch nie etwas gehört.",
+      "file": "albert-b022d5c15c.mp3",
+      "voice": "m13",
+      "bytes": 33750
+    },
+    {
+      "speaker": "albert",
       "text": "Nun gut. Willkommen in Berlin. Das Brandenburger Tor wurde 1791 fertiggestellt. Oben steht die Quadriga: eine Göttin auf einem Wagen mit vier Pferden. Fast dreißig Jahre lang stand das Tor direkt an der Mauer.",
       "file": "albert-86bd90c2b8.mp3",
       "voice": "m13",
       "bytes": 60186
+    },
+    {
+      "speaker": "albert",
+      "text": "Sie haben eine vollständige Mahlzeit im Rucksack? Für eine Zugfahrt von viereinhalb Stunden?",
+      "file": "albert-2424eab28a.mp3",
+      "voice": "m13",
+      "bytes": 23092
     },
     {
       "speaker": "albert",
@@ -276,6 +318,13 @@
       "file": "albert-3177ce5ade.mp3",
       "voice": "m13",
       "bytes": 33332
+    },
+    {
+      "speaker": "albert",
+      "text": "Verzeihung, aber es ist gerade mal elf Uhr vormittags. Bier um diese Uhrzeit wäre in Berlin, gelinde gesagt, ungewöhnlich.",
+      "file": "albert-0c6dc7b978.mp3",
+      "voice": "m13",
+      "bytes": 32810
     },
     {
       "speaker": "albert",
@@ -517,6 +566,13 @@
     },
     {
       "speaker": "becker",
+      "text": "Fünfzehn Minuten, sagen sie. Bei der Bahn heißt das erfahrungsgemäß: mindestens eine halbe Stunde. Dabei muss ich morgen früh vierzig Klassenarbeiten zurückgeben – korrigiert habe ich erst zwölf.",
+      "file": "becker-f2a82e2ae4.mp3",
+      "voice": "m12",
+      "bytes": 45558
+    },
+    {
+      "speaker": "becker",
       "text": "Genau darin liegt die Kunst: eine klare Verpflichtung zu formulieren, ohne die demokratische Entscheidung zu ersetzen.",
       "file": "becker-928b72c775.mp3",
       "voice": "m12",
@@ -549,6 +605,13 @@
       "file": "becker-43e799d113.mp3",
       "voice": "m12",
       "bytes": 24973
+    },
+    {
+      "speaker": "becker",
+      "text": "Pizza und Klassenarbeiten – die beste Pause seit Wochen. Jana, können Sie mir die Bahn-App erklären? Bei mir steht, der Zug sei schon abgefahren.",
+      "file": "becker-527d9cb8bc.mp3",
+      "voice": "m12",
+      "bytes": 34900
     },
     {
       "speaker": "becker",
@@ -699,6 +762,13 @@
     },
     {
       "speaker": "enzo",
+      "text": "Personen im Gleis? Mamma mia! Hoffentlich ist niemandem etwas passiert.",
+      "file": "enzo-27cd612ea1.mp3",
+      "voice": "m24",
+      "bytes": 23406
+    },
+    {
+      "speaker": "enzo",
       "text": "Zum Blauschimmelkäse ein edelsüßer Wein, eine Riesling-Auslese zum Beispiel. Salz und Süße – das ist wie ein Tanz.",
       "file": "enzo-a347a690ad.mp3",
       "voice": "m24",
@@ -839,6 +909,13 @@
     },
     {
       "speaker": "hans",
+      "text": "Freilich! A Bayer verreist nia ohne Proviant. Und a Bier für d’Fahrt – rein zur Beruhigung der Nerven, verstehst?",
+      "file": "hans-49e69f6e70.mp3",
+      "voice": "m08",
+      "bytes": 32078
+    },
+    {
+      "speaker": "hans",
       "text": "Freilich! Sechs Weißwürste, zwei Paar Wiener und ein Pfund Leberkäs. Heut kommt mei ganze Familie.",
       "file": "hans-58a2ffa077.mp3",
       "voice": "m08",
@@ -850,6 +927,13 @@
       "file": "hans-0e61c8bb7a.mp3",
       "voice": "m08",
       "bytes": 42318
+    },
+    {
+      "speaker": "hans",
+      "text": "Geh, Albert, reg di ned auf, des ändert eh nix. I hab a Brotzeit dabei: Leberkas, Brezn und an Obazdn.",
+      "file": "hans-5e84345412.mp3",
+      "voice": "m08",
+      "bytes": 31974
     },
     {
       "speaker": "hans",
@@ -874,10 +958,31 @@
     },
     {
       "speaker": "hans",
+      "text": "Ja mei, deswegen san mia ja in Bayern! Weißwürscht isst ma eh nur bis zwölfe – des is Tradition.",
+      "file": "hans-9119d27ced.mp3",
+      "voice": "m08",
+      "bytes": 29571
+    },
+    {
+      "speaker": "hans",
       "text": "Passt scho. Hauptsach, mir trinken zamm. Prost!",
       "file": "hans-86e68e0552.mp3",
       "voice": "m08",
       "bytes": 13166
+    },
+    {
+      "speaker": "hans",
+      "text": "Prost, Albert! Siehgst, a bisserl Gemütlichkeit hat no koan Preißn umbracht.",
+      "file": "hans-ef718600c1.mp3",
+      "voice": "m08",
+      "bytes": 22465
+    },
+    {
+      "speaker": "hans",
+      "text": "Recht hast! Und jetzt a Stückerl Leberkas, nacha schaut die Welt glei ganz anders aus.",
+      "file": "hans-da989e2d7c.mp3",
+      "voice": "m08",
+      "bytes": 24137
     },
     {
       "speaker": "hans",
@@ -976,6 +1081,13 @@
       "file": "jana-357cbcaa0b.mp3",
       "voice": "s14",
       "bytes": 42841
+    },
+    {
+      "speaker": "jana",
+      "text": "Dann korrigieren Sie doch einfach hier! Ich programmiere auch gerade – na ja, ich versuche es. Das WLAN am Bahnsteig ist ungefähr so zuverlässig wie der Fahrplan.",
+      "file": "jana-8529333945.mp3",
+      "voice": "s14",
+      "bytes": 34586
     },
     {
       "speaker": "jana",
@@ -1102,6 +1214,13 @@
       "file": "jana-a3b57d184f.mp3",
       "voice": "s14",
       "bytes": 31765
+    },
+    {
+      "speaker": "jana",
+      "text": "Ein bekannter Fehler: Die App kennt den Fahrplan, aber nicht die Wirklichkeit. Ehrlich gesagt würde ich das gern mal selbst reparieren.",
+      "file": "jana-bf343e4244.mp3",
+      "voice": "s14",
+      "bytes": 25809
     },
     {
       "speaker": "jana",
@@ -1574,6 +1693,13 @@
     },
     {
       "speaker": "kim",
+      "text": "Das ist morgens leider normal. Zuerst bekommst du deinen Laptop, und um elf haben wir eine Besprechung mit einem Kunden.",
+      "file": "kim-69321ef925.mp3",
+      "voice": "s15",
+      "bytes": 31242
+    },
+    {
+      "speaker": "kim",
       "text": "Das klingt gut, aber für viele Familien ist der Preis entscheidend, nicht die Gerechtigkeit. Das ist doch ein echtes Dilemma.",
       "file": "kim-e2ce8c8958.mp3",
       "voice": "s15",
@@ -1637,10 +1763,31 @@
     },
     {
       "speaker": "kim",
+      "text": "Der Absatz des Berichts ist abstrakt, aber die Anwendung funktioniert.",
+      "file": "kim-545cc812fb.mp3",
+      "voice": "s15",
+      "bytes": 19644
+    },
+    {
+      "speaker": "kim",
+      "text": "Der Anwalt kann es erörtern. Die Handlung ist gerecht und konstant.",
+      "file": "kim-64fdb3ff9d.mp3",
+      "voice": "s15",
+      "bytes": 20062
+    },
+    {
+      "speaker": "kim",
       "text": "Der Commerzbank-Tower dort drüben ist mit Antenne fast dreihundert Meter hoch und war lange das höchste Bürogebäude Europas. Und ein paar Straßen weiter sitzt die Europäische Zentralbank, die über den Euro wacht.",
       "file": "kim-54b3c00188.mp3",
       "voice": "s15",
       "bytes": 50991
+    },
+    {
+      "speaker": "kim",
+      "text": "Der Kasus zeigt die Rolle. Der Einsatz der Einheit ist enorm und konstant.",
+      "file": "kim-ae642de1e0.mp3",
+      "voice": "s15",
+      "bytes": 23197
     },
     {
       "speaker": "kim",
@@ -1651,10 +1798,31 @@
     },
     {
       "speaker": "kim",
+      "text": "Die Abbildung zeigt den Anfang des Projekts. Wir werden es abschließen.",
+      "file": "kim-d075ad6121.mp3",
+      "voice": "s15",
+      "bytes": 19122
+    },
+    {
+      "speaker": "kim",
+      "text": "Die Analyse des Textes ist ähnlich zu unserem Plan. Der Abschluß ist positiv.",
+      "file": "kim-676259303c.mp3",
+      "voice": "s15",
+      "bytes": 23824
+    },
+    {
+      "speaker": "kim",
       "text": "Die Ankunft ist um elf Uhr. Oma kocht heute Mittag Kartoffelsuppe.",
       "file": "kim-91e9396ff4.mp3",
       "voice": "s15",
       "bytes": 21107
+    },
+    {
+      "speaker": "kim",
+      "text": "Die Anwendung des Plans war ähnlich effektiv. Wir sind aktiv und unabhängig.",
+      "file": "kim-0f8caa340a.mp3",
+      "voice": "s15",
+      "bytes": 23615
     },
     {
       "speaker": "kim",
@@ -1875,6 +2043,13 @@
     },
     {
       "speaker": "kim",
+      "text": "Herzlich willkommen, Mia! Ich bin Kim und zeige dir heute alles. Hast du gut hergefunden?",
+      "file": "kim-1d13c73870.mp3",
+      "voice": "s15",
+      "bytes": 26645
+    },
+    {
+      "speaker": "kim",
       "text": "Hier haben wir einen in Dunkelblau für zweihundertfünfzig Euro. Die Umkleidekabine ist gleich da hinten.",
       "file": "kim-7f6adbfebf.mp3",
       "voice": "s15",
@@ -2050,10 +2225,24 @@
     },
     {
       "speaker": "kim",
+      "text": "Mag sein, aber du unterschätzt, wie sehr die kleinen Geschäfte auf Kundschaft mit dem Auto angewiesen sind. Viele würden das kaum verkraften.",
+      "file": "kim-3c289fc0a2.mp3",
+      "voice": "s15",
+      "bytes": 34691
+    },
+    {
+      "speaker": "kim",
       "text": "Meine Tochter tanzt morgen zum ersten Mal Ballett auf einer Bühne. Danach kommt die ganze Familie zu mir, und ich koche eine große Suppe.",
       "file": "kim-b6f95c1065.mp3",
       "voice": "s15",
       "bytes": 35318
+    },
+    {
+      "speaker": "kim",
+      "text": "Mia, sieh dir das an! Du musst den Apparat prüfen.",
+      "file": "kim-c559ea4d09.mp3",
+      "voice": "s15",
+      "bytes": 16509
     },
     {
       "speaker": "kim",
@@ -2152,6 +2341,13 @@
       "file": "kim-1e5b39c8a4.mp3",
       "voice": "s15",
       "bytes": 28630
+    },
+    {
+      "speaker": "kim",
+      "text": "Sieh dir den Anzug an. Er ist alt, aber er funktioniert.",
+      "file": "kim-81e6f71760.mp3",
+      "voice": "s15",
+      "bytes": 17450
     },
     {
       "speaker": "kim",
@@ -2330,6 +2526,13 @@
     },
     {
       "speaker": "kim",
+      "text": "Wir sind autonom und aktiv. Der Stand wird sich ändern.",
+      "file": "kim-a07f7363db.mp3",
+      "voice": "s15",
+      "bytes": 17241
+    },
+    {
+      "speaker": "kim",
       "text": "Wirklich? Ein Bäcker am Schlagzeug! Und das, obwohl Sie jeden Morgen um vier Uhr aufstehen.",
       "file": "kim-6758d50b79.mp3",
       "voice": "s15",
@@ -2348,6 +2551,13 @@
       "file": "kim-39c650721c.mp3",
       "voice": "s15",
       "bytes": 17554
+    },
+    {
+      "speaker": "kim",
+      "text": "Wunderschön! Das Argument für das Design ist klar. Ich werde den Abfall abnehmen.",
+      "file": "kim-c4fe9ef2d8.mp3",
+      "voice": "s15",
+      "bytes": 23197
     },
     {
       "speaker": "kim",
@@ -2729,6 +2939,13 @@
     },
     {
       "speaker": "leo",
+      "text": "Alles Gute zum Geburtstag, Oma! Der Kuchen ist für dich.",
+      "file": "leo-a786a1d215.mp3",
+      "voice": "s09",
+      "bytes": 16196
+    },
+    {
+      "speaker": "leo",
       "text": "Also sinkt die Inflation, aber billiger wird nichts. Das ist ein Trost, den man niemandem an der Kasse erklären kann.",
       "file": "leo-7adbe33330.mp3",
       "voice": "s09",
@@ -2775,6 +2992,13 @@
       "file": "leo-d450af1b2e.mp3",
       "voice": "s09",
       "bytes": 51200
+    },
+    {
+      "speaker": "leo",
+      "text": "Danke Mia! Ich bin allein, aber ich habe Achtung vor dem Abflug.",
+      "file": "leo-765c5338b9.mp3",
+      "voice": "s09",
+      "bytes": 17554
     },
     {
       "speaker": "leo",
@@ -2848,6 +3072,13 @@
     },
     {
       "speaker": "leo",
+      "text": "Das klingt gut. Wäre es möglich, Haustiere zu halten? Ich habe nämlich einen Hund.",
+      "file": "leo-b6d92b51e6.mp3",
+      "voice": "s09",
+      "bytes": 20793
+    },
+    {
+      "speaker": "leo",
       "text": "Das klingt nur aggressiv. Eine Studie aus Australien hat gezeigt, dass Metal-Fans nach dem Hören ruhiger und entspannter sind. Die Musik hilft, Stress und Ärger zu verarbeiten. Und Metal-Fans sind sehr friedlich – in Wacken feiern jedes Jahr ungefähr 85 000 Leute zusammen.",
       "file": "leo-e180a4f835.mp3",
       "voice": "s09",
@@ -2883,6 +3114,13 @@
     },
     {
       "speaker": "leo",
+      "text": "Der Stand ist nicht wertlos. Wir können autonom handeln.",
+      "file": "leo-b7da4852ef.mp3",
+      "voice": "s09",
+      "bytes": 15464
+    },
+    {
+      "speaker": "leo",
       "text": "Die Band auf der Bühne … das war mal meine Band. Ich habe fünf Jahre lang bei ihnen Bass gespielt.",
       "file": "leo-06855a8bf4.mp3",
       "voice": "s09",
@@ -2894,6 +3132,13 @@
       "file": "leo-c584b6b9a7.mp3",
       "voice": "s09",
       "bytes": 19331
+    },
+    {
+      "speaker": "leo",
+      "text": "Du kannst es schaffen. Sieh dir die Abbildung an. Das Argument ist klar.",
+      "file": "leo-7bc2f447b1.mp3",
+      "voice": "s09",
+      "bytes": 21420
     },
     {
       "speaker": "leo",
@@ -2929,6 +3174,13 @@
       "file": "leo-a273f91883.mp3",
       "voice": "s09",
       "bytes": 15151
+    },
+    {
+      "speaker": "leo",
+      "text": "Es ist nicht wertlos. Der Stand des Buches lohnt sich enorm.",
+      "file": "leo-c92343d10d.mp3",
+      "voice": "s09",
+      "bytes": 14942
     },
     {
       "speaker": "leo",
@@ -2995,6 +3247,13 @@
     },
     {
       "speaker": "leo",
+      "text": "Ich bin autonom. Ich werde die Handlung selbst ausüben und nicht abhängen.",
+      "file": "leo-693f153d14.mp3",
+      "voice": "s09",
+      "bytes": 19540
+    },
+    {
+      "speaker": "leo",
       "text": "Ich bin keine zweihundert Meter von hier aufgewachsen, auf der Ostseite. Als Kind durfte ich nicht einmal in die Nähe. Der Streifen war beleuchtet, bewacht und für Flüchtende tödlich.",
       "file": "leo-b32ece4cbd.mp3",
       "voice": "s09",
@@ -3006,6 +3265,27 @@
       "file": "leo-bbd80c8e7c.mp3",
       "voice": "s09",
       "bytes": 41169
+    },
+    {
+      "speaker": "leo",
+      "text": "Ich habe Angst, wenn die Ampel rot bleibt. Ich sehe den Apparat nicht.",
+      "file": "leo-f0d9d59c8e.mp3",
+      "voice": "s09",
+      "bytes": 16300
+    },
+    {
+      "speaker": "leo",
+      "text": "Ich habe Angst. Ich sehe die Ampel und ändere meine Meinung.",
+      "file": "leo-f7b06ae49a.mp3",
+      "voice": "s09",
+      "bytes": 15569
+    },
+    {
+      "speaker": "leo",
+      "text": "Ich habe Angst. Wir müssen das Abenteuer abschließen.",
+      "file": "leo-c72f79e8b5.mp3",
+      "voice": "s09",
+      "bytes": 14629
     },
     {
       "speaker": "leo",
@@ -3041,6 +3321,13 @@
       "file": "leo-b3df777afc.mp3",
       "voice": "s09",
       "bytes": 18077
+    },
+    {
+      "speaker": "leo",
+      "text": "Ja, das ist Bello. Entschuldigung!",
+      "file": "leo-5fbd0a7c89.mp3",
+      "voice": "s09",
+      "bytes": 9195
     },
     {
       "speaker": "leo",
@@ -3212,6 +3499,13 @@
     },
     {
       "speaker": "leo",
+      "text": "Oh nein … ich habe den Zucker vergessen!",
+      "file": "leo-ad5ce71e5a.mp3",
+      "voice": "s09",
+      "bytes": 10136
+    },
+    {
+      "speaker": "leo",
       "text": "Oh nein! Meine Fahrkarte ist weg!",
       "file": "leo-b3511a7c47.mp3",
       "voice": "s09",
@@ -3230,6 +3524,13 @@
       "file": "leo-0c47c40d68.mp3",
       "voice": "s09",
       "bytes": 16405
+    },
+    {
+      "speaker": "leo",
+      "text": "Oma, schau mal! Weißt du, was es damit auf sich hat?",
+      "file": "leo-d449724e4b.mp3",
+      "voice": "s09",
+      "bytes": 13793
     },
     {
       "speaker": "leo",
@@ -3356,6 +3657,13 @@
       "file": "leo-b73edb8fee.mp3",
       "voice": "s09",
       "bytes": 23510
+    },
+    {
+      "speaker": "leo",
+      "text": "Unvollendet? Auf der letzten Seite steht aber unmissverständlich „Ende“.",
+      "file": "leo-327a931c1e.mp3",
+      "voice": "s09",
+      "bytes": 18286
     },
     {
       "speaker": "leo",
@@ -3492,6 +3800,13 @@
     },
     {
       "speaker": "lilith",
+      "text": "Miau …",
+      "file": "lilith-b0f04c1cac.mp3",
+      "voice": "f12",
+      "bytes": 2508
+    },
+    {
+      "speaker": "lilith",
       "text": "Miau!",
       "file": "lilith-492ad61fb7.mp3",
       "voice": "f12",
@@ -3517,6 +3832,20 @@
       "file": "lilith-0a58fb2a8a.mp3",
       "voice": "f12",
       "bytes": 9613
+    },
+    {
+      "speaker": "lilith",
+      "text": "Miau! Miau!",
+      "file": "lilith-1f855327eb.mp3",
+      "voice": "f12",
+      "bytes": 4911
+    },
+    {
+      "speaker": "lilith",
+      "text": "Schnurr … Ich bin ganz brav.",
+      "file": "lilith-0eeb7482fb.mp3",
+      "voice": "f12",
+      "bytes": 7105
     },
     {
       "speaker": "ludwig",
@@ -3646,10 +3975,24 @@
     },
     {
       "speaker": "mia",
+      "text": "Damit könnte ich leben – vorausgesetzt, es bleibt nicht bei leeren Versprechungen.",
+      "file": "mia-f768763d31.mp3",
+      "voice": "f20",
+      "bytes": 25391
+    },
+    {
+      "speaker": "mia",
       "text": "Danach schlafe ich ein bisschen. Der Park ist so ruhig.",
       "file": "mia-9f79036e71.mp3",
       "voice": "f20",
       "bytes": 19540
+    },
+    {
+      "speaker": "mia",
+      "text": "Danke! Ich habe die Adresse geschrieben. Achtung, der Zug fährt ab!",
+      "file": "mia-02d0fdb898.mp3",
+      "voice": "f20",
+      "bytes": 22152
     },
     {
       "speaker": "mia",
@@ -3671,6 +4014,13 @@
       "file": "mia-8e46e89482.mp3",
       "voice": "f20",
       "bytes": 27585
+    },
+    {
+      "speaker": "mia",
+      "text": "Danke, ich werde auf mich achten. Der Anfang zur Gesundheit ist wichtig.",
+      "file": "mia-efbbe97e5b.mp3",
+      "voice": "f20",
+      "bytes": 22883
     },
     {
       "speaker": "mia",
@@ -3793,6 +4143,13 @@
     },
     {
       "speaker": "mia",
+      "text": "Das ist sehr nett, danke! Jetzt bin ich schon viel entspannter.",
+      "file": "mia-0b373d77a5.mp3",
+      "voice": "f20",
+      "bytes": 20793
+    },
+    {
+      "speaker": "mia",
       "text": "Das ist viel Geld, aber ich habe etwas gespart.",
       "file": "mia-3579985711.mp3",
       "voice": "f20",
@@ -3877,10 +4234,52 @@
     },
     {
       "speaker": "mia",
+      "text": "Der Absatz zeigt, dass wir aktiv sein müssen und nicht abhängen.",
+      "file": "mia-4b25d3f488.mp3",
+      "voice": "f20",
+      "bytes": 19540
+    },
+    {
+      "speaker": "mia",
+      "text": "Der Abschluß unserer Diskussion ist klar. Wir sind unabhängig.",
+      "file": "mia-3887093a56.mp3",
+      "voice": "f20",
+      "bytes": 21629
+    },
+    {
+      "speaker": "mia",
+      "text": "Der Anfang des Buches ist sehr interessant. Ich werde es weiterlesen.",
+      "file": "mia-c69d68f887.mp3",
+      "voice": "f20",
+      "bytes": 21002
+    },
+    {
+      "speaker": "mia",
+      "text": "Der Anfang des Tages war schwer, aber wir ändern es. Sieh dir den Baum an!",
+      "file": "mia-0c2611989f.mp3",
+      "voice": "f20",
+      "bytes": 24973
+    },
+    {
+      "speaker": "mia",
       "text": "Der Aufzug ist rechts. Wir können unser Gepäck hochbringen.",
       "file": "mia-ef0dbc02e9.mp3",
       "voice": "f20",
       "bytes": 19853
+    },
+    {
+      "speaker": "mia",
+      "text": "Der Einsatz lohnt sich enorm. Der Stand ist nicht wertlos.",
+      "file": "mia-dd10857cde.mp3",
+      "voice": "f20",
+      "bytes": 18599
+    },
+    {
+      "speaker": "mia",
+      "text": "Der Einsatz lohnt sich. Wir sind aktiv und nicht abhängig.",
+      "file": "mia-e20c54cd98.mp3",
+      "voice": "f20",
+      "bytes": 20480
     },
     {
       "speaker": "mia",
@@ -3937,6 +4336,13 @@
       "file": "mia-df3c93faca.mp3",
       "voice": "f20",
       "bytes": 13897
+    },
+    {
+      "speaker": "mia",
+      "text": "Die Beerdigung ist am Montag um zehn Uhr. Wir wollen sein Lieblingslied spielen und statt Blumen um Spenden für den Pflegedienst bitten.",
+      "file": "mia-4d17cefcf2.mp3",
+      "voice": "f20",
+      "bytes": 37721
     },
     {
       "speaker": "mia",
@@ -4052,6 +4458,13 @@
     },
     {
       "speaker": "mia",
+      "text": "Einen Kaffee mit Milch, bitte.",
+      "file": "mia-61bd64a790.mp3",
+      "voice": "f20",
+      "bytes": 11389
+    },
+    {
+      "speaker": "mia",
       "text": "Einverstanden, und Han übertreibt sicher gern. Aber der Gedanke ist alt. Schon Aristoteles schrieb, dass wir arbeiten, um Muße zu haben – nicht umgekehrt. Muße war für ihn nicht Faulheit, sondern die Zeit, in der man denkt, sich bildet und überhaupt erst zu sich kommt.",
       "file": "mia-87b5772ada.mp3",
       "voice": "f20",
@@ -4063,6 +4476,13 @@
       "file": "mia-6b5f9b2bba.mp3",
       "voice": "f20",
       "bytes": 16823
+    },
+    {
+      "speaker": "mia",
+      "text": "Entschuldigung, wann kommt der Zug nach Hamburg?",
+      "file": "mia-ec2a15b75a.mp3",
+      "voice": "f20",
+      "bytes": 14629
     },
     {
       "speaker": "mia",
@@ -4091,6 +4511,13 @@
       "file": "mia-e612026327.mp3",
       "voice": "f20",
       "bytes": 22152
+    },
+    {
+      "speaker": "mia",
+      "text": "Frohe Weihnachten, Oma! Der Baum ist wunderschön. Die blauen Kugeln, die goldenen Sterne und oben der weiße Engel!",
+      "file": "mia-b602429c60.mp3",
+      "voice": "f20",
+      "bytes": 38557
     },
     {
       "speaker": "mia",
@@ -4136,6 +4563,13 @@
     },
     {
       "speaker": "mia",
+      "text": "Genau. Wir müssen nicht abhängen, sondern ähnlich stark bleiben.",
+      "file": "mia-ad8a53f42c.mp3",
+      "voice": "f20",
+      "bytes": 21420
+    },
+    {
+      "speaker": "mia",
       "text": "Gerne. Ich habe Architektur studiert und drei Jahre in einem Büro gearbeitet.",
       "file": "mia-2496d8de4b.mp3",
       "voice": "f20",
@@ -4147,6 +4581,27 @@
       "file": "mia-9b088a06a4.mp3",
       "voice": "f20",
       "bytes": 15882
+    },
+    {
+      "speaker": "mia",
+      "text": "Gut, danke! Trinkst du auch einen Kaffee?",
+      "file": "mia-73ecbb8710.mp3",
+      "voice": "f20",
+      "bytes": 13793
+    },
+    {
+      "speaker": "mia",
+      "text": "Gut. Die Einheit deiner Entscheidung ist enorm. Du bist aktiv.",
+      "file": "mia-899a58cbad.mp3",
+      "voice": "f20",
+      "bytes": 20480
+    },
+    {
+      "speaker": "mia",
+      "text": "Gute Idee! Ich schreibe schnell meiner Schwester.",
+      "file": "mia-1c7810a4ef.mp3",
+      "voice": "f20",
+      "bytes": 15778
     },
     {
       "speaker": "mia",
@@ -4206,6 +4661,13 @@
     },
     {
       "speaker": "mia",
+      "text": "Guten Tag, ich bin allein gekommen. Ich arbeite viel und bin müde.",
+      "file": "mia-7b622bdbe3.mp3",
+      "voice": "f20",
+      "bytes": 22779
+    },
+    {
+      "speaker": "mia",
       "text": "Haha! Und was hat der Bäcker gemacht?",
       "file": "mia-4c9c8145d0.mp3",
       "voice": "f20",
@@ -4227,6 +4689,20 @@
     },
     {
       "speaker": "mia",
+      "text": "Hallo Leo! Ich biete dir ein Geschenk an. Es ist für deine Abfahrt.",
+      "file": "mia-d5f35e46c6.mp3",
+      "voice": "f20",
+      "bytes": 21838
+    },
+    {
+      "speaker": "mia",
+      "text": "Hallo Lilith! Du bist allein? Ich auch. Ich bin alt und müde, aber ich liebe das Lesen.",
+      "file": "mia-969664bb6b.mp3",
+      "voice": "f20",
+      "bytes": 28839
+    },
+    {
+      "speaker": "mia",
       "text": "Hallo Robert, hier ist Mia. Entschuldige die späte Störung. Bei uns fliegt in der Küche immer wieder die Sicherung raus. Kannst du heute noch vorbeikommen?",
       "file": "mia-91f1c1cdbf.mp3",
       "voice": "f20",
@@ -4245,6 +4721,13 @@
       "file": "mia-ffe48171e5.mp3",
       "voice": "f20",
       "bytes": 21002
+    },
+    {
+      "speaker": "mia",
+      "text": "Heute sind alle Katzen ein bisschen wild!",
+      "file": "mia-15b8963ee0.mp3",
+      "voice": "f20",
+      "bytes": 13061
     },
     {
       "speaker": "mia",
@@ -4304,6 +4787,13 @@
     },
     {
       "speaker": "mia",
+      "text": "Ich brauche einen Anwalt für ein juristisches Problem. Der Einsatz der Einheit ist enorm.",
+      "file": "mia-05cc931161.mp3",
+      "voice": "f20",
+      "bytes": 28735
+    },
+    {
+      "speaker": "mia",
       "text": "Ich fahre jeden Tag mit dem Bus zur Arbeit. Dann lohnt es sich für mich.",
       "file": "mia-b3a83a37c6.mp3",
       "voice": "f20",
@@ -4357,6 +4847,13 @@
       "file": "mia-a2b634cca9.mp3",
       "voice": "f20",
       "bytes": 42423
+    },
+    {
+      "speaker": "mia",
+      "text": "Ich halte das für längst überfällig. Weniger Lärm, bessere Luft – davon würden doch alle profitieren.",
+      "file": "mia-e324d317ab.mp3",
+      "voice": "f20",
+      "bytes": 30511
     },
     {
       "speaker": "mia",
@@ -4423,6 +4920,13 @@
     },
     {
       "speaker": "mia",
+      "text": "Ich verstehe. Die Anwendung des Kasus ist ähnlich wie beim Dativ.",
+      "file": "mia-e26d8f802d.mp3",
+      "voice": "f20",
+      "bytes": 21943
+    },
+    {
+      "speaker": "mia",
       "text": "Ich weiß es nicht. Vielleicht ist sie noch im Auto.",
       "file": "mia-f300414302.mp3",
       "voice": "f20",
@@ -4444,6 +4948,20 @@
     },
     {
       "speaker": "mia",
+      "text": "Ich werde es ändern und den Anzug anziehen. Dann abschließen.",
+      "file": "mia-1d466b9c0d.mp3",
+      "voice": "f20",
+      "bytes": 21420
+    },
+    {
+      "speaker": "mia",
+      "text": "Ich werde ihn ändern und den Abend abschließen.",
+      "file": "mia-d4f98af823.mp3",
+      "voice": "f20",
+      "bytes": 15047
+    },
+    {
+      "speaker": "mia",
       "text": "Ich wünschte, ich könnte es. Ende des Monats müssen wir 180 000 Euro an Gehältern löhnen, auf dem Konto liegen 64 000. Ohne frisches Geld sind wir in neun Tagen zahlungsunfähig.",
       "file": "mia-5e9720c7b5.mp3",
       "voice": "f20",
@@ -4455,6 +4973,13 @@
       "file": "mia-f3a63ddf68.mp3",
       "voice": "f20",
       "bytes": 39706
+    },
+    {
+      "speaker": "mia",
+      "text": "In der Küche, neben dem Kühlschrank.",
+      "file": "mia-f6bd7e42b1.mp3",
+      "voice": "f20",
+      "bytes": 11912
     },
     {
       "speaker": "mia",
@@ -4472,6 +4997,13 @@
     },
     {
       "speaker": "mia",
+      "text": "Ja! Ich biete dir einen Kaffee an. Die Adresse ist neben dem Park.",
+      "file": "mia-93ab689817.mp3",
+      "voice": "f20",
+      "bytes": 23301
+    },
+    {
+      "speaker": "mia",
       "text": "Ja! Ich habe Brot, Käse, Trauben und Wasser dabei.",
       "file": "mia-466af7412c.mp3",
       "voice": "f20",
@@ -4483,6 +5015,13 @@
       "file": "mia-f3bb5339ad.mp3",
       "voice": "f20",
       "bytes": 17450
+    },
+    {
+      "speaker": "mia",
+      "text": "Ja, danke, obwohl der Bus ziemlich voll war.",
+      "file": "mia-6f9243f57c.mp3",
+      "voice": "f20",
+      "bytes": 16091
     },
     {
       "speaker": "mia",
@@ -4500,10 +5039,24 @@
     },
     {
       "speaker": "mia",
+      "text": "Ja, es lohnt sich enorm, wenn wir die Einheit wahren.",
+      "file": "mia-93de4b7647.mp3",
+      "voice": "f20",
+      "bytes": 17241
+    },
+    {
+      "speaker": "mia",
       "text": "Ja, gern. Dann kaufen wir auch Blumen für den Balkon.",
       "file": "mia-f0ecaf18db.mp3",
       "voice": "f20",
       "bytes": 19749
+    },
+    {
+      "speaker": "mia",
+      "text": "Ja, ich ändere die Einstellungen. Der Abend wird besser.",
+      "file": "mia-d225752d6c.mp3",
+      "voice": "f20",
+      "bytes": 20062
     },
     {
       "speaker": "mia",
@@ -4518,6 +5071,13 @@
       "file": "mia-02504de57e.mp3",
       "voice": "f20",
       "bytes": 24660
+    },
+    {
+      "speaker": "mia",
+      "text": "Keine Angst! Sieh dir den Baum an. Der Anfang des Weges ist dort.",
+      "file": "mia-dd4ed5e867.mp3",
+      "voice": "f20",
+      "bytes": 21420
     },
     {
       "speaker": "mia",
@@ -4556,10 +5116,24 @@
     },
     {
       "speaker": "mia",
+      "text": "Leo, ich muss das Abitur bestehen. Ich habe Angst, aber ich bin nicht abhängig vom Glück.",
+      "file": "mia-473a182927.mp3",
+      "voice": "f20",
+      "bytes": 25391
+    },
+    {
+      "speaker": "mia",
       "text": "Leo, schau mal! Am Stand gegenüber gibt es Schallplatten von meiner Lieblingsband. Die suche ich schon seit Jahren!",
       "file": "mia-da12f3204d.mp3",
       "voice": "f20",
       "bytes": 32078
+    },
+    {
+      "speaker": "mia",
+      "text": "Lilith! Das war mein Lieblingsglas!",
+      "file": "mia-7536c475f1.mp3",
+      "voice": "f20",
+      "bytes": 14002
     },
     {
       "speaker": "mia",
@@ -4724,6 +5298,13 @@
     },
     {
       "speaker": "mia",
+      "text": "Oh nein! Meine Schwester wartet auf mich.",
+      "file": "mia-ec4cd53723.mp3",
+      "voice": "f20",
+      "bytes": 15464
+    },
+    {
+      "speaker": "mia",
       "text": "Oh nein. Meine Kollegin hat vergessen, die Sicherung zu entfernen. Es tut mir wirklich leid, dass du vor allen Leuten in diese Lage gekommen bist.",
       "file": "mia-f471c98020.mp3",
       "voice": "f20",
@@ -4742,6 +5323,20 @@
       "file": "mia-cae91bba71.mp3",
       "voice": "f20",
       "bytes": 11180
+    },
+    {
+      "speaker": "mia",
+      "text": "Oma, der Dativ ist kritischer als der Nominativ. Die Einheit der Sprache ist enorm.",
+      "file": "mia-765530519a.mp3",
+      "voice": "f20",
+      "bytes": 27063
+    },
+    {
+      "speaker": "mia",
+      "text": "Oma, wir müssen Abfall abnehmen. Die Abbildung auf dem Schild zeigt es.",
+      "file": "mia-852fe6d6d9.mp3",
+      "voice": "f20",
+      "bytes": 22674
     },
     {
       "speaker": "mia",
@@ -4854,6 +5449,13 @@
       "file": "mia-b50f256da9.mp3",
       "voice": "f20",
       "bytes": 40542
+    },
+    {
+      "speaker": "mia",
+      "text": "Studien aus anderen Städten deuten eher auf das Gegenteil hin: Fußgänger bleiben länger und geben mehr aus.",
+      "file": "mia-6e3c588c99.mp3",
+      "voice": "f20",
+      "bytes": 33541
     },
     {
       "speaker": "mia",
@@ -5116,10 +5718,31 @@
     },
     {
       "speaker": "mia",
+      "text": "Wir haben auch ein Geschenk: einen gelben Ball und eine blaue Decke.",
+      "file": "mia-fc65ce3da5.mp3",
+      "voice": "f20",
+      "bytes": 20062
+    },
+    {
+      "speaker": "mia",
       "text": "Wir haben gestern Abend alles zweimal kontrolliert. Reisepass, biometrisches Foto, Arbeitsvertrag, Mietvertrag, Meldebescheinigung, Nachweis der Krankenversicherung. Das passt.",
       "file": "mia-8c57a89561.mp3",
       "voice": "f20",
       "bytes": 48901
+    },
+    {
+      "speaker": "mia",
+      "text": "Wir müssen nicht abhängen. Wir sind ähnlich stark und aktiv.",
+      "file": "mia-e4756797b5.mp3",
+      "voice": "f20",
+      "bytes": 19958
+    },
+    {
+      "speaker": "mia",
+      "text": "Wir müssen nicht mehr abhängen. Der Absatz und die Anwendung sind abgeschlossen.",
+      "file": "mia-169b200e60.mp3",
+      "voice": "f20",
+      "bytes": 24346
     },
     {
       "speaker": "mia",
@@ -5183,6 +5806,13 @@
       "file": "mia-2c614ff88a.mp3",
       "voice": "f20",
       "bytes": 41691
+    },
+    {
+      "speaker": "narrator",
+      "text": "Albert hebt seinen Krug – sehr ordentlich, genau auf Augenhöhe – und stößt zum ersten Mal an diesem Tag lächelnd an.",
+      "file": "narrator-f42870e543.mp3",
+      "voice": "m14",
+      "bytes": 31347
     },
     {
       "speaker": "narrator",
@@ -5288,6 +5918,13 @@
       "file": "narrator-e82398c1a0.mp3",
       "voice": "m14",
       "bytes": 39184
+    },
+    {
+      "speaker": "narrator",
+      "text": "Am Münchner Hauptbahnhof leuchtet auf der Anzeigetafel ein Wort, das Albert zutiefst verabscheut: „Verspätung“. Sein ICE nach Berlin fährt voraussichtlich erst neunzig Minuten später ab.",
+      "file": "narrator-632400989f.mp3",
+      "voice": "m14",
+      "bytes": 46393
     },
     {
       "speaker": "narrator",
@@ -5473,6 +6110,13 @@
     },
     {
       "speaker": "narrator",
+      "text": "Aus dem Lautsprecher kommt eine Durchsage: „Grund dafür ist die verspätete Bereitstellung des Zuges. Der Zug hatte bereits auf seiner vorherigen Fahrt Verspätung.“",
+      "file": "narrator-84079d21f3.mp3",
+      "voice": "m14",
+      "bytes": 38661
+    },
+    {
+      "speaker": "narrator",
       "text": "Bei der Bahn kommt es morgen zu Verspätungen. Einige Züge fallen aus.",
       "file": "narrator-dbbc7ba80d.mp3",
       "voice": "m14",
@@ -5480,10 +6124,24 @@
     },
     {
       "speaker": "narrator",
+      "text": "Beim Ausräumen des Dachbodens stößt Leo auf ein vergilbtes Manuskript, das offenbar seinem Urgroßvater gehört hat. Die Handschrift ist kaum zu entziffern.",
+      "file": "narrator-d7696a8c1d.mp3",
+      "voice": "m14",
+      "bytes": 39393
+    },
+    {
+      "speaker": "narrator",
       "text": "Bello nimmt den Ball ins Maul und bringt ihn zurück. Der Junge lacht und sagt Danke.",
       "file": "narrator-095cb1e837.mp3",
       "voice": "m14",
       "bytes": 21525
+    },
+    {
+      "speaker": "narrator",
+      "text": "Bello sieht einen blauen Ball. Er läuft schnell weg.",
+      "file": "narrator-653de65fbc.mp3",
+      "voice": "m14",
+      "bytes": 14420
     },
     {
       "speaker": "narrator",
@@ -5512,6 +6170,13 @@
       "file": "narrator-a30efd9943.mp3",
       "voice": "m14",
       "bytes": 24137
+    },
+    {
+      "speaker": "narrator",
+      "text": "Der Abschluß des Tages ist erreicht. Die Analyse war aktiv und ähnlich perfekt.",
+      "file": "narrator-e3fd8b3b2c.mp3",
+      "voice": "m14",
+      "bytes": 21316
     },
     {
       "speaker": "narrator",
@@ -5571,6 +6236,13 @@
     },
     {
       "speaker": "narrator",
+      "text": "Der Lautsprecher knackt: „Information zum RE 5 nach Bonn: Wegen der Verspätung eines vorausfahrenden Zuges verzögert sich die Abfahrt um etwa fünfzehn Minuten. Wir bitten um Entschuldigung.“",
+      "file": "narrator-5cfa0f720b.mp3",
+      "voice": "m14",
+      "bytes": 48692
+    },
+    {
+      "speaker": "narrator",
       "text": "Der Lesesaal der Universitätsbibliothek, eine Stunde vor Schließung. Jana organisiert eine Lesereihe und hat einen Publizisten eingeladen, dessen jüngstes Buch über Migration heftig umstritten ist. Ein offener Brief mit vierhundert Unterschriften fordert, die Lesung abzusagen. Simon hat ihn unterschrieben.",
       "file": "narrator-36f6f386f4.mp3",
       "voice": "m14",
@@ -5582,6 +6254,27 @@
       "file": "narrator-60b30b3072.mp3",
       "voice": "m14",
       "bytes": 13688
+    },
+    {
+      "speaker": "narrator",
+      "text": "Der Stand der Natur zeigt einen enormen Wandel. Es lohnt sich, aktiv und autonom zu sein.",
+      "file": "narrator-f4e924aa30.mp3",
+      "voice": "m14",
+      "bytes": 25182
+    },
+    {
+      "speaker": "narrator",
+      "text": "Der Stand der Stadt zeigt einen enormen Wandel. Es lohnt sich, aktiv zu sein.",
+      "file": "narrator-c25f3973bf.mp3",
+      "voice": "m14",
+      "bytes": 21107
+    },
+    {
+      "speaker": "narrator",
+      "text": "Der Stand des Projekts zeigt, dass es sich lohnt, aktiv zu bleiben.",
+      "file": "narrator-4a73165f5a.mp3",
+      "voice": "m14",
+      "bytes": 16405
     },
     {
       "speaker": "narrator",
@@ -5603,6 +6296,13 @@
       "file": "narrator-dffc94583e.mp3",
       "voice": "m14",
       "bytes": 14629
+    },
+    {
+      "speaker": "narrator",
+      "text": "Die Ampel zeigt rot. Leo und Mia müssen warten, bis sie sich ändern kann.",
+      "file": "narrator-0df08b875b.mp3",
+      "voice": "m14",
+      "bytes": 20167
     },
     {
       "speaker": "narrator",
@@ -5711,6 +6411,13 @@
     },
     {
       "speaker": "narrator",
+      "text": "Dienstagabend, halb acht. Kumar sitzt seit zwei Stunden am Küchentisch und lernt für seinen Deutschtest am Freitag. Um ihn herum liegen drei Bücher, fünf bunte Stifte und eine Socke.",
+      "file": "narrator-a56c50d6dc.mp3",
+      "voice": "m14",
+      "bytes": 45558
+    },
+    {
+      "speaker": "narrator",
       "text": "Dienstagmorgen im Büro. Mia möchte im August zwei Wochen Urlaub machen. Dafür muss sie ein Formular ausfüllen.",
       "file": "narrator-e5c96235a9.mp3",
       "voice": "m14",
@@ -5743,6 +6450,13 @@
       "file": "narrator-5de706f47e.mp3",
       "voice": "m14",
       "bytes": 57260
+    },
+    {
+      "speaker": "narrator",
+      "text": "Draußen bremst ein Auto ganz laut. Alle laufen zum Fenster.",
+      "file": "narrator-c419666234.mp3",
+      "voice": "m14",
+      "bytes": 17868
     },
     {
       "speaker": "narrator",
@@ -5956,6 +6670,20 @@
     },
     {
       "speaker": "narrator",
+      "text": "Es ist Abend. Mia und Tom sind zu Hause. Ihre Katze Lilith schläft auf dem Sofa.",
+      "file": "narrator-7433871780.mp3",
+      "voice": "m14",
+      "bytes": 25287
+    },
+    {
+      "speaker": "narrator",
+      "text": "Es ist Dienstag. Leo ist mit seinem Hund Bello im Park.",
+      "file": "narrator-5d279f9b30.mp3",
+      "voice": "m14",
+      "bytes": 16196
+    },
+    {
+      "speaker": "narrator",
       "text": "Es ist Freitag, halb fünf. Morgen fliegt Mia in den Urlaub. Vorher muss sie noch einen Bericht für ihre Chefin beenden.",
       "file": "narrator-3572fc94bb.mp3",
       "voice": "m14",
@@ -5981,6 +6709,13 @@
       "file": "narrator-113beaa409.mp3",
       "voice": "m14",
       "bytes": 27899
+    },
+    {
+      "speaker": "narrator",
+      "text": "Es ist Sonntagmorgen. Mia macht Frühstück, und Lilith sitzt auf dem Küchentisch.",
+      "file": "narrator-152498ddae.mp3",
+      "voice": "m14",
+      "bytes": 23510
     },
     {
       "speaker": "narrator",
@@ -6103,6 +6838,13 @@
     },
     {
       "speaker": "narrator",
+      "text": "Freitagabend, Gleis 7 in Köln. Der Regionalexpress nach Bonn hätte vor zwanzig Minuten abfahren sollen. Auf dem Bahnsteig warten unter anderem eine Polizistin, ein Pizzabäcker, eine Programmiererin und ein Lehrer – und du.",
+      "file": "narrator-d5a459971a.mp3",
+      "voice": "m14",
+      "bytes": 62067
+    },
+    {
+      "speaker": "narrator",
       "text": "Freitagabend, kurz nach sechs. Kim kommt aus dem Bankturm, in dem sie seit drei Jahren arbeitet – im zweiundvierzigsten Stock, mit Blick über die ganze Stadt. Jana ist übers Wochenende zu Besuch, und du bist mitgekommen.",
       "file": "narrator-ff8b8d9418.mp3",
       "voice": "m14",
@@ -6180,6 +6922,13 @@
     },
     {
       "speaker": "narrator",
+      "text": "Heute hat Oma Geburtstag. Leo hat einen Kuchen gebacken, aber er hat den Zucker vergessen.",
+      "file": "narrator-80d120b6b8.mp3",
+      "voice": "m14",
+      "bytes": 24033
+    },
+    {
+      "speaker": "narrator",
       "text": "Heute ist Samstag. Mia und Tom ziehen um. Die neue Wohnung ist in der Gartenstraße 12, im zweiten Stock.",
       "file": "narrator-dd00439d83.mp3",
       "voice": "m14",
@@ -6229,10 +6978,24 @@
     },
     {
       "speaker": "narrator",
+      "text": "Im Park gibt es viel Abfall. Mia zeigt Oma, wie man Abfall abnimmt und recycelt.",
+      "file": "narrator-de20b1f67a.mp3",
+      "voice": "m14",
+      "bytes": 23719
+    },
+    {
+      "speaker": "narrator",
       "text": "Im Regal stehen drei Bücher von Kästner. Tom nimmt „Emil und die Detektive“ und blättert darin.",
       "file": "narrator-bb692f4e02.mp3",
       "voice": "m14",
       "bytes": 24973
+    },
+    {
+      "speaker": "narrator",
+      "text": "Im Stadtrat wird seit Wochen darüber debattiert, ob die Altstadt autofrei werden soll. Auch Mia und Kim sind sich in dieser Frage alles andere als einig.",
+      "file": "narrator-86c42214a4.mp3",
+      "voice": "m14",
+      "bytes": 37407
     },
     {
       "speaker": "narrator",
@@ -6268,6 +7031,13 @@
       "file": "narrator-4ea6a90d79.mp3",
       "voice": "m14",
       "bytes": 33750
+    },
+    {
+      "speaker": "narrator",
+      "text": "In der Bibliothek zeigt Mia eine Abbildung. Kim muss das Argument verstehen.",
+      "file": "narrator-b2cce1eddc.mp3",
+      "voice": "m14",
+      "bytes": 20689
     },
     {
       "speaker": "narrator",
@@ -6380,6 +7150,13 @@
       "file": "narrator-44cb7226e2.mp3",
       "voice": "m14",
       "bytes": 43990
+    },
+    {
+      "speaker": "narrator",
+      "text": "Kim erklärt den Kasus. Der Dativ und der Nominativ sind kritisch für die Handlung.",
+      "file": "narrator-770b4fabfe.mp3",
+      "voice": "m14",
+      "bytes": 22361
     },
     {
       "speaker": "narrator",
@@ -6614,6 +7391,20 @@
     },
     {
       "speaker": "narrator",
+      "text": "Leo findet ein altes Buch. Es scheint wertlos, aber der Stand zeigt einen enormen Wert.",
+      "file": "narrator-21aa17eb29.mp3",
+      "voice": "m14",
+      "bytes": 24242
+    },
+    {
+      "speaker": "narrator",
+      "text": "Leo hat Angst im Park. Die Ampel zeigt rot. Mia zeigt ihm, was er ansehen soll.",
+      "file": "narrator-66de8ff04c.mp3",
+      "voice": "m14",
+      "bytes": 25600
+    },
+    {
+      "speaker": "narrator",
       "text": "Leo holt ein laminiertes Blatt mit einem Diagramm unter der Theke hervor.",
       "file": "narrator-79a3ac2982.mp3",
       "voice": "m14",
@@ -6635,6 +7426,13 @@
     },
     {
       "speaker": "narrator",
+      "text": "Leo sucht seit Monaten eine bezahlbare Wohnung in der Innenstadt. Endlich hat er einen Besichtigungstermin bekommen – allerdings zusammen mit fünfzehn anderen Interessenten.",
+      "file": "narrator-60b49727dc.mp3",
+      "voice": "m14",
+      "bytes": 41482
+    },
+    {
+      "speaker": "narrator",
       "text": "Leo und Mia sind in der Bibliothek. Sie suchen Bücher für die Schule.",
       "file": "narrator-0b9428ce2b.mp3",
       "voice": "m14",
@@ -6649,10 +7447,24 @@
     },
     {
       "speaker": "narrator",
+      "text": "Leo will autonom sein. Er erörtert sein Leben und trifft eine kritische Entscheidung.",
+      "file": "narrator-b2197b9e0f.mp3",
+      "voice": "m14",
+      "bytes": 22988
+    },
+    {
+      "speaker": "narrator",
       "text": "Leo zeigt ihr das Handy. Der Absender ist eine unbekannte Nummer aus dem Ausland, der Link führt zu einer Seite, die fast genauso aussieht wie die eines bekannten Paketdienstes.",
       "file": "narrator-6e910f097f.mp3",
       "voice": "m14",
       "bytes": 44617
+    },
+    {
+      "speaker": "narrator",
+      "text": "Lilith frisst und schnurrt. Jetzt ist sie glücklich.",
+      "file": "narrator-d5bc74a028.mp3",
+      "voice": "m14",
+      "bytes": 15151
     },
     {
       "speaker": "narrator",
@@ -6677,6 +7489,13 @@
     },
     {
       "speaker": "narrator",
+      "text": "Mia arbeitet in einem Architekturbüro. Sie zeigt Kim eine Abbildung des neuen Hauses.",
+      "file": "narrator-33f79c2702.mp3",
+      "voice": "m14",
+      "bytes": 25391
+    },
+    {
+      "speaker": "narrator",
       "text": "Mia arbeitet schon drei Jahre hier. Sie zeigt Tom das Büro.",
       "file": "narrator-263ecab42d.mp3",
       "voice": "m14",
@@ -6684,10 +7503,45 @@
     },
     {
       "speaker": "narrator",
+      "text": "Mia beginnt heute ihre neue Stelle in einem kleinen Architekturbüro. Sie ist nervös, weil sie dort noch niemanden kennt.",
+      "file": "narrator-a0efa228c5.mp3",
+      "voice": "m14",
+      "bytes": 30616
+    },
+    {
+      "speaker": "narrator",
+      "text": "Mia bereitet sich auf das Abitur vor. Das Abenteuer des Lernens beginnt.",
+      "file": "narrator-715b608769.mp3",
+      "voice": "m14",
+      "bytes": 21316
+    },
+    {
+      "speaker": "narrator",
+      "text": "Mia erklärt Tom, dass man nicht von anderen abhängen sollte. Der Anlass ist ein Gespräch über Unabhängigkeit.",
+      "file": "narrator-9bca7523a6.mp3",
+      "voice": "m14",
+      "bytes": 28003
+    },
+    {
+      "speaker": "narrator",
       "text": "Mia fühlt sich seit zwei Tagen schlecht. Sie hat Fieber, Husten und Kopfschmerzen. Am Montagmorgen ruft sie in der Praxis von Dr. Selma an.",
       "file": "narrator-37b24c9d64.mp3",
       "voice": "m14",
       "bytes": 38766
+    },
+    {
+      "speaker": "narrator",
+      "text": "Mia führt eine Analyse durch. Der Anlass ist ein Bericht über Abhängigkeit und Unabhängigkeit.",
+      "file": "narrator-c12ba4a810.mp3",
+      "voice": "m14",
+      "bytes": 25287
+    },
+    {
+      "speaker": "narrator",
+      "text": "Mia geht zum Arzt. Es ist ein alter Tag, und sie hat Achtung vor dem Arzt.",
+      "file": "narrator-75b851c7d0.mp3",
+      "voice": "m14",
+      "bytes": 21943
     },
     {
       "speaker": "narrator",
@@ -6719,6 +7573,13 @@
     },
     {
       "speaker": "narrator",
+      "text": "Mia ist allein zu Hause. Die Katze Lilith sitzt auf dem Sofa. Mia liest ein altes Buch.",
+      "file": "narrator-73ec5321f0.mp3",
+      "voice": "m14",
+      "bytes": 24451
+    },
+    {
+      "speaker": "narrator",
       "text": "Mia ist am Bahnhof. Ihr Zug kommt in fünf Minuten.",
       "file": "narrator-ccbf78668b.mp3",
       "voice": "m14",
@@ -6730,6 +7591,13 @@
       "file": "narrator-31348ca8ba.mp3",
       "voice": "m14",
       "bytes": 19540
+    },
+    {
+      "speaker": "narrator",
+      "text": "Mia ist im Café. Es ist Mittag.",
+      "file": "narrator-f49a5ff11d.mp3",
+      "voice": "m14",
+      "bytes": 10449
     },
     {
       "speaker": "narrator",
@@ -6768,10 +7636,38 @@
     },
     {
       "speaker": "narrator",
+      "text": "Mia lernt den Dativ. Es ist ein grammatischer Kasus, der ein Objekt bezeichnet.",
+      "file": "narrator-30e6caf513.mp3",
+      "voice": "m14",
+      "bytes": 21838
+    },
+    {
+      "speaker": "narrator",
+      "text": "Mia liest einen Absatz. Der Anlass für das Lesen ist ein Artikel über Unabhängigkeit.",
+      "file": "narrator-ff317a1a5a.mp3",
+      "voice": "m14",
+      "bytes": 23197
+    },
+    {
+      "speaker": "narrator",
       "text": "Mia macht mit dir Urlaub auf Rügen, der größten Insel Deutschlands. Vom Königsstuhl aus schaut ihr auf die weißen Kreidefelsen und das türkisblaue Meer.",
       "file": "narrator-56b3224e49.mp3",
       "voice": "m14",
       "bytes": 39184
+    },
+    {
+      "speaker": "narrator",
+      "text": "Mia muss ein Projekt abschließen. Es ist Abend, und sie hat Angst vor dem Termin.",
+      "file": "narrator-234c95cb58.mp3",
+      "voice": "m14",
+      "bytes": 21838
+    },
+    {
+      "speaker": "narrator",
+      "text": "Mia muss einen Anzug anziehen. Sie hat Angst, weil sie ihn nicht ansehen kann.",
+      "file": "narrator-d461a6954d.mp3",
+      "voice": "m14",
+      "bytes": 21002
     },
     {
       "speaker": "narrator",
@@ -6824,6 +7720,13 @@
     },
     {
       "speaker": "narrator",
+      "text": "Mia spricht mit einem Anwalt. Es ist ein kritischer Moment, und der Anwalt ist autonom.",
+      "file": "narrator-b75f26541a.mp3",
+      "voice": "m14",
+      "bytes": 25182
+    },
+    {
+      "speaker": "narrator",
       "text": "Mia steckt die Karte in ihre Tasche. Auf dem Weg nach draußen lächelt sie.",
       "file": "narrator-1ae3faed12.mp3",
       "voice": "m14",
@@ -6835,6 +7738,13 @@
       "file": "narrator-ae957c3681.mp3",
       "voice": "m14",
       "bytes": 15673
+    },
+    {
+      "speaker": "narrator",
+      "text": "Mia studiert Jura. Es ist ein kritischer Weg. Der Einsatz der Einheit ist enorm.",
+      "file": "narrator-3b2dd4b80f.mp3",
+      "voice": "m14",
+      "bytes": 24451
     },
     {
       "speaker": "narrator",
@@ -6852,10 +7762,31 @@
     },
     {
       "speaker": "narrator",
+      "text": "Mia und Kim erreichen den Abschluß des Projekts. Die Analyse zeigt, dass das Ergebnis aktiv und ähnlich dem Plan ist.",
+      "file": "narrator-692f1704b8.mp3",
+      "voice": "m14",
+      "bytes": 33123
+    },
+    {
+      "speaker": "narrator",
+      "text": "Mia und Leo gehen in den Wald. Es ist ein Abenteuer. Oma wartet auf den Anfang der Rückkehr.",
+      "file": "narrator-eddaf70915.mp3",
+      "voice": "m14",
+      "bytes": 27063
+    },
+    {
+      "speaker": "narrator",
       "text": "Mia und Leo machen Urlaub an der Ostsee. Am Abend treffen sie sich am Strand, um den Sonnenuntergang anzuschauen.",
       "file": "narrator-8323563d01.mp3",
       "voice": "m14",
       "bytes": 27794
+    },
+    {
+      "speaker": "narrator",
+      "text": "Mia und Leo sind am Flughafen. Der Abflug ist um zwölf Uhr. Mia hat die Adresse der Familie geschrieben.",
+      "file": "narrator-af37127714.mp3",
+      "voice": "m14",
+      "bytes": 31660
     },
     {
       "speaker": "narrator",
@@ -6884,6 +7815,27 @@
       "file": "narrator-15254caf4e.mp3",
       "voice": "m14",
       "bytes": 17763
+    },
+    {
+      "speaker": "narrator",
+      "text": "Mia verbringt ein langes Wochenende in München. Ihr Bekannter Hans hat darauf bestanden, ihr seinen Lieblingsbiergarten zu zeigen – und zufällig sitzt am selben Tisch Albert, ein Geschäftsreisender aus Berlin.",
+      "file": "narrator-2ff9404e90.mp3",
+      "voice": "m14",
+      "bytes": 49842
+    },
+    {
+      "speaker": "narrator",
+      "text": "Mia wartet am Bahnhof. Die Abfahrt ist um zehn Uhr. Tom holt sie ab.",
+      "file": "narrator-4c51bfc6dd.mp3",
+      "voice": "m14",
+      "bytes": 21525
+    },
+    {
+      "speaker": "narrator",
+      "text": "Mia will heute zu ihrer Schwester nach Hamburg fahren. Sie wartet schon zwanzig Minuten am Bahnhof.",
+      "file": "narrator-02382a982f.mp3",
+      "voice": "m14",
+      "bytes": 25287
     },
     {
       "speaker": "narrator",
@@ -7090,6 +8042,13 @@
     },
     {
       "speaker": "narrator",
+      "text": "Neunzig Minuten später sitzen beide im Zug. Albert füllt gewissenhaft ein Formular aus, während Hans zufrieden schläft – den Kopf auf Alberts Schulter.",
+      "file": "narrator-85d491f010.mp3",
+      "voice": "m14",
+      "bytes": 38766
+    },
+    {
+      "speaker": "narrator",
       "text": "Oben auf der Plattform weht ein kräftiger Wind. Auf dem Geländer sitzt eine große schwarze Krähe und schaut euch neugierig an.",
       "file": "narrator-b13c92a240.mp3",
       "voice": "m14",
@@ -7108,6 +8067,13 @@
       "file": "narrator-e064a6a6d3.mp3",
       "voice": "m14",
       "bytes": 28526
+    },
+    {
+      "speaker": "narrator",
+      "text": "Oma probiert ein Stück. Sie lächelt, aber dann trinkt sie schnell viel Wasser.",
+      "file": "narrator-b08394da09.mp3",
+      "voice": "m14",
+      "bytes": 21211
     },
     {
       "speaker": "narrator",
@@ -7167,6 +8133,13 @@
     },
     {
       "speaker": "narrator",
+      "text": "Plötzlich springt Lilith auf den Tisch und setzt sich genau auf Kumars grünes Heft.",
+      "file": "narrator-f522dd23b9.mp3",
+      "voice": "m14",
+      "bytes": 19958
+    },
+    {
+      "speaker": "narrator",
       "text": "Plötzlich steht zwischen den Bäumen ein Reh. Es ist braun und hat große, dunkle Augen.",
       "file": "narrator-d5d9d137a1.mp3",
       "voice": "m14",
@@ -7178,6 +8151,13 @@
       "file": "narrator-d1d42dbf05.mp3",
       "voice": "m14",
       "bytes": 23092
+    },
+    {
+      "speaker": "narrator",
+      "text": "Plötzlich – klirr! Ein Glas fällt auf den Boden.",
+      "file": "narrator-879e32e0b5.mp3",
+      "voice": "m14",
+      "bytes": 14838
     },
     {
       "speaker": "narrator",
@@ -7412,6 +8392,13 @@
     },
     {
       "speaker": "narrator",
+      "text": "Tom fragt Mia eine Frage. Mia antwortet freundlich. Sie bietet ihm einen Kaffee an.",
+      "file": "narrator-d31a365c84.mp3",
+      "voice": "m14",
+      "bytes": 25182
+    },
+    {
+      "speaker": "narrator",
       "text": "Tom fährt das Auto auf die Hebebühne. Beim Ölwechsel schaut er sich auch die Reifen und die Bremsen an. Plötzlich runzelt er die Stirn.",
       "file": "narrator-1c8b585018.mp3",
       "voice": "m14",
@@ -7563,6 +8550,13 @@
       "file": "narrator-e8af4d5cc5.mp3",
       "voice": "m14",
       "bytes": 17136
+    },
+    {
+      "speaker": "narrator",
+      "text": "Tom zeigt Mia einen Apparat. Sie müssen ihn ansehen und anzeigen, wie er funktioniert.",
+      "file": "narrator-0b4a15ad62.mp3",
+      "voice": "m14",
+      "bytes": 23928
     },
     {
       "speaker": "narrator",
@@ -7741,10 +8735,24 @@
     },
     {
       "speaker": "narrator",
+      "text": "Vierzig Minuten später fährt der Zug endlich ein. Herr Becker hat zwanzig Arbeiten korrigiert, Jana hat einen Fehlerbericht geschrieben, und von Enzos Pizzen ist nichts mehr übrig.",
+      "file": "narrator-db10dc9370.mp3",
+      "voice": "m14",
+      "bytes": 43781
+    },
+    {
+      "speaker": "narrator",
       "text": "Vor der Hütte sitzt Bauer Fritz auf einer Bank und schneidet Käse.",
       "file": "narrator-94a7d211ad.mp3",
       "voice": "m14",
       "bytes": 15882
+    },
+    {
+      "speaker": "narrator",
+      "text": "Wieder knackt der Lautsprecher: „Achtung, eine weitere Information: Aufgrund von Personen im Gleis ist der Zugverkehr zwischen Köln und Bonn vorübergehend eingestellt.“",
+      "file": "narrator-b89dfbc4f2.mp3",
+      "voice": "m14",
+      "bytes": 40960
     },
     {
       "speaker": "narrator",
@@ -7804,6 +8812,13 @@
     },
     {
       "speaker": "oma",
+      "text": "Ach du meine Güte … Dein Urgroßvater hat jahrzehntelang an einem Roman gefeilt, ihn aber nie veröffentlicht. Er hielt ihn stets für unvollendet.",
+      "file": "oma-2a8f5c8c99.mp3",
+      "voice": "f32",
+      "bytes": 42109
+    },
+    {
+      "speaker": "oma",
       "text": "Ach, Junge, das ist doch nur Lärm! Da schreit einer, als hätte er Zahnschmerzen.",
       "file": "oma-1e68ccb124.mp3",
       "voice": "f32",
@@ -7815,6 +8830,20 @@
       "file": "oma-d52fc8e321.mp3",
       "voice": "f32",
       "bytes": 30511
+    },
+    {
+      "speaker": "oma",
+      "text": "Danke, mein Schatz! Er sieht wunderbar aus.",
+      "file": "oma-6faa851e33.mp3",
+      "voice": "f32",
+      "bytes": 14211
+    },
+    {
+      "speaker": "oma",
+      "text": "Das Prinzip der Einheit ist konstant. Die Anwendung der Regelung ist gerecht.",
+      "file": "oma-10f54a20c2.mp3",
+      "voice": "f32",
+      "bytes": 23092
     },
     {
       "speaker": "oma",
@@ -7839,6 +8868,13 @@
     },
     {
       "speaker": "oma",
+      "text": "Das macht nichts. Wir essen ihn einfach mit Sahne.",
+      "file": "oma-e54ecea489.mp3",
+      "voice": "f32",
+      "bytes": 14942
+    },
+    {
+      "speaker": "oma",
       "text": "Den Baum habe ich gestern geschmückt. Drei Stunden hat das gedauert! Aber wo ist denn Leo?",
       "file": "oma-95d460d9d3.mp3",
       "voice": "f32",
@@ -7853,10 +8889,24 @@
     },
     {
       "speaker": "oma",
+      "text": "Du hast recht. Es lohnt sich, autonom zu handeln und aktiv zu bleiben.",
+      "file": "oma-6214373000.mp3",
+      "voice": "f32",
+      "bytes": 20167
+    },
+    {
+      "speaker": "oma",
       "text": "Ein Bass, der wackelt? Kind, und wo ist da die Melodie?",
       "file": "oma-4711e229ed.mp3",
       "voice": "f32",
       "bytes": 16509
+    },
+    {
+      "speaker": "oma",
+      "text": "Ein berechtigter Einwand. Vielleicht lesen wir es erst einmal gemeinsam, bevor wir irgendetwas überstürzen.",
+      "file": "oma-77aef1cec8.mp3",
+      "voice": "f32",
+      "bytes": 30616
     },
     {
       "speaker": "oma",
@@ -7888,6 +8938,13 @@
     },
     {
       "speaker": "oma",
+      "text": "Gut. Ich werde den Abfall abnehmen und dann den Anfang der Arbeit machen.",
+      "file": "oma-a381eb2fa4.mp3",
+      "voice": "f32",
+      "bytes": 18808
+    },
+    {
+      "speaker": "oma",
       "text": "Gut. Und ich kaufe noch eine Postkarte für meine Freundin.",
       "file": "oma-5cc291c8ed.mp3",
       "voice": "f32",
@@ -7916,6 +8973,13 @@
     },
     {
       "speaker": "oma",
+      "text": "Ich empfehle dir, weniger zu arbeiten. Du bist alt und musst auf dich achten.",
+      "file": "oma-927c51f1fd.mp3",
+      "voice": "f32",
+      "bytes": 22047
+    },
+    {
+      "speaker": "oma",
       "text": "Ich habe es geahnt. Heute Morgen hat er nur noch geflüstert. Mia, ruf bitte deine Mutter an. Sie soll kommen.",
       "file": "oma-d8f272f3f7.mp3",
       "voice": "f32",
@@ -7930,10 +8994,24 @@
     },
     {
       "speaker": "oma",
+      "text": "Ich werde den Abfall abnehmen und euch helfen. Der Anfang des Weges ist da.",
+      "file": "oma-47d2215470.mp3",
+      "voice": "f32",
+      "bytes": 22361
+    },
+    {
+      "speaker": "oma",
       "text": "In London habe ich nur fünfundfünfzig Minuten zum Umsteigen. Was ist, wenn mein erster Flug Verspätung hat?",
       "file": "oma-e39d8cf2ee.mp3",
       "voice": "f32",
       "bytes": 30929
+    },
+    {
+      "speaker": "oma",
+      "text": "Ja, die Handlung des Lernens ist gerecht und konstant. Ich werde es erklären.",
+      "file": "oma-8c3e7c0780.mp3",
+      "voice": "f32",
+      "bytes": 21420
     },
     {
       "speaker": "oma",
@@ -7944,10 +9022,24 @@
     },
     {
       "speaker": "oma",
+      "text": "Kein Problem. Er ist sehr lieb. Hier ist der Ball.",
+      "file": "oma-7c0ae1fa67.mp3",
+      "voice": "f32",
+      "bytes": 15987
+    },
+    {
+      "speaker": "oma",
       "text": "Leider nicht. Mein grüner Koffer ist nicht angekommen. Am Schalter hieß es, er sei vermutlich noch in Lissabon.",
       "file": "oma-a7dc7acb1f.mp3",
       "voice": "f32",
       "bytes": 31347
+    },
+    {
+      "speaker": "oma",
+      "text": "Mag sein – aber für ihn war ein Werk nie wirklich abgeschlossen. Perfektionismus lag bei uns gewissermaßen in der Familie.",
+      "file": "oma-4c03f66e39.mp3",
+      "voice": "f32",
+      "bytes": 32287
     },
     {
       "speaker": "oma",
@@ -7965,10 +9057,31 @@
     },
     {
       "speaker": "oma",
+      "text": "Nichts ist wertlos. Die Einheit der Natur lohnt sich enorm.",
+      "file": "oma-f7e1ceb34c.mp3",
+      "voice": "f32",
+      "bytes": 17763
+    },
+    {
+      "speaker": "oma",
+      "text": "Oh! Ist das dein Hund?",
+      "file": "oma-6bf3943204.mp3",
+      "voice": "f32",
+      "bytes": 7105
+    },
+    {
+      "speaker": "oma",
       "text": "Schau mal, Mia. Dort drüben steht eine blaue Lampe.",
       "file": "oma-e269af53aa.mp3",
       "voice": "f32",
       "bytes": 17450
+    },
+    {
+      "speaker": "oma",
+      "text": "Schau, hier ist er mit dreißig, mit seinem roten Motorrad. Er war so stolz darauf. Ich vermisse ihn so sehr.",
+      "file": "oma-7eced72377.mp3",
+      "voice": "f32",
+      "bytes": 31869
     },
     {
       "speaker": "oma",
@@ -8021,6 +9134,13 @@
     },
     {
       "speaker": "paul",
+      "text": "Berechtigte Frage. Die Kaution beträgt drei Monatsmieten.",
+      "file": "paul-30001286cd.mp3",
+      "voice": "m15",
+      "bytes": 15569
+    },
+    {
+      "speaker": "paul",
       "text": "Damit wären wir bei der entscheidenden Frage. Herr Albert, Sie nutzen das Badezimmer seit August täglich, ohne die Leistung je ausdrücklich zurückgewiesen zu haben. Das kann als Abnahme gewertet werden. Nach der Abnahme liegt die Beweislast für behauptete Mängel bei Ihnen, nicht beim Handwerker.",
       "file": "paul-5cf81fb8eb.mp3",
       "voice": "m15",
@@ -8035,6 +9155,13 @@
     },
     {
       "speaker": "paul",
+      "text": "Die Wohnung ist frisch renoviert, und die Küche ist neu. Die Miete beträgt neunhundert Euro, Nebenkosten nicht inbegriffen.",
+      "file": "paul-ff0776bfa2.mp3",
+      "voice": "m15",
+      "bytes": 30198
+    },
+    {
+      "speaker": "paul",
       "text": "Für dich, Hans, geht die Wurstsemmel aufs Haus. Der Rest macht achtzehn Euro vierzig.",
       "file": "paul-36fd83aeb8.mp3",
       "voice": "m15",
@@ -8046,6 +9173,13 @@
       "file": "paul-ca832e3c53.mp3",
       "voice": "m15",
       "bytes": 27063
+    },
+    {
+      "speaker": "paul",
+      "text": "Grundsätzlich ja, sofern er die Nachbarn nicht stört. Allerdings müsste ich vorher Ihre Gehaltsnachweise sehen.",
+      "file": "paul-7df5489a40.mp3",
+      "voice": "m15",
+      "bytes": 27167
     },
     {
       "speaker": "paul",
@@ -8074,6 +9208,20 @@
       "file": "paul-da080831e8.mp3",
       "voice": "m15",
       "bytes": 14420
+    },
+    {
+      "speaker": "paul",
+      "text": "Leider hat er dreißig Minuten Verspätung. Es gibt ein technisches Problem.",
+      "file": "paul-fead99eb70.mp3",
+      "voice": "m15",
+      "bytes": 18599
+    },
+    {
+      "speaker": "paul",
+      "text": "Sie können auch den Bus um zehn Uhr nehmen. Er fährt direkt vor dem Bahnhof ab.",
+      "file": "paul-e49c58fa37.mp3",
+      "voice": "m15",
+      "bytes": 19226
     },
     {
       "speaker": "robert",
@@ -8245,6 +9393,13 @@
     },
     {
       "speaker": "sabine",
+      "text": "Gute Fahrt allerseits! Und denkt dran: Bitte hinter der weißen Linie bleiben.",
+      "file": "sabine-613b912c8f.mp3",
+      "voice": "f03",
+      "bytes": 24137
+    },
+    {
+      "speaker": "sabine",
       "text": "Guten Tag. Sie sind hier, weil Sie an einem Unfall beteiligt waren. Noch wirft Ihnen niemand etwas vor. Erzählen Sie mir bitte in Ruhe, was an der Kreuzung passiert ist.",
       "file": "sabine-82a46c4792.mp3",
       "voice": "f03",
@@ -8263,6 +9418,13 @@
       "file": "sabine-eb4b1fda95.mp3",
       "voice": "f03",
       "bytes": 42318
+    },
+    {
+      "speaker": "sabine",
+      "text": "Keine Sorge. Ein paar Jugendliche haben über die Gleise abgekürzt. Meine Kollegen holen sie gerade da runter – das ist nicht nur verboten, sondern lebensgefährlich.",
+      "file": "sabine-d8900f85db.mp3",
+      "voice": "f03",
+      "bytes": 44722
     },
     {
       "speaker": "sabine",
@@ -9204,6 +10366,13 @@
     },
     {
       "speaker": "tom",
+      "text": "Die Analyse zeigt, dass wir aktiv sein müssen. Der Absatz erklärt es.",
+      "file": "tom-7071081ae4.mp3",
+      "voice": "m10",
+      "bytes": 22883
+    },
+    {
+      "speaker": "tom",
       "text": "Die Fahrt war angenehm. Ich habe sogar einen Sitzplatz gefunden.",
       "file": "tom-e18faf7088.mp3",
       "voice": "m10",
@@ -9344,6 +10513,13 @@
     },
     {
       "speaker": "tom",
+      "text": "Gern. Möchtest du auch einen Kuchen?",
+      "file": "tom-99f021d5ac.mp3",
+      "voice": "m10",
+      "bytes": 13166
+    },
+    {
+      "speaker": "tom",
       "text": "Gern. Und ich nehme ein Bier.",
       "file": "tom-8e2cddd27a.mp3",
       "voice": "m10",
@@ -9400,10 +10576,24 @@
     },
     {
       "speaker": "tom",
+      "text": "Hallo Mia! Ich bin der Absender des Briefes. Ich hole dich ab.",
+      "file": "tom-aff6731778.mp3",
+      "voice": "m10",
+      "bytes": 21002
+    },
+    {
+      "speaker": "tom",
       "text": "Hallo zusammen! Kumar, du siehst aber traurig aus. Was ist los?",
       "file": "tom-1fe8fb1850.mp3",
       "voice": "m10",
       "bytes": 21107
+    },
+    {
+      "speaker": "tom",
+      "text": "Hallo! Was möchtest du trinken?",
+      "file": "tom-afa6c09d7c.mp3",
+      "voice": "m10",
+      "bytes": 9718
     },
     {
       "speaker": "tom",
@@ -9544,6 +10734,13 @@
       "file": "tom-a13cca1aaf.mp3",
       "voice": "m10",
       "bytes": 45871
+    },
+    {
+      "speaker": "tom",
+      "text": "Ich verstehe. Ich werde aktiv und ähnlich stark. Ich hänge nicht mehr ab.",
+      "file": "tom-a86379e9e5.mp3",
+      "voice": "m10",
+      "bytes": 21525
     },
     {
       "speaker": "tom",
@@ -9722,6 +10919,20 @@
     },
     {
       "speaker": "tom",
+      "text": "Mia, kannst du mir antworten? Wo ist das Café?",
+      "file": "tom-6bf2d873fc.mp3",
+      "voice": "m10",
+      "bytes": 16300
+    },
+    {
+      "speaker": "tom",
+      "text": "Mia, wo ist das Katzenfutter?",
+      "file": "tom-e505114814.mp3",
+      "voice": "m10",
+      "bytes": 11180
+    },
+    {
+      "speaker": "tom",
       "text": "Moment … Wo ist mein Pass? Er ist nicht in meiner Jacke!",
       "file": "tom-867bf3ea00.mp3",
       "voice": "m10",
@@ -9894,6 +11105,13 @@
       "file": "tom-a221773faa.mp3",
       "voice": "m10",
       "bytes": 15673
+    },
+    {
+      "speaker": "tom",
+      "text": "Sieh dir das an! Der Apparat kann anzeigen, ob der Anfang richtig ist.",
+      "file": "tom-2a50572f44.mp3",
+      "voice": "m10",
+      "bytes": 19644
     },
     {
       "speaker": "tom",
@@ -10125,6 +11343,13 @@
       "file": "tom-22acbdea0f.mp3",
       "voice": "m10",
       "bytes": 4180
+    },
+    {
+      "speaker": "tom",
+      "text": "Zum Glück ist nichts passiert. Eine Katze ist über die Straße gelaufen.",
+      "file": "tom-0549743a9a.mp3",
+      "voice": "m10",
+      "bytes": 20271
     },
     {
       "speaker": "tom",

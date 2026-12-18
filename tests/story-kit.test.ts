@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { fillName, moodFor, withDetails, withWeather } from '../src/lib/story/storyKit';
+import { fillName, moodFor, pinnedPlaythrough, withDetails, withWeather } from '../src/lib/story/storyKit';
 import type { Story, Text } from '../src/lib/story/stories';
 
 const line = (de: string, mood?: 'happy' | 'sad') => ({
@@ -75,6 +75,22 @@ describe('details vary per playthrough', () => {
   it('leaves a story without details alone', () => {
     const plain = story();
     expect(withDetails(plain)).toBe(plain);
+  });
+});
+
+describe('pinned playthrough', () => {
+  it('always draws the same details and adds no weather line', () => {
+    const details = [
+      [{ words: { ball: { de: 'rot', en: 'red' } as Text } }, { words: { ball: { de: 'blau', en: 'blue' } as Text } }],
+    ];
+    const first = pinnedPlaythrough(story({ details, weathers: ['rainy'] }));
+    const second = pinnedPlaythrough(story({ details, weathers: ['rainy'] }));
+    expect((first.beats[1] as { text: { de: string } }).text.de).toBe(
+      (second.beats[1] as { text: { de: string } }).text.de,
+    );
+    // One beat fewer than withWeather would add, and every detail is filled.
+    expect(first.beats).toHaveLength(3);
+    expect(first.beats.some((beat) => 'text' in beat && beat.text.de.includes('{'))).toBe(false);
   });
 });
 

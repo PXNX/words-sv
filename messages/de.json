@@ -591,7 +591,7 @@
   "models_voices_none": "Diese Stimmen brauchen keinen Download.",
   "models_downloads": "Downloads",
   "voice_quality_recorded": "Aufgenommen",
-  "voice_quality_recorded_hint": "Aufgenommene Piper-Clips für den Beispielsatz jeder Figur; alle anderen Sätze entstehen wie bei „Natürlich“ auf deinem Gerät.",
+  "voice_quality_recorded_hint": "Vorab aufgenommene Geschichten und Wörter: eine aufgenommene Geschichte läuft immer in derselben Fassung (ihre Details ändern sich nicht), und jede Zeile ohne Aufnahme entsteht wie bei „Natürlich“ auf deinem Gerät.",
   "voice_quality_edge_hint": "Neuronale Stimmen von Microsoft über das Internet. Braucht deinen eigenen Azure-Speech-Schlüssel; nichts wird heruntergeladen.",
   "edge_key": "Microsoft-Speech-Schlüssel",
   "edge_key_hint": "Aus deiner Azure-Speech-Ressource. Er bleibt in diesem Browser.",

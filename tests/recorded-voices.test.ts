@@ -11,7 +11,12 @@ const manifest = {
   ],
 };
 
-function stubBrowser({ withAudio = true, fetchOk = true } = {}) {
+// `set` limits the manifest to one bank, so the lookup has to fall through the others.
+function stubBrowser({
+  withAudio = true,
+  fetchOk = true,
+  set,
+}: { withAudio?: boolean; fetchOk?: boolean; set?: string } = {}) {
   class FakeAudioContext {
     state = 'running';
     destination = {};
@@ -28,7 +33,10 @@ function stubBrowser({ withAudio = true, fetchOk = true } = {}) {
   const fetched: string[] = [];
   vi.stubGlobal('fetch', async (url: string) => {
     fetched.push(url);
-    if (url.endsWith('manifest.json')) return new Response(JSON.stringify(manifest), { status: 200 });
+    if (url.endsWith('manifest.json'))
+      return set && !url.startsWith(`/voices/${set}/`)
+        ? new Response(null, { status: 404 })
+        : new Response(JSON.stringify(manifest), { status: 200 });
     return new Response(fetchOk ? new Uint8Array([1, 2, 3]) : null, { status: fetchOk ? 200 : 404 });
   });
   return fetched;
@@ -57,16 +65,17 @@ describe('recorded character voices', () => {
   });
 
   it('loads a clip when the text matches, ignoring punctuation and case', async () => {
-    const fetched = stubBrowser();
+    const fetched = stubBrowser({ set: 'english' });
     await withStorage({}, async () => {
       settings.setVoiceQuality('recorded');
       const buffer = await loadRecordedVoice('mia', 'guten morgen');
       expect(buffer).not.toBeNull();
-      expect(fetched).toContain('/voices/characters/mia-0001.mp3');
+      // The other banks have no manifest, so the English one answers.
+      expect(fetched).toContain('/voices/english/mia-0001.mp3');
       // Cached: a second ask does not fetch the mp3 again.
-      const count = fetched.filter((url) => url === '/voices/characters/mia-0001.mp3').length;
+      const count = fetched.filter((url) => url === '/voices/english/mia-0001.mp3').length;
       await loadRecordedVoice('mia', 'Guten Morgen.');
-      expect(fetched.filter((url) => url === '/voices/characters/mia-0001.mp3')).toHaveLength(count);
+      expect(fetched.filter((url) => url === '/voices/english/mia-0001.mp3')).toHaveLength(count);
     });
   });
 

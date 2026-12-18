@@ -36,8 +36,9 @@ const pages = routes
 const ON_DEMAND = [
   /\/(llm|supertonic|styleTts)\.worker-[^/]+\.js$/,
   /\/workers\/assets\/ort-[^/]+\.wasm$/,
-  // The pre-recorded voice banks (docs/voice-engines.md): only a learner who picks one fetches them.
-  /\/voices\/(kartoffel|characters)[/-]/,
+  // The pre-recorded voice banks under static/voices/<set>/ (docs/voice-engines.md): only a
+  // learner who picks one fetches them.
+  /\/voices\/[^/]+\//,
 ];
 // Kept across versions (hashed names), and pruned on activation to what this build still uses.
 const ON_DEMAND_CACHE = 'wordcircle-on-demand';

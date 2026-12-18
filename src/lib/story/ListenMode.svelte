@@ -8,7 +8,8 @@
   import { settings } from '#lib/state/settings.svelte.js';
   import type { CharacterId, Mood, SceneId, Story, StoryBeat } from './stories';
   import { textIn } from './storyText';
-  import { characterNames, fillName, moodFor, withDetails, withWeather } from './storyKit';
+  import { characterNames, fillName, moodFor, pinnedPlaythrough, withDetails, withWeather } from './storyKit';
+  import { recordedStories } from '#lib/voice/recordedVoices.js';
   import { storiesFor } from './storyPacks.svelte';
   import type { Language, VocabularyLevel } from '#lib/data/vocabulary.js';
   import { scriptDirection } from '#lib/script/script.js';
@@ -642,9 +643,13 @@
     const rateValue = Math.max(0.5, rate);
     return Math.max(0.9, (Math.max(1, wordsOf(text).length) / 2.6 + 0.5) / rateValue);
   }
+  // A story as it plays: the fixed variant its recordings hold, or a fresh random draw.
+  function playthrough(raw: Story): Story {
+    return recordedStories(settings.lang) ? pinnedPlaythrough(raw) : withWeather(withDetails(raw));
+  }
   function buildStandardSession(raw: Story | null = pickStory()): LiveSession | null {
     if (!raw) return null;
-    const story = withWeather(withDetails(raw));
+    const story = playthrough(raw);
     const segments = segmentsForStory(story, settings.sound);
     if (wordCount(raw) < QUESTION_WORD_LIMIT) segments.push(...questionSegments(story));
     const starts: number[] = [];
@@ -730,7 +735,7 @@
   ) {
     const language = settings.lang;
     const level = settings.vocabularyLevel;
-    const story = withWeather(withDetails(raw));
+    const story = playthrough(raw);
     const segments = segmentsForStory(story);
     if (wordCount(raw) < QUESTION_WORD_LIMIT) segments.push(...questionSegments(story));
     const clips: NaturalClip[] = [];
@@ -859,7 +864,7 @@
     batchTotal = 1;
     done = 0;
     total = 0;
-    const shaped = withWeather(withDetails(raw));
+    const shaped = playthrough(raw);
     generatingTitle = textIn(shaped.title, settings.lang);
     generatingScene = shaped.scene;
     generatingWeather = shaped.weather;
@@ -966,9 +971,7 @@
     phase = 'generating';
     const alreadySaved = allStories.length - missing.length;
     const startedAt = performance.now();
-    const shownTitles = new Map(
-      missing.map((raw) => [textIn(raw.title, settings.lang), withWeather(withDetails(raw))]),
-    );
+    const shownTitles = new Map(missing.map((raw) => [textIn(raw.title, settings.lang), playthrough(raw)]));
     let shownStep = -1;
     // Progress of the whole level: `step` is the story being rendered, `done`/`total` its segments.
     const onProgress = (update: JobProgress) => {

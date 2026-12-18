@@ -17,6 +17,12 @@ translated.
 #### voices
 
 - Kartoffel-TinyVoca joins the story voices for German: recorded German lines in three versions (v0.4, v0.5, v0.6, picked in the voice settings), with Piper speaking everything not recorded
+- Recorded voices now play whole stories and every vocabulary word: English stories and words in Kokoro's voice, German words in Kartoffel's, so the word exercises need no generation for them
+- A recorded story always plays the same version; its random details no longer change between playthroughs
+
+#### data
+
+- German vocabulary grows by more than 1300 words across all levels, taken from the GerVLPro CEFR lists, each with a definition, article and word type
 
 ### Improved
 

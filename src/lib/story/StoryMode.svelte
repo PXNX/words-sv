@@ -22,7 +22,8 @@
   } from '#lib/feedback/sounds.js';
   import type { CharacterId, HeldItem, Lights, Mood, Story, StoryBeat } from './stories';
   import { textIn } from './storyText';
-  import { characterNames, fillName, moodFor, withDetails, withWeather } from './storyKit';
+  import { characterNames, fillName, moodFor, pinnedPlaythrough, withDetails, withWeather } from './storyKit';
+  import { recordedStories } from '#lib/voice/recordedVoices.js';
   import { storiesFor } from './storyPacks.svelte';
   import type { SoundEffect } from '#lib/feedback/sounds.js';
   import StoryAudioLoader from './StoryAudioLoader.svelte';
@@ -399,7 +400,7 @@
     run += 1;
     const thisRun = run;
     written = next;
-    const playthrough = withWeather(withDetails(next));
+    const playthrough = recordedStories(settings.lang) ? pinnedPlaythrough(next) : withWeather(withDetails(next));
     story = playthrough;
     revealed = 1;
     wrong = {};

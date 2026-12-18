@@ -401,11 +401,12 @@ wired in" list instead (commit `bed3a0d`). What would unblock each:
       vocoder and 73 named voices. Only the vocoder is exported to ONNX; the rest is PyTorch
       safetensors with Python inference code, and the G2P is the Python `dizione` package. No
       browser runtime or demo (the Space is Gradio). CC-BY-4.0. Added as a pre-recorded engine:
-      the German story lines are rendered offline into `static/voices/kartoffel-0.4/`, `-0.5/`
-      and `-0.6/` (v0.4 the teacher, v0.5 the 1-step MeanFlow student, v0.6 with emotions) and
-      the `kartoffel` setting plays the chosen version (`scripts/recorded-voices/`,
-      docs/voice-engines.md). A live browser engine would still need a full ONNX export and a
-      JavaScript G2P port.
+      the German story lines and words are rendered offline into `static/voices/kartoffel-0.4/`,
+      `-0.5/`, `-0.6/` (v0.4 the teacher, v0.5 the 1-step MeanFlow student, v0.6 with emotions)
+      and `static/voices/words-de/`, and the `kartoffel` setting plays the chosen version
+      (`scripts/recorded-voices/`, docs/voice-engines.md). English lines and words are recorded
+      with Kokoro into `static/voices/english/` and `words-en/` for the `recorded` setting. A
+      live browser engine would still need a full ONNX export and a JavaScript G2P port.
 - [ ] `FluidVoice-Labs/fluid-speech-pro` (ASR, not TTS): speech-to-text, and the app has no feature
       that transcribes speech. The Transformers weights need Transformers 5.22+ (the app runs
       transformers.js 4.3.2); the ONNX build targets onnx-asr / sherpa-onnx (Python and C++ runtimes),

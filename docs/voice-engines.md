@@ -8,17 +8,17 @@ the language, the device lacks WebGPU, or the browser has no voices of its own (
 foreground-first queue (`src/lib/audio/priorityQueue.ts`), so a line the open mode needs is never
 stuck behind background rendering (word bank, listening stories).
 
-| Engine        | Where it runs                                                  | Languages          | Download (WebGPU / WASM) | Voices                                                      |
-| ------------- | -------------------------------------------------------------- | ------------------ | ------------------------ | ----------------------------------------------------------- |
-| `standard`    | browser `speechSynthesis`                                      | all                | none                     | the device's (Piper speaks where the browser has no voices) |
-| `natural`     | Piper, `static/voices/piper-worker.js`                         | all                | ~30–120 MB per language  | several per language                                        |
-| `recorded`    | MP3s in `static/voices/` + Piper                               | all                | small                    | cast reference lines only                                   |
-| `supertonic`  | Supertonic 2, `voice/supertonic.worker.ts`                     | en, es, pt, fr     | ~260 MB                  | 5 female, 5 male                                            |
-| `supertonic3` | Supertonic 3, the same worker                                  | all (31 languages) | ~205 / ~210 MB           | 5 female, 5 male                                            |
-| `kokoro`      | Kokoro-82M, `voice/styleTts.worker.ts`                         | en                 | ~330 / ~95 MB            | 15 female, 13 male (American and British)                   |
-| `kitten`      | Kitten TTS nano 0.1, the same worker                           | en                 | ~25 MB (WASM only)       | 4 female, 4 male                                            |
-| `kartoffel`   | pre-recorded MP3s, `static/voices/kartoffel-<version>/`        | de                 | ~40 MB per version, once | 73 German voices (the bank casts one per character)         |
-| `edge`        | Microsoft Azure Speech (network, learner's own key and region) | all                | none                     | the service's                                               |
+| Engine        | Where it runs                                                  | Languages          | Download (WebGPU / WASM)      | Voices                                                      |
+| ------------- | -------------------------------------------------------------- | ------------------ | ----------------------------- | ----------------------------------------------------------- |
+| `standard`    | browser `speechSynthesis`                                      | all                | none                          | the device's (Piper speaks where the browser has no voices) |
+| `natural`     | Piper, `static/voices/piper-worker.js`                         | all                | ~30–120 MB per language       | several per language                                        |
+| `recorded`    | pre-recorded MP3s (`english`, `words-*`, Kartoffel) + Piper    | all                | ~90 MB once                   | the banks'                                                  |
+| `supertonic`  | Supertonic 2, `voice/supertonic.worker.ts`                     | en, es, pt, fr     | ~260 MB                       | 5 female, 5 male                                            |
+| `supertonic3` | Supertonic 3, the same worker                                  | all (31 languages) | ~205 / ~210 MB                | 5 female, 5 male                                            |
+| `kokoro`      | Kokoro-82M, `voice/styleTts.worker.ts`                         | en                 | ~330 / ~95 MB                 | 15 female, 13 male (American and British)                   |
+| `kitten`      | Kitten TTS nano 0.1, the same worker                           | en                 | ~25 MB (WASM only)            | 4 female, 4 male                                            |
+| `kartoffel`   | pre-recorded MP3s, `static/voices/kartoffel-<version>/`        | de                 | ~60 MB once (version + words) | 73 German voices (the bank casts one per character)         |
+| `edge`        | Microsoft Azure Speech (network, learner's own key and region) | all                | none                          | the service's                                               |
 
 The model engines all run on the transformers.js already in the app (4.3.2), on WebGPU where the
 browser hands out an adapter and on WebAssembly otherwise; none of them needs WebGPU, so none falls
@@ -48,9 +48,17 @@ A model that cannot run in a browser but is wanted anyway can still be heard: it
 rendered once on a development machine and shipped as MP3s. These engines have
 `runtime: 'recorded'`; `voice/recordedVoices.ts` fetches `static/voices/<set>/manifest.json`,
 which maps every speaker and line to its clip, and plays the matching clip instead of
-synthesizing. Lines that are not in the bank (and every other language) go to the engine's
-`fallback` (Piper), so a recorded engine never breaks a story. The clips are fetched on demand,
-not precached (see `ON_DEMAND` in `src/service-worker.ts`).
+synthesizing. An engine draws from several sets (`recordedSets`): the `recorded` choice mixes
+the English story bank, the word bank of the current language and the German story bank of the
+chosen Kartoffel version; `kartoffel` plays German stories and words. Lines that are in no bank
+(and every other language) go to the engine's `fallback` (Piper), so a recorded engine never
+breaks a story. The clips are fetched on demand, not precached (see `ON_DEMAND` in
+`src/service-worker.ts`).
+
+Stories with recorded audio play one fixed variant: `storyKit.pinnedPlaythrough` draws every
+detail as its first variant and adds no weather line, and the banks are rendered from that same
+draw, so text and audio always match - but a recorded story never varies, which the settings'
+hint says. The settings' voice test sample is in every bank.
 
 - **Kartoffel-TinyVoca** (`SebastianBodza/Kartoffel-TinyVoca-v0.4`, `-v0.5`, `-v0.6`,
   CC-BY-4.0, German only): a Conformer-RoPE stack (text encoder, duration, prosody and acoustic
@@ -59,10 +67,15 @@ not precached (see `ON_DEMAND` in `src/service-worker.ts`).
   (12.96M); v0.6 (13.06M) adds emotion conditioning. Only the vocoder is ONNX; the rest is
   PyTorch with Python inference code, and the G2P is the Python `dizione` package, so none of
   them can run in the browser. Each version has its own bank (`kartoffel-0.4`, `-0.5`, `-0.6`,
-  chosen by `settings.kartoffelModel`) holding the German story lines, rendered by
-  `scripts/recorded-voices/` (see their header for setup); the settings' voice test sample is
-  in every bank too. Voices are cast by gender and pitch, preferring the ones Whisper
-  transcribes most cleanly.
+  chosen by `settings.kartoffelModel`) with the German story lines and words, rendered by
+  `scripts/recorded-voices/` (see their header for setup). Voices are cast by gender and pitch,
+  preferring the ones Whisper transcribes most cleanly.
+- **Kokoro-82M** (`onnx-community/Kokoro-82M-v1.0-ONNX`, Apache-2.0) records the English story
+  lines (`english`, 143 clips) and the English words (`words-en`, 5545 clips). It is the app's
+  own English engine, so the bank uses its voice list and casting.
+- **Words** (`words-<language>`) hold every vocabulary word spoken by the narrator (`words-de`
+  has 3884 clips from Kartoffel, `words-en` 5545 from Kokoro), so the word bank of a language
+  never has to synthesize a word the recordings already have.
 
 ## The registry
 

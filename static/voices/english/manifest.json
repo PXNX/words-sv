@@ -1,0 +1,1001 @@
+{
+  "model": "onnx-community/Kokoro-82M-v1.0-ONNX",
+  "licence": "Apache-2.0",
+  "sampleRate": 24000,
+  "voices": {
+    "narrator": "am_fenrir",
+    "mia": "af_heart",
+    "tom": "am_michael",
+    "lilith": "af_bella",
+    "oma": "af_nicole",
+    "paul": "am_puck",
+    "kim": "bf_emma",
+    "leo": "bm_george",
+    "bello": "bm_fable"
+  },
+  "clips": [
+    { "speaker": "bello", "text": "Woof! Woof!", "file": "bello-a1dde997f6.mp3", "voice": "bm_fable", "bytes": 7001 },
+    {
+      "speaker": "kim",
+      "text": "Beautiful! The argument for the design is clear. I will remove the waste.",
+      "file": "kim-f51c3f5cd1.mp3",
+      "voice": "bf_emma",
+      "bytes": 19644
+    },
+    {
+      "speaker": "kim",
+      "text": "Look at the suit. It is old, but it works.",
+      "file": "kim-114c147241.mp3",
+      "voice": "bf_emma",
+      "bytes": 12330
+    },
+    {
+      "speaker": "kim",
+      "text": "Maybe, but you underestimate how much the small shops depend on customers who come by car. Many of them could hardly cope.",
+      "file": "kim-c12969cdfb.mp3",
+      "voice": "bf_emma",
+      "bytes": 31242
+    },
+    {
+      "speaker": "kim",
+      "text": "Mia, look at this! You must check the device.",
+      "file": "kim-4617758df4.mp3",
+      "voice": "bf_emma",
+      "bytes": 13166
+    },
+    {
+      "speaker": "kim",
+      "text": "The analysis of the text is similar to our plan. The conclusion is positive.",
+      "file": "kim-011c2805f0.mp3",
+      "voice": "bf_emma",
+      "bytes": 21629
+    },
+    {
+      "speaker": "kim",
+      "text": "The application of the plan was similarly effective. We are active and independent.",
+      "file": "kim-180e2c396a.mp3",
+      "voice": "bf_emma",
+      "bytes": 22361
+    },
+    {
+      "speaker": "kim",
+      "text": "The case shows the role. The deployment of the unit is enormous and constant.",
+      "file": "kim-ddcf51e5fc.mp3",
+      "voice": "bf_emma",
+      "bytes": 21316
+    },
+    {
+      "speaker": "kim",
+      "text": "The diagram shows the beginning of the project. We will complete it.",
+      "file": "kim-8ad5a4d973.mp3",
+      "voice": "bf_emma",
+      "bytes": 18495
+    },
+    {
+      "speaker": "kim",
+      "text": "The lawyer can discuss it. The action is just and constant.",
+      "file": "kim-de9f83a839.mp3",
+      "voice": "bf_emma",
+      "bytes": 17450
+    },
+    {
+      "speaker": "kim",
+      "text": "The paragraph of the report is abstract, but the application works.",
+      "file": "kim-b3ee9a7fea.mp3",
+      "voice": "bf_emma",
+      "bytes": 18495
+    },
+    {
+      "speaker": "kim",
+      "text": "Unfortunately that’s normal in the mornings. First you’ll get your laptop, and at eleven we have a meeting with a client.",
+      "file": "kim-7e3c53f61e.mp3",
+      "voice": "bf_emma",
+      "bytes": 29048
+    },
+    {
+      "speaker": "kim",
+      "text": "We are autonomous and active. The status will change.",
+      "file": "kim-c905d3249a.mp3",
+      "voice": "bf_emma",
+      "bytes": 16509
+    },
+    {
+      "speaker": "kim",
+      "text": "Welcome, Mia! I’m Kim and I’ll show you everything today. Did you find us all right?",
+      "file": "kim-59fe61d190.mp3",
+      "voice": "bf_emma",
+      "bytes": 20793
+    },
+    {
+      "speaker": "leo",
+      "text": "Grandma, look! Do you know what this is all about?",
+      "file": "leo-4a485555b9.mp3",
+      "voice": "bm_george",
+      "bytes": 14942
+    },
+    {
+      "speaker": "leo",
+      "text": "Happy birthday, Grandma! The cake is for you.",
+      "file": "leo-df3bbf3588.mp3",
+      "voice": "bm_george",
+      "bytes": 15360
+    },
+    {
+      "speaker": "leo",
+      "text": "I am afraid when the traffic light stays red. I do not see the device.",
+      "file": "leo-c9f3076d63.mp3",
+      "voice": "bm_george",
+      "bytes": 21107
+    },
+    {
+      "speaker": "leo",
+      "text": "I am afraid. I see the traffic light and change my mind.",
+      "file": "leo-e0862ecdbd.mp3",
+      "voice": "bm_george",
+      "bytes": 18913
+    },
+    {
+      "speaker": "leo",
+      "text": "I am afraid. We must complete the adventure.",
+      "file": "leo-8511a0d01a.mp3",
+      "voice": "bm_george",
+      "bytes": 14733
+    },
+    {
+      "speaker": "leo",
+      "text": "I am autonomous. I will perform the action myself and not depend.",
+      "file": "leo-723ef856ea.mp3",
+      "voice": "bm_george",
+      "bytes": 21316
+    },
+    {
+      "speaker": "leo",
+      "text": "It is not worthless. The status of the book is enormously worthwhile.",
+      "file": "leo-e8a8b6f485.mp3",
+      "voice": "bm_george",
+      "bytes": 21525
+    },
+    {
+      "speaker": "leo",
+      "text": "Oh no… I forgot the sugar!",
+      "file": "leo-4f109a8c0d.mp3",
+      "voice": "bm_george",
+      "bytes": 10553
+    },
+    {
+      "speaker": "leo",
+      "text": "Thanks Mia! I am alone, but I respect the flight.",
+      "file": "leo-da1f84428b.mp3",
+      "voice": "bm_george",
+      "bytes": 16509
+    },
+    {
+      "speaker": "leo",
+      "text": "That sounds good. Would it be possible to keep pets? You see, I have a dog.",
+      "file": "leo-bed12f65d4.mp3",
+      "voice": "bm_george",
+      "bytes": 21838
+    },
+    {
+      "speaker": "leo",
+      "text": "The status is not worthless. We can act autonomously.",
+      "file": "leo-9439212f4d.mp3",
+      "voice": "bm_george",
+      "bytes": 18704
+    },
+    {
+      "speaker": "leo",
+      "text": "Unfinished? But the last page says “The End” in no uncertain terms.",
+      "file": "leo-d223d7b9e4.mp3",
+      "voice": "bm_george",
+      "bytes": 22361
+    },
+    {
+      "speaker": "leo",
+      "text": "Yes, that’s Bello. Sorry!",
+      "file": "leo-8c363a9163.mp3",
+      "voice": "bm_george",
+      "bytes": 10136
+    },
+    {
+      "speaker": "leo",
+      "text": "You can do it. Look at the diagram. The argument is clear.",
+      "file": "leo-53d26f5ce8.mp3",
+      "voice": "bm_george",
+      "bytes": 18704
+    },
+    { "speaker": "lilith", "text": "Meow! Meow!", "file": "lilith-0639ea2895.mp3", "voice": "af_bella", "bytes": 7837 },
+    { "speaker": "lilith", "text": "Meow…", "file": "lilith-323540e246.mp3", "voice": "af_bella", "bytes": 5851 },
+    {
+      "speaker": "lilith",
+      "text": "Purr… I am very good.",
+      "file": "lilith-63f9ccc75d.mp3",
+      "voice": "af_bella",
+      "bytes": 9195
+    },
+    {
+      "speaker": "mia",
+      "text": "A coffee with milk, please.",
+      "file": "mia-1d36089cd0.mp3",
+      "voice": "af_heart",
+      "bytes": 8777
+    },
+    {
+      "speaker": "mia",
+      "text": "All the cats are a bit wild today!",
+      "file": "mia-18807b9c05.mp3",
+      "voice": "af_heart",
+      "bytes": 10449
+    },
+    {
+      "speaker": "mia",
+      "text": "Exactly. We must not depend, but remain similarly strong.",
+      "file": "mia-1fd24f5146.mp3",
+      "voice": "af_heart",
+      "bytes": 17972
+    },
+    {
+      "speaker": "mia",
+      "text": "Excuse me, when is the train to Hamburg coming?",
+      "file": "mia-f97a9e196b.mp3",
+      "voice": "af_heart",
+      "bytes": 13584
+    },
+    {
+      "speaker": "mia",
+      "text": "Good day, I came alone. I work a lot and am tired.",
+      "file": "mia-1c1fd92420.mp3",
+      "voice": "af_heart",
+      "bytes": 15464
+    },
+    {
+      "speaker": "mia",
+      "text": "Good idea! I’ll quickly text my sister.",
+      "file": "mia-5051aa28d4.mp3",
+      "voice": "af_heart",
+      "bytes": 12225
+    },
+    {
+      "speaker": "mia",
+      "text": "Good, thanks! Are you having a coffee too?",
+      "file": "mia-5b3fda052d.mp3",
+      "voice": "af_heart",
+      "bytes": 11494
+    },
+    {
+      "speaker": "mia",
+      "text": "Good. The unity of your decision is enormous. You are active.",
+      "file": "mia-1fe1de7171.mp3",
+      "voice": "af_heart",
+      "bytes": 16927
+    },
+    {
+      "speaker": "mia",
+      "text": "Grandma, the dative is more critical than the nominative. The unity of language is enormous.",
+      "file": "mia-2df5d71390.mp3",
+      "voice": "af_heart",
+      "bytes": 24033
+    },
+    {
+      "speaker": "mia",
+      "text": "Grandma, we must remove waste. The diagram on the sign shows it.",
+      "file": "mia-e0519a6954.mp3",
+      "voice": "af_heart",
+      "bytes": 19122
+    },
+    {
+      "speaker": "mia",
+      "text": "Hi Leo! I offer you a gift. It is for your departure.",
+      "file": "mia-aa49e35999.mp3",
+      "voice": "af_heart",
+      "bytes": 15673
+    },
+    {
+      "speaker": "mia",
+      "text": "Hi Lilith! You are alone too? Me too. I am old and tired, but I love reading.",
+      "file": "mia-cc0601615f.mp3",
+      "voice": "af_heart",
+      "bytes": 21629
+    },
+    {
+      "speaker": "mia",
+      "text": "I could live with that — provided it doesn’t end up as empty promises.",
+      "file": "mia-f4a7070b5a.mp3",
+      "voice": "af_heart",
+      "bytes": 18390
+    },
+    {
+      "speaker": "mia",
+      "text": "I need a lawyer for a legal problem. The deployment of the unit is enormous.",
+      "file": "mia-7809a771c0.mp3",
+      "voice": "af_heart",
+      "bytes": 21107
+    },
+    {
+      "speaker": "mia",
+      "text": "I think it’s long overdue. Less noise, cleaner air — surely everyone would benefit from that.",
+      "file": "mia-355cee5765.mp3",
+      "voice": "af_heart",
+      "bytes": 24973
+    },
+    {
+      "speaker": "mia",
+      "text": "I understand. The application of the case is similar to the dative.",
+      "file": "mia-16c5bb96e5.mp3",
+      "voice": "af_heart",
+      "bytes": 18913
+    },
+    {
+      "speaker": "mia",
+      "text": "I will change it and complete the evening.",
+      "file": "mia-0340699d98.mp3",
+      "voice": "af_heart",
+      "bytes": 11807
+    },
+    {
+      "speaker": "mia",
+      "text": "I will change it and put on the suit. Then complete.",
+      "file": "mia-14133f468c.mp3",
+      "voice": "af_heart",
+      "bytes": 14315
+    },
+    {
+      "speaker": "mia",
+      "text": "In the kitchen, next to the fridge.",
+      "file": "mia-18b79c4e41.mp3",
+      "voice": "af_heart",
+      "bytes": 9927
+    },
+    {
+      "speaker": "mia",
+      "text": "Leo, I must pass the Abitur. I am afraid, but I am not dependent on luck.",
+      "file": "mia-6d1ca1eb13.mp3",
+      "voice": "af_heart",
+      "bytes": 20793
+    },
+    {
+      "speaker": "mia",
+      "text": "Lilith! That was my favourite glass!",
+      "file": "mia-7fdcbb1997.mp3",
+      "voice": "af_heart",
+      "bytes": 10971
+    },
+    {
+      "speaker": "mia",
+      "text": "No fear! Look at the tree. The beginning of the path is there.",
+      "file": "mia-295debf317.mp3",
+      "voice": "af_heart",
+      "bytes": 16718
+    },
+    {
+      "speaker": "mia",
+      "text": "Oh no! My sister is waiting for me.",
+      "file": "mia-8d7d08de42.mp3",
+      "voice": "af_heart",
+      "bytes": 11285
+    },
+    {
+      "speaker": "mia",
+      "text": "Studies from other cities rather suggest the opposite: pedestrians stay longer and spend more.",
+      "file": "mia-f5287eb420.mp3",
+      "voice": "af_heart",
+      "bytes": 24451
+    },
+    {
+      "speaker": "mia",
+      "text": "Thanks, I will take care of myself. The beginning to health is important.",
+      "file": "mia-7464536bf8.mp3",
+      "voice": "af_heart",
+      "bytes": 18913
+    },
+    {
+      "speaker": "mia",
+      "text": "Thanks! I wrote the address. Attention, the train is leaving!",
+      "file": "mia-402afe4bb5.mp3",
+      "voice": "af_heart",
+      "bytes": 16196
+    },
+    {
+      "speaker": "mia",
+      "text": "That’s really kind, thank you! I already feel much more relaxed.",
+      "file": "mia-7829f6f29e.mp3",
+      "voice": "af_heart",
+      "bytes": 16718
+    },
+    {
+      "speaker": "mia",
+      "text": "The beginning of the book is very interesting. I will read on.",
+      "file": "mia-3d93b38ed3.mp3",
+      "voice": "af_heart",
+      "bytes": 15987
+    },
+    {
+      "speaker": "mia",
+      "text": "The beginning of the day was hard, but we change it. Look at the tree!",
+      "file": "mia-35df550c09.mp3",
+      "voice": "af_heart",
+      "bytes": 17241
+    },
+    {
+      "speaker": "mia",
+      "text": "The conclusion of our discussion is clear. We are independent.",
+      "file": "mia-0b158baf1d.mp3",
+      "voice": "af_heart",
+      "bytes": 16509
+    },
+    {
+      "speaker": "mia",
+      "text": "The effort is enormously worthwhile. The status is not worthless.",
+      "file": "mia-f6261fa383.mp3",
+      "voice": "af_heart",
+      "bytes": 18913
+    },
+    {
+      "speaker": "mia",
+      "text": "The effort is worth it. We are active and not dependent.",
+      "file": "mia-dbbd9f6565.mp3",
+      "voice": "af_heart",
+      "bytes": 15464
+    },
+    {
+      "speaker": "mia",
+      "text": "The paragraph shows that we must be active and not depend.",
+      "file": "mia-4b84d208bf.mp3",
+      "voice": "af_heart",
+      "bytes": 16300
+    },
+    {
+      "speaker": "mia",
+      "text": "We must no longer depend. The paragraph and the application are completed.",
+      "file": "mia-7cf9fb6722.mp3",
+      "voice": "af_heart",
+      "bytes": 19749
+    },
+    {
+      "speaker": "mia",
+      "text": "We must not depend. We are similarly strong and active.",
+      "file": "mia-894c97f196.mp3",
+      "voice": "af_heart",
+      "bytes": 15987
+    },
+    {
+      "speaker": "mia",
+      "text": "Yes, I change the settings. The evening will be better.",
+      "file": "mia-d2a9d40d41.mp3",
+      "voice": "af_heart",
+      "bytes": 14733
+    },
+    {
+      "speaker": "mia",
+      "text": "Yes, it is enormously worthwhile if we preserve unity.",
+      "file": "mia-18ed233055.mp3",
+      "voice": "af_heart",
+      "bytes": 16614
+    },
+    {
+      "speaker": "mia",
+      "text": "Yes, thanks, although the bus was pretty full.",
+      "file": "mia-8214b45e1d.mp3",
+      "voice": "af_heart",
+      "bytes": 12121
+    },
+    {
+      "speaker": "mia",
+      "text": "Yes! I offer you a coffee. The address is next to the park.",
+      "file": "mia-ad182360a1.mp3",
+      "voice": "af_heart",
+      "bytes": 16196
+    },
+    {
+      "speaker": "narrator",
+      "text": "Bello sees a blue ball. He runs away fast.",
+      "file": "narrator-6275995e82.mp3",
+      "voice": "am_fenrir",
+      "bytes": 13061
+    },
+    {
+      "speaker": "narrator",
+      "text": "For weeks the city council has been debating whether the old town should go car-free. Mia and Kim, too, are anything but in agreement on the issue.",
+      "file": "narrator-f0f288ca89.mp3",
+      "voice": "am_fenrir",
+      "bytes": 38870
+    },
+    {
+      "speaker": "narrator",
+      "text": "Good morning! Today we are going to the market together to buy fresh bread.",
+      "file": "narrator-21878a30bc.mp3",
+      "voice": "am_fenrir",
+      "bytes": 18704
+    },
+    {
+      "speaker": "narrator",
+      "text": "Grandma tries a piece. She smiles, but then she quickly drinks a lot of water.",
+      "file": "narrator-9add972ec0.mp3",
+      "voice": "am_fenrir",
+      "bytes": 21211
+    },
+    {
+      "speaker": "narrator",
+      "text": "In the library Mia shows a diagram. Kim must understand the argument.",
+      "file": "narrator-d7bea9ad19.mp3",
+      "voice": "am_fenrir",
+      "bytes": 20898
+    },
+    {
+      "speaker": "narrator",
+      "text": "It is evening. Mia and Tom are at home. Their cat Lilith is sleeping on the sofa.",
+      "file": "narrator-b8b83cd95d.mp3",
+      "voice": "am_fenrir",
+      "bytes": 22047
+    },
+    {
+      "speaker": "narrator",
+      "text": "It is Sunday morning. Mia is making breakfast, and Lilith is sitting on the kitchen table.",
+      "file": "narrator-ba2f248d6a.mp3",
+      "voice": "am_fenrir",
+      "bytes": 23197
+    },
+    {
+      "speaker": "narrator",
+      "text": "It is Tuesday. Leo is in the park with his dog Bello.",
+      "file": "narrator-4e88e192fb.mp3",
+      "voice": "am_fenrir",
+      "bytes": 15151
+    },
+    {
+      "speaker": "narrator",
+      "text": "Kim explains the case. The dative and nominative are critical for the action.",
+      "file": "narrator-f29d6006d2.mp3",
+      "voice": "am_fenrir",
+      "bytes": 21211
+    },
+    {
+      "speaker": "narrator",
+      "text": "Leo finds an old book. It seems worthless, but the status shows an enormous value.",
+      "file": "narrator-dfc435d8c6.mp3",
+      "voice": "am_fenrir",
+      "bytes": 23824
+    },
+    {
+      "speaker": "narrator",
+      "text": "Leo has been looking for an affordable flat in the city centre for months. He has finally got a viewing — though along with fifteen other applicants.",
+      "file": "narrator-66a372c67c.mp3",
+      "voice": "am_fenrir",
+      "bytes": 37094
+    },
+    {
+      "speaker": "narrator",
+      "text": "Leo is afraid in the park. The traffic light is red. Mia shows him what to look at.",
+      "file": "narrator-0cf37a373b.mp3",
+      "voice": "am_fenrir",
+      "bytes": 22152
+    },
+    {
+      "speaker": "narrator",
+      "text": "Leo wants to be autonomous. He discusses his life and makes a critical decision.",
+      "file": "narrator-d56e6c38d2.mp3",
+      "voice": "am_fenrir",
+      "bytes": 22570
+    },
+    {
+      "speaker": "narrator",
+      "text": "Lilith eats and purrs. Now she is happy.",
+      "file": "narrator-db187084cc.mp3",
+      "voice": "am_fenrir",
+      "bytes": 11180
+    },
+    {
+      "speaker": "narrator",
+      "text": "Mia and Kim reach the conclusion of the project. The analysis shows that the result is active and similar to the plan.",
+      "file": "narrator-9640ec0305.mp3",
+      "voice": "am_fenrir",
+      "bytes": 32705
+    },
+    {
+      "speaker": "narrator",
+      "text": "Mia and Leo are at the airport. The flight is at twelve o'clock. Mia has written the family's address.",
+      "file": "narrator-7751be8c83.mp3",
+      "voice": "am_fenrir",
+      "bytes": 26645
+    },
+    {
+      "speaker": "narrator",
+      "text": "Mia and Leo go into the forest. It is an adventure. Grandma waits for the beginning of the return.",
+      "file": "narrator-a9bd0915f7.mp3",
+      "voice": "am_fenrir",
+      "bytes": 27063
+    },
+    {
+      "speaker": "narrator",
+      "text": "Mia conducts an analysis. The occasion is a report on dependence and independence.",
+      "file": "narrator-d1fa1696e3.mp3",
+      "voice": "am_fenrir",
+      "bytes": 24346
+    },
+    {
+      "speaker": "narrator",
+      "text": "Mia explains to Tom that one should not depend on others. The occasion is a conversation about independence.",
+      "file": "narrator-2dfb751264.mp3",
+      "voice": "am_fenrir",
+      "bytes": 30511
+    },
+    {
+      "speaker": "narrator",
+      "text": "Mia goes to the doctor. It is an old day, and she respects the doctor.",
+      "file": "narrator-945219ffb9.mp3",
+      "voice": "am_fenrir",
+      "bytes": 19226
+    },
+    {
+      "speaker": "narrator",
+      "text": "Mia is alone at home. The cat Lilith is sitting on the sofa. Mia is reading an old book.",
+      "file": "narrator-e2d5780ef1.mp3",
+      "voice": "am_fenrir",
+      "bytes": 24764
+    },
+    {
+      "speaker": "narrator",
+      "text": "Mia is at the café. It is noon.",
+      "file": "narrator-1b29711d9f.mp3",
+      "voice": "am_fenrir",
+      "bytes": 10553
+    },
+    {
+      "speaker": "narrator",
+      "text": "Mia is learning the dative. It is a grammatical case that denotes an object.",
+      "file": "narrator-bea44a6481.mp3",
+      "voice": "am_fenrir",
+      "bytes": 21316
+    },
+    {
+      "speaker": "narrator",
+      "text": "Mia is preparing for the Abitur. The adventure of learning begins.",
+      "file": "narrator-8d57437cab.mp3",
+      "voice": "am_fenrir",
+      "bytes": 18390
+    },
+    {
+      "speaker": "narrator",
+      "text": "Mia is waiting at the station. The departure is at ten o'clock. Tom picks her up.",
+      "file": "narrator-e00d906f08.mp3",
+      "voice": "am_fenrir",
+      "bytes": 22361
+    },
+    {
+      "speaker": "narrator",
+      "text": "Mia must complete a project. It is evening and she is afraid of the deadline.",
+      "file": "narrator-c7bed66149.mp3",
+      "voice": "am_fenrir",
+      "bytes": 21211
+    },
+    {
+      "speaker": "narrator",
+      "text": "Mia must wear a suit. She is afraid because she cannot look at it.",
+      "file": "narrator-25589b2f61.mp3",
+      "voice": "am_fenrir",
+      "bytes": 17763
+    },
+    {
+      "speaker": "narrator",
+      "text": "Mia reads a paragraph. The occasion for reading is an article about independence.",
+      "file": "narrator-f6786c4672.mp3",
+      "voice": "am_fenrir",
+      "bytes": 22883
+    },
+    {
+      "speaker": "narrator",
+      "text": "Mia studies law. It is a critical path. The deployment of the unit is enormous.",
+      "file": "narrator-61c24d4c06.mp3",
+      "voice": "am_fenrir",
+      "bytes": 21943
+    },
+    {
+      "speaker": "narrator",
+      "text": "Mia talks to a lawyer. It is a critical moment and the lawyer is autonomous.",
+      "file": "narrator-c1bdf0b11a.mp3",
+      "voice": "am_fenrir",
+      "bytes": 21316
+    },
+    {
+      "speaker": "narrator",
+      "text": "Mia wants to visit her sister in Hamburg today. She has already been waiting at the station for twenty minutes.",
+      "file": "narrator-9ed91204dd.mp3",
+      "voice": "am_fenrir",
+      "bytes": 27376
+    },
+    {
+      "speaker": "narrator",
+      "text": "Mia works at an architecture firm. She shows Kim a diagram of the new house.",
+      "file": "narrator-aa39d26e7b.mp3",
+      "voice": "am_fenrir",
+      "bytes": 21316
+    },
+    {
+      "speaker": "narrator",
+      "text": "Outside, a car brakes very loudly. Everyone runs to the window.",
+      "file": "narrator-443ea5cfb2.mp3",
+      "voice": "am_fenrir",
+      "bytes": 18913
+    },
+    {
+      "speaker": "narrator",
+      "text": "Suddenly – crash! A glass falls on the floor.",
+      "file": "narrator-2b6b231a29.mp3",
+      "voice": "am_fenrir",
+      "bytes": 12121
+    },
+    {
+      "speaker": "narrator",
+      "text": "The conclusion of the day is reached. The analysis was active and similarly perfect.",
+      "file": "narrator-770879c577.mp3",
+      "voice": "am_fenrir",
+      "bytes": 23092
+    },
+    {
+      "speaker": "narrator",
+      "text": "The status of nature shows an enormous change. It is worth being active and autonomous.",
+      "file": "narrator-cc7c58b0d0.mp3",
+      "voice": "am_fenrir",
+      "bytes": 24346
+    },
+    {
+      "speaker": "narrator",
+      "text": "The status of the city shows an enormous change. It is worth being active.",
+      "file": "narrator-3654a4c76a.mp3",
+      "voice": "am_fenrir",
+      "bytes": 20167
+    },
+    {
+      "speaker": "narrator",
+      "text": "The status of the project shows that it is worth staying active.",
+      "file": "narrator-137374576d.mp3",
+      "voice": "am_fenrir",
+      "bytes": 16300
+    },
+    {
+      "speaker": "narrator",
+      "text": "The traffic light is red. Leo and Mia must wait until it can change.",
+      "file": "narrator-f00a314dfa.mp3",
+      "voice": "am_fenrir",
+      "bytes": 19226
+    },
+    {
+      "speaker": "narrator",
+      "text": "There is a lot of waste in the park. Mia shows Grandma how to remove waste and recycle.",
+      "file": "narrator-78c4103a85.mp3",
+      "voice": "am_fenrir",
+      "bytes": 24451
+    },
+    {
+      "speaker": "narrator",
+      "text": "Today is Grandma’s birthday. Leo has baked a cake, but he forgot the sugar.",
+      "file": "narrator-5d63150da5.mp3",
+      "voice": "am_fenrir",
+      "bytes": 21629
+    },
+    {
+      "speaker": "narrator",
+      "text": "Today Mia starts her new job at a small architecture firm. She is nervous because she doesn’t know anyone there yet.",
+      "file": "narrator-934695d1e3.mp3",
+      "voice": "am_fenrir",
+      "bytes": 30824
+    },
+    {
+      "speaker": "narrator",
+      "text": "Tom asks Mia a question. Mia answers kindly. She offers him a coffee.",
+      "file": "narrator-5941083ec2.mp3",
+      "voice": "am_fenrir",
+      "bytes": 20376
+    },
+    {
+      "speaker": "narrator",
+      "text": "Tom shows Mia a device. They must look at it and show how it works.",
+      "file": "narrator-3d9b234746.mp3",
+      "voice": "am_fenrir",
+      "bytes": 18077
+    },
+    {
+      "speaker": "narrator",
+      "text": "While clearing out the attic, Leo comes across a yellowed manuscript that apparently belonged to his great-grandfather. The handwriting is barely legible.",
+      "file": "narrator-f255b73e34.mp3",
+      "voice": "am_fenrir",
+      "bytes": 38034
+    },
+    {
+      "speaker": "oma",
+      "text": "A fair point. Perhaps we should read it together first before we rush into anything.",
+      "file": "oma-b8f756dabc.mp3",
+      "voice": "af_nicole",
+      "bytes": 31869
+    },
+    {
+      "speaker": "oma",
+      "text": "Good. I will remove the waste and then start the work.",
+      "file": "oma-0b5c8d631e.mp3",
+      "voice": "af_nicole",
+      "bytes": 20376
+    },
+    {
+      "speaker": "oma",
+      "text": "Goodness me… Your great-grandfather polished a novel for decades but never published it. He always considered it unfinished.",
+      "file": "oma-833b7d49c8.mp3",
+      "voice": "af_nicole",
+      "bytes": 46498
+    },
+    {
+      "speaker": "oma",
+      "text": "I recommend you work less. You are old and must take care of yourself.",
+      "file": "oma-8d86691260.mp3",
+      "voice": "af_nicole",
+      "bytes": 27376
+    },
+    {
+      "speaker": "oma",
+      "text": "I will remove waste and help you. The beginning of the path is there.",
+      "file": "oma-28980693cc.mp3",
+      "voice": "af_nicole",
+      "bytes": 26749
+    },
+    {
+      "speaker": "oma",
+      "text": "Never mind. We’ll just eat it with cream.",
+      "file": "oma-a2a8e3ceb0.mp3",
+      "voice": "af_nicole",
+      "bytes": 17241
+    },
+    {
+      "speaker": "oma",
+      "text": "No problem. He is very sweet. Here is the ball.",
+      "file": "oma-84ce3c6fa8.mp3",
+      "voice": "af_nicole",
+      "bytes": 20480
+    },
+    {
+      "speaker": "oma",
+      "text": "Nothing is worthless. The unity of nature is enormously worthwhile.",
+      "file": "oma-1128deec4c.mp3",
+      "voice": "af_nicole",
+      "bytes": 28526
+    },
+    {
+      "speaker": "oma",
+      "text": "Oh! Is that your dog?",
+      "file": "oma-13ea1710a7.mp3",
+      "voice": "af_nicole",
+      "bytes": 10136
+    },
+    {
+      "speaker": "oma",
+      "text": "Perhaps — but for him a work was never truly finished. Perfectionism ran in the family, so to speak.",
+      "file": "oma-c1e60d5a20.mp3",
+      "voice": "af_nicole",
+      "bytes": 44513
+    },
+    {
+      "speaker": "oma",
+      "text": "Thank you, darling! It looks wonderful.",
+      "file": "oma-14ebacac9d.mp3",
+      "voice": "af_nicole",
+      "bytes": 16718
+    },
+    {
+      "speaker": "oma",
+      "text": "The principle of unity is constant. The application of the regulation is just.",
+      "file": "oma-d78d9c6238.mp3",
+      "voice": "af_nicole",
+      "bytes": 34064
+    },
+    {
+      "speaker": "oma",
+      "text": "Yes, the action of learning is just and constant. I will explain it.",
+      "file": "oma-3b00a65f79.mp3",
+      "voice": "af_nicole",
+      "bytes": 28212
+    },
+    {
+      "speaker": "oma",
+      "text": "You are right. It is worth acting autonomously and staying active.",
+      "file": "oma-9a28b77927.mp3",
+      "voice": "af_nicole",
+      "bytes": 27167
+    },
+    {
+      "speaker": "paul",
+      "text": "Fair question. The deposit is three months’ rent.",
+      "file": "paul-efff238f35.mp3",
+      "voice": "am_puck",
+      "bytes": 13688
+    },
+    {
+      "speaker": "paul",
+      "text": "In principle yes, as long as he doesn’t disturb the neighbours. However, I would need to see your proof of income first.",
+      "file": "paul-5f6f00e6cb.mp3",
+      "voice": "am_puck",
+      "bytes": 29257
+    },
+    {
+      "speaker": "paul",
+      "text": "The flat has just been renovated, and the kitchen is new. The rent is nine hundred euros, not including utilities.",
+      "file": "paul-b500da9210.mp3",
+      "voice": "am_puck",
+      "bytes": 30929
+    },
+    {
+      "speaker": "paul",
+      "text": "Unfortunately it’s thirty minutes late. There is a technical problem.",
+      "file": "paul-73442c2370.mp3",
+      "voice": "am_puck",
+      "bytes": 17868
+    },
+    {
+      "speaker": "paul",
+      "text": "You can also take the bus at ten o’clock. It leaves right in front of the station.",
+      "file": "paul-c00ff846de.mp3",
+      "voice": "am_puck",
+      "bytes": 21107
+    },
+    {
+      "speaker": "tom",
+      "text": "Hello! What would you like to drink?",
+      "file": "tom-3000792db9.mp3",
+      "voice": "am_michael",
+      "bytes": 10971
+    },
+    {
+      "speaker": "tom",
+      "text": "Hi Mia! I am the sender of the letter. I am picking you up.",
+      "file": "tom-c9d3202706.mp3",
+      "voice": "am_michael",
+      "bytes": 17345
+    },
+    {
+      "speaker": "tom",
+      "text": "I understand. I will be active and similarly strong. I no longer depend.",
+      "file": "tom-b4a3da4f78.mp3",
+      "voice": "am_michael",
+      "bytes": 24555
+    },
+    {
+      "speaker": "tom",
+      "text": "Look at this! The device can show whether the beginning is correct.",
+      "file": "tom-d768a8bff1.mp3",
+      "voice": "am_michael",
+      "bytes": 19435
+    },
+    {
+      "speaker": "tom",
+      "text": "Luckily nothing happened. A cat ran across the street.",
+      "file": "tom-afa48357ad.mp3",
+      "voice": "am_michael",
+      "bytes": 17972
+    },
+    {
+      "speaker": "tom",
+      "text": "Mia, can you answer me? Where is the café?",
+      "file": "tom-7a7a7c440f.mp3",
+      "voice": "am_michael",
+      "bytes": 14733
+    },
+    {
+      "speaker": "tom",
+      "text": "Mia, where is the cat food?",
+      "file": "tom-f78e9760af.mp3",
+      "voice": "am_michael",
+      "bytes": 10031
+    },
+    {
+      "speaker": "tom",
+      "text": "Sure. Would you like some cake too?",
+      "file": "tom-f3c204a867.mp3",
+      "voice": "am_michael",
+      "bytes": 10971
+    },
+    {
+      "speaker": "tom",
+      "text": "The analysis shows that we must be active. The paragraph explains it.",
+      "file": "tom-8f544018d8.mp3",
+      "voice": "am_michael",
+      "bytes": 21316
+    }
+  ]
+}

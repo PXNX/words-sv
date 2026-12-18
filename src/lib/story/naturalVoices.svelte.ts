@@ -667,7 +667,7 @@ async function renderNatural(
   // need the Piper worker. A clip only holds the character's reference sentence, so every other
   // line is still synthesized on the device.
   if (useRecordedVoices() && speaker !== 'announcer') {
-    const buffer = await loadRecordedVoice(speaker, text);
+    const buffer = await loadRecordedVoice(speaker, text, language);
     if (buffer) return { buffer, playbackRate: 1, volume: 1 };
   }
   const chunks = speechChunks(text);
