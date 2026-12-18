@@ -28,7 +28,7 @@
   import { pwaInstall } from '#lib/pwa/pwaInstall.svelte.js';
   import { autoUpdateOnStart } from '#lib/pwa/pwaUpdate.js';
   import { pageTitle } from '#lib/seo.js';
-  import { loadTelegramWebApp, miniAppLaunch } from '#lib/settings/telegramMiniApp.js';
+  import { verifiedMiniAppLaunch } from '#lib/settings/telegramMiniApp.js';
   import { adoptMiniAppProfile } from '#lib/settings/telegramClient.js';
   import IconHome from '~icons/material-symbols/home-rounded';
   import AppDock from '#lib/app/AppDock.svelte';
@@ -38,12 +38,12 @@
   let { children } = $props();
   let hydrated = $state(false);
   let previousLanguage = settings.lang;
-  // Inside Telegram the player's profile is taken over before any page asks for a name or language.
-  const telegramLaunch = typeof window === 'undefined' ? null : miniAppLaunch();
-  if (telegramLaunch) {
-    adoptMiniAppProfile(telegramLaunch);
-    loadTelegramWebApp();
-  }
+  // Inside Telegram the player's profile is taken over as soon as Telegram's script confirms the
+  // launch; a #tgWebAppData hash in a plain browser tab is not enough to link the device.
+  if (typeof window !== 'undefined')
+    void verifiedMiniAppLaunch().then((launch) => {
+      if (launch) void adoptMiniAppProfile(launch);
+    });
 
   const routePath = $derived(page.url.pathname.replace(/\/+$/, '') || '/');
 

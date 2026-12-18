@@ -1,6 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { withStorage } from './support/storage';
-import { telegramDevice } from '../src/lib/settings/telegramClient';
+import { adoptMiniAppProfile, TELEGRAM_LINKED_ELSEWHERE, telegramDevice } from '../src/lib/settings/telegramClient';
+import { noteLinked } from '../src/lib/sync/cloudSync.svelte.js';
+
+vi.mock('../src/lib/sync/cloudSync.svelte.js', () => ({ noteLinked: vi.fn() }));
 
 const device = 'dev-device-0000000000000000';
 const reply = (overrides: Record<string, unknown> = {}) =>
@@ -60,6 +63,27 @@ describe('the Telegram device client', () => {
       const calls = fakeFetch(() => new Response(reply(), { status: 200 }));
       await expect(telegramDevice('status')).rejects.toThrow('telegram_unavailable');
       expect(calls).toHaveLength(0);
+    });
+  });
+});
+
+describe('a device linked to another Telegram account', () => {
+  it('reports the conflict instead of relinking', async () => {
+    await withStorage({ 'wordcircle-streak-device-v1': device }, async () => {
+      const calls = fakeFetch(() => new Response(JSON.stringify({ error: 'linked_elsewhere' }), { status: 409 }));
+      await expect(telegramDevice('miniapp', 'user=x')).rejects.toThrow(TELEGRAM_LINKED_ELSEWHERE);
+      expect(calls).toHaveLength(1);
+      expect(calls[0]!.body).not.toHaveProperty('relink');
+    });
+  });
+
+  it('keeps the current link when the Mini App opens with another account', async () => {
+    await withStorage({ 'wordcircle-streak-device-v1': device }, async () => {
+      const calls = fakeFetch(() => new Response(JSON.stringify({ error: 'linked_elsewhere' }), { status: 409 }));
+      const launch = { initData: 'user=x', user: { id: 9, first_name: '' } };
+      await expect(adoptMiniAppProfile(launch)).resolves.toBeUndefined();
+      expect(calls).toHaveLength(1);
+      expect(noteLinked).not.toHaveBeenCalled();
     });
   });
 });

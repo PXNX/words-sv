@@ -1,5 +1,5 @@
 import { deviceId, timeZone } from '#lib/streak/clientStreak.js';
-import { callApi } from '#lib/api/client.js';
+import { ApiError, callApi } from '#lib/api/client.js';
 import { InviteCardSchema, OkSchema, TelegramStatusSchema } from '#lib/api/schemas.js';
 import type * as v from 'valibot';
 import { reminderLocale } from '#lib/pwa/pwaReminders.js';
@@ -36,10 +36,16 @@ export async function telegramDevice(action: TelegramAction, initData?: string):
     return await callApi('/api/telegram/device', TelegramStatusSchema, {
       body: { deviceId: deviceId(), timeZone: timeZone(), locale: reminderLocale(), action, initData },
     });
-  } catch {
-    throw new Error('telegram_unavailable');
+  } catch (error) {
+    // The device already belongs to another Telegram account: the server keeps that link unless the
+    // player explicitly asks to move it, which the app never does on its own.
+    if (error instanceof ApiError && error.status === 409) throw new Error(TELEGRAM_LINKED_ELSEWHERE, { cause: error });
+    throw new Error('telegram_unavailable', { cause: error });
   }
 }
+
+/** telegramDevice's error when the device is linked to a different Telegram account. */
+export const TELEGRAM_LINKED_ELSEWHERE = 'telegram_linked_elsewhere';
 
 export type InviteCard = v.InferOutput<typeof InviteCardSchema>;
 
@@ -107,7 +113,9 @@ export function adoptMiniAppProfile(launch: MiniAppLaunch) {
   const locale = interfaceLocales.find((entry) => entry.code === language);
   if (locale && !settings.hasStoredInterfaceLocale()) void settings.setInterfaceLocale(locale.code);
   // Linked now: the progress made so far moves to the Telegram account (sync/cloudSync.svelte.ts).
-  void telegramDevice('miniapp', launch.initData).then(
+  // A device linked to another Telegram account keeps that link (the server answers 409 and is never
+  // asked to relink here), and so does the sync state: nothing changes until the player signs out.
+  return telegramDevice('miniapp', launch.initData).then(
     (status) => noteLinked(status.linked),
     () => undefined,
   );

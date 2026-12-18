@@ -56,3 +56,50 @@ describe('the Mini App launch', () => {
     expect(module.miniAppLaunch()?.user.id).toBe(4242);
   });
 });
+
+describe('the verified Mini App launch', () => {
+  // Telegram's script, already on the page: what it reports is what the app links with.
+  function telegram(initData: string, bridge: Record<string, unknown> = { TelegramWebviewProxy: {} }) {
+    vi.stubGlobal('window', { ...bridge, Telegram: { WebApp: { initData, ready: () => undefined } } });
+    vi.stubGlobal('document', { documentElement: { classList: { toggle: () => undefined } } });
+  }
+
+  it('ignores a #tgWebAppData hash in a plain browser tab', async () => {
+    const storage = memoryStorage();
+    vi.stubGlobal('sessionStorage', storage);
+    vi.stubGlobal('location', withHash(initData({ id: 42, first_name: 'Victim' })));
+    vi.stubGlobal('window', { parent: undefined });
+    vi.stubGlobal('document', {});
+    const module = await fresh();
+    expect(await module.verifiedMiniAppLaunch()).toBeNull();
+    expect(module.miniAppLaunch()).toBeNull();
+    expect(storage.getItem('wordcircle-telegram-init-data-v1')).toBeNull();
+  });
+
+  it('uses what Telegram’s script reports, not the hash', async () => {
+    vi.stubGlobal('sessionStorage', memoryStorage());
+    vi.stubGlobal('location', withHash(initData({ id: 42, first_name: 'Forged' })));
+    const real = initData({ id: 7, first_name: 'Mia' });
+    telegram(real);
+    const module = await fresh();
+    const launch = await module.verifiedMiniAppLaunch();
+    expect(launch?.initData).toBe(real);
+    expect(launch?.user.id).toBe(7);
+  });
+
+  it('is nothing when Telegram’s script reports no launch data', async () => {
+    vi.stubGlobal('sessionStorage', memoryStorage());
+    vi.stubGlobal('location', withHash(initData({ id: 42, first_name: 'Alex' })));
+    telegram('');
+    const module = await fresh();
+    expect(await module.verifiedMiniAppLaunch()).toBeNull();
+  });
+
+  it('is nothing without a launch hint, even with Telegram’s script around', async () => {
+    vi.stubGlobal('sessionStorage', memoryStorage());
+    vi.stubGlobal('location', { hash: '' });
+    telegram(initData({ id: 7, first_name: 'Mia' }));
+    const module = await fresh();
+    expect(await module.verifiedMiniAppLaunch()).toBeNull();
+  });
+});
