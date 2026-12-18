@@ -9,7 +9,9 @@ const routes = (await readdir(routesDir, { recursive: true }))
   .filter((file) => file.endsWith('+page.svelte'))
   .map((file) => `/${file.replace(/\/?\+page\.svelte$/, '')}`);
 const vercelConfig = JSON.parse(await readFile(new URL('../vercel.json', import.meta.url), 'utf8'));
-const rewrite = new RegExp(`^${vercelConfig.routes[1].src}$`);
+// The route that serves each page's own index.html (header-only routes come before it).
+const pageRoute = vercelConfig.routes.find((route: { dest?: string }) => route.dest === '/$1/index.html');
+const rewrite = new RegExp(`^${pageRoute.src}$`);
 
 test('every page route has SEO metadata and nothing is described that does not exist', () => {
   assert.deepEqual(Object.keys(pages).sort(), routes.sort());
@@ -19,7 +21,7 @@ test('every non-root route is rewritten to its own generated HTML file on Vercel
   for (const route of routes.filter((route) => route !== '/')) {
     assert.ok(rewrite.test(route), `${route} is not rewritten`);
     assert.ok(rewrite.test(`${route}/`), `${route}/ is not rewritten`);
-    assert.equal(`/${route.slice(1)}`.replace(rewrite, vercelConfig.routes[1].dest), `${route}/index.html`);
+    assert.equal(`/${route.slice(1)}`.replace(rewrite, pageRoute.dest), `${route}/index.html`);
   }
 });
 
