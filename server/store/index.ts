@@ -121,7 +121,8 @@ export function createStoreEndpoint({
         gifts,
       });
     } catch (error) {
-      return respond(res, 503, { ok: false, error: error instanceof Error ? error.message : 'store_unavailable' });
+      console.error('store/index failed', error);
+      return respond(res, 503, { ok: false, error: 'store_unavailable' });
     }
   };
 }

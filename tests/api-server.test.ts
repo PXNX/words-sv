@@ -31,6 +31,40 @@ describe('API server', () => {
     expect(broken.status).toBe(400);
   });
 
+  it('reads a JSON body that is not an object as one without fields: 400, not a server error', async () => {
+    for (const body of ['null', '42', '"text"', 'true', '[]']) {
+      const response = await handle(new Request('http://x/api/telegram/device', { method: 'POST', body }));
+      expect(response.status).toBe(400);
+      expect(await response.json()).toMatchObject({ error: 'invalid_request' });
+    }
+  });
+
+  it('refuses a body above the limit, by its declared length or once the stream passes it', async () => {
+    const declared = await handle(
+      new Request('http://x/api/progress/sync', {
+        method: 'POST',
+        body: '{}',
+        headers: { 'content-length': String(5_000_000) },
+      }),
+    );
+    expect(declared.status).toBe(413);
+    const streamed = await handle(
+      new Request('http://x/api/progress/sync', { method: 'POST', body: `"${'x'.repeat(4_600_000)}"` }),
+    );
+    expect(streamed.status).toBe(413);
+  });
+
+  it('answers the streak status to a POST, so the device id stays out of the URL', async () => {
+    const response = await handle(
+      new Request('http://x/api/streak/status', {
+        method: 'POST',
+        body: JSON.stringify({ deviceId: 'device_0123456789abcdef', timeZone: 'UTC' }),
+      }),
+    );
+    expect(response.status).toBe(200);
+    expect(await response.json()).toMatchObject({ ok: true });
+  });
+
   it('runs an endpoint with the query and answers its JSON', async () => {
     const response = await handle(
       new Request('http://x/api/streak/status?deviceId=device_0123456789abcdef&timeZone=UTC'),

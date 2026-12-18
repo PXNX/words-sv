@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createHmac } from 'node:crypto';
 import {
   addEmbers,
@@ -7,6 +7,7 @@ import {
   verifyInitData,
   sendTelegram,
   telegramDatabaseProvider,
+  telegramMock,
 } from '../server/_lib/telegram.js';
 import { getMockDatabase, mockDatabase, type MockDatabase, type MockSentMessage } from '../server/_lib/mockDatabase.js';
 import { createStartEndpoint } from '../server/telegram/start.js';
@@ -62,7 +63,11 @@ describe('telegram start bridge', () => {
   });
 
   it('turns on reminders with a one-time code', async () => {
-    const db = mockDatabase({ links: [{ device_id: 'device-a', invite_code: 'inviteA', link_code: 'linkcode1234' }] });
+    const db = mockDatabase({
+      links: [
+        { device_id: 'device-a', invite_code: 'inviteA', link_code: 'linkcode1234', link_code_created_at: new Date() },
+      ],
+    });
     expect((await start(db, { payload: 'r_linkcode1234', userId: 11, chatId: 11 })).body.result).toBe('reminders_on');
     expect(db.links[0]).toMatchObject({ chat_id: 11, telegram_user_id: 11, reminders: 1, link_code: null });
     expect((await start(db, { payload: 'r_linkcode1234', userId: 11, chatId: 11 })).body.result).toBe('expired');
@@ -70,11 +75,47 @@ describe('telegram start bridge', () => {
 
   it('signs a device in with a one-time code, without turning reminders on', async () => {
     const db = mockDatabase({
-      links: [{ device_id: 'device-a', invite_code: 'inviteA', link_code: 'logincode123', reminders: 0 }],
+      links: [
+        {
+          device_id: 'device-a',
+          invite_code: 'inviteA',
+          link_code: 'logincode123',
+          link_code_created_at: new Date(),
+          reminders: 0,
+        },
+      ],
     });
     expect((await start(db, { payload: 'l_logincode123', userId: 11, chatId: 11 })).body.result).toBe('signed_in');
     expect(db.links[0]).toMatchObject({ chat_id: 11, telegram_user_id: 11, reminders: 0, link_code: null });
     expect((await start(db, { payload: 'l_logincode123', userId: 11, chatId: 11 })).body.result).toBe('expired');
+  });
+
+  it('refuses one-time codes older than 15 minutes, and codes made before they were dated', async () => {
+    const old = new Date(Date.now() - 16 * 60 * 1000);
+    const db = mockDatabase({
+      links: [
+        { device_id: 'device-a', invite_code: 'inviteA', link_code: 'logincode123', link_code_created_at: old },
+        { device_id: 'device-b', invite_code: 'inviteB', link_code: 'remindcode12', link_code_created_at: old },
+        { device_id: 'device-c', invite_code: 'inviteC', link_code: 'undatedcode1' },
+      ],
+    });
+    expect((await start(db, { payload: 'l_logincode123', userId: 11, chatId: 11 })).body.result).toBe('expired');
+    expect((await start(db, { payload: 'r_remindcode12', userId: 11, chatId: 11 })).body.result).toBe('expired');
+    expect((await start(db, { payload: 'l_undatedcode1', userId: 11, chatId: 11 })).body.result).toBe('expired');
+    expect(db.links.every((link) => link.telegram_user_id == null)).toBe(true);
+  });
+
+  it('dates the one-time code the device endpoint hands out', async () => {
+    const db = mockDatabase();
+    const res = responseCapture();
+    await createDeviceEndpoint({ databaseProvider: () => db })(
+      { method: 'POST', headers: {}, body: { deviceId: 'device-a-0000000000000', timeZone: 'UTC', action: 'signin' } },
+      res,
+    );
+    const code = String(res.result.body.connectUrl).split('start=l_')[1];
+    expect(db.links[0]).toMatchObject({ link_code: code });
+    expect(db.links[0]!.link_code_created_at).toBeInstanceOf(Date);
+    expect((await start(db, { payload: `l_${code}`, userId: 11, chatId: 11 })).body.result).toBe('signed_in');
   });
 
   it('says so in Telegram when the tenth friend joins', async () => {
@@ -99,6 +140,30 @@ describe('telegram start bridge', () => {
     expect(db.pro[21]!.getTime()).toBeGreaterThan(Date.now());
     expect((await start(db, { payload: 'g_giftCode1234', userId: 22, chatId: 22 })).body.result).toBe('gift_used');
     expect((await start(db, { payload: 'g_unknownCode1', userId: 23, chatId: 23 })).body.result).toBe('gift_used');
+  });
+
+  it('gives a gift to only one of two friends who open it at the same time', async () => {
+    const db = mockDatabase({ gifts: [{ code: 'giftCode1234', sender_user_id: 11, days: 30, redeemed_by: null }] });
+    // Both read the gift as still open before either claims it.
+    const execute = db.execute;
+    const waiting: Array<() => void> = [];
+    db.execute = async (sql, params) => {
+      const result = await execute(sql, params);
+      if (!sql.startsWith('SELECT code, sender_user_id')) return result;
+      // A copy, as a real database answers: the other request's claim must not show up in it.
+      const rows = (result as [Array<Record<string, unknown>>])[0].map((row) => ({ ...row }));
+      await new Promise<void>((resolve) => {
+        waiting.push(resolve);
+        if (waiting.length === 2) for (const release of waiting) release();
+      });
+      return [rows];
+    };
+    const results = await Promise.all([
+      start(db, { payload: 'g_giftCode1234', userId: 21, chatId: 21 }),
+      start(db, { payload: 'g_giftCode1234', userId: 22, chatId: 22 }),
+    ]);
+    expect(results.map((result) => result.body.result).sort()).toEqual(['gift_used', 'gifted']);
+    expect(Object.keys(db.pro)).toHaveLength(1);
   });
 
   it('pays embers for every new player, once per player, without a limit', async () => {
@@ -191,6 +256,46 @@ describe('telegram mini app', () => {
     expect(verifyInitData('user=%7B%22id%22%3A42%7D', token, now)).toBeNull();
     expect(verifyInitData(signed({ auth_date: authDate, user }), '', now)).toBeNull();
   });
+
+  describe('linking a device', () => {
+    const deviceId = 'device-a-0000000000000';
+    const fresh = () => String(Math.floor(Date.now() / 1000) - 60);
+    async function miniapp(db: MockDatabase, initData: string, extra: Record<string, unknown> = {}) {
+      const res = responseCapture();
+      await createDeviceEndpoint({ databaseProvider: () => db })(
+        { method: 'POST', headers: {}, body: { deviceId, timeZone: 'UTC', action: 'miniapp', initData, ...extra } },
+        res,
+      );
+      return res.result;
+    }
+    afterEach(() => {
+      delete process.env.TELEGRAM_BOT_TOKEN;
+    });
+
+    it('does not move a device linked to another account over without relink', async () => {
+      process.env.TELEGRAM_BOT_TOKEN = token;
+      const db = mockDatabase({
+        links: [{ device_id: deviceId, invite_code: 'inviteA', telegram_user_id: 7, chat_id: 7 }],
+      });
+      const launch = signed({ auth_date: fresh(), user });
+      expect(await miniapp(db, launch)).toMatchObject({ statusCode: 409, body: { error: 'linked_elsewhere' } });
+      expect(db.links[0]).toMatchObject({ telegram_user_id: 7, chat_id: 7 });
+      expect(await miniapp(db, launch, { relink: 'yes' })).toMatchObject({ statusCode: 409 });
+      expect(await miniapp(db, launch, { relink: true })).toMatchObject({ statusCode: 200, body: { linked: true } });
+      expect(db.links[0]).toMatchObject({ telegram_user_id: 42, chat_id: 42 });
+      // The same account again is no move at all.
+      expect(await miniapp(db, launch)).toMatchObject({ statusCode: 200, body: { linked: true } });
+    });
+
+    it('links an unlinked device, but only with launch data from the last hour', async () => {
+      process.env.TELEGRAM_BOT_TOKEN = token;
+      const db = mockDatabase();
+      const stale = String(Math.floor(Date.now() / 1000) - 2 * 60 * 60);
+      expect(await miniapp(db, signed({ auth_date: stale, user }))).toMatchObject({ statusCode: 401 });
+      expect(await miniapp(db, signed({ auth_date: fresh(), user }))).toMatchObject({ statusCode: 200 });
+      expect(db.links[0]).toMatchObject({ telegram_user_id: 42 });
+    });
+  });
 });
 
 describe('telegram mock mode', () => {
@@ -211,6 +316,19 @@ describe('telegram mock mode', () => {
 
   it('refuses unsigned launch data without TELEGRAM_MOCK', () => {
     expect(verifyInitData('user=%7B%22id%22%3A42%7D')).toBeNull();
+  });
+
+  it('is ignored in production and next to a real database', () => {
+    process.env.TELEGRAM_MOCK = '1';
+    expect(telegramMock()).toBe(true);
+    vi.stubEnv('NODE_ENV', 'production');
+    expect(telegramMock()).toBe(false);
+    expect(verifyInitData('user=%7B%22id%22%3A42%7D', '')).toBeNull();
+    vi.unstubAllEnvs();
+    vi.stubEnv('DATABASE_URL', 'postgres://db.example/words');
+    expect(telegramMock()).toBe(false);
+    expect(telegramDatabaseProvider()).not.toBe(getMockDatabase());
+    vi.unstubAllEnvs();
   });
 
   it('serves the fake database from the telegram provider', () => {

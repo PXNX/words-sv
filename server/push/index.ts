@@ -12,6 +12,8 @@ import type { ApiRequest, ApiResponse } from '../_lib/http.js';
 const validDeviceId = (value: unknown): value is string =>
   typeof value === 'string' && /^[a-zA-Z0-9_-]{16,64}$/u.test(value);
 
+const MAX_SUBSCRIPTIONS_PER_DEVICE = 5;
+
 export function createPushEndpoint({ databaseProvider = getDatabase }: { databaseProvider?: () => Database } = {}) {
   return async function push(req: ApiRequest, res: ApiResponse) {
     if (isMethod(req, 'GET')) {
@@ -52,14 +54,18 @@ export function createPushEndpoint({ databaseProvider = getDatabase }: { databas
             normalized.keys.auth,
           ],
         );
+        // A device keeps its newest few subscriptions (rotated endpoints, a second browser profile);
+        // older ones are dropped, so one device cannot pile up endpoints for the reminder job.
+        await db.execute(
+          'DELETE FROM wordcircle_push_subscriptions WHERE device_id = ? AND endpoint_hash NOT IN (SELECT endpoint_hash FROM wordcircle_push_subscriptions WHERE device_id = ? ORDER BY updated_at DESC LIMIT ?)',
+          [deviceId, deviceId, MAX_SUBSCRIPTIONS_PER_DEVICE],
+        );
         return respond(res, 201, { ok: true, subscribed: true });
       }
       return respond(res, 400, { ok: false, error: 'invalid_action' });
     } catch (error) {
-      return respond(res, 503, {
-        ok: false,
-        error: error instanceof Error ? error.message : 'subscription_unavailable',
-      });
+      console.error('push failed', error);
+      return respond(res, 503, { ok: false, error: 'subscription_unavailable' });
     }
   };
 }

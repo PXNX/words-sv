@@ -340,8 +340,13 @@ export function applyStreakEvent(
   return settleQualification(state);
 }
 
-export function streakSummary(stored: StoredStreak | null | undefined, timeZone: string, now = new Date()) {
-  const state = stateForToday(stored, timeZone, now);
+export function streakSummary(
+  stored: StoredStreak | null | undefined,
+  timeZone: string,
+  now = new Date(),
+  proUntil: number | null = null,
+) {
+  const state = stateForToday(stored, timeZone, now, proUntil);
   return {
     ...state,
     bestStreak: numberField(stored?.best_streak ?? stored?.bestStreak, state.streakCount),
@@ -350,9 +355,15 @@ export function streakSummary(stored: StoredStreak | null | undefined, timeZone:
   };
 }
 
-/** A device gets at most one reminder a day, so the most urgent type wins. */
-export function reminderTypes(stored: StoredStreak | null | undefined, timeZone: string, now = new Date()) {
-  const summary = streakSummary(stored, timeZone, now);
+/** A device gets at most one reminder a day, so the most urgent type wins. `proUntil` as in
+ * `stateForToday`: a streak the Pro shield still saves is not reminded as lost. */
+export function reminderTypes(
+  stored: StoredStreak | null | undefined,
+  timeZone: string,
+  now = new Date(),
+  proUntil: number | null = null,
+) {
+  const summary = streakSummary(stored, timeZone, now, proUntil);
   const types: string[] = [];
   if (summary.canProtectStreak && summary.minutesRemaining > 0 && summary.minutesRemaining <= 120)
     types.push('deadline');

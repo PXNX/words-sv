@@ -8,7 +8,8 @@
  * Environment: DATABASE_URL, PORT (default 3791), TELEGRAM_BOT_TOKEN, TELEGRAM_BRIDGE_SECRET,
  * VAPID_SUBJECT / VAPID_PUBLIC_KEY / VAPID_PRIVATE_KEY (optional, for web push), APP_URL (optional).
  * With TELEGRAM_MOCK set, the Telegram endpoints answer from an in-memory fake database instead: no
- * DATABASE_URL or bot token is needed, and sign-in links the device straight away.
+ * DATABASE_URL or bot token is needed, and sign-in links the device straight away. The mock is ignored
+ * with NODE_ENV=production or a DATABASE_URL set (server/_lib/telegram.ts).
  */
 import { randomBytes } from 'node:crypto';
 import { getDatabase } from './_lib/database.js';
@@ -33,6 +34,7 @@ import statsIngest from './stats/ingest.js';
 import statsSummary from './stats/summary.js';
 import { scribbleTick } from './_lib/scribbleGame.js';
 import { telegramApi } from './_lib/games.js';
+import { telegramMock } from './_lib/telegram.js';
 
 type Handler = (req: ApiRequest, res: ApiResponse) => unknown;
 
@@ -68,6 +70,27 @@ export function routeFor(pathname: string): Handler | undefined {
   return ROUTES[pathname.slice(at + 5).replace(/\/+$/u, '')];
 }
 
+/** The request body as text, or null once it is larger than `limit` bytes: a declared length is
+ * checked before anything is read, and a streamed body is cut off as soon as it passes the limit. */
+async function readBody(request: Request, limit: number): Promise<string | null> {
+  if (Number(request.headers.get('content-length') ?? 0) > limit) return null;
+  if (!request.body) return '';
+  const reader = request.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let size = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.byteLength;
+    if (size > limit) {
+      await reader.cancel().catch(() => undefined);
+      return null;
+    }
+    chunks.push(value);
+  }
+  return Buffer.concat(chunks).toString('utf8');
+}
+
 /** Runs one endpoint on a fetch Request, through the small Node-style req/res the endpoints expect. */
 export async function handle(request: Request): Promise<Response> {
   const url = new URL(request.url);
@@ -75,13 +98,16 @@ export async function handle(request: Request): Promise<Response> {
   if (!handler) return Response.json({ ok: false, error: 'not_found' }, { status: 404 });
   let body: unknown;
   if (request.method !== 'GET' && request.method !== 'HEAD') {
-    const raw = await request.text();
-    if (raw.length > MAX_BODY_BYTES) return Response.json({ ok: false, error: 'too_large' }, { status: 413 });
+    const raw = await readBody(request, MAX_BODY_BYTES);
+    if (raw === null) return Response.json({ ok: false, error: 'too_large' }, { status: 413 });
+    let parsed: unknown;
     try {
-      body = raw ? JSON.parse(raw) : {};
+      parsed = raw ? JSON.parse(raw) : {};
     } catch {
       return Response.json({ ok: false, error: 'invalid_json' }, { status: 400 });
     }
+    // Endpoints read an object; `null`, a number or an array counts as an empty body (missing fields).
+    body = parsed !== null && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
   }
   const headers: Record<string, string> = {};
   request.headers.forEach((value, key) => {
@@ -149,7 +175,12 @@ async function runReminders() {
 
 // Bun's own globals, typed here so the project needs no Bun type package.
 type BunRuntime = {
-  serve: (options: { port: number; hostname: string; fetch: (request: Request) => Promise<Response> }) => unknown;
+  serve: (options: {
+    port: number;
+    hostname: string;
+    maxRequestBodySize: number;
+    fetch: (request: Request) => Promise<Response>;
+  }) => unknown;
 };
 
 /** Reads a text file through Bun's own file API, typed locally like `BunRuntime` above. */
@@ -161,11 +192,15 @@ if ((import.meta as { main?: boolean }).main) {
   // Without a configured secret, the in-process job still authorizes itself; outside calls cannot.
   process.env.CRON_SECRET ||= randomBytes(32).toString('hex');
   // Mock mode runs the Telegram flow against an in-memory fake database, so there is no schema to apply.
-  if (!process.env.TELEGRAM_MOCK) await applySchema();
+  if (process.env.TELEGRAM_MOCK && !telegramMock())
+    console.warn('TELEGRAM_MOCK is ignored in production and with DATABASE_URL set');
+  if (!telegramMock()) await applySchema();
   const port = Number(process.env.PORT) || 3791;
   (globalThis as unknown as { Bun: BunRuntime }).Bun.serve({
     port,
     hostname: process.env.HOST || '0.0.0.0',
+    // Bun refuses larger bodies itself, before `handle` buffers anything.
+    maxRequestBodySize: MAX_BODY_BYTES,
     fetch: handle,
   });
   console.log(`WordCircle API listening on :${port}`);

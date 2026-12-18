@@ -65,7 +65,8 @@ export function createGameSessionEndpoint({
       );
       return respond(res, 200, { ok: true, url: gameUrl(origin(), input.game, session) });
     } catch (error) {
-      return respond(res, 503, { ok: false, error: error instanceof Error ? error.message : 'games_unavailable' });
+      console.error('telegram/game failed', error);
+      return respond(res, 503, { ok: false, error: 'games_unavailable' });
     }
   };
 }

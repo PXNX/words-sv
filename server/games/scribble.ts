@@ -231,7 +231,8 @@ export function createScribbleEndpoint({
           return respond(res, 400, { ok: false, error: 'invalid_request' });
       }
     } catch (error) {
-      return respond(res, 503, { ok: false, error: error instanceof Error ? error.message : 'scribble_unavailable' });
+      console.error('games/scribble failed', error);
+      return respond(res, 503, { ok: false, error: 'scribble_unavailable' });
     }
   };
 }

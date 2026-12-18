@@ -6,6 +6,7 @@ import {
   INVITE_PRO_DAYS,
   INVITE_PRO_EVERY,
   INVITE_REWARD_TARGET,
+  LINK_CODE_TTL_MINUTES,
   addEmbers,
   inviteMilestone,
   appUrl,
@@ -25,6 +26,8 @@ import type { ApiRequest, ApiResponse } from '../_lib/http.js';
 type TelegramSender = (chatId: number, text: string, buttonUrl: string) => Promise<unknown>;
 
 const validId = (value: unknown): value is number => Number.isSafeInteger(value) && value !== 0;
+// One-time /start codes (reminders, sign-in) are only good for a short while after the app made them.
+const FRESH_LINK_CODE = `link_code_created_at > now() - interval '${LINK_CODE_TTL_MINUTES} minutes'`;
 
 // Called by the ptb-words bot for every `/start r_…`, `l_…`, `i_…` or `g_…` it receives.
 // Answers with what happened, so the bot can reply in the player's language:
@@ -49,7 +52,7 @@ export function createStartEndpoint({
       }
       if (start.kind === 'reminders') {
         const [result] = await db.execute(
-          'UPDATE wordcircle_telegram_links SET chat_id = ?, telegram_user_id = ?, reminders = 1, link_code = NULL WHERE link_code = ?',
+          `UPDATE wordcircle_telegram_links SET chat_id = ?, telegram_user_id = ?, reminders = 1, link_code = NULL WHERE link_code = ? AND ${FRESH_LINK_CODE}`,
           [chatId, userId, start.code],
         );
         return respond(res, 200, { ok: true, result: result.affectedRows === 1 ? 'reminders_on' : 'expired' });
@@ -57,7 +60,7 @@ export function createStartEndpoint({
       if (start.kind === 'login') {
         // Pressing Start lets the bot write to the player, so the chat is stored for reminders later.
         const [result] = await db.execute(
-          'UPDATE wordcircle_telegram_links SET chat_id = ?, telegram_user_id = ?, link_code = NULL WHERE link_code = ?',
+          `UPDATE wordcircle_telegram_links SET chat_id = ?, telegram_user_id = ?, link_code = NULL WHERE link_code = ? AND ${FRESH_LINK_CODE}`,
           [chatId, userId, start.code],
         );
         return respond(res, 200, { ok: true, result: result.affectedRows === 1 ? 'signed_in' : 'expired' });
@@ -67,7 +70,8 @@ export function createStartEndpoint({
         result: await creditInvite(db, start.code, Number(userId), telegramSender),
       });
     } catch (error) {
-      return respond(res, 503, { ok: false, error: error instanceof Error ? error.message : 'telegram_unavailable' });
+      console.error('telegram/start failed', error);
+      return respond(res, 503, { ok: false, error: 'telegram_unavailable' });
     }
   };
 }
@@ -80,10 +84,12 @@ async function redeemGift(db: Database, code: string, userId: number): Promise<s
   );
   if (!gift || gift.redeemed_by) return 'gift_used';
   if (Number(gift.sender_user_id) === userId) return 'own_gift';
-  await db.execute('UPDATE wordcircle_gifts SET redeemed_by = ? WHERE code = ? AND redeemed_by IS NULL', [
-    userId,
-    code,
-  ]);
+  // Compare-and-set: of two Starts racing for the same gift, only the one that claimed it extends Pro.
+  const [claim] = await db.execute(
+    'UPDATE wordcircle_gifts SET redeemed_by = ? WHERE code = ? AND redeemed_by IS NULL',
+    [userId, code],
+  );
+  if (claim?.affectedRows !== 1) return 'gift_used';
   const until = new Date(Date.now() + Number(gift.days) * 24 * 60 * 60 * 1000);
   await db.execute(
     'INSERT INTO wordcircle_pro (telegram_user_id, pro_until) VALUES (?, ?) ON CONFLICT (telegram_user_id) DO UPDATE SET pro_until = GREATEST(wordcircle_pro.pro_until, EXCLUDED.pro_until)',

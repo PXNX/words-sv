@@ -73,7 +73,8 @@ export function createPurchaseEndpoint({
       }
       return respond(res, 200, { ok: true, problem: null, product: product.id });
     } catch (error) {
-      return respond(res, 503, { ok: false, error: error instanceof Error ? error.message : 'store_unavailable' });
+      console.error('telegram/purchase failed', error);
+      return respond(res, 503, { ok: false, error: 'store_unavailable' });
     }
   };
 }

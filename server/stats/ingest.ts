@@ -1,5 +1,6 @@
 import { isMethod, readJson, respond } from '../_lib/http.js';
 import { getDatabase } from '../_lib/database.js';
+import { telegramMock } from '../_lib/telegram.js';
 import type { ApiRequest, ApiResponse } from '../_lib/http.js';
 
 const validDeviceId = (value: unknown): value is string =>
@@ -48,7 +49,7 @@ export default async function statsIngest(req: ApiRequest, res: ApiResponse) {
     if (!validDeviceId(body.deviceId)) return respond(res, 400, { ok: false, error: 'invalid_request' });
     const events = parseEvents(body.events);
     if (events.length === 0) return respond(res, 200, { ok: true, stored: 0 });
-    if (process.env.TELEGRAM_MOCK) return respond(res, 200, { ok: true, stored: events.length, mock: true });
+    if (telegramMock()) return respond(res, 200, { ok: true, stored: events.length, mock: true });
     const db = getDatabase();
     // Events are absolute day totals from the device, so keeping the larger value makes a retried
     // or repeated flush harmless instead of counting the same answers again.

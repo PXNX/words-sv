@@ -2,6 +2,8 @@
 // and, when TELEGRAM_MOCK is set, by the server itself, so the login/link flow can run without a
 // database or a bot.
 
+import { LINK_CODE_TTL_MINUTES } from './telegram.js';
+
 export type MockDevice = {
   embers?: number;
   freezes?: number;
@@ -18,6 +20,7 @@ export type MockLink = {
   device_id: string;
   invite_code?: string;
   link_code?: string | null;
+  link_code_created_at?: Date | null;
   chat_id?: number | null;
   telegram_user_id?: number | null;
   reminders?: number;
@@ -147,11 +150,16 @@ export function mockDatabase({
         return [{}];
       }
       if (sql.startsWith('UPDATE wordcircle_telegram_links SET chat_id = CASE WHEN')) {
-        // miniapp: chat_id is set for the user, kept when already theirs, cleared otherwise
-        const link = links.find((entry) => entry.device_id === params[4]);
+        // miniapp: chat_id is set for the user, kept when already theirs, cleared otherwise; a device
+        // linked to someone else is only taken over with `relink`
+        const link = links.find(
+          (entry) =>
+            entry.device_id === params[4] &&
+            (entry.telegram_user_id == null || entry.telegram_user_id === params[5] || params[6] === 1),
+        );
         if (link) {
+          link.chat_id = params[0] === 1 ? params[1] : link.telegram_user_id === params[2] ? link.chat_id : null;
           link.telegram_user_id = params[3];
-          link.chat_id = params[0] === 1 || link.telegram_user_id === params[2] ? params[1] : null;
         }
         return [{ affectedRows: link ? 1 : 0 }];
       }
@@ -167,7 +175,13 @@ export function mockDatabase({
         return [{ affectedRows: link ? 1 : 0 }];
       }
       if (sql.startsWith('UPDATE wordcircle_telegram_links SET chat_id')) {
-        const link = links.find((entry) => entry.link_code === params[2]);
+        // a /start with a one-time code: only a code made within the last LINK_CODE_TTL_MINUTES counts
+        const link = links.find(
+          (entry) =>
+            entry.link_code === params[2] &&
+            entry.link_code_created_at != null &&
+            Date.now() - entry.link_code_created_at.getTime() < LINK_CODE_TTL_MINUTES * 60 * 1000,
+        );
         if (link)
           Object.assign(
             link,
@@ -178,7 +192,7 @@ export function mockDatabase({
       }
       if (sql.startsWith('UPDATE wordcircle_telegram_links SET link_code')) {
         const link = links.find((entry) => entry.device_id === params[1]);
-        if (link) link.link_code = params[0] as string | null;
+        if (link) Object.assign(link, { link_code: params[0] as string | null, link_code_created_at: new Date() });
         return [{ affectedRows: link ? 1 : 0 }];
       }
       if (sql.startsWith('UPDATE wordcircle_telegram_links SET reminders = 1')) {

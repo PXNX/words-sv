@@ -29,6 +29,11 @@ export function cronAuthorized(authorization: unknown, secret = process.env.CRON
   return Boolean(token) && constantTimeMatch(token, secret);
 }
 
+/** Until when the row's Telegram account has Pro (epoch ms), as /api/streak/progress reads it. */
+function proUntilOf(row: Row): number | null {
+  return row.pro_until ? new Date(row.pro_until).getTime() : null;
+}
+
 // Players who linked the bot get a Telegram message when their streak is about to expire: once a
 // local day, in the last two hours before midnight. Telegram has its own once-a-day mark, so it
 // arrives whether or not a push reminder went out too.
@@ -36,7 +41,7 @@ async function sendTelegramReminders(db: Database, telegramSender: TelegramSende
   let rows: Row[];
   try {
     [rows] = await db.execute(
-      'SELECT d.*, t.chat_id FROM wordcircle_streak_devices d INNER JOIN wordcircle_telegram_links t ON t.device_id = d.device_id WHERE t.reminders = 1 AND t.chat_id IS NOT NULL',
+      'SELECT d.*, t.chat_id, p.pro_until FROM wordcircle_streak_devices d INNER JOIN wordcircle_telegram_links t ON t.device_id = d.device_id LEFT JOIN wordcircle_pro p ON p.telegram_user_id = t.telegram_user_id WHERE t.reminders = 1 AND t.chat_id IS NOT NULL',
     );
   } catch (error) {
     // Nobody has linked Telegram yet: /api/telegram/device creates the table on first use.
@@ -46,7 +51,7 @@ async function sendTelegramReminders(db: Database, telegramSender: TelegramSende
   let attempted = 0;
   let delivered = 0;
   for (const row of rows) {
-    const { summary, types } = reminderTypes(row, row.timezone, now);
+    const { summary, types } = reminderTypes(row, row.timezone, now, proUntilOf(row));
     if (!types.includes('deadline')) continue;
     const [claim] = await db.execute(
       'UPDATE wordcircle_telegram_links SET last_reminded_day = ? WHERE device_id = ? AND (last_reminded_day IS NULL OR last_reminded_day <> ?)',
@@ -86,7 +91,7 @@ export function createRemindersEndpoint({
     try {
       const db = databaseProvider();
       const [rows] = await db.execute(
-        `SELECT d.*, s.endpoint_hash, s.endpoint, s.p256dh_key, s.auth_key FROM wordcircle_streak_devices d INNER JOIN wordcircle_push_subscriptions s ON s.device_id = d.device_id WHERE s.enabled = 1`,
+        `SELECT d.*, s.endpoint_hash, s.endpoint, s.p256dh_key, s.auth_key, p.pro_until FROM wordcircle_streak_devices d INNER JOIN wordcircle_push_subscriptions s ON s.device_id = d.device_id LEFT JOIN wordcircle_telegram_links t ON t.device_id = d.device_id LEFT JOIN wordcircle_pro p ON p.telegram_user_id = t.telegram_user_id WHERE s.enabled = 1`,
       );
       let attempted = 0;
       let delivered = 0;
@@ -94,7 +99,7 @@ export function createRemindersEndpoint({
       // claimed once and then reaches every one of them; a dead endpoint must not use up the day.
       const claims = new Map<string, boolean>();
       for (const row of rows) {
-        const { summary, types } = reminderTypes(row, row.timezone, now());
+        const { summary, types } = reminderTypes(row, row.timezone, now(), proUntilOf(row));
         for (const type of types) {
           const key = `${row.device_id}|${summary.dateKey}|${type}`;
           if (!claims.has(key)) {
@@ -129,7 +134,8 @@ export function createRemindersEndpoint({
       const telegram = await sendTelegramReminders(db, telegramSender, now());
       return respond(res, 200, { ok: true, attempted, delivered, telegram });
     } catch (error) {
-      return respond(res, 503, { ok: false, error: error instanceof Error ? error.message : 'reminders_unavailable' });
+      console.error('cron/reminders failed', error);
+      return respond(res, 503, { ok: false, error: 'reminders_unavailable' });
     }
   };
 }

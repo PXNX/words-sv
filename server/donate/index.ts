@@ -65,7 +65,8 @@ export function createDonateEndpoint({
       });
       return respond(res, 200, { ok: true, url });
     } catch (error) {
-      return respond(res, 503, { ok: false, error: error instanceof Error ? error.message : 'donate_unavailable' });
+      console.error('donate/index failed', error);
+      return respond(res, 503, { ok: false, error: 'donate_unavailable' });
     }
   };
 }

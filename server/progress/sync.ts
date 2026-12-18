@@ -99,7 +99,8 @@ export function createSyncEndpoint({
       }
       return respond(res, 200, { ok: true, linked: true, revision: current.revision + 1 });
     } catch (error) {
-      return respond(res, 503, { ok: false, error: error instanceof Error ? error.message : 'sync_unavailable' });
+      console.error('progress/sync failed', error);
+      return respond(res, 503, { ok: false, error: 'sync_unavailable' });
     }
   };
 }

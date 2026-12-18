@@ -247,6 +247,7 @@ export default async function streakProgress(req: ApiRequest, res: ApiResponse) 
       await db.execute('UPDATE wordcircle_streak_devices SET invite_freezes = 0 WHERE device_id = ?', [deviceId]);
     return respond(res, 200, { ok: true, streak: streakSummary(row, timeZone) });
   } catch (error) {
-    return respond(res, 503, { ok: false, error: error instanceof Error ? error.message : 'streak_unavailable' });
+    console.error('streak/progress failed', error);
+    return respond(res, 503, { ok: false, error: 'streak_unavailable' });
   }
 }

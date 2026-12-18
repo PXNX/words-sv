@@ -235,6 +235,8 @@ CREATE INDEX IF NOT EXISTS wordcircle_telemetry_daily_day_idx ON wordcircle_tele
 -- Account role for admin dashboard access.
 ALTER TABLE wordcircle_telegram_links ADD COLUMN IF NOT EXISTS is_admin BOOLEAN NOT NULL DEFAULT false;
 ALTER TABLE wordcircle_telegram_links ADD COLUMN IF NOT EXISTS email VARCHAR(320) NULL;
+-- When the current one-time /start link code was made: codes older than 15 minutes are refused.
+ALTER TABLE wordcircle_telegram_links ADD COLUMN IF NOT EXISTS link_code_created_at TIMESTAMPTZ NULL;
 
 -- Player cards (what tablemates and friends see) and friends.
 CREATE TABLE IF NOT EXISTS wordcircle_player_cards (

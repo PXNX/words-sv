@@ -15,6 +15,15 @@ export const INVITE_EMBERS = 2;
 // PostgreSQL and no real bot is involved; this is the Telegram user the mock links devices to.
 export const MOCK_TELEGRAM_USER_ID = 4242;
 
+/** How long a one-time /start code (`r_…` reminders, `l_…` sign-in) stays valid after it was made. */
+export const LINK_CODE_TTL_MINUTES = 15;
+
+/** Whether the Telegram mock is on. It skips the initData signature and links devices without a bot,
+ * so it is refused in production and next to a real database, even when TELEGRAM_MOCK is set. */
+export function telegramMock(): boolean {
+  return Boolean(process.env.TELEGRAM_MOCK) && process.env.NODE_ENV !== 'production' && !process.env.DATABASE_URL;
+}
+
 export function botUsername() {
   return process.env.TELEGRAM_BOT_USERNAME || 'word_circle_bot';
 }
@@ -55,7 +64,7 @@ export function verifyInitData(
   maxAgeSeconds = 24 * 60 * 60,
 ): TelegramUser | null {
   if (typeof initData !== 'string' || initData.length > 4096) return null;
-  if (process.env.TELEGRAM_MOCK) {
+  if (telegramMock()) {
     try {
       const params = new URLSearchParams(initData);
       const user = v.safeParse(InitDataUser, JSON.parse(params.get('user') ?? ''));
@@ -110,7 +119,7 @@ export function addEmbers(embers: number, freezes: number, count: number) {
 }
 
 export async function sendTelegram(chatId: number | string, text: string, buttonUrl?: string) {
-  if (process.env.TELEGRAM_MOCK) return undefined;
+  if (telegramMock()) return undefined;
   const token = process.env.TELEGRAM_BOT_TOKEN;
   if (!token) throw new Error('telegram_not_configured');
   const response = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
@@ -137,7 +146,7 @@ export function appUrl() {
 /** The database the Telegram endpoints run against: the in-memory fake one with `TELEGRAM_MOCK`,
  * PostgreSQL otherwise. */
 export function telegramDatabaseProvider(): { execute: (sql: string, params?: unknown[]) => Promise<unknown> } {
-  return process.env.TELEGRAM_MOCK ? getMockDatabase() : getDatabase();
+  return telegramMock() ? getMockDatabase() : getDatabase();
 }
 
 export const escapeHtml = (text: string) =>
@@ -252,6 +261,8 @@ const LINK_COLUMNS = [
   'ALTER TABLE wordcircle_telegram_links ADD COLUMN IF NOT EXISTS invite_name VARCHAR(40) NULL',
   'ALTER TABLE wordcircle_telegram_links ADD COLUMN IF NOT EXISTS invite_avatar TEXT NULL',
   'ALTER TABLE wordcircle_telegram_links ADD COLUMN IF NOT EXISTS is_admin BOOLEAN NOT NULL DEFAULT false',
+  // When the current one-time link code was made; older codes are refused (LINK_CODE_TTL_MINUTES).
+  'ALTER TABLE wordcircle_telegram_links ADD COLUMN IF NOT EXISTS link_code_created_at TIMESTAMPTZ NULL',
 ];
 
 let tablesReady: Promise<void> | undefined;

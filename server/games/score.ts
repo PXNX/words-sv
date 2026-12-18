@@ -58,7 +58,8 @@ export function createGameScoreEndpoint({
       );
       return respond(res, 200, { ok: true, newBest, leaderboard: leaderboardRows(scores, userId) });
     } catch (error) {
-      return respond(res, 503, { ok: false, error: error instanceof Error ? error.message : 'games_unavailable' });
+      console.error('games/score failed', error);
+      return respond(res, 503, { ok: false, error: 'games_unavailable' });
     }
   };
 }
