@@ -359,14 +359,16 @@
                 onclick={() => speakExamWord(examItem!.word ?? '')}
                 aria-label={m.dictionary_listen({}, locale)}><IconVolume aria-hidden="true" /></button
               >
-              {#if reveal}<p class="exam-sentence" lang={language} dir="ltr">{examItem.word}</p>{/if}
+              {#if reveal}<p class="exam-sentence" lang={language} dir={scriptDirection(language)}>
+                  {examItem.word}
+                </p>{/if}
             {:else if examItem.kind === 'article'}
-              <p class="exam-sentence" lang={language} dir="ltr">
+              <p class="exam-sentence" lang={language} dir={scriptDirection(language)}>
                 <span class="exam-gap">{reveal ? examItem.correct : '___'}</span>
                 {examItem.word}
               </p>
             {:else if examItem.kind === 'grammar'}
-              <p class="exam-sentence" lang={language} dir="ltr">
+              <p class="exam-sentence" lang={language} dir={scriptDirection(language)}>
                 {examItem.before}<span class="exam-gap">{reveal ? examItem.correct : '___'}</span>{examItem.after
                   ? ` ${examItem.after}`.replace(/^ ([.,!?])/u, '$1')
                   : ''}

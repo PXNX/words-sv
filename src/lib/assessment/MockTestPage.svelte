@@ -266,21 +266,35 @@
     }
   }
 
-  onMount(async () => {
+  // A failed download (offline, a missing level file) ends on the unavailable panel with a retry
+  // instead of leaving the loading dots up for good.
+  let loadFailed = $state(false);
+  async function loadLevels() {
+    phase = 'loading';
+    loadFailed = false;
+    try {
+      await warmLanguage(language);
+      const found: Level[] = [];
+      for (const entry of PLACEMENT_LEVELS) {
+        if (!wordPools[language]?.[entry]?.length) continue;
+        const loaded = await loadLevel(language, entry);
+        if (!supportsExam(loaded)) continue;
+        entries[entry] = loaded;
+        found.push(entry);
+      }
+      levels = found;
+      if (!found.includes(level)) level = found[0] ?? level;
+      phase = found.length ? 'intro' : 'unavailable';
+    } catch {
+      loadFailed = true;
+      phase = 'unavailable';
+    }
+  }
+
+  onMount(() => {
     history = readHistory();
     speakingSupported = Boolean(recognitionCtor());
-    await warmLanguage(language);
-    const found: Level[] = [];
-    for (const entry of PLACEMENT_LEVELS) {
-      if (!wordPools[language]?.[entry]?.length) continue;
-      const loaded = await loadLevel(language, entry);
-      if (!supportsExam(loaded)) continue;
-      entries[entry] = loaded;
-      found.push(entry);
-    }
-    levels = found;
-    if (!found.includes(level)) level = found[0] ?? level;
-    phase = found.length ? 'intro' : 'unavailable';
+    void loadLevels();
   });
 
   // The level's reading texts come from the story catalog, which loads per level and only here.
@@ -745,9 +759,12 @@
                 aria-label={m.dictionary_listen({}, locale)}><IconVolume aria-hidden="true" /></button
               >
             {:else if item.kind === 'article'}
-              <p class="mock-sentence" lang={language} dir="ltr"><span class="mock-gap">___</span> {item.word}</p>
+              <p class="mock-sentence" lang={language} dir={scriptDirection(language)}>
+                <span class="mock-gap">___</span>
+                {item.word}
+              </p>
             {:else if item.kind === 'grammar'}
-              <p class="mock-sentence" lang={language} dir="ltr">
+              <p class="mock-sentence" lang={language} dir={scriptDirection(language)}>
                 {item.before}<span class="mock-gap">___</span>{item.after
                   ? ` ${item.after}`.replace(/^ ([.,!?])/u, '$1')
                   : ''}
@@ -956,7 +973,16 @@
         >
       </div>
     {:else}
-      <div class="mock-panel"><p>{m.mock_unavailable({}, locale)}</p></div>
+      <div class="mock-panel">
+        {#if loadFailed}
+          <p role="alert">{m.mock_load_failed({}, locale)}</p>
+          <button type="button" class="btn-play btn-play-ink mock-cta" onclick={() => void loadLevels()}
+            >{m.mock_retry({}, locale)}</button
+          >
+        {:else}
+          <p>{m.mock_unavailable({}, locale)}</p>
+        {/if}
+      </div>
     {/if}
   </div>
 </section>

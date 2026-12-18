@@ -4,7 +4,7 @@
   cases, the parts of a German compound, its sound and a button to put it into review.
 -->
 <script lang="ts">
-  import { onMount, tick, untrack } from 'svelte';
+  import { tick, untrack } from 'svelte';
   import { page } from '$app/state';
   import { fly } from 'svelte/transition';
   import { cubicOut } from 'svelte/easing';
@@ -63,15 +63,26 @@
   let browseLevel = $state<VocabularyLevel | null>(null);
   let browseShown = $state(60);
 
+  // Set when the word lists could not be downloaded, so the page offers a retry instead of
+  // loading forever. Each load takes a token: only the newest one may write its result.
+  let loadFailed = $state(false);
+  let loadToken = 0;
   async function load(language: Language) {
+    const token = ++loadToken;
     index = null;
-    const levels = await Promise.all(
-      vocabularyLevels.map(async (level) => [level, await loadLevel(language, level)] as const),
-    );
-    if (settings.lang === language) index = buildIndex(language, levels);
+    loadFailed = false;
+    try {
+      const levels = await Promise.all(
+        vocabularyLevels.map(async (level) => [level, await loadLevel(language, level)] as const),
+      );
+      if (token === loadToken && settings.lang === language) index = buildIndex(language, levels);
+    } catch {
+      if (token === loadToken) loadFailed = true;
+    }
   }
   $effect(() => {
-    void load(settings.lang);
+    const language = settings.lang;
+    untrack(() => void load(language));
   });
   // Opened from a word elsewhere (`/dictionary?word=…` from Repeat, the reading sheet or the word
   // of the day): straight to that word, also when the link is followed from this page.
@@ -84,13 +95,24 @@
     shownWanted = `${settings.lang}:${wanted}`;
     untrack(() => show(entry));
   });
-  onMount(() => {
+  // The recent searches and the words already in review belong to one language: read them again
+  // whenever it changes. Stored recents are only trusted as a list of words.
+  function readRecent(language: Language): string[] {
     try {
-      recent = JSON.parse(localStorage.getItem(`${RECENT_KEY}:${settings.lang}`) ?? '[]');
+      const parsed: unknown = JSON.parse(localStorage.getItem(`${RECENT_KEY}:${language}`) ?? '[]');
+      return Array.isArray(parsed)
+        ? parsed.filter((word): word is string => typeof word === 'string' && word.length > 0).slice(0, 12)
+        : [];
     } catch {
-      recent = [];
+      return [];
     }
-    reviewing = new Set(dueReviewEntries(settings.lang, Number.MAX_SAFE_INTEGER).map(({ item }) => item));
+  }
+  $effect(() => {
+    const language = settings.lang;
+    untrack(() => {
+      recent = readRecent(language);
+      reviewing = new Set(dueReviewEntries(language, Number.MAX_SAFE_INTEGER).map(({ item }) => item));
+    });
   });
 
   const baseOf = (value: string) => lookupReadingWord(settings.lang, value)?.word ?? null;
@@ -210,7 +232,9 @@
       <small
         >{index
           ? m.dictionary_count({ count: num(index.entries.length) }, locale)
-          : m.dictionary_loading({}, locale)}</small
+          : loadFailed
+            ? ''
+            : m.dictionary_loading({}, locale)}</small
       >
     </div>
   </header>
@@ -248,7 +272,16 @@
 
   <!-- The results area keeps a minimum height, so typing never makes the page jump. -->
   <section class="dictionary-results" aria-live="polite">
-    {#if query.trim()}
+    {#if loadFailed}
+      <div class="dictionary-failed" role="alert">
+        <p class="dictionary-empty">{m.dictionary_load_failed({}, locale)}</p>
+        <button
+          type="button"
+          class="btn-play btn-play-soft btn-play-sm dictionary-more"
+          onclick={() => void load(settings.lang)}>{m.dictionary_retry({}, locale)}</button
+        >
+      </div>
+    {:else if query.trim()}
       {#if hits.length}
         <ul>
           {#each hits as hit, position (hit.entry.word)}
@@ -681,6 +714,10 @@
     font-size: 0.875rem;
     font-weight: 800;
     cursor: pointer;
+  }
+  .dictionary-failed {
+    display: grid;
+    gap: 0.5rem;
   }
   .dictionary-empty {
     margin: 0;

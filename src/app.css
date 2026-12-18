@@ -118,6 +118,17 @@
 }
 
 /*
+ * The success/error tokens above stay saturated because they are also used as solid fills
+ * (answer buttons, meters). As text on the dark theme's blue they fall below 4.5:1, so status
+ * text gets a lighter ink there.
+ */
+html.dark :where(.text-success) {
+  color: #8ed8a2;
+}
+html.dark :where(.text-error) {
+  color: #ff9b93;
+}
+/*
  * Design tokens. Colours are OKLCH so tints and shades stay even; the names say what a colour is
  * for, not what it looks like. The palette tokens (--ink, --paper, --sun, …) never change; the
  * semantic ones below them (--surface, --text, --line) flip with the theme. Skill hues give every
@@ -265,6 +276,16 @@ body {
   button,
   input {
     font: inherit;
+  }
+}
+/* No pinch zoom: the app is laid out for the phone screen. html and body allow vertical panning
+   only (+layout.svelte); every element below allows panning but no zoom, because a nested scroll
+   area starts its own touch-action chain and would otherwise allow pinch zoom inside it. In the
+   base layer, so components that need `none` or `manipulation` still override it. iOS Safari,
+   which ignores this for zooming, is covered by the gesture* listeners in +layout.svelte. */
+@layer base {
+  html * {
+    touch-action: pan-x pan-y;
   }
 }
 @layer base {

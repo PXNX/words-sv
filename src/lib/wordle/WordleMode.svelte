@@ -307,14 +307,19 @@
     if (practiceActive && !tutorialRound) practiceActive = false;
   });
 
+  // The round the board was last set up for. A finished round has already dropped its saved game,
+  // so a new `words` list for the same language, level and length must not swap the word while the
+  // answer is still on show; only a real change of round starts over.
+  let roundKey = '';
   $effect(() => {
     words;
-    level;
-    language;
-    wordLength;
     candidates;
+    const key = `${language}:${level}:${wordLength}`;
     if (practiceActive) return;
-    restoreOrStart();
+    const sameRound = key === roundKey;
+    roundKey = key;
+    if (sameRound && untrack(() => roundOver && target !== '')) return;
+    untrack(() => restoreOrStart());
   });
 
   // A lost round's word goes on the story mode's practice list.
@@ -326,17 +331,47 @@
     recordMissedWord(language, target);
   });
 
+  // The game in progress survives leaving the page. A submitted guess and the end of a round are
+  // written at once; letters typed into the current guess only half a second after typing stops,
+  // and a pending write is flushed when the page is left or the tab is closed (pagehide).
+  const SAVE_DELAY_MS = 500;
+  let pendingSave: string | null = null;
+  let saveTimer: ReturnType<typeof setTimeout> | undefined;
+  let savedEntries = -1;
+  function flushSave() {
+    clearTimeout(saveTimer);
+    saveTimer = undefined;
+    if (pendingSave === null) return;
+    const snapshot = pendingSave;
+    pendingSave = null;
+    try {
+      localStorage.setItem(WORDLE_STATE_KEY, snapshot);
+    } catch {
+      // Ignore quota or privacy-mode failures.
+    }
+  }
   $effect(() => {
-    if (typeof localStorage === 'undefined' || !target) return;
+    if (typeof localStorage === 'undefined') return;
+    if (!target) return flushSave();
     if (won || exhausted) {
+      clearTimeout(saveTimer);
+      pendingSave = null;
       localStorage.removeItem(WORDLE_STATE_KEY);
       return;
     }
-    localStorage.setItem(WORDLE_STATE_KEY, writeWordleState({ language, level, target, entries, guess }));
+    pendingSave = writeWordleState({ language, level, target, entries, guess });
+    clearTimeout(saveTimer);
+    if (entries.length !== savedEntries) {
+      savedEntries = entries.length;
+      flushSave();
+    } else {
+      saveTimer = setTimeout(flushSave, SAVE_DELAY_MS);
+    }
   });
+  $effect(() => flushSave);
 </script>
 
-<svelte:window onkeydown={onKeydown} />
+<svelte:window onkeydown={onKeydown} onpagehide={flushSave} />
 
 <section class="wordle-world flex-1 min-h-0 overflow-x-hidden overflow-y-auto" aria-label={labels.title}>
   <div class="wordle-inner">

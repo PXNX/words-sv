@@ -57,6 +57,7 @@
   let speechSupported = $state(false);
   let naturalAvailable = $state(false);
   let micSupported = $state(false);
+  let micDenied = $state(false);
   let recognitionSupported = $state(false);
   let voices = $state<SpeechSynthesisVoice[]>([]);
   let showDefinition = $state(false);
@@ -424,8 +425,12 @@
     let stream: MediaStream;
     try {
       stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      micDenied = false;
     } catch {
-      if (session === listenSession) listening = false;
+      if (session === listenSession) {
+        listening = false;
+        micDenied = true;
+      }
       return;
     }
     // The word changed (or listening was paused) while the permission prompt was open.
@@ -679,6 +684,16 @@
               ? `"${liveHeard}"`
               : m.pronunciation_say_word({}, { locale: settings.interfaceLocale })}
           </p>
+        {:else if micDenied}
+          <p class="flex items-center gap-[.35rem] m-0 text-error">
+            <IconMicOff class="w-[1rem] h-[1rem]" aria-hidden="true" />{m.pronunciation_mic_blocked(
+              {},
+              { locale: settings.interfaceLocale },
+            )}
+          </p>
+          <button type="button" class="btn-play btn-play-sm" onclick={() => startListening(true)}
+            >{m.pronunciation_retry({}, { locale: settings.interfaceLocale })}</button
+          >
         {:else if !micSupported}
           <p class="m-0 text-base-content/50 font-bold">
             {m.pronunciation_no_mic({}, { locale: settings.interfaceLocale })}

@@ -34,24 +34,38 @@
     added = true;
   }
 
+  // Each pick takes a token, so a slow load for an earlier language or level can never replace the
+  // card of the current one.
+  let pickToken = 0;
   $effect(() => {
     const language = settings.lang;
     const vocabularyLevel = settings.vocabularyLevel;
     const day = dateKey;
-    void loadLevel(language, vocabularyLevel).then(() => {
-      if (language !== settings.lang) return;
-      const words = wordPools[language]?.[vocabularyLevel] ?? [];
-      if (!words.length) return;
-      const { states } = readLevelStates(language, vocabularyLevel);
-      const missed = new Map(readMissedWords(language).map((entry) => [entry.word, entry.count]));
-      const pool = wordOfDayPool(words, states, missed, MASTERY_THRESHOLD);
-      const next = pickWordOfDay(pool, day, language);
-      pick = next;
-      definition = next ? (wordDefinitions[language]?.[next.word] ?? '') : '';
-      level = vocabularyLevel;
-      flipped = false;
-      added = false;
-    });
+    const token = ++pickToken;
+    const current = () =>
+      token === pickToken && language === settings.lang && vocabularyLevel === settings.vocabularyLevel;
+    void loadLevel(language, vocabularyLevel)
+      .then(() => {
+        if (!current()) return;
+        const words = wordPools[language]?.[vocabularyLevel] ?? [];
+        if (!words.length) {
+          pick = null;
+          return;
+        }
+        const { states } = readLevelStates(language, vocabularyLevel);
+        const missed = new Map(readMissedWords(language).map((entry) => [entry.word, entry.count]));
+        const pool = wordOfDayPool(words, states, missed, MASTERY_THRESHOLD);
+        const next = pickWordOfDay(pool, day, language);
+        pick = next;
+        definition = next ? (wordDefinitions[language]?.[next.word] ?? '') : '';
+        level = vocabularyLevel;
+        flipped = false;
+        added = false;
+      })
+      .catch(() => {
+        // Without the level's words there is nothing to pick: the card stays hidden.
+        if (current()) pick = null;
+      });
   });
 
   const meta = $derived(pick ? wordMetadata[settings.lang]?.[pick.word.toLocaleUpperCase()] : undefined);
