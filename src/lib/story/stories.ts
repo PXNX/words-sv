@@ -5821,7 +5821,7 @@ export const stories: Story[] = [
     ],
   },
   {
-    id: 'b2-abschlus',
+    id: 'b2-abschlus-final',
     level: 'b2',
     scene: 'square',
     cast: ['mia', 'kim'],

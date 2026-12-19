@@ -9341,7 +9341,7 @@ export const germanStories: Story[] = [
   },
 
   {
-    id: 'a2-ampel',
+    id: 'a2-ampel-rot',
     level: 'a2',
     scene: 'park',
     cast: ['mia', 'leo'],
