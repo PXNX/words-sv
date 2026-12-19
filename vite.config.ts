@@ -45,6 +45,8 @@ export default defineConfig({
       },
     ],
   },
+  // The newest syntax everywhere: smaller output, at the cost of very old browsers.
+  build: { target: 'esnext' },
   // The on-device conversation model runs in a module worker (src/lib/conversation/llm.worker.ts).
   worker: { format: 'es' },
   server: {
