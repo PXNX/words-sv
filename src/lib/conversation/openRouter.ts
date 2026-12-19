@@ -10,13 +10,13 @@ import type { ChatMessage } from './conversation.js';
 export const OPENROUTER_CHAT_URL = 'https://openrouter.ai/api/v1/chat/completions';
 export const OPENROUTER_KEYS_URL = 'https://openrouter.ai/settings/keys';
 export const OPENROUTER_MODELS_URL = 'https://openrouter.ai/models';
-/** A small, fast, multilingual model as the starting suggestion; any OpenRouter model id works. */
-export const DEFAULT_CLOUD_MODEL = 'qwen/qwen-2.5-72b-instruct:free';
 /**
  * Qwen4 35B through OpenRouter. Its open weights are GGUF/llama.cpp only (and tens of GB), so the
  * browser can only use it as a cloud model - never as an on-device WebLLM model.
  */
 export const QWEN4_CLOUD_MODEL = 'qwen/qwen4-35b-a3b';
+/** The starting suggestion for the cloud model: Qwen4 35B A3B, cheap and multilingual; any OpenRouter model id works. */
+export const DEFAULT_CLOUD_MODEL = QWEN4_CLOUD_MODEL;
 
 /** Splits streamed text into complete server-sent-event `data:` payloads and the unfinished rest. */
 export function parseSse(buffer: string): { payloads: string[]; rest: string } {
