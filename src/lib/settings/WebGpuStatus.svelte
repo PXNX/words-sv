@@ -59,7 +59,7 @@
   });
 </script>
 
-<h3 class="webgpu-title">{m.ai_device_title({}, locale)}</h3>
+<h2 class="webgpu-title">{m.ai_device_title({}, locale)}</h2>
 <p class="webgpu-lead">{m.ai_device_lead({}, locale)}</p>
 <div
   class="webgpu"

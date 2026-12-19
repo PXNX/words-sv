@@ -257,6 +257,8 @@
   dir={interfaceDirection}
   lang={settings.interfaceLocale}
 >
+  <h1 class="sr-only">{m.settings({}, locale)}</h1>
+
   <header class="settings-brand">
     <span class="settings-logo" aria-hidden="true"><i></i><b></b></span>
     <strong>WordCircle</strong>

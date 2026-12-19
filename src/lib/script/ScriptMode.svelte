@@ -227,6 +227,7 @@
         <div
           class="script-empty-card panel-play grid justify-items-start gap-[0.8rem] max-w-[34rem] p-[clamp(1rem,4vw,1.4rem)]"
         >
+          <h1 class="sr-only">{m.mode_script({}, locale)}</h1>
           <span class="script-empty-mark text-[1.2rem]" aria-hidden="true">✦</span>
           <p class="script-empty m-0 text-[0.95rem] font-bold leading-[1.45] opacity-75">
             {m.script_unavailable({}, locale)}

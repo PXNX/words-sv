@@ -35,10 +35,12 @@
   let keyDraft = $state(cloud.apiKey);
   // Follows the learning language when it changes in another part of the settings; typing overrides it until saved.
   let modelDraft = $derived(cloud.models[settings.lang] ?? '');
-  const suggestions = $derived([
-    { id: DEFAULT_CLOUD_MODEL, label: m.cloud_suggestion_free({}, locale) },
-    { id: QWEN4_CLOUD_MODEL, label: m.cloud_suggestion_qwen4({}, locale) },
-  ]);
+  const suggestions = $derived(
+    [
+      { id: QWEN4_CLOUD_MODEL, label: m.cloud_suggestion_qwen4({}, locale) },
+      { id: DEFAULT_CLOUD_MODEL, label: m.cloud_suggestion_free({}, locale) },
+    ].filter((suggestion, index, all) => all.findIndex((other) => other.id === suggestion.id) === index),
+  );
 
   const modes = $derived<ReadonlyArray<{ value: CloudMode; label: string }>>([
     { value: 'off', label: m.cloud_mode_off({}, locale) },
@@ -73,7 +75,7 @@
 </script>
 
 <section class="cloud" aria-labelledby="cloud-heading">
-  <h4 id="cloud-heading">{m.cloud_title({}, locale)}</h4>
+  <h3 id="cloud-heading">{m.cloud_title({}, locale)}</h3>
   <p class="cloud-note">{m.cloud_intro({}, locale)}</p>
   <Segmented value={cloud.mode} options={modes} label={m.cloud_title({}, locale)} onchange={chooseMode} />
   <!-- The fields stay in place (only dimmed) while OpenRouter is off, so nothing jumps. -->
@@ -151,7 +153,7 @@
     gap: 0.55rem;
     margin-top: 0.9rem;
   }
-  h4 {
+  h3 {
     margin: 0;
   }
   .cloud-note {

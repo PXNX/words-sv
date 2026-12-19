@@ -310,7 +310,7 @@
   </section>
 
   <section class="panel-play ai-card" aria-labelledby="models-voices-heading">
-    <h3 id="models-voices-heading" class="ai-heading">{m.ai_voices_title({}, { locale })}</h3>
+    <h2 id="models-voices-heading" class="ai-heading">{m.ai_voices_title({}, { locale })}</h2>
     <p class="model-hint">{m.ai_voices_lead({}, { locale })}</p>
     <p class="model-hint model-download-note">{m.ai_voices_download_note({}, { locale })}</p>
 
@@ -413,9 +413,9 @@
   </section>
 
   <section class="panel-play ai-card" aria-labelledby="models-conversation-heading">
-    <h3 id="models-conversation-heading" class="ai-heading">
+    <h2 id="models-conversation-heading" class="ai-heading">
       {m.ai_chat_title({}, { locale })}<span class="ai-badge">{m.ai_on_device({}, { locale })}</span>
-    </h3>
+    </h2>
     <p class="model-hint">{m.ai_chat_lead({}, { locale })}</p>
     {#if localModel.status === 'unsupported' || (localModel.provider === 'cloud' && !localModel.device)}
       <p class="model-empty">{m.models_unsupported({}, { locale })}</p>
@@ -545,15 +545,15 @@
   </section>
 
   <section class="panel-play ai-card" aria-labelledby="ai-cloud-heading">
-    <h3 id="ai-cloud-heading" class="ai-heading">
+    <h2 id="ai-cloud-heading" class="ai-heading">
       {m.ai_cloud_title({}, { locale })}<span class="ai-badge cloud">{m.ai_cloud({}, { locale })}</span>
-    </h3>
+    </h2>
     <p class="model-hint">{m.ai_cloud_lead({}, { locale })}</p>
     <CloudModelSettings />
   </section>
 
   <section class="panel-play ai-card" aria-labelledby="ai-space-heading">
-    <h3 id="ai-space-heading" class="ai-heading">{m.ai_space_title({}, { locale })}</h3>
+    <h2 id="ai-space-heading" class="ai-heading">{m.ai_space_title({}, { locale })}</h2>
     {#if storedGroupIds.some((group) => stored[group])}
       <ul class="model-stored">
         {#each storedGroupIds.filter((group) => stored[group]) as group (group)}
@@ -620,7 +620,7 @@
   .ai-card {
     padding: 0.8rem 0.9rem 0.9rem;
   }
-  .ai-card h3.ai-heading {
+  .ai-card h2.ai-heading {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -632,7 +632,7 @@
     text-transform: uppercase;
     opacity: 0.65;
   }
-  .ai-card h3.ai-heading:first-child {
+  .ai-card h2.ai-heading:first-child {
     margin-top: 0;
   }
   .ai-badge {
