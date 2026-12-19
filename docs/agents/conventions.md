@@ -2,9 +2,8 @@
 
 ## Modules
 
-- **Pure logic** in `.ts`, with a Vitest test in `tests/` (registered in
-  `tests/vitest.server.config.ts`). No `$state`, no DOM: take inputs and a `random: () => number`
-  when randomness matters, so tests stay deterministic.
+- **Pure logic** in `.ts`, with a test in `tests/`. No `$state`, no DOM: take inputs and a
+  `random: () => number` when randomness matters, so tests stay deterministic.
 - **Reactive state** in `.svelte.ts`: a small module with `$state` plus exported functions, or a
   singleton class (`settings.svelte.ts`). Components read it; they do not own global state.
 - **Heavy work** in a `*.worker.ts` behind a small client module. Everything that can wait goes

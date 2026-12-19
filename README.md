@@ -51,7 +51,7 @@ VITE_TELEGRAM_MOCK=1 bun run dev     # the app calls that server instead of refu
 | `bun run build`             | Production build (static) plus Open Graph images  |
 | `bun run check`             | Svelte and TypeScript check                       |
 | `bun run check:fast`        | TypeScript-only check with Bun's built-in checker |
-| `bun run test`              | Vitest unit tests                                 |
+| `bun run test`              | Bun's test runner (Vitest-compatible)             |
 | `bun run lint`              | ESLint                                            |
 | `bun run fmt` / `fmt:check` | Format / verify formatting                        |
 | `bun run qa:content`        | Vocabulary definition checks                      |
@@ -78,7 +78,7 @@ is a thin wrapper around its feature's main component.
 | Vocabulary data           | `src/lib/data/` (`vocabulary.ts`, `<language>.<level>.json`)                                                                                                                                                                             |
 | API server                | `server/`, `api/proxy.ts` (streak/progress sync, Telegram, push, store, public profiles, group games)                                                                                                                                    |
 | Telegram bot              | `bot/` (Rust, see `bot/README.md`)                                                                                                                                                                                                       |
-| Tests                     | `tests/` (`tests/vitest.server.config.ts`)                                                                                                                                                                                               |
+| Tests                     | `tests/` (`bun test`, configured in `bunfig.toml`)                                                                                                                                                                                       |
 | Scripts                   | `scripts/` (content QA, brand images, releases, budgets)                                                                                                                                                                                 |
 
 ## Privacy

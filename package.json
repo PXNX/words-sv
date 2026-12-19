@@ -12,7 +12,7 @@
     "preview": "bun --smol x vite preview --host 0.0.0.0",
     "check": "bun --smol x svelte-kit sync && bun --smol check --no-script && bun --smol x svelte-check --tsconfig ./tsconfig.json",
     "check:fast": "bun --smol x svelte-kit sync && bun --smol check -i --no-script",
-    "test": "bun --smol x vitest run --config tests/vitest.server.config.ts",
+    "test": "bun --smol test",
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui",
     "budget": "bun --smol scripts/bundle-budget.ts",
@@ -36,6 +36,7 @@
     "@sveltejs/kit": "^3.5.2",
     "@sveltejs/vite-plugin-svelte": "^7.3.3",
     "@tailwindcss/vite": "^4.3.5",
+    "@types/bun": "^1.5.0",
     "@types/pg": "^8.23.1",
     "@types/web-push": "^3.6.4",
     "daisyui": "^5.8.3",
@@ -47,7 +48,6 @@
     "unplugin-icons": "^24.0.0",
     "vite": "^8.4.2",
     "vite-plugin-pwa": "^2.0.0",
-    "vitest": "^5.1.2",
     "wawoff2": "^2.0.1"
   },
   "dependencies": {

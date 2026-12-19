@@ -26,8 +26,8 @@ advisory Lighthouse pass. Never report a change as clean without having seen at 
 - The machine is shared and memory-tight (12 GiB for everything). Run heavy commands one at a time,
   prefer `bun --smol run <script>`, and bound them: `timeout 180 bun --smol run check`.
 - `svelte-check` growing past ~1 GiB is stuck, not slow: kill the whole process tree and report it.
-- Tests spawn one worker per file by default; `tests/vitest.server.config.ts` keeps `maxWorkers: 2`.
-  Do not raise it.
+- `bun test` runs the files in one process by default; do not add `--parallel` on this
+  memory-tight machine.
 
 ## Test environment
 

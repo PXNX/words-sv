@@ -45,9 +45,8 @@ its feature's main component.
 
 ## Conventions
 
-- Pure logic goes in `.ts` files with a Vitest test in `tests/` (add it to
-  `tests/vitest.server.config.ts`); reactive state in `.svelte.ts`. Keep pure files free of `$state`
-  imports so they stay testable.
+- Pure logic goes in `.ts` files with a test in `tests/`; reactive state in `.svelte.ts`. Keep pure
+  files free of `$state` imports so they stay testable.
 - Heavy work (models, encoding) runs in a `*.worker.ts` behind a small client module; anything
   that can wait goes through `audio/priorityQueue.ts` as `'background'`.
 - Everything runs on the device; do not add cloud LLM or TTS calls. The opt-in exceptions are Edge
