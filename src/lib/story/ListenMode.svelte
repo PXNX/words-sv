@@ -382,7 +382,7 @@
   // "last played" order, so saving the position of the clip that just ended cannot reshuffle it.
   function nextSession(): SavedAudio | null {
     if (!currentId) return null;
-    const playlist = [...visibleHistory].sort((left, right) => right.createdAt - left.createdAt);
+    const playlist = visibleHistory.toSorted((left, right) => right.createdAt - left.createdAt);
     const index = playlist.findIndex((session) => session.id === currentId);
     return index >= 0 ? (playlist[index + 1] ?? null) : null;
   }
@@ -468,7 +468,7 @@
       if (fresh.length) pool = fresh;
     }
     const target = STORY_TARGETS[settings.vocabularyLevel] ?? 320;
-    const ranked = [...pool].sort(
+    const ranked = pool.toSorted(
       (left, right) => Math.abs(storyLength(left) - target) - Math.abs(storyLength(right) - target),
     );
     const top = shuffled(ranked.slice(0, Math.min(3, ranked.length)));

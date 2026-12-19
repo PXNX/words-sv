@@ -1297,17 +1297,24 @@
     cursor: pointer;
     animation: home-card-pop 0.5s var(--ease-spring) both;
   }
-  .home-games .card-play:nth-child(2) {
-    animation-delay: 0.05s;
+  @supports (animation-delay: calc(sibling-index() * 0.05s)) {
+    .home-games .card-play {
+      animation-delay: calc(min(sibling-index() - 1, 4) * 0.05s);
+    }
   }
-  .home-games .card-play:nth-child(3) {
-    animation-delay: 0.1s;
-  }
-  .home-games .card-play:nth-child(4) {
-    animation-delay: 0.15s;
-  }
-  .home-games .card-play:nth-child(n + 5) {
-    animation-delay: 0.2s;
+  @supports not (animation-delay: calc(sibling-index() * 0.05s)) {
+    .home-games .card-play:nth-child(2) {
+      animation-delay: 0.05s;
+    }
+    .home-games .card-play:nth-child(3) {
+      animation-delay: 0.1s;
+    }
+    .home-games .card-play:nth-child(4) {
+      animation-delay: 0.15s;
+    }
+    .home-games .card-play:nth-child(n + 5) {
+      animation-delay: 0.2s;
+    }
   }
   @keyframes home-card-pop {
     from {

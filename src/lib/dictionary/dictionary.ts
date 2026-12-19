@@ -146,6 +146,6 @@ export function byLevel(
   limit = 60,
 ): { list: DictionaryEntry[]; total: number } {
   const ofLevel = entries.filter((entry) => entry.level === level);
-  const sorted = [...ofLevel].sort((left, right) => left.word.localeCompare(right.word));
+  const sorted = ofLevel.toSorted((left, right) => left.word.localeCompare(right.word));
   return { list: sorted.slice(0, Math.max(0, limit)), total: ofLevel.length };
 }

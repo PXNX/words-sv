@@ -86,7 +86,7 @@ export function modeAccuracy(events: readonly LearningEvent[]): ModeAccuracy[] {
   }
   return [...byMode.entries()]
     .map(([mode, entry]) => {
-      const sorted = [...entry.latencies].sort((a, b) => a - b);
+      const sorted = entry.latencies.toSorted((a, b) => a - b);
       const median = sorted.length ? sorted[Math.floor(sorted.length / 2)]! / 1000 : null;
       return { mode, answers: entry.answers, accuracy: entry.correct / entry.answers, medianSeconds: median };
     })

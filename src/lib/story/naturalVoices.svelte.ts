@@ -563,7 +563,7 @@ function castNatural(cast: Speaker[], language: Language): Casting {
     const unused = pool
       .filter((candidate) => !uses.has(candidate))
       .sort((left, right) => distance(left) - distance(right));
-    const voice = unused[0] ?? [...pool].sort((left, right) => (uses.get(left) ?? 0) - (uses.get(right) ?? 0))[0];
+    const voice = unused[0] ?? pool.toSorted((left, right) => (uses.get(left) ?? 0) - (uses.get(right) ?? 0))[0];
     // A language without any Piper voice in either gender is not castable; skip it.
     if (!voice) continue;
     uses.set(voice, (uses.get(voice) ?? 0) + 1);

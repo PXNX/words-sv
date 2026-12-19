@@ -68,7 +68,7 @@ export function nextMilestone(count: number): MilestoneProgress {
   const last = STREAK_MILESTONES.at(-1)!;
   const target =
     STREAK_MILESTONES.find((milestone) => milestone > reached) ?? Math.max(last, Math.floor(reached / 100) * 100) + 100;
-  const from = [...STREAK_MILESTONES].reverse().find((milestone) => milestone <= reached) ?? 0;
+  const from = STREAK_MILESTONES.findLast((milestone) => milestone <= reached) ?? 0;
   const start = target > last ? target - 100 : from;
   return { target, from: start, share: Math.min(1, Math.max(0, (reached - start) / (target - start))) };
 }

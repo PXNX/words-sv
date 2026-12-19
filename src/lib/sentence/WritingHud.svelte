@@ -70,14 +70,21 @@
     font-family: 'DM Sans', sans-serif;
     animation: whud-in 0.4s var(--ease-spring) both;
   }
-  .whud-slip:nth-child(2) {
-    animation-delay: 50ms;
+  @supports (animation-delay: calc(sibling-index() * 50ms)) {
+    .whud-slip {
+      animation-delay: calc((sibling-index() - 1) * 50ms);
+    }
   }
-  .whud-slip:nth-child(3) {
-    animation-delay: 100ms;
-  }
-  .whud-slip:nth-child(4) {
-    animation-delay: 150ms;
+  @supports not (animation-delay: calc(sibling-index() * 50ms)) {
+    .whud-slip:nth-child(2) {
+      animation-delay: 50ms;
+    }
+    .whud-slip:nth-child(3) {
+      animation-delay: 100ms;
+    }
+    .whud-slip:nth-child(4) {
+      animation-delay: 150ms;
+    }
   }
   .whud-slip::after {
     content: '';

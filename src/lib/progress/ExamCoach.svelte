@@ -714,17 +714,24 @@
   .coach-how-steps li {
     animation: coach-how-in 0.3s ease-out both;
   }
-  .coach-how-steps li:nth-child(2) {
-    animation-delay: 0.05s;
+  @supports (animation-delay: calc(sibling-index() * 0.05s)) {
+    .coach-how-steps li {
+      animation-delay: calc((sibling-index() - 1) * 0.05s);
+    }
   }
-  .coach-how-steps li:nth-child(3) {
-    animation-delay: 0.1s;
-  }
-  .coach-how-steps li:nth-child(4) {
-    animation-delay: 0.15s;
-  }
-  .coach-how-steps li:nth-child(5) {
-    animation-delay: 0.2s;
+  @supports not (animation-delay: calc(sibling-index() * 0.05s)) {
+    .coach-how-steps li:nth-child(2) {
+      animation-delay: 0.05s;
+    }
+    .coach-how-steps li:nth-child(3) {
+      animation-delay: 0.1s;
+    }
+    .coach-how-steps li:nth-child(4) {
+      animation-delay: 0.15s;
+    }
+    .coach-how-steps li:nth-child(5) {
+      animation-delay: 0.2s;
+    }
   }
   @keyframes coach-how-in {
     from {

@@ -370,7 +370,7 @@
   // Crossword-style numbers on every word start, in reading order. Purely a visual tick.
   const cellNumbers = $derived.by(() => {
     const numbers = new Map<string, number>();
-    const ordered = [...grid.placements].sort(
+    const ordered = grid.placements.toSorted(
       (a, b) => a.row - b.row || a.col - b.col || (a.orientation === 'across' ? -1 : 1),
     );
     for (const entry of ordered) {

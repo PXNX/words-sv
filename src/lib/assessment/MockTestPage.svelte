@@ -2034,20 +2034,30 @@
   :global([dir='rtl']) .mock-score-bar i {
     transform-origin: right center;
   }
-  .mock-scores li:nth-child(2) .mock-score-bar i {
-    animation-delay: 0.08s;
+  @supports (animation-delay: calc(sibling-index() * 0.08s)) {
+    .mock-scores li {
+      --score-index: calc(sibling-index() - 1);
+    }
+    .mock-scores li .mock-score-bar i {
+      animation-delay: calc(var(--score-index) * 0.08s);
+    }
   }
-  .mock-scores li:nth-child(3) .mock-score-bar i {
-    animation-delay: 0.16s;
-  }
-  .mock-scores li:nth-child(4) .mock-score-bar i {
-    animation-delay: 0.24s;
-  }
-  .mock-scores li:nth-child(5) .mock-score-bar i {
-    animation-delay: 0.32s;
-  }
-  .mock-scores li:nth-child(6) .mock-score-bar i {
-    animation-delay: 0.4s;
+  @supports not (animation-delay: calc(sibling-index() * 0.08s)) {
+    .mock-scores li:nth-child(2) .mock-score-bar i {
+      animation-delay: 0.08s;
+    }
+    .mock-scores li:nth-child(3) .mock-score-bar i {
+      animation-delay: 0.16s;
+    }
+    .mock-scores li:nth-child(4) .mock-score-bar i {
+      animation-delay: 0.24s;
+    }
+    .mock-scores li:nth-child(5) .mock-score-bar i {
+      animation-delay: 0.32s;
+    }
+    .mock-scores li:nth-child(6) .mock-score-bar i {
+      animation-delay: 0.4s;
+    }
   }
   /* Inside the certificate the section names are shorter, so the bars keep their room. */
   .mock-scores li {

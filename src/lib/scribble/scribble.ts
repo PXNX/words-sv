@@ -182,7 +182,7 @@ export function planStrokes(
 ): Stroke[] {
   // The longest strokes carry the shape; dropping the short ones keeps the drawing recognisable but harder.
   const keep = Math.max(1, Math.round(strokes.length * Math.max(0, Math.min(1, rule.detail))));
-  const kept = new Set([...strokes].sort((a, b) => b.length - a.length).slice(0, keep));
+  const kept = new Set(strokes.toSorted((a, b) => b.length - a.length).slice(0, keep));
   const ordered = strokes.filter((stroke) => kept.has(stroke));
   return rule.shuffled ? pickWords(ordered, ordered.length, random) : ordered;
 }

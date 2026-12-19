@@ -716,7 +716,7 @@ html.dark {
     animation: play-pop 0.38s var(--play-ease) both;
   }
   /* A list of cards settling in one after another. --i can be set inline, or comes from the
-     child's place (the nth-child rules below), so a container only needs the class. */
+     child's place, so a container only needs the class. */
   @keyframes card-settle {
     from {
       opacity: 0;
@@ -724,30 +724,38 @@ html.dark {
       scale: 0.97;
     }
   }
-  .stagger-in > :nth-child(2) {
-    --i: 1;
-  }
-  .stagger-in > :nth-child(3) {
-    --i: 2;
-  }
-  .stagger-in > :nth-child(4) {
-    --i: 3;
-  }
-  .stagger-in > :nth-child(5) {
-    --i: 4;
-  }
-  .stagger-in > :nth-child(6) {
-    --i: 5;
-  }
-  .stagger-in > :nth-child(7) {
-    --i: 6;
-  }
-  .stagger-in > :nth-child(8) {
-    --i: 7;
-  }
   .stagger-in > * {
     animation: card-settle 0.45s var(--ease-spring) both;
     animation-delay: calc(var(--i, 0) * 55ms);
+  }
+  @supports (animation-delay: calc(sibling-index() * 1ms)) {
+    .stagger-in > * {
+      animation-delay: calc((sibling-index() - 1) * 55ms);
+    }
+  }
+  /* Without sibling-index(), each child's place comes from these rules (the first eight only). */
+  @supports not (animation-delay: calc(sibling-index() * 1ms)) {
+    .stagger-in > :nth-child(2) {
+      --i: 1;
+    }
+    .stagger-in > :nth-child(3) {
+      --i: 2;
+    }
+    .stagger-in > :nth-child(4) {
+      --i: 3;
+    }
+    .stagger-in > :nth-child(5) {
+      --i: 4;
+    }
+    .stagger-in > :nth-child(6) {
+      --i: 5;
+    }
+    .stagger-in > :nth-child(7) {
+      --i: 6;
+    }
+    .stagger-in > :nth-child(8) {
+      --i: 7;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {

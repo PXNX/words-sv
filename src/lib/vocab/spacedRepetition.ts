@@ -57,7 +57,7 @@ export function prioritizeLearningWords(
   progressByWord: Record<string, ReviewProgress>,
   now: number = Date.now(),
 ): string[] {
-  return [...words].sort((left, right) => {
+  return words.toSorted((left, right) => {
     const leftProgress = normalizeReviewProgress(progressByWord[left]);
     const rightProgress = normalizeReviewProgress(progressByWord[right]);
     // Words marked as hard come first and stay ahead of unseen words until they are answered right.

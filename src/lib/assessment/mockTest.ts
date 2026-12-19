@@ -248,7 +248,7 @@ export function buildMockTest<Block = unknown>(
 ): MockTest<Block> {
   const base = Object.keys(entries).filter((word) => entries[word]!.definition);
   const words = weights
-    ? [...base].sort((a, b) => (weights.get(b) ?? 0) - (weights.get(a) ?? 0) || random() - 0.5)
+    ? base.toSorted((a, b) => (weights.get(b) ?? 0) - (weights.get(a) ?? 0) || random() - 0.5)
     : shuffle(base, random);
   const used = new Set<string>();
   const take = (count: number, make: (word: string) => ExamItem | null): ExamItem[] => {

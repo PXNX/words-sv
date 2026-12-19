@@ -249,7 +249,7 @@ function castVoices(cast: Speaker[], language: string, locale: string, dialects:
     const voice =
       ofGender.find(unused) ??
       voices.find((voice) => genderOf(voice) === null && unused(voice)) ??
-      [...(pool.length ? pool : voices)].sort((left, right) => (uses.get(left) ?? 0) - (uses.get(right) ?? 0))[0] ??
+      (pool.length ? pool : voices).toSorted((left, right) => (uses.get(left) ?? 0) - (uses.get(right) ?? 0))[0] ??
       null;
     if (voice) uses.set(voice, (uses.get(voice) ?? 0) + 1);
     picks.set(speaker, voice);

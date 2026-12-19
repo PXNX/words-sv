@@ -110,7 +110,7 @@
   );
 
   function shuffle<T>(values: T[]) {
-    return [...values].sort(() => Math.random() - 0.5);
+    return values.toSorted(() => Math.random() - 0.5);
   }
   function resetChoices() {
     if (current.category === 'Zahlen') {

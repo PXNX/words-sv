@@ -403,14 +403,21 @@
     background: var(--clay, #8e4322);
     animation: eq 0.8s ease-in-out infinite;
   }
-  .eq span:nth-child(2) {
-    animation-delay: 0.1s;
+  @supports (animation-delay: calc(sibling-index() * 0.1s)) {
+    .eq span {
+      animation-delay: calc((sibling-index() - 1) * 0.1s);
+    }
   }
-  .eq span:nth-child(3) {
-    animation-delay: 0.2s;
-  }
-  .eq span:nth-child(4) {
-    animation-delay: 0.3s;
+  @supports not (animation-delay: calc(sibling-index() * 0.1s)) {
+    .eq span:nth-child(2) {
+      animation-delay: 0.1s;
+    }
+    .eq span:nth-child(3) {
+      animation-delay: 0.2s;
+    }
+    .eq span:nth-child(4) {
+      animation-delay: 0.3s;
+    }
   }
   @keyframes eq {
     0%,

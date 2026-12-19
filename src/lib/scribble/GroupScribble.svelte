@@ -224,7 +224,7 @@
   // One slot per letter: underlined, filled once revealed (or for the drawer and after the round).
   const waitingForPlayers = $derived(Boolean(game && game.players < game.minPlayers && !drawing));
   // Newest first; the drawer and the guessers see the same list.
-  const feed = $derived(game ? [...game.guesses].reverse() : []);
+  const feed = $derived(game ? game.guesses.toReversed() : []);
   const slots = $derived(
     round ? (round.pattern.length ? round.pattern : Array.from({ length: round.letters }, () => null)) : [],
   );

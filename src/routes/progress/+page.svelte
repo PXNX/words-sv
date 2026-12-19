@@ -376,23 +376,33 @@
       scale: 1 0;
     }
   }
-  .week-bar:nth-child(2) .week-fill {
-    animation-delay: 0.05s;
+  @supports (animation-delay: calc(sibling-index() * 0.05s)) {
+    .week-bar {
+      --week-index: calc(sibling-index() - 1);
+    }
+    .week-bar .week-fill {
+      animation-delay: calc(var(--week-index) * 0.05s);
+    }
   }
-  .week-bar:nth-child(3) .week-fill {
-    animation-delay: 0.1s;
-  }
-  .week-bar:nth-child(4) .week-fill {
-    animation-delay: 0.15s;
-  }
-  .week-bar:nth-child(5) .week-fill {
-    animation-delay: 0.2s;
-  }
-  .week-bar:nth-child(6) .week-fill {
-    animation-delay: 0.25s;
-  }
-  .week-bar:nth-child(7) .week-fill {
-    animation-delay: 0.3s;
+  @supports not (animation-delay: calc(sibling-index() * 0.05s)) {
+    .week-bar:nth-child(2) .week-fill {
+      animation-delay: 0.05s;
+    }
+    .week-bar:nth-child(3) .week-fill {
+      animation-delay: 0.1s;
+    }
+    .week-bar:nth-child(4) .week-fill {
+      animation-delay: 0.15s;
+    }
+    .week-bar:nth-child(5) .week-fill {
+      animation-delay: 0.2s;
+    }
+    .week-bar:nth-child(6) .week-fill {
+      animation-delay: 0.25s;
+    }
+    .week-bar:nth-child(7) .week-fill {
+      animation-delay: 0.3s;
+    }
   }
   .week-bar.today .week-fill {
     background: #c9832f;

@@ -332,7 +332,7 @@ export function transliterate(language: Language, word: string): string {
   if (!info || !word || info.letters.length === 0) return '';
   // NFC keeps a word one grapheme per letter even when the source wrote a base and a combining mark.
   const normalized = word.normalize('NFC');
-  const graphemes = [...info.letters].sort((a, b) => b.letter.length - a.letter.length);
+  const graphemes = info.letters.toSorted((a, b) => b.letter.length - a.letter.length);
   const chars = [...normalized];
   let out = '';
   // A っ has no reading of its own: it doubles the consonant of the next grapheme.
