@@ -173,7 +173,8 @@
   let recognitionCtor: RecognitionCtor | null = null;
   let recognitionSupported = $state(false);
   // Chrome can recognise speech on the device; elsewhere the browser's recogniser may use a server.
-  let recognitionLocal = $state(false);
+  // null until asked: the probe binds the browser's speech service, so it waits for real use.
+  let recognitionLocal = $state<boolean | null>(null);
   let recognition: Recognition | null = null;
   let voices: SpeechSynthesisVoice[] = [];
   let transcriptEnd = $state<HTMLElement | null>(null);
@@ -700,16 +701,20 @@
     void speak(spellingOf(word), null, 0.85);
   }
 
-  function toggleMic() {
+  async function toggleMic() {
     if (phase === 'listening') stopListening();
     else if (phase === 'speaking') {
       stopAudio();
       phase = 'waiting';
+      await localRecognition();
       startListening();
-    } else startListening();
+    } else {
+      await localRecognition();
+      startListening();
+    }
   }
 
-  async function detectRecognition() {
+  function detectRecognition() {
     const globalWindow = window as unknown as {
       SpeechRecognition?: RecognitionCtor;
       webkitSpeechRecognition?: RecognitionCtor;
@@ -717,22 +722,33 @@
     recognitionCtor = globalWindow.SpeechRecognition ?? globalWindow.webkitSpeechRecognition ?? null;
     recognitionSupported = Boolean(recognitionCtor);
     typing = !recognitionSupported;
-    if (!recognitionCtor?.available) return;
-    const options = { langs: [speechLocale()], processLocally: true };
-    try {
-      let availability = await recognitionCtor.available(options);
-      if (availability === 'downloadable' && recognitionCtor.install)
-        availability = (await recognitionCtor.install(options)) ? 'available' : availability;
-      recognitionLocal = availability === 'available';
-    } catch {
-      recognitionLocal = false;
-    }
+  }
+
+  // Asking for on-device recognition binds the browser's speech service. Some Chromium builds
+  // advertise the API without having the service and terminate the page on that call, so it is
+  // asked only when the learner actually speaks - never on page load.
+  let recognitionProbe: Promise<boolean> | null = null;
+  function localRecognition(): Promise<boolean> {
+    if (recognitionLocal !== null) return Promise.resolve(recognitionLocal);
+    recognitionProbe ??= (async () => {
+      if (!recognitionCtor?.available) return false;
+      const options = { langs: [speechLocale()], processLocally: true };
+      try {
+        let availability = await recognitionCtor.available(options);
+        if (availability === 'downloadable' && recognitionCtor.install)
+          availability = (await recognitionCtor.install(options)) ? 'available' : availability;
+        return availability === 'available';
+      } catch {
+        return false;
+      }
+    })().then((local) => (recognitionLocal = local));
+    return recognitionProbe;
   }
 
   onMount(() => {
     drawPartner();
     void checkLocalModel();
-    void detectRecognition();
+    detectRecognition();
     const refreshVoices = () => (voices = window.speechSynthesis.getVoices());
     if ('speechSynthesis' in window) {
       refreshVoices();
