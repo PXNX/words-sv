@@ -186,10 +186,19 @@ function readStored<T extends string>(key: string, values: readonly T[], fallbac
   return values.find((candidate) => candidate === value) ?? fallback;
 }
 
+function storedTheme(): Theme | null {
+  if (typeof localStorage === 'undefined') return null;
+  const value = localStorage.getItem(THEME_KEY);
+  return value === 'light' || value === 'dark' ? value : null;
+}
+
+// Without an explicit choice the app follows the system, like the color-scheme meta in app.html.
+function systemTheme(): Theme {
+  return typeof matchMedia === 'function' && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+
 class SettingsStore {
-  theme = $state<Theme>(
-    typeof localStorage !== 'undefined' && localStorage.getItem(THEME_KEY) === 'dark' ? 'dark' : 'light',
-  );
+  theme = $state<Theme>(storedTheme() ?? systemTheme());
   vibration = $state(typeof localStorage === 'undefined' || localStorage.getItem(VIBRATION_KEY) !== 'off');
   sound = $state(typeof localStorage === 'undefined' || localStorage.getItem(SOUND_KEY) !== 'off');
   // How the learner likes to take things in (today/homeModes.ts); weights the daily mix and the word quiz.

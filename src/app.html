@@ -12,6 +12,7 @@
     <meta name="theme-color" content="#172A45" />
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#172A45" />
     <meta name="background-color" content="#FFFDF7" />
+    <meta name="color-scheme" content="light dark" />
 
     <meta name="description" content="WordCircle – ein zweisprachiges Wisch-Wortspiel." />
 
@@ -42,19 +43,30 @@
 		     like StartupLoader.svelte, so a start or a reload never shows a blank page. -->
     <script>
       try {
-        if (localStorage.getItem('wordcircle-theme') === 'dark') {
+        const stored = localStorage.getItem('wordcircle-theme');
+        const dark = stored ? stored === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        if (dark) {
           document.documentElement.dataset.theme = 'dark';
           document.documentElement.classList.add('dark');
         }
+        document.querySelector('meta[name="color-scheme"]').content = dark ? 'dark' : 'light';
       } catch {}
     </script>
     <style>
+      :root {
+        color-scheme: light dark;
+      }
+      :root:has(> head > meta[name='color-scheme'][content='light']) {
+        color-scheme: light;
+      }
+      :root:has(> head > meta[name='color-scheme'][content='dark']) {
+        color-scheme: dark;
+      }
       html {
         background: #f5f0e6;
       }
       html.dark {
         background: #172a45;
-        color-scheme: dark;
       }
       #boot {
         position: fixed;

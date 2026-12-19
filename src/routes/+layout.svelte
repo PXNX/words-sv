@@ -112,6 +112,7 @@
   $effect(() => {
     document.documentElement.dataset.theme = settings.theme;
     document.documentElement.classList.toggle('dark', settings.theme === 'dark');
+    document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', settings.theme);
   });
   $effect(() => {
     document.documentElement.lang = settings.interfaceLocale;
