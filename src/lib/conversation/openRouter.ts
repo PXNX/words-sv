@@ -17,6 +17,12 @@ export const OPENROUTER_MODELS_URL = 'https://openrouter.ai/models';
 export const QWEN4_CLOUD_MODEL = 'qwen/qwen4-35b-a3b';
 /** The starting suggestion for the cloud model: Qwen4 35B A3B, cheap and multilingual; any OpenRouter model id works. */
 export const DEFAULT_CLOUD_MODEL = QWEN4_CLOUD_MODEL;
+/**
+ * Pack of Pups, Loyal AI's ternary mixture of experts (35B, about 3B active, Apache-2.0), offered
+ * as one more suggestion. It is made for local AI on a computer (Loyal's app or a vLLM server,
+ * loyal.ai/packofpups); OpenRouter does not list it yet, so this is the id it will have there.
+ */
+export const PACK_OF_PUPS_CLOUD_MODEL = 'loyalai/pack-of-pups';
 
 /** Splits streamed text into complete server-sent-event `data:` payloads and the unfinished rest. */
 export function parseSse(buffer: string): { payloads: string[]; rest: string } {

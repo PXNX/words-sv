@@ -24,6 +24,10 @@ translated.
 
 - German vocabulary grows by more than 1300 words across all levels, taken from the GerVLPro CEFR lists, each with a definition, article and word type
 
+#### ai
+
+- Pack of Pups (Loyal AI's local model) is suggested in the cloud model settings, with a note and a link to its page
+
 ### Improved
 
 #### app

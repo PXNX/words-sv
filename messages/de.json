@@ -1086,6 +1086,8 @@
   "cloud_suggestion_free": "Qwen 2.5 72B · kostenlos",
   "cloud_suggestion_qwen4": "Qwen4 35B · kostenpflichtig",
   "cloud_qwen4_note": "Qwen4 35B ist viel zu groß für ein Handy oder einen Browser; es läuft in der Cloud von OpenRouter, nicht auf diesem Gerät.",
+  "cloud_suggestion_pups": "Pack of Pups 35B",
+  "cloud_pups_note": "Pack of Pups ist das lokale Modell von Loyal AI (35B Mixture-of-Experts, rund 3B aktiv). OpenRouter bietet es noch nicht an.",
   "cloud_status_no_key": "Ohne Schlüssel bleibt alles auf dem Gerät.",
   "cloud_status_active": "Antwortet gerade: {model}",
   "cloud_status_standby": "Bereit; das Modell auf dem Gerät hat Vorrang.",

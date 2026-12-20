@@ -19,6 +19,7 @@
     DEFAULT_CLOUD_MODEL,
     OPENROUTER_KEYS_URL,
     OPENROUTER_MODELS_URL,
+    PACK_OF_PUPS_CLOUD_MODEL,
     QWEN4_CLOUD_MODEL,
   } from '#lib/conversation/openRouter.js';
   import { network } from '#lib/offline/network.svelte.js';
@@ -38,6 +39,7 @@
   const suggestions = $derived(
     [
       { id: QWEN4_CLOUD_MODEL, label: m.cloud_suggestion_qwen4({}, locale) },
+      { id: PACK_OF_PUPS_CLOUD_MODEL, label: m.cloud_suggestion_pups({}, locale) },
       { id: DEFAULT_CLOUD_MODEL, label: m.cloud_suggestion_free({}, locale) },
     ].filter((suggestion, index, all) => all.findIndex((other) => other.id === suggestion.id) === index),
   );
@@ -133,6 +135,12 @@
       {/each}
     </div>
     {#if modelDraft === QWEN4_CLOUD_MODEL}<p class="cloud-note">{m.cloud_qwen4_note({}, locale)}</p>{/if}
+    {#if modelDraft === PACK_OF_PUPS_CLOUD_MODEL}
+      <p class="cloud-note">
+        {m.cloud_pups_note({}, locale)}
+        <a href="https://loyal.ai/packofpups" target="_blank" rel="noreferrer">loyal.ai/packofpups</a>
+      </p>
+    {/if}
     <p class="cloud-status" aria-live="polite">
       {#if !cloud.apiKey}{m.cloud_status_no_key({}, locale)}
       {:else if localModel.provider === 'cloud'}{m.cloud_status_active(
@@ -162,6 +170,10 @@
     font-size: 0.9rem;
     font-weight: 700;
     line-height: 1.45;
+  }
+  .cloud-note a {
+    color: inherit;
+    font-weight: 800;
   }
   .cloud-fields {
     display: grid;
