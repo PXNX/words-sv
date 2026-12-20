@@ -18,6 +18,8 @@
   import { haptic } from '#lib/feedback/haptics.js';
   import { logAnswer } from '#lib/progress/eventLog.js';
   import { playWordClip } from '#lib/audio/wordBank.svelte.js';
+  import SpeakingBars from '#lib/audio/SpeakingBars.svelte';
+  import { createSpeaking } from '#lib/audio/speaking.svelte.js';
   import IconVolume from '~icons/material-symbols/volume-up-rounded';
   import StoryCharacter from '#lib/story/StoryCharacter.svelte';
   import type { Level } from '#lib/domain/types.js';
@@ -72,6 +74,8 @@
   let result = $state<Level>('a1');
   let applied = $state(false);
   let mood = $state<Mood>('curious');
+  // Drives the listen button's bars while the word audio plays.
+  const wordSpeaking = createSpeaking();
   let corpus: string[] = [];
   let exclude = new Set<string>();
   let random = seededRandom(Date.now());
@@ -247,16 +251,25 @@
   // clip when there is one, the browser's voice otherwise.
   async function speakExamWord(word: string) {
     if (!word) return;
+    wordSpeaking.stop();
     // The word bank keys clips by the upper-case word, like the pools.
     const playback = settings.clipVoices
       ? await playWordClip(language, word.toLocaleUpperCase()).catch(() => null)
       : null;
-    if (playback) return;
+    if (playback) {
+      wordSpeaking.play(playback.done);
+      return;
+    }
     if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(word);
     utterance.lang = language;
     utterance.rate = 0.85;
+    const ended = new Promise<void>((resolve) => {
+      utterance.onend = () => resolve();
+      utterance.onerror = () => resolve();
+    });
+    wordSpeaking.play(ended);
     window.speechSynthesis.speak(utterance);
   }
   $effect(() => {
@@ -357,7 +370,10 @@
                 type="button"
                 class="btn-play btn-play-ink btn-play-round exam-listen"
                 onclick={() => speakExamWord(examItem!.word ?? '')}
-                aria-label={m.dictionary_listen({}, locale)}><IconVolume aria-hidden="true" /></button
+                aria-label={m.dictionary_listen({}, locale)}
+                >{#if wordSpeaking.playing}<SpeakingBars class="listen-bars" playing />{:else}<IconVolume
+                    aria-hidden="true"
+                  />{/if}</button
               >
               {#if reveal}<p class="exam-sentence" lang={language} dir={scriptDirection(language)}>
                   {examItem.word}
@@ -478,6 +494,9 @@
   .exam-listen :global(svg) {
     width: 1.5rem;
     height: 1.5rem;
+  }
+  .exam-listen :global(.listen-bars) {
+    font-size: 1.5rem;
   }
 
   /* The page keeps the scrolling, the inner column holds the test and the hall sits behind it. */

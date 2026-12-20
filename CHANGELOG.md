@@ -28,6 +28,10 @@ translated.
 
 - Pack of Pups (Loyal AI's local model) is suggested in the cloud model settings, with a note and a link to its page
 
+#### ui
+
+- Listen buttons in the vocabulary quiz, the mock test and the placement test show dancing bars while their audio plays
+
 ### Improved
 
 #### app

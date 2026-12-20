@@ -12,6 +12,8 @@
   import Companion from '#lib/story/Companion.svelte';
   import { naturalNarratorVoice, naturalState, naturalSupported } from '#lib/story/naturalVoices.svelte.js';
   import WordBankLoader from '#lib/audio/WordBankLoader.svelte';
+  import SpeakingBars from '#lib/audio/SpeakingBars.svelte';
+  import { createSpeaking } from '#lib/audio/speaking.svelte.js';
   import {
     cancelWordBank,
     hasWordAudio,
@@ -161,6 +163,8 @@
   let audioReady = $state(true);
   let audioRun = 0;
   let naturalPlayback: { stop: () => void } | null = null;
+  // Drives the listen buttons' bars: they dance while a word is heard, not while it is rendered.
+  const wordSpeaking = createSpeaking();
   const canHear = $derived(speechSupported || naturalMode);
   const dots = $derived<DotState[]>(
     queue.map((word, index) =>
@@ -242,6 +246,7 @@
     return spokenWord(settings.lang, word);
   }
   function cancelSpeech() {
+    wordSpeaking.stop();
     naturalPlayback?.stop();
     naturalPlayback = null;
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) window.speechSynthesis.cancel();
@@ -285,6 +290,7 @@
         const playback = await playWordClip(settings.lang, currentWord);
         if (playback) {
           naturalPlayback = playback;
+          wordSpeaking.play(playback.done);
           return;
         }
       } catch {
@@ -302,9 +308,14 @@
       voices.find((voice) => voice.lang.toLowerCase().startsWith(settings.lang)) ??
       voices.find((voice) => voice.default) ??
       null;
-    utterance.onerror = () => {
-      speechStatus = labels.speechUnavailable;
-    };
+    const ended = new Promise<void>((resolve) => {
+      utterance.onend = () => resolve();
+      utterance.onerror = () => {
+        speechStatus = labels.speechUnavailable;
+        resolve();
+      };
+    });
+    wordSpeaking.play(ended);
     window.speechSynthesis.speak(utterance);
   }
   function persistProgress() {
@@ -747,7 +758,10 @@
               onclick={speak}
               disabled={!canHear}
               aria-label={labels.listen}
-              title={labels.listen}><IconVolume aria-hidden="true" /></button
+              title={labels.listen}
+              >{#if wordSpeaking.playing}<SpeakingBars class="listen-bars" playing />{:else}<IconVolume
+                  aria-hidden="true"
+                />{/if}</button
             >
           </div>
           <!-- The definition's lines are kept from the start on a meaning card, so the word above never moves. -->
@@ -763,7 +777,10 @@
           <span class="quiz-picture pop-in" role="img" aria-label={labels.picturePrompt}>{currentPicture}</span>
         {:else if heardFirst}
           <button class="quiz-listen" onclick={speak} disabled={!canHear} aria-label={labels.listen}
-            ><IconVolume aria-hidden="true" /><i></i><i></i><i></i></button
+            ><IconVolume aria-hidden="true" /><SpeakingBars
+              class="listen-bars"
+              playing={wordSpeaking.playing}
+            /></button
           >
           <p class="quiz-cue">{labels.audioPrompt}</p>
         {:else}
@@ -1054,7 +1071,7 @@
     font-weight: 800;
     line-height: 1.35;
   }
-  /* The big listen button: a speaker with three bars that move while the learner decides. */
+  /* The big listen button: a speaker with three bars that dance while the word is heard. */
   .quiz-listen {
     position: relative;
     display: flex;
@@ -1090,28 +1107,11 @@
     width: 2.2rem;
     height: 2.2rem;
   }
-  .quiz-listen i {
-    width: 0.26rem;
-    height: 0.9rem;
-    border-radius: 99px;
-    background: currentColor;
-    animation: quiz-bar 1.1s ease-in-out infinite;
+  .quiz-listen :global(.listen-bars) {
+    font-size: 1.5rem;
   }
-  .quiz-listen i:nth-of-type(2) {
-    height: 1.5rem;
-    animation-delay: 0.15s;
-  }
-  .quiz-listen i:nth-of-type(3) {
-    animation-delay: 0.3s;
-  }
-  @keyframes quiz-bar {
-    0%,
-    100% {
-      scale: 1 0.45;
-    }
-    50% {
-      scale: 1 1;
-    }
+  .quiz-word-row :global(.listen-bars) {
+    font-size: 1.1rem;
   }
   .quiz-answer {
     width: min(100%, 28rem);
@@ -1326,7 +1326,6 @@
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .quiz-listen i,
     .quiz-slots span.filled {
       animation: none;
     }

@@ -18,6 +18,8 @@
   import { haptic } from '#lib/feedback/haptics.js';
   import { logAnswer } from '#lib/progress/eventLog.js';
   import { playWordClip } from '#lib/audio/wordBank.svelte.js';
+  import SpeakingBars from '#lib/audio/SpeakingBars.svelte';
+  import { createSpeaking } from '#lib/audio/speaking.svelte.js';
   import { scoreRubric, type RubricScore } from '#lib/sentence/levelRubric.js';
   import RubricCard from '#lib/sentence/RubricCard.svelte';
   import StoryCharacter from '#lib/story/StoryCharacter.svelte';
@@ -129,6 +131,8 @@
   let spoken = $state('');
   let hearing = $state('');
   let listening = $state(false);
+  // Drives the listen button's bars while the word audio plays.
+  const wordSpeaking = createSpeaking();
   let spokenRubric = $state<RubricScore | null>(null);
   let recognition: Recognition | null = null;
   const entries: Partial<Record<Level, Record<string, ExamEntry>>> = {};
@@ -575,14 +579,24 @@
 
   async function speak(word: string) {
     if (!word) return;
+    wordSpeaking.stop();
     const playback = settings.clipVoices
       ? await playWordClip(language, word.toLocaleUpperCase()).catch(() => null)
       : null;
-    if (playback || typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+    if (playback) {
+      wordSpeaking.play(playback.done);
+      return;
+    }
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
     window.speechSynthesis.cancel();
     const utterance = new SpeechSynthesisUtterance(word);
     utterance.lang = language;
     utterance.rate = 0.85;
+    const ended = new Promise<void>((resolve) => {
+      utterance.onend = () => resolve();
+      utterance.onerror = () => resolve();
+    });
+    wordSpeaking.play(ended);
     window.speechSynthesis.speak(utterance);
   }
   $effect(() => {
@@ -756,7 +770,10 @@
                 type="button"
                 class="btn-play btn-play-ink btn-play-round mock-listen"
                 onclick={() => speak(item!.word ?? '')}
-                aria-label={m.dictionary_listen({}, locale)}><IconVolume aria-hidden="true" /></button
+                aria-label={m.dictionary_listen({}, locale)}
+                >{#if wordSpeaking.playing}<SpeakingBars class="listen-bars" playing />{:else}<IconVolume
+                    aria-hidden="true"
+                  />{/if}</button
               >
             {:else if item.kind === 'article'}
               <p class="mock-sentence" lang={language} dir={scriptDirection(language)}>
@@ -1475,6 +1492,9 @@
   .mock-listen :global(svg) {
     width: 1.5rem;
     height: 1.5rem;
+  }
+  .mock-listen :global(.listen-bars) {
+    font-size: 1.5rem;
   }
   .mock-options {
     display: grid;
