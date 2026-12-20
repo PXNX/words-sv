@@ -9,6 +9,7 @@
 import { settings } from '#lib/state/settings.svelte.js';
 import type { Language } from '#lib/data/vocabulary.js';
 import type { VoiceEngineId } from '#lib/voice/engines.js';
+import { armAudioUnlock, audioSupported, createAudioContext } from '#lib/audio/audioContext.js';
 
 type Clip = { speaker: string; text: string; file: string };
 type Manifest = { model?: string; clips: Clip[] };
@@ -20,10 +21,12 @@ const sets = new Map<string, Promise<ClipSet | null>>();
 const buffers = new Map<string, AudioBuffer>();
 
 function audio() {
-  context ??= new AudioContext();
+  context ??= createAudioContext();
   if (context.state === 'suspended') void context.resume();
   return context;
 }
+// Opened on the first gesture, like the story voices: iOS webviews start audio only there.
+armAudioUnlock(audio);
 
 /**
  * The clip sets an engine plays, as folders under static/voices/, best first; empty for engines
@@ -40,7 +43,7 @@ export function recordedSets(engine: VoiceEngineId = settings.voiceQuality, lang
 
 /** True when pre-recorded character clips can be played on this device. */
 export function recordedVoicesSupported() {
-  return typeof window !== 'undefined' && 'AudioContext' in window;
+  return typeof window !== 'undefined' && audioSupported();
 }
 
 function sameText(text: string) {

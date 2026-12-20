@@ -25,6 +25,7 @@ import {
 import { prepareSupertonic, speakSupertonic } from '#lib/voice/supertonic.js';
 import { prepareStyleTts, speakStyleTts } from '#lib/voice/styleTts.js';
 import { createPriorityQueue, type Priority } from '#lib/audio/priorityQueue.js';
+import { armAudioUnlock, audioSupported, createAudioContext } from '#lib/audio/audioContext.js';
 import { createSpeedMeter } from '#lib/offline/downloadSpeed.js';
 
 /*
@@ -246,7 +247,7 @@ export function naturalNarratorVoice(language: Language, model: NaturalModel = s
 }
 
 export function naturalSupported() {
-  return typeof window !== 'undefined' && 'Worker' in window && 'caches' in window && 'AudioContext' in window;
+  return typeof window !== 'undefined' && 'Worker' in window && audioSupported();
 }
 
 type Status = 'idle' | 'loading' | 'ready' | 'failed';
@@ -581,10 +582,13 @@ const borrowedPitch: Record<VoiceGender, number> = { female: 1.3, male: 0.82 };
 
 let context: AudioContext | null = null;
 function audio() {
-  context ??= new AudioContext();
+  context ??= createAudioContext();
   if (context.state === 'suspended') void context.resume();
   return context;
 }
+// A webview that only starts audio inside a gesture (iOS, Telegram's Mini App) gets its
+// context opened and unlocked on the first tap, so playback after rendering still sounds.
+armAudioUnlock(audio);
 
 // A whole line takes only a few seconds to work out; the timeout is generous because a fresh worker
 // first has to load the models again.

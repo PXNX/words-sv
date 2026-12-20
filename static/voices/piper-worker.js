@@ -21,10 +21,19 @@ ort.env.wasm.wasmPaths = ORT_BASE;
 // Several threads need a cross-origin isolated page; one thread is fast enough for a sentence at a time.
 ort.env.wasm.numThreads = 1;
 
-// Fetches a file through the cache, reporting download progress for large ones.
+// Fetches a file through the cache, reporting download progress for large ones. A webview that
+// blocks CacheStorage (a Mini App in a cross-site frame, for one) still gets its audio; it just
+// downloads the files again each time.
+async function openCache() {
+  try {
+    return await caches.open(CACHE);
+  } catch {
+    return null;
+  }
+}
 async function cachedFetch(url, onProgress) {
-  const cache = await caches.open(CACHE);
-  const hit = await cache.match(url);
+  const cache = await openCache();
+  const hit = cache ? await cache.match(url).catch(() => null) : null;
   if (hit) return hit.arrayBuffer();
   const response = await fetch(url);
   if (!response.ok || !response.body) throw new Error(`${url}: ${response.status}`);
@@ -40,7 +49,13 @@ async function cachedFetch(url, onProgress) {
     onProgress?.(loaded, total);
   }
   const buffer = await new Blob(chunks).arrayBuffer();
-  await cache.put(url, new Response(buffer.slice(0), { headers: { 'content-type': 'application/octet-stream' } }));
+  if (cache) {
+    try {
+      await cache.put(url, new Response(buffer.slice(0), { headers: { 'content-type': 'application/octet-stream' } }));
+    } catch {
+      /* storage full or blocked: the audio still plays */
+    }
+  }
   return buffer;
 }
 

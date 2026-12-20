@@ -45,6 +45,11 @@ translated.
 - A paid streak freeze no longer marks the new day as already done
 - Pronunciation shows a clear message with a retry when the microphone is blocked
 
+#### audio
+
+- Story and word audio now plays in webviews that start sound only inside a tap (Telegram's Mini App on iOS, for one): the audio context is unlocked on the first tap instead of staying suspended and silently dropping every line
+- The Piper voice worker keeps speaking where the browser blocks its cache, and the webkit-prefixed audio context of older Safari is accepted
+
 #### security
 
 - Personal API keys stay on the device and are no longer synced
