@@ -599,7 +599,20 @@ const THINKING_BREAK = 0.35;
 
 export type NaturalClip = { buffer: AudioBuffer; playbackRate: number; volume: number };
 
+// Rendered clips are decoded AudioBuffers (float32): ~96 KB per second of speech. The cache is
+// shared by every mode, so it stays bounded; the least recently used lines are rendered again if a
+// very long session needs them a second time.
+const RENDERED_AUDIO_LIMIT = 128;
 const renderedAudio = new Map<string, Promise<NaturalClip>>();
+
+function rememberRendered(key: string, task: Promise<NaturalClip>) {
+  renderedAudio.set(key, task);
+  while (renderedAudio.size > RENDERED_AUDIO_LIMIT) {
+    const oldest = renderedAudio.keys().next().value;
+    if (oldest === undefined) break;
+    renderedAudio.delete(oldest);
+  }
+}
 
 /** Drops rendered story audio, e.g. when a new story takes the stage. */
 export function clearNaturalAudio() {
@@ -649,9 +662,14 @@ export function synthesizeNatural(
 ): Promise<NaturalClip> {
   const key = `${settings.voiceQuality}|${settings.clipVoiceKey}|${language}|${baseRate}|${speaker}|${mood}|${cast.join()}|${text}`;
   const cached = renderedAudio.get(key);
-  if (cached) return cached;
+  if (cached) {
+    // A hit becomes the most recently used entry, so the lines around it survive the cap.
+    renderedAudio.delete(key);
+    renderedAudio.set(key, cached);
+    return cached;
+  }
   const task = renderNatural(text, speaker, mood, cast, language, baseRate, priority);
-  renderedAudio.set(key, task);
+  rememberRendered(key, task);
   void task.catch(() => {
     if (renderedAudio.get(key) === task) renderedAudio.delete(key);
   });
