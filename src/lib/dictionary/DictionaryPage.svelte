@@ -48,7 +48,9 @@
   const direction = $derived(scriptDirection(settings.lang));
   const ms = (duration: number) => (prefersReducedMotion.current ? 0 : duration);
 
-  let index = $state<DictionaryIndex | null>(null);
+  // Raw: the index is replaced wholesale on load and never mutated, and deep-proxying 10k entries
+  // makes every read in the per-keystroke search slower.
+  let index = $state.raw<DictionaryIndex | null>(null);
   let query = $state('');
   let open = $state(false);
   let chosen = $state<DictionaryEntry | null>(null);

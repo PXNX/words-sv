@@ -12,6 +12,9 @@ export type DictionaryEntry = {
   type: string;
   article?: string | undefined;
   definition: string;
+  /** `fold()` of spelling and definition, computed once: search runs on every keystroke. */
+  foldedSpelling: string;
+  foldedDefinition: string;
 };
 
 export type DictionaryIndex = { language: Language; entries: DictionaryEntry[]; byWord: Map<string, DictionaryEntry> };
@@ -33,6 +36,8 @@ export function buildIndex(
         type: entry.type ?? '',
         article: entry.article,
         definition: entry.definition ?? '',
+        foldedSpelling: fold(spelling),
+        foldedDefinition: fold(entry.definition ?? ''),
       });
     }
   }
@@ -67,14 +72,14 @@ export function search(
     seen.add(entry.word);
     hits.push({ entry, match });
   };
-  for (const entry of index.entries) if (fold(entry.spelling) === needle) add(entry, 'exact');
+  for (const entry of index.entries) if (entry.foldedSpelling === needle) add(entry, 'exact');
   const base = baseOf(query.trim());
   if (base) add(index.byWord.get(base), 'form');
-  for (const entry of index.entries) if (fold(entry.spelling).startsWith(needle)) add(entry, 'prefix');
-  for (const entry of index.entries) if (fold(entry.spelling).includes(needle)) add(entry, 'contains');
+  for (const entry of index.entries) if (entry.foldedSpelling.startsWith(needle)) add(entry, 'prefix');
+  for (const entry of index.entries) if (entry.foldedSpelling.includes(needle)) add(entry, 'contains');
   if (needle.length >= 3) {
     const wordInMeaning = new RegExp(`(^|[^\\p{L}])${needle.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&')}`, 'u');
-    for (const entry of index.entries) if (wordInMeaning.test(fold(entry.definition))) add(entry, 'meaning');
+    for (const entry of index.entries) if (wordInMeaning.test(entry.foldedDefinition)) add(entry, 'meaning');
   }
   return hits;
 }
