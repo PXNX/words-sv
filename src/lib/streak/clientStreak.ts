@@ -94,16 +94,23 @@ export const REPAIR_WORDS = 5;
 
 export type StreakRepair = { dateKey: string; streakCount: number; bestStreak: number };
 
+let resolvedTimeZone: string | null = null;
 export function timeZone() {
-  return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+  // The zone cannot change under a running page; rebuilding the formatter for it was pure cost.
+  resolvedTimeZone ??= Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+  return resolvedTimeZone;
+}
+let dayFormat: { timeZone: string; formatter: Intl.DateTimeFormat } | null = null;
+function dayFormatter(zone: string) {
+  if (dayFormat?.timeZone !== zone)
+    dayFormat = {
+      timeZone: zone,
+      formatter: new Intl.DateTimeFormat('en-CA', { timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit' }),
+    };
+  return dayFormat.formatter;
 }
 export function dateKey(now = new Date()) {
-  const pieces = new Intl.DateTimeFormat('en-CA', {
-    timeZone: timeZone(),
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-  }).formatToParts(now);
+  const pieces = dayFormatter(timeZone()).formatToParts(now);
   const value = Object.fromEntries(
     pieces.filter((piece) => piece.type !== 'literal').map((piece) => [piece.type, piece.value]),
   );
