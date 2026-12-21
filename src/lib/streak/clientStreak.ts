@@ -602,20 +602,52 @@ async function sendStreak(event: StreakEvent, snapshot: ClientStreak): Promise<C
  * what the device stores by then, not into the state the request left with, so events recorded
  * while it was on its way survive.
  */
-export async function pushStreak(event: StreakEvent, optimistic: ClientStreak) {
+export function pushStreak(event: StreakEvent, optimistic: ClientStreak): Promise<ClientStreak> {
   void publishReminderState(optimistic);
   // The /api functions only exist on Vercel; under `vite dev` every call would just 404.
-  if (import.meta.env?.DEV) return optimistic;
-  try {
-    const saved = await sendStreak(event, optimistic);
-    if (saved) {
-      void publishReminderState(saved);
-      return saved;
+  if (import.meta.env?.DEV) return Promise.resolve(optimistic);
+  return new Promise((resolve) => {
+    // One request at a time: while it is on the wire, further events replace each other here. The
+    // next snapshot already contains their effect (the server merges counters with max), so a
+    // burst of answers costs one round trip instead of one request per answer.
+    if (queuedPush) {
+      queuedPush.event = event;
+      queuedPush.snapshot = optimistic;
+      queuedPush.waiters.push(resolve);
+    } else {
+      queuedPush = { event, snapshot: optimistic, waiters: [resolve] };
     }
-  } catch {
-    /* Offline play retains the local cache and retries with the next event. */
+    void drainPushQueue();
+  });
+}
+
+let queuedPush: {
+  event: StreakEvent;
+  snapshot: ClientStreak;
+  waiters: Array<(state: ClientStreak) => void>;
+} | null = null;
+let pushing = false;
+
+async function drainPushQueue() {
+  if (pushing) return;
+  pushing = true;
+  try {
+    while (queuedPush) {
+      const { event, snapshot, waiters } = queuedPush;
+      queuedPush = null;
+      let saved: ClientStreak | null = null;
+      try {
+        saved = await sendStreak(event, snapshot);
+      } catch {
+        /* Offline play retains the local cache and retries with the next event. */
+      }
+      const state = saved ?? readStreak();
+      if (saved) void publishReminderState(saved);
+      for (const resolve of waiters) resolve(state);
+    }
+  } finally {
+    pushing = false;
   }
-  return readStreak();
 }
 
 export async function syncStreak(event: StreakEvent, fallback = readStreak()) {

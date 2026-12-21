@@ -59,22 +59,23 @@ describe('streak replies', () => {
     expect(stored()).toMatchObject({ vocabCorrect: 1, circleCompleted: true, qualified: true });
   });
 
-  test('a reply older than one already applied is ignored', async () => {
+  test('a burst of events sends one request at a time and coalesces the rest', async () => {
     const { dateKey, pushStreak, readStreak, syncStreak } = await load();
     const pending = deferredFetch();
     const today = dateKey(NOW);
     const first = syncStreak('circle_completed', readStreak(NOW));
     const collected = { ...readStreak(NOW) };
     const second = pushStreak('reward_collected', collected);
+    // Nothing else goes on the wire while the first request is still open.
+    expect(pending).toHaveLength(1);
     const server = { dateKey: today, qualified: true, streakCount: 1, lastQualifiedDay: today, qualifiedDays: 1 };
-    // The newer reply (the reward collected, a freeze forged) arrives first.
+    pending[0]!.resolve({ ...server, rewardCollected: false, embers: 6, freezes: 0 });
+    await first;
+    // The queued event follows with the latest snapshot, so no stale reply can overtake it.
+    expect(pending).toHaveLength(2);
+    expect(pending[1]!.body.event).toBe('reward_collected');
     pending[1]!.resolve({ ...server, rewardCollected: true, embers: 0, freezes: 1 });
     await second;
     expect(stored()).toMatchObject({ rewardCollected: true, freezes: 1, embers: 0 });
-    // The older one, from before the reward, comes in late and must not undo it.
-    pending[0]!.resolve({ ...server, rewardCollected: false, embers: 6, freezes: 0 });
-    const late = await first;
-    expect(stored()).toMatchObject({ rewardCollected: true, freezes: 1, embers: 0 });
-    expect(late).toMatchObject({ rewardCollected: true, freezes: 1 });
   });
 });

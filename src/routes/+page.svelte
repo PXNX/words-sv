@@ -12,7 +12,7 @@
   import { playSoundEffect } from '#lib/feedback/sounds.js';
   import { haptic } from '#lib/feedback/haptics.js';
   import { type Language } from '#lib/data/vocabulary.js';
-  import { REPAIR_WORDS, modeDone, type StreakRepair } from '#lib/streak/clientStreak.js';
+  import { REPAIR_WORDS, dateKey, modeDone, type StreakRepair } from '#lib/streak/clientStreak.js';
   import { radioStep } from '#lib/learn/choiceNav.js';
   import TodayBadge from '#lib/streak/TodayBadge.svelte';
   import StreakStrip from '#lib/streak/StreakStrip.svelte';
@@ -523,7 +523,9 @@
     loadWeakFeature();
     refreshTodayStats();
     streakTimer = window.setInterval(() => {
-      void settings.refreshStreak().then(refreshToday);
+      // Every answer updates the streak already; this timer only notices the day rolling over.
+      if (settings.streak.dateKey !== dateKey()) void settings.refreshStreak().then(refreshToday);
+      else refreshToday();
       refreshTodayStats();
     }, 30_000);
     return () => {

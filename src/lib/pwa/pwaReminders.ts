@@ -189,18 +189,40 @@ export function normalizeReminderLocale(value: unknown): ReminderLocale {
 }
 
 export async function publishReminderState(streak: StreakLike, extras: ReminderExtras = {}): Promise<void> {
-  await writeReminderState({
-    timeZone: typeof Intl !== 'undefined' ? Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC' : 'UTC',
-    dateKey: streak.dateKey,
-    qualified: streak.qualified,
-    lastQualifiedDay: streak.lastQualifiedDay,
-    locale: reminderLocale(),
-    nativeDigits: reminderNativeDigits(),
-    ...(typeof extras.dueWords === 'number' ? { dueWords: Math.max(0, Math.round(extras.dueWords)) } : {}),
-    ...(extras.readingTitle !== undefined ? { readingTitle: extras.readingTitle || null } : {}),
-    ...(typeof extras.weeklyReady === 'boolean' ? { weeklyReady: extras.weeklyReady } : {}),
-  });
+  // Writes collapse into one: while the store is being written, only the latest state is kept,
+  // because every answer used to open, read, write and close IndexedDB again.
+  if (writingReminderState) {
+    queuedReminderState = { streak, extras };
+    return;
+  }
+  writingReminderState = true;
+  try {
+    let next: { streak: StreakLike; extras: ReminderExtras } | null = { streak, extras };
+    while (next) {
+      queuedReminderState = null;
+      const { streak: current, extras: currentExtras } = next;
+      await writeReminderState({
+        timeZone: typeof Intl !== 'undefined' ? Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC' : 'UTC',
+        dateKey: current.dateKey,
+        qualified: current.qualified,
+        lastQualifiedDay: current.lastQualifiedDay,
+        locale: reminderLocale(),
+        nativeDigits: reminderNativeDigits(),
+        ...(typeof currentExtras.dueWords === 'number'
+          ? { dueWords: Math.max(0, Math.round(currentExtras.dueWords)) }
+          : {}),
+        ...(currentExtras.readingTitle !== undefined ? { readingTitle: currentExtras.readingTitle || null } : {}),
+        ...(typeof currentExtras.weeklyReady === 'boolean' ? { weeklyReady: currentExtras.weeklyReady } : {}),
+      });
+      next = queuedReminderState;
+    }
+  } finally {
+    writingReminderState = false;
+  }
 }
+
+let writingReminderState = false;
+let queuedReminderState: { streak: StreakLike; extras: ReminderExtras } | null = null;
 
 // One reminder a day, except that the deadline warning has a slot of its own: an earlier nudge
 // (a new day, due words) must not use up the day and silence the one that saves the streak.

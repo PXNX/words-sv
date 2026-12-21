@@ -39,6 +39,7 @@ translated.
 - Story, reading and conversation screens load much less up front, and updates download only what changed
 - Voices and the on-device chat model free their memory after a few idle minutes
 - Smoother scrolling on phones and quicker answer sounds
+- Answers sync in batches instead of one request per answer, so practising uses less data and battery
 
 ### Fixed
 
