@@ -55,9 +55,16 @@ export function inventory(word: string) {
     {},
   );
 }
+/** Whether the word can be laid with these letters, each used once. Runs for every pair of words when a
+ * round is built, so it crosses letters off a string instead of counting them into objects. */
 export function canSpell(word: string, letters: string[]) {
-  const available = inventory(letters.join(''));
-  return Object.entries(inventory(word)).every(([letter, count]) => (available[letter] ?? 0) >= count);
+  let left = letters.join('');
+  for (const letter of word) {
+    const at = left.indexOf(letter);
+    if (at < 0) return false;
+    left = left.slice(0, at) + left.slice(at + letter.length);
+  }
+  return true;
 }
 export function emptyGrid(): Grid {
   return { cells: new Map<string, BoardCell>(), placements: [], minRow: 0, maxRow: 0, minCol: 0, maxCol: 0 };
