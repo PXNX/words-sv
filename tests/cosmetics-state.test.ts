@@ -6,6 +6,7 @@ import {
   checkLanguageRewards,
   dismissUnlock,
   isLocked,
+  rewardIds,
   unlockCosmetic,
 } from '../src/lib/profile/cosmetics.svelte';
 import { INVITE_REWARD_TARGET, LANGUAGE_REWARD_TARGET } from '../src/lib/profile/cosmetics';
@@ -13,6 +14,7 @@ import { INVITE_REWARD_TARGET, LANGUAGE_REWARD_TARGET } from '../src/lib/profile
 const reset = () => {
   cosmeticState.unlocked = [];
   cosmeticState.justUnlocked = null;
+  cosmeticState.waiting = [];
 };
 afterEach(reset);
 
@@ -25,6 +27,22 @@ describe('cosmetic unlocks', () => {
       expect(cosmeticState.unlocked).toContain('reading');
       dismissUnlock();
       expect(cosmeticState.justUnlocked).toBeNull();
+    });
+  });
+
+  it('shows what was unlocked at the same time one after the other', async () => {
+    await withStorage({}, () => {
+      const [first, second, third, fourth] = rewardIds;
+      for (const id of [first!, second!, third!, fourth!]) unlockCosmetic(id);
+      expect(cosmeticState.justUnlocked).toBe(first!);
+      dismissUnlock();
+      expect(cosmeticState.justUnlocked).toBe(second!);
+      dismissUnlock();
+      expect(cosmeticState.justUnlocked).toBe(third!);
+      dismissUnlock();
+      // Two may wait; the rest is unlocked all the same.
+      expect(cosmeticState.justUnlocked).toBeNull();
+      expect(cosmeticState.unlocked).toContain(fourth!);
     });
   });
 

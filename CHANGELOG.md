@@ -12,6 +12,18 @@ translated.
 
 ## Unreleased
 
+### Improved
+
+#### play
+
+- A new item for your character waits until the round or the match is over instead of covering an open card, and several new items come one after the other
+
+### Fixed
+
+#### play
+
+- Lilith's words in Hangman are no longer cut off at the edge of the stage on a phone
+
 ## 2026-12-23
 
 Rounds across every learning mode, a grammar topic path, and live rooms with new voices

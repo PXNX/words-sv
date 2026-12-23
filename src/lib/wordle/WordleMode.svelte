@@ -20,6 +20,7 @@
   import { learnLocale } from '#lib/i18n/messages.js';
   import { haptic } from '#lib/feedback/haptics.js';
   import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
+  import { holdPopups } from '#lib/play/playing.svelte.js';
   import { settings } from '#lib/state/settings.svelte.js';
   import { wordDefinitions, wordMetadata, type Language } from '#lib/data/vocabulary.js';
   import { wiktionaryUrl } from '#lib/vocab/wiktionary.js';
@@ -126,6 +127,10 @@
   const explanation = $derived(explanationWord ? wordInfo(explanationWord) : null);
   // Once a round is over, the answer is shown with its article and meaning, won or lost.
   const roundOver = $derived(won || exhausted);
+  // The last row turns over and the word is read before anything pops up over them.
+  $effect(() => {
+    if (!roundOver) return holdPopups();
+  });
   const answer = $derived(roundOver && target ? wordInfo(target) : null);
   // The result waits until the last row has finished turning over.
   const revealDelay = $derived(`${(wordLength - 1) * 110 + 460}ms`);

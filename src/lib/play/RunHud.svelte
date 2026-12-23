@@ -3,9 +3,11 @@
   as a flame that grows with it. Stays one line high, so it can sit under any heading.
 -->
 <script lang="ts">
+  import { onMount } from 'svelte';
   import { m } from '#lib/paraglide/messages.js';
   import { num } from '#lib/format/num.svelte.js';
   import { settings } from '#lib/state/settings.svelte.js';
+  import { holdPopups } from './playing.svelte.js';
   import { comboHeat } from './run.js';
   import type { PlayRun } from './run.svelte.js';
   import ScorePop from './ScorePop.svelte';
@@ -16,6 +18,9 @@
 
   const locale = $derived({ locale: settings.interfaceLocale });
   const heat = $derived(comboHeat(run.combo));
+
+  // The line is there as long as the round runs; its result takes the place.
+  onMount(holdPopups);
 </script>
 
 <div class="run-hud" class:measured={total}>

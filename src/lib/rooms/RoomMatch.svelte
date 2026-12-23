@@ -4,6 +4,7 @@
   once the language's words are there, so every page plays the same match.
 -->
 <script lang="ts">
+  import { onMount } from 'svelte';
   import { flip } from 'svelte/animate';
   import { prefersReducedMotion } from 'svelte/motion';
   import { m } from '#lib/paraglide/messages.js';
@@ -19,6 +20,7 @@
   import { keyboardLayoutFor } from '#lib/wordle/keyboardLayouts.js';
   import { pictureFor } from '#lib/learn/pictures.js';
   import Countdown from '#lib/play/Countdown.svelte';
+  import { holdPopups } from '#lib/play/playing.svelte.js';
   import TimeBar from '#lib/play/TimeBar.svelte';
   import { raceComponents } from './games.js';
   import { isStageGame, RACE_SECONDS, type RaceGame, type RoomPlayer, type RoomState } from './protocol.js';
@@ -40,6 +42,9 @@
   const race = $derived<RaceGame | null>(isStageGame(room.game) ? null : room.game);
   const watching = $derived(session.me !== null && !session.me.playing);
   const done = $derived(session.me?.done === true);
+
+  // Nothing may cover the board while the clock runs.
+  onMount(holdPopups);
 
   // Whoever is done sees their board a moment longer, then how the others get on.
   const LAST_LOOK_MS = 2200;

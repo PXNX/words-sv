@@ -1,5 +1,5 @@
 <!--
-  Celebrates an unlocked reward over any mode: a gold badge with spinning rays and sparkles, confetti,
+  Celebrates an unlocked reward over any mode, once no round is running: a gold badge with spinning rays and sparkles, confetti,
   and the learner's own character popping in already wearing the new item. It names what earned it
   (a badge, a language, a great round) and which part is new, and can put it on right away.
   Closes on tap, Escape, or after a while, so it never blocks a game for long.
@@ -10,6 +10,7 @@
   import { haptic } from '#lib/feedback/haptics.js';
   import { m } from '#lib/paraglide/messages.js';
   import { getTextDirection } from '#lib/paraglide/runtime.js';
+  import { isPlaying } from '#lib/play/playing.svelte.js';
   import { settings } from '#lib/state/settings.svelte.js';
   import { playSoundEffect } from '#lib/feedback/sounds.js';
   import StoryCharacter from '#lib/story/StoryCharacter.svelte';
@@ -33,9 +34,12 @@
     extra: 'avatar_extra',
   };
   const AUTO_CLOSE_MS = 12_000;
+  // The stars and the points of a round land first.
+  const AFTER_ROUND_MS = 2200;
 
   const locale = $derived({ locale: settings.interfaceLocale });
-  const reward = $derived(cosmeticState.justUnlocked ? cosmetics[cosmeticState.justUnlocked] : null);
+  let free = $state(!isPlaying());
+  const reward = $derived(free && cosmeticState.justUnlocked ? cosmetics[cosmeticState.justUnlocked] : null);
   const preview = $derived(reward ? { ...(settings.avatar ?? defaultAvatar), [reward.part]: reward.choice } : null);
   let worn = $state(false);
 
@@ -70,6 +74,15 @@
     distance: 7 + (index % 4) * 1.6,
     delay: (index % 5) * 0.03,
   }));
+
+  $effect(() => {
+    if (isPlaying()) {
+      free = false;
+      return;
+    }
+    const timer = window.setTimeout(() => (free = true), AFTER_ROUND_MS);
+    return () => window.clearTimeout(timer);
+  });
 
   $effect(() => {
     if (!reward) return;

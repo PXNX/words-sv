@@ -1,8 +1,8 @@
 /*
  * Which cosmetic rewards the learner has unlocked (the catalog and rules are in cosmetics.ts).
  * Unlocked items stay unlocked; they live in localStorage next to the avatar (and travel with the
- * Telegram-saved progress). `justUnlocked` drives the pop-up (CosmeticUnlockToast) over whatever
- * mode is open.
+ * Telegram-saved progress). `justUnlocked` drives the pop-up (CosmeticUnlockToast), which waits for
+ * the end of a running round; what is unlocked meanwhile comes after it, one by one.
  */
 import { readScribbleWins } from '#lib/scribble/scribbleWins.js';
 import type { AvatarPart } from './avatar.js';
@@ -44,9 +44,13 @@ function readUnlocked(): RewardId[] {
   }
 }
 
-export const cosmeticState = $state<{ unlocked: RewardId[]; justUnlocked: RewardId | null }>({
+// More would be a wall of pop-ups for somebody whose old progress earns a lot of items at once.
+const MAX_WAITING = 2;
+
+export const cosmeticState = $state<{ unlocked: RewardId[]; justUnlocked: RewardId | null; waiting: RewardId[] }>({
   unlocked: readUnlocked(),
   justUnlocked: null,
+  waiting: [],
 });
 
 export function isLocked(
@@ -61,7 +65,8 @@ export function isLocked(
 export function unlockCosmetic(id: RewardId): boolean {
   if (cosmeticState.unlocked.includes(id)) return false;
   cosmeticState.unlocked = [...cosmeticState.unlocked, id];
-  cosmeticState.justUnlocked = id;
+  if (!cosmeticState.justUnlocked) cosmeticState.justUnlocked = id;
+  else if (cosmeticState.waiting.length < MAX_WAITING) cosmeticState.waiting = [...cosmeticState.waiting, id];
   try {
     localStorage.setItem(COSMETICS_KEY, JSON.stringify(cosmeticState.unlocked));
   } catch {
@@ -131,5 +136,7 @@ export function checkInviteRewards(invited: number): void {
 }
 
 export function dismissUnlock() {
-  cosmeticState.justUnlocked = null;
+  const [next = null, ...rest] = cosmeticState.waiting;
+  cosmeticState.justUnlocked = next;
+  cosmeticState.waiting = rest;
 }
