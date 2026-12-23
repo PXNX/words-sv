@@ -412,3 +412,23 @@ wired in" list instead (commit `bed3a0d`). What would unblock each:
       transformers.js 4.3.2); the ONNX build targets onnx-asr / sherpa-onnx (Python and C++ runtimes),
       not onnxruntime-web. Unblocked by: a transformers.js build plus a product decision on what the
       app transcribes.
+- [x] The voice engines' ONNX runtime is shaken at build time (2026-12-23, `scripts/shake-ai-wasm.ts`):
+      26.86 MB -> 10.86 MB (-59.6 %) for the asyncify build transformers.js loads, from a trace
+      recorded on Supertonic 2 + 3, Kokoro and Kitten (`scripts/train-onnx-voice.ts`).
+      `verify-shake` proves every kept function identical; `/ort/` self-hosts it on the WebAssembly
+      backend, and WebGPU or any trap falls back to the full CDN runtime. Re-record the trace when
+      onnxruntime-web changes.
+- [ ] `LoyalAI/Underdog-Woof` (TTS, asked for on 2026-12-23): Loyal AI's 31.7 MB one-voice /
+      40.6 MB two-voice on-device model. It ships as Python + numpy weights; the browser runtime is
+      unpublished site JavaScript with no redistribution licence, the ONNX conversion is a Python
+      pipeline and `ldenoue/xn-ptts` is a Rust WebGPU runtime. Weights are CC-BY-NC-4.0 on Hugging
+      Face (the rights question was confirmed by the user). Unblocked by: a licensed browser
+      runtime or a JS/ONNX pipeline for its text frontend and audio decoder.
+- [ ] `LoyalAI/Underdog-Bark-3.0` (ASR, asked for on 2026-12-23): Loyal AI's 163 MB English speech
+      recognition (CC-BY-NC-4.0; the rights question was confirmed by the user). Runnable in the
+      browser via sherpa-onnx WASM plus the `velddev/Underdog-Bark-3.0-sherpa-onnx` transducer
+      export (encoder/decoder/joiner ONNX + tokens.txt), but it needs a Bark worker, microphone
+      capture (browser SpeechRecognition currently owns the mic), a shared recognition client wired
+      into pronunciation, speaking, shadowing and the mock test, a settings option, offline
+      storage, tests and docs. Next step: a spike transcribing TTS-generated audio, then the worker
+      and the engine selector.
