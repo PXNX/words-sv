@@ -24,6 +24,7 @@ import {
 } from '#lib/voice/engines.js';
 import { prepareSupertonic, speakSupertonic } from '#lib/voice/supertonic.js';
 import { prepareStyleTts, speakStyleTts } from '#lib/voice/styleTts.js';
+import { prepareWoof, speakWoof } from '#lib/voice/woof.js';
 import { createPriorityQueue, type Priority } from '#lib/audio/priorityQueue.js';
 import { armAudioUnlock, audioSupported, createAudioContext } from '#lib/audio/audioContext.js';
 import { createSpeedMeter } from '#lib/offline/downloadSpeed.js';
@@ -415,6 +416,11 @@ const modelEngines: Partial<Record<VoiceEngineId, ModelEngine>> = {
   kitten: {
     prepare: (onProgress) => prepareStyleTts('kitten', onProgress),
     speak: (text, _language, voice, speed, priority) => speakStyleTts('kitten', text, voice, speed, priority),
+  },
+  // Woof has no speed control: its lines play at the model's own pace.
+  woof: {
+    prepare: (onProgress) => prepareWoof(onProgress),
+    speak: (text, _language, voice, _speed, priority) => speakWoof(text, voice, priority),
   },
 };
 

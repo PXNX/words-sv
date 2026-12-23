@@ -37,7 +37,11 @@
     <li>Die Standardstimme ist die Sprachausgabe deines Browsers oder Betriebssystems.</li>
     {#each voices as engine (engine.id)}
       <li>
-        <strong>{engine.name}</strong>{#if engine.model}: <code>{engine.model}</code>{/if}{#if engine.licence}, Lizenz: {engine.licence}{/if}.
+        <strong>{engine.name}</strong>{#if engine.model}: <code>{engine.model}</code>{/if}{#if engine.licence}, Lizenz: {engine.licence}{/if}.{#if engine.id === 'woof'}<span
+            class="woof-credit"
+          >
+            Voice by Underdog Woof, <a href="https://underdog.ai">underdog.ai</a>.</span
+          >{/if}
       </li>
     {/each}
   </ul>

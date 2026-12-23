@@ -17,6 +17,7 @@ stuck behind background rendering (word bank, listening stories).
 | `supertonic3` | Supertonic 3, the same worker                                  | all (31 languages) | ~205 / ~210 MB                | 5 female, 5 male                                            |
 | `kokoro`      | Kokoro-82M, `voice/styleTts.worker.ts`                         | en                 | ~330 / ~95 MB                 | 15 female, 13 male (American and British)                   |
 | `kitten`      | Kitten TTS nano 0.1, the same worker                           | en                 | ~25 MB (WASM only)            | 4 female, 4 male                                            |
+| `woof`        | Underdog Woof, `voice/woof.worker.ts`                          | en                 | ~232 MB                       | 2 (Juno, Mira)                                              |
 | `kartoffel`   | pre-recorded MP3s, `static/voices/kartoffel-<version>/`        | de                 | ~60 MB once (version + words) | 73 German voices (the bank casts one per character)         |
 | `edge`        | Microsoft Azure Speech (network, learner's own key and region) | all                | none                          | the service's                                               |
 
@@ -46,6 +47,20 @@ Kokoro and Kitten read phonemes: `voice/phonemes.ts` turns English into them wit
 (`phonemizer`, 2.6 MB in the worker; eSpeak NG itself is GPL-3.0, as in Piper's phonemizer) and
 keeps the punctuation that eSpeak drops. British voices use eSpeak's `en` voice, since
 phonemizer's `en-gb` reads American English.
+
+### Underdog Woof
+
+`woof` is Conway Research's Underdog Woof (Underdog Non-Commercial 1.0, English, two voices),
+run from the community ONNX export `masterofaudio2077/underdog-woof-onnx` on the same
+onnxruntime-web as the rest: a speech transformer writes 32-value latent frames at 25 frames a
+second (a prefill graph, then a step graph with its own cache) and an audio decoder turns them
+into 24 kHz audio. `voice/woofText.ts` is the text side (the character vocabulary, numbers, times,
+money and common symbols as words, sentence and clause splitting), `voice/woofRandom.ts` the noise
+(the reference runtime's MT19937 and torch-style normal draws, so a seed reproduces a take), and
+`voice/woofVoices.ts` reads the two voice vectors out of `voices.npz`. The port was checked
+against the Python reference of the same ONNX graphs: same text and seed give the same take,
+sample for sample within float32 rounding of the two runtimes. The licence asks apps to show
+"Voice by Underdog Woof" with a link to underdog.ai (the credits page does).
 
 ## Speech recognition
 

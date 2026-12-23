@@ -12,6 +12,7 @@
   import { m } from '#lib/paraglide/messages.js';
   import { settings, type RecognitionEngine } from '#lib/state/settings.svelte.js';
   import { barkSupported, prepareBark, unloadBark } from '#lib/voice/bark.js';
+  import { unloadWoof } from '#lib/voice/woof.js';
   import { runJob } from '#lib/audio/backgroundJobs.svelte.js';
   import { forgetWordAudio } from '#lib/audio/wordBank.svelte.js';
   import {
@@ -82,6 +83,7 @@
     supertonic3: () => voiceEngines.supertonic3.name,
     kokoro: () => voiceEngines.kokoro.name,
     kitten: () => voiceEngines.kitten.name,
+    woof: () => voiceEngines.woof.name,
     kartoffel: () => voiceEngines.kartoffel.name,
     edge: () => 'Edge',
   };
@@ -91,6 +93,7 @@
     supertonic3: () => voiceEngines.supertonic3.name,
     kokoro: () => voiceEngines.kokoro.name,
     kitten: () => voiceEngines.kitten.name,
+    woof: () => voiceEngines.woof.name,
     bark: () => m.ai_recognition_bark({}, { locale }),
     conversation: () => m.models_conversation({}, { locale }),
     wordAudio: () => m.models_group_word_audio({}, { locale }),
@@ -120,6 +123,7 @@
     supertonic3: 'supertonic3',
     kokoro: 'kokoro',
     kitten: 'kitten',
+    woof: 'woof',
   };
   // Engines that can speak the learning language on this device, plus the chosen one in any case.
   const voiceChoices = $derived(
@@ -154,6 +158,7 @@
     if (id === 'supertonic3') return m.voice_quality_supertonic3_hint({ size }, { locale });
     if (id === 'kokoro') return m.voice_quality_kokoro_hint({ size }, { locale });
     if (id === 'kitten') return m.voice_quality_kitten_hint({ size }, { locale });
+    if (id === 'woof') return m.voice_quality_woof_hint({}, { locale });
     if (id === 'kartoffel') return m.voice_quality_kartoffel_hint({ size }, { locale });
     if (id === 'edge') return m.voice_quality_edge_hint({}, { locale });
     return m.voice_quality_natural_hint({ size }, { locale });
@@ -300,6 +305,7 @@
       unloadNaturalVoices();
     if (group === 'kokoro' || group === 'kitten') unloadStyleTts();
     if (group === 'bark') unloadBark();
+    if (group === 'woof') unloadWoof();
     if (group === 'supertonic' || group === 'supertonic3') unloadSupertonic();
     if (group === 'conversation') unloadLocalModel();
     if (group === 'wordAudio') forgetWordAudio();

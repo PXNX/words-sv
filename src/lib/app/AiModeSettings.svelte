@@ -46,6 +46,7 @@
     supertonic3: () => voiceEngines.supertonic3.name,
     kokoro: () => voiceEngines.kokoro.name,
     kitten: () => voiceEngines.kitten.name,
+    woof: () => voiceEngines.woof.name,
     kartoffel: () => voiceEngines.kartoffel.name,
     edge: () => 'Edge',
   };

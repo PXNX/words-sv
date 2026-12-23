@@ -418,12 +418,15 @@ wired in" list instead (commit `bed3a0d`). What would unblock each:
       `verify-shake` proves every kept function identical; `/ort/` self-hosts it on the WebAssembly
       backend, and WebGPU or any trap falls back to the full CDN runtime. Re-record the trace when
       onnxruntime-web changes.
-- [ ] `LoyalAI/Underdog-Woof` (TTS, asked for on 2026-12-23): Loyal AI's 31.7 MB one-voice /
-      40.6 MB two-voice on-device model. It ships as Python + numpy weights; the browser runtime is
-      unpublished site JavaScript with no redistribution licence, the ONNX conversion is a Python
-      pipeline and `ldenoue/xn-ptts` is a Rust WebGPU runtime. Weights are CC-BY-NC-4.0 on Hugging
-      Face (the rights question was confirmed by the user). Unblocked by: a licensed browser
-      runtime or a JS/ONNX pipeline for its text frontend and audio decoder.
+- [x] `LoyalAI/Underdog-Woof` (TTS, asked for on 2026-12-23): done as the `woof` story voice. The
+      browser reads the community ONNX export (`masterofaudio2077/underdog-woof-onnx`) in
+      `voice/woof.worker.ts`: a prefill and a step graph for the speech transformer and one audio
+      decoder, 24 kHz, two voices (Juno, Mira). `voice/woofText.ts` is the text front end (a subset
+      of the reference normalizer: numbers, times, money, symbols, sentence splitting),
+      `voice/woofRandom.ts` its seeded noise and `voice/woofVoices.ts` the voice file reader. The
+      port matches the Python reference take for take within float32 rounding. Licence: Underdog
+      Non-Commercial 1.0 (the rights question was confirmed by the user); the credits page shows
+      "Voice by Underdog Woof" with a link to underdog.ai as it asks.
 - [x] `LoyalAI/Underdog-Bark-3.0` (ASR, asked for on 2026-12-23): Loyal AI's English speech
       recognition (the ONNX export is CC-BY-4.0). Done as the optional Bark recognizer: the int8
       transducer (`velddev/Underdog-Bark-3.0-sherpa-onnx`) runs on the app's own ONNX runtime in

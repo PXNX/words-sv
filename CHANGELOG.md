@@ -16,6 +16,7 @@ translated.
 
 #### voices
 
+- Woof joins the story voices for English: Conway Research's small two-voice model (Juno, Mira) runs on your device and reads numbers, dates and symbols the way people say them
 - Bark speech recognition: the speaking exercises can now hear you with Conway Research's Underdog Bark 3.0, an English model that runs entirely on your device and works offline (chosen in the settings, ~685 MB once); the browser's own recognizer stays the default
 
 ### Improved

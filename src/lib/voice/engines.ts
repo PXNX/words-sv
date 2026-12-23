@@ -29,7 +29,16 @@
 import type { Language } from '#lib/data/vocabulary.js';
 
 export type VoiceEngineId =
-  'standard' | 'natural' | 'recorded' | 'supertonic' | 'supertonic3' | 'kokoro' | 'kitten' | 'kartoffel' | 'edge';
+  | 'standard'
+  | 'natural'
+  | 'recorded'
+  | 'supertonic'
+  | 'supertonic3'
+  | 'kokoro'
+  | 'kitten'
+  | 'woof'
+  | 'kartoffel'
+  | 'edge';
 
 export type VoiceGender = 'female' | 'male';
 
@@ -280,6 +289,27 @@ export const voiceEngines: Record<VoiceEngineId, VoiceEngine> = {
     model: 'onnx-community/kitten-tts-nano-0.1-ONNX',
     licence: 'Apache-2.0',
     voices: kittenVoices,
+  },
+  // Underdog Woof (Conway Research): a small English character-level TTS with two voices, run in
+  // voice/woof.worker.ts on onnxruntime-web (the ONNX export of masterofaudio2077/underdog-woof-onnx).
+  // Underdog Non-Commercial 1.0; it asks that apps show "Voice by Underdog Woof" (see the credits).
+  woof: {
+    id: 'woof',
+    name: 'Woof',
+    runtime: 'model',
+    onDevice: true,
+    clips: true,
+    languages: ['en'],
+    fallback: 'natural',
+    tier: 'medium',
+    megabytes: 232,
+    memoryMB: 450,
+    model: 'masterofaudio2077/underdog-woof-onnx',
+    licence: 'Underdog Non-Commercial 1.0',
+    voices: [
+      { id: 'juno', name: 'Juno', gender: 'female' },
+      { id: 'mira', name: 'Mira', gender: 'female' },
+    ],
   },
   edge: {
     id: 'edge',
