@@ -262,7 +262,8 @@
     width: 100%;
     height: 100%;
   }
-  .who > :global(svg:last-child) {
+  /* The check mark beside him, which is not always there. */
+  .who > :global(.story-character + svg) {
     position: absolute;
     inset-block-end: 0.2rem;
     inset-inline-end: -1.2rem;
@@ -368,7 +369,7 @@
   }
   @media (prefers-reduced-motion: reduce) {
     .who,
-    .who > :global(svg:last-child) {
+    .who > :global(.story-character + svg) {
       animation: none;
     }
   }

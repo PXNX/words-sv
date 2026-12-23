@@ -32,6 +32,7 @@ translated.
 #### learning
 
 - The title of a reading text keeps its distance from the top edge and the round buttons
+- Tom stands at full size again on the repeat page when nothing is due
 - Brown labels are readable in the dark: the word in the gap of a test question, "Today you meet" in the conversation, the small headings in reading and more
 
 ## 2026-12-23
