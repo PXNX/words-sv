@@ -24,6 +24,13 @@ export default defineConfig({
       version: { pollInterval: 5 * 60 * 1000 },
       // src/service-worker.ts is built and registered by SvelteKit itself (served as /service-worker.js)
       adapter: adapter({ fallback: 'index.html' }),
+      prerender: {
+        // app.html points iOS at two files this deployment does not ship; every other 404 fails.
+        handleHttpError: ({ path, message }) => {
+          if (path === '/icons/wordcircle-152.png' || path === '/apple-app-site-association.json') return;
+          throw new Error(message);
+        },
+      },
     }),
     Icons({ compiler: 'svelte', autoInstall: false }),
 

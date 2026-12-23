@@ -23,7 +23,7 @@
     },
     { "handle": "filesystem" },
     {
-      "src": "/(circle(?:/definitions)?|wordle|hangman|anagram|pairs|scribble|taboo|vocab|sentence(?:/full)?|pronunciation|shadowing|speaking|conversation|alltag|grammar(?:/topics)?|stories|reading|listen|listening-lab|profile|invite|join|progress|repeat|stats|settings(?:/voices)?|script|changelog|placement|mock|dictionary|insights|admin|credits|privacy|imprint|terms|withdrawal)/?",
+      "src": "/(circle(?:/definitions)?|wordle|hangman|anagram|pairs|scribble|taboo|vocab|sentence(?:/full)?|pronunciation|shadowing|speaking|conversation|alltag|grammar(?:/topics)?|stories|reading|listen|listening-lab|profile|invite|join|progress|repeat|stats|settings(?:/voices)?|script|changelog|placement|mock|dictionary|insights|admin|credits|privacy|imprint|terms|withdrawal|docs(?:/[^/]+)?)/?",
       "dest": "/$1/index.html"
     },
     { "src": "/datenschutz/?", "status": 308, "headers": { "Location": "/privacy" } },

@@ -127,6 +127,18 @@ export const pages: Record<string, PageMeta> = {
     kicker: 'Versionen',
     icon: 'update-rounded',
   },
+  '/docs': {
+    title: 'Dokumentation',
+    description: 'Wie WordCircle funktioniert: Stimmen, Offline-Nutzung, Experimente und mehr, direkt in der App.',
+    kicker: 'Doku',
+    icon: 'description-rounded',
+  },
+  '/docs/[slug]': {
+    title: 'Dokumentation',
+    description: 'Eine technische Seite aus dem WordCircle-Projekt, direkt in der App gelesen.',
+    kicker: 'Doku',
+    icon: 'description-rounded',
+  },
   '/sentence': {
     title: 'Kurzer Satz',
     description: 'Schreibe ein oder zwei deutsche Sätze zu einem Thema und lass sie bewerten.',

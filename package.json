@@ -43,6 +43,7 @@
     "@types/pg": "^8.23.1",
     "@types/web-push": "^3.6.4",
     "daisyui": "^5.8.3",
+    "marked": "^18.4.4",
     "potrace": "^2.1.8",
     "svelte": "~5.60.2",
     "svelte-check": "^4.8.1",

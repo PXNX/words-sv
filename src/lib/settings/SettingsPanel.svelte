@@ -43,6 +43,7 @@
   import IconInfo from '~icons/material-symbols/info-rounded';
   import IconVoices from '~icons/material-symbols/graphic-eq-rounded';
   import IconUpdate from '~icons/material-symbols/update-rounded';
+  import IconDocs from '~icons/material-symbols/description-rounded';
   import IconChevronRight from '~icons/material-symbols/chevron-right-rounded';
   import IconDark from '~icons/material-symbols/dark-mode-rounded';
   import IconLight from '~icons/material-symbols/light-mode-rounded';
@@ -460,6 +461,12 @@
         >
         <IconChevronRight aria-hidden="true" class="rtl:rotate-180" />
       </button>
+      <a class="settings-nav" href="/docs"
+        ><IconDocs aria-hidden="true" /><span>{m.settings_docs({}, locale)}</span><IconChevronRight
+          aria-hidden="true"
+          class="rtl:rotate-180"
+        /></a
+      >
       <div class="settings-donate"><DonateButton /></div>
       <nav class="settings-legal" aria-label={m.legal_nav({}, locale)}>
         <a href="/imprint">{m.legal_imprint({}, locale)}</a><a href="/privacy">{m.legal_privacy({}, locale)}</a><a

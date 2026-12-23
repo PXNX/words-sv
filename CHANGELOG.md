@@ -14,6 +14,10 @@ translated.
 
 ### New
 
+#### site
+
+- Documentation in the app: a Documentation entry in the settings opens the project's technical pages (voice engines, offline use, experiments, right-to-left, TTS research) as readable pages
+
 #### voices
 
 - Woof joins the story voices for English: Conway Research's small two-voice model (Juno, Mira) runs on your device and reads numbers, dates and symbols the way people say them
