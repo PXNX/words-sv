@@ -26,6 +26,7 @@
   import type { RoomSession } from './roomSession.svelte.js';
   import type { RaceReport } from './races/race.js';
   import PlayerFace from './PlayerFace.svelte';
+  import RaceLanes from './RaceLanes.svelte';
   import ReactionBar from './ReactionBar.svelte';
   import StagePlay from './StagePlay.svelte';
   import IconSync from '~icons/material-symbols/progress-activity';
@@ -39,6 +40,20 @@
   const race = $derived<RaceGame | null>(isStageGame(room.game) ? null : room.game);
   const watching = $derived(session.me !== null && !session.me.playing);
   const done = $derived(session.me?.done === true);
+
+  // Whoever is done sees their board a moment longer, then how the others get on.
+  const LAST_LOOK_MS = 2200;
+  let atStands = $state(false);
+  const match = $derived(room.match);
+  $effect(() => {
+    match;
+    if (!done || race === null) {
+      atStands = false;
+      return;
+    }
+    const timer = setTimeout(() => (atStands = true), LAST_LOOK_MS);
+    return () => clearTimeout(timer);
+  });
 
   const vocabulary = $derived<RaceVocabulary>({
     level: isVocabularyLevel(room.level) ? room.level : 'a1',
@@ -126,8 +141,11 @@
     {:then module}
       {#if room.turn && isStageGame(room.game)}
         <StagePlay {session} turn={room.turn} game={room.game} {vocabulary} {language} live={untilStart <= 0} />
-      {:else if watching}
-        <p class="waiting" role="status">{m.room_watch({}, locale)}</p>
+      {:else if watching || atStands}
+        <div class="stands">
+          <p role="status">{watching ? m.room_watch({}, locale) : m.room_done({}, locale)}</p>
+          <RaceLanes players={ranked} me={room.me} />
+        </div>
       {:else if module && race}
         {@const Race = module.default}
         {#key room.match}
@@ -147,7 +165,7 @@
     {:catch}
       <p class="waiting" role="alert">{m.room_error_server({}, locale)}</p>
     {/await}
-    {#if race && !watching && (done || left <= 0)}
+    {#if race && !watching && !atStands && (done || left <= 0)}
       <p class="finished" role="status">{done ? m.room_done({}, locale) : m.room_time_up({}, locale)}</p>
     {/if}
     {#if !watching}
@@ -225,6 +243,27 @@
     height: 1.6rem;
     animation: startup-spin 1s linear infinite;
   }
+  .stands {
+    display: grid;
+    align-content: center;
+    gap: 1.4rem;
+    flex: 1;
+    padding-block-end: 3rem;
+    animation: stands-in 0.4s var(--ease-out);
+  }
+  @keyframes stands-in {
+    from {
+      opacity: 0;
+      translate: 0 1rem;
+    }
+  }
+  .stands p {
+    margin: 0;
+    font-size: var(--text-lg);
+    font-weight: 900;
+    text-align: center;
+    text-wrap: balance;
+  }
   .finished {
     position: sticky;
     inset-block-end: 0.5rem;
@@ -243,6 +282,7 @@
   }
   @media (prefers-reduced-motion: reduce) {
     .row i,
+    .stands,
     .finished,
     .waiting :global(svg) {
       animation: none;

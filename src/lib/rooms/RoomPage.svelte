@@ -42,7 +42,8 @@
 
   const invited = $derived(cleanCode(page.url.searchParams.get('room') ?? '').length === CODE_LENGTH);
   const room = $derived(session.room);
-  const playing = $derived(room?.phase === 'playing');
+  const closed = $derived(session.connection === 'closed');
+  const playing = $derived(!closed && room?.phase === 'playing');
 
   // A finished match counts for the day like the same game alone. Only one that ended while the page was
   // open: a reload of the result does not count it again.
@@ -159,7 +160,7 @@
     {#if session.connection === 'offline'}
       <p class="offline" role="status"><IconOffline aria-hidden="true" />{m.room_offline({}, locale)}</p>
     {/if}
-    {#if session.connection === 'closed'}
+    {#if closed}
       <div class="closed">
         <span class="face" aria-hidden="true"><StoryCharacter id="lilith" mood="sad" /></span>
         <h2>{m.room_closed({}, locale)}</h2>

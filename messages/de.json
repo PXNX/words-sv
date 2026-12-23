@@ -1647,5 +1647,6 @@
   "room_got_it": "{name} hat es!",
   "room_not_in_list": "Dieses Wort kenne ich nicht",
   "room_shuffle": "Buchstaben mischen",
-  "room_draw": "Zeichne dieses Wort"
+  "room_draw": "Zeichne dieses Wort",
+  "room_tie": "Unentschieden!"
 }

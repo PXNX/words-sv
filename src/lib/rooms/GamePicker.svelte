@@ -69,7 +69,7 @@
     gap: 0.15rem;
     min-width: 0;
     min-height: 6.2rem;
-    padding: 0.55rem 0.25rem;
+    padding: 0.55rem 0.1rem;
     border: 2px solid var(--play-line);
     border-radius: 1rem 0.75rem 0.95rem 0.8rem;
     background: color-mix(in srgb, var(--colour) 10%, var(--surface));
@@ -85,7 +85,7 @@
   }
   .game b {
     max-width: 100%;
-    font-size: 0.84rem;
+    font-size: clamp(0.74rem, 3.2vw, 0.84rem);
     line-height: 1.15;
     overflow-wrap: anywhere;
   }

@@ -337,8 +337,9 @@ export function createRooms({
     const played = room.players.filter((player) => player.playing);
     played.sort((a, b) => b.score - a.score || (a.finishedAt ?? Infinity) - (b.finishedAt ?? Infinity) || a.id - b.id);
     room.ranking = played.map((player) => player.id);
-    const [best] = played;
-    if (best && best.score > 0) best.wins += 1;
+    // Equal points share the win: whoever was quicker is only listed first.
+    const best = played[0]?.score ?? 0;
+    if (best > 0) for (const player of played) if (player.score === best) player.wins += 1;
     bump(room);
   }
 

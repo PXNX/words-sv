@@ -146,6 +146,18 @@ describe('a race', () => {
     expect(players.map((player) => player.wins)).toEqual([0, 1, 0]);
   });
 
+  it('gives a tie to everybody who has the best score, and nobody a win for zero points', () => {
+    const play = (scores: number[]) => {
+      const { rooms, room, players, wait } = table('anagram', scores.length);
+      rooms.start(room, players[0]!);
+      wait(COUNTDOWN_MS);
+      scores.forEach((score, at) => rooms.progress(room, players[at]!, report(room, score, true)));
+      return players.map((player) => player.wins);
+    };
+    expect(play([300, 100, 300])).toEqual([1, 0, 1]);
+    expect(play([0, 0])).toEqual([0, 0]);
+  });
+
   it('ends when the time is up, counting a last report that was on its way', () => {
     const { rooms, room, players, wait } = table('quiz');
     rooms.start(room, players[0]!);

@@ -21,17 +21,18 @@
       .map((id) => room.players.find((player) => player.id === id))
       .filter((player): player is RoomPlayer => player !== undefined),
   );
-  const winner = $derived(ranking[0] && ranking[0].score > 0 ? ranking[0] : null);
-  const iWon = $derived(winner?.id === room.me);
+  /** Equal points share a place, so a tie has more than one winner. */
+  const placeOf = (player: RoomPlayer) => 1 + ranking.filter(({ score }) => score > player.score).length;
+  const winners = $derived(ranking.filter((player) => player.score > 0 && placeOf(player) === 1));
+  const winner = $derived(winners[0] ?? null);
+  const iWon = $derived(winners.some(({ id }) => id === room.me));
   const host = $derived(room.players.find((player) => player.id === room.host)?.name ?? '');
   const canStart = $derived(session.present.length >= 2);
   // Second on the left, first in the middle, third on the right, like on a real podium.
   const steps = $derived(
-    [
-      { player: ranking[1], place: 2 },
-      { player: ranking[0], place: 1 },
-      { player: ranking[2], place: 3 },
-    ].filter((step): step is { player: RoomPlayer; place: number } => step.player !== undefined),
+    [ranking[1], ranking[0], ranking[2]]
+      .filter((player) => player !== undefined)
+      .map((player) => ({ player, place: placeOf(player) })),
   );
 
   $effect(() => {
@@ -48,11 +49,13 @@
 
 <div class="result">
   <h2 dir="auto">
-    {winner
-      ? iWon
-        ? m.room_you_win({}, locale)
-        : m.room_wins({ name: winner.name }, locale)
-      : m.room_time_up({}, locale)}
+    {winner === null
+      ? m.room_time_up({}, locale)
+      : winners.length > 1
+        ? m.room_tie({}, locale)
+        : iWon
+          ? m.room_you_win({}, locale)
+          : m.room_wins({ name: winner.name }, locale)}
   </h2>
   <div class="podium">
     <ConfettiBurst active={iWon} />
@@ -76,14 +79,14 @@
     <ol class="rest" start="4">
       {#each ranking.slice(3) as player, at (player.id)}
         <li style:--at={at} class:me={player.id === room.me}>
-          <b>{num(at + 4)}</b><span dir="auto">{player.name}</span><span
+          <b>{num(placeOf(player))}</b><span dir="auto">{player.name}</span><span
             >{m.room_points({ points: num(player.score) }, locale)}</span
           >
         </li>
       {/each}
     </ol>
   {/if}
-  {#if winner && winner.wins > 1}<p class="wins" dir="auto">
+  {#if winner && winners.length === 1 && winner.wins > 1}<p class="wins" dir="auto">
       {winner.name}: {m.room_total_wins({ count: num(winner.wins) }, locale)}
     </p>{/if}
   <div class="actions">
