@@ -38,6 +38,11 @@
     answers: days.reduce((sum, day) => sum + day.answers, 0),
     activeDays: days.filter((day) => day.answers > 0).length,
   });
+  const activitySummary = $derived(
+    totals.activeDays === 1
+      ? m.insights_activity_one_day({ answers: num(totals.answers) }, locale)
+      : m.insights_activity_summary({ answers: num(totals.answers), days: num(totals.activeDays) }, locale),
+  );
   const rates = $derived(returnRates(mine));
   const modes = $derived(modeAccuracy(mine));
   const pictures = $derived(presentationReport(mine, 'image'));
@@ -127,11 +132,7 @@
 
   <section class="panel-play" aria-labelledby="insights-activity">
     <h2 id="insights-activity">{m.insights_activity({}, locale)}</h2>
-    <div
-      class="heat"
-      role="img"
-      aria-label={m.insights_activity_summary({ answers: num(totals.answers), days: num(totals.activeDays) }, locale)}
-    >
+    <div class="heat" role="img" aria-label={activitySummary}>
       {#each weeks as week, index (index)}
         <div class="heat-week">
           {#each week as day (day.key)}
@@ -145,7 +146,7 @@
       {/each}
     </div>
     <p class="insights-note">
-      {m.insights_activity_summary({ answers: num(totals.answers), days: num(totals.activeDays) }, locale)}
+      {activitySummary}
     </p>
     <dl class="insights-facts">
       <div>
@@ -291,8 +292,14 @@
   @media (min-width: 900px) {
     .insights {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: repeat(7, max-content) 1fr;
       align-items: start;
       column-gap: 1rem;
+    }
+    /* The memory map is by far the tallest: it takes the second column, the rest stacks beside it. */
+    .insights > :global(.memory) {
+      grid-row: 3 / span 6;
+      grid-column: 2;
     }
     .insights > header,
     .insights > .insights-lead {
