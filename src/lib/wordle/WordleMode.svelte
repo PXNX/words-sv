@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { logAnswer } from '#lib/progress/eventLog.js';
+  import { logAnswer, readEvents } from '#lib/progress/eventLog.js';
   import { num } from '#lib/format/num.svelte.js';
   import { evaluateWordleGuess, fiveLetterWords, isValidWordleGuess, normalizePlayableWord } from './wordleWords';
   import { readWordleState, WORDLE_STATE_KEY, writeWordleState } from './wordleState';
@@ -15,6 +15,8 @@
   import WordleGrid from './WordleGrid.svelte';
   import WordleKeyboard from './WordleKeyboard.svelte';
   import WordleScenery from './WordleScenery.svelte';
+  import WordleTries from './WordleTries.svelte';
+  import { triesHistogram } from './wordleTries';
   import { m } from '#lib/paraglide/messages.js';
   import { learnLocale } from '#lib/i18n/messages.js';
   import { haptic } from '#lib/feedback/haptics.js';
@@ -80,6 +82,8 @@
   let invalidTimer: ReturnType<typeof setTimeout> | undefined;
   // The row that was just checked flips tile by tile; restored rows show at once.
   let revealRow = $state(-1);
+  // How many tries earlier words of this length took, read from the learning log when a word is solved.
+  let history = $state.raw<number[] | null>(null);
   // Read out by screen readers after each checked row; the tiles alone would be five bare letters.
   let announcement = $state('');
 
@@ -157,6 +161,7 @@
     explanationWord = null;
     invalid = false;
     revealRow = -1;
+    history = null;
     announcement = '';
     if (typeof localStorage !== 'undefined') localStorage.removeItem(WORDLE_STATE_KEY);
   }
@@ -231,7 +236,13 @@
         score: normalized === target ? (maxAttempts + 1 - entries.length) / maxAttempts : 0,
       });
     if (normalized === target) {
-      if (!practiceActive) winCombo += 1;
+      if (!practiceActive) {
+        winCombo += 1;
+        const solved = normalized;
+        void readEvents().then((events) => {
+          if (target === solved) history = triesHistogram(events, language, wordLength);
+        });
+      }
       announcement = `${row}. ${labels.win} ${solvedLabel}`;
       onWin(entries.length);
     } else if (entries.length >= maxAttempts) {
@@ -403,14 +414,6 @@
           </div>
         {/if}
       </div>
-      {#if winCombo >= 2}
-        {#key winCombo}
-          <p class="wordle-combo" aria-live="polite">
-            <IconFire class="wordle-combo-icon" aria-hidden="true" />
-            {m.game_combo({ count: String(winCombo) }, { locale: settings.interfaceLocale })}
-          </p>
-        {/key}
-      {/if}
     </header>
 
     {#if practiceActive && tutorialRound}
@@ -464,6 +467,14 @@
           <span class="wordle-reg tr" aria-hidden="true"></span>
           <span class="wordle-reg bl" aria-hidden="true"></span>
           <span class="wordle-reg br" aria-hidden="true"></span>
+          {#if winCombo >= 2}
+            {#key winCombo}
+              <p class="wordle-combo" aria-live="polite">
+                <IconFire class="wordle-combo-icon" aria-hidden="true" />
+                {m.game_combo({ count: num(winCombo) }, { locale: settings.interfaceLocale })}
+              </p>
+            {/key}
+          {/if}
           <WordleGrid
             rows={maxAttempts}
             {wordLength}
@@ -502,6 +513,9 @@
           {notice}
         </p>
         <p class="sr-only" aria-live="polite">{announcement}</p>
+      </div>
+
+      <div class="wordle-keys grid">
         {#if answer}
           <div class="wordle-result" style:--reveal-delay={revealDelay}>
             <ConfettiBurst active={won} />
@@ -527,6 +541,7 @@
                 rel="noreferrer">Wiktionary</a
               >
             </p>
+            {#if history}<WordleTries counts={history} current={entries.length} />{/if}
             <button
               class="wordle-replay btn-play btn-play-go mt-[.35rem] disabled:cursor-wait disabled:opacity-80"
               onclick={continueRound}
@@ -540,20 +555,17 @@
               <span>{labels.again}</span>
             </button>
           </div>
+        {:else}
+          <WordleKeyboard
+            {language}
+            marks={keyboardMarks}
+            ariaLabel={labels.input}
+            {markLabels}
+            removeLabel={deleteLabel}
+            onPress={press}
+            onRemove={removeLetter}
+          />
         {/if}
-      </div>
-
-      <div class="wordle-keys grid">
-        <WordleKeyboard
-          {language}
-          marks={keyboardMarks}
-          disabled={roundOver}
-          ariaLabel={labels.input}
-          {markLabels}
-          removeLabel={deleteLabel}
-          onPress={press}
-          onRemove={removeLetter}
-        />
       </div>
     {/if}
   </div>
@@ -563,12 +575,15 @@
   /* The stage: a letterpress workshop. The scenery sits behind, the play pieces above it. */
   .wordle-world {
     position: relative;
+    container: wordle / size;
     background: linear-gradient(180deg, #f1e9d9, #fffdf7 72%);
   }
   :global(html.dark) .wordle-world {
     background: linear-gradient(180deg, #213a5d, #172a45);
   }
   .wordle-inner {
+    /* What the sheet leaves for the rows once the head and the keys have their place. */
+    --board-room: calc(100cqb - 25.5rem);
     position: relative;
     isolation: isolate;
     display: grid;
@@ -751,6 +766,9 @@
   .wordle-result-kicker.won {
     color: var(--color-success);
   }
+  :global(html.dark) :is(.wordle-result-kicker, .wordle-seal).won {
+    color: color-mix(in srgb, var(--color-success) 50%, #fffdf7);
+  }
   .wordle-result-word {
     color: var(--text);
   }
@@ -776,15 +794,21 @@
       rotate: 6deg;
     }
   }
+  /* A sticker on the tray's edge, so a combo never pushes the board down. */
   .wordle-combo {
+    position: absolute;
+    inset-block-start: -1rem;
+    inset-inline-end: -0.5rem;
+    z-index: 2;
     margin: 0;
+    rotate: 4deg;
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
     padding: 0.28rem 0.75rem;
     border: 2px solid #d97706;
     border-radius: 999px;
-    background: rgba(251, 191, 36, 0.18);
+    background: #fdeec2;
     color: #92400e;
     font-size: 0.8rem;
     font-weight: 900;
@@ -798,7 +822,7 @@
     flex: none;
   }
   :global(html.dark) .wordle-combo {
-    background: rgba(251, 191, 36, 0.14);
+    background: #3a3a44;
     color: #fcd34d;
     border-color: #f59e0b;
   }
@@ -816,25 +840,38 @@
     }
   }
 
-  /* A desktop sheet is wide enough to put the keyboard beside the board instead of under it;
-     below this width the stacked phone layout stays exactly as it is. */
-  @media (min-width: 1200px) {
+  .wordle-keys {
+    justify-items: center;
+  }
+  .wordle-keys > :global(.wordle-keyboard) {
+    width: 100%;
+  }
+  /* On a bigger sheet the head moves up between the corner buttons and the keys are taller. */
+  @container wordle (min-width: 40rem) {
     .wordle-inner {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      --board-room: calc(100cqb - 29.4rem);
+      padding-block-start: 0.7rem;
+    }
+  }
+  /* A wide but low one has no height for both: the keys go beside the board instead of under it. */
+  @container wordle (min-width: 44rem) and (max-height: 44rem) {
+    .wordle-inner {
+      --board-room: calc(100cqb - 11.5rem);
+      grid-template-columns: auto minmax(0, 1fr);
       grid-template-rows: auto 1fr;
-      column-gap: clamp(1.5rem, 4vw, 3rem);
+      column-gap: clamp(1.2rem, 4cqi, 3rem);
     }
     .wordle-head {
       grid-column: 1 / -1;
     }
-    .wordle-play {
-      grid-column: 1;
-      grid-row: 2;
-    }
     .wordle-keys {
-      grid-column: 2;
-      grid-row: 2;
       align-content: center;
+    }
+  }
+  /* A small phone keeps the end of a round on one screen without the chart. */
+  @container wordle (max-width: 44rem) and (max-height: 43rem) {
+    .wordle-result :global(.wordle-tries-chart) {
+      display: none;
     }
   }
 

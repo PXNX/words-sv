@@ -126,11 +126,15 @@
     }
   }
 
-  /* Tiles take the room there is: as wide as the word allows, as high as the rows leave above the keys. */
+  /* Tiles take the room there is: as wide as the word allows, as high as the rows leave above the keys.
+     A page that knows its own height says so with --board-room. */
   .wordle-grid {
     --tile: clamp(
       1.55rem,
-      min(calc((min(100vw, 40rem) - 5.5rem) / var(--letters)), calc((100svh - 25.5rem) / var(--rows))),
+      min(
+        calc((min(100vw, 40rem) - 5.5rem) / var(--letters)),
+        calc((var(--board-room, 100svh - 25.5rem)) / var(--rows))
+      ),
       3.5rem
     );
   }
