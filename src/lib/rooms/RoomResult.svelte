@@ -21,11 +21,12 @@
       .map((id) => room.players.find((player) => player.id === id))
       .filter((player): player is RoomPlayer => player !== undefined),
   );
-  /** Equal points share a place, so a tie has more than one winner. */
+  /** Equal points share a place. */
   const placeOf = (player: RoomPlayer) => 1 + ranking.filter(({ score }) => score > player.score).length;
-  const winners = $derived(ranking.filter((player) => player.score > 0 && placeOf(player) === 1));
-  const winner = $derived(winners[0] ?? null);
-  const iWon = $derived(winners.some(({ id }) => id === room.me));
+  const best = $derived(ranking.filter((player) => player.score > 0 && placeOf(player) === 1));
+  /** A tie at the top has no winner: no win counted, no crown, no confetti. */
+  const winner = $derived(best.length === 1 ? best[0]! : null);
+  const iWon = $derived(winner?.id === room.me);
   const host = $derived(room.players.find((player) => player.id === room.host)?.name ?? '');
   const canStart = $derived(session.present.length >= 2);
   // Second on the left, first in the middle, third on the right, like on a real podium.
@@ -49,10 +50,10 @@
 
 <div class="result">
   <h2 dir="auto">
-    {winner === null
-      ? m.room_time_up({}, locale)
-      : winners.length > 1
-        ? m.room_tie({}, locale)
+    {best.length > 1
+      ? m.room_tie({}, locale)
+      : winner === null
+        ? m.room_time_up({}, locale)
         : iWon
           ? m.room_you_win({}, locale)
           : m.room_wins({ name: winner.name }, locale)}
@@ -66,7 +67,7 @@
           me={player.id === room.me}
           size={place === 1 ? 'lg' : 'md'}
           showScore={false}
-          leader={place === 1 && winner !== null}
+          leader={player.id === winner?.id}
           mood={place === 1 ? 'happy' : 'neutral'}
           reaction={session.reactions[player.id] ?? null}
         />
@@ -86,7 +87,7 @@
       {/each}
     </ol>
   {/if}
-  {#if winner && winners.length === 1 && winner.wins > 1}<p class="wins" dir="auto">
+  {#if winner && winner.wins > 1}<p class="wins" dir="auto">
       {winner.name}: {m.room_total_wins({ count: num(winner.wins) }, locale)}
     </p>{/if}
   <div class="actions">

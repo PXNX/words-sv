@@ -67,7 +67,8 @@
   const ranked = $derived(
     room.players.filter((player) => player.playing).toSorted((a, b) => b.score - a.score || a.id - b.id),
   );
-  const leader = $derived(ranked[0] && ranked[0].score > 0 ? ranked[0].id : null);
+  // Nobody wears the crown while the lead is shared.
+  const leader = $derived(ranked[0] && ranked[0].score > (ranked[1]?.score ?? 0) ? ranked[0].id : null);
 
   const BUBBLE_MS = 3200;
   // What was guessed before the page opened is old news; anything newer pops up over its player.
