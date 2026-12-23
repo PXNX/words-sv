@@ -145,6 +145,8 @@ html.dark :where(.text-error) {
   --sun: oklch(0.775 0.15 79);
   --sun-soft: oklch(0.92 0.075 88);
   --clay: oklch(0.56 0.105 50);
+  /* The same brown as text: the clay itself disappears on dark paper. */
+  --clay-text: var(--clay);
   --go: oklch(0.545 0.115 152);
   --go-soft: oklch(0.93 0.05 152);
   --no: oklch(0.545 0.15 26);
@@ -189,6 +191,7 @@ html.dark {
   --text-soft: color-mix(in oklch, var(--paper) 72%, transparent);
   --line: var(--ink-deep);
   --line-soft: color-mix(in oklch, var(--paper) 20%, transparent);
+  --clay-text: oklch(0.76 0.1 55);
   --skill-hear: oklch(0.76 0.1 235);
   --skill-read: oklch(0.76 0.1 55);
   --skill-speak: oklch(0.78 0.11 5);

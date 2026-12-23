@@ -794,7 +794,7 @@
     color: #c0392b;
   }
   .exam-stamp-skip {
-    color: #a45e38;
+    color: var(--clay-text);
   }
   @keyframes exam-stamp-in {
     from {
@@ -830,8 +830,8 @@
     display: inline-block;
     min-width: 2.6rem;
     padding: 0 0.3rem;
-    border-bottom: 2px solid #a45e38;
-    color: #a45e38;
+    border-bottom: 2px solid var(--clay-text);
+    color: var(--clay-text);
   }
   .exam-options {
     display: grid;

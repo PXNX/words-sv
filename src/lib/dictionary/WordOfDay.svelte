@@ -197,7 +197,7 @@
     overflow-wrap: anywhere;
   }
   .home-word-article {
-    color: var(--clay);
+    color: var(--clay-text);
   }
   .home-word-type {
     margin: 0;

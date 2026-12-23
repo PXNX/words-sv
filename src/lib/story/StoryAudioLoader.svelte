@@ -183,7 +183,7 @@
     margin: 0;
   }
   .story-loader-level {
-    color: var(--clay);
+    color: var(--clay-text);
     font-size: var(--text-xs);
     font-weight: 900;
     letter-spacing: 0.12em;
@@ -220,7 +220,7 @@
   }
   .story-loader-progress {
     width: min(100%, 18rem);
-    color: var(--clay);
+    color: var(--clay-text);
   }
   .story-loader-meta {
     display: flex;

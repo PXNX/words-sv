@@ -1128,7 +1128,7 @@
   .home-surprise :global(.home-continue-arrow) {
     width: 1.1rem;
     height: 1.1rem;
-    color: var(--clay);
+    color: var(--clay-text);
     transition: translate 0.2s ease;
   }
   .home-surprise {

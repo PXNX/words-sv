@@ -364,7 +364,7 @@
   }
   .welcome-kicker {
     margin: 0;
-    color: #a45e38;
+    color: var(--clay-text);
     font-family: 'DM Sans', sans-serif;
     font-size: 0.84rem;
     font-weight: 900;
@@ -602,7 +602,7 @@
     text-align: start;
   }
   .welcome-field span {
-    color: #a45e38;
+    color: var(--clay-text);
     font-size: 0.8125rem;
     font-weight: 900;
     letter-spacing: 0.08em;

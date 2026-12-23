@@ -141,14 +141,14 @@
     border-radius: 0.8rem;
     border: 1px solid rgba(230, 165, 39, 0.56);
     background: rgba(230, 165, 39, 0.08);
-    color: #172a45;
+    color: var(--text);
     font-family: 'DM Sans', sans-serif;
     font-size: 0.84rem;
     font-weight: 800;
     letter-spacing: 0.05em;
   }
   .tutorial-practice-hint strong {
-    color: #a45e38;
+    color: var(--clay-text);
     font-size: 0.8125rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;

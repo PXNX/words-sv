@@ -1124,7 +1124,7 @@
     border: 3px double currentColor;
     border-radius: 0.5rem;
     background: rgba(255, 253, 247, 0.65);
-    color: #a45e38;
+    color: var(--clay-text);
     opacity: 0.92;
     rotate: -7deg;
     transform-origin: 50% 60%;
@@ -1137,10 +1137,16 @@
     color: #256b3c;
   }
   .taboo-stamp-close {
-    color: #a45e38;
+    color: var(--clay-text);
   }
   .taboo-stamp-fail {
     color: #a33027;
+  }
+  :global(html.dark) .taboo-stamp-pass {
+    color: var(--skill-grammar);
+  }
+  :global(html.dark) .taboo-stamp-fail {
+    color: var(--skill-speak);
   }
   .taboo-stamp-stars {
     font-size: 0.55rem;

@@ -1246,7 +1246,7 @@
     opacity: 0.7;
   }
   .talk-model a {
-    color: #a45e38;
+    color: var(--clay-text);
     text-decoration: underline;
     text-underline-offset: 2px;
   }

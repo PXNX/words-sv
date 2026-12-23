@@ -334,7 +334,7 @@
     grid-row: 2;
     place-self: center;
     padding: 1.25rem;
-    color: var(--clay);
+    color: var(--clay-text);
     font-size: 0.9rem;
     font-weight: 800;
     text-align: center;

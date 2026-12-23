@@ -1076,7 +1076,7 @@
   }
   .quiz-cue {
     margin: 0;
-    color: var(--clay);
+    color: var(--clay-text);
     font-size: var(--text-xs);
     font-weight: 800;
     line-height: 1.35;

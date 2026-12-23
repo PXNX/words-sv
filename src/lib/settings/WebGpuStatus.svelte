@@ -114,7 +114,7 @@
   /* Matches the section sub-headings (settings-sub), first in its section so without the divider. */
   .webgpu-title {
     margin: 0 0 0.4rem;
-    color: #a45e38;
+    color: var(--clay-text);
     font-size: 0.8125rem;
     font-weight: 900;
     letter-spacing: 0.12em;

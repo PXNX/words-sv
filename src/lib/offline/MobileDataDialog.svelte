@@ -96,7 +96,7 @@
     height: 2.8rem;
     border-radius: 50%;
     background: rgba(230, 165, 39, 0.2);
-    color: #a45e38;
+    color: var(--clay-text);
   }
   .data-icon :global(svg) {
     width: 1.5rem;

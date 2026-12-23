@@ -143,7 +143,7 @@
   }
   .quick-placement :global(.welcome-kicker) {
     margin: 0;
-    color: #a45e38;
+    color: var(--clay-text);
     font-family: 'DM Sans', sans-serif;
     font-size: 0.84rem;
     font-weight: 900;

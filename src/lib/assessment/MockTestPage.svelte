@@ -939,9 +939,11 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 0.75rem;
+    /* The stairs stand on it. */
+    margin-block-start: -0.75rem;
     padding: 0.9rem 0.8rem 1rem;
     border: 2px solid var(--play-line);
-    border-radius: 12px 8px 14px 9px;
+    border-radius: 0 0 14px 9px;
     background: var(--surface);
     box-shadow: 0 4px 0 var(--play-line);
   }
@@ -1342,8 +1344,8 @@
     display: inline-block;
     min-width: 2.6rem;
     padding: 0 0.3rem;
-    border-bottom: 2px solid #a45e38;
-    color: #a45e38;
+    border-bottom: 2px solid var(--clay-text);
+    color: var(--clay-text);
   }
   .mock-listen {
     justify-self: center;
@@ -1599,7 +1601,7 @@
   }
   .mock-text-box h3 {
     margin: 0.5rem 0 0.2rem;
-    color: #a45e38;
+    color: var(--clay-text);
     font-size: 0.9rem;
     font-weight: 900;
     letter-spacing: 0.06em;
@@ -1705,7 +1707,7 @@
   .mock-transcript.listening::after {
     content: '▌';
     margin-inline-start: 0.15rem;
-    color: #a45e38;
+    color: var(--clay-text);
     animation: mock-caret 1s steps(1) infinite;
   }
   @keyframes mock-caret {

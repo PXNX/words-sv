@@ -947,10 +947,10 @@
   .reading-shelf summary :global(svg) {
     width: 1rem;
     height: 1rem;
-    color: #a45e38;
+    color: var(--clay-text);
   }
   .reading-shelf summary small {
-    color: #a45e38;
+    color: var(--clay-text);
     font-size: 0.8125rem;
     font-weight: 900;
   }
@@ -990,7 +990,7 @@
   }
   .reading-shelf-level {
     min-width: 1.5rem;
-    color: #a45e38;
+    color: var(--clay-text);
     font-family: 'DM Sans', sans-serif;
     font-size: 0.8125rem;
     font-weight: 900;
@@ -1121,7 +1121,7 @@
     display: none;
   }
   .reading-words summary small {
-    color: #a45e38;
+    color: var(--clay-text);
     font-size: 0.8125rem;
     font-weight: 900;
   }
@@ -1386,7 +1386,7 @@
   }
   .word-sheet-heading p {
     margin: 0;
-    color: #a45e38;
+    color: var(--clay-text);
     font-family: 'DM Sans', sans-serif;
     font-size: 0.8125rem;
     font-weight: 900;
@@ -1546,7 +1546,7 @@
     flex: 1 1 10rem;
     padding: 0.5rem 0.6rem;
     border-radius: 0.65rem;
-    color: #a45e38;
+    color: var(--clay-text);
     font-family: 'DM Sans', sans-serif;
     font-size: 0.84rem;
     font-weight: 900;
