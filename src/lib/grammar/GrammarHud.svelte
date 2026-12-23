@@ -4,9 +4,11 @@
   room - the daily streak.
 -->
 <script lang="ts">
+  import { onMount } from 'svelte';
   import { num } from '#lib/format/num.svelte.js';
   import { m } from '#lib/paraglide/messages.js';
   import { settings } from '#lib/state/settings.svelte.js';
+  import { holdPopups } from '#lib/play/playing.svelte.js';
   import { comboHeat } from '#lib/play/run.js';
   import type { PlayRun } from '#lib/play/run.svelte.js';
   import ScorePop from '#lib/play/ScorePop.svelte';
@@ -22,6 +24,9 @@
   const locale = $derived(settings.interfaceLocale);
   const streakDays = $derived(settings.streak.streakCount);
   const heat = $derived(comboHeat(run.combo));
+
+  // The labels are there as long as the round runs.
+  onMount(holdPopups);
 </script>
 
 <div class="grammar-hud flex flex-wrap items-center justify-center gap-x-[0.45rem] gap-y-[0.4rem] w-full">

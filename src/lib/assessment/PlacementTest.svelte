@@ -7,6 +7,7 @@
 <script lang="ts">
   import { num } from '#lib/format/num.svelte.js';
   import { onDestroy, onMount } from 'svelte';
+  import { holdPopups } from '#lib/play/playing.svelte.js';
   import { fly, scale } from 'svelte/transition';
   import { backOut } from 'svelte/easing';
   import { prefersReducedMotion } from 'svelte/motion';
@@ -68,6 +69,9 @@
   let revealTimer: number | undefined;
   onDestroy(() => window.clearTimeout(revealTimer));
   let phase = $state<Phase>('loading');
+  $effect(() => {
+    if (phase === 'test') return holdPopups();
+  });
   let testable = $state<Level[]>([]);
   let levelIndex = $state(0);
   let items = $state<PlacementItem[]>([]);

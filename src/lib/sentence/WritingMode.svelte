@@ -9,6 +9,7 @@
   import { playComboSound } from '#lib/feedback/sounds.js';
   import { isSubmitKey } from '#lib/learn/keyboard.js';
   import { m } from '#lib/paraglide/messages.js';
+  import { holdPopups } from '#lib/play/playing.svelte.js';
   import { PlayRun } from '#lib/play/run.svelte.js';
   import RunResult from '#lib/play/RunResult.svelte';
   import { logAnswer } from '#lib/progress/eventLog.js';
@@ -61,6 +62,9 @@
   let view = $state<HTMLElement>();
   let ending = $state<HTMLElement>();
   const run = new PlayRun();
+  $effect(() => {
+    if (!result) return holdPopups();
+  });
   // The best version of this text so far, so a better one is a record.
   let bestPoints = 0;
 

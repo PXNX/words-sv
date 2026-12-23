@@ -16,7 +16,7 @@ translated.
 
 #### play
 
-- A new item for your character waits until the round or the match is over instead of covering an open card, and several new items come one after the other
+- A new item for your character waits until the round, the test or the match is over instead of covering an open card, and several new items come one after the other
 
 #### learning
 

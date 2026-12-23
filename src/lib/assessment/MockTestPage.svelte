@@ -7,6 +7,7 @@
 <script lang="ts">
   import { num } from '#lib/format/num.svelte.js';
   import { onMount } from 'svelte';
+  import { holdPopups } from '#lib/play/playing.svelte.js';
   import { fly, scale } from 'svelte/transition';
   import { backOut } from 'svelte/easing';
   import { prefersReducedMotion } from 'svelte/motion';
@@ -138,6 +139,9 @@
   const running = $derived(
     phase === 'section-intro' || phase === 'questions' || phase === 'writing' || phase === 'speaking',
   );
+  $effect(() => {
+    if (running) return holdPopups();
+  });
   const sectionLimit = $derived(
     section && test
       ? sectionSeconds(

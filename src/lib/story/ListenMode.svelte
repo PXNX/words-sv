@@ -2,6 +2,7 @@
   import { num } from '#lib/format/num.svelte.js';
   import { LISTEN_TARGET, unlockCosmetic } from '#lib/profile/cosmetics.svelte.js';
   import { onMount, tick, untrack } from 'svelte';
+  import { holdPopups } from '#lib/play/playing.svelte.js';
   import { goto } from '$app/navigation';
   import { m } from '#lib/paraglide/messages.js';
   import { getTextDirection } from '#lib/paraglide/runtime.js';
@@ -176,6 +177,9 @@
   let duration = $state(0);
   let position = $state(0);
   let playing = $state(false);
+  $effect(() => {
+    if (playing) return holdPopups();
+  });
   let generation = 0;
   let wordRun = 0;
   let pendingSeek: number | null = null;
