@@ -223,9 +223,7 @@
       <GraderGate />
     </div>
   {:else}
-    <div
-      class="writing-stage relative grid grid-cols-[minmax(0,1fr)] justify-items-center flex-1 shrink-0 w-full max-w-5xl mx-auto"
-    >
+    <div class="writing-stage">
       <WritingPrompt
         topic={prompt.topic}
         hint={prompt.hint}
@@ -347,6 +345,15 @@
     line-height: 1.05;
   }
 
+  .writing-stage {
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+    gap: 0.8rem;
+    width: min(100%, 44rem);
+    margin-inline: auto;
+  }
+  /* The sheet takes the height that is left over. */
   .writing-page {
     display: grid;
     flex: 1 0 auto;
