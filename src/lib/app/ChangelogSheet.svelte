@@ -60,7 +60,7 @@
         {#each CHANGE_TYPES as type}
           {@const groups = release.entries[type] ? groupByScope(release.entries[type]) : []}
           {#if groups.length}
-            <h3 class={type}>{sectionTitle[type]}</h3>
+            <h3 class={`changelog-type-${type}`}>{sectionTitle[type]}</h3>
             {#each groups as group}
               {#if group.scope}<h4 class="changelog-scope" dir="ltr">{group.scope}</h4>{/if}
               <ul>
@@ -182,7 +182,8 @@
   .changelog-details li::marker {
     color: #e6a527;
   }
-  .changelog-details h3.fixed {
+  /* Prefixed on purpose: a bare "fixed" class would match Tailwind's position utility and float the heading. */
+  .changelog-details h3.changelog-type-fixed {
     color: #34824d;
   }
   :global(html.dark) .changelog-version {
@@ -191,7 +192,7 @@
   :global(html.dark) .changelog-details h3 {
     color: #e6a527;
   }
-  :global(html.dark) .changelog-details h3.fixed {
+  :global(html.dark) .changelog-details h3.changelog-type-fixed {
     color: #7fc29b;
   }
   @media (prefers-reduced-motion: reduce) {
