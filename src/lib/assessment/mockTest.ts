@@ -516,3 +516,32 @@ export function mockBand(total: number): MockBand {
   if (total >= MOCK_PASS) return 'close';
   return 'practice';
 }
+
+/** Stars for the report: three when clearly ready, two for a pass, one for any points on the way there. */
+export function mockStars(result: Pick<MockResult, 'total' | 'passed'>): 0 | 1 | 2 | 3 {
+  if (result.passed) return mockBand(result.total) === 'ready' ? 3 : 2;
+  return result.total > 0 ? 1 : 0;
+}
+
+/** The parts to expect before a test is built; one falls away when the level has no fitting text or words. */
+export function plannedSections(language: string, options: { speaking?: boolean } = {}): MockSection[] {
+  return [
+    'reading',
+    'text',
+    'listening',
+    ...(language === 'de' ? (['language'] as const) : []),
+    'writing',
+    ...(options.speaking ? (['speaking'] as const) : []),
+  ];
+}
+
+/** The most minutes a test of this length can take: the clocks of all its parts together. */
+export function mockMinutes(length: MockLength, sections: readonly MockSection[]): number {
+  const sizes = MOCK_LENGTH_SIZES[length];
+  const seconds = sections.reduce(
+    (sum, section) =>
+      sum + sectionSeconds(section === 'writing' || section === 'speaking' ? 0 : sizes[section], section),
+    0,
+  );
+  return Math.ceil(seconds / 60);
+}

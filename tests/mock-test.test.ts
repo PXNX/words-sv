@@ -7,7 +7,9 @@ import {
   eliminateWrongOption,
   formatClock,
   mockBand,
+  mockMinutes,
   mockMistakes,
+  mockStars,
   mockTrend,
   recentMockResults,
   mockSections,
@@ -18,6 +20,7 @@ import {
   parseMockLength,
   MOCK_WRITING_SECONDS,
   parseMockResults,
+  plannedSections,
   scoreMockTest,
   sectionGuide,
   sectionSeconds,
@@ -266,5 +269,30 @@ describe('the length setting', () => {
     expect(parseMockLength('full')).toBe('full');
     expect(parseMockLength('huge')).toBe('full');
     expect(parseMockLength(null)).toBe('full');
+  });
+});
+
+describe('the start page and the report', () => {
+  it('gives stars for the way there, not only for a pass', () => {
+    expect(mockStars({ total: 0.85, passed: true })).toBe(3);
+    expect(mockStars({ total: 0.65, passed: true })).toBe(2);
+    // One part under the minimum: a good average alone is no pass.
+    expect(mockStars({ total: 0.85, passed: false })).toBe(1);
+    expect(mockStars({ total: 0, passed: false })).toBe(0);
+  });
+
+  it('announces the parts a test of this language has', () => {
+    const built = buildMockTest('de', 'a1', a1 as Entries, seededRandom(4));
+    const planned = plannedSections('de', { speaking: true });
+    for (const section of mockSections(built, { speaking: true })) expect(planned).toContain(section);
+    expect(plannedSections('fr')).not.toContain('language');
+    expect(plannedSections('fr')).not.toContain('speaking');
+  });
+
+  it('adds up the clocks of the parts', () => {
+    expect(mockMinutes('quick', ['writing'])).toBe(MOCK_WRITING_SECONDS / 60);
+    expect(mockMinutes('quick', ['writing', 'speaking'])).toBe((MOCK_WRITING_SECONDS + MOCK_SPEAKING_SECONDS) / 60);
+    const parts = plannedSections('de');
+    expect(mockMinutes('full', parts)).toBeGreaterThan(mockMinutes('quick', parts));
   });
 });

@@ -16,17 +16,20 @@
   import { scriptDirection } from '#lib/script/script.js';
   import { loadLevel, warmLanguage, wordMetadata, wordPools } from '#lib/data/vocabulary.js';
   import { haptic } from '#lib/feedback/haptics.js';
+  import { playSoundEffect } from '#lib/feedback/sounds.js';
   import { logAnswer } from '#lib/progress/eventLog.js';
   import { playWordClip } from '#lib/audio/wordBank.svelte.js';
   import SpeakingBars from '#lib/audio/SpeakingBars.svelte';
   import { createSpeaking } from '#lib/audio/speaking.svelte.js';
   import IconVolume from '~icons/material-symbols/volume-up-rounded';
-  import StoryCharacter from '#lib/story/StoryCharacter.svelte';
+  import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
   import type { Level } from '#lib/domain/types.js';
   import type { Mood } from '#lib/story/stories.js';
   import ExamHall from './ExamHall.svelte';
-  import { saveCheckpoint } from './checkpoints.js';
+  import LevelStairs from './LevelStairs.svelte';
+  import { checkpointTrend, saveCheckpoint } from './checkpoints.js';
   import {
+    EXAM_PASS_SCORE,
     examResult,
     examRound,
     nextExamLevel,
@@ -40,6 +43,7 @@
   import {
     placementResult,
     placementRound,
+    PASS_SCORE,
     PLACEMENT_LEVELS,
     scoreLevel,
     seededRandom,
@@ -85,18 +89,38 @@
   const ms = (duration: number) => (prefersReducedMotion.current ? 0 : duration);
   const item = $derived(items[itemIndex]);
   const level = $derived(testable[levelIndex] ?? 'a1');
-  // The header strip: one step per section (level), the current one filling as its questions go.
+  // The stairs in the head: a step per level, the current one filling as its questions go. The exam
+  // starts at the learner's level and goes up or down from there, so only tested steps are marked.
   const trackLevels = $derived(format === 'exam' ? examLevels : testable);
-  const trackIndex = $derived(format === 'exam' ? Math.max(0, examLevels.indexOf(examLevel)) : levelIndex);
+  const trackAt = $derived(format === 'exam' ? examLevel : level);
   const trackShare = $derived(
     format === 'exam'
       ? (itemIndex + (reveal ? 1 : 0)) / Math.max(1, examItems.length)
       : itemIndex / Math.max(1, items.length),
   );
-  // The result's headline number: the average level score, floored at zero like the per-level bars.
-  const averageScore = $derived(
-    scores.length ? scores.reduce((sum, entry) => sum + Math.max(0, entry.score.score), 0) / scores.length : 0,
+  const marks = $derived(
+    Object.fromEntries(scores.map((entry) => [entry.level, entry.score.passed ? 'passed' : 'tried'])) as Partial<
+      Record<Level, 'passed' | 'tried'>
+    >,
   );
+  const startAt = $derived(
+    format === 'exam' && examLevels.includes(settings.vocabularyLevel)
+      ? settings.vocabularyLevel
+      : (trackLevels[0] ?? 'a1'),
+  );
+  const tested = $derived(
+    [...scores].sort((a, b) => PLACEMENT_LEVELS.indexOf(a.level) - PLACEMENT_LEVELS.indexOf(b.level)),
+  );
+  const passMark = $derived(format === 'exam' ? EXAM_PASS_SCORE : PASS_SCORE);
+  // The level of the test before this one, when this one went higher.
+  let risenFrom = $state<Level | null>(null);
+  // Lilith is on her step: only then the flag, the confetti and the fanfare.
+  let arrived = $state(false);
+  function arrive() {
+    arrived = true;
+    playSoundEffect(settings.sound, 'trumpet');
+    haptic('win');
+  }
 
   const spelling = (key: string) => wordMetadata[language]?.[key]?.spelling ?? key.toLocaleLowerCase();
   const wordsOf = (target: Level) => (wordPools[language]?.[target] ?? []).map(spelling);
@@ -198,15 +222,18 @@
   }
   function finish(level: Level) {
     result = level;
-    saveCheckpoint({
+    applied = false;
+    arrived = false;
+    const stored = saveCheckpoint({
       at: Date.now(),
       lang: language,
       level,
       scores: Object.fromEntries(scores.map((entry) => [entry.level, Math.round(entry.score.score * 100) / 100])),
     });
+    const [before, now] = checkpointTrend(stored, language).slice(-2);
+    risenFrom = before && now && now.change > 0 ? before.level : null;
     mood = 'happy';
     phase = 'result';
-    haptic('win');
   }
   const examPrompt = $derived(
     !examItem
@@ -307,7 +334,7 @@
 
 <section class="placement" dir={getTextDirection(settings.interfaceLocale)} lang={settings.interfaceLocale}>
   <div class="placement-scene" aria-hidden="true"><ExamHall tone="grammar" /></div>
-  <div class="placement-inner">
+  <div class="placement-inner" class:resting={phase !== 'test'}>
     <header class="placement-head">
       <p class="placement-kicker">
         <span class="placement-kicker-star" aria-hidden="true">✦</span>{m.placement_title({}, locale)}
@@ -319,28 +346,23 @@
           aria-label={m.placement_title({}, locale)}
           aria-valuemin={0}
           aria-valuemax={trackLevels.length}
-          aria-valuenow={trackIndex + 1}
+          aria-valuenow={Math.min(trackLevels.length, scores.length + 1)}
         >
-          {#each trackLevels as entry, index (entry)}
-            {@const state = index < trackIndex ? 'done' : index === trackIndex ? 'current' : 'next'}
-            <span class="placement-track-step {state}" aria-hidden="true">
-              <i style={`--fill:${state === 'done' ? 1 : state === 'current' ? trackShare : 0}`}></i>
-              <b>{entry.toUpperCase()}</b>
-            </span>
-          {/each}
+          <LevelStairs levels={trackLevels} at={trackAt} {marks} share={trackShare} {mood} small />
         </div>
       {/if}
     </header>
-    <span class="placement-lilith" aria-hidden="true"><StoryCharacter id="lilith" {mood} /></span>
 
     {#if phase === 'intro'}
-      <div class="placement-panel placement-intro" in:fly={{ y: 16, duration: ms(320) }}>
-        <span class="placement-intro-mark" aria-hidden="true">✦</span>
+      <div class="placement-panel" in:fly={{ y: 16, duration: ms(320) }}>
         <h1>{m.placement_heading({}, locale)}</h1>
-        <p>{format === 'exam' ? m.placement_intro_exam({}, locale) : m.placement_intro({}, locale)}</p>
-        <button type="button" class="btn-play btn-play-ink placement-cta" onclick={start}
-          >{m.placement_start({}, locale)}</button
-        >
+        <LevelStairs levels={trackLevels} at={startAt} {mood} />
+        <div class="placement-intro">
+          <p>{format === 'exam' ? m.placement_intro_exam({}, locale) : m.placement_intro({}, locale)}</p>
+          <button type="button" class="btn-play btn-play-go placement-cta" onclick={start}
+            >{m.placement_start({}, locale)}</button
+          >
+        </div>
       </div>
     {:else if phase === 'test' && format === 'exam' && examItem}
       <div class="placement-hud">
@@ -443,41 +465,41 @@
       <p class="placement-note">{m.placement_note({}, locale)}</p>
     {:else if phase === 'result'}
       <div class="placement-panel placement-certificate" in:scale={{ start: 0.85, duration: ms(380), easing: backOut }}>
-        <span class="placement-seal" aria-hidden="true"><b>{result.toUpperCase()}</b></span>
+        <ConfettiBurst active={arrived} />
+        <LevelStairs levels={trackLevels} at={result} {marks} mood="happy" climb flag onarrive={arrive} />
         <h1>{m.placement_result_title({ level: result.toUpperCase() }, locale)}</h1>
-        <p>{m.placement_result_body({}, locale)}</p>
-        {#if scores.length}
-          <div class="placement-summary">
-            <span
-              class="placement-ring"
-              style={`--value:${averageScore}`}
-              role="img"
-              aria-label={`${Math.round(averageScore * 100)} %`}
+        {#if risenFrom}<p class="placement-risen">
+            <span>{risenFrom.toUpperCase()}</span><span class="placement-risen-arrow" aria-hidden="true">→</span><b
+              >{result.toUpperCase()}</b
             >
-              <b aria-hidden="true">{Math.round(averageScore * 100)}%</b>
-            </span>
-            <ol class="placement-scores">
-              {#each [...scores].sort((a, b) => PLACEMENT_LEVELS.indexOf(a.level) - PLACEMENT_LEVELS.indexOf(b.level)) as entry (entry.level)}
-                <li class:passed={entry.score.passed}>
-                  <span>{entry.level.toUpperCase()}</span><span class="placement-score-bar"
-                    ><i style={`width:${Math.max(0, entry.score.score) * 100}%`}></i></span
-                  ><b>{Math.round(Math.max(0, entry.score.score) * 100)} %</b>
-                </li>
-              {/each}
-            </ol>
-          </div>
+          </p>{/if}
+        <p>{m.placement_result_body({}, locale)}</p>
+        {#if tested.length}
+          <ol class="placement-scores" style={`--pass:${passMark}`}>
+            {#each tested as entry (entry.level)}
+              <li class:passed={entry.score.passed}>
+                <span>{entry.level.toUpperCase()}</span><span class="placement-score-bar"
+                  ><i style={`width:${Math.max(0, entry.score.score) * 100}%`}></i></span
+                ><b>{num(Math.round(Math.max(0, entry.score.score) * 100))} %</b>
+              </li>
+            {/each}
+          </ol>
         {/if}
         {#if result === settings.vocabularyLevel || applied}
           <p class="placement-applied">{m.placement_applied({}, locale)}</p>
-          <a class="btn-play btn-play-ink placement-cta" href="/">{m.placement_done({}, locale)}</a>
+          <a class="btn-play btn-play-go placement-cta" href="/">{m.placement_done({}, locale)}</a>
         {:else}
-          <button type="button" class="btn-play btn-play-ink placement-cta" onclick={apply}
+          <button type="button" class="btn-play btn-play-go placement-cta" onclick={apply}
             >{m.placement_apply({ level: result.toUpperCase() }, locale)}</button
           >
         {/if}
-        <button type="button" class="btn-play btn-play-soft placement-cta" onclick={start}
-          >{m.placement_again({}, locale)}</button
-        >
+        <div class="placement-more">
+          <button type="button" class="btn-play btn-play-soft" onclick={start}>{m.placement_again({}, locale)}</button>
+          {#if format === 'exam' && (result === settings.vocabularyLevel || applied)}<a
+              class="btn-play btn-play-soft"
+              href="/mock">{m.mock_title({ level: result.toUpperCase() }, locale)}</a
+            >{/if}
+        </div>
       </div>
     {:else if phase === 'unavailable'}
       <div class="placement-panel"><p>{m.placement_unavailable({}, locale)}</p></div>
@@ -523,6 +545,11 @@
     padding: clamp(2.9rem, 10vw, 3.6rem) clamp(1rem, 5vw, 2rem) 1.5rem;
     text-align: center;
   }
+  /* The start and the result stand in the middle of the hall instead of hanging from its top. */
+  .placement-inner.resting {
+    min-height: 100%;
+    align-content: safe center;
+  }
   .placement-head {
     display: grid;
     gap: 0.45rem;
@@ -545,62 +572,21 @@
     font-size: 1rem;
   }
 
-  /* Section strip: one step per level, filled as far as that level has been answered. */
+  /* The head of a running test: Lilith on the stairs, clear of the round corner buttons. */
   .placement-track {
-    display: flex;
-    gap: 0.3rem;
-    width: 100%;
-    padding: 0.1rem 0.1rem 0.25rem;
+    width: min(100%, 20rem);
+    margin-inline: auto;
   }
-  .placement-track-step {
+  /* What the test is, on the slip in front of the stairs. */
+  .placement-intro {
     display: grid;
-    flex: 1;
-    gap: 0.22rem;
-    justify-items: center;
-    min-width: 0;
-    color: rgba(23, 42, 69, 0.4);
-    font-size: 0.58rem;
-    font-weight: 900;
-    letter-spacing: 0.08em;
-    transition: color 0.25s ease;
-  }
-  .placement-track-step i {
-    display: block;
-    width: 100%;
-    height: 0.32rem;
-    border: 1px solid rgba(23, 42, 69, 0.18);
-    border-radius: 999px;
-    background: rgba(23, 42, 69, 0.08);
-    overflow: hidden;
-  }
-  .placement-track-step i::after {
-    content: '';
-    display: block;
-    height: 100%;
-    width: calc(var(--fill, 0) * 100%);
-    border-radius: inherit;
-    background: linear-gradient(90deg, #e6a527, var(--skill-grammar, #34824d));
-    transition: width 0.35s cubic-bezier(0.23, 1, 0.32, 1);
-  }
-  .placement-track-step.done {
-    color: #34824d;
-  }
-  .placement-track-step.current {
-    color: #a45e38;
-  }
-  .placement-track-step.current b {
-    animation: placement-tick 0.5s ease;
-  }
-  @keyframes placement-tick {
-    50% {
-      scale: 1.16;
-    }
-  }
-
-  .placement-lilith {
-    display: block;
-    width: 5rem;
-    height: 6rem;
+    gap: 0.9rem;
+    margin-block-start: -0.75rem;
+    padding: 1rem;
+    border: 2px solid var(--play-line);
+    border-radius: 0 0 14px 12px;
+    background: var(--surface);
+    box-shadow: 3px 4px 0 var(--play-line);
   }
   .placement-panel {
     display: grid;
@@ -628,36 +614,6 @@
     justify-content: center;
   }
 
-  /* The intro is the first page of the exam booklet. */
-  .placement-intro {
-    position: relative;
-    padding: 1.1rem 1rem 1rem;
-    border: 2px solid rgba(23, 42, 69, 0.28);
-    border-radius: 16px 11px 15px 12px/12px 15px 11px 16px;
-    background: linear-gradient(180deg, rgba(255, 253, 247, 0.94), rgba(255, 247, 221, 0.92));
-    box-shadow: 3px 3px 0 rgba(23, 42, 69, 0.14);
-  }
-  .placement-intro::before {
-    content: '';
-    position: absolute;
-    inset: 6px;
-    border: 1px dashed rgba(23, 42, 69, 0.16);
-    border-radius: 12px 8px 11px 9px;
-    pointer-events: none;
-  }
-  .placement-intro-mark {
-    justify-self: center;
-    display: grid;
-    place-items: center;
-    width: 2.2rem;
-    height: 2.2rem;
-    border: 2px solid #a45e38;
-    border-radius: 50%;
-    color: #a45e38;
-    font-size: 1.1rem;
-    rotate: -6deg;
-  }
-
   /* HUD: a stamped level tag and a paper chip for the question count. */
   .placement-hud {
     display: flex;
@@ -671,10 +627,10 @@
     place-items: center;
     min-width: 2.5rem;
     padding: 0.16rem 0.55rem;
-    border: 2px dashed color-mix(in oklch, var(--skill-grammar, #34824d) 60%, #172a45);
+    border: 2px dashed color-mix(in srgb, var(--skill-grammar, #34824d) 60%, #172a45);
     border-radius: 0.4rem;
-    background: color-mix(in oklch, var(--skill-grammar, #34824d) 12%, transparent);
-    color: color-mix(in oklch, var(--skill-grammar, #34824d) 75%, #172a45);
+    background: color-mix(in srgb, var(--skill-grammar, #34824d) 12%, transparent);
+    color: color-mix(in srgb, var(--skill-grammar, #34824d) 75%, #172a45);
     font-size: 0.8rem;
     font-weight: 900;
     letter-spacing: 0.14em;
@@ -783,11 +739,11 @@
       box-shadow 0.25s ease;
   }
   .exam-sheet.is-right {
-    border-color: color-mix(in oklch, var(--go, #34824d) 70%, #172a45);
-    box-shadow: 3px 3px 0 color-mix(in oklch, var(--go, #34824d) 25%, transparent);
+    border-color: color-mix(in srgb, var(--go, #34824d) 70%, #172a45);
+    box-shadow: 3px 3px 0 color-mix(in srgb, var(--go, #34824d) 25%, transparent);
   }
   .exam-sheet.is-wrong {
-    border-color: color-mix(in oklch, var(--no, #c0392b) 55%, #172a45);
+    border-color: color-mix(in srgb, var(--no, #c0392b) 55%, #172a45);
     animation: exam-nudge 0.38s ease;
   }
   @keyframes exam-nudge {
@@ -1028,73 +984,6 @@
     border-radius: 14px 9px 13px 10px;
     pointer-events: none;
   }
-  .placement-seal {
-    justify-self: center;
-    display: grid;
-    place-items: center;
-    width: 4.1rem;
-    height: 4.1rem;
-    border: 2px solid color-mix(in oklch, #a45e38 70%, #172a45);
-    border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #f3d9a8, #d9a24a 60%, #a4752b);
-    color: #4b2e13;
-    box-shadow:
-      0 0 0 4px rgba(164, 94, 56, 0.18),
-      inset 0 0 0 3px rgba(255, 253, 247, 0.45);
-    rotate: -7deg;
-    animation: placement-seal-in 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both;
-  }
-  .placement-seal b {
-    font-family: 'DM Serif Display', serif;
-    font-size: 1.15rem;
-    font-weight: 400;
-    letter-spacing: 0.02em;
-  }
-  @keyframes placement-seal-in {
-    from {
-      scale: 0.3;
-      opacity: 0;
-      rotate: -30deg;
-    }
-  }
-  .placement-summary {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    align-items: center;
-    gap: 0.8rem;
-    text-align: start;
-  }
-  .placement-ring {
-    --value: 0;
-    position: relative;
-    display: grid;
-    place-items: center;
-    width: 4.6rem;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: conic-gradient(#34824d calc(var(--value) * 360deg), rgba(23, 42, 69, 0.12) 0);
-    animation: placement-ring-in 0.7s cubic-bezier(0.34, 1.4, 0.64, 1) both 0.15s;
-  }
-  .placement-ring::before {
-    content: '';
-    position: absolute;
-    inset: 6px;
-    border-radius: 50%;
-    background: #fffdf7;
-    box-shadow: inset 0 0 0 1px rgba(23, 42, 69, 0.08);
-  }
-  .placement-ring b {
-    position: relative;
-    font-size: 0.9rem;
-    font-weight: 900;
-    font-variant-numeric: tabular-nums;
-  }
-  @keyframes placement-ring-in {
-    from {
-      scale: 0.7;
-      opacity: 0;
-    }
-  }
   .placement-scores {
     display: grid;
     gap: 0.35rem;
@@ -1122,16 +1011,26 @@
     color: #2f7a4b;
   }
   .placement-score-bar {
-    height: 0.45rem;
+    position: relative;
+    height: 0.7rem;
     border-radius: 999px;
-    background: rgba(23, 42, 69, 0.12);
+    background: color-mix(in srgb, var(--color-base-content) 14%, transparent);
     overflow: hidden;
+  }
+  /* The notch says how much was needed. */
+  .placement-score-bar::after {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: calc(var(--pass) * 100%);
+    width: 3px;
+    background: var(--color-base-content);
   }
   .placement-score-bar i {
     display: block;
     height: 100%;
     border-radius: inherit;
-    background: #c0392b;
+    background: var(--sun);
     transform-origin: left center;
     animation: placement-bar-grow 0.6s cubic-bezier(0.34, 1.4, 0.64, 1) both;
   }
@@ -1146,8 +1045,37 @@
   .placement-scores li.passed .placement-score-bar i {
     background: #34824d;
   }
+  .placement-risen {
+    display: inline-flex;
+    align-items: center;
+    justify-self: center;
+    gap: 0.45rem;
+    padding: 0.2rem 0.8rem;
+    border: 2px solid var(--play-line);
+    border-radius: 8px 5px 9px 6px;
+    background: var(--sun);
+    color: #172a45 !important;
+    font-weight: 900 !important;
+    rotate: -1.5deg;
+  }
+  .placement-risen b {
+    font-size: 1.15rem;
+  }
+  .placement-risen-arrow:dir(rtl) {
+    scale: -1 1;
+  }
+  .placement-more {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6rem;
+  }
+  .placement-more .btn-play {
+    flex: 1 0 auto;
+    min-height: 2.8rem;
+  }
   .placement-applied {
-    color: #34824d !important;
+    color: color-mix(in srgb, var(--go) 70%, var(--color-base-content)) !important;
     font-weight: 900 !important;
   }
 
@@ -1174,34 +1102,18 @@
     .exam-options {
       gap: 0.4rem;
     }
-    .placement-track-step {
-      font-size: 0.52rem;
-    }
   }
 
   :global(html.dark) .placement-kicker {
     color: #e6a527;
   }
   :global(html.dark) .placement-stamp {
-    border-color: color-mix(in oklch, var(--skill-grammar, #7ed9a3) 60%, #fffdf7);
+    border-color: color-mix(in srgb, var(--skill-grammar, #7ed9a3) 60%, #fffdf7);
     background: rgba(126, 217, 163, 0.1);
     color: var(--skill-grammar, #7ed9a3);
   }
   :global(html.dark) .placement-chip {
     background: rgba(230, 165, 39, 0.2);
-    color: #f0c06a;
-  }
-  :global(html.dark) .placement-track-step {
-    color: rgba(255, 253, 247, 0.45);
-  }
-  :global(html.dark) .placement-track-step i {
-    border-color: rgba(255, 253, 247, 0.2);
-    background: rgba(255, 253, 247, 0.1);
-  }
-  :global(html.dark) .placement-track-step.done {
-    color: #9edbb6;
-  }
-  :global(html.dark) .placement-track-step.current {
     color: #f0c06a;
   }
   :global(html.dark) .placement h1,
@@ -1211,18 +1123,6 @@
   :global(html.dark) .placement-panel p,
   :global(html.dark) .placement-note {
     color: rgba(255, 253, 247, 0.72);
-  }
-  :global(html.dark) .placement-intro {
-    border-color: rgba(255, 253, 247, 0.32);
-    background: linear-gradient(180deg, rgba(33, 58, 93, 0.96), rgba(23, 42, 69, 0.94));
-    box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.3);
-  }
-  :global(html.dark) .placement-intro::before {
-    border-color: rgba(255, 253, 247, 0.16);
-  }
-  :global(html.dark) .placement-intro-mark {
-    border-color: #f0b877;
-    color: #f0b877;
   }
   :global(html.dark) .placement-word-card {
     border-color: rgba(255, 253, 247, 0.32);
@@ -1275,9 +1175,6 @@
   :global(html.dark) .placement-certificate::before {
     border-color: rgba(240, 184, 119, 0.25);
   }
-  :global(html.dark) .placement-ring::before {
-    background: #213a5d;
-  }
   :global(html.dark) .placement-scores li > span:first-child {
     background: rgba(255, 253, 247, 0.1);
   }
@@ -1291,11 +1188,7 @@
     .exam-options button,
     .exam-stamp,
     .exam-option-mark,
-    .placement-seal,
-    .placement-ring,
-    .placement-score-bar i,
-    .placement-track-step i::after,
-    .placement-track-step.current b {
+    .placement-score-bar i {
       animation: none;
       transition: none;
     }
