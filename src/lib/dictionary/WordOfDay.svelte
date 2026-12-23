@@ -153,7 +153,7 @@
   }
   .home-word h2 {
     margin: 0;
-    color: var(--clay);
+    color: var(--color-accent);
     font-size: var(--text-xs);
     font-weight: 900;
     letter-spacing: 0.12em;

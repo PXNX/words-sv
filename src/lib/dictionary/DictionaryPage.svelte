@@ -4,7 +4,7 @@
   cases, the parts of a German compound, its sound and a button to put it into review.
 -->
 <script lang="ts">
-  import { tick, untrack } from 'svelte';
+  import { onMount, tick, untrack } from 'svelte';
   import { page } from '$app/state';
   import { fly } from 'svelte/transition';
   import { cubicOut } from 'svelte/easing';
@@ -64,6 +64,8 @@
   // Browsing a level when there is no query: which level, and how many words are shown.
   let browseLevel = $state<VocabularyLevel | null>(null);
   let browseShown = $state(60);
+  // The learner's own level is open from the start, so there is always something to read.
+  onMount(() => (browseLevel = settings.vocabularyLevel));
 
   // Set when the word lists could not be downloaded, so the page offers a retry instead of
   // loading forever. Each load takes a token: only the newest one may write its result.
@@ -588,6 +590,8 @@
     margin: 0.35rem 0 0.2rem;
   }
   .dictionary-level-chip {
+    min-width: 2.9rem;
+    min-height: 2.3rem;
     padding: 0.25rem 0.6rem;
     border: 1.5px solid color-mix(in oklch, currentColor 22%, transparent);
     border-radius: 999px;
