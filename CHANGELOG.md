@@ -12,10 +12,12 @@ translated.
 
 ## Unreleased
 
+## 2026-12-23
+
+Rounds across every learning mode, a grammar topic path, and live rooms with new voices
+
 ### New
-
 #### play
-
 - Play together: open a room, share the code or the link, and up to eight people play live, with no account. Race each other in Wordle, Hangman, Anagram, Pairs, Circle or the new Word duel, or take turns drawing in Scribble and describing in Taboo while the others guess
 - Everybody's score, progress and reactions show live, a podium closes each match, and a rematch is one tap away
 - Every game that can be played together has a button for it, next to its tutorial and settings
@@ -23,7 +25,6 @@ translated.
 - Pairs plays a warm-up and two bigger boards in a round, and a wrong turn right after a card was open counts as a slip, not as exploring
 
 #### learning
-
 - The listening lab plays rounds of eight sentences in noisy places: type what you hear and the hidden word tiles open one by one
 - After a story in Listen, a few questions check what you understood
 - Grammar has a topic path from the first articles to B1: every topic opens with its rule page and examples, then a round on the same exercise page
@@ -34,11 +35,9 @@ translated.
 - The progress page keeps your best round of every exercise on a record shelf, the top three with a medal
 
 #### site
-
 - Documentation in the app: a Documentation entry in the settings opens the project's technical pages (voice engines, offline use, experiments, right-to-left, TTS research) as readable pages
 
 #### voices
-
 - Woof joins the story voices for English: Conway Research's small two-voice model (Juno, Mira) runs on your device and reads numbers, dates and symbols the way people say them
 - Bark speech recognition: the speaking exercises can now hear you with Conway Research's Underdog Bark 3.0, an English model that runs entirely on your device and works offline (chosen in the settings, ~685 MB once); the browser's own recognizer stays the default
 - Kartoffel-TinyVoca joins the story voices for German: recorded German lines in three versions (v0.4, v0.5, v0.6, picked in the voice settings), with Piper speaking everything not recorded
@@ -46,21 +45,16 @@ translated.
 - A recorded story always plays the same version; its random details no longer change between playthroughs
 
 #### data
-
 - German vocabulary grows by more than 1300 words across all levels, taken from the GerVLPro CEFR lists, each with a definition, article and word type
 
 #### ai
-
 - Pack of Pups (Loyal AI's local model) is suggested in the cloud model settings, with a note and a link to its page
 
 #### ui
-
 - Listen buttons in the vocabulary quiz, the mock test and the placement test show dancing bars while their audio plays
 
 ### Improved
-
 #### learning
-
 - Vocabulary rounds count points: right answers in a row build a combo that pays more and sounds higher each time, and the round ends with up to three stars and your best result to beat
 - Shadowing, speaking and pronunciation come in short rounds with points, too, and without a microphone you rate yourself
 - Questions about reading texts and stories earn points, and each text ends with a result
@@ -70,7 +64,6 @@ translated.
 - A grammar round brings missed cards back a few cards later and ends with the missed ones solved
 
 #### play
-
 - Wordle's tiles grow with the screen instead of staying small on phones
 - The scrambled word is a round now: five words, a hint, a shuffle and a result with stars
 - Taboo is a round, and an explanation is judged while it is still being typed
@@ -80,26 +73,21 @@ translated.
 - Scribble shows a combo for drawings guessed in a row
 
 #### voices
-
 - Voice engines start faster: the ONNX runtime they run on is shaken down to the code the voice models actually use, about 60 % smaller to download and compile before the first line
 
 #### app
-
 - Story, reading and conversation screens load much less up front, and updates download only what changed
 - Voices and the on-device chat model free their memory after a few idle minutes
 - Smoother scrolling on phones and quicker answer sounds
 - Answers sync in batches instead of one request per answer, so practising uses less data and battery
 
 ### Fixed
-
 #### learning
-
 - A vocabulary round with many wrong answers no longer pushes the page wider than the phone
 - The home button no longer covers the heading in shadowing, speaking and the listening lab
 - The waiting screen of a story is readable again and shows the time left in whole seconds
 
 #### app
-
 - The dictionary, word of the day and mock test recover from a failed load instead of hanging
 - The dictionary opens your own level from the start, and its level chips are easier to tap
 - Wordle no longer swaps the word during the win celebration
@@ -113,17 +101,14 @@ translated.
 - The version history keeps its section headings in place while scrolling
 
 #### audio
-
 - Story and word audio now plays in webviews that start sound only inside a tap (Telegram's Mini App on iOS, for one): the audio context is unlocked on the first tap instead of staying suspended and silently dropping every line
 - The Piper voice worker keeps speaking where the browser blocks its cache, and the webkit-prefixed audio context of older Safari is accepted
 
 #### security
-
 - Personal API keys stay on the device and are no longer synced
 - Telegram sign-in links expire after 15 minutes and can't silently move a device to another account
 
 #### languages
-
 - The script trainer is no longer offered for Chinese
 
 ## 2026-12-12
