@@ -44,7 +44,7 @@ export function buildWeeklyRecap({
     const item = key.slice(key.indexOf(':') + 1);
     if (entry.repetitions >= MASTERY_THRESHOLD && entry.updatedAt >= since && entry.updatedAt <= now)
       wordsMastered += 1;
-    if (entry.lapses > hardestLapses) {
+    if (entry.updatedAt >= since && entry.updatedAt <= now && entry.lapses > hardestLapses) {
       hardestLapses = entry.lapses;
       hardestWord = readableItem(item);
     }

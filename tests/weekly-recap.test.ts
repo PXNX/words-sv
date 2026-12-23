@@ -56,7 +56,8 @@ describe('weekly recap', () => {
   test('counts words mastered this week, minutes and the hardest word', () => {
     const ledger: ReviewLedger = {
       'de:WOHNUNG': { repetitions: 20, dueAt: NOW, lapses: 2, source: 'vocab', updatedAt: NOW - HOUR },
-      'de:ALT': { repetitions: 20, dueAt: NOW, lapses: 0, source: 'vocab', updatedAt: NOW - 10 * 24 * HOUR },
+      // Nine lapses, but all before this week: the recap names this week's hardest word.
+      'de:ALT': { repetitions: 20, dueAt: NOW, lapses: 9, source: 'vocab', updatedAt: NOW - 10 * 24 * HOUR },
       'de:GRAMMAR:NOUN:BAHNHOF': {
         repetitions: 1,
         dueAt: NOW,
