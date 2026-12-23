@@ -829,6 +829,19 @@
     width: clamp(2.6rem, 25cqb, 5.2rem);
     height: clamp(3.2rem, 31cqb, 6.4rem);
   }
+  /* A phone's stage has no room beside her: she speaks above her head. */
+  @container (max-width: 30rem) {
+    .hm-audience :global(.companion) {
+      flex-direction: column-reverse;
+      align-items: center;
+    }
+    .hm-audience :global(.companion-bubble) {
+      max-width: 100%;
+      margin-bottom: 0;
+      border-end-start-radius: 0.9rem;
+      text-align: center;
+    }
+  }
 
   .hm-ground {
     fill: rgba(23, 42, 69, 0.16);
