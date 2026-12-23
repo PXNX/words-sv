@@ -5,10 +5,28 @@
   import { settings } from '#lib/state/settings.svelte.js';
   import { spokenWord } from '#lib/data/vocabulary.js';
   import { scriptDirection } from '#lib/script/script.js';
-  import { dueReviewEntries, groupReviewEntries, type ReviewSource } from '#lib/review/ledger.js';
+  import {
+    dueReviewEntries,
+    groupReviewEntries,
+    ledgerEntriesFor,
+    readReviewLedger,
+    type ReviewSource,
+  } from '#lib/review/ledger.js';
+  import { reviewForecast, type ForecastDay } from '#lib/review/forecast.js';
+  import RepeatDeck from '#lib/review/RepeatDeck.svelte';
+  import RepeatWeek from '#lib/review/RepeatWeek.svelte';
+  import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
+  import StoryCharacter from '#lib/story/StoryCharacter.svelte';
   import { DUE_SESSION_SIZE, dueLevelWords } from '#lib/review/dueWords.js';
   import IconChevronRight from '~icons/material-symbols/chevron-right-rounded';
   import IconReplay from '~icons/material-symbols/replay-rounded';
+  import IconVocab from '~icons/fluent-emoji-flat/card-index-dividers';
+  import IconReading from '~icons/fluent-emoji-flat/open-book';
+  import IconGrammar from '~icons/fluent-emoji-flat/memo';
+  import IconPronunciation from '~icons/fluent-emoji-flat/studio-microphone';
+  import IconStory from '~icons/fluent-emoji-flat/speech-balloon';
+  import IconListening from '~icons/fluent-emoji-flat/headphone';
+  import IconDone from '~icons/fluent-emoji-flat/check-mark-button';
   import GenderedWord from '#lib/learn/GenderedWord.svelte';
 
   type DueEntry = ReturnType<typeof dueReviewEntries>[number];
@@ -16,11 +34,14 @@
   const interfaceDirection = $derived(getTextDirection(settings.interfaceLocale));
   const labels = $derived({
     title: m.repeat_title({}, { locale: settings.interfaceLocale }),
-    kicker: m.repeat_kicker({}, { locale: settings.interfaceLocale }),
+    done: m.today_done({}, { locale: settings.interfaceLocale }),
+    fresh: m.vocab_recap_new({}, { locale: settings.interfaceLocale }),
     due: (count: number) => m.repeat_due({ count }, { locale: settings.interfaceLocale }),
-    mixed: (count: number) => m.repeat_mixed({ count }, { locale: settings.interfaceLocale }),
+    mixed: (count: number) =>
+      count === 1
+        ? m.repeat_mixed_one({}, { locale: settings.interfaceLocale })
+        : m.repeat_mixed({ count }, { locale: settings.interfaceLocale }),
     empty: m.repeat_empty({}, { locale: settings.interfaceLocale }),
-    noWords: m.repeat_no_words({}, { locale: settings.interfaceLocale }),
     groupCount: (count: number) => m.repeat_group_count({ count }, { locale: settings.interfaceLocale }),
     vocab: m.repeat_group_vocab({}, { locale: settings.interfaceLocale }),
     reading: m.repeat_group_reading({}, { locale: settings.interfaceLocale }),
@@ -36,6 +57,29 @@
   // The mixed session asks up to DUE_SESSION_SIZE of the level's due words at a time.
   let sessionWords = $state(0);
   const groups = $derived(groupReviewEntries(entries));
+  // The word quiz only asks the current level; without such a word another mode has the next step.
+  const elsewhere = $derived(groups.find(({ source }) => source !== 'vocab' && source !== 'reading')?.source);
+  // The pile shows what the big button opens: the due words, or the items of the other mode.
+  const deck = $derived.by(() => {
+    const isWord = ({ entry }: DueEntry) => entry.source === 'vocab' || entry.source === 'reading';
+    const words = entries.filter(isWord);
+    const others = entries.filter(({ entry }) => entry.source === elsewhere);
+    const shown = sessionWords > 0 || !others.length ? words : others;
+    return (shown.length ? shown : entries).map(({ item }) => itemLabel(item));
+  });
+  let week = $state.raw<ForecastDay[]>([]);
+  const upcoming = $derived(week.some(({ count }) => count > 0));
+  /** Something was answered today and nothing is left: that is worth a cheer. */
+  let earned = $state(false);
+
+  const ICONS = {
+    vocab: IconVocab,
+    reading: IconReading,
+    grammar: IconGrammar,
+    pronunciation: IconPronunciation,
+    story: IconStory,
+    listening: IconListening,
+  } satisfies Record<ReviewSource, unknown>;
 
   function sourceLabel(source: ReviewSource): string {
     if (source === 'reading') return labels.reading;
@@ -59,7 +103,11 @@
     return separator >= 0 ? item.slice(separator + 1) : item;
   }
   function refresh() {
-    entries = dueReviewEntries(settings.lang);
+    const now = Date.now();
+    const all = ledgerEntriesFor(readReviewLedger(), settings.lang).map(({ entry }) => entry);
+    entries = dueReviewEntries(settings.lang, now);
+    week = reviewForecast(all, now);
+    earned = !entries.length && all.some(({ updatedAt }) => updatedAt >= week[0]!.date.getTime());
     sessionWords = Math.min(DUE_SESSION_SIZE, dueLevelWords(settings.lang, settings.vocabularyLevel).length);
     ready = true;
   }
@@ -77,53 +125,54 @@
 </svelte:head>
 
 <section
-  class="flex-1 min-h-0 m-0 px-[clamp(1rem,5vw,2rem)] pb-[clamp(1rem,5vw,2rem)] pt-[clamp(2.9rem,10vw,3.6rem)] overflow-x-hidden overflow-y-auto bg-transparent"
+  class="repeat"
+  class:done={ready && !entries.length}
   dir={interfaceDirection}
   lang={settings.interfaceLocale}
   aria-label={labels.title}
 >
-  <p class="m-0 text-center text-accent text-[.8125rem] font-black tracking-[.14em] uppercase">{labels.kicker}</p>
-  <h1
-    class="m-0 mt-[.2rem] text-center text-base-content font-['DM_Serif_Display',serif] text-[clamp(1.7rem,7vw,2.4rem)] font-normal tracking-[-.03em] leading-none"
-  >
-    {labels.title}
-  </h1>
+  <h1>{labels.title}</h1>
 
   {#if ready && entries.length === 0}
-    <div class="panel-play mt-[1.2rem] px-[.9rem] py-[.8rem]">
-      <p class="m-0 text-base-content/65 text-[.9rem] font-bold leading-[1.45]">{labels.empty}</p>
-    </div>
-  {:else}
-    <div class="panel-play mt-[1.2rem] px-4 pt-[.9rem] pb-4">
-      <p class="m-0 text-base-content font-['DM_Serif_Display',serif] text-[1.6rem] font-normal leading-tight">
-        {labels.due(entries.length)}
-      </p>
-      {#if sessionWords > 0}
-        <a class="btn-play btn-play-ink mt-[.8rem] w-full justify-center" href="/vocab?due=1"
-          ><IconReplay class="w-[1rem] h-[1rem]" aria-hidden="true" />{labels.mixed(sessionWords)}</a
-        >
+    <div class="clear">
+      <ConfettiBurst active={earned} />
+      <span class="who" aria-hidden="true"
+        ><StoryCharacter id="tom" mood="happy" />{#if upcoming}<IconDone />{/if}</span
+      >
+      {#if upcoming}
+        <p class="headline">{labels.done}</p>
       {:else}
-        <p class="m-0 mt-[.8rem] text-base-content/60 text-[.84rem] font-bold leading-[1.4]">{labels.noWords}</p>
+        <p class="hint">{labels.empty}</p>
       {/if}
+      <a class="btn-play btn-play-go go" href="/vocab">{labels.fresh}</a>
     </div>
+  {:else if ready}
+    <RepeatDeck words={deck} due={entries.length} />
+    <p class="headline">{labels.due(entries.length)}</p>
+    {#if sessionWords > 0}
+      <a class="btn-play btn-play-go go" href="/vocab?due=1"
+        ><IconReplay aria-hidden="true" />{labels.mixed(sessionWords)}</a
+      >
+    {:else if elsewhere}
+      <a class="btn-play btn-play-go go" href={sourceHref(elsewhere)}>{sourceLabel(elsewhere)}</a>
+    {:else}
+      <a class="btn-play btn-play-go go" href="/vocab">{labels.fresh}</a>
+    {/if}
 
-    <ul class="repeat-groups m-0 mt-3 p-0 grid gap-[.45rem] list-none stagger-in">
-      {#each groups as group, groupIndex (group.source)}
+    <ul class="groups stagger-in">
+      {#each groups as group (group.source)}
         {@const groupEntries = entries.filter(({ entry }) => entry.source === group.source)}
-        <li style={`--i:${groupIndex}`}>
-          <a
-            class="card-play flex w-full items-center justify-between gap-3 px-[.8rem] py-[.65rem]"
-            href={sourceHref(group.source)}
-          >
-            <span class="min-w-0">
-              <strong class="block text-base-content text-[.95rem] font-extrabold">{sourceLabel(group.source)}</strong>
-              <small class="block mt-[.1rem] text-base-content/55 text-[.8125rem] font-bold"
-                >{labels.groupCount(group.count)}</small
-              >
+        {@const Icon = ICONS[group.source]}
+        <li>
+          <a class="card-play group" href={sourceHref(group.source)}>
+            <Icon class="group-icon" aria-hidden="true" />
+            <span class="group-name">
+              <strong>{sourceLabel(group.source)}</strong>
+              <small>{labels.groupCount(group.count)}</small>
             </span>
-            <IconChevronRight class="w-[1.1rem] h-[1.1rem] flex-none text-accent rtl:rotate-180" aria-hidden="true" />
+            <IconChevronRight class="group-go rtl:rotate-180" aria-hidden="true" />
           </a>
-          <ul class="m-0 mt-[.3rem] px-[.2rem] flex flex-wrap gap-[.25rem] list-none">
+          <ul class="words">
             {#each groupEntries.slice(0, 8) as { item } (item)}
               <li>
                 {#if group.source === 'vocab' || group.source === 'reading'}
@@ -137,35 +186,168 @@
                 {/if}
               </li>
             {/each}
-            {#if groupEntries.length > 8}<li
-                class="px-[.45rem] py-[.14rem] text-base-content/50 text-[.8125rem] font-bold"
-              >
-                +{groupEntries.length - 8}
-              </li>{/if}
+            {#if groupEntries.length > 8}<li class="more">+{groupEntries.length - 8}</li>{/if}
           </ul>
         </li>
       {/each}
     </ul>
   {/if}
+  {#if ready && upcoming}<RepeatWeek days={week} />{/if}
 </section>
 
 <style>
+  .repeat {
+    display: grid;
+    flex: 1;
+    align-content: start;
+    justify-items: center;
+    gap: 0.9rem;
+    min-height: 0;
+    padding: 1rem clamp(1rem, 5vw, 2rem) 1.6rem;
+    overflow: hidden auto;
+  }
+  .repeat > :global(*) {
+    width: min(100%, 30rem);
+  }
+  .repeat.done {
+    grid-template-rows: auto minmax(max-content, 1fr);
+  }
+  h1,
+  .headline {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    font-weight: 400;
+    line-height: 1.2;
+    text-align: center;
+  }
+  .headline {
+    font-size: clamp(1.6rem, 7vw, 2rem);
+    text-wrap: balance;
+  }
+  .hint {
+    margin: 0;
+    color: var(--text-soft);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    line-height: 1.45;
+    text-align: center;
+  }
+  .go {
+    min-height: 3.4rem;
+    font-size: 1rem;
+  }
+
+  /* Nothing is due: Tom celebrates. */
+  .clear {
+    position: relative;
+    display: grid;
+    align-self: center;
+    justify-items: center;
+    gap: 0.9rem;
+    padding-block: 1rem;
+  }
+  .clear .go {
+    width: min(100%, 20rem);
+  }
+  .who {
+    position: relative;
+    display: block;
+    width: 8.5rem;
+    height: 10.5rem;
+    transform-origin: 50% 100%;
+    animation: tom-jump 0.6s 0.3s ease-in-out 3;
+  }
+  .who :global(.story-character) {
+    width: 100%;
+    height: 100%;
+  }
+  .who > :global(svg:last-child) {
+    position: absolute;
+    inset-block-end: 0.2rem;
+    inset-inline-end: -1.2rem;
+    width: 3.2rem;
+    height: 3.2rem;
+    rotate: 8deg;
+    animation: play-pop 0.5s 0.6s var(--ease-spring) backwards;
+  }
+  @keyframes tom-jump {
+    50% {
+      translate: 0 -0.8rem;
+      scale: 0.97 1.04;
+    }
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .groups {
+    display: grid;
+    gap: 0.8rem;
+  }
+  .group {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.6rem 0.8rem;
+  }
+  .group :global(.group-icon) {
+    flex: none;
+    width: 2.1rem;
+    height: 2.1rem;
+  }
+  .group :global(.group-go) {
+    flex: none;
+    width: 1.3rem;
+    height: 1.3rem;
+  }
+  .group-name {
+    flex: 1;
+    min-width: 0;
+  }
+  .group strong,
+  .group small {
+    display: block;
+  }
+  .group strong {
+    font-weight: 900;
+  }
+  .group small {
+    color: var(--text-soft);
+    font-size: var(--text-xs);
+    font-weight: 700;
+  }
+  .words {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    margin-block-start: 0.4rem;
+    padding-inline: 0.2rem;
+  }
+  .more {
+    padding: 0.25rem 0.4rem;
+    color: var(--text-soft);
+    font-size: var(--text-xs);
+    font-weight: 800;
+  }
   /* Tablets and desktops put the groups side by side; phones keep one card per row. */
-  @media (min-width: 900px) {
-    .repeat-groups {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+  @media (min-width: 700px) {
+    .repeat > .groups {
+      grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
       align-items: start;
-      column-gap: 0.7rem;
+      width: min(100%, 44rem);
     }
   }
   /* At least 24px tall, so a chip is a comfortable target on a phone. */
   .repeat-word {
     display: inline-block;
     padding: 0.25rem 0.45rem;
-    border: 1px solid color-mix(in oklch, currentColor 15%, transparent);
+    border: 1px solid color-mix(in srgb, currentColor 15%, transparent);
     border-radius: 999px;
-    background: color-mix(in oklch, currentColor 6%, transparent);
-    color: color-mix(in oklch, currentColor 70%, transparent);
+    background: color-mix(in srgb, currentColor 6%, transparent);
+    color: color-mix(in srgb, currentColor 70%, transparent);
     font-size: 0.8125rem;
     font-weight: 700;
     line-height: 1.2;
@@ -175,7 +357,7 @@
       color 0.15s ease;
   }
   a.repeat-word:hover {
-    background: color-mix(in oklch, currentColor 12%, transparent);
+    background: color-mix(in srgb, currentColor 12%, transparent);
     color: inherit;
   }
   /* Only the linked chips open the dictionary; a plain word drops the button look. */
@@ -183,5 +365,11 @@
     border-color: transparent;
     background: none;
     padding-inline: 0.2rem;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .who,
+    .who > :global(svg:last-child) {
+      animation: none;
+    }
   }
 </style>
