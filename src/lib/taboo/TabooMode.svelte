@@ -3,7 +3,7 @@
   import { num } from '#lib/format/num.svelte.js';
   import { haptic } from '#lib/feedback/haptics.js';
   import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
-  import { playErrorSound, playSuccessSound } from '#lib/feedback/sounds.js';
+  import { playComboSound, playErrorSound } from '#lib/feedback/sounds.js';
   import { m } from '#lib/paraglide/messages.js';
   import { settings } from '#lib/state/settings.svelte.js';
   import { spokenWord, wordDefinitions, type Language } from '#lib/data/vocabulary.js';
@@ -11,8 +11,25 @@
   import { isModalOpen } from '#lib/app/modal.js';
   import { logAnswer } from '#lib/progress/eventLog.js';
   import { recordMissedWord } from '#lib/story/missedWords.js';
-  import IconFire from '~icons/fluent-emoji-flat/fire';
-  import { nextTabooWord, rateDescription, relatedForms, tabooCandidates, type TabooRating } from './taboo';
+  import RoundWords from '#lib/games/RoundWords.svelte';
+  import RunHud from '#lib/play/RunHud.svelte';
+  import RunResult from '#lib/play/RunResult.svelte';
+  import { PlayRun } from '#lib/play/run.svelte.js';
+  import Companion from '#lib/story/Companion.svelte';
+  import type { Mood } from '#lib/story/stories.js';
+  import SessionDots, { type DotState } from '#lib/learn/SessionDots.svelte';
+  import IconHint from '~icons/material-symbols/lightbulb-rounded';
+  import {
+    definitionKeywords,
+    nextTabooWord,
+    rateDescription,
+    relatedForms,
+    settledText,
+    tabooCandidates,
+    tabooHits,
+    tabooShare,
+    type TabooRating,
+  } from './taboo';
   import TabooScenery from './TabooScenery.svelte';
 
   let { words, language, level }: { words: string[]; language: string; level: string } = $props();
@@ -30,7 +47,14 @@
   let recent = $state<string[]>([]);
   let recorded = '';
   let input = $state<HTMLTextAreaElement>();
-  let winCombo = $state(0);
+
+  // Five words make a round, with points, a combo and stars at its end.
+  const ROUND = 5;
+  const run = new PlayRun();
+  let played = $state<{ word: string; clean: boolean }[]>([]);
+  let over = $state(false);
+  // Key words given away by a hint.
+  let helped = $state<string[]>([]);
 
   const locale = $derived({ locale: settings.interfaceLocale });
   const related = $derived(target ? relatedForms(target, words) : []);
@@ -39,9 +63,34 @@
   const spelling = $derived(target ? spokenWord(language as Language, target) : '');
   const done = $derived(rating !== null || revealed);
 
-  // The HUD only reads: the daily streak, the round lamp and the last verdict.
-  const streakDays = $derived(settings.streak.streakCount);
-  const lamp = $derived(rating ? rating.verdict : revealed ? 'skip' : 'live');
+  // While the learner types, every key word of the meaning they reach lights up, and a forbidden
+  // word rings the buzzer at once, so it can still be taken out before the check.
+  const ideas = $derived(target ? definitionKeywords(target, definition).map((keyword) => keyword.word) : []);
+  const settled = $derived(settledText(draft, ideas));
+  const live = $derived(rateDescription(target, definition, settled));
+  const found = $derived(ideas.filter((idea) => live.matched.includes(idea)));
+  const buzzed = $derived(done ? [] : tabooHits(target, settled));
+  const ready = $derived(!done && live.verdict === 'pass');
+  const lilithMood = $derived<Mood>(
+    rating
+      ? rating.verdict === 'pass'
+        ? 'happy'
+        : 'sad'
+      : buzzed.length > 0
+        ? 'surprised'
+        : found.length > 0
+          ? 'happy'
+          : 'curious',
+  );
+  const isBuzzed = (word: string) => buzzed.some((hit) => tabooHits(word, hit).length > 0);
+
+  const dots = $derived(
+    Array.from({ length: ROUND }, (_, at): DotState => {
+      const word = played[at];
+      if (word) return word.clean ? 'right' : 'missed';
+      return at === played.length ? 'current' : 'pending';
+    }),
+  );
   const stampMark = $derived(rating?.verdict === 'pass' ? '✓' : rating?.verdict === 'close' ? '≈' : '✗');
 
   const verdictText = $derived(
@@ -54,6 +103,42 @@
           : m.taboo_result_fail({ score: num(rating.score) }, locale),
   );
 
+  // A new key word plays the next higher note; a forbidden one buzzes.
+  let heardFound = 0;
+  let heardBuzz = 0;
+  $effect(() => {
+    const ideasFound = found.length;
+    const buzzes = buzzed.length;
+    untrack(() => {
+      if (!done && ideasFound > heardFound) playComboSound(settings.sound, ideasFound);
+      if (buzzes > heardBuzz) playErrorSound(settings.sound, 'vocab');
+      heardFound = ideasFound;
+      heardBuzz = buzzes;
+    });
+  });
+
+  function startRound() {
+    run.restart();
+    played = [];
+    over = false;
+    start();
+  }
+
+  function next() {
+    if (played.length < ROUND) return start();
+    run.finish(`taboo:${language}:${level}`);
+    over = true;
+  }
+
+  // One key word of the meaning is shown; using it in the explanation still is the learner's job.
+  function hint() {
+    const idea = ideas.find((word) => !found.includes(word) && !helped.includes(word));
+    if (!idea || done) return;
+    helped = [...helped, idea];
+    haptic('tap');
+    input?.focus();
+  }
+
   function start() {
     // `candidates` is only non-empty when the mode is rendered.
     target = nextTabooWord(candidates, recent);
@@ -61,6 +146,7 @@
     draft = '';
     rating = null;
     revealed = false;
+    helped = [];
     recorded = '';
     void tick().then(() => input?.focus());
   }
@@ -73,13 +159,13 @@
       recorded = target;
       const passed = result.verdict === 'pass';
       logAnswer(language, 'taboo', `TABOO:${target}`, passed, { level, score: result.score / 100 });
+      const combo = run.answer(tabooShare(result.score, helped.length));
+      played = [...played, { word: target, clean: passed }];
       if (passed) {
-        winCombo += 1;
-        playSuccessSound(settings.sound, 'pronunciation');
+        playComboSound(settings.sound, combo + 2);
         haptic('win');
         void settings.recordStreak('taboo_completed');
       } else {
-        winCombo = 0;
         playErrorSound(settings.sound, 'vocab');
         haptic('error');
         recordMissedWord(language, target);
@@ -90,7 +176,8 @@
   // Skipping reveals the word's own description, then moves on.
   function skip() {
     if (!target || done) return;
-    winCombo = 0;
+    run.answer(0);
+    played = [...played, { word: target, clean: false }];
     revealed = true;
     recordMissedWord(language, target);
     haptic('tap');
@@ -109,19 +196,22 @@
     language;
     level;
     candidates;
-    untrack(start);
+    untrack(startRound);
   });
+
+  // The next step takes the focus from the sheet, without scrolling the page.
+  const takeFocus = (node: HTMLElement) => node.focus({ preventScroll: true });
 </script>
 
 <svelte:window
   onkeydown={(event) => {
     if (isModalOpen()) return;
-    if (event.key === 'Escape' && done) start();
+    if (event.key === 'Escape' && done && !over) next();
   }}
 />
 
 <section
-  class="taboo-page relative flex-1 min-h-0 grid content-start gap-[clamp(.75rem,2.8vw,1.2rem)] pt-[clamp(1.25rem,7svh,4rem)] px-[clamp(.8rem,3vw,1.25rem)] pb-[clamp(1rem,3vw,1.5rem)] overflow-x-hidden overflow-y-auto"
+  class="taboo-page relative flex-1 min-h-0 grid gap-[clamp(.6rem,2svh,1.1rem)] pt-[1.1rem] px-[clamp(.8rem,3vw,1.25rem)] pb-[clamp(1rem,3vw,1.5rem)] overflow-x-hidden overflow-y-auto"
   aria-label={m.mode_taboo({}, locale)}
 >
   <h1 class="sr-only">{m.mode_taboo({}, locale)}</h1>
@@ -133,7 +223,22 @@
     >
       {m.taboo_empty({}, locale)}
     </div>
+  {:else if over}
+    <div class="taboo-over">
+      <RunResult {run} character="lilith">
+        <RoundWords entries={played} {language} />
+        {#snippet actions()}
+          <button type="button" class="btn-play btn-play-go" onclick={startRound} {@attach takeFocus}
+            >{m.run_again({}, locale)}</button
+          >
+        {/snippet}
+      </RunResult>
+    </div>
   {:else}
+    <header class="taboo-top">
+      <SessionDots {dots} label="{num(Math.min(played.length + 1, ROUND))} / {num(ROUND)}" />
+      <RunHud {run} />
+    </header>
     <div class="taboo-set">
       <!-- Wings: a lit marquee on the left, the buzzer on its stand on the right. Both repeat
            what the panel already says, so they are hidden from screen readers. -->
@@ -147,65 +252,17 @@
         </div>
       </aside>
 
-      <div class="taboo-panel panel-play">
-        {#if winCombo >= 2}
-          {#key winCombo}
-            <p class="taboo-combo" aria-live="polite">
-              <IconFire class="taboo-combo-icon" aria-hidden="true" />
-              {m.game_combo({ count: String(winCombo) }, { locale: settings.interfaceLocale })}
-            </p>
-          {/key}
-        {/if}
-
-        <!-- HUD: the round lamp, the daily streak and the score of the last check. -->
-        <div class="taboo-hud flex flex-wrap items-center justify-center gap-[.4rem]">
-          <span
-            class="taboo-hud-cell taboo-lamp"
-            class:taboo-lamp-pass={lamp === 'pass'}
-            class:taboo-lamp-close={lamp === 'close'}
-            class:taboo-lamp-fail={lamp === 'fail'}
-            class:taboo-lamp-skip={lamp === 'skip'}
-            aria-hidden="true"
-          >
-            <span class="taboo-lamp-dot"></span>
-          </span>
-          {#if streakDays > 0}
-            <span
-              class="taboo-hud-cell taboo-hud-streak"
-              role="img"
-              aria-label={`${m.streak({}, locale)}: ${streakDays}`}
-            >
-              <IconFire class="taboo-hud-icon" aria-hidden="true" />
-              <span aria-hidden="true">{streakDays}</span>
-            </span>
-          {/if}
-          {#if rating}
-            <span
-              class="taboo-hud-cell taboo-hud-score"
-              class:taboo-hud-score-pass={rating.verdict === 'pass'}
-              class:taboo-hud-score-close={rating.verdict === 'close'}
-              class:taboo-hud-score-fail={rating.verdict === 'fail'}
-              role="img"
-              aria-label={verdictText}
-            >
-              <span
-                class="taboo-score-ring relative grid place-items-center w-8 h-8 rounded-full"
-                style="--score:{rating.score}"><b>{rating.score}</b></span
-              >
-            </span>
-          {/if}
-        </div>
-
+      <div class="taboo-panel panel-play" class:taboo-panel-done={done}>
         <p class="taboo-kicker m-0 text-center uppercase text-[.8125rem] font-black tracking-[.14em]">
           {m.taboo_kicker({}, locale)}
         </p>
 
         <!-- The little stage: spotlight, curtains, the word card on its stand and a buzzer. -->
         <div
-          class="taboo-showcase relative isolate grid justify-items-center items-end min-h-[clamp(8.5rem,24vw,11rem)] pt-[1.35rem] px-8 pb-[2.1rem] overflow-hidden"
+          class="taboo-showcase relative isolate grid justify-items-center items-end min-h-[8.5rem] pt-[1.35rem] px-8 pb-[2.1rem] overflow-hidden"
           class:taboo-showcase-done={done}
           class:taboo-showcase-pass={rating?.verdict === 'pass'}
-          class:taboo-buzz={rating?.verdict === 'fail'}
+          class:taboo-buzz={rating?.verdict === 'fail' || buzzed.length > 0}
         >
           <span class="taboo-spot" aria-hidden="true"></span>
           <span class="taboo-side-curtain taboo-side-curtain-l" aria-hidden="true"></span>
@@ -213,11 +270,16 @@
           {#key target}
             <div class="taboo-card">
               <span class="taboo-card-tape" aria-hidden="true"></span>
-              <p class="taboo-word" lang={language} dir={direction}>{target}</p>
+              <p class="taboo-word" lang={language} dir={direction} style:--letters={[...target].length}>{target}</p>
             </div>
           {/key}
           <span class="taboo-card-stand" aria-hidden="true"></span>
-          <span class="taboo-buzzer" class:taboo-buzzer-live={rating?.verdict === 'fail'} aria-hidden="true">
+          <div class="taboo-lilith"><Companion id="lilith" mood={lilithMood} /></div>
+          <span
+            class="taboo-buzzer"
+            class:taboo-buzzer-live={rating?.verdict === 'fail' || buzzed.length > 0}
+            aria-hidden="true"
+          >
             <svg viewBox="0 0 64 64" fill="none">
               <ellipse class="buzzer-shadow" cx="32" cy="57" rx="20" ry="4.5" />
               <path class="buzzer-base" d="M15 50h34l-4 9H19Z" stroke-width="2" />
@@ -233,12 +295,15 @@
             <span class="taboo-forbidden-label">{m.taboo_forbidden_label({}, locale)}</span>
             <span class="taboo-chip-row flex flex-wrap justify-center gap-[.35rem]">
               {#each forbiddenForms as word (word)}
-                <span class="taboo-chip taboo-chip-forbidden">
+                <span class="taboo-chip taboo-chip-forbidden" class:taboo-chip-buzzed={isBuzzed(word)}>
                   <span class="taboo-chip-text" lang={language} dir={direction}>{word}</span>
                   <span class="taboo-redact" aria-hidden="true"></span>
                 </span>
               {/each}
             </span>
+            <p class="taboo-warning" aria-live="assertive">
+              {#if buzzed.length > 0}{m.taboo_forbidden_used({ words: buzzed.join(', ') }, locale)}{/if}
+            </p>
           </div>
         {/if}
 
@@ -308,16 +373,20 @@
               </div>
             {/if}
 
-            <button class="btn-play btn-play-go" onclick={start}>{m.taboo_next({}, locale)}</button>
+            <button class="btn-play btn-play-go" onclick={next} {@attach takeFocus}
+              >{played.length < ROUND ? m.taboo_next({}, locale) : m.tutorial_next({}, locale)}</button
+            >
           </div>
         {:else}
           <!-- The answer sheet: ruled note paper with a margin line and a pad of holes. -->
-          <div class="taboo-pad grid gap-[.45rem]">
+          <div class="taboo-pad grid gap-[.45rem] grid-rows-[auto_1fr]">
             <div class="taboo-pad-head flex items-baseline justify-between gap-[.5rem]">
               <label class="taboo-label" for="taboo-input">{m.taboo_input_label({}, locale)}</label>
-              <span class="taboo-pad-count" aria-hidden="true"
-                >{draft.length}<span class="taboo-pad-max">/500</span></span
-              >
+              {#if helped.length + found.length < ideas.length}
+                <button type="button" class="btn-play btn-play-sun btn-play-sm taboo-help" onclick={hint}
+                  ><IconHint aria-hidden="true" />{m.idle_hint({}, locale)}</button
+                >
+              {/if}
             </div>
             <div class="taboo-pad-sheet">
               <span class="taboo-pad-holes" aria-hidden="true"></span>
@@ -335,11 +404,27 @@
                 {onkeydown}
                 autofocus></textarea>
             </div>
-            <div class="taboo-ink" aria-hidden="true">
-              <span class="taboo-ink-fill" style="width:{Math.min(100, draft.length / 5)}%"></span>
-            </div>
+            <!-- One blank for every key word of the meaning; it turns green once the text reaches it. -->
+            <ul
+              class="taboo-ideas"
+              role="img"
+              aria-label="{m.taboo_matched({}, locale)} {num(found.length)}/{num(ideas.length)}"
+            >
+              {#each ideas as idea (idea)}
+                {@const hit = found.includes(idea)}
+                <li
+                  class="taboo-idea"
+                  class:hit
+                  class:helped={!hit && helped.includes(idea)}
+                  lang={language}
+                  dir={direction}
+                >
+                  {#if hit || helped.includes(idea)}{idea}{/if}
+                </li>
+              {/each}
+            </ul>
             <div class="taboo-actions flex flex-wrap gap-[.55rem]">
-              <button class="btn-play btn-play-go" onclick={check} disabled={!draft.trim()}
+              <button class="btn-play btn-play-go" class:taboo-ready={ready} onclick={check} disabled={!draft.trim()}
                 >{m.taboo_check({}, locale)}</button
               >
               <button class="btn-play btn-play-soft" onclick={skip}>{m.taboo_skip({}, locale)}</button>
@@ -379,6 +464,8 @@
 <style>
   /* ---- page and set ----------------------------------------------------------------------- */
   .taboo-page {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(min-content, 1fr);
     background-color: #f3ebdb;
   }
   :global(html.dark) .taboo-page {
@@ -391,11 +478,32 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     justify-items: center;
-    align-items: start;
+    align-items: center;
     width: 100%;
     max-width: 64rem;
     justify-self: center;
     gap: clamp(1rem, 3vw, 2rem);
+  }
+  .taboo-top {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    justify-items: center;
+    gap: 0.55rem;
+  }
+  /* On a phone the score line goes below the corner buttons, so a combo has room beside it. */
+  @media (max-width: 40rem) {
+    .taboo-top {
+      gap: 1.1rem;
+    }
+  }
+  .taboo-over {
+    position: relative;
+    z-index: 1;
+    grid-row: 1 / -1;
+    display: grid;
+    align-content: center;
+    padding-block: 2rem 1rem;
   }
   /* Below a wide desktop there is no room for the wings; the panel takes the whole width. */
   .taboo-wing {
@@ -405,9 +513,18 @@
   .taboo-panel {
     position: relative;
     width: min(100%, 30rem);
+    /* The word's stage takes whatever height the writing sheet leaves. */
+    height: 100%;
+    max-height: 46rem;
     display: grid;
+    grid-template-rows: auto minmax(8.5rem, 1.4fr) auto minmax(min-content, 1fr);
     gap: clamp(0.6rem, 2.6vw, 0.9rem);
     padding: clamp(0.95rem, 4.2vw, 1.35rem) clamp(0.85rem, 4.2vw, 1.4rem) clamp(1rem, 4vw, 1.25rem);
+  }
+  .taboo-panel-done {
+    height: auto;
+    max-height: none;
+    grid-template-rows: auto;
   }
   .taboo-panel::before {
     content: '';
@@ -421,121 +538,17 @@
     border-color: rgba(255, 253, 247, 0.14);
   }
 
-  /* ---- HUD --------------------------------------------------------------------------------- */
-  .taboo-hud-cell {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.32rem;
-    min-height: 1.65rem;
-    padding: 0.12rem 0.5rem;
-    border: 1.5px solid rgba(23, 42, 69, 0.3);
-    border-radius: 999px;
-    background: #fffdf7;
-    color: #172a45;
-    box-shadow: 1.5px 1.5px 0 rgba(23, 42, 69, 0.14);
-    font-size: 0.75rem;
-    font-weight: 900;
-    line-height: 1.2;
-  }
-  :global(html.dark) .taboo-hud-cell {
-    background: #172a45;
-    color: #fffdf7;
-    border-color: rgba(255, 253, 247, 0.28);
-    box-shadow: 1.5px 1.5px 0 rgba(0, 0, 0, 0.3);
-  }
-
-  /* The round lamp: a red eye while describing, then the verdict colour. */
-  .taboo-lamp {
-    padding: 0.18rem 0.4rem;
-    background: #172a45;
-    border-color: #172a45;
-  }
-  :global(html.dark) .taboo-lamp {
-    background: #0b1626;
-    border-color: #0b1626;
-  }
-  .taboo-lamp-dot {
-    width: 0.6rem;
-    height: 0.6rem;
-    border-radius: 50%;
-    background: #8a8f96;
-    box-shadow: inset 0 0 0 2px rgba(255, 253, 247, 0.18);
-    transition: background 0.3s ease;
-  }
-  .taboo-lamp:not(.taboo-lamp-pass):not(.taboo-lamp-close):not(.taboo-lamp-fail):not(.taboo-lamp-skip) .taboo-lamp-dot {
-    background: #e8622c;
-    animation: taboo-lamp 1.6s ease-in-out infinite;
-  }
-  .taboo-lamp-pass .taboo-lamp-dot {
-    background: #7fc08f;
-  }
-  .taboo-lamp-close .taboo-lamp-dot {
-    background: #e6a527;
-  }
-  .taboo-lamp-fail .taboo-lamp-dot {
-    background: #f0665a;
-  }
-  .taboo-lamp-skip .taboo-lamp-dot {
-    background: #c9b98f;
-  }
-  @keyframes taboo-lamp {
-    50% {
-      opacity: 0.35;
-    }
-  }
-
-  :global(.taboo-hud-icon) {
-    width: 0.95rem;
-    height: 0.95rem;
-    flex: none;
-  }
-  .taboo-hud-streak {
-    border-color: color-mix(in oklch, #e8622c 45%, transparent);
-  }
-
-  /* The verdict score as an ink ring that fills up to the number. */
-  .taboo-hud-score {
-    --score-color: var(--skill-play);
-    padding: 0.1rem 0.38rem 0.1rem 0.1rem;
-  }
-  .taboo-score-ring {
-    background: conic-gradient(var(--score-color) calc(var(--score) * 1%), rgba(23, 42, 69, 0.14) 0);
-  }
-  :global(html.dark) .taboo-score-ring {
-    background: conic-gradient(var(--score-color) calc(var(--score) * 1%), rgba(255, 253, 247, 0.16) 0);
-  }
-  .taboo-score-ring::before {
-    content: '';
-    position: absolute;
-    inset: 3px;
-    border-radius: 50%;
-    background: #fffdf7;
-  }
-  :global(html.dark) .taboo-score-ring::before {
-    background: #172a45;
-  }
-  .taboo-score-ring b {
-    position: relative;
-    font-size: 0.66rem;
-    line-height: 1;
-    font-variant-numeric: tabular-nums;
-  }
-  .taboo-hud-score-pass {
-    --score-color: #34824d;
-  }
-  .taboo-hud-score-close {
-    --score-color: #c9832f;
-  }
-  .taboo-hud-score-fail {
-    --score-color: #b54442;
-  }
-
   /* ---- kicker and the mini stage ------------------------------------------------------------ */
   .taboo-kicker {
     color: #a45e38;
   }
+  :global(html.dark) .taboo-kicker {
+    color: #e6a527;
+  }
 
   .taboo-showcase {
+    container-type: size;
+    align-content: center;
     border: 2px solid rgba(23, 42, 69, 0.5);
     border-radius: 18px 11px 16px 12px / 12px 16px 11px 18px;
     background:
@@ -556,6 +569,22 @@
     box-shadow:
       inset 0 0 0 3px rgba(255, 253, 247, 0.08),
       inset 0 -12px 22px rgba(0, 0, 0, 0.3);
+  }
+  /* Lilith watches from the foot of the stage once it is high enough for her. */
+  .taboo-lilith {
+    position: absolute;
+    inset-block-end: 0.3rem;
+    inset-inline-start: 1.9rem;
+    display: none;
+  }
+  .taboo-lilith :global(.companion-character) {
+    width: 3.6rem;
+    height: 4.4rem;
+  }
+  @container (min-height: 13rem) {
+    .taboo-lilith {
+      display: block;
+    }
   }
   .taboo-showcase-pass {
     box-shadow:
@@ -656,8 +685,9 @@
     margin: 0;
     color: #172a45;
     font-family: 'DM Serif Display', serif;
-    font-size: clamp(1.9rem, 10vw, 2.9rem);
-    line-height: 1;
+    /* A long word gets smaller letters rather than a break in the middle. */
+    font-size: clamp(1.2rem, calc((100cqi - 6.6rem) / var(--letters) / 0.74), 3rem);
+    line-height: 1.05;
     text-align: center;
     overflow-wrap: anywhere;
   }
@@ -770,6 +800,13 @@
     }
   }
 
+  .taboo-chip-forbidden.taboo-chip-buzzed,
+  :global(html.dark) .taboo-chip-forbidden.taboo-chip-buzzed {
+    border-color: #b4362c;
+    background: #b4362c;
+    color: #fffdf7;
+  }
+
   /* ---- forbidden words: stamped "do not say" chips ----------------------------------------- */
   .taboo-forbidden-label {
     display: inline-flex;
@@ -874,18 +911,6 @@
   :global(html.dark) .taboo-label {
     color: #fffdf7;
   }
-  .taboo-pad-count {
-    color: rgba(23, 42, 69, 0.45);
-    font-size: 0.72rem;
-    font-weight: 800;
-    font-variant-numeric: tabular-nums;
-  }
-  .taboo-pad-max {
-    opacity: 0.6;
-  }
-  :global(html.dark) .taboo-pad-count {
-    color: rgba(255, 253, 247, 0.5);
-  }
 
   .taboo-pad-sheet {
     position: relative;
@@ -942,6 +967,7 @@
   .taboo-input {
     display: block;
     width: 100%;
+    height: 100%;
     min-height: 6.6rem;
     padding: 0.55rem 0.8rem 0.55rem 2.6rem;
     border: 0;
@@ -952,7 +978,7 @@
     font-size: 1rem;
     font-weight: 600;
     line-height: 1.65rem;
-    resize: vertical;
+    resize: none;
   }
   .taboo-input::placeholder {
     color: rgba(23, 42, 69, 0.4);
@@ -970,23 +996,60 @@
     color: rgba(255, 253, 247, 0.42);
   }
 
-  /* A thin ink line that fills as the explanation grows. */
-  .taboo-ink {
-    height: 4px;
-    margin-top: -0.2rem;
-    border-radius: 2px;
-    background: rgba(23, 42, 69, 0.1);
-    overflow: hidden;
+  /* The key words of the meaning: blanks that turn into green word tiles while the learner types. */
+  .taboo-ideas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
-  :global(html.dark) .taboo-ink {
-    background: rgba(255, 253, 247, 0.12);
+  .taboo-idea {
+    display: grid;
+    place-items: center;
+    min-width: 2.4rem;
+    min-height: 1.75rem;
+    padding: 0.1rem 0.6rem;
+    border: 2px dashed color-mix(in srgb, var(--text) 32%, transparent);
+    border-radius: 0.6rem 0.45rem 0.65rem 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 800;
+    line-height: 1.2;
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease;
   }
-  .taboo-ink-fill {
-    display: block;
-    height: 100%;
-    border-radius: 2px;
-    background: linear-gradient(90deg, var(--skill-play), #e6a527);
-    transition: width 0.18s ease;
+  .taboo-idea.helped {
+    border-color: var(--sun);
+    background: color-mix(in srgb, var(--sun) 16%, transparent);
+  }
+  .taboo-idea.hit {
+    border-style: solid;
+    border-color: var(--go);
+    background: color-mix(in srgb, var(--go) 20%, var(--surface));
+    animation: play-pop 0.35s var(--ease-spring);
+  }
+  /* Enough key words for a pass: the check button calls for the tap. */
+  .taboo-ready {
+    animation: taboo-ready 1.4s ease-in-out infinite;
+  }
+  @keyframes taboo-ready {
+    50% {
+      scale: 1.03;
+      filter: brightness(1.08);
+    }
+  }
+  .taboo-warning {
+    min-height: 1.2rem;
+    margin: 0;
+    color: #a33027;
+    font-size: 0.875rem;
+    font-weight: 900;
+    line-height: 1.2;
+  }
+  :global(html.dark) .taboo-warning {
+    color: #f08a80;
   }
 
   .taboo-actions .btn-play {
@@ -994,6 +1057,9 @@
     justify-content: center;
   }
 
+  .taboo-help {
+    margin-block: -0.2rem;
+  }
   .taboo-hint {
     color: rgba(23, 42, 69, 0.65);
   }
@@ -1200,48 +1266,6 @@
     color: #e6a527;
   }
 
-  /* ---- combo ------------------------------------------------------------------------------- */
-  .taboo-combo {
-    margin: 0;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    justify-self: center;
-    padding: 0.28rem 0.75rem;
-    border: 2px solid #d97706;
-    border-radius: 999px;
-    background: rgba(251, 191, 36, 0.18);
-    color: #92400e;
-    font-size: 0.8rem;
-    font-weight: 900;
-    letter-spacing: 0.02em;
-    box-shadow: 2px 2px 0 rgba(146, 64, 14, 0.18);
-    animation: taboo-combo-pop 0.38s cubic-bezier(0.34, 1.56, 0.64, 1) both;
-  }
-  .taboo-combo :global(.taboo-combo-icon) {
-    width: 1rem;
-    height: 1rem;
-    flex: none;
-  }
-  :global(html.dark) .taboo-combo {
-    background: rgba(251, 191, 36, 0.14);
-    color: #fcd34d;
-    border-color: #f59e0b;
-  }
-  @keyframes taboo-combo-pop {
-    0% {
-      opacity: 0;
-      transform: scale(0.7) translateY(0.3rem);
-    }
-    60% {
-      transform: scale(1.08) translateY(-0.05rem);
-    }
-    100% {
-      opacity: 1;
-      transform: scale(1) translateY(0);
-    }
-  }
-
   /* ---- wings ------------------------------------------------------------------------------- */
   .taboo-marquee {
     position: relative;
@@ -1372,6 +1396,13 @@
     }
   }
 
+  /* The key combination in the tip needs a keyboard; the tutorial tells the rest. */
+  @media (hover: none), (max-width: 480px) {
+    .taboo-hint {
+      display: none;
+    }
+  }
+
   @media (max-width: 420px) {
     .taboo-panel {
       padding: 0.8rem 0.65rem 1rem;
@@ -1389,18 +1420,14 @@
     .taboo-chip-forbidden,
     .taboo-final,
     .taboo-stamp,
-    .taboo-combo,
+    .taboo-idea,
+    .taboo-ready,
     .taboo-buzz,
     .taboo-buzzer-live,
     .taboo-buzzer-live .buzzer-dome {
       animation: none;
     }
-    .taboo-lamp:not(.taboo-lamp-pass):not(.taboo-lamp-close):not(.taboo-lamp-fail):not(.taboo-lamp-skip)
-      .taboo-lamp-dot {
-      animation: none;
-    }
-    .taboo-ink-fill,
-    .taboo-lamp-dot {
+    .taboo-idea {
       transition: none;
     }
   }

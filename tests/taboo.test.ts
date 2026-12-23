@@ -4,8 +4,10 @@ import {
   nextTabooWord,
   rateDescription,
   relatedForms,
+  settledText,
   tabooCandidates,
   tabooHits,
+  tabooShare,
   wordStem,
 } from '../src/lib/taboo/taboo.js';
 
@@ -109,5 +111,31 @@ describe('next word', () => {
     expect(nextTabooWord(['A', 'B'], ['A'], () => 0)).toBe('B');
     expect(nextTabooWord(['A'], ['A'], () => 0)).toBe('A');
     expect(nextTabooWord([], [], () => 0)).toBe('');
+  });
+});
+
+describe('while typing', () => {
+  it('leaves a half-written last word alone', () => {
+    expect(settledText('Hier wohnt man im Haus')).toBe('Hier wohnt man im ');
+    expect(settledText('Hier wohnt man im Haus.')).toBe('Hier wohnt man im Haus.');
+    expect(settledText('')).toBe('');
+  });
+
+  it('counts a last word that already is a key word', () => {
+    expect(settledText('A place', ['place'])).toBe('A place');
+    expect(settledText('A plac', ['place'])).toBe('A ');
+  });
+});
+
+describe('points', () => {
+  it('pays a pass by its score, a little less with hints', () => {
+    expect(tabooShare(100, 0)).toBe(1);
+    expect(tabooShare(100, 2)).toBeCloseTo(0.7);
+    expect(tabooShare(60, 3)).toBe(0.5);
+  });
+
+  it('never counts a miss as right', () => {
+    expect(tabooShare(59, 0)).toBeLessThan(0.5);
+    expect(tabooShare(0, 0)).toBe(0);
   });
 });

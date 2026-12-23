@@ -273,6 +273,22 @@ export function rateDescription(target: string, definition: string, text: string
   };
 }
 
+/**
+ * The part of an unfinished explanation that can be judged while it is being typed. The last word
+ * waits until it is finished ("Hausa" may still become anything), unless it already is a key word.
+ */
+export function settledText(draft: string, keywords: readonly string[] = []): string {
+  const last = draft.match(/[\p{L}\p{M}]+$/u)?.[0] ?? '';
+  if (!last || keywords.some((keyword) => fold(keyword) === fold(last))) return draft;
+  return draft.slice(0, -last.length);
+}
+
+/** What an explanation is worth in a round: hints make a pass a little cheaper, never a miss. */
+export function tabooShare(score: number, hints: number): number {
+  if (score < TABOO_PASS_SCORE) return Math.min(score / 100, 0.45);
+  return Math.max(0.5, score / 100 - hints * 0.15);
+}
+
 /** Words that make a playable round: a real word with enough definition key words to grade it. */
 export function tabooCandidates(words: readonly string[], definitions: Record<string, string>): string[] {
   const unique = [...new Set(words.filter((word) => /^\p{L}{3,}$/u.test(word) && !STOPWORDS.has(fold(word))))];
