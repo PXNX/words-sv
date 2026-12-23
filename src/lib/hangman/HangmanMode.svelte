@@ -4,13 +4,18 @@
   import { untrack } from 'svelte';
   import { haptic } from '#lib/feedback/haptics.js';
   import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
-  import { playErrorSound, playSuccessSound } from '#lib/feedback/sounds.js';
+  import { playComboSound, playErrorSound } from '#lib/feedback/sounds.js';
   import { recordHangmanResult, unlockCosmetic } from '#lib/profile/cosmetics.svelte.js';
-  import { reportGroupScore } from '#lib/games/groupGame.svelte.js';
+  import { groupGame, reportGroupScore } from '#lib/games/groupGame.svelte.js';
   import { hangmanScore } from '#lib/games/groupGameRules.js';
   import { m } from '#lib/paraglide/messages.js';
   import { learnLocale } from '#lib/i18n/messages.js';
-  import IconFire from '~icons/fluent-emoji-flat/fire';
+  import { PlayRun } from '#lib/play/run.svelte.js';
+  import RunHud from '#lib/play/RunHud.svelte';
+  import RunResult from '#lib/play/RunResult.svelte';
+  import RoundWords from '#lib/games/RoundWords.svelte';
+  import SessionDots, { type DotState } from '#lib/learn/SessionDots.svelte';
+  import IconHint from '~icons/material-symbols/lightbulb-rounded';
   import { settings } from '#lib/state/settings.svelte.js';
   import { spokenWord, wordDefinitions, wordMetadata, type Language } from '#lib/data/vocabulary.js';
   import { wiktionaryUrl } from '#lib/vocab/wiktionary.js';
@@ -34,6 +39,16 @@
   } from './hangman';
 
   let { words, language, level }: { words: string[]; language: string; level: string } = $props();
+
+  /** Words in one round. */
+  const ROUND = 5;
+  const run = new PlayRun();
+  let played = $state.raw<{ word: string; clean: boolean }[]>([]);
+  let over = $state(false);
+  /** Lilith whispered the meaning; the word is worth a bit less then. */
+  let hinted = $state(false);
+  /** Right letters in a row, each a note higher than the last. */
+  let hitsInRow = 0;
   let target = $state('');
   let guessed = $state<string[]>([]);
   // The last guess's outcome, shown under the word and announced to screen readers.
@@ -65,15 +80,22 @@
       {
         count: num(letters.length),
         pattern: letters
-          .map((letter) => (guessedSet.has(letter) || finished ? letter : m.hangman_blank({}, { locale: learn })))
+          .map((letter) => (guessedSet.has(letter) || finished ? letter : m.hangman_blank({}, { locale })))
           .join(', '),
       },
-      { locale: learn },
+      { locale },
+    ),
+  );
+  const definition = $derived(target ? (wordDefinitions[language as Language]?.[target] ?? '') : '');
+  // A group compares its players' words, so nobody gets help there.
+  const canHint = $derived(!finished && !hinted && definition !== '' && groupGame.session?.game !== 'hangman');
+  const dots = $derived<DotState[]>(
+    Array.from({ length: ROUND }, (_, at) =>
+      at < played.length ? (played[at]!.clean ? 'right' : 'missed') : at === played.length ? 'current' : 'pending',
     ),
   );
   // The reveal: the word as it is written (with its article) and what it means.
   const revealSpelling = $derived(finished ? spokenWord(language as Language, target) : '');
-  const revealDefinition = $derived(finished ? (wordDefinitions[language as Language]?.[target] ?? null) : null);
   const revealHref = $derived(
     finished
       ? wiktionaryUrl(language as Language, wordMetadata[language as Language]?.[target]?.spelling ?? target)
@@ -113,8 +135,8 @@
   function chipLabel(letter: string): string {
     const count = hitCount(letter);
     return count > 0
-      ? m.hangman_hit({ letter, count: num(count) }, { locale: learn })
-      : m.hangman_miss({ letter }, { locale: learn });
+      ? m.hangman_hit({ letter, count: num(count) }, { locale })
+      : m.hangman_miss({ letter }, { locale });
   }
   // The figure's face is only a mood: worried when few tries are left, crossed out on a loss.
   const figureMood = $derived<'calm' | 'worried' | 'lost'>(lost ? 'lost' : triesLeft <= 2 ? 'worried' : 'calm');
@@ -125,11 +147,37 @@
     target = candidates.length > 0 ? candidates[Math.floor(Math.random() * candidates.length)]! : '';
     guessed = [];
     notice = null;
+    hinted = false;
+    hitsInRow = 0;
     recordedCompletion = '';
+  }
+
+  function startRound() {
+    run.restart();
+    played = [];
+    over = false;
+    start();
+  }
+
+  function next() {
+    if (played.length < ROUND) return start();
+    run.finish(`hangman:${language}:${level}`);
+    over = true;
+  }
+
+  function hint() {
+    if (!canHint) return;
+    hinted = true;
+    haptic('tap');
   }
 
   // A reload or a trip to another mode picks the unfinished word back up instead of drawing a new one.
   function restoreOrStart() {
+    run.restart();
+    played = [];
+    over = false;
+    hinted = false;
+    hitsInRow = 0;
     const saved =
       typeof localStorage === 'undefined'
         ? null
@@ -167,9 +215,11 @@
     const count = letters.filter((candidate) => candidate === letter).length;
     if (count > 0) {
       notice = { text: m.hangman_hit({ letter, count }, { locale: learn }), tone: 'hit' };
-      if (!won) playSuccessSound(settings.sound, 'wordle');
+      hitsInRow += 1;
+      if (!won) playComboSound(settings.sound, hitsInRow);
     } else {
       notice = { text: m.hangman_miss({ letter }, { locale: learn }), tone: 'miss' };
+      hitsInRow = 0;
       if (!lost) playErrorSound(settings.sound, 'vocab');
       shakeFigure();
     }
@@ -179,14 +229,14 @@
 
   function onKeydown(event: KeyboardEvent) {
     // The tutorial or settings overlay above the round owns the keyboard while it is open.
-    if (isModalOpen()) return;
+    if (isModalOpen() || over) return;
     if (event.ctrlKey || event.metaKey || event.altKey || event.repeat) return;
     const element = event.target as HTMLElement | null;
     if (element?.closest('input, textarea, select, [contenteditable="true"]')) return;
     // Enter on a focused button or link is its own click; elsewhere it draws the next word.
     if (finished && event.key === 'Enter' && !element?.closest('button, a')) {
       event.preventDefault();
-      start();
+      next();
       return;
     }
     const letter = letterFromKey(event.key, layout);
@@ -197,7 +247,6 @@
 
   // A lost round's word goes on the story mode's practice list.
   let recordedLoss = '';
-  let winCombo = $state(0);
   $effect(() => {
     if (!lost || recordedLoss === target) return;
     recordedLoss = target;
@@ -209,10 +258,12 @@
     if (!finished || !target || recordedCompletion === target) return;
     recordedCompletion = target;
     logAnswer(language, 'hangman', `HANGMAN:${target}`, won);
-    if (won) winCombo += 1;
-    else winCombo = 0;
+    untrack(() => {
+      const combo = run.answer(won ? (hinted ? 0.6 : 1) : 0);
+      played = [...played, { word: target, clean: won && !hinted }];
+      if (won) playComboSound(settings.sound, combo + 2);
+    });
     void settings.recordStreak('hangman_completed');
-    if (won) playSuccessSound(settings.sound, 'pronunciation');
     haptic(won ? 'win' : 'error');
     if (won && wrongGuesses === 0) unlockCosmetic('hangman');
     recordHangmanResult(won);
@@ -233,12 +284,15 @@
     candidates;
     untrack(restoreOrStart);
   });
+
+  // The next step takes the focus from the keys, without scrolling the page.
+  const takeFocus = (node: HTMLElement) => node.focus({ preventScroll: true });
 </script>
 
 <svelte:window onkeydown={onKeydown} />
 
 <section
-  class="hm-stage flex-1 min-h-0 grid grid-rows-[1fr_auto] content-stretch gap-[clamp(.75rem,2.8vw,1.2rem)] pt-[clamp(1.25rem,7svh,4rem)] px-[clamp(.8rem,3vw,1.25rem)] pb-[clamp(1rem,3vw,1.5rem)] overflow-x-hidden overflow-y-auto bg-[linear-gradient(180deg,rgba(237,228,213,.8),rgba(255,253,247,.65))] dark:bg-[linear-gradient(180deg,#213a5d,#172a45)]"
+  class="hm-stage flex-1 min-h-0 grid overflow-x-hidden overflow-y-auto bg-[linear-gradient(180deg,rgba(237,228,213,.8),rgba(255,253,247,.65))] dark:bg-[linear-gradient(180deg,#213a5d,#172a45)]"
   aria-label={m.mode_hangman({}, { locale })}
 >
   <h1 class="sr-only">{m.mode_hangman({}, { locale })}</h1>
@@ -247,10 +301,23 @@
     <div class="note-play p-[1.25rem] text-accent text-[.9rem] font-extrabold text-center">
       {m.hangman_empty({}, { locale })}
     </div>
+  {:else if over}
+    <div class="hm-over">
+      <RunResult {run} character="lilith">
+        <RoundWords entries={played} {language} />
+        {#snippet actions()}
+          <button type="button" class="btn-play btn-play-go" onclick={startRound} {@attach takeFocus}
+            >{m.run_again({}, { locale })}</button
+          >
+        {/snippet}
+      </RunResult>
+    </div>
   {:else}
-    <div
-      class="hm-theatre grid grid-cols-1 justify-items-center items-center w-full max-w-5xl justify-self-center gap-[clamp(1rem,3vw,2rem)]"
-    >
+    <header class="hm-top">
+      <SessionDots {dots} label="{num(Math.min(played.length + 1, ROUND))} / {num(ROUND)}" />
+      <RunHud {run} />
+    </header>
+    <div class="hm-theatre grid grid-cols-1 justify-items-center w-full max-w-5xl justify-self-center min-h-0">
       <!-- The wings are set dressing: a playbill on one side, a ticket and a spotlight on the other. -->
       <aside class="hm-wing hm-wing-left" aria-hidden="true">
         <div class="hm-playbill">
@@ -262,10 +329,10 @@
       </aside>
 
       <div
-        class="hm-panel panel-play w-[min(100%,30rem)] grid justify-items-center gap-3 pt-[.7rem] px-[.7rem] pb-[.9rem]"
+        class="hm-panel panel-play w-[min(100%,34rem)] grid justify-items-center gap-3 pt-[.7rem] px-[.7rem] pb-[.9rem]"
       >
         <div
-          class="hm-proscenium relative isolate grid justify-items-center items-end w-full min-h-[clamp(10.5rem,27vh,13.5rem)] overflow-hidden"
+          class="hm-proscenium relative isolate grid justify-items-center items-end w-full overflow-hidden"
           class:hm-proscenium-won={won}
           class:hm-proscenium-lost={lost}
         >
@@ -309,13 +376,7 @@
           <div
             class="hm-actors relative z-[2] flex items-end justify-center gap-[clamp(.2rem,2vw,.8rem)] w-full pt-[clamp(.5rem,2vw,.9rem)] px-[clamp(.5rem,2vw,1rem)] pb-[1.35rem]"
           >
-            <svg
-              bind:this={figure}
-              viewBox="0 0 120 140"
-              class="hm-figure w-[clamp(6.4rem,26vw,8rem)] h-auto flex-none"
-              fill="none"
-              aria-hidden="true"
-            >
+            <svg bind:this={figure} viewBox="0 0 120 140" class="hm-figure flex-none" fill="none" aria-hidden="true">
               <ellipse cx="54" cy="134" rx="46" ry="4" class="hm-ground" />
               <!-- gallows: inked wood with a little grain -->
               <g class="hm-gallows">
@@ -425,19 +486,21 @@
 
         <div class="hm-board grid justify-items-center gap-[.6rem] w-full px-[clamp(.15rem,1.5vw,.5rem)]">
           <div
-            class="hm-slots flex flex-wrap justify-center gap-[clamp(.22rem,1.2vw,.38rem)] text-[clamp(1.35rem,7vw,2.15rem)]"
+            class="hm-slots flex flex-wrap justify-center gap-[clamp(.22rem,1.2vw,.38rem)]"
             role="img"
             aria-label={wordLabel}
-            lang={language}
             dir={direction}
+            style:--count={letters.length}
           >
             {#each letters as letter, index (index)}
               {@const shown = guessedSet.has(letter)}
               <span class="hm-slot" class:hm-slot-missed={lost && !shown} class:hm-slot-won={won}>
-                {#if shown || lost}<span class="hm-letter">{letter}</span>{/if}
+                {#if shown || lost}<span class="hm-letter" lang={language}>{letter}</span>{/if}
               </span>
             {/each}
           </div>
+
+          {#if hinted && !finished}<p class="hm-clue" lang={language} dir={direction}>{definition}</p>{/if}
 
           <p class="hm-notice min-h-[1.1rem] m-0 text-center text-sm font-extrabold" aria-live="polite">
             {#if !finished && notice}
@@ -466,28 +529,12 @@
                 <span class="hm-hud-idle" aria-hidden="true">· · ·</span>
               {/each}
             </span>
-            {#if winCombo >= 2}
-              {#key winCombo}
-                <p class="hm-combo" aria-live="polite">
-                  <IconFire class="hm-combo-icon" aria-hidden="true" />
-                  {m.game_combo({ count: String(winCombo) }, { locale: settings.interfaceLocale })}
-                </p>
-              {/key}
+            {#if canHint}
+              <button type="button" class="btn-play btn-play-sun btn-play-sm hm-hint" onclick={hint}
+                ><IconHint aria-hidden="true" />{m.idle_hint({}, { locale })}</button
+              >
             {/if}
           </div>
-
-          {#if finished}
-            <div class="hm-reveal" class:hm-reveal-won={won} class:hm-reveal-lost={lost} role="status">
-              <ConfettiBurst active={won} />
-              <p class="hm-reveal-result" class:text-success={won} class:text-error={lost}>{resultText}</p>
-              <p class="hm-reveal-word" lang={language} dir={direction}>{revealSpelling}</p>
-              {#if revealDefinition}<p class="hm-reveal-def" lang={language} dir={direction}>{revealDefinition}</p>{/if}
-              <div class="hm-reveal-actions flex flex-wrap items-center justify-center gap-[.6rem] mt-[.2rem]">
-                <a class="hm-reveal-link" href={revealHref} target="_blank" rel="noreferrer">Wiktionary</a>
-                <button class="btn-play btn-play-go" onclick={start}>{m.hangman_new_word({}, { locale })}</button>
-              </div>
-            </div>
-          {/if}
         </div>
       </div>
 
@@ -512,15 +559,32 @@
       </aside>
     </div>
 
-    <WordleKeyboard
-      {language}
-      marks={keyboardMarks}
-      disabled={finished}
-      ariaLabel={m.hangman_keyboard({}, { locale })}
-      onPress={press}
-      onRemove={removeLetter}
-      showRemove={false}
-    />
+    <!-- The end of a word takes the place of the keys, so it is always on the screen. -->
+    <div class="hm-keys">
+      {#if finished}
+        <div class="hm-reveal" class:hm-reveal-won={won} class:hm-reveal-lost={lost} role="status">
+          <ConfettiBurst active={won} />
+          <p class="hm-reveal-result" class:text-success={won} class:text-error={lost}>{resultText}</p>
+          <p class="hm-reveal-word" lang={language} dir={direction}>{revealSpelling}</p>
+          {#if definition}<p class="hm-reveal-def" lang={language} dir={direction}>{definition}</p>{/if}
+          <div class="hm-reveal-actions flex flex-wrap items-center justify-center gap-[.6rem] mt-[.2rem]">
+            <a class="hm-reveal-link" href={revealHref} target="_blank" rel="noreferrer">Wiktionary</a>
+            <button class="btn-play btn-play-go" onclick={next} {@attach takeFocus}
+              >{played.length < ROUND ? m.hangman_new_word({}, { locale }) : m.tutorial_next({}, { locale })}</button
+            >
+          </div>
+        </div>
+      {:else}
+        <WordleKeyboard
+          {language}
+          marks={keyboardMarks}
+          ariaLabel={m.hangman_keyboard({}, { locale })}
+          onPress={press}
+          onRemove={removeLetter}
+          showRemove={false}
+        />
+      {/if}
+    </div>
   {/if}
 </section>
 
@@ -539,6 +603,44 @@
     --hm-floor-edge: rgba(23, 42, 69, .55);
     --hm-glow: rgba(230, 165, 39, .3);
     --hm-star: #e6a527;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(min-content, 1fr) auto;
+    gap: clamp(0.6rem, 2svh, 1.1rem);
+    padding: 1.1rem clamp(0.8rem, 3vw, 1.25rem) clamp(0.8rem, 2.4svh, 1.4rem);
+  }
+  .hm-over {
+    grid-row: 1 / -1;
+    display: grid;
+    align-content: center;
+    padding-block: 2rem 1rem;
+  }
+  .hm-top {
+    display: grid;
+    gap: 0.55rem;
+    justify-items: center;
+  }
+  /* On a phone the score line goes below the corner buttons, so a combo has room beside it. */
+  @media (max-width: 40rem) {
+    .hm-top {
+      gap: 1.1rem;
+    }
+  }
+  /* The stage grows into whatever the word and the keys leave free. */
+  .hm-panel {
+    grid-template-rows: minmax(8.5rem, 1fr) auto;
+    max-height: 36rem;
+    align-self: center;
+    height: 100%;
+  }
+  .hm-keys {
+    display: grid;
+    align-items: center;
+    justify-items: center;
+    width: 100%;
+    min-height: 10.5rem;
+  }
+  .hm-keys > :global(.wordle-keyboard) {
+    width: 100%;
   }
   :global(html.dark) .hm-stage {
     --hm-wall: #24466d;
@@ -560,6 +662,7 @@
 
   /* ---- proscenium: the framed stage the figure plays on ------------------------------------- */
   .hm-proscenium {
+    container-type: size;
     border: 2px solid var(--hm-arch);
     border-radius: 18px 11px 16px 12px / 12px 16px 11px 18px;
     background: linear-gradient(180deg, var(--hm-wall), var(--hm-wall-2));
@@ -706,6 +809,11 @@
     }
   }
 
+  .hm-figure {
+    width: auto;
+    height: min(74cqb, 62cqi);
+    aspect-ratio: 120 / 140;
+  }
   .hm-audience {
     min-width: 0;
     padding-bottom: 0.2rem;
@@ -717,11 +825,9 @@
   .hm-audience :global(.companion-bubble) {
     max-width: min(11rem, 40vw);
   }
-  @media (max-width: 420px) {
-    .hm-audience :global(.companion-character) {
-      width: 2.6rem;
-      height: 3.2rem;
-    }
+  .hm-audience :global(.companion-character) {
+    width: clamp(2.6rem, 25cqb, 5.2rem);
+    height: clamp(3.2rem, 31cqb, 6.4rem);
   }
 
   .hm-ground {
@@ -823,6 +929,22 @@
 
   /* ---- board: slots, notice, HUD, reveal ---------------------------------------------------- */
   /* Carved tiles rather than bare underlines: paper, a bevel and a nail at the top corner. */
+  .hm-board {
+    container-type: inline-size;
+  }
+  .hm-slots {
+    font-size: clamp(1.1rem, calc((100cqi - (var(--count) - 1) * 0.36rem) / var(--count) / 1.14), 2.7rem);
+  }
+  .hm-clue {
+    margin: 0;
+    max-width: 26rem;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.35;
+    text-align: center;
+    text-wrap: balance;
+    animation: hm-pop 0.3s var(--ease-spring) both;
+  }
   .hm-slot {
     position: relative;
     display: grid;
@@ -1026,64 +1148,20 @@
     }
   }
 
-  .hm-combo {
-    margin: 0;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    padding: 0.28rem 0.75rem;
-    border: 2px solid #d97706;
-    border-radius: 999px;
-    background: rgba(251, 191, 36, 0.18);
-    color: #92400e;
-    font-size: 0.8rem;
-    font-weight: 900;
-    letter-spacing: 0.02em;
-    box-shadow: 2px 2px 0 rgba(146, 64, 14, 0.18);
-    animation: hm-combo-pop 0.38s cubic-bezier(0.34, 1.56, 0.64, 1) both;
-  }
-  .hm-combo :global(.hm-combo-icon) {
-    width: 1rem;
-    height: 1rem;
-    flex: none;
-  }
-  :global(html.dark) .hm-combo {
-    background: rgba(251, 191, 36, 0.14);
-    color: #fcd34d;
-    border-color: #f59e0b;
-  }
-  @keyframes hm-combo-pop {
-    0% {
-      opacity: 0;
-      transform: scale(0.7) translateY(0.3rem);
-    }
-    60% {
-      transform: scale(1.08) translateY(-0.05rem);
-    }
-    100% {
-      opacity: 1;
-      transform: scale(1) translateY(0);
-    }
-  }
-
   /* ---- curtain call: the round-end card ---------------------------------------------------- */
   .hm-reveal {
     position: relative;
     display: grid;
     justify-items: center;
     gap: 0.35rem;
-    width: 100%;
-    margin-top: 0.15rem;
+    width: min(100%, 30rem);
     padding: 0.8rem 0.7rem 0.75rem;
     overflow: visible;
     border: 2px dashed color-mix(in oklch, var(--hm-arch) 30%, transparent);
     border-radius: 14px 10px 14px 10px / 10px 14px 10px 14px;
-    background: linear-gradient(180deg, rgba(230, 165, 39, 0.1), rgba(255, 253, 247, 0.55));
+    background: color-mix(in srgb, var(--sun) 9%, var(--surface));
     text-align: center;
     animation: hm-curtain-call 0.5s var(--ease-spring) both;
-  }
-  :global(html.dark) .hm-reveal {
-    background: linear-gradient(180deg, rgba(230, 165, 39, 0.12), rgba(23, 42, 69, 0.35));
   }
   .hm-reveal-won {
     border-color: color-mix(in oklch, var(--color-success) 45%, transparent);
@@ -1262,6 +1340,24 @@
       justify-items: start;
     }
   }
+  /* A wide but low window has no height for both: the keys go beside the stage, which then stays big. */
+  @media (min-width: 60rem) and (max-height: 47.5rem) {
+    .hm-stage {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      grid-template-rows: auto minmax(0, 1fr);
+    }
+    .hm-top,
+    .hm-over {
+      grid-column: 1 / -1;
+    }
+    .hm-theatre {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .hm-wing {
+      display: none;
+    }
+  }
+
   @media (max-width: 420px) {
     .hm-panel {
       padding: 0.55rem 0.5rem 0.75rem;
@@ -1269,9 +1365,6 @@
     .hm-actors {
       gap: 0.1rem;
       padding-inline: 0.3rem;
-    }
-    .hm-figure {
-      width: 6rem;
     }
     .hm-hud-cell {
       font-size: 0.72rem;
@@ -1282,7 +1375,7 @@
     .hm-part,
     .hm-letter,
     .hm-reveal,
-    .hm-combo,
+    .hm-clue,
     .hm-flash,
     .hm-notice-text,
     .hm-chip,
