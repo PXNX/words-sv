@@ -30,7 +30,6 @@
     rightPrefix,
     scrambleWord,
   } from './anagram';
-  import AnagramScenery from './AnagramScenery.svelte';
   import Companion from '#lib/story/Companion.svelte';
   import type { Mood } from '#lib/story/stories.js';
   import { logAnswer } from '#lib/progress/eventLog.js';
@@ -258,7 +257,6 @@
 
 <section class="anagram-stage" aria-label={m.mode_anagram({}, { locale })}>
   <h1 class="sr-only">{m.mode_anagram({}, { locale })}</h1>
-  <AnagramScenery part="back" />
 
   {#if candidates.length === 0}
     <div class="note-play anagram-empty">{m.anagram_empty({}, { locale })}</div>
@@ -320,8 +318,6 @@
     </div>
 
     <div class="anagram-table">
-      <aside class="anagram-side anagram-side-left" aria-hidden="true"><AnagramScenery part="left" /></aside>
-      <aside class="anagram-side anagram-side-right" aria-hidden="true"><AnagramScenery part="right" /></aside>
       {#if settled}
         <div class="anagram-reveal panel-play" class:solved={phase === 'solved'} role="status">
           <ConfettiBurst active={phase === 'solved'} />
@@ -523,23 +519,6 @@
       ),
       var(--wood);
     box-shadow: inset 0 0.45rem 0 color-mix(in srgb, var(--wood-edge) 18%, transparent);
-  }
-  .anagram-side {
-    display: none;
-  }
-  @container (min-width: 42rem) {
-    .anagram-side {
-      position: absolute;
-      inset-block-end: calc(100% - 4.2rem);
-      display: block;
-      width: 7.6rem;
-    }
-    .anagram-side-left {
-      inset-inline-start: 0.6rem;
-    }
-    .anagram-side-right {
-      inset-inline-end: 0.6rem;
-    }
   }
 
   .anagram-rack {

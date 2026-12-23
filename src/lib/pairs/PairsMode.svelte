@@ -36,7 +36,6 @@
   import { logAnswer } from '#lib/progress/eventLog.js';
   import { onDestroy, untrack } from 'svelte';
   import IconMoves from '~icons/material-symbols/refresh-rounded';
-  import PairsScenery from './PairsScenery.svelte';
 
   let { words, language, level }: { words: string[]; language: string; level: string } = $props();
 
@@ -190,7 +189,6 @@
 
 <section class="pairs-page" aria-label={m.mode_pairs({}, { locale })}>
   <h1 class="sr-only">{m.mode_pairs({}, { locale })}</h1>
-  <PairsScenery />
 
   {#if candidates.length < 2}
     <div class="note-play pairs-empty">{m.pairs_empty({}, { locale })}</div>
@@ -312,7 +310,7 @@
 </section>
 
 <style>
-  /* The section paints the wall base colour, the scenery adds the pattern and the table on top of it. */
+  /* The section paints the wall base colour and its table. */
   .pairs-page {
     --pad: clamp(0.8rem, 3vw, 1.25rem);
     position: relative;

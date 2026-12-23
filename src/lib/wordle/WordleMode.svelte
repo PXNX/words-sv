@@ -14,7 +14,6 @@
   import { scriptDirection } from '#lib/script/script.js';
   import WordleGrid from './WordleGrid.svelte';
   import WordleKeyboard from './WordleKeyboard.svelte';
-  import WordleScenery from './WordleScenery.svelte';
   import WordleTries from './WordleTries.svelte';
   import { triesHistogram } from './wordleTries';
   import { m } from '#lib/paraglide/messages.js';
@@ -386,8 +385,6 @@
 
 <section class="wordle-world flex-1 min-h-0 overflow-x-hidden overflow-y-auto" aria-label={labels.title}>
   <div class="wordle-inner">
-    <WordleScenery />
-
     <header class="wordle-head grid justify-items-center gap-2">
       <h1 class="sr-only">{labels.title}</h1>
       <div class="wordle-head-row flex flex-wrap items-center justify-center gap-[.6rem]">
@@ -572,7 +569,7 @@
 </section>
 
 <style>
-  /* The stage: a letterpress workshop. The scenery sits behind, the play pieces above it. */
+  /* The stage: a letterpress workshop. */
   .wordle-world {
     position: relative;
     container: wordle / size;

@@ -13,7 +13,6 @@
   import RunResult from '#lib/play/RunResult.svelte';
   import { logAnswer } from '#lib/progress/eventLog.js';
   import { settings } from '#lib/state/settings.svelte.js';
-  import GrammarScenery from './GrammarScenery.svelte';
   import TopicLesson from './TopicLesson.svelte';
   import TopicPath from './TopicPath.svelte';
   import TopicRound from './TopicRound.svelte';
@@ -127,7 +126,6 @@
 <svelte:window onkeydown={handleKeydown} />
 
 <section class="topics-stage" aria-label={m.grammar_topics_title({}, locale)}>
-  <GrammarScenery strips={false} />
   {#key phase}
     <div class="topics-scroll">
       {#if phase === 'list'}

@@ -21,7 +21,6 @@
   import { ALLTAG_WORDS, alltagRound, type AlltagCard } from './alltag.js';
   import AlltagPicture from './AlltagPicture.svelte';
   import AlltagScene from './AlltagScene.svelte';
-  import AlltagScenery from './AlltagScenery.svelte';
 
   const run = new PlayRun();
   let cards = $state.raw<AlltagCard[]>([]);
@@ -117,7 +116,6 @@
 <svelte:window onkeydown={handleKeydown} />
 
 <section class="alltag" aria-label={m.alltag_page_title({}, locale)}>
-  <AlltagScenery />
   <div class="scroll">
     <h1>{m.alltag_page_title({}, locale)}</h1>
     {#if done}

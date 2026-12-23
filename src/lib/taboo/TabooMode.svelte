@@ -30,7 +30,6 @@
     tabooShare,
     type TabooRating,
   } from './taboo';
-  import TabooScenery from './TabooScenery.svelte';
 
   let { words, language, level }: { words: string[]; language: string; level: string } = $props();
 
@@ -215,7 +214,6 @@
   aria-label={m.mode_taboo({}, locale)}
 >
   <h1 class="sr-only">{m.mode_taboo({}, locale)}</h1>
-  <TabooScenery />
 
   {#if candidates.length === 0}
     <div

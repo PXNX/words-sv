@@ -33,7 +33,6 @@
   import { adjectiveStem, buildAdjectivePrompt, isEligibleAdjective } from '#lib/grammar/adjectives.js';
   import { fittingNouns } from '#lib/grammar/nounClasses.js';
   import RuleChain from '#lib/grammar/RuleChain.svelte';
-  import GrammarScenery from '#lib/grammar/GrammarScenery.svelte';
   import GrammarHud from '#lib/grammar/GrammarHud.svelte';
   import GrammarWorksheet from '#lib/grammar/GrammarWorksheet.svelte';
   import GrammarSlip from '#lib/grammar/GrammarSlip.svelte';
@@ -559,8 +558,6 @@
   data-mode={grammarMode}
   aria-label={labels.title}
 >
-  <GrammarScenery />
-
   <div class="grammar-play">
     <header class="grammar-head">
       <h1 class="grammar-title">{modeTitle}</h1>
@@ -794,12 +791,12 @@
 </section>
 
 <style>
-  /* The stage: the scenery paints the wall, this keeps the page above it and sets the accent. */
+  /* The stage keeps the page above its background and sets the accent. */
   .grammar-stage {
     position: relative;
     isolation: isolate;
-    /* The scenery paints the wall; this is the same colour underneath, so a page taller than
-       the viewport never shows the body's paper through in dark mode. */
+    /* The wall colour, so a page taller than the viewport never shows the body's paper through in
+       dark mode. */
     background-color: #f1e8d8;
     --mode-accent: var(--skill-grammar);
   }

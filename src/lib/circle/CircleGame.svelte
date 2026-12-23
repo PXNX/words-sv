@@ -23,7 +23,6 @@
     type StoredGame,
   } from './engine';
   import { isGridKey, nextGridCell } from './gridNav';
-  import CircleScenery from './CircleScenery.svelte';
   import WordleKeyboard from '#lib/wordle/WordleKeyboard.svelte';
   import { keyboardLayoutFor } from '#lib/wordle/keyboardLayouts.js';
   import { scriptDirection } from '#lib/script/script.js';
@@ -847,7 +846,6 @@
 <svelte:window onpointerup={endSwipe} onpointercancel={endSwipe} onkeydown={handleKeydown} />
 
 <section class="circle-stage" aria-label={stageLabel}>
-  <CircleScenery variant={showDefinitions ? 'definitions' : 'crossword'} />
   <h1 class="sr-only">{stageLabel}</h1>
 
   <header class="circle-top">
@@ -1232,7 +1230,7 @@
     flex: 1 1 auto;
     min-height: 0;
   }
-  /* The content rows paint above the stage art (the scenery keeps its own absolute layer). */
+  /* The content rows keep their own stacking context above the stage background. */
   .circle-board-area,
   .circle-selection,
   .circle-keyboard,
