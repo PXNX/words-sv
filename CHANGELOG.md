@@ -22,6 +22,7 @@ translated.
 
 - In stories everybody stands bigger and closer on the stage, which leaves more room for the dialogue
 - The waiting screen in Listen is a small card instead of a tall empty one
+- Grammar, everyday phrases, pairs and taboo lie on the same warm paper as every other page
 
 ### Fixed
 

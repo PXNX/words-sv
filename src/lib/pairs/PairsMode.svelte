@@ -325,10 +325,6 @@
     padding: 0.95rem var(--pad) clamp(0.8rem, 2.4svh, 1.4rem);
     overflow-x: hidden;
     overflow-y: auto;
-    background-color: #f3ebdb;
-  }
-  :global(html.dark) .pairs-page {
-    background-color: #172a45;
   }
   .pairs-empty {
     grid-row: 2;

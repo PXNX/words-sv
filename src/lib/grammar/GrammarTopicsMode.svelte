@@ -174,7 +174,6 @@
 
 <style>
   .topics-stage {
-    --stage: #f1e8d8;
     --mode-accent: var(--skill-grammar);
     position: relative;
     isolation: isolate;
@@ -182,13 +181,10 @@
     display: grid;
     min-height: 0;
     overflow: hidden;
-    background: var(--stage);
   }
-  :global(html.dark) .topics-stage {
-    --stage: #172a45;
-  }
-  /* Only the page scrolls; the wall and the desk behind it stay. */
   .topics-scroll {
+    /* A focused stop never ends up behind the title that stays put. */
+    scroll-padding-block-start: 4rem;
     position: relative;
     z-index: 1;
     display: flex;

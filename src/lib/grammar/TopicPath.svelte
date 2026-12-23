@@ -117,7 +117,30 @@
     width: 100%;
     min-height: 3.6rem;
     padding: 0.5rem 3.4rem;
-    background: linear-gradient(var(--stage) 72%, transparent);
+  }
+  /* The paper's own colour behind the title. It fades in as the path scrolls under it, so the light
+     on the paper shows until then; a browser without scroll timelines always has it. */
+  .path-head::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(#ede4d5 72%, transparent);
+  }
+  :global(html.dark) .path-head::before {
+    background: linear-gradient(#213a5d 72%, transparent);
+  }
+  @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+    .path-head::before {
+      animation: path-under auto linear both;
+      animation-timeline: scroll();
+      animation-range: 0 2rem;
+    }
+  }
+  @keyframes path-under {
+    from {
+      opacity: 0;
+    }
   }
   h1 {
     margin: 0;

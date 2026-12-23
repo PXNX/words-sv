@@ -234,14 +234,12 @@
     flex: 1;
     min-height: 0;
     overflow: hidden;
-    background: #efe6d5;
     color: var(--text);
   }
   :global(html.dark) .alltag {
     --card: #213a5d;
     --right: #9ad9aa;
     --wrong: #f7aba3;
-    background: #172a45;
   }
   .scroll {
     position: relative;

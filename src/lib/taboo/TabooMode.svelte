@@ -464,10 +464,6 @@
   .taboo-page {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto minmax(min-content, 1fr);
-    background-color: #f3ebdb;
-  }
-  :global(html.dark) .taboo-page {
-    background-color: #172a45;
   }
 
   .taboo-set {

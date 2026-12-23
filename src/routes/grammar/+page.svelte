@@ -791,17 +791,11 @@
 </section>
 
 <style>
-  /* The stage keeps the page above its background and sets the accent. */
+  /* The stage sets the accent. */
   .grammar-stage {
     position: relative;
     isolation: isolate;
-    /* The wall colour, so a page taller than the viewport never shows the body's paper through in
-       dark mode. */
-    background-color: #f1e8d8;
     --mode-accent: var(--skill-grammar);
-  }
-  :global(html.dark) .grammar-stage {
-    background-color: #172a45;
   }
   .grammar-stage[data-mode='determine'] {
     --mode-accent: var(--skill-read);
