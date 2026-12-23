@@ -93,6 +93,7 @@ Rounds across every learning mode, a grammar topic path, and live rooms with new
 - Voices and the on-device chat model free their memory after a few idle minutes
 - Smoother scrolling on phones and quicker answer sounds
 - Answers sync in batches instead of one request per answer, so practising uses less data and battery
+- The learning modes drop their hand-drawn scenery, so the exercise stays in focus
 
 ### Fixed
 
