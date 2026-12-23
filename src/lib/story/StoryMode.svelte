@@ -382,7 +382,11 @@
     const completed = readCompleted();
     if (!completed.includes(id)) {
       celebrate = true;
-      localStorage.setItem(COMPLETED_KEY, JSON.stringify([...completed, id]));
+      try {
+        localStorage.setItem(COMPLETED_KEY, JSON.stringify([...completed, id]));
+      } catch {
+        /* A full storage must not swallow the completion, the streak or the recap. */
+      }
       recordActivity('story', { id });
       void settings.recordStreak('story_completed');
     }

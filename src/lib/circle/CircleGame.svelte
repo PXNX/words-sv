@@ -381,7 +381,11 @@
   });
 
   $effect(() => {
-    localStorage.setItem(ROUND_HISTORY_KEY, JSON.stringify(recentBaseWords));
+    try {
+      localStorage.setItem(ROUND_HISTORY_KEY, JSON.stringify(recentBaseWords));
+    } catch {
+      /* Storage is optional; the game remains playable without it. */
+    }
   });
   $effect(() => {
     if (tutorialPractice) return;
