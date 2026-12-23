@@ -110,6 +110,7 @@ translated.
 - The weekly recap names this week's hardest word instead of an old favourite
 - Documentation lists show their markers again
 - The join card is centred, and the admin page keeps clear of the home button
+- The version history keeps its section headings in place while scrolling
 
 #### audio
 
