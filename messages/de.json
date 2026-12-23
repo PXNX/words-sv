@@ -1666,5 +1666,7 @@
   "writing_improve": "Text verbessern",
   "repeat_mixed_one": "Gemischte Runde (1 Wort)",
   "circle_bonus": "Bonuswort",
-  "coach_focus_due_one": "1 Wort wiederholen"
+  "coach_focus_due_one": "1 Wort wiederholen",
+  "today_due_one": "1 Wort ist fällig – das geht schnell",
+  "today_marked_one": "Du hast 1 Wort markiert – wiederhole es"
 }

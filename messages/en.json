@@ -1666,5 +1666,7 @@
   "writing_improve": "Improve the text",
   "repeat_mixed_one": "Mixed session (1 word)",
   "circle_bonus": "Bonus word",
-  "coach_focus_due_one": "Repeat 1 word"
+  "coach_focus_due_one": "Repeat 1 word",
+  "today_due_one": "1 word is due – that is quick",
+  "today_marked_one": "You marked 1 word – repeat it"
 }

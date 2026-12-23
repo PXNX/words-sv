@@ -192,11 +192,17 @@
     surpriseHint: m.home_surprise_hint({}, { locale: settings.interfaceLocale }),
     todaySession: (steps: number, minutes: number) =>
       m.today_session({ steps, minutes }, { locale: settings.interfaceLocale }),
-    todayDue: (count: number, minutes: number) => m.today_due({ count, minutes }, { locale: settings.interfaceLocale }),
+    todayDue: (count: number, minutes: number) =>
+      count === 1
+        ? m.today_due_one({}, { locale: settings.interfaceLocale })
+        : m.today_due({ count, minutes }, { locale: settings.interfaceLocale }),
     todayReading: (title: string, number: number) =>
       m.today_reading({ title, number }, { locale: settings.interfaceLocale }),
     todayStreak: (count: number) => m.today_streak({ count }, { locale: settings.interfaceLocale }),
-    todayMarked: (count: number) => m.today_marked({ count }, { locale: settings.interfaceLocale }),
+    todayMarked: (count: number) =>
+      count === 1
+        ? m.today_marked_one({}, { locale: settings.interfaceLocale })
+        : m.today_marked({ count }, { locale: settings.interfaceLocale }),
     repeatDue: (count: number) => m.repeat_due({ count }, { locale: settings.interfaceLocale }),
     streakRepairHint: (count: number, need: number) =>
       m.streak_repair_hint({ count, need }, { locale: settings.interfaceLocale }),
@@ -664,7 +670,7 @@
         {/each}
       </div>
       {#each cardGroups as entry (entry.group ?? channel)}
-        <section class="home-group">
+        <section class="home-group" class:solo={!entry.group}>
           {#if entry.group}<h2 class="home-group-heading">{groupLabels[entry.group]}</h2>{/if}
           {#if entry.group === 'games' || channel === 'play'}<PlayTogetherCard />{/if}
           <div class="home-games">
@@ -1023,7 +1029,7 @@
     gap: 0.55rem;
     padding: 0.65rem 0.9rem;
     transition:
-      transform 0.2s ease,
+      translate 0.2s ease,
       background 0.2s ease;
   }
   @media (hover: hover) {
@@ -1123,7 +1129,7 @@
     width: 1.1rem;
     height: 1.1rem;
     color: var(--clay);
-    transition: transform 0.2s ease;
+    transition: translate 0.2s ease;
   }
   .home-surprise {
     display: grid;
@@ -1163,7 +1169,7 @@
     min-width: 0;
   }
   .home-surprise-copy strong {
-    color: var(--ink);
+    color: var(--text);
     font-size: var(--text-sm);
     font-weight: 800;
     line-height: 1.3;
@@ -1267,7 +1273,6 @@
     background: var(--ink);
     color: var(--paper);
     box-shadow: 2px 2px 0 var(--sun);
-    animation: chipSelectedPulse 2.8s ease-in-out infinite;
   }
   .home-chips button:focus-visible {
     outline: 3px dashed var(--sun);
@@ -1300,6 +1305,7 @@
     text-align: start;
     text-decoration: none;
     cursor: pointer;
+    background: linear-gradient(160deg, color-mix(in srgb, var(--skill) 15%, var(--surface)), var(--surface) 58%);
     animation: home-card-pop 0.5s var(--ease-spring) both;
   }
   @supports (animation-delay: calc(sibling-index() * 0.05s)) {
@@ -1325,15 +1331,6 @@
     from {
       opacity: 0;
       transform: translateY(0.9rem) scale(0.94);
-    }
-  }
-  @keyframes chipSelectedPulse {
-    0%,
-    100% {
-      box-shadow: 2px 2px 0 var(--chip-shadow, var(--sun));
-    }
-    50% {
-      box-shadow: 4px 4px 0 var(--chip-shadow, var(--sun));
     }
   }
   .home-games > :nth-child(4n + 1) {
@@ -1399,7 +1396,7 @@
     white-space: nowrap;
     animation:
       homeBadgePop 0.35s cubic-bezier(0.2, 1.4, 0.4, 1) both,
-      dueBadgePulse 2.2s ease-in-out 0.4s infinite;
+      dueBadgePulse 2.2s ease-in-out 0.4s 3;
   }
   @keyframes dueBadgePulse {
     0%,
@@ -1430,7 +1427,7 @@
     box-shadow: 0 4px 10px rgba(47, 143, 91, 0.25);
     animation:
       new-badge-pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both,
-      new-badge-pulse 2.8s ease-in-out 1.2s infinite;
+      new-badge-pulse 2.8s ease-in-out 1.2s 3;
   }
   .home-new-badge > span {
     display: inline-block;
@@ -1520,14 +1517,9 @@
     .home-chips button:hover i {
       transform: none;
     }
-    .home-chips button.selected {
-      animation: none;
-    }
-    .home-continue:hover {
-      transform: none;
-    }
+    .home-continue:hover,
     .home-continue:hover :global(.home-continue-arrow) {
-      transform: none;
+      translate: none;
     }
     .home-continue:hover .home-continue-detail {
       transform: none;
@@ -1638,7 +1630,9 @@
       align-content: start;
       gap: 1.1rem;
     }
-    .home-chips {
+    /* A filter shows one plain group: it takes both columns instead of one narrow strip. */
+    .home-chips,
+    .home-group.solo {
       grid-column: 1 / -1;
     }
     .home-games {
@@ -1686,7 +1680,6 @@
     background: var(--sun);
     color: var(--ink);
     box-shadow: 2px 2px 0 var(--ink-deep);
-    --chip-shadow: var(--ink-deep);
   }
   :global(html.dark) .home-icon {
     border-color: var(--ink-deep);

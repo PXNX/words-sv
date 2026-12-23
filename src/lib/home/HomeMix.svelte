@@ -137,10 +137,9 @@
     gap: 0.15rem;
     height: 100%;
     padding: 0.7rem 0.35rem 0.6rem;
-    border: 2px solid var(--ink);
+    /* Not a link (the cards below are), so it is drawn flat: no outline, no hard shadow. */
     border-radius: 16px 11px 15px 12px / 12px 15px 11px 16px;
-    background: color-mix(in oklch, var(--skill) 14%, var(--surface));
-    box-shadow: 3px 3px 0 var(--ink);
+    background: color-mix(in srgb, var(--skill) 18%, var(--surface));
     color: var(--text);
     text-align: center;
     transition: background-color 0.3s ease;
@@ -230,10 +229,6 @@
   }
   :global(html.dark) .home-mix h2 {
     color: #f0c06a;
-  }
-  :global(html.dark) .home-mix-step {
-    border-color: var(--ink-deep);
-    box-shadow: 3px 3px 0 var(--ink-deep);
   }
   :global(html.dark) .home-mix-step.done {
     background: color-mix(in oklch, var(--go) 35%, var(--surface));
