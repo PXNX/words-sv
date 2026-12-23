@@ -107,7 +107,7 @@
         <h1>{m.join_title_friend({}, locale)}</h1>
         <p>{m.join_unknown({}, locale)}</p>
       </header>
-      <a class="btn-play join-cta" href="/">{m.join_browse({}, locale)}</a>
+      <a class="btn-play btn-play-go join-cta" href="/">{m.join_browse({}, locale)}</a>
     {:else}
       <header class="join-hero">
         <span class="join-avatar" class:join-avatar-waiting={friendStatus === 'loading'} aria-hidden="true"
@@ -149,7 +149,7 @@
       <h1>{m.join_title_friend({}, locale)}</h1>
       <p>{m.join_unknown({}, locale)}</p>
     </header>
-    <a class="btn-play join-cta" href="/">{m.join_browse({}, locale)}</a>
+    <a class="btn-play btn-play-go join-cta" href="/">{m.join_browse({}, locale)}</a>
   {:else}
     <header class="join-hero">
       <span class="join-avatar" class:join-avatar-waiting={status === 'loading'} aria-hidden="true"
@@ -190,7 +190,7 @@
     min-height: 0;
     display: grid;
     grid-auto-rows: max-content;
-    align-content: start;
+    align-content: safe center;
     justify-items: center;
     gap: 1.1rem;
     width: 100%;
