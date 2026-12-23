@@ -18,7 +18,7 @@
   const heat = $derived(comboHeat(run.combo));
 </script>
 
-<div class="run-hud">
+<div class="run-hud" class:measured={total}>
   {#if total}
     <span class="way" role="img" aria-label="{num(done ?? 0)} / {num(total)}">
       <span class="way-fill" style:scale="{Math.min(1, (done ?? 0) / total)} 1"></span>
@@ -29,11 +29,11 @@
     {#key run.points}<b class:won={run.points > 0}>{num(run.points)}</b>{/key}
     <ScorePop {...run.gain} />
   </span>
-  <!-- Always there, so the line does not jump when a combo starts. -->
+  <!-- Always there, unlit until a combo starts, so the line does not jump. -->
   <span class="combo heat-{heat}" aria-live="polite">
     {#if heat > 0}{#key run.combo}<span class="combo-in"
           ><IconFire aria-hidden="true" />{m.game_combo({ count: num(run.combo) }, locale)}</span
-        >{/key}{/if}
+        >{/key}{:else}<IconFire aria-hidden="true" />{/if}
   </span>
 </div>
 
@@ -46,6 +46,10 @@
     width: min(100%, 28rem);
     min-height: 2rem;
     margin-inline: auto;
+  }
+  /* With a way to go the bar takes what the score and the flame leave over. */
+  .run-hud.measured {
+    grid-template-columns: minmax(0, 1fr) auto minmax(5.2rem, auto);
   }
   .way {
     grid-column: 1;
@@ -110,6 +114,11 @@
   .combo :global(svg) {
     width: 1.1rem;
     height: 1.1rem;
+  }
+  .heat-0 :global(svg) {
+    display: block;
+    opacity: 0.32;
+    filter: grayscale(1);
   }
   .heat-2 :global(svg),
   .heat-3 :global(svg) {

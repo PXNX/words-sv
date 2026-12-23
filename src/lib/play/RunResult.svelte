@@ -126,8 +126,6 @@
   .star {
     display: grid;
     padding: 0.15rem;
-    border-radius: 50%;
-    background: var(--line-soft);
   }
   .star:nth-child(2) {
     margin-block-end: 0.6rem;
@@ -136,14 +134,15 @@
     width: 2.5rem;
     height: 2.5rem;
     opacity: 0.4;
-    filter: grayscale(1);
+    filter: grayscale(1) brightness(0.72);
   }
   .star:nth-child(2) :global(svg) {
     width: 3.1rem;
     height: 3.1rem;
   }
-  .star.won {
-    background: transparent;
+  :global(html.dark) .star:not(.won) :global(svg) {
+    opacity: 0.3;
+    filter: grayscale(1);
   }
   .star.won :global(svg) {
     opacity: 1;
