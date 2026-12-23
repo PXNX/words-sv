@@ -615,9 +615,9 @@
 </section>
 
 <style>
-  /* ---- the studio page ---------------------------------------------------------------------
-     The scenery paints the wall; everything readable sits above it in one narrow column, so the
-     page can grow to a desktop width without stretching the play panel. */
+  /* ---- the page -----------------------------------------------------------------------------
+     Everything readable sits in one narrow column, so the page can grow to a desktop width without
+     stretching the play panel. */
   .scribble {
     position: relative;
     isolation: isolate;
