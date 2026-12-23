@@ -293,7 +293,9 @@
     {#await import('#lib/streak/StreakToast.svelte') then { default: StreakToast }}<StreakToast />{/await}
     {#await import('#lib/games/GroupScoreSheet.svelte') then { default: GroupScoreSheet }}<GroupScoreSheet />{/await}
     <OfflinePill />
-    {#await import('#lib/app/WhatsNewSheet.svelte') then { default: WhatsNewSheet }}<WhatsNewSheet />{/await}
+    {#await import('#lib/app/WhatsNewSheet.svelte') then { default: WhatsNewSheet }}<WhatsNewSheet
+        menu={isHub}
+      />{/await}
     {#await import('#lib/app/ChangelogSheet.svelte') then { default: ChangelogSheet }}<ChangelogSheet />{/await}
     {#await import('#lib/offline/MobileDataDialog.svelte') then { default: MobileDataDialog }}<MobileDataDialog
       />{/await}

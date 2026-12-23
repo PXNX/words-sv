@@ -1,12 +1,12 @@
 <!--
   Shown once after an update: a joyful Lilith, the release's highlight and its new features, with
-  one button to carry on, plus a link to the full version history in the settings. Opening it
-  marks the release as seen.
+  one button to carry on, plus a link to the full version history in the settings. It waits for a
+  menu page, so a link into a game, a lesson or a friend's room opens without it. Opening it marks
+  the release as seen.
 -->
 <script lang="ts">
   import { num } from '#lib/format/num.svelte.js';
   import { onMount } from 'svelte';
-  import { page } from '$app/state';
   import { m } from '#lib/paraglide/messages.js';
   import { getTextDirection } from '#lib/paraglide/runtime.js';
   import { settings } from '#lib/state/settings.svelte.js';
@@ -17,6 +17,10 @@
   import { releases } from './releases.js';
   import { whatsNew, type WhatsNew } from './whatsNew.js';
 
+  /** `menu`: a menu page is open, where nothing is being played. */
+  let { menu }: { menu: boolean } = $props();
+
+  let waiting = $state.raw<WhatsNew | null>(null);
   let news = $state<WhatsNew | null>(null);
   let button = $state<HTMLButtonElement | null>(null);
   const locale = $derived({ locale: settings.interfaceLocale });
@@ -31,18 +35,23 @@
 
   onMount(() => {
     const newest = releases[0];
-    // Behind an invite link friends are waiting in the room; the news keeps until the next visit.
-    if (!newest || page.url.pathname.replace(/\/+$/, '').endsWith('/play')) return;
+    if (!newest) return;
     let returning = false;
     try {
       returning = Boolean(
         localStorage.getItem('wordcircle-interface-locale-v1') || localStorage.getItem('wordcircle-activity-v1'),
       );
     } catch {}
-    news = whatsNew(releases, lastSeenVersion(), returning);
+    waiting = whatsNew(releases, lastSeenVersion(), returning);
     // A fresh install starts with everything seen, so only later updates are celebrated.
-    markVersionSeen(newest.date);
-    if (news) haptic('success');
+    if (!waiting) markVersionSeen(newest.date);
+  });
+  $effect(() => {
+    if (!waiting || !menu) return;
+    news = waiting;
+    waiting = null;
+    markVersionSeen(releases[0]!.date);
+    haptic('success');
   });
 
   $effect(() => {

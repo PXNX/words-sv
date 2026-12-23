@@ -17,6 +17,7 @@ translated.
 #### play
 
 - A new item for your character waits until the round, the test or the match is over instead of covering an open card, and several new items come one after the other
+- The news about an update waits until you are on a menu page, so a link into a game or a lesson starts right away
 
 #### learning
 
