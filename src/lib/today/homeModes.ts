@@ -111,7 +111,7 @@ export const HOME_MODES: readonly HomeMode[] = [
     group: 'vocabulary',
     channels: ['read', 'words'],
     streak: null,
-    languages: ['uk', 'ru', 'el', 'ar', 'fa', 'ja', 'zh'],
+    languages: ['uk', 'ru', 'el', 'ar', 'fa', 'ja'],
   },
   { id: 'alltag', href: '/alltag', group: 'vocabulary', channels: ['words'], streak: 'alltag' },
   {
