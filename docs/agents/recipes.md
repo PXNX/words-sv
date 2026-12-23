@@ -24,6 +24,20 @@
 4. Word-level practice logs answers with `logAnswer(...)` so progress and weak spots see it.
 5. Tests for the pure parts (round building, scoring) in `tests/`.
 
+## Give an exercise points, a combo and an end (`src/lib/play/`)
+
+```ts
+const run = new PlayRun();
+playComboSound(settings.sound, run.answer(true)); // true, false, or a share from 0 to 1 for a graded task
+run.finish(`vocab:${language}:${level}`); // keeps the best result; leave the key out when rounds differ in length
+```
+
+- `<RunHud {run} done={3} total={10} />` is the score line, `<RunResult {run}>` the end of the round with stars, the
+  mode's own details as children and its buttons in the `actions` snippet.
+- A wrong answer ends the combo and never costs points. The rules are in `run.ts`, with their test in
+  `tests/play-run.test.ts`; `src/routes/vocab/+page.svelte` is the example to follow.
+- `Countdown`, `TimeBar` and `ScorePop` are shared with the live rooms.
+
 ## Log a learner's answer (for progress)
 
 ```ts
