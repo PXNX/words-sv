@@ -1,6 +1,6 @@
 <!--
-  Hand-drawn stage dressing for Anagram: a letter kitchen. `back` is the table and wall behind
-  the play panel, `left` is the bowl of letter soup and `right` is the jar of spare tiles.
+  Hand-drawn stage dressing for Anagram: a letter kitchen. `back` is the wall with its rail and shelf,
+  `left` is the bowl of letter soup and `right` is the jar of spare tiles; both stand on the table.
   Every part is aria-hidden decoration, so it never adds noise for a screen reader.
 -->
 <script lang="ts">
@@ -30,7 +30,7 @@
   <svg
     class="scenery scenery-back"
     viewBox="0 0 1200 800"
-    preserveAspectRatio="xMidYMax slice"
+    preserveAspectRatio="xMidYMin slice"
     aria-hidden="true"
     focusable="false"
   >
@@ -65,48 +65,6 @@
       <text x="951" y="140">A</text>
       <text x="1009" y="143">E</text>
       <text x="1064" y="136">T</text>
-    </g>
-
-    <!-- table -->
-    <path class="sk-table" d="M0 618 Q 600 596 1200 618 L 1200 800 L 0 800 Z" />
-    <path class="sk-line sk-table-edge" d="M0 618 Q 600 596 1200 618" />
-    <g class="sk-grain">
-      <path d="M40 682 q 150 -18 300 0" />
-      <path d="M120 716 q 170 -20 340 0" />
-      <path d="M880 690 q 150 -16 290 0" />
-      <path d="M820 730 q 170 -18 340 0" />
-    </g>
-
-    <!-- scrabble tiles scattered over the table, left and right of the panel -->
-    <g transform="translate(86 676) rotate(-9)" class="sk-tile">
-      <rect width="46" height="46" rx="7" />
-      <text x="23" y="33">A</text>
-    </g>
-    <g transform="translate(156 712) rotate(6)" class="sk-tile">
-      <rect width="42" height="42" rx="6" />
-      <text x="21" y="30">E</text>
-    </g>
-    <g transform="translate(226 682) rotate(-4)" class="sk-tile">
-      <rect width="40" height="40" rx="6" />
-      <text x="20" y="29">S</text>
-    </g>
-    <g transform="translate(948 700) rotate(8)" class="sk-tile">
-      <rect width="44" height="44" rx="7" />
-      <text x="22" y="32">T</text>
-    </g>
-    <g transform="translate(1020 674) rotate(-6)" class="sk-tile">
-      <rect width="40" height="40" rx="6" />
-      <text x="20" y="29">O</text>
-    </g>
-    <g transform="translate(1082 720) rotate(5)" class="sk-tile">
-      <rect width="42" height="42" rx="6" />
-      <text x="21" y="30">R</text>
-    </g>
-
-    <!-- faint steam rising where the bowl would sit -->
-    <g class="sk-steam">
-      <path d="M540 606 q -22 -42 6 -72 q 26 -28 4 -60" />
-      <path d="M664 606 q 22 -44 -4 -74 q -24 -30 -2 -56" />
     </g>
   </svg>
 {:else if part === 'left'}
@@ -187,7 +145,6 @@
     --scene-ink: color-mix(in oklch, var(--ink) 62%, transparent);
     --scene-ink-strong: var(--ink);
     --scene-wood: color-mix(in oklch, var(--clay) 30%, var(--paper-2));
-    --scene-wood-line: color-mix(in oklch, var(--clay) 58%, var(--ink));
     --scene-tile: var(--paper);
     --scene-tile-edge: color-mix(in oklch, var(--clay) 46%, var(--ink));
     --scene-accent: var(--skill-play);
@@ -199,7 +156,7 @@
   .scenery-back {
     position: absolute;
     inset: 0;
-    z-index: 0;
+    z-index: -1;
     width: 100%;
     height: 100%;
     opacity: 0.72;
@@ -214,7 +171,6 @@
     --scene-ink: color-mix(in oklch, var(--paper) 62%, transparent);
     --scene-ink-strong: var(--paper);
     --scene-wood: color-mix(in oklch, var(--clay) 34%, #172a45);
-    --scene-wood-line: color-mix(in oklch, var(--clay) 55%, #172a45);
     --scene-tile: #213a5d;
     --scene-tile-edge: color-mix(in oklch, var(--paper) 38%, transparent);
     --scene-bowl: color-mix(in oklch, var(--skill-play) 32%, #172a45);
@@ -231,19 +187,6 @@
   }
   .sk-soft {
     opacity: 0.55;
-  }
-  .sk-table {
-    fill: var(--scene-wood);
-  }
-  .sk-table-edge {
-    stroke: var(--scene-wood-line);
-    stroke-width: 4;
-  }
-  .sk-grain {
-    fill: none;
-    stroke: var(--scene-wood-line);
-    stroke-width: 2;
-    opacity: 0.4;
   }
   .sk-shadow {
     fill: var(--scene-shadow);

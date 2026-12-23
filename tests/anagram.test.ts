@@ -1,5 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { anagramCandidates, isAnagramSolved, nextAnagramWord, scrambleWord } from '../src/lib/anagram/anagram';
+import {
+  anagramCandidates,
+  hintShare,
+  isAnagramSolved,
+  nextAnagramWord,
+  rackColumns,
+  rightPrefix,
+  scrambleWord,
+} from '../src/lib/anagram/anagram';
 import { keyboardLayoutFor } from '../src/lib/wordle/keyboardLayouts';
 
 const de = keyboardLayoutFor('de');
@@ -36,5 +44,20 @@ describe('anagram', () => {
     expect(isAnagramSolved('HAUS', ['H', 'A', 'U', 'S'])).toBe(true);
     expect(isAnagramSolved('HAUS', ['H', 'U', 'A', 'S'])).toBe(false);
     expect(isAnagramSolved('', [])).toBe(false);
+  });
+
+  it('counts the letters that are right from the start on', () => {
+    expect(rightPrefix('HAUS', ['H', 'A', 'S', 'U'])).toBe(2);
+    expect(rightPrefix('HAUS', ['A', 'A', 'U', 'S'])).toBe(0);
+    expect(rightPrefix('HAUS', ['H', 'A', 'U', 'S'])).toBe(4);
+    expect(rightPrefix('HAUS', [])).toBe(0);
+  });
+
+  it('makes a word worth less with every hint, but never nothing', () => {
+    expect([0, 1, 2, 3, 8].map(hintShare)).toEqual([1, 0.7, 0.4, 0.2, 0.2]);
+  });
+
+  it('lays long words out in two even rows', () => {
+    expect([2, 4, 6, 7, 8].map(rackColumns)).toEqual([2, 4, 6, 4, 4]);
   });
 });

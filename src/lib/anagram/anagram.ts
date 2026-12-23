@@ -43,3 +43,20 @@ export function nextAnagramWord(
 export function isAnagramSolved(target: string, answer: readonly string[]): boolean {
   return target.length > 0 && answer.join('') === target;
 }
+
+/** Words in one round. */
+export const ANAGRAM_ROUND = 5;
+
+/** How many letters from the start on are already in their place. */
+export function rightPrefix(target: string, answer: readonly string[]): number {
+  const letters = Array.from(target);
+  let count = 0;
+  while (count < answer.length && count < letters.length && answer[count] === letters[count]) count += 1;
+  return count;
+}
+
+/** What a solved word is worth, 0 to 1: every hint takes a part, and from two on the word ends the combo. */
+export const hintShare = (hints: number): number => Math.max(0.2, (10 - 3 * hints) / 10);
+
+/** Tiles per row on the table: words of up to six letters lie in one row, longer ones in two even rows. */
+export const rackColumns = (letters: number): number => (letters <= 6 ? letters : Math.ceil(letters / 2));
