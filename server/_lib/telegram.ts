@@ -83,7 +83,11 @@ export function verifyInitData(
     .join('\n');
   const secret = createHmac('sha256', 'WebAppData').update(token).digest();
   const expected = createHmac('sha256', secret).update(checkString).digest('hex');
-  if (hash.length !== expected.length || !timingSafeEqual(Buffer.from(hash), Buffer.from(expected))) return null;
+  // Compared as bytes: a multibyte hash would pass a character-length check and then make
+  // timingSafeEqual throw.
+  const provided = Buffer.from(hash);
+  const expectedBytes = Buffer.from(expected);
+  if (provided.length !== expectedBytes.length || !timingSafeEqual(provided, expectedBytes)) return null;
   const authDate = Number(params.get('auth_date'));
   if (!Number.isFinite(authDate) || now / 1000 - authDate > maxAgeSeconds) return null;
   try {

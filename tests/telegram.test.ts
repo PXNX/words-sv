@@ -254,6 +254,7 @@ describe('telegram mini app', () => {
     expect(verifyInitData(signed({ auth_date: authDate, user }).replace('Anna', 'Eve'), token, now)).toBeNull();
     expect(verifyInitData(signed({ auth_date: String(now / 1000 - 3 * 24 * 60 * 60), user }), token, now)).toBeNull();
     expect(verifyInitData('user=%7B%22id%22%3A42%7D', token, now)).toBeNull();
+    expect(verifyInitData(`hash=${encodeURIComponent('ä'.repeat(64))}`, token, now)).toBeNull();
     expect(verifyInitData(signed({ auth_date: authDate, user }), '', now)).toBeNull();
   });
 
