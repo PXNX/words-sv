@@ -82,6 +82,10 @@ export type WordleLength = 2 | 3 | 4 | 5 | 6 | 7;
 // Story voices: one engine from voice/engines.ts, which describes each of them.
 export type VoiceQuality = VoiceEngineId;
 export const voiceQualities: readonly VoiceQuality[] = voiceEngineIds;
+// Speech recognition for the speaking modes: the browser's own recognizer, or the on-device Bark
+// model (voice/bark.ts, English only - other languages always use the browser).
+export type RecognitionEngine = 'browser' | 'bark';
+export const recognitionEngines: readonly RecognitionEngine[] = ['browser', 'bark'];
 // Natural voice packs. Both run on the device; the high packs are larger and take longer to load.
 export type NaturalModel = 'standard' | 'high';
 
@@ -109,6 +113,7 @@ const EDGE_SPEECH_KEY = 'wordcircle-edge-speech-key-v1';
 const EDGE_SPEECH_REGION_KEY = 'wordcircle-edge-speech-region-v1';
 const NATURAL_MODEL_KEY = 'wordcircle-natural-model-v1';
 const KARTOFFEL_MODEL_KEY = 'wordcircle-kartoffel-model-v1';
+const RECOGNITION_ENGINE_KEY = 'wordcircle-recognition-engine-v1';
 const CHAT_MODEL_KEY = 'wordcircle-chat-model-v1';
 const DIALECTS_KEY = 'wordcircle-dialects-v1';
 const BACKWARD_WORDS_KEY = 'wordcircle-backward-words-v1';
@@ -212,6 +217,8 @@ class SettingsStore {
   naturalModel = $state<NaturalModel>(readNaturalModel());
   // Which Kartoffel-TinyVoca release speaks (engines.ts kartoffelModels); each has its own bank.
   kartoffelModel = $state<KartoffelModel>(readStored(KARTOFFEL_MODEL_KEY, kartoffelModels, '0.6'));
+  // The speech recognizer the speaking modes use (browser's own, or the local Bark model).
+  recognitionEngine = $state<RecognitionEngine>(readStored(RECOGNITION_ENGINE_KEY, recognitionEngines, 'browser'));
   // Whether the browser's own voices can speak at all (voice/browserVoices.ts reports it once at
   // startup); without them the `standard` engine hands over to a rendered one. Optimistic until
   // then, so a slow voice list never pulls a model download.
@@ -290,6 +297,10 @@ class SettingsStore {
   setVoiceQuality(next: VoiceQuality) {
     this.voiceQuality = next;
     localStorage.setItem(VOICE_QUALITY_KEY, next);
+  }
+  setRecognitionEngine(next: RecognitionEngine) {
+    this.recognitionEngine = next;
+    localStorage.setItem(RECOGNITION_ENGINE_KEY, next);
   }
   /** Saves the Microsoft speech key and region the Edge voices use (kept in this browser only). */
   setEdgeSpeech(key: string, region: string) {

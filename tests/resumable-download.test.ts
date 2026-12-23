@@ -66,14 +66,14 @@ describe('resumable downloads', () => {
     expect(calls.some((call) => call.method === 'HEAD')).toBe(true);
     expect(calls.some((call) => call.range === 'bytes=0-99')).toBe(true);
     expect(seen.at(-1)).toBe(100);
-    expect(cache.store.has('https://files/chunked.bin#size')).toBe(true);
-    expect(cache.store.has('https://files/chunked.bin#chunk=0')).toBe(true);
+    expect(cache.store.has('https://files/chunked.bin?size')).toBe(true);
+    expect(cache.store.has('https://files/chunked.bin?chunk=0')).toBe(true);
   });
 
   it('resumes from the stored chunks without the network', async () => {
     const cache = install();
-    cache.store.set('https://files/resumed.bin#size', new TextEncoder().encode('100'));
-    cache.store.set('https://files/resumed.bin#chunk=0', file);
+    cache.store.set('https://files/resumed.bin?size', new TextEncoder().encode('100'));
+    cache.store.set('https://files/resumed.bin?chunk=0', file);
     const { fetcher } = fakeFetch();
     await expect(resumableDownload('https://files/resumed.bin', 'models')).resolves.toEqual(file);
     expect(fetcher).not.toHaveBeenCalled();
@@ -90,9 +90,9 @@ describe('resumable downloads', () => {
     const cache = install();
     fakeFetch();
     expect(await isDownloaded('https://files/none.bin', 'models')).toBe(false);
-    cache.store.set('https://files/size.bin#size', new TextEncoder().encode('100'));
+    cache.store.set('https://files/size.bin?size', new TextEncoder().encode('100'));
     expect(await isDownloaded('https://files/size.bin', 'models')).toBe(false);
-    cache.store.set('https://files/size.bin#chunk=0', file);
+    cache.store.set('https://files/size.bin?chunk=0', file);
     expect(await isDownloaded('https://files/size.bin', 'models')).toBe(true);
     cache.store.set('https://files/whole.bin', file);
     expect(await isDownloaded('https://files/whole.bin', 'models')).toBe(true);
@@ -101,8 +101,8 @@ describe('resumable downloads', () => {
   it('forgets one file and leaves the others', async () => {
     const cache = install();
     cache.store.set('https://files/a.bin', file);
-    cache.store.set('https://files/a.bin#size', new TextEncoder().encode('100'));
-    cache.store.set('https://files/a.bin#chunk=0', file);
+    cache.store.set('https://files/a.bin?size', new TextEncoder().encode('100'));
+    cache.store.set('https://files/a.bin?chunk=0', file);
     cache.store.set('https://files/b.bin', file);
     await forgetDownload('https://files/a.bin', 'models');
     expect([...cache.store.keys()]).toEqual(['https://files/b.bin']);

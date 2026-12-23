@@ -15,21 +15,7 @@
   import IconStop from '~icons/material-symbols/stop-rounded';
   import IconSkipNext from '~icons/material-symbols/skip-next-rounded';
   import IconFire from '~icons/fluent-emoji-flat/fire';
-
-  type RecognitionResult = ArrayLike<{ transcript: string }> & { isFinal: boolean };
-  type Recognition = {
-    lang: string;
-    continuous: boolean;
-    interimResults: boolean;
-    maxAlternatives: number;
-    start: () => void;
-    abort: () => void;
-    stop: () => void;
-    onresult: ((e: { results: ArrayLike<RecognitionResult> }) => void) | null;
-    onerror: (() => void) | null;
-    onend: (() => void) | null;
-  };
-  type RecognitionCtor = new () => Recognition;
+  import { createRecognizer, recognitionSupported, type Recognition } from '#lib/voice/speechRecognition.js';
 
   const locale = $derived(settings.interfaceLocale);
   const lang = $derived(settings.lang);
@@ -53,9 +39,7 @@
       } as Record<string, string>
     )[lang] ?? lang,
   );
-  const supported = $derived(
-    typeof window !== 'undefined' && ('SpeechRecognition' in window || 'webkitSpeechRecognition' in window),
-  );
+  const supported = $derived(typeof window !== 'undefined' && recognitionSupported(lang));
 
   let index = $state(0);
   let heard = $state('');
@@ -63,7 +47,6 @@
   let listening = $state(false);
   let matched = $state<string[]>([]);
   let recognition: Recognition | null = null;
-  let recognitionCtor: RecognitionCtor | null = null;
 
   const current = $derived(pool[index % Math.max(pool.length, 1)] ?? null);
   // The prompt is read out in the learned language, so it is shown in that language too; the
@@ -86,8 +69,6 @@
   );
 
   onMount(() => {
-    const w = window as unknown as { SpeechRecognition?: RecognitionCtor; webkitSpeechRecognition?: RecognitionCtor };
-    recognitionCtor = w.SpeechRecognition ?? w.webkitSpeechRecognition ?? null;
     return () => {
       const active = recognition;
       recognition = null;
@@ -112,14 +93,15 @@
   }
 
   function startListening() {
-    if (!recognitionCtor || !current) return;
+    if (!current) return;
     const previous = recognition;
     recognition = null;
     previous?.abort();
     heard = '';
     interim = '';
     matched = [];
-    const rec = new recognitionCtor();
+    const rec = createRecognizer({ language: lang, lang: speechLocale });
+    if (!rec) return;
     recognition = rec;
     rec.lang = speechLocale;
     rec.continuous = true;

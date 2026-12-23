@@ -22,6 +22,11 @@
     prepareNatural,
     synthesizeNatural,
   } from '#lib/story/naturalVoices.svelte.js';
+  import {
+    createRecognizer,
+    recognitionOwnsMic,
+    recognitionSupported as canRecognize,
+  } from '#lib/voice/speechRecognition.js';
   import IconVolume from '~icons/material-symbols/volume-up-rounded';
   import IconCheck from '~icons/material-symbols/check-rounded';
   import IconClose from '~icons/material-symbols/close-rounded';
@@ -30,7 +35,7 @@
   import IconHelp from '~icons/material-symbols/question-mark-rounded';
 
   type SpeechRecognitionResult = ArrayLike<{ transcript: string }> & { isFinal: boolean };
-  type SpeechRecognitionEventLike = { results: ArrayLike<SpeechRecognitionResult> };
+  type SpeechRecognitionEventLike = { resultIndex: number; results: ArrayLike<SpeechRecognitionResult> };
   type SpeechRecognitionLike = {
     lang: string;
     continuous: boolean;
@@ -338,9 +343,9 @@
     }
   }
   function startRecognition() {
-    const RecognitionCtor = recognitionSupported ? getRecognitionCtor() : null;
-    if (!RecognitionCtor) return;
-    const instance = new RecognitionCtor();
+    if (!recognitionSupported) return;
+    const instance = createRecognizer({ language: settings.lang, lang: speechLocale() });
+    if (!instance) return;
     recognition = instance;
     instance.lang = speechLocale();
     instance.continuous = false;
@@ -468,11 +473,12 @@
     speechSupported = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
     naturalAvailable = naturalSupported();
     micSupported = Boolean(navigator.mediaDevices?.getUserMedia);
-    recognitionSupported = Boolean(getRecognitionCtor());
+    recognitionSupported = canRecognize(settings.lang);
     exclusiveMic =
-      recognitionSupported &&
-      (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
-        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
+      recognitionOwnsMic(settings.lang) ||
+      (Boolean(getRecognitionCtor()) &&
+        (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+          (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)));
     // The recogniser asks for the mic itself, so getUserMedia isn't required when it owns the mic.
     micSupported = micSupported || exclusiveMic;
     const refreshVoices = () => (voices = window.speechSynthesis.getVoices());

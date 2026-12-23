@@ -6,7 +6,7 @@
  */
 import { formatNumber, learningContext, type FormatContext } from '#lib/format/format.js';
 export type StoredGroup =
-  'piper' | 'supertonic' | 'supertonic3' | 'kokoro' | 'kitten' | 'conversation' | 'wordAudio' | 'listening';
+  'piper' | 'supertonic' | 'supertonic3' | 'kokoro' | 'kitten' | 'bark' | 'conversation' | 'wordAudio' | 'listening';
 
 type CacheStore = { cache: string; match?: (url: string) => boolean };
 type Store = { caches?: CacheStore[]; databases?: string[] };
@@ -20,6 +20,8 @@ export const storedGroups: Record<StoredGroup, Store> = {
   // voice/styleTts.worker.ts keeps the voice files there too.
   kokoro: { caches: [{ cache: 'transformers-cache', match: (url) => url.includes('Kokoro-82M') }] },
   kitten: { caches: [{ cache: 'transformers-cache', match: (url) => url.includes('kitten-tts') }] },
+  // voice/bark.worker.ts downloads its four model files there (offline/resumableDownload.ts).
+  bark: { caches: [{ cache: 'bark-models-v1' }] },
   // WebLLM (conversation/llm.worker.ts)
   conversation: { caches: [{ cache: 'webllm/model' }, { cache: 'webllm/wasm' }, { cache: 'webllm/config' }] },
   // audio/wordAudioStore.ts and story/audioLibrary.ts

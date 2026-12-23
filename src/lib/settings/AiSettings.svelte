@@ -10,7 +10,8 @@
   import { prefersWithoutAi, setWithoutAi } from '#lib/conversation/aiChoice.svelte.js';
   import { onMount, type Snippet } from 'svelte';
   import { m } from '#lib/paraglide/messages.js';
-  import { settings } from '#lib/state/settings.svelte.js';
+  import { settings, type RecognitionEngine } from '#lib/state/settings.svelte.js';
+  import { barkSupported, prepareBark, unloadBark } from '#lib/voice/bark.js';
   import { runJob } from '#lib/audio/backgroundJobs.svelte.js';
   import { forgetWordAudio } from '#lib/audio/wordBank.svelte.js';
   import {
@@ -90,6 +91,7 @@
     supertonic3: () => voiceEngines.supertonic3.name,
     kokoro: () => voiceEngines.kokoro.name,
     kitten: () => voiceEngines.kitten.name,
+    bark: () => m.ai_recognition_bark({}, { locale }),
     conversation: () => m.models_conversation({}, { locale }),
     wordAudio: () => m.models_group_word_audio({}, { locale }),
     listening: () => m.models_group_listening({}, { locale }),
@@ -236,6 +238,33 @@
     await refresh();
   }
 
+  // --- speech recognition ---------------------------------------------------------------------
+  // The download size of the Bark model (encoder, decoder, joiner and tokens).
+  const BARK_MB = 685;
+  const barkAvailable = $derived(typeof window !== 'undefined' && barkSupported());
+  let barkDownload = $state<{ progress: number; loaded: number; total: number; error?: string } | null>(null);
+  function chooseRecognition(engine: RecognitionEngine) {
+    settings.setRecognitionEngine(engine);
+  }
+  async function downloadBark() {
+    if (!(await confirmDownload(BARK_MB, m.ai_recognition_bark({}, { locale })))) return;
+    barkDownload = { progress: 0, loaded: 0, total: BARK_MB * 1e6 };
+    try {
+      await prepareBark((loaded, total) => {
+        barkDownload = { progress: total ? loaded / total : 0, loaded, total };
+      });
+      barkDownload = null;
+    } catch (error) {
+      barkDownload = {
+        progress: 0,
+        loaded: 0,
+        total: BARK_MB * 1e6,
+        error: error instanceof Error ? error.message : String(error),
+      };
+    }
+    await refresh();
+  }
+
   // --- stored data ------------------------------------------------------------------------------
   let sizes = $state<Partial<Record<StoredGroup, number>>>({});
   let stored = $state<Partial<Record<StoredGroup, boolean>>>({});
@@ -270,6 +299,7 @@
     )
       unloadNaturalVoices();
     if (group === 'kokoro' || group === 'kitten') unloadStyleTts();
+    if (group === 'bark') unloadBark();
     if (group === 'supertonic' || group === 'supertonic3') unloadSupertonic();
     if (group === 'conversation') unloadLocalModel();
     if (group === 'wordAudio') forgetWordAudio();
@@ -410,6 +440,93 @@
       </ul>
       {@render voiceOptions?.()}
     {/if}
+  </section>
+
+  <section class="panel-play ai-card" aria-labelledby="models-recognition-heading">
+    <h2 id="models-recognition-heading" class="ai-heading">{m.ai_recognition_title({}, { locale })}</h2>
+    <p class="model-hint">{m.ai_recognition_lead({}, { locale })}</p>
+    <ul class="model-list" role="radiogroup" aria-labelledby="models-recognition-heading">
+      <li class="model-card" class:chosen={settings.recognitionEngine === 'browser'}>
+        <button
+          type="button"
+          class="model-pick"
+          role="radio"
+          aria-checked={settings.recognitionEngine === 'browser'}
+          tabindex={settings.recognitionEngine === 'browser' ? 0 : -1}
+          onclick={() => chooseRecognition('browser')}
+          onkeydown={onModelRowKeydown}
+        >
+          <span class="model-radio" aria-hidden="true"></span>
+          <span class="model-text">
+            <span class="model-name"
+              >{m.ai_recognition_browser({}, { locale })}<span class="model-default"
+                >{m.models_default({}, { locale })}</span
+              ></span
+            >
+            <span class="model-about">{m.ai_recognition_browser_hint({}, { locale })}</span>
+          </span>
+        </button>
+      </li>
+      {#if barkAvailable}
+        <li class="model-card" class:chosen={settings.recognitionEngine === 'bark'}>
+          <button
+            type="button"
+            class="model-pick"
+            role="radio"
+            aria-checked={settings.recognitionEngine === 'bark'}
+            tabindex={settings.recognitionEngine === 'bark' ? 0 : -1}
+            onclick={() => chooseRecognition('bark')}
+            onkeydown={onModelRowKeydown}
+          >
+            <span class="model-radio" aria-hidden="true"></span>
+            <span class="model-text">
+              <span class="model-name">{m.ai_recognition_bark({}, { locale })}</span>
+              <span class="model-facts">{[mb(BARK_MB), m.ai_on_device({}, { locale })].join(' · ')}</span>
+              <span class="model-about">{m.ai_recognition_bark_hint({}, { locale })}</span>
+            </span>
+          </button>
+          <div class="model-foot">
+            {#if barkDownload && !barkDownload.error}
+              <DownloadProgress
+                progress={barkDownload.progress}
+                phase="download"
+                detail={`${mb(barkDownload.loaded / 1e6)} / ${mb(barkDownload.total / 1e6)}`}
+              />
+            {:else if stored.bark}
+              <span class="model-ok"
+                ><IconCheck aria-hidden="true" />
+                {settings.recognitionEngine === 'bark'
+                  ? m.models_in_use({}, { locale })
+                  : m.models_downloaded({}, { locale })}</span
+              >
+              <button
+                type="button"
+                class="btn-play btn-play-sm btn-play-soft"
+                class:confirm={confirming === 'bark'}
+                onclick={() => remove('bark')}
+                onblur={() => {
+                  if (confirming === 'bark') confirming = null;
+                }}
+                ><IconDelete aria-hidden="true" />{confirming === 'bark'
+                  ? m.models_confirm({}, { locale })
+                  : m.models_delete({}, { locale })}</button
+              >
+            {:else}
+              <span class="model-note" class:failed={Boolean(barkDownload?.error)}>
+                {#if barkDownload?.error}<IconWarning aria-hidden="true" />
+                  {m.models_download_failed({}, { locale })}<span class="model-error">{barkDownload.error}</span>
+                {:else}{m.models_not_downloaded({}, { locale })}{/if}
+              </span>
+              <button type="button" class="btn-play btn-play-sm btn-play-go" onclick={downloadBark}
+                ><IconDownload aria-hidden="true" />{barkDownload?.error
+                  ? m.models_retry({}, { locale })
+                  : m.models_download({}, { locale })}</button
+              >
+            {/if}
+          </div>
+        </li>
+      {/if}
+    </ul>
   </section>
 
   <section class="panel-play ai-card" aria-labelledby="models-conversation-heading">

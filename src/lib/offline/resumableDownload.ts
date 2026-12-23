@@ -12,9 +12,14 @@ const RETRIES = 5;
 
 export type DownloadProgress = (loaded: number, total: number) => void;
 
-function chunkKey(url: string, index: number) {
-  return `${url}#chunk=${index}`;
+// Side entries live under a query parameter, not a fragment: the Cache API strips fragments
+// from request URLs, so "#size" and "#chunk=0" would all be the same key (and overwrite each
+// other) in a real browser.
+function sideKey(url: string, name: string) {
+  return `${url}${url.includes('?') ? '&' : '?'}${name}`;
 }
+const sizeKey = (url: string) => sideKey(url, 'size');
+const chunkKey = (url: string, index: number) => sideKey(url, `chunk=${index}`);
 
 async function fetchWithRetry(url: string, init: RequestInit): Promise<Response> {
   let lastError: unknown;
@@ -35,14 +40,14 @@ async function fetchWithRetry(url: string, init: RequestInit): Promise<Response>
 
 // The file size is remembered next to the chunks, so a resumed or offline check needs no network.
 async function sizeOf(url: string, cache: Cache): Promise<number | null> {
-  const remembered = await cache.match(`${url}#size`);
+  const remembered = await cache.match(sizeKey(url));
   if (remembered) return Number(await remembered.text()) || null;
   try {
     const response = await fetchWithRetry(url, { method: 'HEAD' });
     const length = Number(response.headers.get('content-length'));
     // Accept-Ranges is hidden from scripts by CORS; a chunk answered with 206 proves Range support.
     const size = length > 0 ? length : null;
-    if (size) await cache.put(`${url}#size`, new Response(String(size))).catch(() => undefined);
+    if (size) await cache.put(sizeKey(url), new Response(String(size))).catch(() => undefined);
     return size;
   } catch {
     return null;
@@ -113,8 +118,9 @@ export async function isDownloaded(url: string, cacheName: string): Promise<bool
 /** Forgets everything stored for `url` (the whole file, its size and every chunk), e.g. after it turned out damaged. */
 export async function forgetDownload(url: string, cacheName: string): Promise<void> {
   const cache = await caches.open(cacheName);
+  const chunkPrefix = chunkKey(url, 0).slice(0, -1); // up to and including "chunk="
   for (const request of await cache.keys()) {
     const key = request.url;
-    if (key === url || key === `${url}#size` || key.startsWith(`${url}#chunk=`)) await cache.delete(request);
+    if (key === url || key === sizeKey(url) || key.startsWith(chunkPrefix)) await cache.delete(request);
   }
 }

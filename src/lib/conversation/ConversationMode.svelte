@@ -43,6 +43,11 @@
     type Turn,
   } from './conversation.js';
   import { partnerFor, pickPartner, talkableCast, type Partner } from './partners.js';
+  import {
+    createRecognizer,
+    recognitionSupported as canRecognize,
+    type Recognition,
+  } from '#lib/voice/speechRecognition.js';
   import { storiesFor } from '#lib/story/storyPacks.svelte.js';
   import {
     activeModelLabel,
@@ -84,19 +89,6 @@
   import IconStar from '~icons/material-symbols/star-rounded';
   import IconLock from '~icons/material-symbols/lock-rounded';
 
-  type RecognitionResult = ArrayLike<{ transcript: string }> & { isFinal: boolean };
-  type Recognition = {
-    lang: string;
-    continuous: boolean;
-    interimResults: boolean;
-    maxAlternatives: number;
-    processLocally?: boolean;
-    start: () => void;
-    abort: () => void;
-    onresult: ((event: { results: ArrayLike<RecognitionResult> }) => void) | null;
-    onerror: ((event: { error: string }) => void) | null;
-    onend: (() => void) | null;
-  };
   type Availability = 'available' | 'downloadable' | 'downloading' | 'unavailable';
   type RecognitionCtor = (new () => Recognition) & {
     available?: (options: { langs: string[]; processLocally: boolean }) => Promise<Availability>;
@@ -369,12 +361,13 @@
   const echoKey = (text: string) => text.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
 
   function startListening() {
-    if (!recognitionCtor || phase === 'thinking') return;
+    if (!recognitionSupported || phase === 'thinking') return;
     const interrupting = bargeIn && phase === 'speaking';
     if (phase === 'speaking' && !interrupting) return;
     if (!interrupting) stopAudio();
     stopListening();
-    const instance = new recognitionCtor();
+    const instance = createRecognizer({ language: lang, lang: speechLocale() });
+    if (!instance) return;
     recognition = instance;
     instance.lang = speechLocale();
     instance.continuous = false;
@@ -720,7 +713,7 @@
       webkitSpeechRecognition?: RecognitionCtor;
     };
     recognitionCtor = globalWindow.SpeechRecognition ?? globalWindow.webkitSpeechRecognition ?? null;
-    recognitionSupported = Boolean(recognitionCtor);
+    recognitionSupported = canRecognize(lang);
     typing = !recognitionSupported;
   }
 

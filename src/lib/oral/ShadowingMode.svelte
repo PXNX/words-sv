@@ -17,30 +17,14 @@
   import IconStop from '~icons/material-symbols/stop-rounded';
   import IconSkipNext from '~icons/material-symbols/skip-next-rounded';
   import IconFire from '~icons/fluent-emoji-flat/fire';
-
-  type RecognitionResult = ArrayLike<{ transcript: string }> & { isFinal: boolean };
-  type Recognition = {
-    lang: string;
-    continuous: boolean;
-    interimResults: boolean;
-    maxAlternatives: number;
-    start: () => void;
-    abort: () => void;
-    stop: () => void;
-    onresult: ((event: { results: ArrayLike<RecognitionResult> }) => void) | null;
-    onerror: ((event: { error: string }) => void) | null;
-    onend: (() => void) | null;
-  };
-  type RecognitionCtor = new () => Recognition;
+  import { createRecognizer, recognitionSupported, type Recognition } from '#lib/voice/speechRecognition.js';
 
   const locale = $derived(settings.interfaceLocale);
   const lang = $derived(settings.lang);
   const level = $derived(settings.vocabularyLevel);
   const metadata = $derived(wordMetadata[lang]);
   const pool = $derived(isSentenceLanguage(lang) ? orderExercisePool(lang, level, { metadata }) : []);
-  const supported = $derived(
-    typeof window !== 'undefined' && ('SpeechRecognition' in window || 'webkitSpeechRecognition' in window),
-  );
+  const supported = $derived(typeof window !== 'undefined' && recognitionSupported(lang));
 
   let index = $state(0);
   let heard = $state('');
@@ -49,7 +33,6 @@
   let verdict = $state<'idle' | 'good' | 'close' | 'retry'>('idle');
   let score = $state<number | null>(null);
   let recognition: Recognition | null = null;
-  let recognitionCtor: RecognitionCtor | null = null;
 
   const current = $derived(pool[index % Math.max(pool.length, 1)] ?? null);
   const target = $derived(current?.answers[0] ?? '');
@@ -81,8 +64,6 @@
   const waveTone = $derived<'idle' | 'live' | 'good' | 'close' | 'retry'>(listening ? 'live' : verdict);
 
   onMount(() => {
-    const w = window as unknown as { SpeechRecognition?: RecognitionCtor; webkitSpeechRecognition?: RecognitionCtor };
-    recognitionCtor = w.SpeechRecognition ?? w.webkitSpeechRecognition ?? null;
     return () => {
       recognition?.abort();
       window.speechSynthesis?.cancel();
@@ -107,13 +88,14 @@
   }
 
   function startListening() {
-    if (!recognitionCtor || !target) return;
+    if (!target) return;
     stopListening();
     heard = '';
     interim = '';
     verdict = 'idle';
     score = null;
-    const rec = new recognitionCtor();
+    const rec = createRecognizer({ language: lang, lang: speechLocale });
+    if (!rec) return;
     recognition = rec;
     rec.lang = speechLocale;
     rec.continuous = false;

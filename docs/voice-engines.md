@@ -47,6 +47,34 @@ Kokoro and Kitten read phonemes: `voice/phonemes.ts` turns English into them wit
 keeps the punctuation that eSpeak drops. British voices use eSpeak's `en` voice, since
 phonemizer's `en-gb` reads American English.
 
+## Speech recognition
+
+The speaking modes (pronunciation, speaking, shadowing, the mock test's speaking part and the
+conversation's audio mode) hear the learner through `voice/speechRecognition.ts`, which offers the
+same properties and events whichever engine runs underneath:
+
+- **Browser** (default, `SpeechRecognition` / `webkitSpeechRecognition`): the browser's own
+  service, available in Chrome, Edge and Safari. It may send the audio to its provider.
+- **Bark** (`settings.recognitionEngine`, English only): Conway Research's Underdog Bark 3.0,
+  CC-BY-4.0, a NeMo FastConformer encoder with an LSTM prediction network and a TDT joiner,
+  converted to ONNX for sherpa-onnx (`velddev/Underdog-Bark-3.0-sherpa-onnx`, ~685 MB int8). It
+  runs on the app's own ONNX runtime in `voice/bark.worker.ts`, entirely on the device, and is
+  the only recognizer that works offline. Other languages always use the browser's recognizer,
+  and Bark fills in where the browser has none.
+
+The front end (`voice/barkFeatures.ts`) is NeMo's log-mel: 128 mel bins, a 25 ms Povey window
+every 10 ms, pre-emphasis, the log guard `2^-24` and per-feature normalization. It is
+bit-identical to kaldi-native-fbank's NeMo configuration, the front end sherpa-onnx runs this
+model family with, checked against a compiled kaldi-native-fbank during the port. The decoder
+(`voice/barkTransducer.ts`) is sherpa-onnx's greedy TDT loop: best token and best duration per
+frame, the decoder advancing on non-blank tokens, with its guards against a frame that never ends.
+`voice/barkRecognizer.ts` records the microphone, cuts utterances at pauses (energy endpointing)
+and transcribes each with the worker; results arrive per utterance, not live.
+
+The four model files download through `offline/resumableDownload.ts` into the Cache API (a broken
+connection resumes where it stopped) and the settings' storage section counts and deletes them with
+the other models.
+
 ## Pre-recorded engines
 
 A model that cannot run in a browser but is wanted anyway can still be heard: its lines are

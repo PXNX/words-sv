@@ -424,11 +424,13 @@ wired in" list instead (commit `bed3a0d`). What would unblock each:
       pipeline and `ldenoue/xn-ptts` is a Rust WebGPU runtime. Weights are CC-BY-NC-4.0 on Hugging
       Face (the rights question was confirmed by the user). Unblocked by: a licensed browser
       runtime or a JS/ONNX pipeline for its text frontend and audio decoder.
-- [ ] `LoyalAI/Underdog-Bark-3.0` (ASR, asked for on 2026-12-23): Loyal AI's 163 MB English speech
-      recognition (CC-BY-NC-4.0; the rights question was confirmed by the user). Runnable in the
-      browser via sherpa-onnx WASM plus the `velddev/Underdog-Bark-3.0-sherpa-onnx` transducer
-      export (encoder/decoder/joiner ONNX + tokens.txt), but it needs a Bark worker, microphone
-      capture (browser SpeechRecognition currently owns the mic), a shared recognition client wired
-      into pronunciation, speaking, shadowing and the mock test, a settings option, offline
-      storage, tests and docs. Next step: a spike transcribing TTS-generated audio, then the worker
-      and the engine selector.
+- [x] `LoyalAI/Underdog-Bark-3.0` (ASR, asked for on 2026-12-23): Loyal AI's English speech
+      recognition (the ONNX export is CC-BY-4.0). Done as the optional Bark recognizer: the int8
+      transducer (`velddev/Underdog-Bark-3.0-sherpa-onnx`) runs on the app's own ONNX runtime in
+      `voice/bark.worker.ts`, with NeMo's front end (`voice/barkFeatures.ts`, bit-identical to
+      kaldi-native-fbank), sherpa-onnx's greedy TDT decode (`voice/barkTransducer.ts`), microphone
+      capture and endpointing (`voice/barkRecognizer.ts`), and one shared recognizer interface for
+      every speaking mode (`voice/speechRecognition.ts`). Chosen in the settings, English only,
+      cached for offline use. Follow-up: re-record `scripts/onnx/voice.trace.json` with this model
+      so the shaken ONNX runtime covers it too (until then its first use falls back to the full
+      runtime).

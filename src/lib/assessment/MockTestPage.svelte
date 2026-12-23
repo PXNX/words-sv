@@ -71,25 +71,9 @@
   import { isTypingTarget, quizKeyAction } from '#lib/learn/keyboard.js';
   import { radioStep } from '#lib/learn/choiceNav.js';
   import { formatDate } from '#lib/format/format.js';
+  import { createRecognizer, recognitionSupported, type Recognition } from '#lib/voice/speechRecognition.js';
 
   type Phase = 'loading' | 'intro' | 'section-intro' | 'questions' | 'writing' | 'speaking' | 'result' | 'unavailable';
-  type Recognition = {
-    lang: string;
-    continuous: boolean;
-    interimResults: boolean;
-    start: () => void;
-    stop: () => void;
-    abort: () => void;
-    onresult:
-      | ((event: {
-          resultIndex: number;
-          results: ArrayLike<ArrayLike<{ transcript: string }> & { isFinal: boolean }>;
-        }) => void)
-      | null;
-    onerror: ((event: { error: string }) => void) | null;
-    onend: (() => void) | null;
-  };
-  type RecognitionCtor = new () => Recognition;
 
   const language = settings.lang;
   const locale = $derived({ locale: settings.interfaceLocale });
@@ -223,14 +207,6 @@
     recognition?.abort();
     stopClock();
   });
-  const recognitionCtor = (): RecognitionCtor | null => {
-    if (typeof window === 'undefined') return null;
-    const scope = window as unknown as {
-      SpeechRecognition?: RecognitionCtor;
-      webkitSpeechRecognition?: RecognitionCtor;
-    };
-    return scope.SpeechRecognition ?? scope.webkitSpeechRecognition ?? null;
-  };
   const speechLocale = () =>
     (
       ({
@@ -297,7 +273,7 @@
 
   onMount(() => {
     history = readHistory();
-    speakingSupported = Boolean(recognitionCtor());
+    speakingSupported = recognitionSupported(language);
     void loadLevels();
   });
 
@@ -499,9 +475,9 @@
   }
 
   function startListening() {
-    const Ctor = recognitionCtor();
-    if (!Ctor || listening) return;
-    const next = new Ctor();
+    if (listening) return;
+    const next = createRecognizer({ language, lang: speechLocale() });
+    if (!next) return;
     next.lang = speechLocale();
     next.continuous = true;
     next.interimResults = true;

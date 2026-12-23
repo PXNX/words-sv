@@ -12,6 +12,12 @@ translated.
 
 ## Unreleased
 
+### New
+
+#### voices
+
+- Bark speech recognition: the speaking exercises can now hear you with Conway Research's Underdog Bark 3.0, an English model that runs entirely on your device and works offline (chosen in the settings, ~685 MB once); the browser's own recognizer stays the default
+
 ### Improved
 
 #### voices
