@@ -58,6 +58,8 @@
   class:solved
   aria-label={ariaLabel}
   style:--reveal-total="{revealTotal}ms"
+  style:--letters={wordLength}
+  style:--rows={rows}
 >
   {#each Array(rows) as _, row}
     {@const entry = entries[row]}
@@ -75,7 +77,7 @@
         class:wordle-shake={invalid && row === entries.length}
         role={entry && markLabels ? 'img' : undefined}
         aria-label={entry && markLabels ? describe(entry) : undefined}
-        style={`grid-template-columns:repeat(${wordLength},minmax(0,clamp(1.6rem,${Math.min(10, 48 / wordLength)}vw,2.55rem)));`}
+        style:grid-template-columns={`repeat(${wordLength}, var(--tile))`}
       >
         {#each Array(wordLength) as _, column}
           {@const letter = entry
@@ -84,7 +86,7 @@
               ? (guessLetters[column] ?? '')
               : ''}
           <span
-            class="wordle-tile relative grid aspect-square place-items-center border-2 rounded-[10px_7px_10px_8px] text-[clamp(.75rem,3.8vw,1.05rem)] font-black leading-none"
+            class="wordle-tile relative grid aspect-square place-items-center border-2 rounded-[10px_7px_10px_8px] font-black leading-none"
             class:filled={!entry && letter !== ''}
             class:empty={!entry && letter === ''}
             class:reveal={row === revealRow}
@@ -122,6 +124,18 @@
       opacity: 0;
       scale: 0.7;
     }
+  }
+
+  /* Tiles take the room there is: as wide as the word allows, as high as the rows leave above the keys. */
+  .wordle-grid {
+    --tile: clamp(
+      1.55rem,
+      min(calc((min(100vw, 40rem) - 5.5rem) / var(--letters)), calc((100svh - 25.5rem) / var(--rows))),
+      3.5rem
+    );
+  }
+  .wordle-tile {
+    font-size: calc(var(--tile) * 0.48);
   }
 
   /* Rows settle in when the board first appears, one after another. */
