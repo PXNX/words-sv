@@ -96,6 +96,12 @@
     margin: 0 0 0.45rem;
     padding-inline-start: 1.1rem;
   }
+  .docs-article :global(ul) {
+    list-style: disc;
+  }
+  .docs-article :global(ol) {
+    list-style: decimal;
+  }
   .docs-article :global(a) {
     color: var(--color-accent);
     font-weight: 800;

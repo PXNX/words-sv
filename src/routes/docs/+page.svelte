@@ -21,6 +21,7 @@
   .docs-index {
     margin: 0;
     padding-inline-start: 1.1rem;
+    list-style: disc;
   }
   .docs-index li {
     margin-bottom: 0.5rem;
