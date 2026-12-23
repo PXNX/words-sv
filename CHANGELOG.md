@@ -23,7 +23,7 @@ translated.
 
 - In stories everybody stands bigger and closer on the stage, which leaves more room for the dialogue
 - The waiting screen in Listen is a small card instead of a tall empty one
-- Grammar, everyday phrases, pairs and taboo lie on the same warm paper as every other page
+- Grammar, everyday phrases, pairs, taboo and the conversation lie on the same warm paper as every other page
 
 ### Fixed
 
@@ -38,6 +38,7 @@ translated.
 #### learning
 
 - The title of a reading text keeps its distance from the top edge and the round buttons
+- In the conversation the round buttons no longer lie on the card of the person you talk to
 - Tom stands at full size again on the repeat page when nothing is due
 - The letters quiz no longer shows the answers beside it on wide screens
 - The writing sheet and its goals use the full width of the screen again instead of a narrow strip

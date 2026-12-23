@@ -1060,13 +1060,12 @@
     display: flex;
     flex-direction: column;
     gap: 0.7rem;
-    padding: clamp(0.9rem, 4vw, 1.6rem);
+    /* Everything starts below the round buttons in the corners. */
+    padding: 3.5rem clamp(0.9rem, 4vw, 1.6rem) clamp(0.9rem, 4vw, 1.6rem);
     overflow-y: auto;
-    background: linear-gradient(180deg, #f3ead9, #ede4d5);
     color: #172a45;
   }
   :global(html.dark) .talk {
-    background: linear-gradient(180deg, #213a5d, #172a45);
     color: #fffdf7;
   }
 
@@ -1076,8 +1075,8 @@
     margin: auto;
     display: grid;
     justify-items: center;
-    gap: 0.6rem;
-    padding: 1.2rem 1.2rem 1.4rem;
+    gap: 0.5rem;
+    padding: 1rem 1.2rem 1.1rem;
     border: 2px solid #172a45;
     border-radius: 22px 16px 20px 17px / 17px 20px 16px 22px;
     background: #fffdf7;
@@ -1092,9 +1091,7 @@
   .talk-stage {
     position: relative;
     width: 100%;
-    height: 10rem;
-    overflow: hidden;
-    border-radius: 16px;
+    height: 7.4rem;
   }
   .talk-stage-character {
     position: absolute;
@@ -1302,10 +1299,12 @@
     overflow: hidden;
     border: 2px solid #172a45;
     border-radius: 18px;
+    background: #fffdf7;
     box-shadow: 3px 3px 0 #172a45;
   }
   :global(html.dark) .talk-header {
     border-color: #0b1626;
+    background: #2b4a70;
     box-shadow: 3px 3px 0 #0b1626;
   }
   .talk-header-character {
@@ -1326,10 +1325,7 @@
     display: grid;
     gap: 0.1rem;
     align-self: center;
-    padding: 0.4rem 0.65rem;
-    border-radius: 12px;
-    background: rgba(255, 253, 247, 0.88);
-    color: #172a45;
+    padding-block: 0.4rem;
   }
   .talk-header-text strong {
     font-family: 'DM Serif Display', serif;
@@ -1364,6 +1360,9 @@
   }
   .talk-words-count {
     color: #34824d;
+  }
+  :global(html.dark) .talk-words-count {
+    color: #8fd3a5;
   }
   .talk-words ul {
     display: flex;
@@ -1555,11 +1554,13 @@
     display: grid;
     gap: 0.55rem;
     justify-items: center;
-    padding: 0.5rem 0 0.2rem;
-    background: #ede4d5;
+    padding: 1rem 0 0.2rem;
+    /* The paper's own colour, so the talk fades out behind the controls. */
+    --wall: #ede4d5;
+    background: linear-gradient(transparent, var(--wall) 1rem);
   }
   :global(html.dark) .talk-controls {
-    background: #172a45;
+    --wall: #213a5d;
   }
   .talk-buttons {
     display: flex;
