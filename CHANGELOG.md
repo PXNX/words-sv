@@ -27,6 +27,10 @@ translated.
 
 ### Fixed
 
+#### home
+
+- The letters above the group picture are no longer cut off on wide screens
+
 #### play
 
 - Lilith's words in Hangman are no longer cut off at the edge of the stage on a phone

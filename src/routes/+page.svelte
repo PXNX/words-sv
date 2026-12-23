@@ -1598,12 +1598,16 @@
        A percentage max-height would resolve against the grid area (as tall as the longest column),
        not the window, so the cap is the window minus the shell frame and this page's padding. */
     .home-side {
+      /* Room inside the scrolling column for the letters above the family and the card's shadow. */
+      --room: 1.3rem;
       position: sticky;
-      top: 0;
+      top: calc(-1 * var(--room));
       display: grid;
       align-content: start;
       gap: 1.2rem;
-      max-height: calc(100svh - 9rem - var(--tg-inset-top, 0px) - var(--tg-inset-bottom, 0px));
+      max-height: calc(100svh - 9rem + var(--room) - var(--tg-inset-top, 0px) - var(--tg-inset-bottom, 0px));
+      margin: calc(-1 * var(--room)) -0.5rem 0;
+      padding: var(--room) 0.5rem 0.5rem;
       overflow-y: auto;
       overscroll-behavior: contain;
     }
