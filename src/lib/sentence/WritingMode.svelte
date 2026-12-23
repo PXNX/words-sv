@@ -23,7 +23,6 @@
   import ManuscriptField from './ManuscriptField.svelte';
   import RubricCard from './RubricCard.svelte';
   import WordRuler from './WordRuler.svelte';
-  import WritingDesk from './WritingDesk.svelte';
   import WritingGoals from './WritingGoals.svelte';
   import WritingHud from './WritingHud.svelte';
   import WritingPrompt from './WritingPrompt.svelte';
@@ -224,7 +223,9 @@
       <GraderGate />
     </div>
   {:else}
-    <WritingDesk {mode}>
+    <div
+      class="writing-stage relative grid grid-cols-[minmax(0,1fr)] justify-items-center flex-1 shrink-0 w-full max-w-5xl mx-auto"
+    >
       <WritingPrompt
         topic={prompt.topic}
         hint={prompt.hint}
@@ -307,7 +308,7 @@
       </div>
 
       <GraderGate />
-    </WritingDesk>
+    </div>
   {/if}
 </section>
 

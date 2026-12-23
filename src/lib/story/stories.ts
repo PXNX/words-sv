@@ -81,8 +81,6 @@ export type SceneId =
   | 'beach'
   | 'airport'
   | 'library'
-  // Places stories name but that have no drawing of their own; StoryScene maps them onto the closest
-  // scene above (see its `aliases`), so they are valid story settings without a palette of their own.
   | 'market'
   | 'town'
   | 'shop'

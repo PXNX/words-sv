@@ -12,7 +12,6 @@
   import { textIn } from './storyText';
   import type { VocabularyLevel } from '#lib/data/vocabulary.js';
   import StoryCharacter from './StoryCharacter.svelte';
-  import StoryScene from './StoryScene.svelte';
   import { splitWait } from './waitTime';
   import BackgroundOffer from '#lib/audio/BackgroundOffer.svelte';
 
@@ -80,7 +79,6 @@
   <div class="story-loader-card">
     <!-- The stage while it is being set up: everybody waits in place, and Lilith strolls past. -->
     <div class="story-loader-picture">
-      <StoryScene scene={story.scene} weather={story.weather} />
       <div class="story-loader-cast" aria-hidden="true">
         {#each cast as member, at (member)}<span style:--at={at}><StoryCharacter id={member} mood="happy" /></span
           >{/each}

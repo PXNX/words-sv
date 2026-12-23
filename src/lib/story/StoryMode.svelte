@@ -35,7 +35,6 @@
   import StoryAudioLoader from './StoryAudioLoader.svelte';
   import StoryCharacter from './StoryCharacter.svelte';
   import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
-  import StoryScene from './StoryScene.svelte';
   import { generateStory, hasMissedWords } from './generated';
   import { clearMissedWord, recordMissedWord } from './missedWords';
   import { recordActivity } from '#lib/progress/activity.js';
@@ -1132,9 +1131,8 @@
 {/snippet}
 
 {#if story && audioReady && resultOpen}
-  <!-- The last page: the place of the story, with what the learner understood of it -->
+  <!-- The last page: what the learner understood of it -->
   <section class="story-end" aria-label={labels.title} dir={interfaceDirection} lang={settings.interfaceLocale}>
-    <span class="story-end-place" aria-hidden="true"><StoryScene scene={story.scene} weather={story.weather} /></span>
     <header class="story-header">
       <h1 {lang} dir={learningDirection}>{textIn(story.title, lang)}</h1>
     </header>
@@ -1163,7 +1161,6 @@
     </header>
 
     <div class="story-stage">
-      <StoryScene scene={story.scene} weather={story.weather} />
       <!-- Like on a theatre stage, the house lights go down while someone talks -->
       <div class="story-dark" class:on={speaker !== null} aria-hidden="true"></div>
       <!-- The room's own light: one harsh lamp over a dark table (an interrogation) or a power cut -->
@@ -1396,16 +1393,6 @@
     gap: 0.9rem;
     padding: 3.4rem 0.9rem 1.2rem;
     overflow-y: auto;
-  }
-  .story-end-place {
-    position: absolute;
-    z-index: -1;
-    inset: 0;
-  }
-  .story-end-place :global(svg) {
-    display: block;
-    width: 100%;
-    height: 100%;
   }
   .story-end .story-header {
     justify-self: center;

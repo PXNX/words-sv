@@ -44,12 +44,6 @@
 </script>
 
 <div class="ms relative grid pt-[0.4rem]" data-state={state}>
-  <span class="ms-under ms-under-2 absolute" aria-hidden="true"></span>
-  <span class="ms-under ms-under-1 absolute" aria-hidden="true"></span>
-  <span
-    class="ms-clip absolute -top-2 end-[1.6rem] z-[3] w-[0.7rem] h-[1.8rem] rounded-[999px] rotate-[7deg] opacity-70"
-    aria-hidden="true"
-  ></span>
   <div class="ms-sheet relative z-[1] overflow-hidden">
     <span class="ms-holes absolute inset-y-0 start-[0.7rem] flex flex-col justify-around py-[1.2rem]" aria-hidden="true"
       ><i class="w-2 h-2 rounded-[50%]"></i><i class="w-2 h-2 rounded-[50%]"></i><i class="w-2 h-2 rounded-[50%]"
@@ -94,29 +88,6 @@
 </div>
 
 <style>
-  /* Two sheets peeking out below, so the answer page has weight on the desk. */
-  .ms-under {
-    inset: 0.7rem 0.5rem -0.35rem;
-    border: 1.5px solid rgba(23, 42, 69, 0.25);
-    border-radius: 5px 12px 7px 10px;
-    background: #f5eddd;
-  }
-  .ms-under-1 {
-    rotate: 1.3deg;
-  }
-  .ms-under-2 {
-    inset: 0.55rem 0.9rem -0.55rem;
-    rotate: -1deg;
-    background: #efe4cf;
-  }
-  :global(html.dark) .ms-under {
-    border-color: rgba(255, 253, 247, 0.2);
-    background: #172a45;
-  }
-  :global(html.dark) .ms-under-2 {
-    background: #1b3354;
-  }
-
   .ms-sheet {
     border: 2px solid rgba(23, 42, 69, 0.7);
     border-radius: 5px 14px 7px 12px / 12px 5px 14px 6px;
@@ -154,17 +125,6 @@
     box-shadow:
       inset 1px 1px 3px rgba(0, 0, 0, 0.5),
       0 1px 0 rgba(255, 255, 255, 0.12);
-  }
-
-  .ms-clip {
-    border: 2px solid var(--ink-soft, #596477);
-  }
-  .ms-clip::after {
-    content: '';
-    position: absolute;
-    inset: 0.25rem;
-    border: 1.5px solid currentColor;
-    border-radius: 999px;
   }
 
   /* Ruled paper: the lines live on the textarea itself with `local` attachment, so they scroll

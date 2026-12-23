@@ -42,7 +42,6 @@
   import { wavBlob } from '#lib/audio/wav.js';
   import { cancelJobsExcept, runJob, type JobControl, type JobProgress } from '#lib/audio/backgroundJobs.svelte.js';
   import { playBing, playChime, playSoundEffect, soundEffectSeconds, type SoundEffect } from '#lib/feedback/sounds.js';
-  import StoryScene from './StoryScene.svelte';
   import ListenQuiz from './ListenQuiz.svelte';
   import ListenStage from './ListenStage.svelte';
   import { listenQuestions } from './listenQuiz';
@@ -186,8 +185,6 @@
   let batchIndex = $state(0);
   let batchTotal = $state(0);
   let generatingTitle = $state('');
-  let generatingScene = $state<SceneId | undefined>(undefined);
-  let generatingWeather = $state<Story['weather']>(undefined);
   let settingsReady = $state(false);
   let settingsKey = '';
   let liveSession = $state<LiveSession | null>(null);
@@ -871,8 +868,6 @@
     total = 0;
     const shaped = playthrough(raw);
     generatingTitle = textIn(shaped.title, settings.lang);
-    generatingScene = shaped.scene;
-    generatingWeather = shaped.weather;
     try {
       const onProgress = (update: JobProgress) => {
         if (token !== generation) return;
@@ -935,8 +930,6 @@
     batchIndex = 0;
     batchTotal = 0;
     generatingTitle = '';
-    generatingScene = undefined;
-    generatingWeather = undefined;
     if (!settings.firstName) {
       void goto('/', { replace: true });
       return;
@@ -985,8 +978,6 @@
       const shown = update.detail ? shownTitles.get(update.detail) : undefined;
       if (shown) {
         generatingTitle = textIn(shown.title, settings.lang);
-        generatingScene = shown.scene;
-        generatingWeather = shown.weather;
       }
       batchIndex = alreadySaved + step + 1;
       done = update.done;
@@ -1129,14 +1120,7 @@
       (story) => story.title[session.language as Language] === title,
     );
   }
-  function sessionScene(session: SavedAudio): SceneId | undefined {
-    return session.scene ?? sessionStory(session)?.scene;
-  }
   const currentSession = $derived(currentId ? (history.find((session) => session.id === currentId) ?? null) : null);
-  const currentScene = $derived(
-    liveSession?.story.scene ?? (currentSession ? sessionScene(currentSession) : undefined),
-  );
-  const currentWeather = $derived(liveSession?.story.weather ?? currentSession?.weather);
   const heardStory = $derived(liveSession?.story ?? (currentSession ? sessionStory(currentSession) : undefined));
   const speaker = $derived.by((): CharacterId | null => {
     const who = liveSession?.segments[segmentIndexAt(liveSession, position)]?.speaker;
@@ -1359,7 +1343,7 @@
       />
     {:else if phase === 'generating'}
       <div class="listen-panel" aria-live="polite">
-        <ListenStage scene={generatingScene} weather={generatingWeather} waiting />
+        <ListenStage waiting />
         <div class="listen-text">
           <p>
             {m.listen_audio_batch(
@@ -1395,7 +1379,7 @@
     {:else if phase === 'ready'}
       {#if sessionDone && questions.length}
         <div class="listen-panel listen-asking">
-          <ListenStage scene={currentScene} weather={currentWeather} cast={heardStory?.cast} />
+          <ListenStage cast={heardStory?.cast} />
           <div class="listen-text">
             <ListenQuiz
               {questions}
@@ -1407,7 +1391,7 @@
         </div>
       {:else if sessionDone}
         <div class="listen-panel">
-          <ListenStage scene={currentScene} weather={currentWeather} cast={heardStory?.cast} />
+          <ListenStage cast={heardStory?.cast} />
           <div class="listen-text">
             <p class="listen-recap-title">{labels.recapTitle}</p>
             <div class="listen-recap-actions">{@render recapActions()}</div>
@@ -1415,13 +1399,7 @@
         </div>
       {:else}
         <div class="listen-panel">
-          <ListenStage
-            scene={currentScene}
-            weather={currentWeather}
-            cast={heardStory?.cast}
-            speaker={playing ? speaker : null}
-            {playing}
-          />
+          <ListenStage cast={heardStory?.cast} speaker={playing ? speaker : null} {playing} />
           <div class="listen-text">
             <input
               class="listen-seek"
@@ -1494,18 +1472,14 @@
       </div>
       <ul>
         {#each visibleHistory as session (session.id)}
-          {@const scene = sessionScene(session)}
           <li class:current={session.id === currentId}>
             <button type="button" class="listen-history-item" onclick={() => void openSession(session)}>
-              <span class="listen-history-art" class:has-scene={scene} aria-hidden="true">
-                {#if scene}
-                  <span class="listen-history-bg"><StoryScene {scene} weather={session.weather} /></span>
-                {/if}
+              <span class="listen-history-art" aria-hidden="true">
                 {#if session.id === currentId && playing}
                   <span class="listen-mini-wave"
                     >{#each [0, 1, 2] as bar (bar)}<span style={`--bar:${bar}`}></span>{/each}</span
                   >
-                {:else if !scene}
+                {:else}
                   <IconHeadphones />
                 {/if}
               </span>
@@ -1846,23 +1820,6 @@
     border-radius: 50%;
     background: #f7e2b0;
     color: #a45e38;
-  }
-  .listen-history-art.has-scene {
-    border: 1px solid rgba(23, 42, 69, 0.2);
-    background: #cfe6f2;
-  }
-  .listen-history-bg {
-    position: absolute;
-    inset: 0;
-  }
-  .listen-history-bg :global(.story-scene) {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-  }
-  .listen-history-bg :global(.story-scene *) {
-    animation-play-state: paused;
   }
   .listen-history-art > :global(svg) {
     width: 1rem;

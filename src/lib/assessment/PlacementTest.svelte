@@ -25,7 +25,6 @@
   import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
   import type { Level } from '#lib/domain/types.js';
   import type { Mood } from '#lib/story/stories.js';
-  import ExamHall from './ExamHall.svelte';
   import LevelStairs from './LevelStairs.svelte';
   import { checkpointTrend, saveCheckpoint } from './checkpoints.js';
   import {
@@ -333,7 +332,6 @@
 />
 
 <section class="placement" dir={getTextDirection(settings.interfaceLocale)} lang={settings.interfaceLocale}>
-  <div class="placement-scene" aria-hidden="true"><ExamHall tone="grammar" /></div>
   <div class="placement-inner" class:resting={phase !== 'test'}>
     <header class="placement-head">
       <p class="placement-kicker">
@@ -521,17 +519,12 @@
     font-size: 1.5rem;
   }
 
-  /* The page keeps the scrolling, the inner column holds the test and the hall sits behind it. */
+  /* The page keeps the scrolling, the inner column holds the test. */
   .placement {
     position: relative;
     flex: 1;
     min-height: 0;
     overflow-y: auto;
-  }
-  .placement-scene {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
   }
   .placement-inner {
     position: relative;

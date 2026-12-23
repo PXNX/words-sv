@@ -16,7 +16,6 @@
   import RunHud from '#lib/play/RunHud.svelte';
   import RunResult from '#lib/play/RunResult.svelte';
   import { questionShare, solvedShares } from './questionRun';
-  import ReadingCover from './ReadingCover.svelte';
   import { readingCatalog } from './storyPacks.svelte';
   import { isCorrectAnswer, readingParagraphs } from './prose';
   import { shelfProgress } from './shelfProgress';
@@ -615,11 +614,6 @@
 >
   {#if current}
     <header class="reading-header">
-      {#key current.id}<ReadingCover
-          scene={current.scene}
-          cast={current.cast}
-          mood={justFinished ? 'happy' : 'neutral'}
-        />{/key}
       <p class="reading-kicker">{labels.kicker} · {current.level.toUpperCase()}</p>
       <h1 lang={current.language} dir={scriptDirection(current.language)}>{current.title}</h1>
       <p class="reading-subtitle" lang={current.language} dir={scriptDirection(current.language)}>{current.subtitle}</p>

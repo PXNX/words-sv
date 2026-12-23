@@ -1,8 +1,8 @@
 <!--
   The studio for everything said out loud: the round's score on top, somebody at the desk who says the
   line in a speech bubble, and the controls on the desk in front of them. It always fills the screen,
-  so the person grows and shrinks with it. `scenery` replaces the studio wall (the listening lab puts
-  its noisy places there), `result` takes over the whole stage when the round is over.
+  so the person grows and shrinks with it. `scenery` is an optional backdrop behind the stage (the
+  listening lab puts its noise band there), `result` takes over the whole stage when the round is over.
 -->
 <script lang="ts">
   import type { Snippet } from 'svelte';
@@ -11,7 +11,6 @@
   import StoryCharacter from '#lib/story/StoryCharacter.svelte';
   import type { CharacterId, Mood } from '#lib/story/stories.js';
   import IconMic from '~icons/material-symbols/mic-rounded';
-  import VoiceStudio from './VoiceStudio.svelte';
 
   let {
     label,
@@ -57,7 +56,6 @@
 </script>
 
 <section class="oral" class:placed={scenery} data-accent={accent} aria-label={label}>
-  {#if !scenery}<VoiceStudio {accent} active={live} />{/if}
   <h1 class="sr-only">{label}</h1>
   <div class="oral-stage">
     {#if scenery}<div class="oral-scenery" aria-hidden="true">{@render scenery()}</div>{/if}
@@ -100,9 +98,6 @@
   }
   .oral[data-accent='hear'] {
     --oral-accent: var(--skill-hear);
-  }
-  .oral > :global(.voice-studio) {
-    z-index: -1;
   }
   .oral-stage {
     position: relative;

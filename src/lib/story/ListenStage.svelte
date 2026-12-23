@@ -1,27 +1,22 @@
 <!--
-  The picture a listening story is heard to: its place with everybody who appears in it. Whoever
-  speaks steps forward; sound bars run along the bottom while it plays. While a story is still being
-  prepared, Lilith strolls through the empty place instead.
+  The stage a listening story is heard on: everybody who appears in it. Whoever speaks steps
+  forward; sound bars run along the bottom while it plays. While a story is still being prepared,
+  Lilith strolls across it instead.
 -->
 <script lang="ts">
   import { m } from '#lib/paraglide/messages.js';
   import { playSoundEffect } from '#lib/feedback/sounds.js';
   import { settings } from '#lib/state/settings.svelte.js';
   import StoryCharacter from './StoryCharacter.svelte';
-  import StoryScene from './StoryScene.svelte';
   import WalkingLilith from './WalkingLilith.svelte';
-  import type { CharacterId, SceneId, Weather } from './stories.js';
+  import type { CharacterId } from './stories.js';
 
   let {
-    scene = 'home',
-    weather,
     cast = [],
     speaker = null,
     playing = false,
     waiting = false,
   }: {
-    scene?: SceneId | undefined;
-    weather?: Weather | undefined;
     cast?: readonly CharacterId[] | undefined;
     /** Who is speaking right now, where that is known. */
     speaker?: CharacterId | null;
@@ -34,7 +29,6 @@
 </script>
 
 <div class="listen-stage" class:playing aria-hidden={waiting ? undefined : 'true'}>
-  {#key scene}<span class="place"><StoryScene {scene} {weather} /></span>{/key}
   {#if waiting}
     <span class="stroll"
       ><WalkingLilith
@@ -70,18 +64,6 @@
     min-height: 9rem;
     overflow: hidden;
     border-block-end: 3px solid var(--play-line);
-  }
-  .place {
-    position: absolute;
-    inset: 0;
-  }
-  .place :global(.story-scene) {
-    display: block;
-    width: 100%;
-    height: 100%;
-  }
-  .listen-stage:not(.playing) .place :global(.story-scene *) {
-    animation-play-state: paused;
   }
   .stroll {
     position: absolute;

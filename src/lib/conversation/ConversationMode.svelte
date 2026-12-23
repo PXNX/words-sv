@@ -24,7 +24,6 @@
     synthesizeNatural,
   } from '#lib/story/naturalVoices.svelte.js';
   import StoryCharacter from '#lib/story/StoryCharacter.svelte';
-  import StoryScene from '#lib/story/StoryScene.svelte';
   import type { CharacterId, Mood } from '#lib/story/stories.js';
   import { characterNames } from '#lib/story/storyKit.js';
   import { unlockCosmetic } from '#lib/profile/cosmetics.svelte.js';
@@ -766,7 +765,6 @@
     <article class="talk-intro">
       {#if partner}
         <div class="talk-stage" aria-hidden="true">
-          <span class="talk-stage-scene"><StoryScene scene={partner.scene} /></span>
           <span class="talk-stage-character bob"><StoryCharacter id={partner.id} mood="happy" /></span>
         </div>
         <p class="talk-kicker">{labels.meet}</p>
@@ -850,7 +848,6 @@
   {:else}
     <header class="talk-header">
       {#if partner}
-        <span class="talk-header-scene" aria-hidden="true"><StoryScene scene={partner.scene} /></span>
         <span class="talk-header-character" class:cheer aria-hidden="true"
           ><StoryCharacter id={partner.id} mood={partnerMood} /></span
         >
@@ -1098,16 +1095,6 @@
     height: 10rem;
     overflow: hidden;
     border-radius: 16px;
-  }
-  .talk-stage-scene,
-  .talk-header-scene {
-    position: absolute;
-    inset: 0;
-  }
-  .talk-stage-scene :global(svg),
-  .talk-header-scene :global(svg) {
-    width: 100%;
-    height: 100%;
   }
   .talk-stage-character {
     position: absolute;

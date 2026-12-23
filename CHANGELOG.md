@@ -94,6 +94,7 @@ Rounds across every learning mode, a grammar topic path, and live rooms with new
 - Smoother scrolling on phones and quicker answer sounds
 - Answers sync in batches instead of one request per answer, so practising uses less data and battery
 - The learning modes drop their hand-drawn scenery, so the exercise stays in focus
+- The studios, exam hall and story scenes go too, leaving the characters and the text
 
 ### Fixed
 

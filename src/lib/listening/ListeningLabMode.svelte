@@ -21,8 +21,7 @@
   import { drawRound, matchShare, ORAL_ROUND } from '#lib/oral/round.js';
   import { speechLocale } from '#lib/oral/speechLocale.js';
   import { matchWords, typedWords } from '#lib/oral/wordMatch.js';
-  import StoryScene from '#lib/story/StoryScene.svelte';
-  import type { CharacterId, SceneId } from '#lib/story/stories.js';
+  import type { CharacterId } from '#lib/story/stories.js';
   import {
     accentsForLang,
     envById,
@@ -43,13 +42,6 @@
   const PASS = 55;
   // A sentence that has not started by then never will (a browser without a voice for it).
   const SILENT_MS = 6000;
-  const SCENES: Record<NoiseKind, SceneId> = {
-    clean: 'library',
-    cafe: 'cafe',
-    airport: 'airport',
-    train: 'station',
-    construction: 'workshop',
-  };
   const SPEAKERS: readonly CharacterId[] = ['mia', 'tom', 'oma', 'leo', 'kim', 'paul', 'jana', 'ali'];
   // The dialects have somebody of their own in the stories; everything else is said by anyone.
   const DIALECT: Record<string, CharacterId> = { 'de-berlin': 'albert', 'de-bavaria': 'hans', 'de-swiss': 'fritz' };
@@ -282,8 +274,6 @@
   result={finished ? ending : undefined}
 >
   {#snippet scenery()}
-    <!-- Another place slides in like a new backdrop. -->
-    {#key envId}<div class="backdrop"><StoryScene scene={SCENES[envId]} /></div>{/key}
     {#if env.level > 0 && !finished}<NoiseBand level={noiseLevel} {playing} />{/if}
   {/snippet}
 
@@ -387,16 +377,6 @@
 </OralStage>
 
 <style>
-  .backdrop {
-    position: absolute;
-    inset: 0;
-    animation: backdrop-in 0.5s var(--ease-out);
-  }
-  .backdrop :global(svg) {
-    display: block;
-    width: 100%;
-    height: 100%;
-  }
   .tiles {
     margin: 0;
     font-family: var(--font-display);
@@ -588,12 +568,6 @@
     width: 2.9rem;
     height: 2.9rem;
   }
-  @keyframes backdrop-in {
-    from {
-      opacity: 0;
-      scale: 1.06;
-    }
-  }
   @keyframes tile-open {
     from {
       opacity: 0.2;
@@ -625,7 +599,6 @@
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .backdrop,
     .tile.hit,
     .tile.missed,
     .side.ready .btn-play,

@@ -21,7 +21,6 @@
   import LilithSketch from './LilithSketch.svelte';
   import ScribbleInvite from './ScribbleInvite.svelte';
   import GroupScribble from './GroupScribble.svelte';
-  import ScribbleStudio from './ScribbleStudio.svelte';
   import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
   import {
     answerOptions,
@@ -340,8 +339,6 @@
 <svelte:window onkeydown={handleOptionsKeydown} />
 
 <section class="scribble" aria-labelledby="scribble-title">
-  <ScribbleStudio />
-
   <header class="scribble-head flex items-center gap-[.6rem] w-[min(100%,40rem)] mx-auto">
     {#if view !== 'menu' && !inGroup}<button
         type="button"

@@ -30,7 +30,6 @@
   import type { Level } from '#lib/domain/types.js';
   import type { ReadingBlock } from '#lib/story/readingTexts.js';
   import { supportsExam, type ExamAnswer, type ExamEntry, type ExamItem } from './examItems.js';
-  import ExamHall from './ExamHall.svelte';
   import LevelStairs from './LevelStairs.svelte';
   import MockReport from './MockReport.svelte';
   import SectionIcon from './SectionIcon.svelte';
@@ -598,7 +597,6 @@
 <svelte:window onkeydown={handleKeydown} />
 
 <section class="mock" dir={getTextDirection(settings.interfaceLocale)} lang={settings.interfaceLocale}>
-  <div class="mock-scene" aria-hidden="true"><ExamHall tone="ink" /></div>
   <div class="mock-inner" class:resting={phase === 'intro' || phase === 'section-intro'}>
     <header class="mock-head">
       {#if phase !== 'intro'}<p class="mock-kicker">{m.mock_title({ level: level.toUpperCase() }, locale)}</p>{/if}
@@ -918,11 +916,6 @@
     flex: 1;
     min-height: 0;
     overflow-y: auto;
-  }
-  .mock-scene {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
   }
   .mock-inner {
     position: relative;
