@@ -2,12 +2,15 @@
 // scripts/snapshot-local-data.ts) must still read back in the current version: nothing lost,
 // nothing reset by a format change.
 import { readFileSync } from 'node:fs';
-import { beforeEach, describe, expect, test } from 'vitest';
+import { afterAll, beforeEach, describe, expect, test } from 'vitest';
 
 const fixture = JSON.parse(
   readFileSync(new URL('./fixtures/v1.0.0/local-storage.json', import.meta.url), 'utf8'),
 ) as Record<string, string>;
 const store = new Map<string, string>();
+// Kept for this file's whole run (its modules read localStorage when imported), then put back:
+// other test files expect no localStorage outside their own stubs.
+const previousLocalStorage = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
 globalThis.localStorage = {
   getItem: (key: string) => store.get(key) ?? null,
   setItem: (key: string, value: string) => {
@@ -41,6 +44,11 @@ const nextDay = (key: string) => new Date(noonOf(key).getTime() + 86_400_000).to
 beforeEach(() => {
   store.clear();
   for (const [key, value] of Object.entries(fixture)) store.set(key, value);
+});
+
+afterAll(() => {
+  if (previousLocalStorage) Object.defineProperty(globalThis, 'localStorage', previousLocalStorage);
+  else Reflect.deleteProperty(globalThis, 'localStorage');
 });
 
 describe('v1.0.0 local data', () => {
