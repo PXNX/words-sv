@@ -16,6 +16,7 @@ import { getDatabase } from './_lib/database.js';
 import type { ApiRequest, ApiResponse } from './_lib/http.js';
 import cronReminders from './cron/reminders.js';
 import donate from './donate/index.js';
+import gamesRooms, { liveRooms } from './games/rooms.js';
 import gamesScore from './games/score.js';
 import gamesScribble from './games/scribble.js';
 import progressSync from './progress/sync.js';
@@ -41,6 +42,7 @@ type Handler = (req: ApiRequest, res: ApiResponse) => unknown;
 export const ROUTES: Record<string, Handler> = {
   'cron/reminders': cronReminders,
   donate,
+  'games/rooms': gamesRooms,
   'games/score': gamesScore,
   'games/scribble': gamesScribble,
   'progress/sync': progressSync,
@@ -179,6 +181,7 @@ type BunRuntime = {
     port: number;
     hostname: string;
     maxRequestBodySize: number;
+    idleTimeout: number;
     fetch: (request: Request) => Promise<Response>;
   }) => unknown;
 };
@@ -201,6 +204,8 @@ if ((import.meta as { main?: boolean }).main) {
     hostname: process.env.HOST || '0.0.0.0',
     // Bun refuses larger bodies itself, before `handle` buffers anything.
     maxRequestBodySize: MAX_BODY_BYTES,
+    // Playing together holds a request open for up to eight seconds (server/_lib/rooms.ts).
+    idleTimeout: 30,
     fetch: handle,
   });
   console.log(`WordCircle API listening on :${port}`);
@@ -215,6 +220,8 @@ if ((import.meta as { main?: boolean }).main) {
         ticking = false;
       });
   }, 5000);
+  // Live rooms end 45 minutes after their last activity; the names in them go with them.
+  setInterval(liveRooms.dropStale, 5 * 60 * 1000);
   // First run a few minutes after the next full hour, then hourly.
   const untilNextHour = HOUR_MS - (Date.now() % HOUR_MS) + 2 * 60 * 1000;
   setTimeout(() => {
