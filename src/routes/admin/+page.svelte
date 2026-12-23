@@ -81,7 +81,7 @@
     </p>
   </header>
 
-  <section class="panel-play card">
+  <section class="panel-play admin-block">
     <label class="field">
       <span>{settings.interfaceLocale === 'de' ? 'Tage' : 'Days'}</span>
       <input type="number" min="1" max="365" bind:value={days} />
@@ -93,7 +93,7 @@
   </section>
 
   {#if data}
-    <section class="panel-play card">
+    <section class="panel-play admin-block">
       <h2>{settings.interfaceLocale === 'de' ? 'Gesamt' : 'Totals'} ({data.since} → today)</h2>
       <div class="totals">
         <div>
@@ -122,7 +122,7 @@
     </section>
 
     {#if data.users || data.streaks || data.progress}
-      <section class="panel-play card">
+      <section class="panel-play admin-block">
         <h2>{settings.interfaceLocale === 'de' ? 'Lernfortschritt' : 'Learning progress'}</h2>
         <div class="totals">
           {#if data.users}<div>
@@ -155,7 +155,7 @@
       </section>
     {/if}
 
-    <section class="panel-play card">
+    <section class="panel-play admin-block">
       <h2>{settings.interfaceLocale === 'de' ? 'Pro Modus' : 'By mode'}</h2>
       <div class="table-wrap">
         <table>
@@ -184,7 +184,7 @@
       </div>
     </section>
 
-    <section class="panel-play card">
+    <section class="panel-play admin-block">
       <h2>{settings.interfaceLocale === 'de' ? 'Pro Tag' : 'By day'}</h2>
       <div class="table-wrap">
         <table>
@@ -221,7 +221,8 @@
     display: grid;
     align-content: start;
     gap: 1rem;
-    padding: 1rem clamp(1rem, 5vw, 2rem) 2rem;
+    /* The home button sits in the top corner: the heading starts below it. */
+    padding: clamp(2.9rem, 10vw, 3.6rem) clamp(1rem, 5vw, 2rem) 2rem;
     color: var(--text);
     font-family: var(--font-body);
   }
@@ -247,7 +248,7 @@
     font-weight: 600;
     line-height: 1.5;
   }
-  .card {
+  .admin-block {
     display: grid;
     gap: 0.75rem;
     padding: 1rem;
@@ -268,7 +269,7 @@
   }
   .error {
     margin: 0;
-    color: #b91c1c;
+    color: var(--no);
     font-weight: 700;
   }
   .totals {
