@@ -40,10 +40,15 @@
   const nudgeText = $derived.by(() => {
     if (nudge.kind === 'done') return m.streak_nudge_done({}, locale);
     if (nudge.kind === 'milestone') return m.streak_nudge_milestone({ count: num(nudge.count) }, locale);
+    // One day has its own sentences: "1 days" is wrong in every language.
+    if (nudge.kind !== 'start' && nudge.count === 1)
+      return nudge.kind === 'urgent'
+        ? `${m.streak_time_left({}, locale)}: ${formatTime(nudge.minutes)}`
+        : m.streak_nudge_keep_one({}, locale);
     if (nudge.kind === 'urgent')
       return m.streak_nudge_urgent({ count: num(nudge.count), time: formatTime(nudge.minutes) }, locale);
     if (nudge.kind === 'keep') return m.streak_nudge_keep({ count: num(nudge.count) }, locale);
-    return nudge.best > 0
+    return nudge.best > 1
       ? m.streak_nudge_start_best({ count: num(nudge.best) }, locale)
       : m.streak_nudge_start({}, locale);
   });

@@ -105,7 +105,12 @@ function dayFormatter(zone: string) {
   if (dayFormat?.timeZone !== zone)
     dayFormat = {
       timeZone: zone,
-      formatter: new Intl.DateTimeFormat('en-CA', { timeZone: zone, year: 'numeric', month: '2-digit', day: '2-digit' }),
+      formatter: new Intl.DateTimeFormat('en-CA', {
+        timeZone: zone,
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+      }),
     };
   return dayFormat.formatter;
 }

@@ -50,7 +50,9 @@
     streakFreezeHint: m.streak_freeze_hint({}, locale),
     streakRepairHint: (count: number, need: number) => m.streak_repair_hint({ count, need }, locale),
     streakRepairCta: m.streak_repair_cta({}, locale),
-    streakRestart: (count: number) => m.streak_restart({ count }, locale),
+    // "1 days" is wrong in every language, so a best of one day gets the plain invitation.
+    streakRestart: (count: number) =>
+      count > 1 ? m.streak_restart({ count }, locale) : m.streak_nudge_start({}, locale),
   });
 
   function formatMinutes(minutes: number) {
