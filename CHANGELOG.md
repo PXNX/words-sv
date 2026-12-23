@@ -19,11 +19,19 @@ translated.
 - Play together: open a room, share the code or the link, and up to eight people play live, with no account. Race each other in Wordle, Hangman, Anagram, Pairs, Circle or the new Word duel, or take turns drawing in Scribble and describing in Taboo while the others guess
 - Everybody's score, progress and reactions show live, a podium closes each match, and a rematch is one tap away
 - Every game that can be played together has a button for it, next to its tutorial and settings
+- The crossword keeps real words that fit the wheel but not the grid as bonus words, each worth points
+- Pairs plays a warm-up and two bigger boards in a round, and a wrong turn right after a card was open counts as a slip, not as exploring
 
 #### learning
 
 - The listening lab plays rounds of eight sentences in noisy places: type what you hear and the hidden word tiles open one by one
 - After a story in Listen, a few questions check what you understood
+- Grammar has a topic path from the first articles to B1: every topic opens with its rule page and examples, then a round on the same exercise page
+- The placement test shows the levels as a flight of stairs, with Lilith climbing to your step
+- A mock test ends with a report: stars, the total against the pass mark and a line per part with its own minimum
+- The repeat page shows the due words as a deck to leaf through and the coming week as small stacks
+- Writing tasks show their goals while you type and a ruler that fills up with every word; a finished text can be improved and written again
+- The progress page keeps your best round of every exercise on a record shelf, the top three with a medal
 
 #### site
 
@@ -33,37 +41,6 @@ translated.
 
 - Woof joins the story voices for English: Conway Research's small two-voice model (Juno, Mira) runs on your device and reads numbers, dates and symbols the way people say them
 - Bark speech recognition: the speaking exercises can now hear you with Conway Research's Underdog Bark 3.0, an English model that runs entirely on your device and works offline (chosen in the settings, ~685 MB once); the browser's own recognizer stays the default
-
-### Fixed
-
-#### learning
-
-- A vocabulary round with many wrong answers no longer pushes the page wider than the phone
-- The home button no longer covers the heading in shadowing, speaking and the listening lab
-- The waiting screen of a story is readable again and shows the time left in whole seconds
-
-### Improved
-
-#### learning
-
-- Vocabulary rounds count points: right answers in a row build a combo that pays more and sounds higher each time, and the round ends with up to three stars and your best result to beat
-- Shadowing, speaking and pronunciation come in short rounds with points, too, and without a microphone you rate yourself
-- Questions about reading texts and stories earn points, and each text ends with a result
-- Listen shows the place of the story and its people while it plays
-- While the voice records its words for the first time, Lilith takes a walk over the hills
-
-#### play
-
-- Wordle's tiles grow with the screen instead of staying small on phones
-
-#### voices
-
-- Voice engines start faster: the ONNX runtime they run on is shaken down to the code the voice models actually use, about 60 % smaller to download and compile before the first line
-
-### New
-
-#### voices
-
 - Kartoffel-TinyVoca joins the story voices for German: recorded German lines in three versions (v0.4, v0.5, v0.6, picked in the voice settings), with Piper speaking everything not recorded
 - Recorded voices now play whole stories and every vocabulary word: English stories and words in Kokoro's voice, German words in Kartoffel's, so the word exercises need no generation for them
 - A recorded story always plays the same version; its random details no longer change between playthroughs
@@ -82,6 +59,30 @@ translated.
 
 ### Improved
 
+#### learning
+
+- Vocabulary rounds count points: right answers in a row build a combo that pays more and sounds higher each time, and the round ends with up to three stars and your best result to beat
+- Shadowing, speaking and pronunciation come in short rounds with points, too, and without a microphone you rate yourself
+- Questions about reading texts and stories earn points, and each text ends with a result
+- Listen shows the place of the story and its people while it plays
+- While the voice records its words for the first time, Lilith takes a walk over the hills
+- The script trainer teaches an alphabet in sheets of ten letters, each sheet with its own quiz
+- A grammar round brings missed cards back a few cards later and ends with the missed ones solved
+
+#### play
+
+- Wordle's tiles grow with the screen instead of staying small on phones
+- The scrambled word is a round now: five words, a hint, a shuffle and a result with stars
+- Taboo is a round, and an explanation is judged while it is still being typed
+- Hangman is a round with hints, points and a result at the end
+- The everyday mode deals ten cards with pictures and scenes: animals and colours are answered by their picture
+- Wordle shows a combo for words solved in a row and, at the result, how many tries earlier words of that length took
+- Scribble shows a combo for drawings guessed in a row
+
+#### voices
+
+- Voice engines start faster: the ONNX runtime they run on is shaken down to the code the voice models actually use, about 60 % smaller to download and compile before the first line
+
 #### app
 
 - Story, reading and conversation screens load much less up front, and updates download only what changed
@@ -91,14 +92,24 @@ translated.
 
 ### Fixed
 
+#### learning
+
+- A vocabulary round with many wrong answers no longer pushes the page wider than the phone
+- The home button no longer covers the heading in shadowing, speaking and the listening lab
+- The waiting screen of a story is readable again and shows the time left in whole seconds
+
 #### app
 
 - The dictionary, word of the day and mock test recover from a failed load instead of hanging
+- The dictionary opens your own level from the start, and its level chips are easier to tap
 - Wordle no longer swaps the word during the win celebration
 - A paid streak freeze no longer marks the new day as already done
 - A Stars-bought freeze stays used once it bridged a missed day instead of coming back at the next start
+- Streak nudges speak of one day in the singular
 - Pronunciation shows a clear message with a retry when the microphone is blocked
 - The weekly recap names this week's hardest word instead of an old favourite
+- Documentation lists show their markers again
+- The join card is centred, and the admin page keeps clear of the home button
 
 #### audio
 
@@ -109,6 +120,10 @@ translated.
 
 - Personal API keys stay on the device and are no longer synced
 - Telegram sign-in links expire after 15 minutes and can't silently move a device to another account
+
+#### languages
+
+- The script trainer is no longer offered for Chinese
 
 ## 2026-12-12
 
