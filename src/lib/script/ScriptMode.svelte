@@ -1,55 +1,81 @@
 <!--
-  Script: learn the writing system of a language that uses another script. Every letter is a card
-  with its name (tap to hear it) and its Latin reading; the quiz then asks every letter once, in a
-  random direction, and the ones that slipped come back on the result card.
+  Script: learn the writing system of a language that uses another script, one sheet of ten letters
+  at a time. Every letter is a card with its name (tap to hear it) and its Latin reading; the sheet's
+  quiz asks each of them once, in a random direction, and earns the sheet a medal.
 
   The screen is staged as a writing desk: a faint paper-and-ink scene sits behind the trainer, an
   open copybook and an inkwell with a brush flank it on wide screens, and the cards are cut like
-  paper tiles. All of it is decoration - the learning logic stays in the script block untouched.
+  paper tiles. The rounds themselves are pure (scriptQuiz.ts).
 -->
 <script lang="ts">
-  import { tick } from 'svelte';
+  import { tick, untrack } from 'svelte';
   import { m } from '#lib/paraglide/messages.js';
+  import { num } from '#lib/format/num.svelte.js';
   import { settings } from '#lib/state/settings.svelte.js';
   import { haptic } from '#lib/feedback/haptics.js';
-  import { playErrorSound, playSuccessSound } from '#lib/feedback/sounds.js';
-  import { shuffled } from '#lib/grammar/learning.js';
+  import { playComboSound, playErrorSound } from '#lib/feedback/sounds.js';
   import { scriptFor, type ScriptLetter } from '#lib/script/script.js';
+  import { letterSheets, optionText, sheetMedal, sheetQuiz, type ScriptQuestion } from '#lib/script/scriptQuiz.js';
   import type { Language } from '#lib/data/vocabulary.js';
   import { isTypingTarget, quizKeyAction } from '#lib/learn/keyboard.js';
   import { moveInGrid, type GridKey } from '#lib/learn/gridNav.js';
+  import { BEST_RUNS_KEY, readBestRuns } from '#lib/play/run.js';
+  import { PlayRun } from '#lib/play/run.svelte.js';
+  import RunHud from '#lib/play/RunHud.svelte';
+  import RunResult from '#lib/play/RunResult.svelte';
+  import Companion from '#lib/story/Companion.svelte';
+  import IconGold from '~icons/fluent-emoji-flat/1st-place-medal';
+  import IconSilver from '~icons/fluent-emoji-flat/2nd-place-medal';
+  import IconBronze from '~icons/fluent-emoji-flat/3rd-place-medal';
+  import IconCheck from '~icons/material-symbols/check-rounded';
+  import IconClose from '~icons/material-symbols/close-rounded';
+  import IconVolume from '~icons/material-symbols/volume-up-rounded';
+  import IconPen from '~icons/material-symbols/ink-pen-rounded';
+  import IconChevronRight from '~icons/material-symbols/chevron-right-rounded';
 
   let { language }: { language: Language } = $props();
 
   const info = $derived(scriptFor(language));
   const locale = $derived({ locale: settings.interfaceLocale });
+  const sheets = $derived(letterSheets(info?.letters ?? []));
+  const MEDALS = { gold: IconGold, silver: IconSilver, bronze: IconBronze };
 
+  const run = new PlayRun();
   let stage = $state<'learn' | 'quiz' | 'result'>('learn');
+  let sheetAt = $state(0);
   let tapped = $state<Set<string>>(new Set());
-  let questions = $state<readonly Question[]>([]);
+  let questions = $state.raw<ScriptQuestion[]>([]);
   let index = $state(0);
-  let picked = $state<string | null>(null);
+  let picked = $state.raw<ScriptLetter | null>(null);
   // The Continue button of the quiz, focused once an answer is picked.
   let nextButton = $state<HTMLButtonElement>();
-  let known = $state(0);
-  let missed = $state<readonly ScriptLetter[]>([]);
+  let missed = $state.raw<ScriptLetter[]>([]);
+  let bests = $state.raw<Record<string, number>>({});
 
-  /** How many letters one quiz asks; the learn grid still shows them all. */
-  const QUIZ_LETTERS = 40;
+  const sheet = $derived(sheets[sheetAt] ?? []);
+  const question = $derived(questions[index]);
+  const right = $derived(picked !== null && picked === question?.letter);
+  /** Every card of the sheet was opened: the quiz button asks for attention. */
+  const heard = $derived(sheet.length > 0 && sheet.every(({ letter }) => tapped.has(letter)));
+  const sheetName = (letters: readonly ScriptLetter[]) => `${letters[0]?.letter} – ${letters.at(-1)?.letter}`;
+  const runKey = (at: number) => `script:${language}:${at + 1}`;
 
-  type Question = { cue: string; options: readonly string[]; answer: string; letter: ScriptLetter; askScript: boolean };
-
-  // The ring and the result medal both read a percentage; they are visual only, the text carries the numbers.
-  const progressPercent = $derived(questions.length ? Math.round(((index + 1) / questions.length) * 100) : 0);
-  const resultPercent = $derived(questions.length ? Math.round((known / questions.length) * 100) : 0);
+  function readBests() {
+    bests = readBestRuns(localStorage.getItem(BEST_RUNS_KEY));
+  }
+  // A new language starts at the first sheet that has no gold yet.
+  $effect(() => {
+    language;
+    untrack(() => {
+      readBests();
+      stage = 'learn';
+      const open = sheets.findIndex((letters, at) => sheetMedal(bests[runKey(at)], letters) !== 'gold');
+      sheetAt = Math.max(0, open);
+      void tick().then(() => showTab());
+    });
+  });
 
   const SPEECH_LOCALE: Record<string, string> = {
-    de: 'de-DE',
-    en: 'en-US',
-    fr: 'fr-FR',
-    it: 'it-IT',
-    es: 'es-ES',
-    pt: 'pt-PT',
     uk: 'uk-UA',
     ru: 'ru-RU',
     el: 'el-GR',
@@ -68,38 +94,30 @@
     window.speechSynthesis.speak(utterance);
   }
 
+  let tabs = $state<HTMLElement>();
+  /** Scrolls only the row of sheets, never the page. */
+  function showTab() {
+    const tab = tabs?.children[sheetAt] as HTMLElement | undefined;
+    if (!tabs || !tab) return;
+    tabs.scrollTo({ left: tab.offsetLeft - (tabs.clientWidth - tab.offsetWidth) / 2 });
+  }
+  function openSheet(at: number) {
+    sheetAt = at;
+    stage = 'learn';
+    haptic('select');
+    void tick().then(showTab);
+  }
+
   function startQuiz() {
-    if (!info?.letters.length) return;
-    // The card grid shows every letter, but the quiz asks a round-sized sample: a script with
-    // over two hundred kana would otherwise make one quiz endless.
-    const letters = shuffled([...info.letters], Math.random).slice(0, QUIZ_LETTERS);
-    questions = letters.map((letter) => {
-      const askScript = Math.random() < 0.5;
-      // Two letters can share a Latin reading (И and Й are both "y"): such a twin is never offered
-      // next to the asked letter, or a right answer would be marked wrong.
-      const others = shuffled(
-        letters.filter((other) => other.letter !== letter.letter && other.latin !== letter.latin),
-        Math.random,
-      ).slice(0, 3);
-      const options = askScript
-        ? shuffled([letter, ...others], Math.random).map((option) => option.letter)
-        : shuffled([letter, ...others], Math.random).map((option) => option.latin);
-      return {
-        cue: askScript ? letter.latin : letter.letter,
-        options,
-        answer: askScript ? letter.letter : letter.latin,
-        letter,
-        askScript,
-      };
-    });
+    if (!sheet.length) return;
+    run.restart();
+    questions = sheetQuiz(sheet, info?.letters ?? [], Math.random);
     index = 0;
     picked = null;
-    known = 0;
     missed = [];
     stage = 'quiz';
   }
 
-  // On a desktop: Enter starts the quiz (and the next one from the result), 1-4 answer.
   // The letter cards are a grid: arrows walk it, Enter or Space speaks the focused card.
   function onCardGridKeydown(event: KeyboardEvent) {
     const key = event.key;
@@ -107,14 +125,15 @@
     const grid = (event.currentTarget as HTMLElement).closest('.script-grid');
     if (!grid) return;
     const cards = [...grid.querySelectorAll<HTMLButtonElement>('.script-card')];
-    const index = cards.indexOf(document.activeElement as HTMLButtonElement);
+    const at = cards.indexOf(document.activeElement as HTMLButtonElement);
     const columns = getComputedStyle(grid).gridTemplateColumns.split(' ').filter(Boolean).length;
-    const next = moveInGrid(index, key as GridKey, columns, cards.length, getComputedStyle(grid).direction === 'rtl');
+    const next = moveInGrid(at, key as GridKey, columns, cards.length, getComputedStyle(grid).direction === 'rtl');
     if (next < 0) return;
     event.preventDefault();
     cards[next]?.focus();
   }
 
+  // On a desktop: Enter starts the quiz (and the next one from the result), 1-4 answer.
   function handleKeydown(event: KeyboardEvent) {
     if (event.metaKey || event.ctrlKey || event.altKey || isTypingTarget(event.target)) return;
     if (stage !== 'quiz') {
@@ -127,11 +146,11 @@
       return;
     }
     const action = quizKeyAction(event.key, {
-      choices: questions[index]?.options.length ?? 0,
-      answer: picked === null ? null : picked === questions[index]?.answer ? 'correct' : 'wrong',
+      choices: question?.options.length ?? 0,
+      answer: picked === null ? null : right ? 'correct' : 'wrong',
     });
     if (action?.type === 'choose') {
-      const option = questions[index]?.options[action.index];
+      const option = question?.options[action.index];
       if (option) {
         event.preventDefault();
         choose(option);
@@ -151,22 +170,24 @@
       index += 1;
       picked = null;
     } else {
+      run.finish(runKey(sheetAt));
+      readBests();
       stage = 'result';
     }
   }
 
-  function choose(option: string) {
-    const question = questions[index]!;
-    if (picked !== null) return;
+  function choose(option: ScriptLetter) {
+    if (picked !== null || !question) return;
     picked = option;
-    const right = option === question.answer;
-    if (right) {
-      known += 1;
-      playSuccessSound(settings.sound, 'vocab');
+    const known = option === question.letter;
+    const combo = run.answer(known);
+    if (known) {
+      playComboSound(settings.sound, combo);
     } else {
       missed = [...missed, question.letter];
       playErrorSound(settings.sound, 'vocab');
     }
+    speak(question.letter.name ?? question.letter.letter);
     // The answer stays on screen until the learner moves on; focus follows the Continue button,
     // because the option that was just pressed becomes disabled.
     void tick().then(() => nextButton?.focus());
@@ -175,10 +196,13 @@
 
 <svelte:window onkeydown={handleKeydown} />
 
+{#snippet medalOf(at: number)}
+  {@const medal = sheetMedal(bests[runKey(at)], sheets[at]!)}
+  {#if medal}{@const Medal = MEDALS[medal]}<Medal aria-hidden="true" />{/if}
+{/snippet}
+
 <main
-  class="script relative isolate flex-1 min-h-0 overflow-y-auto w-full pt-[clamp(3.2rem,10vw,3.8rem)] px-[clamp(1rem,5vw,2rem)] pb-8"
-  dir={info?.direction ?? 'auto'}
-  lang={language}
+  class="script relative isolate flex-1 min-h-0 overflow-y-auto w-full px-[clamp(1rem,5vw,2rem)] pb-6"
   data-script={language}
 >
   <!-- The desk: an open copybook, an inkwell and a brush drawn in the app palette. -->
@@ -220,283 +244,177 @@
   </div>
 
   {#if !info?.letters.length}
-    <div
-      class="script-theatre relative grid grid-cols-[minmax(0,1fr)] justify-items-center gap-[clamp(1rem,3vw,1.6rem)] w-full max-w-[58rem] mx-auto"
-    >
-      <div class="script-panel grid content-start gap-[0.9rem] w-full max-w-[40rem] min-w-0">
-        <div
-          class="script-empty-card panel-play grid justify-items-start gap-[0.8rem] max-w-[34rem] p-[clamp(1rem,4vw,1.4rem)]"
-        >
-          <h1 class="sr-only">{m.mode_script({}, locale)}</h1>
-          <span class="script-empty-mark text-[1.2rem]" aria-hidden="true">✦</span>
-          <p class="script-empty m-0 text-[0.95rem] font-bold leading-[1.45] opacity-75">
-            {m.script_unavailable({}, locale)}
-          </p>
-          <a class="btn-play btn-play-soft btn-play-sm" href="/settings">{m.settings({}, locale)}</a>
-        </div>
-      </div>
+    <div class="script-empty panel-play">
+      <h1 class="sr-only">{m.mode_script({}, locale)}</h1>
+      <Companion id="albert" mood="curious" />
+      <p>{m.script_unavailable({}, locale)}</p>
+      <a class="btn-play btn-play-soft btn-play-sm" href="/settings">{m.settings({}, locale)}</a>
     </div>
   {:else}
-    <div
-      class="script-theatre relative grid grid-cols-[minmax(0,1fr)] justify-items-center gap-[clamp(1rem,3vw,1.6rem)] w-full max-w-[58rem] mx-auto"
-    >
+    <div class="script-theatre">
       <!-- The wings are set dressing: a copybook on one side, an inkwell and brush on the other. -->
       <aside class="script-wing hidden" aria-hidden="true">
         <div
           class="script-wing-card script-book w-full grid gap-2 px-[0.55rem] pt-[0.65rem] pb-[0.8rem] rotate-[-2.5deg]"
         >
-          <span class="script-wing-stamp text-[0.55rem] font-black tracking-[0.12em] text-center uppercase"
-            >{m.script_kicker({}, locale)}</span
-          >
           <ul class="script-book-rows grid gap-[0.3rem] m-0 p-0 list-none">
-            {#each info.letters.slice(0, 5) as letter (letter.letter)}
+            {#each sheet.slice(0, 5) as letter (letter.letter)}
               <li class="script-book-row flex items-baseline justify-between gap-[0.2rem] pb-[0.12rem]">
-                <span class="script-book-letter text-[1.15rem] leading-none" dir={info.direction}>{letter.letter}</span>
-                <span class="script-book-latin text-[0.6rem] font-extrabold opacity-50">{letter.latin}</span>
+                <span class="script-book-letter text-[1.15rem] leading-none" lang={language}>{letter.letter}</span>
+                <span class="text-[0.75rem] font-extrabold opacity-60">{letter.latin}</span>
               </li>
             {/each}
           </ul>
         </div>
       </aside>
 
-      <div class="script-panel grid content-start gap-[0.9rem] w-full max-w-[40rem] min-w-0">
+      <div class="script-panel">
+        <header class="script-header">
+          <h1>{stage === 'learn' ? m.script_learn({}, locale) : m.script_quiz({}, locale)}</h1>
+          {#if stage === 'quiz'}<Companion
+              id="albert"
+              size="sm"
+              mood={picked === null ? 'curious' : right ? 'happy' : 'sad'}
+            />{/if}
+        </header>
         {#if stage === 'learn'}
-          <header class="script-header relative flex flex-wrap items-end justify-between gap-[0.8rem] pb-[0.55rem]">
-            <div class="script-heading grid gap-[0.15rem] min-w-0">
-              <p
-                class="script-kicker flex items-center gap-[0.45rem] m-0 text-[var(--desk-accent)] text-[0.8125rem] font-black tracking-[0.12em] uppercase"
-              >
-                {m.script_kicker({}, locale)}
-              </p>
-              <h1 class="m-0 text-[clamp(1.8rem,5vw,2.35rem)] font-normal leading-[1.02]">
-                {m.script_learn({}, locale)}
-              </h1>
-              <p class="script-sample flex gap-2 text-[1rem] opacity-[0.35]" aria-hidden="true">
-                {#each info.letters.slice(0, 6) as letter (letter.letter)}
-                  <span dir={info.direction}>{letter.letter}</span>
-                {/each}
-              </p>
-            </div>
-            <button type="button" class="btn-play script-start flex-none" onclick={startQuiz}>
-              <svg
-                viewBox="0 0 24 24"
-                aria-hidden="true"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16l-1 4Z" /><path d="M14 5l3 3" /></svg
-              >
-              {m.script_quiz({}, locale)}
-            </button>
-          </header>
-          <div class="script-grid grid grid-cols-[repeat(auto-fill,minmax(5.6rem,1fr))] gap-[0.55rem] pt-[0.1rem]">
-            {#each info.letters as letter (letter.letter)}
+          <nav class="script-sheets" bind:this={tabs} aria-label={m.script_kicker({}, locale)} dir={info.direction}>
+            {#each sheets as letters, at (at)}
               <button
                 type="button"
-                class="script-card relative grid justify-items-center content-center gap-[0.05rem] min-h-[5.4rem] px-[0.4rem] pt-[0.6rem] pb-[0.55rem] cursor-pointer"
-                class:script-new={!tapped.has(letter.letter)}
-                onclick={() => {
-                  tapped = new Set(tapped).add(letter.letter);
-                  haptic('tap');
-                  speak(letter.name ?? letter.letter);
-                }}
-                onkeydown={onCardGridKeydown}
+                class="script-sheet"
+                class:open={at === sheetAt}
+                aria-pressed={at === sheetAt}
+                lang={language}
+                onclick={() => openSheet(at)}>{@render medalOf(at)}{sheetName(letters)}</button
               >
-                {#if !tapped.has(letter.letter)}<span class="sr-only">{m.script_new({}, locale)}</span>{/if}
-                <span
-                  class="script-letter text-[clamp(1.8rem,6vw,2.2rem)] font-normal leading-[1.05]"
-                  dir={info.direction}>{letter.letter}</span
-                >
-                <span class="script-latin text-[0.84rem] font-extrabold opacity-70">{letter.latin}</span>
-                {#if letter.name}
-                  <span
-                    class="script-name inline-flex items-center gap-[0.18rem] max-w-full overflow-hidden text-[0.7rem] font-semibold opacity-50 text-ellipsis whitespace-nowrap"
-                  >
-                    <svg
-                      class="script-speaker w-[0.7rem] h-[0.7rem] flex-none"
-                      viewBox="0 0 24 24"
-                      aria-hidden="true"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4Z" /><path d="M16 8.5a5 5 0 0 1 0 7" /></svg
-                    >
-                    {letter.name}
-                  </span>
-                {/if}
-              </button>
             {/each}
-          </div>
-        {:else if stage === 'quiz'}
-          <div class="script-quiz panel-play grid gap-[0.9rem] p-[clamp(.9rem,3vw,1.25rem)]">
-            <div class="script-quiz-head flex items-center justify-between gap-[0.8rem]">
-              <p class="script-quiz-title m-0 text-[1.15rem] font-normal">{m.script_quiz({}, locale)}</p>
+          </nav>
+          {#key sheetAt}
+            <div class="script-grid stagger-in" dir={info.direction} lang={language}>
+              {#each sheet as letter (letter.letter)}
+                <button
+                  type="button"
+                  class="script-card"
+                  class:script-new={!tapped.has(letter.letter)}
+                  onclick={(event) => {
+                    tapped = new Set(tapped).add(letter.letter);
+                    haptic('tap');
+                    speak(letter.name ?? letter.letter);
+                    event.currentTarget.classList.remove('inked');
+                    void event.currentTarget.offsetWidth;
+                    event.currentTarget.classList.add('inked');
+                  }}
+                  onkeydown={onCardGridKeydown}
+                >
+                  {#if !tapped.has(letter.letter)}<span class="sr-only">{m.script_new({}, locale)}</span>{/if}
+                  <span class="script-letter">{letter.letter}</span>
+                  <span class="script-latin" dir="ltr">{letter.latin || '·'}</span>
+                  <span class="script-name"
+                    ><IconVolume aria-hidden="true" />{#if letter.name}{letter.name}{/if}</span
+                  >
+                </button>
+              {/each}
+            </div>
+          {/key}
+          <button type="button" class="btn-play btn-play-go script-start" class:ready={heard} onclick={startQuiz}>
+            <IconPen aria-hidden="true" />{m.script_quiz({}, locale)}
+          </button>
+        {:else if stage === 'quiz' && question}
+          <RunHud {run} done={index + (picked === null ? 0 : 1)} total={questions.length} />
+          {#key index}
+            <div class="script-question">
               <div
-                class="script-progress relative grid place-items-center w-[3.1rem] h-[3.1rem] flex-none"
-                role="progressbar"
-                aria-label={m.script_quiz({}, locale)}
-                aria-valuemin={0}
-                aria-valuemax={questions.length}
-                aria-valuenow={index + 1}
+                class="script-cue-card"
+                class:right={picked !== null && right}
+                class:wrong={picked !== null && !right}
               >
-                <svg class="script-ring" viewBox="0 0 40 40" aria-hidden="true">
-                  <circle class="script-ring-track" cx="20" cy="20" r="16" pathLength="100" />
-                  <circle
-                    class="script-ring-fill"
-                    cx="20"
-                    cy="20"
-                    r="16"
-                    pathLength="100"
-                    stroke-dasharray="100"
-                    stroke-dashoffset={100 - progressPercent}
-                  />
-                </svg>
-                <span class="script-progress-num text-[0.76rem] font-black leading-none" aria-hidden="true"
-                  >{index + 1}<small class="text-[0.55rem] opacity-[0.55]">/{questions.length}</small></span
+                <span class="script-tape" aria-hidden="true"></span>
+                <span class="script-cue-glyph" lang={question.askScript ? undefined : language} aria-hidden="true"
+                  >{optionText(question.letter, !question.askScript)}</span
+                >
+                <!-- Always in place; the pair is complete once the card is answered. -->
+                <span class="script-cue-answer" lang={question.askScript ? language : undefined} aria-live="polite"
+                  >{#if picked !== null}<b>{optionText(question.letter, question.askScript)}</b>{/if}</span
                 >
               </div>
-            </div>
-
-            {#key index}
-              <div class="script-question grid gap-[0.8rem]">
-                <div
-                  class="script-cue-card relative grid place-items-center min-h-[clamp(6.5rem,22vw,8.5rem)] px-4 pt-[1.2rem] pb-4 overflow-hidden"
-                  aria-hidden="true"
-                >
-                  <span
-                    class="script-tape absolute top-[0.45rem] inset-x-0 z-[2] w-[4.2rem] h-[1.05rem] mx-auto rotate-[-2deg] opacity-75"
-                  ></span>
-                  <span
-                    class="script-cue-glyph relative z-[1] text-[clamp(2.6rem,13vw,3.8rem)] leading-none"
-                    dir={questions[index]!.askScript ? 'auto' : info.direction}>{questions[index]!.cue}</span
-                  >
-                </div>
-                <p class="script-cue m-0 text-center text-[1rem] font-extrabold leading-[1.35]">
-                  {questions[index]!.askScript
-                    ? m.script_pick_script({ latin: questions[index]!.cue }, locale)
-                    : m.script_pick_latin({ letter: questions[index]!.cue }, locale)}
-                </p>
-                <div class="script-options grid grid-cols-2 gap-[0.55rem]">
-                  {#each questions[index]!.options as option, optionIndex}
-                    <button
-                      type="button"
-                      class="script-option relative flex items-center justify-center min-h-[3.4rem] px-[1.5rem] py-[0.7rem] cursor-pointer"
-                      class:script-right={picked !== null && option === questions[index]!.answer}
-                      class:script-wrong={picked === option && option !== questions[index]!.answer}
-                      disabled={picked !== null}
-                      onclick={() => choose(option)}
-                    >
-                      <span
-                        class="script-option-key absolute top-[0.35rem] start-[0.45rem] grid place-items-center w-[1.05rem] h-[1.05rem] rounded-[50%] text-[0.58rem] font-black opacity-[0.55]"
-                        aria-hidden="true">{optionIndex + 1}</span
-                      >
-                      <span
-                        class="script-option-text text-[clamp(1.15rem,4.5vw,1.5rem)] leading-[1.1]"
-                        dir={questions[index]!.askScript ? info.direction : 'auto'}>{option}</span
-                      >
-                      {#if picked !== null && option === questions[index]!.answer}
-                        <span
-                          class="script-option-mark absolute end-2 top-1/2 -translate-y-1/2 w-[1.15rem] h-[1.15rem]"
-                          aria-hidden="true"
-                          ><svg
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg
-                          ></span
-                        >
-                      {:else if picked === option}
-                        <span
-                          class="script-option-mark absolute end-2 top-1/2 -translate-y-1/2 w-[1.15rem] h-[1.15rem]"
-                          aria-hidden="true"
-                          ><svg
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18" /></svg
-                          ></span
-                        >
-                      {/if}
-                    </button>
-                  {/each}
-                </div>
-                {#if picked !== null}
+              <p class="script-cue">
+                {question.askScript
+                  ? m.script_pick_script({ latin: question.letter.latin }, locale)
+                  : m.script_pick_latin({ letter: question.letter.letter }, locale)}
+              </p>
+              <div class="script-options">
+                {#each question.options as option, at (option.letter)}
+                  {@const isRight = picked !== null && option === question.letter}
+                  {@const isWrong = picked === option && !isRight}
                   <button
                     type="button"
-                    class="btn-play btn-play-go script-next justify-self-center"
-                    bind:this={nextButton}
-                    onclick={advance}>{m.continue_button({}, locale)}</button
+                    class="script-option"
+                    class:script-right={isRight}
+                    class:script-wrong={isWrong}
+                    class:muted={picked !== null && !isRight && !isWrong}
+                    style:--at={at}
+                    disabled={picked !== null}
+                    onclick={() => choose(option)}
                   >
-                {/if}
-                <p class="script-keys text-center text-[0.75rem] font-extrabold tracking-[0.04em]" aria-hidden="true">
-                  {m.quiz_keys({ count: questions[index]!.options.length }, locale)}
-                </p>
+                    <span class="script-option-key" aria-hidden="true">{at + 1}</span>
+                    <span class="script-option-text" lang={question.askScript ? language : undefined}
+                      >{optionText(option, question.askScript)}</span
+                    >
+                    <!-- After the answer every option shows its other half: a miss teaches two letters. -->
+                    <small lang={question.askScript ? undefined : language}
+                      >{picked === null ? '' : optionText(option, !question.askScript)}</small
+                    >
+                    {#if isRight || isWrong}<span class="script-option-mark" aria-hidden="true"
+                        >{#if isRight}<IconCheck />{:else}<IconClose />{/if}</span
+                      >{/if}
+                  </button>
+                {/each}
               </div>
-            {/key}
+            </div>
+          {/key}
+          <div class="script-foot">
+            <p class="script-keys" class:invisible={picked !== null} aria-hidden="true">
+              {m.quiz_keys({ count: question.options.length }, locale)}
+            </p>
+            {#if picked !== null}
+              <button type="button" class="btn-play btn-play-ink" bind:this={nextButton} onclick={advance}
+                >{m.continue_button({}, locale)}</button
+              >
+            {/if}
           </div>
         {:else}
-          <div
-            class="script-result-card panel-play relative grid justify-items-center gap-3 py-[clamp(1.3rem,5vw,2rem)] px-[clamp(1rem,4vw,1.6rem)] text-center"
-            class:script-perfect={questions.length > 0 && known === questions.length}
-            class:script-medal-low={resultPercent < 50}
-          >
-            <span
-              class="script-tape absolute top-[0.45rem] inset-x-0 z-[2] w-[4.2rem] h-[1.05rem] mx-auto rotate-[-2deg] opacity-75"
-              aria-hidden="true"
-            ></span>
-            <div
-              class="script-medal relative grid place-items-center w-[clamp(7.2rem,30vw,9rem)] aspect-[1]"
-              aria-hidden="true"
-            >
-              <svg viewBox="0 0 120 120">
-                <circle class="script-medal-track" cx="60" cy="60" r="50" pathLength="100" />
-                <circle
-                  class="script-medal-fill"
-                  cx="60"
-                  cy="60"
-                  r="50"
-                  pathLength="100"
-                  stroke-dasharray="100"
-                  style="--offset: {100 - resultPercent}"
-                />
-              </svg>
-              <span class="script-medal-score text-[clamp(2rem,9vw,2.6rem)] leading-none"
-                >{known}<small class="ms-[0.1em] text-[0.42em] opacity-50">/{questions.length}</small></span
-              >
-            </div>
-            <p class="script-result m-0 text-[clamp(1.25rem,4.5vw,1.6rem)] font-normal leading-[1.15]" role="status">
-              {m.script_result({ known, total: questions.length }, locale)}
-            </p>
+          <RunResult {run} character="albert">
             {#if missed.length}
-              <p class="script-missed-label text-[0.75rem] font-black tracking-[0.1em] uppercase">
-                {m.script_missed({}, locale)}
-              </p>
-              <div class="script-missed flex flex-wrap justify-center gap-[0.4rem]">
-                {#each missed as letter (letter.letter)}<span
-                    class="script-chip inline-flex items-baseline gap-1 px-[0.65rem] py-[0.3rem] rounded-[0.8rem_0.5rem_0.75rem_0.55rem] text-[1.05rem] leading-[1.1]"
-                    dir={info.direction}
-                    >{letter.letter}<small class="text-[0.62rem] font-extrabold opacity-[0.55]">{letter.latin}</small
-                    ></span
-                  >{/each}
+              <p class="script-missed-label">{m.script_missed({}, locale)}</p>
+              <div class="script-missed" dir={info.direction}>
+                {#each missed as letter (letter.letter)}
+                  <button
+                    type="button"
+                    class="script-chip"
+                    lang={language}
+                    onclick={() => speak(letter.name ?? letter.letter)}
+                    >{letter.letter}<small>{letter.latin}</small></button
+                  >
+                {/each}
               </div>
             {/if}
-            <button type="button" class="btn-play btn-play-ink script-replay mt-[0.2rem]" onclick={startQuiz}>
-              <svg
-                viewBox="0 0 24 24"
-                aria-hidden="true"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7" /><path d="M4 4v4h4" /></svg
+            {#snippet actions()}
+              <button
+                type="button"
+                class="btn-play {sheetAt + 1 < sheets.length ? 'btn-play-soft' : 'btn-play-go'}"
+                onclick={startQuiz}>{m.script_again({}, locale)}</button
               >
-              {m.script_again({}, locale)}
-            </button>
-          </div>
+              {#if sheetAt + 1 < sheets.length}
+                <button type="button" class="btn-play btn-play-go script-next" onclick={() => openSheet(sheetAt + 1)}
+                  ><span lang={language}>{sheetName(sheets[sheetAt + 1]!)}</span><IconChevronRight
+                    class="rtl:rotate-180"
+                    aria-hidden="true"
+                  /></button
+                >
+              {/if}
+            {/snippet}
+          </RunResult>
         {/if}
       </div>
 
@@ -649,330 +567,436 @@
     opacity: 0.45;
   }
 
-  /* ---- the three-part stage: wings, content, wings ------------------------------------------- */
+  /* ---- layout ------------------------------------------------------------------------------- */
+  .script {
+    padding-block-start: 0.6rem;
+  }
+  .script-theatre {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: clamp(1rem, 3vw, 1.6rem);
+    width: 100%;
+    max-width: 58rem;
+    margin-inline: auto;
+  }
+  .script-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 0.8rem;
+    width: 100%;
+    max-width: 36rem;
+    min-width: 0;
+  }
+  /* The home button sits at the start of this line. */
+  .script-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 3.1rem;
+    padding-inline: 2.4rem;
+  }
+  h1 {
+    margin: 0 0 0.4rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.45rem, 5vw, 2rem);
+    font-weight: 400;
+    line-height: 1.1;
+    text-align: center;
+  }
+  .script-empty {
+    display: grid;
+    justify-items: center;
+    gap: 0.8rem;
+    max-width: 26rem;
+    margin: clamp(4rem, 20vh, 10rem) auto 0;
+    padding: 1.4rem;
+    font-weight: 700;
+    line-height: 1.45;
+    text-align: center;
+  }
+  .script-empty p {
+    margin: 0;
+  }
 
-  /* ---- header: the copybook title ----------------------------------------------------------- */
-  .script-header::after {
-    content: '';
-    position: absolute;
-    inset-inline: 0;
-    bottom: 0;
-    height: 2px;
-    background: linear-gradient(90deg, var(--desk-ink), transparent 75%);
-    opacity: 0.16;
+  /* ---- the sheets: a row of paper tabs, each with the medal it earned -------------------------- */
+  .script-sheets {
+    display: flex;
+    gap: 0.45rem;
+    margin-inline: calc(clamp(1rem, 5vw, 2rem) * -1);
+    padding: 0.2rem clamp(1rem, 5vw, 2rem) 0.4rem;
+    overflow-x: auto;
+    scrollbar-width: none;
   }
-  .script-kicker::before {
-    content: '';
+  .script-sheet {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 2.5rem;
+    padding: 0.3rem 0.9rem;
+    border: 2px solid var(--play-line);
+    border-radius: 999px;
+    background: var(--desk-paper);
+    color: var(--desk-ink);
+    font-size: 1rem;
+    font-weight: 800;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background-color 0.2s,
+      scale 0.2s var(--ease-spring);
+  }
+  .script-sheet:active {
+    scale: 0.94;
+  }
+  .script-sheet.open {
+    background: var(--desk-sun);
+    box-shadow: 2px 2px 0 var(--play-line);
+    color: #172a45;
+  }
+  .script-sheet :global(svg) {
     width: 1.3rem;
-    height: 2px;
-    background: currentColor;
-  }
-  :global(html.dark) .script-kicker {
-    color: var(--desk-sun);
-  }
-  .script-header h1 {
-    font-family: var(--font-display, 'DM Serif Display', serif);
-  }
-  .script-sample {
-    margin: 0.15rem 0 0;
-    font-family: var(--font-display, 'DM Serif Display', serif);
+    height: 1.3rem;
+    margin-inline-start: -0.3rem;
   }
 
   /* ---- letter cards: paper tiles with an ink wash ------------------------------------------- */
+  .script-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+  }
   .script-card {
-    border: 1.5px solid color-mix(in oklch, var(--desk-ink) 26%, transparent);
-    border-bottom-width: 3px;
+    position: relative;
+    display: grid;
+    grid-template: 1fr auto auto 1fr / 1.15fr 1fr;
+    align-items: center;
+    column-gap: 0.4rem;
+    min-height: clamp(4.7rem, 12vh, 7rem);
+    padding: 0.3rem 0.8rem;
+    border: 2px solid var(--play-line);
     border-radius: 14px 10px 13px 11px / 11px 13px 10px 14px;
     background: linear-gradient(180deg, var(--desk-paper), var(--desk-paper-2));
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.7),
-      0 2px 0 var(--desk-shadow);
+    box-shadow: 2px 3px 0 var(--play-line);
     color: inherit;
-    font: inherit;
-    rotate: var(--tilt, 0deg);
+    cursor: pointer;
+    overflow: hidden;
     transition:
-      translate 0.18s var(--ease-spring, ease),
-      rotate 0.18s var(--ease-spring, ease),
-      border-color 0.15s,
+      translate 0.18s var(--ease-spring),
       box-shadow 0.18s;
-  }
-  :global(html.dark) .script-card {
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.08),
-      0 2px 0 var(--desk-shadow);
-  }
-  /* A hair of tilt makes the grid look laid by hand; the third card has none so rows stay calm. */
-  .script-card:nth-child(3n + 1) {
-    --tilt: -.4deg;
-  }
-  .script-card:nth-child(3n + 2) {
-    --tilt: .35deg;
-  }
-  .script-card::before {
-    content: '';
-    position: absolute;
-    inset: 12% 18% 30%;
-    border-radius: 50%;
-    background: radial-gradient(closest-side, color-mix(in oklch, var(--desk-sun) 18%, transparent), transparent);
-    opacity: 0;
-    transition: opacity 0.18s;
   }
   @media (hover: hover) {
     .script-card:hover {
       translate: 0 -3px;
-      rotate: 0deg;
-      border-color: color-mix(in oklch, var(--desk-sun) 60%, var(--desk-ink));
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.7),
-        0 5px 0 var(--desk-shadow),
-        0 8px 18px color-mix(in oklch, var(--desk-sun) 22%, transparent);
-    }
-    .script-card:hover::before {
-      opacity: 1;
+      box-shadow: 3px 6px 0 var(--play-line);
     }
   }
-  .script-card:focus-visible {
-    rotate: 0deg;
+  .script-card:active {
+    translate: 1px 2px;
+    box-shadow: 1px 1px 0 var(--play-line);
+  }
+  .script-card:focus-visible,
+  .script-sheet:focus-visible,
+  .script-option:focus-visible,
+  .script-chip:focus-visible {
     outline: 3px dashed var(--desk-sun);
     outline-offset: 3px;
   }
-  .script-card:focus-visible::before {
-    opacity: 1;
+  /* A tap spreads a drop of ink under the letter. */
+  .script-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 5rem;
+    height: 5rem;
+    border-radius: 47% 53% 44% 56% / 55% 46% 54% 45%;
+    background: var(--desk-sun);
+    opacity: 0;
   }
-  .script-card:active {
-    translate: 1px 1px;
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.7),
-      0 1px 0 var(--desk-shadow);
+  .script-card:global(.inked)::before {
+    animation: script-ink-drop 0.8s ease-out;
+  }
+  .script-card:global(.inked) .script-letter {
+    animation: script-letter-hop 0.5s var(--ease-spring);
+  }
+  .script-card > * {
+    position: relative;
   }
   .script-letter {
-    font-family: var(--font-display, 'DM Serif Display', serif);
+    grid-area: 1 / 1 / -1;
+    justify-self: center;
+    font-family: var(--font-display);
+    font-size: clamp(2.6rem, 13vw, 3.4rem);
+    line-height: 1.1;
   }
-  /* Script-specific type: kana pair up tightly, Arabic letters need the extra height to read. */
-  .script[data-script='ja'] .script-letter {
-    font-size: clamp(1.5rem, 5vw, 1.9rem);
-  }
+  /* Kana pair up tightly, Arabic letters need the extra height to read. */
   .script[data-script='ar'] .script-letter,
   .script[data-script='fa'] .script-letter {
-    font-size: clamp(2rem, 7vw, 2.5rem);
+    font-size: clamp(2.8rem, 14vw, 3.6rem);
+  }
+  .script-latin {
+    grid-area: 2 / 2;
+    justify-self: start;
+    font-size: 1.25rem;
+    font-weight: 900;
+    line-height: 1.2;
+  }
+  .script-name {
+    grid-area: 3 / 2;
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+    max-width: 100%;
+    overflow: hidden;
+    color: var(--desk-ink-soft);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  .script-name :global(svg) {
+    flex: none;
+    width: 0.95rem;
+    height: 0.95rem;
   }
   .script-new::after {
     content: '';
     position: absolute;
-    top: 0.45rem;
+    inset-block-start: 0.45rem;
     inset-inline-end: 0.45rem;
-    width: 0.5rem;
-    height: 0.5rem;
+    width: 0.55rem;
+    height: 0.55rem;
     border-radius: 50%;
     background: var(--desk-sun);
-    box-shadow: 0 0 0 3px color-mix(in oklch, var(--desk-sun) 22%, transparent);
+  }
+  .script-start {
+    justify-self: center;
+    width: min(100%, 20rem);
+    min-height: 3.3rem;
+    margin-block-start: 0.2rem;
+    font-size: 1rem;
+  }
+  .script-start.ready {
+    animation: script-ready 1.1s ease-in-out 3;
   }
 
   /* ---- quiz: the cue card and the four answer tiles ------------------------------------------ */
-  .script-quiz-title {
-    font-family: var(--font-display, 'DM Serif Display', serif);
+  .script-question {
+    display: grid;
+    gap: 0.8rem;
   }
-  .script-ring {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    transform: rotate(-90deg);
-  }
-  .script-ring-track {
-    fill: none;
-    stroke: color-mix(in oklch, currentColor 14%, transparent);
-    stroke-width: 4;
-  }
-  .script-ring-fill {
-    fill: none;
-    stroke: var(--desk-sun);
-    stroke-width: 4;
-    stroke-linecap: round;
-    transition: stroke-dashoffset 0.4s var(--ease-out, ease);
-  }
-
   .script-cue-card {
-    border: 2px solid color-mix(in oklch, var(--desk-ink) 30%, transparent);
+    position: relative;
+    display: grid;
+    grid-template-rows: 1fr 2.4rem;
+    place-items: center;
+    height: clamp(10.5rem, 30vh, 16rem);
+    padding: 1.1rem 1rem 0.5rem;
+    border: 2px solid var(--play-line);
     border-radius: 16px 11px 15px 12px / 12px 15px 11px 16px;
-    background: linear-gradient(180deg, var(--desk-paper), var(--desk-paper-2));
-    box-shadow:
-      inset 0 0 0 3px color-mix(in oklch, var(--desk-paper) 60%, transparent),
-      0 3px 0 var(--desk-shadow);
+    background:
+      repeating-linear-gradient(0deg, transparent 0 1.6rem, var(--desk-rule) 1.6rem calc(1.6rem + 1px)),
+      linear-gradient(180deg, var(--desk-paper), var(--desk-paper-2));
+    box-shadow: 4px 4px 0 var(--play-line);
+    animation: script-card-in 0.4s var(--ease-spring) backwards;
   }
-  /* Ruled copybook lines, then a warm ink wash under the big cue glyph. */
-  .script-cue-card::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: repeating-linear-gradient(0deg, transparent 0 1.6rem, var(--desk-rule) 1.6rem calc(1.6rem + 1px));
-    opacity: 0.5;
+  .script-cue-card.right {
+    border-color: var(--go);
+    box-shadow: 4px 4px 0 var(--go);
+    animation: script-settle 0.45s var(--ease-spring);
   }
-  .script-cue-card::after {
-    content: '';
-    position: absolute;
-    inset: 18% 12% auto;
-    height: 68%;
-    background: radial-gradient(
-      55% 60% at 50% 55%,
-      color-mix(in oklch, var(--desk-sun) 20%, transparent),
-      transparent 72%
-    );
+  .script-cue-card.wrong {
+    border-color: var(--no);
+    box-shadow: 4px 4px 0 var(--no);
+    animation: script-shake 0.4s ease;
   }
   .script-cue-glyph {
-    font-family: var(--font-display, 'DM Serif Display', serif);
-    animation: script-ink-in 0.4s var(--ease-out, ease) both;
+    font-family: var(--font-display);
+    font-size: clamp(4.2rem, 24vw, 7rem);
+    line-height: 1;
   }
-  .script-cue-glyph[dir='rtl'] {
-    font-size: clamp(3rem, 15vw, 4.2rem);
+  .script-cue-answer {
+    font-family: var(--font-display);
+    font-size: 1.9rem;
+    line-height: 1.2;
+  }
+  .script-cue-answer b {
+    display: inline-block;
+    font-weight: 400;
+    animation: script-answer-in 0.4s var(--ease-spring);
   }
   /* A strip of washi tape holding the paper down. */
   .script-tape {
-    background: color-mix(in oklch, var(--desk-sun) 42%, transparent);
-    border-inline: 1px dashed color-mix(in oklch, var(--desk-ink) 25%, transparent);
+    position: absolute;
+    inset-block-start: -0.55rem;
+    inset-inline: 0;
+    width: 4.4rem;
+    height: 1.1rem;
+    margin-inline: auto;
+    border-inline: 1px dashed color-mix(in srgb, var(--desk-ink) 25%, transparent);
+    background: color-mix(in srgb, var(--desk-sun) 70%, transparent);
+    rotate: -2deg;
+  }
+  .script-cue {
+    margin: 0;
+    font-weight: 800;
+    line-height: 1.35;
+    text-align: center;
+  }
+  .script-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
   }
   .script-option {
-    border: 2px solid color-mix(in oklch, var(--desk-ink) 24%, transparent);
-    border-bottom-width: 3px;
+    position: relative;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    min-height: clamp(4.4rem, 11.5vh, 6rem);
+    padding: 0.4rem 1.9rem 0.3rem;
+    border: 2px solid var(--play-line);
     border-radius: 14px 10px 13px 11px / 11px 13px 10px 14px;
-    background: linear-gradient(180deg, var(--desk-paper), var(--desk-paper-2));
-    box-shadow: 0 2px 0 var(--desk-shadow);
+    background: var(--desk-paper);
+    box-shadow: 2px 3px 0 var(--play-line);
     color: inherit;
-    font: inherit;
+    cursor: pointer;
     transition:
       translate 0.15s,
-      border-color 0.15s,
       box-shadow 0.15s,
-      background-color 0.15s;
+      opacity 0.2s;
+    animation: script-option-in 0.4s calc(100ms + var(--at) * 55ms) var(--ease-spring) backwards;
   }
   @media (hover: hover) {
     .script-option:hover:not(:disabled) {
       translate: 0 -2px;
-      border-color: var(--desk-sun);
-      box-shadow: 0 4px 0 var(--desk-shadow);
+      box-shadow: 3px 5px 0 var(--play-line);
     }
   }
-  .script-option:focus-visible {
-    outline: 3px dashed var(--desk-sun);
-    outline-offset: 3px;
+  .script-option:active:not(:disabled) {
+    translate: 1px 2px;
+    box-shadow: 1px 1px 0 var(--play-line);
   }
   .script-option:disabled {
     cursor: default;
   }
-  .script-option-key {
-    border: 1px solid color-mix(in oklch, var(--desk-ink) 30%, transparent);
+  .script-option.muted {
+    opacity: 0.6;
   }
   .script-option-text {
-    font-family: var(--font-display, 'DM Serif Display', serif);
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 7vw, 2.1rem);
+    line-height: 1.15;
   }
-  .script-option-mark svg {
+  .script-option small {
+    min-height: 1.3rem;
+    font-size: 1rem;
+    font-weight: 800;
+    line-height: 1.3;
+  }
+  .script-option-key,
+  .script-option-mark {
+    position: absolute;
+    inset-block-start: 0.4rem;
+    inset-inline-start: 0.45rem;
+    display: grid;
+    place-items: center;
+    width: 1.3rem;
+    height: 1.3rem;
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
+    font-size: 0.75rem;
+    font-weight: 900;
+    opacity: 0.55;
+  }
+  .script-option-mark {
+    inset-inline: auto 0.45rem;
+    border: 0;
+    opacity: 1;
+  }
+  .script-option-mark :global(svg) {
     width: 100%;
     height: 100%;
-    stroke-width: 3.2;
   }
   .script-right {
-    border-color: var(--color-success, #34824d) !important;
-    background: color-mix(in oklch, var(--color-success, #34824d) 18%, var(--desk-paper)) !important;
-    box-shadow: 0 2px 0 color-mix(in oklch, var(--color-success, #34824d) 45%, transparent);
-    animation: script-settle 0.4s var(--ease-spring, ease) both;
-  }
-  .script-right .script-option-mark {
-    color: var(--color-success, #34824d);
+    border-color: var(--go);
+    background: color-mix(in srgb, var(--go) 22%, var(--desk-paper));
+    box-shadow: 2px 3px 0 var(--go);
+    animation: script-settle 0.45s var(--ease-spring);
   }
   .script-wrong {
-    border-color: var(--color-error, #b54442) !important;
-    background: color-mix(in oklch, var(--color-error, #b54442) 16%, var(--desk-paper)) !important;
-    box-shadow: 0 2px 0 color-mix(in oklch, var(--color-error, #b54442) 45%, transparent);
-    animation: script-shake 0.32s ease both;
+    border-color: var(--no);
+    background: color-mix(in srgb, var(--no) 16%, var(--desk-paper));
+    box-shadow: 2px 3px 0 var(--no);
+    animation: script-shake 0.4s ease;
   }
-  .script-wrong .script-option-mark {
-    color: var(--color-error, #b54442);
+  .script-foot {
+    display: grid;
+    align-items: center;
+    justify-items: center;
+    min-height: 2.8rem;
   }
-
+  .script-foot > * {
+    grid-area: 1 / 1;
+  }
+  .script-foot .btn-play {
+    width: min(100%, 18rem);
+    animation: script-answer-in 0.35s var(--ease-spring);
+  }
   .script-keys {
-    margin: 0.15rem 0 0;
+    margin: 0;
     color: var(--desk-ink-soft);
+    font-size: var(--text-xs);
+    font-weight: 800;
   }
   @media (pointer: coarse) {
-    .script-keys {
+    .script-keys,
+    .script-option-key {
       display: none;
     }
   }
 
-  /* ---- result: the round summary ------------------------------------------------------------ */
-  .script-result-card .script-tape {
-    top: -0.5rem;
-  }
-  .script-medal {
-    animation: script-pop 0.5s var(--ease-spring, ease) both;
-  }
-  .script-medal svg {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    transform: rotate(-90deg);
-    overflow: visible;
-  }
-  .script-medal-track {
-    fill: none;
-    stroke: color-mix(in oklch, currentColor 13%, transparent);
-    stroke-width: 7;
-  }
-  .script-medal-fill {
-    fill: none;
-    stroke: var(--skill-grammar, #34824d);
-    stroke-width: 7;
-    stroke-linecap: round;
-    stroke-dashoffset: var(--offset, 0);
-    animation: script-ring-draw 0.8s var(--ease-out, ease) both;
-  }
-  .script-medal-low .script-medal-fill {
-    stroke: var(--color-error, #b54442);
-  }
-  .script-medal-score {
-    font-family: var(--font-display, 'DM Serif Display', serif);
-  }
-  /* A perfect round gets a small twinkle at the medal's corner. */
-  .script-perfect .script-medal::after {
-    content: '✦';
-    position: absolute;
-    top: -0.2rem;
-    inset-inline-end: -0.1rem;
-    color: var(--desk-sun);
-    font-size: 1.2rem;
-    animation: script-twinkle 1.6s ease-in-out infinite alternate;
-  }
-  .script-result {
-    font-family: var(--font-display, 'DM Serif Display', serif);
-  }
+  /* ---- result ------------------------------------------------------------------------------- */
   .script-missed-label {
-    margin: 0.1rem 0 0;
-    color: var(--desk-accent);
+    margin: 0;
+    font-size: var(--text-sm);
+    font-weight: 800;
   }
-  :global(html.dark) .script-missed-label {
-    color: var(--desk-sun);
+  .script-missed {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.45rem;
   }
   .script-chip {
-    border: 1.5px solid color-mix(in oklch, var(--desk-ink) 22%, transparent);
-    border-bottom-width: 2.5px;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.35rem;
+    padding: 0.25rem 0.8rem;
+    border: 2px solid var(--play-line);
     border-radius: 0.8rem 0.5rem 0.75rem 0.55rem;
-    background: linear-gradient(180deg, var(--desk-paper), var(--desk-paper-2));
-    box-shadow: 0 1px 0 var(--desk-shadow);
-    font-family: var(--font-display, 'DM Serif Display', serif);
-    animation: script-chip-in 0.35s var(--ease-spring, ease) both;
+    background: var(--desk-paper);
+    box-shadow: 1px 2px 0 var(--play-line);
+    color: inherit;
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    line-height: 1.3;
+    cursor: pointer;
   }
   .script-chip small {
-    font-family: var(--font-body, 'DM Sans', sans-serif);
+    font-family: var(--font-body);
+    font-size: var(--text-xs);
+    font-weight: 800;
   }
-  .script-replay svg {
-    width: 1rem;
-    height: 1rem;
-  }
-
-  /* ---- empty state ------------------------------------------------------------------------- */
-  .script-empty-mark {
-    color: var(--desk-sun);
+  .script-next span {
+    font-size: 1.05rem;
+    letter-spacing: 0;
+    text-transform: none;
   }
 
   /* ---- wings: the copybook and the inkwell -------------------------------------------------- */
@@ -987,12 +1011,6 @@
   }
   .script-book {
     border-radius: 12px 8px 12px 9px / 9px 12px 8px 12px;
-  }
-  .script-wing-stamp {
-    color: var(--desk-accent);
-  }
-  :global(html.dark) .script-wing-stamp {
-    color: var(--desk-sun);
   }
   .script-book-row {
     border-bottom: 1px dashed var(--desk-rule);
@@ -1009,121 +1027,136 @@
   }
 
   /* ---- motion ------------------------------------------------------------------------------- */
-  @keyframes script-ink-in {
+  @keyframes script-ink-drop {
+    0% {
+      opacity: 0.6;
+      scale: 0.1;
+    }
+    100% {
+      opacity: 0;
+      scale: 1.9;
+      rotate: 40deg;
+    }
+  }
+  @keyframes script-letter-hop {
+    40% {
+      translate: 0 -0.35rem;
+      scale: 1.22;
+    }
+  }
+  @keyframes script-ready {
+    50% {
+      scale: 1.05;
+    }
+  }
+  @keyframes script-card-in {
     from {
       opacity: 0;
-      scale: 0.82;
-      rotate: -2deg;
+      translate: 0 -1.4rem;
+      rotate: -3deg;
+    }
+  }
+  @keyframes script-option-in {
+    from {
+      opacity: 0;
+      translate: 0 0.7rem;
+    }
+  }
+  @keyframes script-answer-in {
+    from {
+      opacity: 0;
+      translate: 0 0.5rem;
+      scale: 0.8;
     }
   }
   @keyframes script-settle {
-    0% {
-      scale: 1;
-    }
     45% {
-      scale: 1.03;
-    }
-    100% {
-      scale: 1;
+      scale: 1.04;
     }
   }
   @keyframes script-shake {
-    20% {
+    20%,
+    60% {
       translate: -5px 0;
     }
-    45% {
+    40%,
+    80% {
       translate: 4px 0;
-    }
-    70% {
-      translate: -2px 0;
-    }
-  }
-  @keyframes script-pop {
-    from {
-      opacity: 0;
-      scale: 0.8;
-    }
-  }
-  @keyframes script-ring-draw {
-    from {
-      stroke-dashoffset: 100;
-    }
-  }
-  @keyframes script-chip-in {
-    from {
-      opacity: 0;
-      translate: 0 0.4rem;
-      scale: 0.9;
-    }
-  }
-  @keyframes script-twinkle {
-    to {
-      opacity: 0.35;
-      scale: 0.8;
     }
   }
 
   /* ---- wide screens: the wings appear ------------------------------------------------------- */
+  @media (min-width: 700px) {
+    .script-grid {
+      grid-template-columns: repeat(5, 1fr);
+    }
+    /* Five to a row: the reading moves under the letter. */
+    .script-card {
+      grid-template: auto auto auto / 1fr;
+      align-content: center;
+      justify-items: center;
+      min-height: 8.4rem;
+      padding-inline: 0.3rem;
+    }
+    .script-letter,
+    .script-latin,
+    .script-name {
+      grid-area: auto;
+      justify-self: center;
+    }
+    /* Arabic letters reach far below their line; the reading keeps clear of them. */
+    .script[data-script='ar'] .script-letter,
+    .script[data-script='fa'] .script-letter {
+      line-height: 1.55;
+    }
+    .script-sheets {
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-inline: 0;
+      padding-inline: 0;
+    }
+    .script-sheet {
+      min-height: 2.1rem;
+      padding: 0.15rem 0.65rem;
+      font-size: 0.9375rem;
+    }
+  }
   @media (min-width: 1024px) {
+    .script {
+      padding-block-start: 1.2rem;
+    }
     .script-theatre {
       grid-template-columns: 7rem minmax(0, 1fr) 7rem;
       align-items: start;
     }
     .script-wing {
       position: sticky;
-      top: 0.5rem;
+      top: 3.5rem;
       display: grid;
       justify-items: center;
-    }
-    .script-panel {
-      justify-self: center;
-    }
-  }
-  @media (min-width: 900px) {
-    .script-grid {
-      grid-template-columns: repeat(auto-fill, minmax(6.4rem, 1fr));
-    }
-  }
-
-  @media (max-width: 420px) {
-    .script {
-      padding-inline: 0.8rem;
-    }
-    .script-header {
-      align-items: start;
-    }
-    .script-start {
-      width: 100%;
-    }
-    .script-options {
-      gap: 0.45rem;
-    }
-    .script-option {
-      min-height: 3.1rem;
-      padding-inline: 1.2rem;
-    }
-    .script-cue-card {
-      min-height: 5.8rem;
+      margin-block-start: 3.5rem;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .script-card,
     .script-option,
-    .script-ring-fill {
+    .script-sheet {
       transition: none;
     }
-    .script-cue-glyph,
+    .script-card:global(.inked)::before,
+    .script-card:global(.inked) .script-letter,
+    .script-start.ready,
+    .script-cue-card,
+    .script-cue-card.right,
+    .script-cue-card.wrong,
+    .script-cue-answer b,
+    .script-option,
     .script-right,
     .script-wrong,
-    .script-medal,
-    .script-medal-fill,
-    .script-chip,
-    .script-perfect .script-medal::after {
+    .script-foot .btn-play {
       animation: none;
     }
-  }
-  @media (prefers-reduced-motion: reduce) and (hover: hover) {
     .script-card:hover,
     .script-option:hover:not(:disabled) {
       translate: none;
