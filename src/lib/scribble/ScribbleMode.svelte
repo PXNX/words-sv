@@ -13,7 +13,7 @@
   import { settings } from '#lib/state/settings.svelte.js';
   import { num } from '#lib/format/num.svelte.js';
   import { haptic } from '#lib/feedback/haptics.js';
-  import { playErrorSound, playSuccessSound } from '#lib/feedback/sounds.js';
+  import { playComboSound, playErrorSound, playSuccessSound } from '#lib/feedback/sounds.js';
   import { groupGame } from '#lib/games/groupGame.svelte.js';
   import { pictureFor, pictureTranslations } from '#lib/learn/pictures.js';
   import { spokenWord, wordMetadata, type Language } from '#lib/data/vocabulary.js';
@@ -39,6 +39,7 @@
   import { radioStep } from '#lib/learn/choiceNav.js';
   import { isTypingTarget, quizKeyAction } from '#lib/learn/keyboard.js';
   import { isModalOpen } from '#lib/app/modal.js';
+  import IconFire from '~icons/fluent-emoji-flat/fire';
   import IconCheck from '~icons/material-symbols/check-rounded';
   import IconCross from '~icons/material-symbols/close-rounded';
   import IconTimer from '~icons/material-symbols/timer-rounded';
@@ -138,6 +139,8 @@
     }
   }
   let rounds = $state(0);
+  // Drawings guessed in a row; each one sounds a note higher.
+  let combo = $state(0);
   let drawing = $state('');
   let lines = $state(0);
   let pad = $state<DrawPad>();
@@ -197,9 +200,11 @@
     if (word === target) {
       lastPoints = roundPoints(difficulty, timeLeft / timing.seconds);
       score += lastPoints;
-      playSuccessSound(settings.sound, 'wordle');
+      combo += 1;
+      playComboSound(settings.sound, combo + 1);
       haptic('win');
     } else {
+      combo = 0;
       playErrorSound(settings.sound, 'vocab');
       haptic('tap');
     }
@@ -458,7 +463,11 @@
         <span class="scribble-time" class:low={timeLeft <= 5 && !finished}
           ><IconTimer aria-hidden="true" />{num(Math.ceil(timeLeft))}</span
         >
-        {#if rounds > 0}<span class="scribble-chip">{m.scribble_rounds({ count: num(rounds) }, learn)}</span>{/if}
+        {#if combo > 1}
+          {#key combo}<span class="scribble-chip scribble-combo" aria-live="polite"
+              ><IconFire aria-hidden="true" />{m.game_combo({ count: num(combo) }, locale)}</span
+            >{/key}
+        {:else if rounds > 1}<span class="scribble-chip">{m.scribble_rounds({ count: num(rounds) }, learn)}</span>{/if}
       </div>
       <div
         class="scribble-timer"
@@ -626,6 +635,12 @@
     overflow-y: auto;
     margin-inline: auto;
     padding: clamp(1rem, 4vw, 2rem) clamp(0.8rem, 3vw, 1.5rem) 2.5rem;
+  }
+  /* On a phone the title and the way back stay below the home button, however short the screen is. */
+  @media (max-width: 44rem) {
+    .scribble {
+      padding-block-start: 3.4rem;
+    }
   }
   .scribble-head,
   .scribble-play,
@@ -920,6 +935,14 @@
   :global(html.dark) .scribble-chip {
     border-color: rgba(255, 253, 247, 0.28);
     background: rgba(255, 253, 247, 0.08);
+  }
+  .scribble-combo {
+    border-color: var(--sun);
+    animation: play-pop 0.4s var(--ease-spring);
+  }
+  .scribble-combo :global(svg) {
+    width: 1rem;
+    height: 1rem;
   }
 
   .scribble-timer {
@@ -1373,6 +1396,7 @@
     .scribble-friend-stage.bad,
     .scribble-stamp,
     .scribble-result,
+    .scribble-combo,
     .scribble-time.low,
     .scribble-spell input.shake {
       animation: none;
