@@ -33,6 +33,21 @@ const engine = releaseWhenIdle(
   ),
 );
 
+// The shaken ONNX runtime (onnxRuntime.ts) traps on code the recorded voice models never ran:
+// the worker restarts once on the full runtime and the call is retried. The choice sticks for
+// the rest of the page, so later lines do not trap again.
+let fullRuntime = false;
+async function withRuntimeFallback<T>(run: () => Promise<T>): Promise<T> {
+  try {
+    return await run();
+  } catch (error) {
+    if (fullRuntime || (error instanceof Error && error.message === 'timeout')) throw error;
+    fullRuntime = true;
+    engine.restart('onnx_runtime');
+    return run();
+  }
+}
+
 /** Downloads (once) and loads a model; `onProgress` gets bytes loaded and total. */
 export function prepareStyleTts(
   model: StyleTtsModel,
@@ -44,10 +59,12 @@ export function prepareStyleTts(
     task = webgpuUsable()
       .catch(() => false)
       .then((webgpu) =>
-        engine.request(
-          'load',
-          { model, webgpu },
-          { onUpdate: (progress) => onProgress?.(progress.loaded, progress.total) },
+        withRuntimeFallback(() =>
+          engine.request(
+            'load',
+            { model, webgpu, ...(fullRuntime ? { onnx: 'full' as const } : {}) },
+            { onUpdate: (progress) => onProgress?.(progress.loaded, progress.total) },
+          ),
         ),
       )
       .then(() => {
@@ -67,13 +84,15 @@ export async function speakStyleTts(
   speed: number,
   priority: Priority = 'foreground',
 ) {
-  await prepareStyleTts(model);
-  const accent = (voiceEngines[model].voices?.find((candidate) => candidate.id === voice)?.accent ??
-    'en-us') as EnglishAccent;
-  return queue.push(
-    () => engine.request('speak', { model, text, voice, accent, speed }, { timeoutMs: SPEAK_TIMEOUT_MS }),
-    priority,
-  );
+  return withRuntimeFallback(async () => {
+    await prepareStyleTts(model);
+    const accent = (voiceEngines[model].voices?.find((candidate) => candidate.id === voice)?.accent ??
+      'en-us') as EnglishAccent;
+    return queue.push(
+      () => engine.request('speak', { model, text, voice, accent, speed }, { timeoutMs: SPEAK_TIMEOUT_MS }),
+      priority,
+    );
+  });
 }
 
 /** Stops the engine and forgets the loaded models (their files are being deleted). */

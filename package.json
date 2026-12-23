@@ -7,8 +7,8 @@
     "bun": ">=1.5.0"
   },
   "scripts": {
-    "dev": "bun --smol x vite dev --host 0.0.0.0",
-    "build": "bun --smol x vite build && bun --smol scripts/og.ts",
+    "dev": "bun --smol scripts/shake-ai-wasm.ts && bun --smol x vite dev --host 0.0.0.0",
+    "build": "bun --smol scripts/shake-ai-wasm.ts && bun --smol x vite build && bun --smol scripts/og.ts",
     "preview": "bun --smol x vite preview --host 0.0.0.0",
     "check": "bun --smol x svelte-kit sync && bun --smol check --no-script && bun --smol x svelte-check --tsconfig ./tsconfig.json",
     "check:fast": "bun --smol x svelte-kit sync && bun --smol check -i --no-script",
@@ -22,7 +22,9 @@
     "lint": "bun --smol lint",
     "fmt": "bun --smol fmt",
     "fmt:check": "bun --smol fmt --check",
-    "ci": "bun --smol run lint && bun --smol run check && bun --smol run test"
+    "ci": "bun --smol run lint && bun --smol run check && bun --smol run test",
+    "shake:wasm": "bun --smol scripts/shake-ai-wasm.ts",
+    "train:wasm": "bun scripts/train-onnx-voice.ts"
   },
   "devDependencies": {
     "@fontsource/dm-sans": "^5.3.1",
@@ -49,6 +51,7 @@
     "unplugin-icons": "^24.0.1",
     "vite": "^8.4.4",
     "vite-plugin-pwa": "^2.0.0",
+    "wasmshake": "0.10.2",
     "wawoff2": "^2.0.1"
   },
   "dependencies": {

@@ -31,6 +31,22 @@ const engine = releaseWhenIdle(
   ),
 );
 
+// The shaken ONNX runtime (onnxRuntime.ts) traps on code the recorded voice models never ran:
+// the worker restarts once on the full runtime and the call is retried. The choice sticks for
+// the rest of the page, so later lines do not trap again.
+let fullRuntime = false;
+async function withRuntimeFallback<T>(run: () => Promise<T>): Promise<T> {
+  try {
+    return await run();
+  } catch (error) {
+    if (fullRuntime || (error instanceof Error && error.message === 'timeout')) throw error;
+    fullRuntime = true;
+    engine.restart('onnx_runtime');
+    return run();
+  }
+}
+const runtimeParams = (webgpu: boolean) => ({ webgpu, ...(fullRuntime ? { onnx: 'full' as const } : {}) });
+
 export function supertonicSupported() {
   return typeof window !== 'undefined' && 'Worker' in window && 'WebAssembly' in window;
 }
@@ -50,10 +66,12 @@ export function prepareSupertonic(
     task = webgpuUsable()
       .catch(() => false)
       .then((webgpu) =>
-        engine.request(
-          'load',
-          { model, webgpu },
-          { onUpdate: (progress) => onProgress?.(progress.loaded, progress.total) },
+        withRuntimeFallback(() =>
+          engine.request(
+            'load',
+            { model, ...runtimeParams(webgpu) },
+            { onUpdate: (progress) => onProgress?.(progress.loaded, progress.total) },
+          ),
         ),
       )
       .then(() => {
@@ -74,11 +92,13 @@ export async function speakSupertonic(
   priority: Priority = 'foreground',
   model: SupertonicModel = 'supertonic',
 ) {
-  await prepareSupertonic(undefined, model);
-  return queue.push(
-    () => engine.request('speak', { model, text, language, voice, speed }, { timeoutMs: SPEAK_TIMEOUT_MS }),
-    priority,
-  );
+  return withRuntimeFallback(async () => {
+    await prepareSupertonic(undefined, model);
+    return queue.push(
+      () => engine.request('speak', { model, text, language, voice, speed }, { timeoutMs: SPEAK_TIMEOUT_MS }),
+      priority,
+    );
+  });
 }
 
 /** Stops the engine and forgets the loaded models (their files are being deleted). */

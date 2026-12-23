@@ -38,6 +38,7 @@
         "unplugin-icons": "^24.0.1",
         "vite": "^8.4.4",
         "vite-plugin-pwa": "^2.0.0",
+        "wasmshake": "0.10.2",
         "wawoff2": "^2.0.1",
       },
     },
@@ -1376,6 +1377,8 @@
     "vite-plugin-pwa": ["vite-plugin-pwa@2.0.0", "", { "dependencies": { "debug": "^4.3.6", "pretty-bytes": "^6.1.1", "tinyglobby": "^0.2.10", "workbox-build": "^7.4.1", "workbox-window": "^7.4.1" }, "peerDependencies": { "@vite-pwa/assets-generator": "^1.0.0 || ^2.0.0", "vite": "^3.1.0 || ^4.0.0 || ^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0" }, "optionalPeers": ["@vite-pwa/assets-generator"] }, "sha512-6G9dsPKT9QKYpeTuTLJM28zZL3HsXUTUM/QUZBEgQk2jbfrPJDq2i8gTewAKqi1c9Mt6MiidrL4SFI+HthiQMg=="],
 
     "vitefu": ["vitefu@1.1.4", "", { "peerDependencies": { "vite": "^3.0.0 || ^4.0.0 || ^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0" }, "optionalPeers": ["vite"] }, "sha512-qbEIDswfXH3x3IYRMScl/bf1AVW0dn7Z8qkr7g7nohkusfuC7tcFa7t5EoTOz60AunosLM9sDrDjHxsX+Up+CQ=="],
+
+    "wasmshake": ["wasmshake@0.10.2", "", { "dependencies": { "acorn": "^8.14.0" }, "peerDependencies": { "esbuild": ">=0.20", "rolldown": ">=0.15", "rollup": ">=4", "vite": ">=5" }, "optionalPeers": ["esbuild", "rolldown", "rollup", "vite"], "bin": { "wasmshake": "cli.mjs" } }, "sha512-6aGcEmEib3CNs4YpFsUTOUkPge7G3LEX+9tvEgE/gozor0CWaaerkayizQei9L/Z/dHMMD6iq/Vjqf8cmsvu6Q=="],
 
     "wawoff2": ["wawoff2@2.0.1", "", { "dependencies": { "argparse": "^2.0.1" }, "bin": { "woff2_compress.js": "bin/woff2_compress.js", "woff2_decompress.js": "bin/woff2_decompress.js" } }, "sha512-r0CEmvpH63r4T15ebFqeOjGqU4+EgTx4I510NtK35EMciSdcTxCw3Byy3JnBonz7iyIFZ0AbVo0bbFpEVuhCYA=="],
 

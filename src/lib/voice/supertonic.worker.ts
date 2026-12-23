@@ -6,6 +6,7 @@
 // ever imported here.
 import { pipeline, type ProgressInfo, type TextToAudioPipeline } from '@huggingface/transformers';
 import { serveWorker, type Call } from '#lib/workers/protocol.js';
+import { configureOnnxRuntime, onnxRuntimeFor, type OnnxRuntime } from './onnxRuntime.js';
 
 export type SupertonicModel = 'supertonic' | 'supertonic3';
 
@@ -32,7 +33,7 @@ const MODELS: Record<SupertonicModel, { repo: string; webgpu?: Dtype; wasm?: Dty
 export type LoadProgress = { loaded: number; total: number };
 export type SupertonicProtocol = {
   /** `webgpu`: whether the app's WebGPU check passed; without it the model runs on WebAssembly. */
-  load: Call<{ model: SupertonicModel; webgpu?: boolean }, void, LoadProgress>;
+  load: Call<{ model: SupertonicModel; webgpu?: boolean; onnx?: OnnxRuntime }, void, LoadProgress>;
   speak: Call<
     { model: SupertonicModel; text: string; language: string; voice: string; speed: number },
     { pcm: Float32Array; sampleRate: number },
@@ -52,7 +53,7 @@ function hasWebGpu() {
   return gpu;
 }
 
-function load(model: SupertonicModel, onProgress: (progress: LoadProgress) => void) {
+function load(model: SupertonicModel, onProgress: (progress: LoadProgress) => void, onnx?: OnnxRuntime) {
   let synthesizer = synthesizers.get(model);
   if (synthesizer) return synthesizer;
   // Per-file byte counts, summed into one progress bar.
@@ -60,6 +61,7 @@ function load(model: SupertonicModel, onProgress: (progress: LoadProgress) => vo
   synthesizer = (async () => {
     const { repo, webgpu, wasm } = MODELS[model];
     const device = (await hasWebGpu()) ? 'webgpu' : 'wasm';
+    configureOnnxRuntime(onnxRuntimeFor(device === 'webgpu', onnx));
     const dtype = device === 'webgpu' ? webgpu : wasm;
     return createPipeline('text-to-speech', repo, {
       device,
@@ -83,9 +85,9 @@ function load(model: SupertonicModel, onProgress: (progress: LoadProgress) => vo
 }
 
 serveWorker<SupertonicProtocol>(self, {
-  async load({ model, webgpu }, { update }) {
+  async load({ model, webgpu, onnx }, { update }) {
     if (webgpu === false) webgpuAllowed = false;
-    await load(model, update);
+    await load(model, update, onnx);
   },
   async speak({ model, text, language, voice, speed }, { update, transfer }) {
     const tts = await load(model, update);

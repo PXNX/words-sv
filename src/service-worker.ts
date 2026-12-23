@@ -36,6 +36,8 @@ const pages = routes
 const ON_DEMAND = [
   /\/(llm|supertonic|styleTts)\.worker-[^/]+\.js$/,
   /\/workers\/assets\/ort-[^/]+\.wasm$/,
+  // The shaken ONNX runtime (scripts/shake-ai-wasm.ts): fetched when a voice engine first runs.
+  /\/ort\/[^/]+\.wasm$/,
   // The pre-recorded voice banks under static/voices/<set>/ (docs/voice-engines.md): only a
   // learner who picks one fetches them.
   /\/voices\/[^/]+\//,

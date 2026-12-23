@@ -12,6 +12,12 @@ translated.
 
 ## Unreleased
 
+### Improved
+
+#### voices
+
+- Voice engines start faster: the ONNX runtime they run on is shaken down to the code the voice models actually use, about 60 % smaller to download and compile before the first line
+
 ### New
 
 #### voices

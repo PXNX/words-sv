@@ -23,6 +23,7 @@ import {
 import { phonemize } from 'phonemizer';
 import { serveWorker, type Call } from '#lib/workers/protocol.js';
 import { englishPhonemes, type EnglishAccent } from './phonemes.js';
+import { configureOnnxRuntime, onnxRuntimeFor, type OnnxRuntime } from './onnxRuntime.js';
 
 export type StyleTtsModel = 'kokoro' | 'kitten';
 
@@ -41,7 +42,7 @@ const MODELS: Record<
 export type LoadProgress = { loaded: number; total: number };
 export type StyleTtsProtocol = {
   /** `webgpu`: whether the app's WebGPU check passed; without it the model runs on WebAssembly. */
-  load: Call<{ model: StyleTtsModel; webgpu?: boolean }, void, LoadProgress>;
+  load: Call<{ model: StyleTtsModel; webgpu?: boolean; onnx?: OnnxRuntime }, void, LoadProgress>;
   speak: Call<
     { model: StyleTtsModel; text: string; voice: string; accent: EnglishAccent; speed: number },
     { pcm: Float32Array; sampleRate: number },
@@ -69,7 +70,7 @@ const loadModel = StyleTextToSpeech2Model.from_pretrained.bind(StyleTextToSpeech
   options: LoadOptions,
 ) => Promise<StyleTextToSpeech2Model>;
 
-function load(name: StyleTtsModel, onProgress: (progress: LoadProgress) => void): Promise<Loaded> {
+function load(name: StyleTtsModel, onProgress: (progress: LoadProgress) => void, onnx?: OnnxRuntime): Promise<Loaded> {
   let task = loaded.get(name);
   if (task) return task;
   const files = new Map<string, { loaded: number; total: number }>();
@@ -87,6 +88,8 @@ function load(name: StyleTtsModel, onProgress: (progress: LoadProgress) => void)
   task = (async () => {
     const { repo, webgpu, wasm } = MODELS[name];
     const gpuUsable = webgpu !== null && (await hasWebGpu());
+    // Before the first session: the shaken runtime covers the WebAssembly backend only.
+    configureOnnxRuntime(onnxRuntimeFor(gpuUsable, onnx));
     const [model, tokenizer] = await Promise.all([
       loadModel(repo, { device: gpuUsable ? 'webgpu' : 'wasm', dtype: gpuUsable ? webgpu! : wasm, progress_callback }),
       AutoTokenizer.from_pretrained(repo, { progress_callback }),
@@ -143,9 +146,9 @@ async function speak(
 }
 
 serveWorker<StyleTtsProtocol>(self, {
-  async load({ model, webgpu }, { update }) {
+  async load({ model, webgpu, onnx }, { update }) {
     if (webgpu === false) webgpuAllowed = false;
-    await load(model, update);
+    await load(model, update, onnx);
   },
   async speak({ model, text, voice, accent, speed }, { update, transfer }) {
     const pcm = await speak(model, text, voice, accent, speed, update);

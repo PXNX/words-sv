@@ -22,8 +22,13 @@ stuck behind background rendering (word bank, listening stories).
 
 The model engines all run on the transformers.js already in the app (4.3.2), on WebGPU where the
 browser hands out an adapter and on WebAssembly otherwise; none of them needs WebGPU, so none falls
-back for lack of it. Each was checked end to end with that transformers.js and the same calls as its
-worker (on the CPU backend), with Whisper transcribing the output:
+back for lack of it. The ONNX runtime under them is shaken at build time
+(`scripts/shake-ai-wasm.ts`): only the WebAssembly the recorded voice models executed is kept,
+about 60 % less to download and compile, served from `/ort/`. A WebGPU session - which runs code
+the recording never covered - or a model the recording missed loads the full runtime instead, and
+the voice clients restart their worker once with it if the shaken one fails
+(`voice/onnxRuntime.ts`). Each engine was checked end to end with that transformers.js and the
+same calls as its worker (on the CPU backend), with Whisper transcribing the output:
 
 - **Supertonic 3** (`open-world-group/Supertonic-3-ONNX`, OpenRAIL-M like Supertonic 2): a
   repackaging of Supertone's archived release into the three-graph layout transformers.js expects,
