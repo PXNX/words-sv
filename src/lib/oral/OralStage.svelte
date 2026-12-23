@@ -10,7 +10,6 @@
   import type { PlayRun } from '#lib/play/run.svelte.js';
   import StoryCharacter from '#lib/story/StoryCharacter.svelte';
   import type { CharacterId, Mood } from '#lib/story/stories.js';
-  import IconMic from '~icons/material-symbols/mic-rounded';
 
   let {
     label,
@@ -42,7 +41,7 @@
     who: CharacterId;
     mood?: Mood;
     talking?: boolean;
-    /** The microphone is on: the studio's lamp glows and the person listens. */
+    /** The microphone is on: the person listens. */
     live?: boolean;
     /** Changes with every success; the person at the desk hops for each one. */
     cheer?: number;
@@ -68,7 +67,6 @@
     {:else}
       <div class="oral-bubble">{@render bubble()}</div>
       <div class="oral-floor">
-        {#if !scenery && !beside}<span class="oral-lamp" class:on={live} aria-hidden="true"><IconMic /></span>{/if}
         {@render beside?.()}
         <!-- Sound leaves their mouth while they talk; while the learner talks, they are all ears. -->
         <span class="oral-who" class:talking class:live aria-hidden="true">
@@ -219,33 +217,6 @@
     --n: 2;
     inset-inline-start: 70%;
   }
-  /* The lamp by the studio door: on while the microphone is. */
-  .oral-lamp {
-    position: absolute;
-    inset-block-start: 1.6rem;
-    inset-inline-end: clamp(1rem, 9%, 4rem);
-    display: grid;
-    place-items: center;
-    width: 2.6rem;
-    height: 2.6rem;
-    border: 2px solid var(--play-line);
-    border-radius: 0.8rem;
-    background: var(--surface-2);
-    color: var(--text-soft);
-    transition:
-      background 0.25s ease,
-      color 0.25s ease;
-  }
-  .oral-lamp.on {
-    background: var(--no);
-    color: #fffdf7;
-    box-shadow: 0 0 1.6rem color-mix(in srgb, var(--no) 70%, transparent);
-    animation: oral-lamp 1.1s ease-in-out infinite alternate;
-  }
-  .oral-lamp :global(svg) {
-    width: 1.4rem;
-    height: 1.4rem;
-  }
   .oral-deck {
     position: relative;
     z-index: 1;
@@ -287,11 +258,6 @@
       scale: 1.15;
     }
   }
-  @keyframes oral-lamp {
-    to {
-      box-shadow: 0 0 0.5rem color-mix(in srgb, var(--no) 40%, transparent);
-    }
-  }
   /* A short phone keeps the person small instead of pushing the controls off the screen. */
   @media (max-height: 700px) {
     .oral-top {
@@ -308,15 +274,9 @@
   }
   @media (prefers-reduced-motion: reduce) {
     .oral-hop.cheer,
-    .oral-lamp.on {
-      animation: none;
-    }
     .oral-who.talking i {
       opacity: 0.6;
       animation: none;
-    }
-    .oral-lamp {
-      transition: none;
     }
   }
 </style>

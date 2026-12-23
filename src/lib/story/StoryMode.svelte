@@ -1447,17 +1447,12 @@
   .story-stage {
     position: relative;
     flex: none;
-    height: clamp(9.5rem, 32svh, 18rem);
+    height: clamp(9rem, 25svh, 14rem);
     overflow: hidden;
-    border: 1px solid rgba(23, 42, 69, 0.22);
+    border: 2px solid var(--play-line);
     border-radius: 1.15rem;
-    box-shadow: 0 8px 20px rgba(23, 42, 69, 0.08);
-  }
-  /* A tall phone has room for a bigger stage above the dialogue. */
-  @media (min-height: 780px) and (max-width: 640px) {
-    .story-stage {
-      height: 37svh;
-    }
+    background: color-mix(in srgb, var(--skill-read) 16%, var(--surface));
+    box-shadow: 3px 4px 0 var(--play-line);
   }
   .story-cast {
     position: absolute;
@@ -1466,7 +1461,7 @@
     align-items: flex-end;
     justify-content: center;
     gap: clamp(0.4rem, 4vw, 1.4rem);
-    height: 88%;
+    height: 90%;
     padding: 0 0.6rem;
   }
   .story-cast figure {
@@ -1474,21 +1469,27 @@
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: flex-end;
     height: 100%;
-    width: clamp(4.6rem, 26%, 7rem);
+    min-width: 0;
+    width: clamp(4.6rem, 36%, 9.6rem);
     margin: 0;
     transition:
       transform 0.25s cubic-bezier(0.23, 1, 0.32, 1),
       opacity 0.25s ease,
       filter 0.25s ease;
   }
+  /* Everybody stands on the edge of the stage, their name in front of them. */
   .story-cast figure :global(.story-character) {
-    flex: 1 1 auto;
+    flex: 0 1 auto;
+    width: 100%;
+    height: auto;
     min-height: 0;
+    aspect-ratio: 120 / 150;
   }
   .story-cast figure.pet {
     height: 72%;
-    width: clamp(3.6rem, 20%, 5.4rem);
+    width: clamp(3.6rem, 26%, 6.4rem);
   }
   .story-pet {
     position: absolute;
@@ -2273,9 +2274,6 @@
 
   :global(html.dark) .story-header h1 {
     color: #fffdf7;
-  }
-  :global(html.dark) .story-stage {
-    border-color: rgba(255, 253, 247, 0.3);
   }
   :global(html.dark) .story-narration {
     background: rgba(255, 253, 247, 0.08);

@@ -1577,6 +1577,14 @@
   .listen-panel > :global(.listen-stage) {
     flex-basis: clamp(10rem, 34svh, 22rem);
   }
+  /* Nobody is on the stage yet, so a strip is enough for Lilith's walk. */
+  .listen-panel:has(> :global(.listen-stage.waiting)) {
+    flex-grow: 0;
+  }
+  .listen-panel > :global(.listen-stage.waiting) {
+    flex: none;
+    height: 9rem;
+  }
   /* While the questions are asked, they need the room more than the picture. */
   .listen-asking > :global(.listen-stage) {
     flex-basis: clamp(7rem, 20svh, 12rem);

@@ -18,11 +18,21 @@ translated.
 
 - A new item for your character waits until the round or the match is over instead of covering an open card, and several new items come one after the other
 
+#### learning
+
+- In stories everybody stands bigger and closer on the stage, which leaves more room for the dialogue
+- The waiting screen in Listen is a small card instead of a tall empty one
+
 ### Fixed
 
 #### play
 
 - Lilith's words in Hangman are no longer cut off at the edge of the stage on a phone
+
+#### learning
+
+- The title of a reading text keeps its distance from the top edge and the round buttons
+- "Today you meet" in the conversation is readable in the dark
 
 ## 2026-12-23
 

@@ -872,14 +872,14 @@
     display: grid;
     justify-items: center;
     gap: 0.28rem;
+    padding-block-start: 0.75rem;
     text-align: center;
   }
-  .reading-header > :global(.reading-cover) {
-    justify-self: stretch;
-    margin-inline: calc(-1 * var(--side));
-    margin-block-end: 0.5rem;
-  }
+  /* As high as the round buttons beside it, so a long title starts below them. */
   .reading-kicker {
+    display: grid;
+    place-content: center;
+    min-height: 2.2rem;
     margin: 0;
     color: #a45e38;
     font-family: 'DM Sans', sans-serif;

@@ -1119,7 +1119,7 @@
     font-weight: 900;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: #a45e38;
+    color: var(--skill-read);
   }
   .talk-intro h1 {
     margin: 0;

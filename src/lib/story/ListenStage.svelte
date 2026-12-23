@@ -28,7 +28,7 @@
   const shown = $derived(cast.slice(0, 4));
 </script>
 
-<div class="listen-stage" class:playing aria-hidden={waiting ? undefined : 'true'}>
+<div class="listen-stage" class:playing class:waiting aria-hidden={waiting ? undefined : 'true'}>
   {#if waiting}
     <span class="stroll"
       ><WalkingLilith
@@ -64,11 +64,12 @@
     min-height: 9rem;
     overflow: hidden;
     border-block-end: 3px solid var(--play-line);
+    background: color-mix(in srgb, var(--skill-hear) 15%, var(--surface));
   }
   .stroll {
     position: absolute;
     inset: auto 0.6rem 0;
-    height: clamp(5rem, 38%, 8.5rem);
+    height: 5.5rem;
   }
   .bars {
     position: absolute;

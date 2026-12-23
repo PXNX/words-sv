@@ -133,8 +133,7 @@
     flex-direction: column;
     overflow: hidden;
     width: min(100%, 30rem);
-    height: 100%;
-    max-height: 42rem;
+    max-height: 100%;
     border: 2px solid var(--play-line);
     border-radius: 1.4rem;
     background: var(--surface);
@@ -144,16 +143,11 @@
   }
   .story-loader-picture {
     position: relative;
-    flex: 1 1 0;
+    flex: 0 1 clamp(9rem, 32svh, 16rem);
     min-height: 7rem;
     overflow: hidden;
     border-block-end: 2px solid var(--play-line);
-  }
-  .story-loader-picture > :global(.story-scene) {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
+    background: color-mix(in srgb, var(--skill-hear) 15%, var(--surface));
   }
   .story-loader-cast {
     position: absolute;
@@ -161,7 +155,7 @@
     display: flex;
     justify-content: center;
     gap: 0.4rem;
-    height: min(66%, 13rem);
+    height: 78%;
     padding-inline: 1rem;
   }
   .story-loader-cast span {
