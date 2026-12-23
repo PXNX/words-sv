@@ -18,6 +18,7 @@
   import SyncHint from '#lib/sync/SyncHint.svelte';
   import { formatWeekday } from '#lib/format/format.js';
   import ExamCoach from '#lib/progress/ExamCoach.svelte';
+  import ProgressRecords from '#lib/progress/ProgressRecords.svelte';
   import ProgressStreak from '#lib/progress/ProgressStreak.svelte';
   import ProgressProfile from '#lib/progress/ProgressProfile.svelte';
 
@@ -158,6 +159,7 @@
     <div class="progress-col">
       <h2 class="progress-group">{m.coach_keep_going({}, { locale: settings.interfaceLocale })}</h2>
       <ProgressStreak />
+      <ProgressRecords />
 
       <!-- Weekly recap: what actually happened this week, not a guessed average. -->
       <section class="panel-play mt-4 px-4 pt-[.9rem] pb-4" aria-labelledby="progress-week-heading">
@@ -311,6 +313,7 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
       align-items: start;
       column-gap: 1rem;
+      margin-top: 1.1rem;
     }
     .progress-col {
       display: block;

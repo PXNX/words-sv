@@ -179,7 +179,7 @@
       <svg viewBox="0 0 36 36" aria-hidden="true">
         <circle class="track" cx="18" cy="18" r="15.5" pathLength="100" />
         <circle
-          class="range"
+          class="spread"
           cx="18"
           cy="18"
           r="15.5"
@@ -269,9 +269,11 @@
         <li>
           <a class="card-play coach-step" href="/vocab?due=1"
             ><span
-              ><strong>{m.coach_focus_due({ count: number(dueWords) }, locale)}</strong><small
-                >{m.coach_focus_due_hint({}, locale)}</small
-              ></span
+              ><strong
+                >{dueWords === 1
+                  ? m.coach_focus_due_one({}, locale)
+                  : m.coach_focus_due({ count: number(dueWords) }, locale)}</strong
+              ><small>{m.coach_focus_due_hint({}, locale)}</small></span
             ><IconArrow aria-hidden="true" class="rtl:rotate-180" /></a
           >
         </li>
@@ -492,7 +494,7 @@
   .coach-ring .track {
     stroke: color-mix(in oklch, currentColor 12%, transparent);
   }
-  .coach-ring .range {
+  .coach-ring .spread {
     stroke: color-mix(in oklch, #34824d 32%, transparent);
     stroke-width: 5;
   }
