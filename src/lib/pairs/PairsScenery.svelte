@@ -2,7 +2,7 @@
   The stage behind the Pairs board: a dotted paper wall, a warm lamp glow, the edge of a card
   table, a memory cabinet on the left and a banker's lamp on the right. It is purely decoration,
   so the whole layer is hidden from assistive tech. The side pieces only show when the screen is
-  wide enough to leave room beside the play panel. The play colour (--skill-play) is the accent.
+  wide enough to leave room beside the cards. The play colour (--skill-play) is the accent.
 -->
 <div class="pairs-scenery" aria-hidden="true">
   <div class="pairs-wall"></div>
@@ -90,7 +90,7 @@
   .pairs-scenery {
     position: absolute;
     inset: 0;
-    z-index: 0;
+    z-index: -1;
     overflow: hidden;
     pointer-events: none;
   }
@@ -147,15 +147,15 @@
     left: -6%;
     right: -6%;
     bottom: -2.5rem;
-    height: clamp(6rem, 18vh, 9.5rem);
+    height: clamp(9rem, 22vh, 12rem);
     border-radius: 50% 50% 0 0 / clamp(1.6rem, 4vw, 3.2rem) clamp(1.6rem, 4vw, 3.2rem) 0 0;
     background: linear-gradient(
       180deg,
-      color-mix(in oklch, var(--clay) 8%, var(--paper-2)),
-      color-mix(in oklch, var(--clay) 30%, var(--paper-3))
+      color-mix(in srgb, var(--clay) 8%, var(--paper-2)),
+      color-mix(in srgb, var(--clay) 30%, var(--paper-3))
     );
     box-shadow:
-      inset 0 4px 0 color-mix(in oklch, var(--clay) 35%, var(--paper)),
+      inset 0 4px 0 color-mix(in srgb, var(--clay) 35%, var(--paper)),
       inset 0 12px 20px rgba(23, 42, 69, 0.08);
   }
   .pairs-table::before {
@@ -164,14 +164,14 @@
     left: 9%;
     right: 9%;
     top: 0.6rem;
-    border-top: 2px dashed color-mix(in oklch, var(--clay) 35%, transparent);
+    border-top: 2px dashed color-mix(in srgb, var(--clay) 35%, transparent);
     border-radius: 50%;
   }
   :global(html.dark) .pairs-table {
     background: linear-gradient(
       180deg,
-      color-mix(in oklch, var(--clay) 16%, #213a5d),
-      color-mix(in oklch, var(--clay) 28%, #172a45)
+      color-mix(in srgb, var(--clay) 16%, #213a5d),
+      color-mix(in srgb, var(--clay) 28%, #172a45)
     );
     box-shadow:
       inset 0 4px 0 rgba(255, 253, 247, 0.08),
@@ -186,20 +186,23 @@
     overflow: visible;
   }
   .pairs-cabinet {
-    left: max(-1rem, calc(50% - 30rem));
-    width: clamp(9rem, 13.5vw, 12.5rem);
+    left: 0.2rem;
+    width: 5.6rem;
     rotate: -1.2deg;
     filter: drop-shadow(0 12px 10px rgba(23, 42, 69, 0.14));
   }
   .pairs-lamp {
-    right: max(-1rem, calc(50% - 30rem));
-    width: clamp(8rem, 12vw, 11rem);
+    right: 0.5rem;
+    width: 5.2rem;
     rotate: 1deg;
     filter: drop-shadow(0 10px 12px rgba(23, 42, 69, 0.12));
   }
-  @media (max-width: 900px) {
+  .pairs-side {
+    display: none;
+  }
+  @container pairs (min-width: 42rem) {
     .pairs-side {
-      display: none;
+      display: block;
     }
   }
 
@@ -208,16 +211,16 @@
   .pairs-lamp {
     --art-ink: color-mix(in oklch, var(--ink) 78%, transparent);
     --art-paper: #fffdf7;
-    --art-wood: color-mix(in oklch, var(--clay) 18%, #fffdf7);
-    --art-wood-deep: color-mix(in oklch, var(--clay) 36%, #fffdf7);
+    --art-wood: color-mix(in srgb, var(--clay) 18%, #fffdf7);
+    --art-wood-deep: color-mix(in srgb, var(--clay) 36%, #fffdf7);
     --art-accent: var(--skill-play);
   }
   :global(html.dark) .pairs-cabinet,
   :global(html.dark) .pairs-lamp {
     --art-ink: color-mix(in oklch, var(--paper) 68%, transparent);
     --art-paper: #213a5d;
-    --art-wood: color-mix(in oklch, var(--clay) 30%, #172a45);
-    --art-wood-deep: color-mix(in oklch, var(--clay) 46%, #172a45);
+    --art-wood: color-mix(in srgb, var(--clay) 30%, #172a45);
+    --art-wood-deep: color-mix(in srgb, var(--clay) 46%, #172a45);
   }
 
   .pairs-side :global(.art-line) {

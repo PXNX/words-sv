@@ -1,5 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { buildDeck, isMatch, pairsCandidates, pickPairs } from '../src/lib/pairs/pairs';
+import {
+  boardShape,
+  boardSizes,
+  buildDeck,
+  isMatch,
+  isMemorySlip,
+  longestPart,
+  pairsCandidates,
+  pickPairs,
+  type PairsCard,
+} from '../src/lib/pairs/pairs';
 import { moveInGrid } from '../src/lib/learn/gridNav';
 import { keyboardLayoutFor } from '../src/lib/wordle/keyboardLayouts';
 
@@ -106,5 +116,50 @@ describe('arrow keys on the card grid', () => {
     expect(moveInGrid(-1, 'ArrowDown', 4, 10)).toBe(0);
     expect(moveInGrid(-1, 'ArrowLeft', 4, 10)).toBe(9);
     expect(moveInGrid(0, 'ArrowDown', 4, 0)).toBe(-1);
+  });
+});
+
+describe('a round of pairs', () => {
+  it('grows from board to board and fits a level with few words', () => {
+    expect(boardSizes(700)).toEqual([4, 5, 6]);
+    expect(boardSizes(5)).toEqual([4, 5, 5]);
+    expect(boardSizes(2)).toEqual([2, 2, 2]);
+    expect(boardSizes(1)).toEqual([]);
+  });
+
+  it('fills whole rows on a phone and on a wide screen', () => {
+    for (const cards of [4, 6, 8, 10, 12])
+      for (const wide of [false, true]) {
+        const { columns, rows } = boardShape(cards, wide);
+        expect(columns * rows).toBe(cards);
+      }
+    expect(boardShape(12, false)).toEqual({ columns: 3, rows: 4 });
+    expect(boardShape(12, true)).toEqual({ columns: 4, rows: 3 });
+  });
+
+  it('never puts two words with the same meaning on one board', () => {
+    const twins = [
+      { word: 'MAIL', definition: 'Eine Nachricht.' },
+      { word: 'E-MAIL', definition: 'Eine Nachricht.' },
+      { word: 'HAUS', definition: 'Ein Gebäude.' },
+    ];
+    expect(pickPairs(twins, 3, [], () => 0.4)).toHaveLength(2);
+  });
+
+  it('only calls it a slip when the partner lay open a moment ago', () => {
+    const deck: PairsCard[] = [
+      { id: 0, pairId: 'HAUS', kind: 'word', text: 'HAUS' },
+      { id: 1, pairId: 'HAUS', kind: 'definition', text: 'Ein Gebäude.' },
+      { id: 2, pairId: 'BAUM', kind: 'word', text: 'BAUM' },
+    ];
+    expect(isMemorySlip(deck, new Map(), 0, 1)).toBe(false);
+    expect(isMemorySlip(deck, new Map([[1, 1]]), 0, 2)).toBe(true);
+    expect(isMemorySlip(deck, new Map([[1, 1]]), 0, 9)).toBe(false);
+    expect(isMemorySlip(deck, new Map([[1, 1]]), 2, 2)).toBe(false);
+  });
+
+  it('measures the longest part of a text', () => {
+    expect(longestPart('Ein großes Gebäude')).toBe(7);
+    expect(longestPart('')).toBe(1);
   });
 });
