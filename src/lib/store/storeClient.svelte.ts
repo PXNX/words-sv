@@ -3,7 +3,7 @@
 // opens in place; elsewhere as a Telegram link, and the page checks back until the payment arrived.
 import * as v from 'valibot';
 import { callApi } from '#lib/api/client.js';
-import { deviceId, readProUntil, writePaidFreezes, writeProUntil } from '#lib/streak/clientStreak.js';
+import { deviceId, readProUntil, syncPaidFreezes, writeProUntil } from '#lib/streak/clientStreak.js';
 import { unlockCosmetic } from '#lib/profile/cosmetics.svelte.js';
 import { openTelegramLink } from '#lib/settings/telegramClient.js';
 import { settings } from '#lib/state/settings.svelte.js';
@@ -59,7 +59,8 @@ export async function refreshStore(): Promise<void> {
     storeState.gifts = status.gifts ?? [];
     storeState.failed = false;
     writeProUntil(status.proUntil);
-    writePaidFreezes(storeState.freezes);
+    // The account's freeze count is its lifetime purchases; spent ones stay spent.
+    syncPaidFreezes(storeState.freezes);
     for (const item of ownedItems(status.bought)) unlockCosmetic(item);
   } catch {
     storeState.failed = true;

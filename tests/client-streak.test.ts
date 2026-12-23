@@ -28,6 +28,7 @@ const {
   previousDate,
   readStreak,
   readPaidFreezes,
+  syncPaidFreezes,
   repairCandidate,
   repairStreak,
   dismissRepair,
@@ -109,6 +110,19 @@ describe('streak repair', () => {
     });
     // Reading again neither spends another freeze nor changes the day.
     expect(readStreak(NOW)).toEqual(state);
+  });
+
+  test('a spent Stars-bought freeze stays spent when the store refreshes', () => {
+    seed({ freezes: 0 });
+    store.set('wordcircle-paid-freezes-v1', '1');
+    readStreak(NOW);
+    expect(readPaidFreezes()).toBe(0);
+    // The account still reports its one lifetime purchase.
+    syncPaidFreezes(1);
+    expect(readPaidFreezes()).toBe(0);
+    // A second purchase grants exactly one more.
+    syncPaidFreezes(2);
+    expect(readPaidFreezes()).toBe(1);
   });
 
   test('repairing restores the count and qualifies today', () => {

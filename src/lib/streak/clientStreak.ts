@@ -176,6 +176,32 @@ export function readPaidFreezes(): number {
   return Number.isSafeInteger(count) && count > 0 ? Math.min(count, 10) : 0;
 }
 
+// The account reports every freeze it ever sold, not how many are left, so the spent ones are
+// remembered here: a refresh must not hand a used freeze back.
+const PAID_FREEZE_SPENT_KEY = 'wordcircle-paid-freezes-spent-v1';
+
+export function readSpentPaidFreezes(): number {
+  if (typeof localStorage === 'undefined') return 0;
+  const count = Number(localStorage.getItem(PAID_FREEZE_SPENT_KEY));
+  return Number.isSafeInteger(count) && count > 0 ? count : 0;
+}
+
+export function writeSpentPaidFreezes(count: number) {
+  if (typeof localStorage === 'undefined') return;
+  try {
+    const value = Math.max(0, Math.floor(count));
+    if (value) localStorage.setItem(PAID_FREEZE_SPENT_KEY, String(value));
+    else localStorage.removeItem(PAID_FREEZE_SPENT_KEY);
+  } catch {
+    /* Storage may be full; the count stays as it was. */
+  }
+}
+
+/** Reconciles with the account's lifetime freeze purchases, keeping already spent ones spent. */
+export function syncPaidFreezes(bought: number) {
+  writePaidFreezes(Math.max(0, Math.floor(bought) - readSpentPaidFreezes()));
+}
+
 export function writePaidFreezes(count: number) {
   if (typeof localStorage === 'undefined') return;
   try {
@@ -292,6 +318,7 @@ export function readStreak(now = new Date()) {
         // A bought freeze is the last line of defence, after Pro and earned freezes.
         paidFreezes -= 1;
         writePaidFreezes(paidFreezes);
+        writeSpentPaidFreezes(readSpentPaidFreezes() + 1);
         lastQualifiedDay = yesterday;
         spentPaidFreeze = true;
       } else if (missedYesterday) {

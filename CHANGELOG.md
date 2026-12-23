@@ -48,6 +48,7 @@ translated.
 - The dictionary, word of the day and mock test recover from a failed load instead of hanging
 - Wordle no longer swaps the word during the win celebration
 - A paid streak freeze no longer marks the new day as already done
+- A Stars-bought freeze stays used once it bridged a missed day instead of coming back at the next start
 - Pronunciation shows a clear message with a retry when the microphone is blocked
 
 #### audio
