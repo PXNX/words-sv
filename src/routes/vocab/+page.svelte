@@ -1151,7 +1151,7 @@
   }
   .quiz-prompt {
     margin: 0;
-    color: var(--clay);
+    color: var(--skill-read);
     font-size: var(--text-xs);
     font-weight: 900;
     letter-spacing: 0.08em;

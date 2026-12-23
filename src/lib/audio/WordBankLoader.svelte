@@ -34,11 +34,17 @@
     eta > 0 ? m.story_loader_eta({ seconds: num(Math.ceil(eta)) }, { locale: settings.interfaceLocale }) : '',
   );
   const continueLabel = $derived(m.word_bank_continue({}, { locale: settings.interfaceLocale }));
+  const BARS = [0.35, 0.6, 0.45, 0.8, 0.55, 1, 0.65, 0.85, 0.5, 0.95, 0.6, 0.75, 0.4, 0.55];
 </script>
 
 <section class="word-bank-loader" aria-label={label} aria-busy="true">
-  <div class="word-bank-card">
-    <div class="word-bank-content">
+  <div class="word-bank-card panel-play">
+    <!-- Lilith walks over the hills while the voice bars behind her show that something is being recorded. -->
+    <div class="word-bank-scene">
+      <span class="word-bank-sun" aria-hidden="true"></span>
+      <span class="word-bank-wave" aria-hidden="true"
+        >{#each BARS as height, bar (bar)}<i style:--h={height} style:--bar={bar}></i>{/each}</span
+      >
       <span class="word-bank-walk"
         ><WalkingLilith
           from="left"
@@ -46,28 +52,21 @@
           onpet={() => playSoundEffect(settings.sound, 'purr')}
         /></span
       >
-      <p class="word-bank-status" dir="auto">{label}</p>
+    </div>
+    <div class="word-bank-content">
       <p class="word-bank-level">{m.vocabulary({}, { locale: settings.interfaceLocale })} {level.toUpperCase()}</p>
+      <p class="word-bank-status" dir="auto">{label}</p>
       <div class="word-bank-progress">
-        <DownloadProgress
-          {progress}
-          phase="load"
-          label={m.progress_prepare({}, { locale: settings.interfaceLocale })}
-          compact
-        />
+        <DownloadProgress {progress} phase="load" label={progressLabel || '\u00a0'} />
       </div>
-      <p class="word-bank-count" dir="auto">{progressLabel || '\u00a0'}</p>
       <p class="word-bank-hint" dir="auto">{m.word_bank_hint({}, { locale: settings.interfaceLocale })}</p>
       <p class="word-bank-voice" dir="auto">{voiceLabel || '\u00a0'}</p>
       <p class="word-bank-voice" dir="auto" aria-live="polite">{etaLabel || '\u00a0'}</p>
-      <span class="word-bank-wave" aria-hidden="true"
-        >{#each [0, 1, 2, 3, 4] as bar (bar)}<i style={`--bar:${bar}`}></i>{/each}</span
-      >
       {#if oncontinue}
         <!-- Always in place (hidden until there is something to skip), so nothing moves when it appears. -->
         <button
           type="button"
-          class="word-bank-continue"
+          class="btn-play btn-play-sun word-bank-continue"
           class:waiting={!(total > 0 && done < total)}
           tabindex={total > 0 && done < total ? 0 : -1}
           aria-hidden={!(total > 0 && done < total)}
@@ -79,209 +78,149 @@
 </section>
 
 <style>
-  .word-bank-continue.waiting {
-    visibility: hidden;
-  }
   .word-bank-loader {
-    position: relative;
-    isolation: isolate;
     flex: 1 1 auto;
-    min-height: 0;
-    width: 100%;
     display: grid;
     place-items: center;
+    width: 100%;
+    min-height: 0;
     padding: clamp(0.7rem, 3.4vw, 1.2rem);
     overflow-y: auto;
-    background: radial-gradient(circle at 50% 18%, rgba(247, 226, 176, 0.5), transparent 62%);
   }
   .word-bank-card {
-    position: relative;
-    overflow: hidden;
     width: min(100%, 26rem);
-    padding: clamp(1.1rem, 5.4vw, 1.7rem) clamp(1rem, 5vw, 1.6rem) clamp(1.15rem, 5.4vw, 1.8rem);
-    border: 1px solid rgba(23, 42, 69, 0.22);
-    border-radius: 1.15rem;
-    background: #cfe6f2;
-    box-shadow: 0 8px 20px rgba(23, 42, 69, 0.08);
+    overflow: hidden;
     text-align: center;
-    animation: word-bank-in 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+    animation: word-bank-in 0.45s var(--ease-spring);
   }
-  .word-bank-card::after {
-    content: '';
+  .word-bank-scene {
+    position: relative;
+    height: clamp(8rem, 26dvh, 12rem);
+    overflow: hidden;
+    border-block-end: 3px solid var(--play-line);
+    background:
+      radial-gradient(ellipse 62% 46% at 22% 104%, #5c9a6b 99%, transparent),
+      radial-gradient(ellipse 70% 38% at 84% 106%, #7fb27f 99%, transparent), linear-gradient(#bfe0ee, #f8e5b8);
+  }
+  .word-bank-sun {
     position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, rgba(255, 253, 247, 0.72), rgba(255, 253, 247, 0.9));
+    inset-block-start: 14%;
+    inset-inline-end: 14%;
+    width: 2.8rem;
+    height: 2.8rem;
+    border-radius: 50%;
+    background: var(--sun);
+    box-shadow: 0 0 0 0.5rem color-mix(in srgb, var(--sun) 28%, transparent);
+    animation: word-bank-sun 3s ease-in-out infinite alternate;
+  }
+  .word-bank-wave {
+    position: absolute;
+    inset: auto 0 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    height: 62%;
+    padding-inline: 1rem;
+    opacity: 0.35;
+  }
+  .word-bank-wave i {
+    width: 3%;
+    height: calc(var(--h) * 100%);
+    border-radius: 0.4rem 0.4rem 0 0;
+    background: #172a45;
+    transform-origin: 50% 100%;
+    animation: word-bank-bar calc(0.5s + var(--h) * 0.5s) calc(var(--bar) * -110ms) ease-in-out infinite alternate;
+  }
+  .word-bank-walk {
+    position: absolute;
+    inset: auto 0.6rem 0.2rem;
+    height: 5.2rem;
   }
   .word-bank-content {
-    position: relative;
-    z-index: 1;
     display: grid;
     justify-items: center;
     gap: 0.5rem;
-    width: 100%;
+    padding: 1rem clamp(1rem, 5vw, 1.6rem) 1.3rem;
   }
   .word-bank-content p {
     margin: 0;
-  }
-  .word-bank-status {
-    color: #172a45;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 0.95rem;
-    font-weight: 800;
-    line-height: 1.35;
+    text-wrap: balance;
   }
   .word-bank-level {
-    color: #a45e38;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 0.84rem;
+    color: var(--skill-read);
+    font-size: var(--text-xs);
     font-weight: 900;
     letter-spacing: 0.12em;
     text-transform: uppercase;
   }
+  .word-bank-status {
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 5.4vw, 1.55rem);
+    line-height: 1.2;
+  }
   .word-bank-progress {
-    width: min(100%, 14rem);
-    color: #a45e38;
+    width: min(100%, 18rem);
+    margin-block: 0.2rem;
   }
-  .word-bank-count {
-    color: #596477;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 0.84rem;
-    font-weight: 800;
-    line-height: 1.3;
-    font-variant-numeric: tabular-nums;
-  }
-  .word-bank-hint {
-    color: #596477;
-    font-family: 'DM Sans', sans-serif;
+  .word-bank-hint,
+  .word-bank-voice {
+    color: var(--text-soft);
     font-size: 0.8125rem;
     font-weight: 700;
     line-height: 1.35;
   }
-  .word-bank-voice {
-    color: #7a6a58;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 0.8125rem;
-    font-weight: 700;
-    line-height: 1.3;
+  .word-bank-continue.waiting {
+    visibility: hidden;
   }
-  .word-bank-walk {
-    position: relative;
-    display: block;
-    width: 100%;
-    height: 4.6rem;
-    overflow: hidden;
-  }
-  .word-bank-wave {
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    gap: 0.18rem;
-    height: 1.3rem;
-    margin-top: 0.1rem;
-  }
-  .word-bank-wave i {
-    width: 0.22rem;
-    height: 100%;
-    border-radius: 999px;
-    background: #a45e38;
-    transform: scaleY(0.38);
-    transform-origin: bottom;
-    animation: word-bank-level 1s ease-in-out infinite alternate;
-    animation-delay: calc(var(--bar) * -0.17s);
-  }
-  .word-bank-wave i:nth-child(2) {
-    height: 72%;
-  }
-  .word-bank-wave i:nth-child(3) {
-    height: 94%;
-  }
-  .word-bank-wave i:nth-child(4) {
-    height: 64%;
-  }
-  .word-bank-continue {
-    margin-top: 0.15rem;
-    min-height: 1.8rem;
-    padding: 0.25rem 0.8rem;
-    border: 1.5px solid rgba(23, 42, 69, 0.35);
-    border-radius: 999px;
-    background: #fffdf7;
-    color: #172a45;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 0.8125rem;
-    font-weight: 900;
-    cursor: pointer;
-  }
-  .word-bank-continue:focus-visible {
-    outline: 2px solid #e6a527;
-    outline-offset: 2px;
-  }
-
-  @keyframes word-bank-level {
+  @keyframes word-bank-bar {
     from {
-      transform: scaleY(0.28);
+      scale: 1 0.25;
     }
     to {
-      transform: scaleY(1);
+      scale: 1 1;
+    }
+  }
+  @keyframes word-bank-sun {
+    to {
+      scale: 1.1;
     }
   }
   @keyframes word-bank-in {
     from {
       opacity: 0;
-      transform: translateY(8px) scale(0.97);
-    }
-    to {
-      opacity: 1;
-      transform: none;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .word-bank-wave i {
-      animation: none;
-      transform: scaleY(0.5);
+      translate: 0 0.8rem;
+      scale: 0.97;
     }
   }
   @media (max-height: 520px) {
-    .word-bank-card {
-      padding: 0.85rem 1rem 0.95rem;
+    .word-bank-scene {
+      height: 5.4rem;
     }
     .word-bank-content {
-      gap: 0.35rem;
-    }
-    .word-bank-walk {
-      height: 3.2rem;
-    }
-    .word-bank-wave {
-      display: none;
+      gap: 0.3rem;
+      padding-block: 0.6rem 0.8rem;
     }
   }
-
-  :global(html.dark) .word-bank-loader {
-    background: radial-gradient(circle at 50% 18%, rgba(230, 165, 39, 0.16), transparent 62%);
+  @media (prefers-reduced-motion: reduce) {
+    .word-bank-card,
+    .word-bank-sun,
+    .word-bank-wave i {
+      animation: none;
+    }
+    .word-bank-wave i {
+      scale: 1 0.6;
+    }
   }
-  :global(html.dark) .word-bank-card {
-    border-color: rgba(255, 253, 247, 0.3);
-    background: #172a45;
-    box-shadow: 0 14px 38px rgba(0, 0, 0, 0.35);
+  :global(html.dark) .word-bank-scene {
+    background:
+      radial-gradient(ellipse 62% 46% at 22% 104%, #24503a 99%, transparent),
+      radial-gradient(ellipse 70% 38% at 84% 106%, #2f6145 99%, transparent), linear-gradient(#0f1e32, #2c4a72);
   }
-  :global(html.dark) .word-bank-card::after {
-    background: linear-gradient(180deg, rgba(15, 30, 50, 0.66), rgba(15, 30, 50, 0.9));
-  }
-  :global(html.dark) .word-bank-status {
-    color: #fffdf7;
-  }
-  :global(html.dark) .word-bank-count,
-  :global(html.dark) .word-bank-hint {
-    color: rgba(255, 253, 247, 0.72);
-  }
-  :global(html.dark) .word-bank-voice {
-    color: rgba(255, 253, 247, 0.6);
+  :global(html.dark) .word-bank-sun {
+    background: #fff3cf;
+    box-shadow: 0 0 0 0.5rem rgba(255, 243, 207, 0.14);
   }
   :global(html.dark) .word-bank-wave i {
-    background: #e6a527;
-  }
-  :global(html.dark) .word-bank-continue {
-    border-color: rgba(255, 253, 247, 0.34);
-    background: #213a5d;
-    color: #fffdf7;
+    background: #cfe6f2;
   }
 </style>
