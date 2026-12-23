@@ -273,6 +273,13 @@ export const pages: Record<string, PageMeta> = {
     kicker: 'Profil',
     icon: 'account-circle-rounded',
   },
+  '/play': {
+    title: 'Zusammen spielen',
+    description:
+      'Tritt live gegen Freunde an oder ratet gemeinsam: Wordle, Anagramm, Scribble, Tabu und mehr, nur mit einem Code.',
+    kicker: 'Mit Freunden',
+    icon: 'groups-rounded',
+  },
   '/join': {
     title: 'Einladung zu WordCircle',
     description: 'Ein Freund lädt dich zu WordCircle ein: gemeinsam Wörter lernen, mit einem Willkommensgeschenk.',

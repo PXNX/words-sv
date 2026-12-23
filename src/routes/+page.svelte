@@ -6,6 +6,7 @@
   import { getTextDirection } from '#lib/paraglide/runtime.js';
   import { settings } from '#lib/state/settings.svelte.js';
   import HomeCast from '#lib/home/HomeCast.svelte';
+  import PlayTogetherCard from '#lib/rooms/PlayTogetherCard.svelte';
   import HomeMix from '#lib/home/HomeMix.svelte';
   import InstallAppHint from '#lib/pwa/InstallAppHint.svelte';
   import UpdateAppHint from '#lib/pwa/UpdateAppHint.svelte';
@@ -665,6 +666,7 @@
       {#each cardGroups as entry (entry.group ?? channel)}
         <section class="home-group">
           {#if entry.group}<h2 class="home-group-heading">{groupLabels[entry.group]}</h2>{/if}
+          {#if entry.group === 'games' || channel === 'play'}<PlayTogetherCard />{/if}
           <div class="home-games">
             {#each entry.modes as mode (mode.id)}
               {@const card = modeCards[mode.id]}
@@ -1275,6 +1277,7 @@
   /* Exercise cards: each takes the colour of what it trains */
   .home-group {
     display: grid;
+    align-content: start;
     gap: 0.6rem;
     min-width: 0;
   }

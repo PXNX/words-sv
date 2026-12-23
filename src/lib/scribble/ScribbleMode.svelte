@@ -43,6 +43,7 @@
   import IconCross from '~icons/material-symbols/close-rounded';
   import IconTimer from '~icons/material-symbols/timer-rounded';
   import IconShuffle from '~icons/material-symbols/shuffle-rounded';
+  import IconGroups from '~icons/material-symbols/groups-rounded';
   import IconBrush from '~icons/material-symbols/brush-rounded';
   import IconVisibility from '~icons/material-symbols/visibility-rounded';
   import IconArrowBack from '~icons/material-symbols/arrow-back-rounded';
@@ -367,6 +368,11 @@
           <strong>{m.scribble_mode_draw({}, locale)}</strong>
           <small>{m.scribble_mode_draw_text({}, locale)}</small>
         </button>
+        <a class="scribble-card scribble-card-live panel-play" href="/play?game=scribble">
+          <span class="scribble-card-icon" aria-hidden="true"><IconGroups /></span>
+          <strong>{m.room_title({}, locale)}</strong>
+          <small>{m.room_hint_scribble({}, locale)}</small>
+        </a>
       </div>
       <div class="scribble-settings">
         <div

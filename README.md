@@ -13,6 +13,8 @@ them into chats and opens the app as a Mini App.
 
 - **Word games** - crossword-style word circles, Wordle, Hangman, Anagram, Pairs, Taboo, Scribble
   (alone, with a friend or in a Telegram group).
+- **Playing together** - live rooms for up to eight players with just a code: races on the same puzzle
+  and rounds where one player draws or describes and the others guess.
 - **Stories, reading and listening** - illustrated stories with your own character in the cast,
   reading texts with comprehension questions, and audio stories.
 - **Speaking and writing** - pronunciation, shadowing, speaking prompts, sentence building, full
@@ -84,7 +86,8 @@ is a thin wrapper around its feature's main component.
 ## Privacy
 
 Everything runs on the device. The only opt-in exceptions are Edge voices and OpenRouter with the
-learner's own key, used only when the learner turns them on. Progress is saved locally and, if the
+learner's own key, used only when the learner turns them on. A live room sends the player's chosen name, look and moves
+to the app's server while it is open. Progress is saved locally and, if the
 learner links Telegram, synced to the app's server.
 
 ## Docs

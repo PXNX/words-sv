@@ -1,5 +1,5 @@
 <!--
-  The two round buttons in a game's top corner: "?" opens the game's tutorial as an overlay above
+  The round buttons in a game's top corner: the group opens the same game with others (`/play`), "?" opens the game's tutorial as an overlay above
   the running round (closing it returns to exactly where the learner was), and the gear opens a
   bottom sheet with the settings that only matter for this game. On the very first visit the
   tutorial opens by itself, and its start button may begin the game's guided practice round.
@@ -13,21 +13,26 @@
   import { getTextDirection } from '#lib/paraglide/runtime.js';
   import { settings } from '#lib/state/settings.svelte.js';
   import { haptic } from '#lib/feedback/haptics.js';
+  import { gameSpeaks, type RoomGame } from '#lib/rooms/protocol.js';
   import { markTutorialSeen, tutorialSeen, type TutorialGame } from './tutorials.js';
   import { FOCUSABLE, inertBehind, trapFocus } from './modal.js';
   import IconHelp from '~icons/material-symbols/question-mark-rounded';
+  import IconGroups from '~icons/material-symbols/groups-rounded';
   import IconTune from '~icons/material-symbols/tune-rounded';
   import IconClose from '~icons/material-symbols/close-rounded';
 
   type TutorialControls = { start: () => void; skip: () => void };
   let {
     game = null,
+    together = null,
     tutorial,
     gameSettings,
     onfirststart,
   }: {
     /** Which tutorial this game has, for the "seen on first visit" flag. */
     game?: TutorialGame | null;
+    /** The game as a live room (`/play`), for a button that invites others to it. */
+    together?: RoomGame | null;
     tutorial?: Snippet<[TutorialControls]>;
     gameSettings?: Snippet;
     /** The first-visit tutorial's start button: e.g. begin the guided practice round. */
@@ -124,6 +129,12 @@
 />
 
 <div class="game-toolbar">
+  {#if together && gameSpeaks(together, settings.lang)}<a
+      class="btn-play btn-play-round btn-play-sun"
+      href="/play?game={together}"
+      aria-label={m.room_title({}, locale)}
+      title={m.room_title({}, locale)}><IconGroups aria-hidden="true" /></a
+    >{/if}
   {#if tutorial}<button
       type="button"
       class="btn-play btn-play-round"

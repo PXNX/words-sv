@@ -6,6 +6,7 @@
 <script lang="ts">
   import { num } from '#lib/format/num.svelte.js';
   import { onMount } from 'svelte';
+  import { page } from '$app/state';
   import { m } from '#lib/paraglide/messages.js';
   import { getTextDirection } from '#lib/paraglide/runtime.js';
   import { settings } from '#lib/state/settings.svelte.js';
@@ -30,7 +31,8 @@
 
   onMount(() => {
     const newest = releases[0];
-    if (!newest) return;
+    // Behind an invite link friends are waiting in the room; the news keeps until the next visit.
+    if (!newest || page.url.pathname.replace(/\/+$/, '').endsWith('/play')) return;
     let returning = false;
     try {
       returning = Boolean(

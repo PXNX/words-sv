@@ -8,7 +8,7 @@
   const words = $derived(wordPools[settings.lang][settings.vocabularyLevel]);
 </script>
 
-<GameToolbar game="taboo">
+<GameToolbar game="taboo" together="taboo">
   {#snippet tutorial({ start, skip })}<TabooTutorial onstart={start} onskip={skip} />{/snippet}
 </GameToolbar>
 <TabooMode {words} language={settings.lang} level={settings.vocabularyLevel} />

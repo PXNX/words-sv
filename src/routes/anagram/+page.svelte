@@ -7,5 +7,5 @@
   const words = $derived(wordPools[settings.lang][settings.vocabularyLevel]);
 </script>
 
-<GameToolbar></GameToolbar>
+<GameToolbar together="anagram" />
 <AnagramMode {words} language={settings.lang} level={settings.vocabularyLevel} />

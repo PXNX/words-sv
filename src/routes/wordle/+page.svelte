@@ -44,7 +44,7 @@
   const words = $derived(wordPools[settings.lang][settings.vocabularyLevel]);
 </script>
 
-<GameToolbar game="wordle" onfirststart={startPractice}>
+<GameToolbar game="wordle" together="wordle" onfirststart={startPractice}>
   {#snippet tutorial({ start, skip })}<WordleTutorial onstart={start} onskip={skip} />{/snippet}
   {#snippet gameSettings()}
     <GameSetting

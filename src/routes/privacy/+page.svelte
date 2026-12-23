@@ -133,6 +133,14 @@
     ask us to delete your card and friends list, and we will.
   </p>
 
+  <p>
+    When you open or join a live room ("Play together"), our server receives the name you enter there, the character
+    look you set in the app, and what you do in the match: your score, guesses, clues, drawing and reactions. The other
+    players in the room see them. No account is needed, and nothing of it is written to a database: a room exists only
+    in the server's memory and is deleted within an hour of the last activity in it. The legal basis is providing the
+    multiplayer feature you use (Art. 6 (1) (b) GDPR).
+  </p>
+
   <h2>8. Your rights</h2>
   <p>
     You have the right of access (Art. 15 GDPR), rectification (Art. 16), erasure (Art. 17), restriction of processing

@@ -8,7 +8,7 @@
   const words = $derived(wordPools[settings.lang][settings.vocabularyLevel]);
 </script>
 
-<GameToolbar game="hangman">
+<GameToolbar game="hangman" together="hangman">
   {#snippet tutorial({ start, skip })}<HangmanTutorial onstart={start} onskip={skip} />{/snippet}
 </GameToolbar>
 <HangmanMode {words} language={settings.lang} level={settings.vocabularyLevel} />

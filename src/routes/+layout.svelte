@@ -57,6 +57,7 @@
       '/pairs': 'pairs',
       '/taboo': 'taboo',
       '/scribble': 'scribble',
+      '/play': 'play',
       '/stories': 'story',
       '/reading': 'reading',
       '/listen': 'listen',

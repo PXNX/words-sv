@@ -14,6 +14,12 @@ translated.
 
 ### New
 
+#### play
+
+- Play together: open a room, share the code or the link, and up to eight people play live, with no account. Race each other in Wordle, Hangman, Anagram, Pairs, Circle or the new Word duel, or take turns drawing in Scribble and describing in Taboo while the others guess
+- Everybody's score, progress and reactions show live, a podium closes each match, and a rematch is one tap away
+- Every game that can be played together has a button for it, next to its tutorial and settings
+
 #### site
 
 - Documentation in the app: a Documentation entry in the settings opens the project's technical pages (voice engines, offline use, experiments, right-to-left, TTS research) as readable pages
@@ -24,6 +30,10 @@ translated.
 - Bark speech recognition: the speaking exercises can now hear you with Conway Research's Underdog Bark 3.0, an English model that runs entirely on your device and works offline (chosen in the settings, ~685 MB once); the browser's own recognizer stays the default
 
 ### Improved
+
+#### play
+
+- Wordle's tiles grow with the screen instead of staying small on phones
 
 #### voices
 
