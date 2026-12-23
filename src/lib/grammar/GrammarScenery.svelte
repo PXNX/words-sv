@@ -5,14 +5,21 @@
   is hidden from assistive tech. The side pieces only show when the screen is wide enough to
   leave room beside the play panel. The grammar colour (--skill-grammar) is the accent.
 -->
+<script lang="ts">
+  /** `strips` off leaves the wall clear, for pages with content all the way down. */
+  let { strips = true }: { strips?: boolean } = $props();
+</script>
+
 <div class="grammar-scenery" aria-hidden="true">
   <div class="grammar-wall"></div>
   <div class="grammar-glow"></div>
   <div class="grammar-desk"></div>
 
-  <span class="grammar-strip grammar-strip-a"></span>
-  <span class="grammar-strip grammar-strip-b"></span>
-  <span class="grammar-strip grammar-strip-c"></span>
+  {#if strips}
+    <span class="grammar-strip grammar-strip-a"></span>
+    <span class="grammar-strip grammar-strip-b"></span>
+    <span class="grammar-strip grammar-strip-c"></span>
+  {/if}
 
   <svg class="grammar-side grammar-book" viewBox="0 0 240 190" fill="none" aria-hidden="true">
     <ellipse class="art-shadow" cx="120" cy="178" rx="100" ry="8" />
@@ -146,8 +153,8 @@
     position: absolute;
     inset: 0;
     background:
-      radial-gradient(55% 42% at 50% 0%, color-mix(in oklch, var(--sun) 22%, transparent), transparent 72%),
-      radial-gradient(48% 40% at 50% 104%, color-mix(in oklch, var(--skill-grammar) 14%, transparent), transparent 72%);
+      radial-gradient(55% 42% at 50% 0%, color-mix(in srgb, var(--sun) 22%, transparent), transparent 72%),
+      radial-gradient(48% 40% at 50% 104%, color-mix(in srgb, var(--skill-grammar) 14%, transparent), transparent 72%);
     animation: grammar-glow-breathe 10s ease-in-out infinite;
   }
   @keyframes grammar-glow-breathe {
@@ -166,11 +173,11 @@
     border-radius: 50% 50% 0 0 / clamp(1.6rem, 4vw, 3.2rem) clamp(1.6rem, 4vw, 3.2rem) 0 0;
     background: linear-gradient(
       180deg,
-      color-mix(in oklch, var(--clay) 7%, var(--paper-2)),
-      color-mix(in oklch, var(--clay) 28%, var(--paper-3))
+      color-mix(in srgb, var(--clay) 7%, var(--paper-2)),
+      color-mix(in srgb, var(--clay) 28%, var(--paper-3))
     );
     box-shadow:
-      inset 0 4px 0 color-mix(in oklch, var(--clay) 32%, var(--paper)),
+      inset 0 4px 0 color-mix(in srgb, var(--clay) 32%, var(--paper)),
       inset 0 12px 20px rgba(23, 42, 69, 0.08);
   }
   .grammar-desk::before {
@@ -179,14 +186,14 @@
     left: 9%;
     right: 9%;
     top: 0.6rem;
-    border-top: 2px dashed color-mix(in oklch, var(--clay) 32%, transparent);
+    border-top: 2px dashed color-mix(in srgb, var(--clay) 32%, transparent);
     border-radius: 50%;
   }
   :global(html.dark) .grammar-desk {
     background: linear-gradient(
       180deg,
-      color-mix(in oklch, var(--clay) 15%, #213a5d),
-      color-mix(in oklch, var(--clay) 26%, #172a45)
+      color-mix(in srgb, var(--clay) 15%, #213a5d),
+      color-mix(in srgb, var(--clay) 26%, #172a45)
     );
     box-shadow:
       inset 0 4px 0 rgba(255, 253, 247, 0.08),
@@ -198,19 +205,19 @@
     position: absolute;
     width: clamp(5.5rem, 9vw, 8rem);
     height: clamp(1.7rem, 3vw, 2.4rem);
-    border: 1.5px solid color-mix(in oklch, var(--ink) 42%, transparent);
+    border: 1.5px solid color-mix(in srgb, var(--ink) 42%, transparent);
     border-radius: 4px 6px 5px 7px;
     background:
-      repeating-linear-gradient(0deg, transparent 0 7px, color-mix(in oklch, var(--ink) 7%, transparent) 7px 8px),
+      repeating-linear-gradient(0deg, transparent 0 7px, color-mix(in srgb, var(--ink) 7%, transparent) 7px 8px),
       #fffdf7;
-    box-shadow: 2px 3px 0 color-mix(in oklch, var(--ink) 12%, transparent);
+    box-shadow: 2px 3px 0 color-mix(in srgb, var(--ink) 12%, transparent);
     opacity: 0.55;
   }
   .grammar-strip::after {
     content: '';
     position: absolute;
     inset: 6px 8px;
-    border-bottom: 1.5px dashed color-mix(in oklch, var(--ink) 26%, transparent);
+    border-bottom: 1.5px dashed color-mix(in srgb, var(--ink) 26%, transparent);
   }
   .grammar-strip-a {
     top: 16%;
@@ -274,25 +281,44 @@
     .grammar-side {
       display: none;
     }
+    /* On a phone the page fills the top, so the loose strips lie on the free wall above the desk. */
+    .grammar-strip-a {
+      top: 66%;
+      left: 7%;
+    }
+    .grammar-strip-b {
+      top: 71%;
+      right: 9%;
+    }
+    .grammar-strip-c {
+      top: 78%;
+      right: 52%;
+    }
+  }
+
+  @media (max-width: 900px) and (max-height: 720px) {
+    .grammar-strip {
+      display: none;
+    }
   }
 
   /* One little palette for the hand-drawn pieces, swapped as a whole in dark mode. */
   .grammar-book,
   .grammar-chart,
   .grammar-stamp {
-    --art-ink: color-mix(in oklch, var(--ink) 78%, transparent);
+    --art-ink: color-mix(in srgb, var(--ink) 78%, transparent);
     --art-paper: #fffdf7;
-    --art-wood: color-mix(in oklch, var(--clay) 18%, #fffdf7);
-    --art-wood-deep: color-mix(in oklch, var(--clay) 38%, #fffdf7);
+    --art-wood: color-mix(in srgb, var(--clay) 18%, #fffdf7);
+    --art-wood-deep: color-mix(in srgb, var(--clay) 38%, #fffdf7);
     --art-accent: var(--skill-grammar);
   }
   :global(html.dark) .grammar-book,
   :global(html.dark) .grammar-chart,
   :global(html.dark) .grammar-stamp {
-    --art-ink: color-mix(in oklch, var(--paper) 68%, transparent);
+    --art-ink: color-mix(in srgb, var(--paper) 68%, transparent);
     --art-paper: #213a5d;
-    --art-wood: color-mix(in oklch, var(--clay) 30%, #172a45);
-    --art-wood-deep: color-mix(in oklch, var(--clay) 46%, #172a45);
+    --art-wood: color-mix(in srgb, var(--clay) 30%, #172a45);
+    --art-wood-deep: color-mix(in srgb, var(--clay) 46%, #172a45);
   }
 
   .grammar-side :global(.art-line) {
@@ -312,30 +338,30 @@
     stroke: var(--art-ink);
   }
   .grammar-side :global(.art-inset) {
-    fill: color-mix(in oklch, var(--art-wood) 35%, var(--art-paper));
+    fill: color-mix(in srgb, var(--art-wood) 35%, var(--art-paper));
   }
   .grammar-side :global(.art-accent) {
     fill: var(--art-accent);
     stroke: var(--art-ink);
   }
   .grammar-side :global(.art-accent-soft) {
-    fill: color-mix(in oklch, var(--art-accent) 45%, var(--art-paper));
+    fill: color-mix(in srgb, var(--art-accent) 45%, var(--art-paper));
     stroke: var(--art-ink);
   }
   .grammar-side :global(.art-column) {
-    fill: color-mix(in oklch, var(--art-accent) 12%, transparent);
+    fill: color-mix(in srgb, var(--art-accent) 12%, transparent);
   }
   .grammar-side :global(.art-shadow) {
-    fill: color-mix(in oklch, var(--ink) 16%, transparent);
+    fill: color-mix(in srgb, var(--ink) 16%, transparent);
   }
   .grammar-side :global(.art-rule) {
     fill: none;
-    stroke: color-mix(in oklch, var(--art-ink) 32%, transparent);
+    stroke: color-mix(in srgb, var(--art-ink) 32%, transparent);
     stroke-width: 1.2;
   }
   .grammar-side :global(.art-margin) {
     fill: none;
-    stroke: color-mix(in oklch, #c0392b 55%, transparent);
+    stroke: color-mix(in srgb, #c0392b 55%, transparent);
   }
   .grammar-side :global(.art-write) {
     fill: none;
@@ -344,22 +370,22 @@
   }
   .grammar-side :global(.art-write-faint) {
     fill: none;
-    stroke: color-mix(in oklch, var(--art-ink) 45%, transparent);
+    stroke: color-mix(in srgb, var(--art-ink) 45%, transparent);
     stroke-linecap: round;
   }
   .grammar-side :global(.art-write-no) {
     fill: none;
-    stroke: color-mix(in oklch, #c0392b 60%, transparent);
+    stroke: color-mix(in srgb, #c0392b 60%, transparent);
     stroke-linecap: round;
   }
   .grammar-side :global(.art-no) {
     fill: none;
-    stroke: color-mix(in oklch, #c0392b 60%, transparent);
+    stroke: color-mix(in srgb, #c0392b 60%, transparent);
     stroke-linecap: round;
   }
   .grammar-side :global(.art-ring) {
     fill: none;
-    stroke: color-mix(in oklch, var(--art-accent) 70%, var(--art-ink));
+    stroke: color-mix(in srgb, var(--art-accent) 70%, var(--art-ink));
   }
 
   @media (prefers-reduced-motion: reduce) {

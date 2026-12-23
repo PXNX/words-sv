@@ -34,17 +34,17 @@
 
 <button
   type="button"
-  class="slip slip-{state} relative flex items-center justify-center gap-[0.35rem] min-h-[3.1rem] px-[1.75rem] py-[0.65rem] text-[0.95rem] font-extrabold leading-[1.3] text-center cursor-pointer touch-manipulation"
-  style={`--tilt:${tilt}`}
+  class="slip slip-{state} relative flex items-center justify-center gap-[0.35rem] min-h-[clamp(3.1rem,7.4svh,4rem)] px-[var(--slip-pad,0.9rem)] py-[0.65rem] text-[length:var(--slip-size,1rem)] font-extrabold leading-[1.3] text-center cursor-pointer touch-manipulation"
+  style={`--tilt:${tilt};--i:${index}`}
   {disabled}
   {lang}
   aria-label={label}
   onclick={onpick}
 >
-  <span class="slip-text min-w-0 wrap-anywhere">{choice}</span>
+  <span class="slip-text min-w-0 wrap-break-word">{choice}</span>
   {#if flag}
     <span
-      class="slip-flag absolute end-[0.45rem] top-1/2 -translate-y-1/2 grid place-items-center w-[1.25rem] h-[1.25rem]"
+      class="slip-flag absolute -end-[0.5rem] -top-[0.55rem] z-[1] grid place-items-center w-[1.6rem] h-[1.6rem]"
       aria-hidden="true"
     >
       {#if flag === 'check'}<IconCheck />{:else}<IconClose />{/if}
@@ -61,6 +61,7 @@
     box-shadow: 2px 3px 0 var(--play-line, #172a45);
     -webkit-tap-highlight-color: transparent;
     rotate: var(--tilt, 0deg);
+    animation: slip-deal 0.34s calc(90ms + var(--i, 0) * 60ms) var(--ease-spring) backwards;
     transition:
       rotate 0.2s var(--ease-spring),
       translate 0.2s var(--ease-spring),
@@ -70,6 +71,14 @@
       border-color 0.2s ease,
       opacity 0.2s ease;
   }
+  /* The slips are dealt one after the other. */
+  @keyframes slip-deal {
+    from {
+      opacity: 0;
+      translate: 0 1.6rem;
+      rotate: 5deg;
+    }
+  }
   /* The folded corner of a slip of paper. */
   .slip::after {
     content: '';
@@ -78,7 +87,7 @@
     inset-inline-end: 0;
     width: 0.7rem;
     height: 0.7rem;
-    background: linear-gradient(225deg, transparent 50%, color-mix(in oklch, var(--ink) 14%, transparent) 50%);
+    background: linear-gradient(225deg, transparent 50%, color-mix(in srgb, var(--ink) 14%, transparent) 50%);
     border-start-end-radius: 4px;
     pointer-events: none;
   }
@@ -97,7 +106,7 @@
       rotate: 0deg;
       translate: -1px -2px;
       box-shadow: 3px 5px 0 var(--play-line, #172a45);
-      background-color: color-mix(in oklch, var(--skill-grammar) 7%, #fffdf7);
+      background-color: color-mix(in srgb, var(--skill-grammar) 7%, #fffdf7);
     }
   }
   .slip:not(:disabled):active {
@@ -112,19 +121,25 @@
     cursor: default;
   }
 
-  /* The verdict flag: a check or cross inked at the slip's end. */
+  /* The verdict flag: a check or cross stamped on the slip's corner, off the word. */
+  .slip-flag {
+    border: 2px solid currentColor;
+    border-radius: 48% 52% 50% 50% / 52% 48% 52% 48%;
+    background: var(--surface);
+    rotate: 8deg;
+  }
   .slip-flag :global(svg) {
-    width: 1.25rem;
-    height: 1.25rem;
+    width: 1.1rem;
+    height: 1.1rem;
   }
 
   /* Right: the slip is stamped green, straightens and pops. */
   .slip-correct {
     border-color: var(--go);
     background:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.25), transparent 55%), color-mix(in oklch, var(--go) 16%, #fffdf7);
-    color: color-mix(in oklch, var(--go) 75%, #172a45);
-    box-shadow: 2px 3px 0 color-mix(in oklch, var(--go) 55%, #172a45);
+      linear-gradient(180deg, rgba(255, 255, 255, 0.25), transparent 55%), color-mix(in srgb, var(--go) 16%, #fffdf7);
+    color: color-mix(in srgb, var(--go) 75%, #172a45);
+    box-shadow: 2px 3px 0 color-mix(in srgb, var(--go) 55%, #172a45);
     rotate: 0deg;
     animation: slip-pop 0.42s var(--ease-spring);
   }
@@ -133,9 +148,9 @@
   }
   :global(html.dark) .slip-correct {
     background:
-      linear-gradient(180deg, rgba(255, 253, 247, 0.08), transparent 55%), color-mix(in oklch, var(--go) 30%, #213a5d);
+      linear-gradient(180deg, rgba(255, 253, 247, 0.08), transparent 55%), color-mix(in srgb, var(--go) 30%, #213a5d);
     color: #d8f0dd;
-    border-color: color-mix(in oklch, var(--go) 65%, #fffdf7);
+    border-color: color-mix(in srgb, var(--go) 65%, #fffdf7);
   }
   @keyframes slip-pop {
     0% {
@@ -159,9 +174,9 @@
   .slip-wrong {
     border-color: var(--no);
     background:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.25), transparent 55%), color-mix(in oklch, var(--no) 13%, #fffdf7);
-    color: color-mix(in oklch, var(--no) 78%, #172a45);
-    box-shadow: 2px 3px 0 color-mix(in oklch, var(--no) 45%, #172a45);
+      linear-gradient(180deg, rgba(255, 255, 255, 0.25), transparent 55%), color-mix(in srgb, var(--no) 13%, #fffdf7);
+    color: color-mix(in srgb, var(--no) 78%, #172a45);
+    box-shadow: 2px 3px 0 color-mix(in srgb, var(--no) 45%, #172a45);
     animation: slip-shake 0.4s ease;
   }
   .slip-wrong .slip-flag {
@@ -169,9 +184,9 @@
   }
   :global(html.dark) .slip-wrong {
     background:
-      linear-gradient(180deg, rgba(255, 253, 247, 0.08), transparent 55%), color-mix(in oklch, var(--no) 30%, #213a5d);
+      linear-gradient(180deg, rgba(255, 253, 247, 0.08), transparent 55%), color-mix(in srgb, var(--no) 30%, #213a5d);
     color: #ffc2b8;
-    border-color: color-mix(in oklch, var(--no) 60%, #fffdf7);
+    border-color: color-mix(in srgb, var(--no) 60%, #fffdf7);
   }
   @keyframes slip-shake {
     18% {
@@ -192,13 +207,14 @@
   .slip-muted {
     opacity: 0.48;
     filter: grayscale(0.35);
-    box-shadow: 1px 1px 0 color-mix(in oklch, var(--ink) 18%, transparent);
+    box-shadow: 1px 1px 0 color-mix(in srgb, var(--ink) 18%, transparent);
     rotate: 0deg;
   }
 
   @media (prefers-reduced-motion: reduce) {
     .slip {
       transition: none;
+      animation: none;
     }
     .slip-correct,
     .slip-wrong {

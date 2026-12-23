@@ -67,7 +67,7 @@
   }
   .rule-chain .case {
     border-color: var(--hue);
-    background: color-mix(in oklch, var(--hue) 18%, var(--surface));
+    background: color-mix(in srgb, var(--hue) 18%, var(--surface));
   }
   .rule-chain .case small {
     font-size: 0.6875rem;

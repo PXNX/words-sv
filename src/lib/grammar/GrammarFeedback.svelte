@@ -59,53 +59,53 @@
 
 <style>
   .verdict {
-    border: 2px dashed color-mix(in oklch, var(--ink) 30%, transparent);
+    border: 2px dashed color-mix(in srgb, var(--ink) 30%, transparent);
     border-radius: 14px 10px 14px 10px / 10px 14px 10px 14px;
-    background: linear-gradient(180deg, rgba(255, 253, 247, 0.7), rgba(255, 253, 247, 0.35));
+    background: color-mix(in srgb, var(--surface) 88%, transparent);
     animation: verdict-in 0.42s var(--ease-spring) both;
   }
   :global(html.dark) .verdict {
     border-color: rgba(255, 253, 247, 0.26);
-    background: linear-gradient(180deg, rgba(255, 253, 247, 0.06), rgba(255, 253, 247, 0.02));
+    background: color-mix(in srgb, #213a5d 88%, transparent);
   }
   /* A small ink splatter behind the stamp, uneven on purpose. */
   .verdict::before {
     content: '';
     position: absolute;
     top: -0.35rem;
-    left: 1.1rem;
+    inset-inline-start: 1.1rem;
     width: 3.4rem;
     height: 2.6rem;
     z-index: 0;
     background:
-      radial-gradient(circle at 50% 50%, color-mix(in oklch, currentColor 12%, transparent) 0 42%, transparent 46%),
-      radial-gradient(circle at 88% 22%, color-mix(in oklch, currentColor 10%, transparent) 0 8%, transparent 12%),
-      radial-gradient(circle at 12% 76%, color-mix(in oklch, currentColor 8%, transparent) 0 6%, transparent 10%);
+      radial-gradient(circle at 50% 50%, color-mix(in srgb, currentColor 12%, transparent) 0 42%, transparent 46%),
+      radial-gradient(circle at 88% 22%, color-mix(in srgb, currentColor 10%, transparent) 0 8%, transparent 12%),
+      radial-gradient(circle at 12% 76%, color-mix(in srgb, currentColor 8%, transparent) 0 6%, transparent 10%);
     pointer-events: none;
   }
   .verdict-correct {
-    border-color: color-mix(in oklch, var(--go) 50%, transparent);
+    border-color: color-mix(in srgb, var(--go) 50%, transparent);
     color: var(--go);
   }
   .verdict-wrong {
-    border-color: color-mix(in oklch, var(--no) 45%, transparent);
+    border-color: color-mix(in srgb, var(--no) 45%, transparent);
     color: var(--no);
   }
   .verdict-partial {
-    border-color: color-mix(in oklch, var(--clay) 50%, transparent);
+    border-color: color-mix(in srgb, var(--clay) 50%, transparent);
     color: var(--clay);
   }
   :global(html.dark) .verdict-correct {
-    border-color: color-mix(in oklch, var(--go) 65%, #fffdf7);
-    color: color-mix(in oklch, var(--go) 55%, #fffdf7);
+    border-color: color-mix(in srgb, var(--go) 65%, #fffdf7);
+    color: color-mix(in srgb, var(--go) 55%, #fffdf7);
   }
   :global(html.dark) .verdict-wrong {
-    border-color: color-mix(in oklch, var(--no) 60%, #fffdf7);
-    color: color-mix(in oklch, var(--no) 55%, #fffdf7);
+    border-color: color-mix(in srgb, var(--no) 60%, #fffdf7);
+    color: color-mix(in srgb, var(--no) 55%, #fffdf7);
   }
   :global(html.dark) .verdict-partial {
-    border-color: color-mix(in oklch, var(--clay) 65%, #fffdf7);
-    color: color-mix(in oklch, var(--clay) 55%, #fffdf7);
+    border-color: color-mix(in srgb, var(--clay) 65%, #fffdf7);
+    color: color-mix(in srgb, var(--clay) 55%, #fffdf7);
   }
   @keyframes verdict-in {
     from {
@@ -118,7 +118,7 @@
   .verdict-stamp {
     border: 2px solid currentColor;
     border-radius: 48% 52% 50% 50% / 52% 48% 52% 48%;
-    background: color-mix(in oklch, currentColor 10%, transparent);
+    background: color-mix(in srgb, currentColor 10%, transparent);
     animation: verdict-stamp 0.45s var(--ease-spring) 0.08s both;
   }
   .verdict-stamp :global(svg) {
@@ -138,7 +138,7 @@
   }
 
   .verdict-answer {
-    background: color-mix(in oklch, var(--mode-accent, var(--skill-grammar)) 10%, transparent);
+    background: color-mix(in srgb, var(--mode-accent, var(--skill-grammar)) 10%, transparent);
     font-family: 'DM Serif Display', serif;
   }
   :global(html.dark) .verdict-answer {

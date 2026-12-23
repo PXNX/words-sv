@@ -2,9 +2,12 @@
   import { recordAnswer } from '#lib/profile/cosmetics.svelte.js';
   import { untrack } from 'svelte';
   import { page } from '$app/state';
-  import { playSuccessSound, playErrorSound } from '#lib/feedback/sounds.js';
+  import { playComboSound, playErrorSound, playSuccessSound } from '#lib/feedback/sounds.js';
+  import { num } from '#lib/format/num.svelte.js';
   import { settings } from '#lib/state/settings.svelte.js';
+  import { topicsForLang } from '#lib/grammar/topics.js';
   import { scriptDirection } from '#lib/script/script.js';
+  import { haptic } from '#lib/feedback/haptics.js';
   import { isTypingTarget, quizKeyAction } from '#lib/learn/keyboard.js';
   import { wordPools, wordMetadata } from '#lib/data/vocabulary.js';
   import { m } from '#lib/paraglide/messages.js';
@@ -36,6 +39,11 @@
   import GrammarSlip from '#lib/grammar/GrammarSlip.svelte';
   import GrammarFeedback from '#lib/grammar/GrammarFeedback.svelte';
   import GrammarNotice from '#lib/grammar/GrammarNotice.svelte';
+  import GrammarMisses from '#lib/grammar/GrammarMisses.svelte';
+  import OrderBoard from '#lib/grammar/OrderBoard.svelte';
+  import { choiceGrid, requeueMissed, solvedLine, type SolvedLine } from '#lib/grammar/round.js';
+  import { PlayRun } from '#lib/play/run.svelte.js';
+  import RunResult from '#lib/play/RunResult.svelte';
   import { variant } from '#lib/experiments/experiments.svelte.js';
   // Half of the devices see the rule chain build itself, the other half see it standing still.
   const animateRules = typeof window !== 'undefined' && variant('teaching-animations') === 'on';
@@ -52,7 +60,6 @@
   } from '#lib/grammar/sentenceBuilder.js';
   import IconCheck from '~icons/material-symbols/check-rounded';
   import { gradeFromAnswer } from '#lib/review/scheduler.js';
-  import { insertLearningRepeat } from '#lib/vocab/learning.js';
   import IconClose from '~icons/material-symbols/close-rounded';
 
   type AnswerStatus = 'correct' | 'wrong' | null;
@@ -62,6 +69,9 @@
     unavailable: m.grammar_unavailable({}, { locale: settings.interfaceLocale }),
     unsupported: m.grammar_unsupported({}, { locale: settings.interfaceLocale }),
     chooseArticle: m.grammar_choose_article({}, { locale: settings.interfaceLocale }),
+    repeat: m.dock_repeat({}, { locale: settings.interfaceLocale }),
+    another: m.run_again({}, { locale: settings.interfaceLocale }),
+    topics: m.mode_grammar_topics({}, { locale: settings.interfaceLocale }),
     continue: m.continue_button({}, { locale: settings.interfaceLocale }),
     correct: m.learning_correct({}, { locale: settings.interfaceLocale }),
     tryAgain: m.learning_try_again({}, { locale: settings.interfaceLocale }),
@@ -184,9 +194,31 @@
   let position = $state(0);
   // When the current prompt appeared, so the answer can be graded by how long it took.
   let shownAt = 0;
-  // A missed item comes back a few prompts later, not at the very end: spaced, but still fresh.
-  function requeue(key: string) {
-    queue = insertLearningRepeat(queue, position, key);
+  // The round's points, combo and end. Every card counts once: a second go at the same card (after
+  // "Reset order") only sounds right, and the card comes back later anyway.
+  const run = new PlayRun();
+  let done = $state(false);
+  let roundId = $state(0);
+  // Only a new round of six cards can be compared with others; repeating the missed ones has no record.
+  let fresh = false;
+  let secondGo = false;
+  let missed = $state<Array<{ key: string; line: SolvedLine }>>([]);
+  /** Books an answer: `share` is 1 for right, less for a slip, 0 for wrong. */
+  function book(share: number) {
+    if (secondGo) {
+      if (share > 0) playSuccessSound(settings.sound, 'grammar');
+      else playErrorSound(settings.sound, 'grammar');
+      return;
+    }
+    const combo = run.answer(share);
+    if (share > 0) {
+      playComboSound(settings.sound, combo);
+      return;
+    }
+    playErrorSound(settings.sound, 'grammar');
+    queue = requeueMissed(queue, position, currentKey);
+    if (prompt && !missed.some(({ key }) => key === currentKey))
+      missed = [...missed, { key: currentKey, line: solvedLine(prompt) }];
   }
   function gradeNow(correct: boolean) {
     return gradeFromAnswer(
@@ -208,8 +240,9 @@
   // The typed form in the Formen mode and how much credit it earned.
   let typedForm = $state('');
   let formScore = $state<FormScore | null>(null);
-  // The Continue button that takes focus once a verdict lands.
+  // The Continue button that takes focus once a verdict lands, and the first button at the end.
   let continueButton = $state<HTMLButtonElement | null>(null);
+  let againButton = $state<HTMLButtonElement | null>(null);
 
   const currentKey = $derived(queue[position] ?? '');
   const currentOrderExercise = $derived(
@@ -218,8 +251,22 @@
       : null,
   );
   // The task stamped on the exercise page: the generator's own task line when it has one,
-  // otherwise the name of the mode (some generators, like the adjective drill, have no line).
-  const worksheetTag = $derived(prompt?.question ? questionText(prompt.question) : modeTitle);
+  // otherwise nothing - a gap in a sentence says what to do.
+  const worksheetTag = $derived(prompt?.question ? questionText(prompt.question) : null);
+  // What stands in the gap: the form being typed, then the right one, with a wrong pick struck out.
+  const gapFill = $derived(answerStatus ? (prompt?.correct ?? null) : typedForm.trim() || null);
+  const gapStruck = $derived(
+    answerStatus === 'wrong' ? (grammarMode === 'forms' ? typedForm.trim() || null : selectedChoice) : null,
+  );
+
+  // Meanings can be long words, so false friends stand below each other.
+  const choiceStand = $derived(
+    grammarMode === 'falsefriends'
+      ? { columns: 1, size: '' }
+      : grammarMode === 'determine'
+        ? { columns: 2, size: '' }
+        : choiceGrid(prompt?.choices ?? []),
+  );
 
   function random() {
     return Math.random();
@@ -254,8 +301,21 @@
     const focus = dueFirst.slice(0, 3);
     const rest = prioritized.filter((key) => !focus.includes(key));
     section = [...focus, ...pickRandomSection(rest, random, 6 - focus.length)];
-    queue = [...section];
+    startRound(section);
+    fresh = section.length === 6;
+  }
+  function startRound(keys: string[]) {
+    fresh = false;
+    queue = [...keys];
     position = 0;
+    missed = [];
+    done = false;
+    roundId += 1;
+    run.restart();
+  }
+  function finishRound() {
+    run.finish(fresh ? `grammar-${grammarMode}:${settings.lang}:${settings.vocabularyLevel}` : undefined);
+    done = true;
   }
   function buildPromptForKey(key: string): GrammarPrompt | null {
     const separator = key.indexOf(':');
@@ -351,16 +411,12 @@
       score: score.credit,
       ...(prompt.features ? { features: prompt.features } : {}),
     });
-    if (right) {
-      playSuccessSound(settings.sound, 'grammar');
-      void settings.recordStreak('grammar_correct');
-    } else {
-      playErrorSound(settings.sound, 'grammar');
-      recordMissedGrammarWord(currentKey);
-      requeue(currentKey);
-    }
+    book(right ? score.credit : 0);
+    if (right) void settings.recordStreak('grammar_correct');
+    else recordMissedGrammarWord(currentKey);
   }
   function resetPrompt() {
+    secondGo = false;
     typedForm = '';
     formScore = null;
     answerStatus = null;
@@ -371,6 +427,12 @@
     orderWords =
       grammarMode === 'order' && currentOrderExercise ? shuffleTiles(currentOrderExercise, shuffled, random) : [];
     prompt = currentKey ? buildPromptForKey(currentKey) : null;
+  }
+  function toggleOrderWord(index: number) {
+    if (answerStatus) return;
+    haptic('tap');
+    if (selectedOrder.includes(index)) selectedOrder = selectedOrder.filter((item) => item !== index);
+    else chooseOrderWord(index);
   }
   function chooseOrderWord(index: number) {
     if (answerStatus || selectedOrder.includes(index)) return;
@@ -384,20 +446,16 @@
       );
       answerStatus = orderSolution ? 'correct' : 'wrong';
       recordAnswer('grammar', answerStatus === 'correct');
-      if (answerStatus === 'correct') {
-        playSuccessSound(settings.sound, 'grammar');
-        void settings.recordStreak('grammar_correct');
-      } else {
-        playErrorSound(settings.sound, 'grammar');
-        requeue(currentKey);
-      }
       const grade = gradeNow(answerStatus === 'correct');
+      book(answerStatus === 'correct' ? 1 : 0);
+      if (answerStatus === 'correct') void settings.recordStreak('grammar_correct');
       reviewProgress = updateReviewProgress(reviewProgress, currentKey, answerStatus === 'correct', Date.now(), grade);
       persistProgress();
       recordReview(settings.lang, currentKey, answerStatus === 'correct', 'grammar', Date.now(), grade);
     }
   }
   function resetOrder() {
+    secondGo = true;
     selectedOrder = [];
     answerStatus = null;
     orderSolution = null;
@@ -405,7 +463,7 @@
   // On a desktop: a number picks a word tile or an answer, Backspace takes the last tile back,
   // and Enter moves on once the verdict is in.
   function handleGrammarKeydown(event: KeyboardEvent) {
-    if (event.metaKey || event.ctrlKey || event.altKey || isTypingTarget(event.target)) return;
+    if (done || event.metaKey || event.ctrlKey || event.altKey || isTypingTarget(event.target)) return;
     if (grammarMode === 'order') {
       const action = orderKeyAction(event.key, orderWords.length, selectedOrder, answerStatus !== null);
       if (!action) return;
@@ -427,15 +485,6 @@
     event.preventDefault();
     continueLearning();
   }
-  // The words picked so far, read as the start of a sentence, with the target's closing mark so a question shows as one.
-  function orderPreview() {
-    if (orderSolution) return orderSolution;
-    if (selectedOrder.length === 0) return '…';
-    const text = selectedOrder.map((index) => orderWords[index]).join(' ');
-    const mark =
-      selectedOrder.length === orderWords.length ? (currentOrderExercise?.answers[0]?.slice(-1) ?? '') : ' …';
-    return `${text.charAt(0).toLocaleUpperCase()}${text.slice(1)}${mark}`;
-  }
   function chooseAnswer(chosen: string) {
     if (answerStatus || !prompt) return;
     if (!chosen) return;
@@ -451,14 +500,9 @@
       // Cards with a rule chain say whether it was animated, for the experiment's comparison.
       ...(prompt.why ? { presentation: { image: false, animation: animateRules } } : {}),
     });
-    if (correct) {
-      playSuccessSound(settings.sound, 'grammar');
-      void settings.recordStreak('grammar_correct');
-    } else {
-      playErrorSound(settings.sound, 'grammar');
-      recordMissedGrammarWord(currentKey);
-      requeue(currentKey);
-    }
+    book(correct ? 1 : 0);
+    if (correct) void settings.recordStreak('grammar_correct');
+    else recordMissedGrammarWord(currentKey);
   }
   // Word-based grammar prompts (noun:…, adj:…, verb:…, article:…) feed the story mode's practice list.
   function recordMissedGrammarWord(key: string) {
@@ -466,11 +510,8 @@
     if (kind && word && ['noun', 'adj', 'verb', 'article'].includes(kind)) recordMissedWord(settings.lang, word);
   }
   function continueLearning() {
-    const next = position >= queue.length - 1 ? 0 : position + 1;
-    // With a one-item queue (or a wrap back onto the same prompt) nothing would change, so the
-    // prompt is reset directly instead of leaving Continue without effect.
-    if (queue[next] === currentKey && next === position) resetPrompt();
-    position = next;
+    if (position >= queue.length - 1) finishRound();
+    else position += 1;
   }
   // The slips' ink and flag, read from the same answer state the old button classes used.
   function slipState(choice: string): 'correct' | 'wrong' | 'muted' | 'idle' {
@@ -496,7 +537,7 @@
     // A wrong answer requeues the current prompt, changing queue.length without
     // changing the prompt being displayed. Keep the red cross and Continue button
     // visible until the learner explicitly advances.
-    const nextChoiceKey = `${currentKey}|${position}`;
+    const nextChoiceKey = `${roundId}|${currentKey}|${position}`;
     if (nextChoiceKey === choiceKey) return;
     choiceKey = nextChoiceKey;
     untrack(() => resetPrompt());
@@ -505,6 +546,9 @@
     // Answering disables the pressed slip, so focus would fall to <body> and Enter could not
     // continue; hand it to the Continue button instead.
     if (answerStatus && continueButton) continueButton.focus();
+  });
+  $effect(() => {
+    if (done) againButton?.focus({ preventScroll: true });
   });
 </script>
 
@@ -519,23 +563,29 @@
 
   <div class="grammar-play">
     <header class="grammar-head">
-      <div class="grammar-head-text">
-        <span class="grammar-kicker">{labels.title} · {settings.vocabularyLevel.toLocaleUpperCase()}</span>
-        <h1 class="grammar-title">{modeTitle}</h1>
-      </div>
-      <Companion
-        id="tom"
-        mood={answerStatus === 'correct' ? 'happy' : answerStatus === 'wrong' ? 'sad' : 'curious'}
-        size="sm"
-      />
+      <h1 class="grammar-title">{modeTitle}</h1>
+      {#if !done}<Companion
+          id="tom"
+          mood={answerStatus === 'correct'
+            ? run.combo >= 4
+              ? 'laughing'
+              : 'happy'
+            : answerStatus === 'wrong'
+              ? 'sad'
+              : 'curious'}
+          size="sm"
+        />{/if}
     </header>
 
-    <GrammarHud
-      mode={modeTitle}
-      level={settings.vocabularyLevel}
-      done={Math.min(position + 1, queue.length)}
-      total={queue.length || 6}
-    />
+    {#if !done}
+      <GrammarHud
+        mode={modeTitle}
+        level={settings.vocabularyLevel}
+        done={Math.min(position + 1, queue.length)}
+        total={queue.length || 6}
+        {run}
+      />
+    {/if}
 
     {#if !isSupported}
       <GrammarNotice
@@ -550,51 +600,56 @@
       />
     {:else if !prompt}
       <GrammarNotice text={labels.unavailable} tone="waiting" />
-    {:else}
-      {#if grammarMode === 'order'}
-        <div class="grammar-card-wrap">
-          {#key position}<GrammarWorksheet
-              class="learn-card-in"
-              mode="order"
-              tag={worksheetTag}
-              after={orderPreview()}
-              question
-              lang={settings.lang}
-              direction={scriptDirection(settings.lang)}
-              status={answerStatus}
-            />{/key}
-        </div>
-
-        <div
-          class="order-tiles"
-          class:is-correct={answerStatus === 'correct'}
-          class:is-wrong={answerStatus === 'wrong'}
-          lang={settings.lang}
-          dir={scriptDirection(settings.lang)}
-          role="group"
-          aria-label={labels.orderPrompt}
-        >
-          {#each orderWords as word, index}
+    {:else if done}
+      <RunResult {run} character="tom">
+        {#if missed.length}
+          <GrammarMisses
+            lines={missed.map(({ line }) => line)}
+            lang={settings.lang}
+            direction={scriptDirection(settings.lang)}
+          />
+        {/if}
+        {#snippet actions()}
+          {#if missed.length}
             <button
               type="button"
-              class="order-tile"
-              class:picked={selectedOrder.includes(index)}
-              onclick={() => chooseOrderWord(index)}
-              disabled={selectedOrder.includes(index) || answerStatus !== null}
-              aria-pressed={selectedOrder.includes(index)}
+              class="btn-play btn-play-go"
+              bind:this={againButton}
+              onclick={() => startRound(missed.map(({ key }) => key))}>{labels.repeat} ({num(missed.length)})</button
             >
-              <span class="order-tile-num" aria-hidden="true">{index + 1}</span>
-              {word}
-            </button>
-          {/each}
-        </div>
+            <button type="button" class="btn-play btn-play-soft" onclick={startSection}>{labels.another}</button>
+          {:else}
+            <button type="button" class="btn-play btn-play-go" bind:this={againButton} onclick={startSection}
+              >{labels.another}</button
+            >
+          {/if}
+          {#if topicsForLang(settings.lang).length}
+            <a class="btn-play btn-play-soft" href="/grammar/topics">{labels.topics}</a>
+          {/if}
+        {/snippet}
+      </RunResult>
+    {:else}
+      {#if grammarMode === 'order'}
+        {#key `${roundId}-${position}`}<OrderBoard
+            tag={worksheetTag ?? labels.orderPrompt}
+            label={labels.orderPrompt}
+            words={orderWords}
+            placed={selectedOrder}
+            answers={currentOrderExercise?.answers ?? []}
+            solution={orderSolution}
+            status={answerStatus}
+            lang={settings.lang}
+            direction={scriptDirection(settings.lang)}
+            ontoggle={toggleOrderWord}
+          />{/key}
 
         <!-- The number shortcuts stop at 9, so the hint does too even when the sentence has more tiles. -->
-        <p class="grammar-keys" aria-hidden="true">
-          {m.order_keys({ count: Math.min(orderWords.length, 9) }, { locale: settings.interfaceLocale })}
-        </p>
+        {#if answerStatus === null}
+          <p class="grammar-keys" aria-hidden="true">
+            {m.order_keys({ count: Math.min(orderWords.length, 9) }, { locale: settings.interfaceLocale })}
+          </p>
+        {/if}
 
-        <!-- The feedback has its own slot, so the word tiles above stay where they are. -->
         <div class="grammar-feedback grammar-feedback-order" class:is-filled={answerStatus !== null}>
           {#if answerStatus}
             <GrammarFeedback
@@ -615,7 +670,7 @@
         </div>
       {:else}
         <div class="grammar-card-wrap">
-          {#key position}<GrammarWorksheet
+          {#key `${roundId}-${position}`}<GrammarWorksheet
               class="learn-card-in"
               mode={grammarMode}
               tag={worksheetTag}
@@ -623,6 +678,8 @@
               after={prompt.after}
               highlight={prompt.highlight ?? null}
               question={Boolean(prompt.question)}
+              fill={gapFill}
+              struck={gapStruck}
               lang={settings.lang}
               direction={scriptDirection(settings.lang)}
               status={answerStatus}
@@ -688,26 +745,26 @@
           </form>
         {:else if prompt.choices.length >= 2}
           <section class="grammar-choices" aria-label={labels.chooseArticle}>
-            <p class="grammar-choices-kicker">{labels.chooseArticle}</p>
-            <!-- Room for two rows of answers on every card, so the button below keeps its place. -->
-            <div
-              class="grammar-choices-grid"
-              style={`grid-template-columns:repeat(${grammarMode === 'determine' ? 2 : Math.min(prompt.choices.length, 3)},minmax(0,1fr));`}
-            >
-              {#each prompt.choices as choice, index}
-                {@const flag = slipFlag(choice)}
-                <GrammarSlip
-                  {choice}
-                  state={slipState(choice)}
-                  {flag}
-                  disabled={answerStatus !== null}
-                  lang={grammarMode === 'falsefriends' ? falseFriends?.source : undefined}
-                  {index}
-                  verdictLabel={flag === 'check' ? labels.correct : labels.tryAgain}
-                  onpick={() => chooseAnswer(choice)}
-                />
-              {/each}
-            </div>
+            {#key `${roundId}-${position}`}
+              <div
+                class="grammar-choices-grid {choiceStand.size}"
+                style={`grid-template-columns:repeat(${choiceStand.columns},minmax(0,1fr));`}
+              >
+                {#each prompt.choices as choice, index}
+                  {@const flag = slipFlag(choice)}
+                  <GrammarSlip
+                    {choice}
+                    state={slipState(choice)}
+                    {flag}
+                    disabled={answerStatus !== null}
+                    lang={grammarMode === 'falsefriends' ? falseFriends?.source : undefined}
+                    {index}
+                    verdictLabel={flag === 'check' ? labels.correct : labels.tryAgain}
+                    onpick={() => chooseAnswer(choice)}
+                  />
+                {/each}
+              </div>
+            {/key}
             <!-- The verdict slot stays below the choices; it only takes height once answered. -->
             <div class="grammar-feedback" class:is-filled={answerStatus !== null}>
               {#if answerStatus}
@@ -766,41 +823,34 @@
     position: relative;
     z-index: 1;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     justify-items: center;
     align-content: start;
-    gap: clamp(0.7rem, 2.4vw, 1rem);
+    gap: clamp(0.6rem, 1.8svh, 1.1rem);
     width: 100%;
     max-width: 64rem;
+    /* The stage keeps the top free for the home button; the short title fits beside it. */
+    margin-block-start: calc(0.7rem - clamp(3.4rem, 9vh, 5.5rem));
     justify-self: center;
   }
 
   /* ---- header ------------------------------------------------------------------------- */
   .grammar-head {
     display: flex;
-    align-items: flex-end;
+    align-items: center;
     justify-content: center;
     gap: 0.6rem;
-  }
-  .grammar-head-text {
-    display: grid;
-    justify-items: center;
-    gap: 0.08rem;
-    text-align: center;
-  }
-  .grammar-kicker {
-    color: var(--mode-accent);
-    font-size: 0.8125rem;
-    font-weight: 800;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    min-height: 3.1rem;
+    padding-inline: 2.6rem;
   }
   .grammar-title {
-    margin: 0.16rem 0 0.1rem;
+    margin: 0;
     color: var(--color-base-content);
     font-family: 'DM Serif Display', serif;
-    font-size: clamp(1.7rem, 7vw, 2.65rem);
+    font-size: clamp(1.45rem, 5.5vw, 2rem);
     font-weight: 400;
-    line-height: 1;
+    line-height: 1.05;
+    text-wrap: balance;
   }
 
   /* ---- exercise page and answer slips -------------------------------------------------- */
@@ -810,105 +860,9 @@
     width: 100%;
   }
 
-  .order-tiles {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.45rem;
-    width: min(100%, 28rem);
-  }
-  .order-tile {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    min-height: 2.55rem;
-    padding: 0.4rem 0.8rem;
-    border: 2px solid var(--play-line, #172a45);
-    border-radius: 9px 5px 8px 6px / 6px 8px 5px 9px;
-    background: #fffdf7;
-    color: #172a45;
-    box-shadow: 2px 2px 0 var(--play-line, #172a45);
-    font-size: 0.9rem;
-    font-weight: 800;
-    line-height: 1.2;
-    cursor: pointer;
-    touch-action: manipulation;
-    -webkit-tap-highlight-color: transparent;
-    transition:
-      translate 0.16s var(--ease-spring),
-      box-shadow 0.16s var(--ease-spring),
-      background-color 0.16s ease,
-      border-color 0.16s ease,
-      opacity 0.16s ease;
-  }
-  :global(html.dark) .order-tile {
-    background: #213a5d;
-    color: #fffdf7;
-    border-color: #0b1626;
-    box-shadow: 2px 2px 0 #0b1626;
-  }
-  @media (hover: hover) {
-    .order-tile:not(:disabled):hover {
-      translate: 0 -2px;
-      box-shadow: 3px 4px 0 var(--play-line, #172a45);
-      background-color: color-mix(in oklch, var(--mode-accent) 8%, #fffdf7);
-    }
-  }
-  .order-tile:not(:disabled):active {
-    translate: 1px 1px;
-    box-shadow: 1px 1px 0 var(--play-line, #172a45);
-  }
-  .order-tile:focus-visible {
-    outline: 3px dashed var(--sun, #e6a527);
-    outline-offset: 3px;
-  }
-  .order-tile-num {
-    display: inline-grid;
-    place-items: center;
-    width: 1.05rem;
-    height: 1.05rem;
-    border: 1px solid currentColor;
-    border-radius: 50%;
-    font-size: 0.62rem;
-    font-weight: 900;
-    opacity: 0.55;
-  }
-  /* A picked word is spent: it stays in place, faded and flat, so the sentence above can grow. */
-  .order-tile.picked {
-    opacity: 0.35;
-    translate: 0 1px;
-    border-style: dashed;
-    box-shadow: none;
-  }
-  .order-tiles.is-correct .order-tile.picked {
-    opacity: 0.9;
-    border-style: solid;
-    border-color: var(--go);
-    background: color-mix(in oklch, var(--go) 14%, #fffdf7);
-    color: color-mix(in oklch, var(--go) 75%, #172a45);
-    box-shadow: 2px 2px 0 color-mix(in oklch, var(--go) 45%, #172a45);
-  }
-  .order-tiles.is-wrong .order-tile.picked {
-    opacity: 0.9;
-    border-style: solid;
-    border-color: var(--no);
-    background: color-mix(in oklch, var(--no) 12%, #fffdf7);
-    color: color-mix(in oklch, var(--no) 75%, #172a45);
-    box-shadow: 2px 2px 0 color-mix(in oklch, var(--no) 40%, #172a45);
-  }
-  :global(html.dark) .order-tiles.is-correct .order-tile.picked {
-    background: color-mix(in oklch, var(--go) 28%, #213a5d);
-    color: #d8f0dd;
-  }
-  :global(html.dark) .order-tiles.is-wrong .order-tile.picked {
-    background: color-mix(in oklch, var(--no) 28%, #213a5d);
-    color: #ffc2b8;
-  }
-
   .grammar-keys {
     margin: 0.35rem 0 0;
-    color: color-mix(in oklch, var(--color-base-content) 60%, transparent);
+    color: color-mix(in srgb, var(--color-base-content) 60%, transparent);
     font-size: 0.75rem;
     font-weight: 800;
     letter-spacing: 0.04em;
@@ -974,23 +928,20 @@
   /* ---- choices ------------------------------------------------------------------------ */
   .grammar-choices {
     display: grid;
-    gap: 0.55rem;
+    gap: 0.9rem;
     width: min(100%, 28rem);
-  }
-  .grammar-choices-kicker {
-    margin: 0;
-    color: var(--mode-accent);
-    font-size: 0.8125rem;
-    font-weight: 900;
-    letter-spacing: 0.1em;
-    text-align: center;
-    text-transform: uppercase;
   }
   .grammar-choices-grid {
     display: grid;
     align-content: start;
-    gap: 0.45rem;
-    min-height: 6.7rem;
+    gap: 0.6rem;
+  }
+  /* Articles and endings are the whole answer, so they are set large. */
+  .grammar-choices-grid.large {
+    --slip-size: 1.25rem;
+  }
+  .grammar-choices-grid.small {
+    --slip-pad: 0.5rem;
   }
 
   /* A desktop has a paper at least 740px wide, so the play cards can use more than a phone's
@@ -1031,16 +982,6 @@
   @media (max-width: 420px) {
     .grammar-head {
       gap: 0.3rem;
-    }
-    .order-tile {
-      font-size: 0.84rem;
-      padding-inline: 0.65rem;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .order-tile {
-      transition: none;
     }
   }
 </style>
