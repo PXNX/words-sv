@@ -2,11 +2,10 @@
   import { logAnswer } from '#lib/progress/eventLog.js';
   import { num } from '#lib/format/num.svelte.js';
   import { haptic } from '#lib/feedback/haptics.js';
-  import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
   import { unlockCosmetic } from '#lib/profile/cosmetics.svelte.js';
   import { m } from '#lib/paraglide/messages.js';
   import { settings } from '#lib/state/settings.svelte.js';
-  import { playSuccessSound } from '#lib/feedback/sounds.js';
+  import { playComboSound } from '#lib/feedback/sounds.js';
   import { hintableBaseWords, wordDefinitions, wordMetadata, wordPools, type Language } from '#lib/data/vocabulary.js';
   import { wiktionaryUrl } from '#lib/vocab/wiktionary.js';
   import {
@@ -18,6 +17,7 @@
     randomSeed,
     roundFromStoredGame,
     selectedPool,
+    shuffle,
     type Placement,
     type Round,
     type StoredGame,
@@ -27,10 +27,17 @@
   import WordleKeyboard from '#lib/wordle/WordleKeyboard.svelte';
   import { keyboardLayoutFor } from '#lib/wordle/keyboardLayouts.js';
   import { scriptDirection } from '#lib/script/script.js';
-  import StoryCharacter from '#lib/story/StoryCharacter.svelte';
+  import SessionDots, { type DotState } from '#lib/learn/SessionDots.svelte';
+  import RoundWords from '#lib/games/RoundWords.svelte';
+  import RunHud from '#lib/play/RunHud.svelte';
+  import RunResult from '#lib/play/RunResult.svelte';
+  import { PlayRun } from '#lib/play/run.svelte.js';
   import IconCheck from '~icons/material-symbols/check-circle-rounded';
   import IconClose from '~icons/material-symbols/cancel-rounded';
   import IconHelp from '~icons/material-symbols/question-mark-rounded';
+  import IconHint from '~icons/material-symbols/lightbulb-rounded';
+  import IconShuffle from '~icons/material-symbols/shuffle-rounded';
+  import IconStar from '~icons/fluent-emoji-flat/star';
   import IconProgressActivity from '~icons/material-symbols/progress-activity';
   import { tick, untrack } from 'svelte';
 
@@ -213,12 +220,16 @@
   let isDragging = $state(false);
   let circleEl = $state<SVGSVGElement>();
   let solvedWords = $state<string[]>(initialGame?.solvedWords ?? []);
-  let feedback = $state<'correct' | 'wrong' | 'repeat' | null>(null);
+  let feedback = $state<'correct' | 'wrong' | 'repeat' | 'bonus' | null>(null);
   let feedbackWord = $state('');
   let shakeGrid = $state(false);
   let celebration = $state(
     !isPractice && initialGame ? initialGame.solvedWords.length === initialGame.words.length : false,
   );
+  // The finished crossword stays on screen for a moment before the result takes its place.
+  const SOLVED_PAUSE_MS = 1200;
+  let over = $state(untrack(() => celebration));
+  let overTimer: number | null = null;
   let startedAt = $state(initialGame?.startedAt ?? Date.now());
   let completedDuration = $state<number | null>(initialGame?.completedDuration ?? null);
   let tutorialPractice = $state(isPractice);
@@ -229,6 +240,14 @@
   const FAST_ROUND_MS = 2 * 60 * 1000;
   let idleHintTimer: number | null = null;
   let explainOpen = $state(false);
+  // Points and a combo for the round. A reloaded round gets its found words back as points.
+  const run = new PlayRun();
+  for (let found = 0; found < (initialGame?.solvedWords.length ?? 0); found += 1) run.answer(true);
+  // Several misses in a row on the way to one word end the combo once and count as one.
+  let missedSinceFind = false;
+  let helpedWords = $state<string[]>([]);
+  // Real words that fit the wheel but not the grid.
+  let bonusWords = $state<string[]>([]);
   let loadingNextRound = $state(false);
   // A word the player finds a second time briefly lights up in the grid instead of counting as a miss.
   let foundAgainWord = $state<string | null>(null);
@@ -251,6 +270,8 @@
       : m.trace_active({}, { locale: settings.interfaceLocale }),
     tutorial: m.tutorial({}, { locale: settings.interfaceLocale }),
     idleHint: m.idle_hint({}, { locale: settings.interfaceLocale }),
+    shuffle: m.room_shuffle({}, { locale: settings.interfaceLocale }),
+    bonus: m.circle_bonus({}, { locale: settings.interfaceLocale }),
     alreadyFound: m.circle_already_found({}, { locale: settings.interfaceLocale }),
     grid: m.circle_grid_label({}, { locale: settings.interfaceLocale }),
     emptyCell: m.circle_cell_empty({}, { locale: settings.interfaceLocale }),
@@ -325,6 +346,8 @@
   // previewed in their grid slot, so the board shows the word before it is submitted.
   const typingWord = $derived.by(() => {
     if (!currentInput) return null;
+    // The word behind the open clue goes first, so its own cells fill up.
+    if (revealedHintWord?.startsWith(currentInput) && !solvedSet.has(revealedHintWord)) return revealedHintWord;
     return (
       currentRound.words.find((word) => word === currentInput && !solvedSet.has(word)) ??
       currentRound.words.find((word) => word.startsWith(currentInput) && !solvedSet.has(word)) ??
@@ -342,12 +365,14 @@
     return cells;
   });
   // The HUD and the cell states only read data the round already carries.
-  const wordTotal = $derived(currentRound.words.length);
-  const wordSolved = $derived(solvedWords.length);
+  const dots = $derived(
+    currentRound.words.map((word): DotState => {
+      if (solvedSet.has(word)) return helpedWords.includes(word) ? 'missed' : 'right';
+      return word === nextWord ? 'current' : 'pending';
+    }),
+  );
   // The first word still missing, so the HUD can pulse the next slot even after out-of-order solves.
   const nextWord = $derived(currentRound.words.find((word) => !solvedSet.has(word)) ?? null);
-  const cellTotal = $derived(grid.cells.size);
-  const cellFilled = $derived(solvedCells.size);
   const stageLabel = $derived(
     showDefinitions
       ? m.mode_definitions({}, { locale: settings.interfaceLocale })
@@ -415,6 +440,9 @@
     untrack(() => scheduleIdleHint(true));
     return () => clearIdleHintTimer();
   });
+  $effect(() => () => {
+    if (overTimer !== null) window.clearTimeout(overTimer);
+  });
   function clearIdleHintTimer() {
     if (idleHintTimer !== null) window.clearTimeout(idleHintTimer);
     idleHintTimer = null;
@@ -424,18 +452,32 @@
     clearIdleHintTimer();
     idleHintReady = false;
     if (!keepVisible) revealedHintWord = null;
+    // Definitions mode always has a clue open: the next word follows as soon as one is found.
+    if (showDefinitions) {
+      if (!celebration && (!revealedHintWord || solvedSet.has(revealedHintWord))) revealedHintWord = nextWord;
+      return;
+    }
     if (celebration || currentRound.words.every((word) => solvedSet.has(word) || !wordDefinitions[settings.lang][word]))
       return;
-    idleHintTimer = window.setTimeout(() => {
-      revealedHintWord = null;
-      idleHintReady = true;
-    }, 60_000);
+    idleHintTimer = window.setTimeout(() => (idleHintReady = true), 60_000);
   }
   function noteGameInput() {
     // Restart the idle timer but keep any hint on screen: the player is usually acting on it.
     scheduleIdleHint(true);
   }
+  /** The wheel shows the meaning of a missing word; definitions mode writes the next letter of the open one. */
   function showIdleHint() {
+    if (celebration) return;
+    if (showDefinitions) {
+      const word = revealedHintWord;
+      if (!word || solvedSet.has(word)) return;
+      const known = word.startsWith(typedWord) ? typedWord.length : 0;
+      if (known === 0) typedWord = '';
+      hintUsed = true;
+      if (!helpedWords.includes(word)) helpedWords = [...helpedWords, word];
+      pressLetter(word[known]!);
+      return;
+    }
     const candidates = currentRound.words.filter(
       (word) => !solvedSet.has(word) && Boolean(wordDefinitions[settings.lang][word]),
     );
@@ -443,6 +485,7 @@
     if (!target) return;
     revealedHintWord = target;
     hintUsed = true;
+    if (!helpedWords.includes(target)) helpedWords = [...helpedWords, target];
     scheduleIdleHint(true);
   }
   function revealCellDefinition(row: number, col: number) {
@@ -502,9 +545,14 @@
     feedbackWord = '';
     shakeGrid = false;
     celebration = false;
+    over = false;
     startedAt = Date.now();
     completedDuration = null;
     hintUsed = false;
+    run.restart();
+    missedSinceFind = false;
+    helpedWords = [];
+    bonusWords = [];
     scheduleIdleHint();
   }
   function completeTutorial() {
@@ -529,9 +577,10 @@
     if (!practiceLanguage) logAnswer(settings.lang, 'circle', word, true, { level: settings.vocabularyLevel });
     if (revealedHintWord === word) revealedHintWord = null;
     feedback = 'correct';
-    // A found word already buzzes with its success sound; the last one gets the win rhythm.
+    missedSinceFind = false;
+    // Every word in a row plays a higher note; the last one gets the win rhythm on top.
+    playComboSound(settings.sound, run.answer(helpedWords.includes(word) ? 0.6 : 1));
     if (completed) haptic('win');
-    playSuccessSound(settings.sound, 'circle');
     if (completed) {
       completedDuration = Math.max(0, Date.now() - startedAt);
       if (!tutorialPractice) {
@@ -540,7 +589,32 @@
         if (!hintUsed && completedDuration <= FAST_ROUND_MS) unlockCosmetic(showDefinitions ? 'definitions' : 'circle');
       }
       celebration = true;
+      overTimer = window.setTimeout(() => (over = true), SOLVED_PAUSE_MS);
     }
+  }
+  // Trying things out costs no points; only the combo ends, once per word.
+  function noteMiss(word: string) {
+    feedbackWord = word;
+    feedback = 'wrong';
+    shakeGrid = true;
+    haptic('error');
+    window.setTimeout(() => (shakeGrid = false), 280);
+    if (!missedSinceFind) run.answer(false);
+    missedSinceFind = true;
+  }
+  // A real word that has no place in this grid is worth points of its own instead of a buzz.
+  function noteBonus(word: string) {
+    feedbackWord = word;
+    feedback = 'bonus';
+    bonusWords = [...bonusWords, word];
+    playComboSound(settings.sound, run.answer(true));
+  }
+  function shuffleLetters() {
+    if (celebration) return;
+    noteGameInput();
+    clearInput();
+    currentRound = { ...currentRound, letters: shuffle(currentRound.letters, Math.random) };
+    haptic('tap');
   }
   function noteAlreadyFound(word: string) {
     feedbackWord = word;
@@ -562,11 +636,7 @@
     const next = typedWord + letter;
     if (!currentRound.words.some((word) => word.startsWith(next))) {
       // Doesn't lead toward any word in this round — flash it as a wrong attempt and start over.
-      feedbackWord = next;
-      feedback = 'wrong';
-      shakeGrid = true;
-      haptic('error');
-      window.setTimeout(() => (shakeGrid = false), 280);
+      noteMiss(next);
       typedWord = '';
       return;
     }
@@ -685,14 +755,12 @@
     const word = activeWord;
     if (currentRound.words.includes(word) && !solvedSet.has(word)) {
       submitWord(word);
-    } else if (solvedSet.has(word)) {
+    } else if (solvedSet.has(word) || bonusWords.includes(word)) {
       noteAlreadyFound(word);
+    } else if (word.length > 2 && wordDefinitions[settings.lang][word]) {
+      noteBonus(word);
     } else {
-      feedbackWord = word;
-      feedback = 'wrong';
-      shakeGrid = true;
-      haptic('error');
-      window.setTimeout(() => (shakeGrid = false), 280);
+      noteMiss(word);
     }
     selectedPath = [];
   }
@@ -746,6 +814,8 @@
       if (index >= 0) chooseLetter(index);
     }
   }
+  // The next step takes the focus from the keys, without scrolling the page.
+  const takeFocus = (node: HTMLElement) => node.focus({ preventScroll: true });
   function pathPoints() {
     return selectedPath
       .map((index) => {
@@ -757,12 +827,6 @@
   function formatDuration(duration: number | null) {
     const seconds = Math.floor((duration ?? 0) / 1000);
     return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
-  }
-  function selectionAreaClasses() {
-    // Colours and texture live in the component styles below; this only switches layout states.
-    if (celebration)
-      return 'circle-selection is-celebration relative z-[55] flex items-center justify-center min-h-[70px] max-[579px]:min-h-[64px] p-0';
-    return 'circle-selection relative z-[1] flex-none pt-[.55rem] pb-[.35rem] text-center min-h-[70px] max-[579px]:pt-[.4rem] max-[579px]:pb-[.1rem] max-[579px]:min-h-[54px]';
   }
   function inRange(row: number, col: number) {
     return grid.cells.get(cellKey(row, col));
@@ -786,186 +850,147 @@
   <CircleScenery variant={showDefinitions ? 'definitions' : 'crossword'} />
   <h1 class="sr-only">{stageLabel}</h1>
 
-  <div
-    class="circle-board-area relative min-h-[120px] min-[580px]:min-h-[150px] flex-1 mt-0 [transition:transform_.16s_cubic-bezier(.23,1,.32,1)] motion-reduce:animate-none {shakeGrid
-      ? 'animate-[shake_.28s_cubic-bezier(.23,1,.32,1)]'
-      : ''}"
-    role="group"
-    aria-label={labels.grid}
-  >
-    <!-- The round's own data, at a glance: round number, words found and cells filled. -->
-    <div class="circle-hud flex items-center gap-[.45rem] px-[.15rem] leading-none font-['DM_Sans']">
-      <span
-        class="hud-round inline-flex items-baseline gap-[.18rem] pt-[.12rem] px-[.4rem] pb-[.1rem]"
-        role="img"
-        aria-label={`${stageLabel} ${roundNumber}`}
-      >
-        <span class="hud-round-mark" aria-hidden="true">№</span>
-        <b aria-hidden="true">{roundNumber}</b>
-      </span>
-      <span class="hud-meter hud-words inline-flex items-center gap-[.34rem]" role="img" aria-label={labels.progress}>
-        <span class="hud-pips flex gap-[.18rem]" aria-hidden="true">
-          {#each currentRound.words as word (word)}
-            <i class:done={solvedSet.has(word)} class:next={word === nextWord}></i>
-          {/each}
-        </span>
-        <b aria-hidden="true">{wordSolved}<span>/{wordTotal}</span></b>
-      </span>
-      <span
-        class="hud-meter hud-cells inline-flex items-center gap-[.34rem] ms-auto"
-        role="img"
-        aria-label={`${labels.grid} ${cellFilled}/${cellTotal}`}
-      >
-        <span class="hud-bar" aria-hidden="true"
-          ><i style={`--fill:${cellTotal ? cellFilled / cellTotal : 0}`}></i></span
-        >
-        <b aria-hidden="true">{cellFilled}<span>/{cellTotal}</span></b>
-      </span>
+  <header class="circle-top">
+    <SessionDots {dots} label={labels.progress} />
+    <RunHud {run} />
+  </header>
+
+  {#if over}
+    <div class="circle-over">
+      <RunResult {run} character="lilith">
+        <p class="round-time">{labels.time} <b>{formatDuration(completedDuration)}</b></p>
+        <RoundWords
+          entries={[...solvedWords, ...bonusWords].map((word) => ({ word, clean: !helpedWords.includes(word) }))}
+          language={settings.lang}
+        />
+        {#snippet actions()}
+          <button
+            type="button"
+            class="btn-play btn-play-go disabled:cursor-wait disabled:opacity-80"
+            onclick={continueRound}
+            disabled={loadingNextRound}
+            aria-busy={loadingNextRound}
+            {@attach takeFocus}
+          >
+            {#if loadingNextRound}<IconProgressActivity
+                class="w-[.85rem] h-[.85rem] animate-[startup-spin_1s_linear_infinite] motion-reduce:animate-none"
+                aria-hidden="true"
+              />{/if}
+            <span>{labels.continue}</span>
+          </button>
+        {/snippet}
+      </RunResult>
     </div>
+  {:else}
     <div
-      class="board-frame relative z-[1] flex-1 min-w-0 min-h-0 overflow-auto grid place-items-center p-[clamp(.65rem,3vw,1.25rem)] rounded-[22px_14px_20px_15px/15px_20px_14px_22px] [overscroll-behavior:contain] [touch-action:pan-x_pan-y] border-2 border-[rgba(23,42,69,.16)] bg-[linear-gradient(90deg,rgba(255,253,247,.3),rgba(255,253,247,.08)_18%,rgba(255,253,247,.08)_82%,rgba(255,253,247,.3))] shadow-[inset_0_0_0_6px_rgba(255,253,247,.15)] outline-0 [scrollbar-color:rgba(23,42,69,.4)_transparent]"
+      class="circle-board-area relative min-h-[120px] min-[580px]:min-h-[150px] flex-1 mt-0 [transition:transform_.16s_cubic-bezier(.23,1,.32,1)] motion-reduce:animate-none {shakeGrid
+        ? 'animate-[shake_.28s_cubic-bezier(.23,1,.32,1)]'
+        : ''}"
+      role="group"
+      aria-label={labels.grid}
     >
       <div
-        data-circle-grid
-        class="relative grid w-max min-w-[calc(var(--cell-size)*3)] [--cell-size:clamp(1.85rem,8.2vw,2.4rem)]"
-        style={`grid-template-columns: repeat(${grid.maxCol - grid.minCol + 1}, var(--cell-size));`}
+        class="board-frame relative z-[1] flex-1 min-w-0 min-h-0 overflow-auto grid place-items-center p-[clamp(.65rem,3vw,1.25rem)] rounded-[22px_14px_20px_15px/15px_20px_14px_22px] [overscroll-behavior:contain] [touch-action:pan-x_pan-y] border-2 border-[rgba(23,42,69,.16)] bg-[linear-gradient(90deg,rgba(255,253,247,.3),rgba(255,253,247,.08)_18%,rgba(255,253,247,.08)_82%,rgba(255,253,247,.3))] shadow-[inset_0_0_0_6px_rgba(255,253,247,.15)] outline-0 [scrollbar-color:rgba(23,42,69,.4)_transparent]"
       >
-        {#each Array(grid.maxRow - grid.minRow + 1) as _, rowIndex}
-          {#each Array(grid.maxCol - grid.minCol + 1) as _, colIndex}
-            {@const row = grid.minRow + rowIndex}{@const col = grid.minCol + colIndex}{@const cell = inRange(row, col)}
-            {@const solved = solvedCells.has(cellKey(row, col))}
-            {@const hinted = hintedCells.has(cellKey(row, col)) && !solved}
-            {@const typingLetter = typingCells.get(cellKey(row, col))}
-            {@const typing = typingLetter !== undefined && !solved}
-            {@const foundAgain = solved && foundAgainCells.has(cellKey(row, col))}
-            {@const number = cellNumbers.get(cellKey(row, col))}
-            {#if cell}
-              <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-              <div
-                class="circle-cell aspect-square min-w-0 grid place-items-center rounded-[4px] border border-[#172a45] bg-[#fffdf7] text-[#172a45] text-[clamp(.62rem,2.6vw,.92rem)] font-extrabold leading-none uppercase [transition:background_.18s_ease,color_.18s_ease,transform_.18s_cubic-bezier(.23,1,.32,1)] motion-reduce:animate-none"
-                class:border-l-4={isWordStart(row, col, 'across')}
-                class:border-r-4={isWordEnd(row, col, 'across')}
-                class:border-t-4={isWordStart(row, col, 'down')}
-                class:border-b-4={isWordEnd(row, col, 'down')}
-                class:z-[1]={hinted || typing}
-                class:outline={hinted || typing}
-                class:outline-[3px]={hinted || typing}
-                class:outline-offset-[-4px]={hinted || typing}
-                class:outline-primary={hinted}
-                class:outline-[#4a72c9]={typing}
-                class:bg-[#fff7dd]={hinted}
-                class:bg-[#eaf0ff]={typing}
-                class:text-[#4a72c9]={typing && typingLetter}
-                class:bg-primary={solved}
-                class:scale-[.965]={solved}
-                class:animate-[solve-cell_.32s_cubic-bezier(.23,1,.32,1)]={solved}
-                class:found-again={foundAgain}
-                class:is-active={activeWordCells.has(cellKey(row, col))}
-                class:is-wrong={wrongCells.has(cellKey(row, col))}
-                class:cursor-pointer={showDefinitions}
-                role={showDefinitions ? 'button' : undefined}
-                tabindex={showDefinitions ? (rovingCellKey === cellKey(row, col) ? 0 : -1) : undefined}
-                onclick={showDefinitions ? () => revealCellDefinition(row, col) : undefined}
-                onfocus={showDefinitions ? () => (activeCellKey = cellKey(row, col)) : undefined}
-                data-row={row}
-                data-col={col}
-                onkeydown={showDefinitions ? (event) => onCellKeydown(event, row, col) : undefined}
-                aria-label={solved
-                  ? `${cell.letter}. ${labels.correct}`
-                  : showDefinitions
-                    ? labels.showDefinition
-                    : labels.emptyCell}
-              >
-                {#if number}<span class="cell-number" aria-hidden="true">{number}</span>{/if}
-                {#if solved}
-                  <span class="cell-letter is-solved relative z-[1] block leading-none" aria-hidden="true"
-                    >{cell.letter}</span
-                  >
-                {:else if typing}
-                  {#key typingLetter}<span
-                      class="cell-letter is-typing relative z-[1] block leading-none"
-                      aria-hidden="true">{typingLetter}</span
-                    >{/key}
-                {/if}
-              </div>{:else}<div class="aspect-square"></div>{/if}
+        <div
+          data-circle-grid
+          class="relative grid w-max min-w-[calc(var(--cell-size)*3)]"
+          style:--cols={grid.maxCol - grid.minCol + 1}
+          style:--rows={grid.maxRow - grid.minRow + 1}
+        >
+          {#each Array(grid.maxRow - grid.minRow + 1) as _, rowIndex}
+            {#each Array(grid.maxCol - grid.minCol + 1) as _, colIndex}
+              {@const row = grid.minRow + rowIndex}{@const col = grid.minCol + colIndex}{@const cell = inRange(
+                row,
+                col,
+              )}
+              {@const solved = solvedCells.has(cellKey(row, col))}
+              {@const hinted = hintedCells.has(cellKey(row, col)) && !solved}
+              {@const typingLetter = typingCells.get(cellKey(row, col))}
+              {@const typing = typingLetter !== undefined && !solved}
+              {@const foundAgain = solved && foundAgainCells.has(cellKey(row, col))}
+              {@const number = cellNumbers.get(cellKey(row, col))}
+              {#if cell}
+                <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+                <div
+                  class="circle-cell aspect-square min-w-0 grid place-items-center rounded-[4px] border border-[#172a45] bg-[#fffdf7] text-[#172a45] text-[length:calc(var(--cell-size)*.5)] font-extrabold leading-none uppercase [transition:background_.18s_ease,color_.18s_ease,transform_.18s_cubic-bezier(.23,1,.32,1)] motion-reduce:animate-none"
+                  class:border-l-4={isWordStart(row, col, 'across')}
+                  class:border-r-4={isWordEnd(row, col, 'across')}
+                  class:border-t-4={isWordStart(row, col, 'down')}
+                  class:border-b-4={isWordEnd(row, col, 'down')}
+                  class:z-[1]={hinted || typing}
+                  class:outline={hinted || typing}
+                  class:outline-[3px]={hinted || typing}
+                  class:outline-offset-[-4px]={hinted || typing}
+                  class:outline-primary={hinted}
+                  class:outline-[#4a72c9]={typing}
+                  class:bg-[#fff7dd]={hinted}
+                  class:bg-[#eaf0ff]={typing}
+                  class:text-[#4a72c9]={typing && typingLetter}
+                  class:bg-primary={solved}
+                  class:scale-[.965]={solved}
+                  class:animate-[solve-cell_.32s_cubic-bezier(.23,1,.32,1)]={solved}
+                  class:found-again={foundAgain}
+                  class:is-active={activeWordCells.has(cellKey(row, col))}
+                  class:is-wrong={wrongCells.has(cellKey(row, col))}
+                  class:cursor-pointer={showDefinitions}
+                  role={showDefinitions ? 'button' : undefined}
+                  tabindex={showDefinitions ? (rovingCellKey === cellKey(row, col) ? 0 : -1) : undefined}
+                  onclick={showDefinitions ? () => revealCellDefinition(row, col) : undefined}
+                  onfocus={showDefinitions ? () => (activeCellKey = cellKey(row, col)) : undefined}
+                  data-row={row}
+                  data-col={col}
+                  onkeydown={showDefinitions ? (event) => onCellKeydown(event, row, col) : undefined}
+                  aria-label={solved
+                    ? `${cell.letter}. ${labels.correct}`
+                    : showDefinitions
+                      ? labels.showDefinition
+                      : labels.emptyCell}
+                >
+                  {#if number}<span class="cell-number" aria-hidden="true">{number}</span>{/if}
+                  {#if solved}
+                    <span class="cell-letter is-solved relative z-[1] block leading-none" aria-hidden="true"
+                      >{cell.letter}</span
+                    >
+                  {:else if typing}
+                    {#key typingLetter}<span
+                        class="cell-letter is-typing relative z-[1] block leading-none"
+                        aria-hidden="true">{typingLetter}</span
+                      >{/key}
+                  {/if}
+                </div>{:else}<div class="aspect-square"></div>{/if}
+            {/each}
           {/each}
-        {/each}
+        </div>
       </div>
-    </div>
-    <div
-      class="absolute z-[2] w-[13px] h-[13px] border-primary [border-style:solid] pointer-events-none top-[7px] left-[7px] [border-width:2px_0_0_2px]"
-    ></div>
-    <div
-      class="absolute z-[2] w-[13px] h-[13px] border-primary [border-style:solid] pointer-events-none top-[7px] right-[7px] [border-width:2px_2px_0_0]"
-    ></div>
-    <div
-      class="absolute z-[2] w-[13px] h-[13px] border-primary [border-style:solid] pointer-events-none bottom-[7px] left-[7px] [border-width:0_0_2px_2px]"
-    ></div>
-    <div
-      class="absolute z-[2] w-[13px] h-[13px] border-primary [border-style:solid] pointer-events-none right-[7px] bottom-[7px] [border-width:0_2px_2px_0]"
-    ></div>
-  </div>
-
-  <div class={selectionAreaClasses()} aria-live="polite">
-    {#if celebration}
       <div
-        class="round-end-card relative z-[56] flex items-center justify-center gap-[.6rem] w-full m-0 py-[.3rem] px-[clamp(.5rem,2vw,.9rem)]"
-      >
-        <ConfettiBurst active={celebration} />
-        <span
-          class="round-end-figure block w-[2.4rem] h-[3rem] flex-none [&_.story-character]:w-full [&_.story-character]:h-full"
-          aria-hidden="true"><StoryCharacter id="lilith" mood="happy" /></span
-        >
-        <span class="round-end-copy grid gap-[.08rem] justify-items-start min-w-0 text-start">
-          <strong
-            class="text-success font-['DM_Serif_Display'] text-[1.05rem] font-normal tracking-[-.02em] leading-none"
-            >{labels.allDone}</strong
-          >
-          <span class="round-end-progress">{labels.progress}</span>
-          <small
-            class="block text-base-content dark:text-base-content/74 font-['DM_Sans'] text-[.8125rem] font-extrabold tracking-[.06em] leading-[1.2] uppercase"
-            >{labels.time}
-            <b class="text-success font-['DM_Serif_Display'] text-[1rem] tracking-normal"
-              >{formatDuration(completedDuration)}</b
-            ></small
-          >
-          <span
-            class="round-end-chips flex flex-wrap gap-[.16rem] max-w-[min(22rem,48vw)] mt-[.1rem]"
-            aria-hidden="true"
-            >{#each solvedWords as word (word)}<i lang={settings.lang} dir={direction}>{word}</i>{/each}</span
-          >
-        </span>
-        <button
-          class="btn-play btn-play-go btn-play-sm disabled:cursor-wait disabled:opacity-80"
-          onclick={continueRound}
-          disabled={loadingNextRound}
-          aria-busy={loadingNextRound}
-        >
-          {#if loadingNextRound}<IconProgressActivity
-              class="w-[.85rem] h-[.85rem] animate-[startup-spin_1s_linear_infinite] motion-reduce:animate-none"
-              aria-hidden="true"
-            />{/if}
-          <span>{labels.continue}</span>
-        </button>
-      </div>
-    {:else}
-      {#if idleHintReady}<button
-          class="btn-play btn-play-sm absolute z-[70] top-[.48rem] left-0 gap-[.3rem] px-[.6rem] text-accent opacity-0 translate-y-1 animate-[hint-fade-in_.28s_cubic-bezier(.23,1,.32,1)_forwards]"
-          onclick={showIdleHint}
-          ><IconHelp class="w-[.9rem] h-[.9rem]" aria-hidden="true" /><span>{labels.idleHint}</span></button
-        >{/if}
+        class="absolute z-[2] w-[13px] h-[13px] border-primary [border-style:solid] pointer-events-none top-[7px] left-[7px] [border-width:2px_0_0_2px]"
+      ></div>
+      <div
+        class="absolute z-[2] w-[13px] h-[13px] border-primary [border-style:solid] pointer-events-none top-[7px] right-[7px] [border-width:2px_2px_0_0]"
+      ></div>
+      <div
+        class="absolute z-[2] w-[13px] h-[13px] border-primary [border-style:solid] pointer-events-none bottom-[7px] left-[7px] [border-width:0_0_2px_2px]"
+      ></div>
+      <div
+        class="absolute z-[2] w-[13px] h-[13px] border-primary [border-style:solid] pointer-events-none right-[7px] bottom-[7px] [border-width:0_2px_2px_0]"
+      ></div>
+    </div>
+
+    <div
+      class="circle-selection relative z-[1] flex-none pt-[.55rem] pb-[.35rem] text-center min-h-[70px] max-[579px]:pt-[.4rem] max-[579px]:pb-[.1rem] max-[579px]:min-h-[54px]"
+      aria-live="polite"
+    >
       <div
         class="clue-card relative isolate grid justify-items-center gap-[.15rem] w-[min(100%_-_1.1rem,40rem)] mx-auto pt-[.35rem] px-[.8rem] pb-[.3rem]"
-        class:is-correct={feedback === 'correct'}
+        class:is-correct={feedback === 'correct' || feedback === 'bonus'}
         class:is-wrong={feedback === 'wrong'}
         class:is-repeat={feedback === 'repeat'}
       >
+        {#if showDefinitions && hintDefinition}
+          {#key revealedHintWord}<p class="clue-text" lang={settings.lang} dir={direction}>{hintDefinition}</p>{/key}
+        {/if}
         {#key revealedHintWord}
-          <span class="clue-stamp" aria-hidden="true"
-            >{showDefinitions
-              ? m.mode_definitions({}, { locale: settings.interfaceLocale })
-              : m.mode_crossword({}, { locale: settings.interfaceLocale })}</span
-          >
           <div
             class="clue-line min-h-[2.1rem] inline-flex items-center justify-center gap-[.48rem] text-base-content/40 font-['DM_Serif_Display'] text-[clamp(1.35rem,5vw,1.75rem)] tracking-[.16em] leading-none"
             class:text-base-content={previewWord.length > 0 &&
@@ -973,15 +998,28 @@
               !(feedback === 'correct' && !explainOpen)}
             class:text-error={feedback === 'wrong'}
           >
-            {#if hintDefinition && !previewWord}
+            {#if showDefinitions && hintDefinition && revealedHintWord && (!feedbackWord || typedWord)}
+              <!-- The word as blanks, so its length helps; typed letters take their place. -->
               <span
-                class="max-w-[min(32rem,74vw)] text-accent font-['DM_Sans'] text-[clamp(.63rem,2.5vw,.78rem)] font-bold tracking-[.01em] leading-[1.35] text-center"
+                class="clue-blanks"
+                lang={settings.lang}
+                dir={direction}
+                aria-label={typedWord || labels.tracePrompt}
+                role="img"
+              >
+                {#each revealedHintWord.startsWith(typedWord) ? revealedHintWord : typedWord as _, at (at)}
+                  <i class:typed={typedWord[at]}>{typedWord[at] ?? ''}</i>
+                {/each}
+              </span>
+            {:else if hintDefinition && !previewWord}
+              <span
+                class="max-w-[min(32rem,74vw)] text-accent font-['DM_Sans'] text-[.95rem] font-bold tracking-[.01em] leading-[1.35] text-center"
                 lang={settings.lang}
                 dir={direction}>{hintDefinition}</span
               >
             {:else if explainOpen && feedback === 'correct'}
               <span
-                class="max-w-[min(32rem,74vw)] text-accent font-['DM_Sans'] text-[clamp(.63rem,2.5vw,.78rem)] font-bold tracking-[.01em] leading-[1.35] text-center"
+                class="max-w-[min(32rem,74vw)] text-accent font-['DM_Sans'] text-[.95rem] font-bold tracking-[.01em] leading-[1.35] text-center"
                 lang={settings.lang}
                 dir={direction}
                 >{feedbackDefinition}<a
@@ -993,7 +1031,11 @@
               >
             {:else if previewWord}
               <span
-                class={feedback === 'correct' ? 'text-[#3f7a50]' : feedback === 'repeat' ? 'opacity-60' : ''}
+                class={feedback === 'correct' || feedback === 'bonus'
+                  ? 'text-[#3f7a50] dark:text-[#7fc08f]'
+                  : feedback === 'repeat'
+                    ? 'opacity-60'
+                    : ''}
                 lang={settings.lang}
                 dir={direction}>{previewWord}</span
               >{#if feedback === 'correct'}<IconCheck
@@ -1017,7 +1059,9 @@
                   >{/if}{:else if feedback === 'wrong'}<IconClose
                   class="w-[1.45rem] h-[1.45rem]"
                   aria-label={labels.wrong}
-                />{:else if feedback === 'repeat'}<small
+                />{:else if feedback === 'bonus'}<small class="clue-bonus"
+                  ><IconStar aria-hidden="true" />{labels.bonus}</small
+                >{:else if feedback === 'repeat'}<small
                   class="rounded-full border border-[rgba(23,42,69,.2)] px-[.5rem] py-[.18rem] text-accent font-['DM_Sans'] text-[.8125rem] font-extrabold tracking-[.07em] uppercase dark:border-[rgba(255,253,247,.25)]"
                   >{labels.alreadyFound}</small
                 >{/if}
@@ -1026,8 +1070,8 @@
             {/if}
           </div>
         {/key}
-        {#if hintDefinition && previewWord && !(explainOpen && feedback === 'correct')}<p
-            class="mx-auto mt-[.15rem] max-w-[min(32rem,74vw)] truncate text-accent font-['DM_Sans'] text-[clamp(.58rem,2.2vw,.7rem)] font-bold leading-[1.3]"
+        {#if !showDefinitions && hintDefinition && previewWord && !(explainOpen && feedback === 'correct')}<p
+            class="mx-auto mt-[.15rem] max-w-[min(32rem,74vw)] truncate text-accent font-['DM_Sans'] text-[.8125rem] font-bold leading-[1.3]"
             lang={settings.lang}
             dir={direction}
           >
@@ -1041,117 +1085,140 @@
             >
           </p>{/if}
       </div>
-      {#if !showDefinitions && selectedPath.length > 0}
-        <!-- The wheel has no release-to-submit on a click, so the word being built gets explicit controls. -->
-        <div class="mt-[.3rem] flex items-center justify-center gap-[.4rem]">
-          <button type="button" class="btn-play btn-play-go btn-play-sm" onclick={submitSelection}
-            >{labels.submit}</button
-          >
-          <button type="button" class="btn-play btn-play-soft btn-play-sm" onclick={clearInput}>{labels.clear}</button>
-        </div>
-      {/if}
-    {/if}
-  </div>
+    </div>
 
-  {#if showDefinitions}
-    <div
-      class="circle-keyboard relative flex-none grid place-items-center border-t border-[rgba(23,42,69,.16)] pt-[.65rem] pb-[max(.65rem,env(safe-area-inset-bottom))]"
-    >
-      <WordleKeyboard
-        language={settings.lang}
-        disabled={celebration}
-        ariaLabel={labels.hint}
-        onPress={pressLetter}
-        onRemove={removeTypedLetter}
-      />
-    </div>
-  {:else}
-    <div
-      class="circle-wheel relative flex-[0_0_clamp(214px,34svh,270px)] min-[580px]:flex-[0_0_clamp(214px,34svh,340px)] min-h-0 grid place-items-center border-t border-b border-[rgba(23,42,69,.16)]"
-    >
-      <svg
-        bind:this={circleEl}
-        viewBox="0 0 292 292"
-        class="w-[min(100%,238px)] min-[580px]:w-[min(292px,31svh)] [touch-action:none] overflow-visible select-none"
-        role="application"
-        aria-label={labels.hint}
-        onpointerdown={(event) => startSwipe(event)}
-        onpointermove={extendSwipe}
+    {#if showDefinitions}
+      <div
+        class="circle-keyboard relative flex-none grid place-items-center border-t border-[rgba(23,42,69,.16)] pt-[.65rem] pb-[max(.65rem,env(safe-area-inset-bottom))]"
       >
-        <circle
-          cx={CIRCLE}
-          cy={CIRCLE}
-          r={LETTER_RADIUS}
-          class="[fill:none] stroke-[#172a45] [stroke-width:1.1] opacity-[.28] dark:stroke-[#fffdf7]"
-        /><circle
-          cx={CIRCLE}
-          cy={CIRCLE}
-          r="68"
-          class="[fill:none] stroke-[#172a45] [stroke-width:1] opacity-[.12] dark:stroke-[#fffdf7]"
-        /><circle
-          cx={CIRCLE}
-          cy={CIRCLE}
-          r="47"
-          class="[fill:none] stroke-primary [stroke-width:1.8] opacity-90"
-        /><path
-          d="M124 146a22 22 0 1 0 44 0a22 22 0 1 1-44 0Z"
-          class="fill-[#172a45] opacity-[.83] dark:fill-[#fffdf7]"
-        />
-        <text
-          x={CIRCLE}
-          y="142"
-          text-anchor="middle"
-          class={`font-['DM_Serif_Display'] text-[13px] tracking-[.08em] fill-[rgba(23,42,69,.52)] dark:fill-[rgba(255,253,247,.55)] ${activeWord.length > 0 ? 'fill-[#c98220] dark:fill-primary' : "fill-[#a0621d] font-['DM_Sans'] text-[10.8px] font-extrabold tracking-[.08em]"}`}
-          >{coreReadout}</text
-        ><text
-          x={CIRCLE}
-          y="161"
-          text-anchor="middle"
-          class="fill-[rgba(23,42,69,.5)] font-['DM_Sans'] text-[5.8px] font-extrabold tracking-[.18em] dark:fill-[rgba(255,253,247,.55)]"
-          >{activeWord ? traceCaption : '·'}</text
+        <button type="button" class="btn-play btn-play-sun btn-play-sm definitions-hint" onclick={showIdleHint}
+          ><IconHint aria-hidden="true" />{labels.idleHint}</button
         >
-        {#if selectedPath.length > 1}<polyline
-            points={pathPoints()}
-            class="[fill:none] stroke-primary [stroke-linecap:round] [stroke-linejoin:round] [stroke-width:10] opacity-90"
-          />{/if}
-        {#each circleLetters as letter, index (index)}
-          {@const active = selectedPath.includes(index)}
-          {@const point = position(index, circleLetters.length, active ? LETTER_BUBBLE_OUTWARD : 0)}
-          <g
-            transform={`translate(${point.x} ${point.y})`}
-            class="circle-letter [cursor:crosshair] transition-transform duration-[220ms] ease-[cubic-bezier(.34,1.56,.64,1)] motion-reduce:transition-none"
-            role="button"
-            tabindex="0"
-            aria-label={m.circle_letter({ letter }, { locale: settings.interfaceLocale })}
-            onpointerdown={(event) => {
-              event.stopPropagation();
-              startSwipe(event, index);
-            }}
-            onkeydown={(event) => {
-              if (event.key !== 'Enter' && event.key !== ' ') return;
-              event.preventDefault();
-              /* Enter submits a started word; Space (or Enter with nothing selected) adds this letter. */ if (
-                event.key === 'Enter' &&
-                selectedPath.length > 0
-              )
-                submitSelection();
-              else chooseLetter(index);
-            }}
+        <WordleKeyboard
+          language={settings.lang}
+          disabled={celebration}
+          ariaLabel={labels.hint}
+          onPress={pressLetter}
+          onRemove={removeTypedLetter}
+        />
+      </div>
+    {:else}
+      <div
+        class="circle-wheel relative flex-[0_0_clamp(230px,37svh,300px)] min-[580px]:flex-[0_0_clamp(230px,37svh,340px)] min-h-0 grid place-items-center border-t border-b border-[rgba(23,42,69,.16)]"
+      >
+        {#if selectedPath.length > 0}
+          <!-- A clicked word has no release to submit it, so it gets its own controls in the same corners. -->
+          <button
+            type="button"
+            class="btn-play btn-play-soft btn-play-sm wheel-start"
+            onclick={clearInput}
+            aria-label={labels.clear}><IconClose aria-hidden="true" /><span>{labels.clear}</span></button
           >
-            <circle
-              r="30"
-              class="[transform-box:fill-box] [transform-origin:center] [transition:transform_.18s_cubic-bezier(.34,1.56,.64,1),fill_.18s_ease,stroke_.18s_ease] motion-reduce:transition-none {active
-                ? 'fill-primary stroke-[#c98220] scale-[1.066667] dark:stroke-primary'
-                : 'fill-[#fffdf7] stroke-[#172a45] [stroke-width:2] dark:fill-[#172a45] dark:stroke-[#fffdf7]'}"
-            ></circle><text
-              text-anchor="middle"
-              dominant-baseline="central"
-              class="fill-[#172a45] font-['DM_Sans'] text-[20px] font-extrabold pointer-events-none">{letter}</text
+          <button
+            type="button"
+            class="btn-play btn-play-go btn-play-sm wheel-end"
+            onclick={submitSelection}
+            aria-label={labels.submit}><IconCheck aria-hidden="true" /><span>{labels.submit}</span></button
+          >
+        {:else}
+          <button
+            type="button"
+            class="btn-play btn-play-sun btn-play-sm wheel-start"
+            class:nudge={idleHintReady}
+            onclick={showIdleHint}
+            aria-label={labels.idleHint}><IconHint aria-hidden="true" /><span>{labels.idleHint}</span></button
+          >
+          <button
+            type="button"
+            class="btn-play btn-play-soft btn-play-round btn-play-sm wheel-end wheel-shuffle"
+            onclick={shuffleLetters}
+            aria-label={labels.shuffle}><IconShuffle aria-hidden="true" /></button
+          >
+        {/if}
+        <svg
+          bind:this={circleEl}
+          viewBox="0 0 292 292"
+          class="wheel-face [touch-action:none] overflow-visible select-none"
+          role="application"
+          aria-label={labels.hint}
+          onpointerdown={(event) => startSwipe(event)}
+          onpointermove={extendSwipe}
+        >
+          <circle
+            cx={CIRCLE}
+            cy={CIRCLE}
+            r={LETTER_RADIUS}
+            class="[fill:none] stroke-[#172a45] [stroke-width:1.1] opacity-[.28] dark:stroke-[#fffdf7]"
+          /><circle
+            cx={CIRCLE}
+            cy={CIRCLE}
+            r="68"
+            class="[fill:none] stroke-[#172a45] [stroke-width:1] opacity-[.12] dark:stroke-[#fffdf7]"
+          /><circle
+            cx={CIRCLE}
+            cy={CIRCLE}
+            r="47"
+            class="[fill:none] stroke-primary [stroke-width:1.8] opacity-90"
+          /><path
+            d="M124 146a22 22 0 1 0 44 0a22 22 0 1 1-44 0Z"
+            class="fill-[#172a45] opacity-[.83] dark:fill-[#fffdf7]"
+          />
+          <text
+            x={CIRCLE}
+            y="142"
+            text-anchor="middle"
+            class={`font-['DM_Serif_Display'] text-[13px] tracking-[.08em] fill-[rgba(23,42,69,.52)] dark:fill-[rgba(255,253,247,.55)] ${activeWord.length > 0 ? 'fill-[#c98220] dark:fill-primary' : "fill-[#a0621d] font-['DM_Sans'] text-[10.8px] font-extrabold tracking-[.08em]"}`}
+            >{coreReadout}</text
+          ><text
+            x={CIRCLE}
+            y="161"
+            text-anchor="middle"
+            class="fill-[rgba(23,42,69,.5)] font-['DM_Sans'] text-[5.8px] font-extrabold tracking-[.18em] dark:fill-[rgba(255,253,247,.55)]"
+            >{activeWord ? traceCaption : '·'}</text
+          >
+          {#if selectedPath.length > 1}<polyline
+              points={pathPoints()}
+              class="[fill:none] stroke-primary [stroke-linecap:round] [stroke-linejoin:round] [stroke-width:10] opacity-90"
+            />{/if}
+          {#each circleLetters as letter, index (index)}
+            {@const active = selectedPath.includes(index)}
+            {@const point = position(index, circleLetters.length, active ? LETTER_BUBBLE_OUTWARD : 0)}
+            <g
+              transform={`translate(${point.x} ${point.y})`}
+              class="circle-letter [cursor:crosshair] transition-transform duration-[220ms] ease-[cubic-bezier(.34,1.56,.64,1)] motion-reduce:transition-none"
+              role="button"
+              tabindex="0"
+              aria-label={m.circle_letter({ letter }, { locale: settings.interfaceLocale })}
+              onpointerdown={(event) => {
+                event.stopPropagation();
+                startSwipe(event, index);
+              }}
+              onkeydown={(event) => {
+                if (event.key !== 'Enter' && event.key !== ' ') return;
+                event.preventDefault();
+                /* Enter submits a started word; Space (or Enter with nothing selected) adds this letter. */ if (
+                  event.key === 'Enter' &&
+                  selectedPath.length > 0
+                )
+                  submitSelection();
+                else chooseLetter(index);
+              }}
             >
-          </g>
-        {/each}
-      </svg>
-    </div>
+              <circle
+                r="30"
+                class="[transform-box:fill-box] [transform-origin:center] [transition:transform_.18s_cubic-bezier(.34,1.56,.64,1),fill_.18s_ease,stroke_.18s_ease] motion-reduce:transition-none {active
+                  ? 'fill-primary stroke-[#c98220] scale-[1.066667] dark:stroke-primary'
+                  : 'fill-[#fffdf7] stroke-[#172a45] [stroke-width:2] dark:fill-[#172a45] dark:stroke-[#fffdf7]'}"
+              ></circle><text
+                text-anchor="middle"
+                dominant-baseline="central"
+                class="fill-[#172a45] font-['DM_Sans'] text-[20px] font-extrabold pointer-events-none">{letter}</text
+              >
+            </g>
+          {/each}
+        </svg>
+      </div>
+    {/if}
   {/if}
 </section>
 
@@ -1194,97 +1261,30 @@
     border-bottom-color: color-mix(in oklch, var(--sun) 55%, transparent);
   }
 
-  /* ---- HUD -------------------------------------------------------------------------- */
-  .circle-hud {
-    color: var(--ink);
+  /* ---- Points and the words still missing, between the corner buttons ------------------ */
+  .circle-top {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    flex: none;
+    justify-items: center;
+    gap: 0.45rem;
+    padding: 1.1rem 0.8rem 0.45rem;
   }
-  :global(html.dark) .circle-hud {
-    color: #fffdf7;
-  }
-  .hud-round {
-    border: 1.5px solid color-mix(in oklch, var(--ink) 35%, transparent);
-    border-radius: 5px 4px 6px 4px / 4px 6px 4px 5px;
-    background: color-mix(in oklch, #fffdf7 72%, transparent);
-    box-shadow: 1px 1px 0 color-mix(in oklch, var(--ink) 18%, transparent);
-  }
-  :global(html.dark) .hud-round {
-    border-color: rgba(255, 253, 247, 0.3);
-    background: rgba(23, 42, 69, 0.55);
-    box-shadow: 1px 1px 0 rgba(0, 0, 0, 0.3);
-  }
-  .hud-round-mark {
-    color: var(--clay);
-    font-family: 'DM Serif Display', serif;
-    font-size: 0.72rem;
-  }
-  :global(html.dark) .hud-round-mark {
-    color: var(--sun);
-  }
-  .hud-round b {
-    font-size: 0.7rem;
-    font-weight: 900;
-    letter-spacing: 0.03em;
-  }
-
-  .hud-pips i {
-    width: 0.42rem;
-    height: 0.42rem;
-    border: 1.5px solid color-mix(in oklch, var(--ink) 38%, transparent);
-    border-radius: 50%;
-    background: transparent;
-    transition:
-      background-color 0.2s ease,
-      border-color 0.2s ease,
-      scale 0.2s var(--ease-spring);
-  }
-  .hud-pips i.done {
-    border-color: color-mix(in oklch, var(--skill-play) 70%, var(--ink));
-    background: var(--skill-play);
-  }
-  .hud-pips i.next {
-    border-color: var(--sun);
-    box-shadow: 0 0 0 2px color-mix(in oklch, var(--sun) 28%, transparent);
-    animation: hud-pip 1.5s ease-in-out infinite;
-  }
-  :global(html.dark) .hud-pips i {
-    border-color: rgba(255, 253, 247, 0.38);
-  }
-  :global(html.dark) .hud-pips i.done {
-    border-color: var(--skill-play);
-  }
-  @keyframes hud-pip {
-    50% {
-      scale: 1.25;
+  /* On a phone the score line goes below the corner buttons, so a combo has room beside it. */
+  @media (max-width: 40rem) {
+    .circle-top {
+      gap: 1.1rem;
     }
   }
 
-  .hud-meter b {
-    font-size: 0.66rem;
-    font-weight: 900;
-    letter-spacing: 0.03em;
+  /* The squares grow with the free space, so a small crossword does not get lost on the board. */
+  .board-frame {
+    container-type: size;
   }
-  .hud-meter b span {
-    opacity: 0.5;
-  }
-  .hud-bar {
-    width: clamp(2.4rem, 10vw, 4.5rem);
-    height: 0.34rem;
-    overflow: hidden;
-    border: 1px solid color-mix(in oklch, var(--ink) 35%, transparent);
-    border-radius: 999px;
-    background: color-mix(in oklch, #fffdf7 55%, transparent);
-  }
-  :global(html.dark) .hud-bar {
-    border-color: rgba(255, 253, 247, 0.3);
-    background: rgba(23, 42, 69, 0.5);
-  }
-  .hud-bar i {
-    display: block;
-    width: calc(var(--fill, 0) * 100%);
-    height: 100%;
-    border-radius: inherit;
-    background: linear-gradient(90deg, var(--sun), var(--skill-play));
-    transition: width 0.3s var(--ease-out);
+  [data-circle-grid] {
+    --cell-size: clamp(1.6rem, min(calc(100cqi / var(--cols)), calc(100cqb / var(--rows))), 3.4rem);
+    grid-template-columns: repeat(var(--cols), var(--cell-size));
   }
 
   /* ---- Crossword cells --------------------------------------------------------------- */
@@ -1354,7 +1354,7 @@
     z-index: 2;
     color: rgba(23, 42, 69, 0.55);
     font-family: 'DM Sans', sans-serif;
-    font-size: clamp(0.34rem, 1.4vw, 0.48rem);
+    font-size: max(0.5rem, calc(var(--cell-size) * 0.24));
     font-weight: 900;
     letter-spacing: 0;
     line-height: 1;
@@ -1465,38 +1465,51 @@
     }
   }
 
-  /* A little rubber stamp on the card's corner: the mode's own name. */
-  .clue-stamp {
-    position: absolute;
-    top: -0.5rem;
-    right: 0.55rem;
-    z-index: 2;
-    padding: 0.08rem 0.34rem;
-    border: 1.5px solid color-mix(in oklch, var(--clay) 65%, transparent);
-    border-radius: 3px;
-    background: color-mix(in oklch, #fffdf7 92%, transparent);
-    color: var(--clay);
+  .clue-text {
+    margin: 0;
+    max-width: 32rem;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.35;
+    text-align: center;
+    text-wrap: balance;
+    animation: clue-in 0.22s var(--ease-out);
+  }
+  .clue-blanks {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.25rem;
+    font-size: 1.25rem;
+    letter-spacing: 0;
+  }
+  .clue-blanks i {
+    display: grid;
+    place-items: center;
+    width: 1.15em;
+    height: 1.35em;
+    border-bottom: 3px solid color-mix(in srgb, var(--text) 35%, transparent);
+    font-style: normal;
+  }
+  .clue-blanks .typed {
+    border-color: var(--sun);
+    color: var(--text);
+    animation: cell-pop 0.2s var(--ease-spring);
+  }
+  .clue-bonus {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.18rem 0.6rem;
+    border: 2px solid var(--sun);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--sun) 20%, var(--surface));
+    color: var(--text);
     font-family: 'DM Sans', sans-serif;
-    font-size: 0.46rem;
-    font-weight: 900;
-    letter-spacing: 0.12em;
-    line-height: 1.4;
-    text-transform: uppercase;
-    rotate: -2.5deg;
-    opacity: 0.85;
-    animation: stamp-in 0.22s var(--ease-spring);
-  }
-  :global(html.dark) .clue-stamp {
-    border-color: color-mix(in oklch, var(--sun) 65%, transparent);
-    background: #213a5d;
-    color: var(--sun);
-  }
-  @keyframes stamp-in {
-    from {
-      opacity: 0;
-      scale: 1.5;
-      rotate: -8deg;
-    }
+    font-size: 0.8125rem;
+    font-weight: 800;
+    letter-spacing: 0;
+    animation: play-pop 0.35s var(--ease-spring);
   }
   .clue-line {
     animation: clue-in 0.22s var(--ease-out);
@@ -1508,39 +1521,22 @@
     }
   }
 
-  /* ---- Round-end card --------------------------------------------------------------- */
-  .round-end-card {
-    color: var(--color-success);
-    animation: completion-in 0.24s cubic-bezier(0.23, 1, 0.32, 1) both;
+  /* ---- Round end -------------------------------------------------------------------- */
+  .circle-over {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    display: grid;
+    align-content: center;
+    min-height: 0;
+    padding: 0.6rem 0.8rem max(0.9rem, env(safe-area-inset-bottom));
+    overflow-y: auto;
   }
-  .round-end-progress {
-    color: var(--ink);
-    font-family: 'DM Sans', sans-serif;
-    font-size: 0.66rem;
+  .round-time {
+    margin: 0;
+    font-size: 0.875rem;
     font-weight: 800;
-    letter-spacing: 0.04em;
-  }
-  :global(html.dark) .round-end-progress {
-    color: rgba(255, 253, 247, 0.8);
-  }
-  .round-end-chips i {
-    padding: 0.04rem 0.3rem;
-    border: 1px solid rgba(52, 130, 77, 0.4);
-    border-radius: 999px;
-    background: rgba(52, 130, 77, 0.1);
-    font-family: 'DM Sans', sans-serif;
-    font-size: 0.56rem;
-    font-style: normal;
-    font-weight: 900;
-    letter-spacing: 0.04em;
-  }
-  @media (max-width: 579px) {
-    .round-end-card {
-      gap: 0.4rem;
-    }
-    .round-end-chips {
-      display: none;
-    }
+    font-variant-numeric: tabular-nums;
   }
 
   /* ---- Keyboard / wheel trays -------------------------------------------------------- */
@@ -1550,21 +1546,79 @@
   :global(html.dark) .circle-keyboard {
     background: color-mix(in oklch, #172a45 92%, transparent);
   }
-  /* Index-card tabs along the keyboard's top edge. */
-  .circle-keyboard::before {
-    content: '';
+  /* The keys measure their own container, so they need its width given. */
+  .circle-keyboard > :global(.wordle-keyboard) {
+    width: 100%;
+  }
+  .definitions-hint {
+    justify-self: end;
+    margin: 0 0.8rem 0.5rem;
+  }
+  /* The letters stand a little outside the drawing's box, so it stays smaller than its tray. */
+  .circle-wheel {
+    container-type: size;
+  }
+  .wheel-face {
+    width: min(82cqi, 88cqb, 20rem);
+  }
+  .wheel-start,
+  .wheel-end {
     position: absolute;
-    top: 0;
-    left: 9%;
-    right: 9%;
-    height: 0.28rem;
-    background: repeating-linear-gradient(
-      90deg,
-      color-mix(in oklch, var(--skill-play) 38%, transparent) 0 0.9rem,
-      transparent 0.9rem 1.5rem
-    );
-    pointer-events: none;
-    opacity: 0.8;
+    inset-block-end: 0.7rem;
+    z-index: 2;
+  }
+  .wheel-start {
+    inset-inline-start: 0.7rem;
+  }
+  .wheel-end {
+    inset-inline-end: 0.7rem;
+  }
+  /* On the narrowest phones the outer letters need the corners, so the icons have to do. */
+  @media (max-width: 24rem) {
+    .wheel-start span,
+    .wheel-end span {
+      display: none;
+    }
+  }
+  .wheel-shuffle {
+    width: 2.6rem;
+    height: 2.6rem;
+  }
+  .wheel-shuffle :global(svg) {
+    width: 1.3rem;
+    height: 1.3rem;
+  }
+
+  /* A wide but low window has no height for both: clue and letters go beside the crossword. */
+  @media (min-width: 60rem) and (max-height: 47.5rem) {
+    .circle-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      grid-template-rows: auto auto minmax(0, 1fr);
+    }
+    .circle-top,
+    .circle-over {
+      grid-column: 1 / -1;
+    }
+    .circle-over {
+      grid-row: 2 / -1;
+    }
+    .circle-board-area {
+      grid-row: 2 / -1;
+    }
+    .circle-keyboard,
+    .circle-wheel {
+      align-content: center;
+      border-block: 0;
+    }
+  }
+  .nudge {
+    animation: hint-nudge 1.6s ease-in-out infinite;
+  }
+  @keyframes hint-nudge {
+    50% {
+      scale: 1.08;
+    }
   }
   .circle-wheel {
     background:
@@ -1580,10 +1634,11 @@
   @media (prefers-reduced-motion: reduce) {
     .cell-letter.is-typing,
     .clue-card,
-    .clue-stamp,
-    .clue-line,
-    .hud-pips i.next,
-    .round-end-card {
+    .clue-text,
+    .clue-bonus,
+    .clue-blanks .typed,
+    .nudge,
+    .clue-line {
       animation: none;
     }
   }

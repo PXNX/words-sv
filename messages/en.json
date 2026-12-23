@@ -1656,5 +1656,6 @@
   "run_stars_one": "A good start!",
   "run_stars_two": "Nicely done!",
   "run_stars_three": "Brilliant!",
-  "run_again": "Another round"
+  "run_again": "Another round",
+  "circle_bonus": "Bonus word"
 }
