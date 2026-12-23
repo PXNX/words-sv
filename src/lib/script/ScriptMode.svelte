@@ -3,9 +3,8 @@
   at a time. Every letter is a card with its name (tap to hear it) and its Latin reading; the sheet's
   quiz asks each of them once, in a random direction, and earns the sheet a medal.
 
-  The screen is staged as a writing desk: a faint paper-and-ink scene sits behind the trainer, an
-  open copybook and an inkwell with a brush flank it on wide screens, and the cards are cut like
-  paper tiles. The rounds themselves are pure (scriptQuiz.ts).
+  The cards are cut like paper tiles, and a tap spreads a drop of ink behind the letter. The rounds
+  themselves are pure (scriptQuiz.ts).
 -->
 <script lang="ts">
   import { tick, untrack } from 'svelte';
@@ -205,44 +204,6 @@
   class="script relative isolate flex-1 min-h-0 overflow-y-auto w-full px-[clamp(1rem,5vw,2rem)] pb-6"
   data-script={language}
 >
-  <!-- The desk: an open copybook, an inkwell and a brush drawn in the app palette. -->
-  <div
-    class="script-desk absolute inset-x-0 top-0 z-[-1] h-[clamp(12rem,34vw,20rem)] overflow-hidden opacity-50 pointer-events-none"
-    aria-hidden="true"
-  >
-    <svg viewBox="0 0 720 320" preserveAspectRatio="xMidYMin slice" focusable="false">
-      <path d="M0 306H720" class="desk-edge" />
-      <g class="desk-book">
-        <path d="M36 186q74-20 148 0v104q-74-18-148 0Z" class="desk-paper" />
-        <path d="M184 186q74-20 148 0v104q-74-18-148 0Z" class="desk-paper desk-paper-2" />
-        <path d="M184 186v104" class="desk-spine" />
-        <path d="M52 208q58-12 116 0M52 230q58-12 116 0M52 252q58-12 116 0M52 274q58-12 116 0" class="desk-rule" />
-        <path d="M200 208q58-12 116 0M200 230q58-12 116 0M200 252q58-12 116 0M200 274q58-12 116 0" class="desk-rule" />
-        <path d="M66 232q10-18 20 0t20 0" class="desk-stroke" />
-        <path d="M214 232q10-18 20 0t20 0" class="desk-stroke desk-stroke-accent" />
-        <path d="M66 258q14 8 28 0" class="desk-stroke desk-stroke-soft" />
-        <path d="M218 258q10-14 20 0t20 0" class="desk-stroke desk-stroke-soft" />
-      </g>
-      <g class="desk-bottle">
-        <path d="M566 232h40v16q0 34-20 34t-20-34Z" class="desk-glass" />
-        <path d="M560 258q26-8 52 0v10q0 18-26 18t-26-18Z" class="desk-inkfill" />
-        <rect x="570" y="216" width="32" height="14" rx="6" class="desk-cork" />
-        <ellipse cx="586" cy="232" rx="20" ry="5" class="desk-glass-top" />
-        <path d="M574 246h24" class="desk-glass-glint" />
-      </g>
-      <g class="desk-brush">
-        <path d="M430 302L606 190" class="desk-handle" />
-        <path d="M606 190l20-12 14 8-20 12Z" class="desk-ferrule" />
-        <path d="M622 198q14 10 10 24q-18-4-24-18Z" class="desk-bristle" />
-      </g>
-      <path d="M520 292q7 12 0 17q-7-5 0-17Z" class="desk-drop" />
-      <circle cx="392" cy="276" r="3.2" class="desk-drop desk-drop-soft" />
-      <circle cx="662" cy="176" r="3" class="desk-drop desk-drop-soft" />
-      <path d="M354 128l3 8 8 3-8 3-3 8-3-8-8-3 8-3Z" class="desk-spark" />
-      <path d="M472 92l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" class="desk-spark desk-spark-soft" />
-    </svg>
-  </div>
-
   {#if !info?.letters.length}
     <div class="script-empty panel-play">
       <h1 class="sr-only">{m.mode_script({}, locale)}</h1>
@@ -252,22 +213,6 @@
     </div>
   {:else}
     <div class="script-theatre">
-      <!-- The wings are set dressing: a copybook on one side, an inkwell and brush on the other. -->
-      <aside class="script-wing hidden" aria-hidden="true">
-        <div
-          class="script-wing-card script-book w-full grid gap-2 px-[0.55rem] pt-[0.65rem] pb-[0.8rem] rotate-[-2.5deg]"
-        >
-          <ul class="script-book-rows grid gap-[0.3rem] m-0 p-0 list-none">
-            {#each sheet.slice(0, 5) as letter (letter.letter)}
-              <li class="script-book-row flex items-baseline justify-between gap-[0.2rem] pb-[0.12rem]">
-                <span class="script-book-letter text-[1.15rem] leading-none" lang={language}>{letter.letter}</span>
-                <span class="text-[0.75rem] font-extrabold opacity-60">{letter.latin}</span>
-              </li>
-            {/each}
-          </ul>
-        </div>
-      </aside>
-
       <div class="script-panel">
         <header class="script-header">
           <h1>{stage === 'learn' ? m.script_learn({}, locale) : m.script_quiz({}, locale)}</h1>
@@ -417,42 +362,20 @@
           </RunResult>
         {/if}
       </div>
-
-      <aside class="script-wing hidden" aria-hidden="true">
-        <div
-          class="script-wing-card script-ink w-full grid justify-items-center gap-[0.4rem] px-2 py-[0.8rem] rotate-[2.5deg]"
-        >
-          <svg viewBox="0 0 80 80" focusable="false">
-            <path d="M38 22h20v8q0 22-10 22t-10-22Z" class="desk-glass" />
-            <path d="M34 40q14-5 28 0v6q0 12-14 12t-14-12Z" class="desk-inkfill" />
-            <rect x="40" y="14" width="16" height="9" rx="4" class="desk-cork" />
-            <ellipse cx="48" cy="22" rx="10" ry="3" class="desk-glass-top" />
-            <path d="M8 70L60 38" class="desk-handle" />
-            <path d="M60 38l10-6 7 4-10 6Z" class="desk-ferrule" />
-            <path d="M67 42q7 5 5 12q-9-2-12-9Z" class="desk-bristle" />
-            <circle cx="22" cy="52" r="2.2" class="desk-drop" />
-            <circle cx="30" cy="60" r="1.6" class="desk-drop desk-drop-soft" />
-          </svg>
-        </div>
-      </aside>
     </div>
   {/if}
 </main>
 
 <style>
-  /* ---- the writing desk: palette ------------------------------------------------------------
-     The trainer is a desk scene: warm paper, ink lines, a copybook and an inkwell. The two skill
-     accents are used sparingly (read = clay for the copybook, words = sun for ink and sparks),
-     and dark mode repaints the same shapes instead of inverting the whole page. */
+  /* ---- palette: warm paper and ink lines ----------------------------------------------------
+     Dark mode repaints the same shapes instead of inverting the whole page. */
   .script {
     --desk-paper: #fffdf7;
     --desk-paper-2: #f6eddb;
     --desk-rule: rgba(23, 42, 69, .22);
     --desk-ink: #172a45;
     --desk-ink-soft: rgba(23, 42, 69, .6);
-    --desk-accent: var(--skill-read, #a45e38);
     --desk-sun: var(--skill-words, #e6a527);
-    --desk-shadow: rgba(23, 42, 69, .14);
     font-family: 'DM Sans', sans-serif;
   }
   :global(html.dark) .script {
@@ -461,110 +384,6 @@
     --desk-rule: rgba(255, 253, 247, .22);
     --desk-ink: #fffdf7;
     --desk-ink-soft: rgba(255, 253, 247, .6);
-    --desk-shadow: rgba(0, 0, 0, .32);
-  }
-
-  /* ---- the desk scene behind the trainer ----------------------------------------------------- */
-  .script-desk {
-    -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent);
-    mask-image: linear-gradient(180deg, #000 55%, transparent);
-  }
-  :global(html.dark) .script-desk {
-    opacity: 0.42;
-  }
-  .script-desk svg {
-    width: 100%;
-    height: 100%;
-  }
-  .desk-edge {
-    stroke: var(--desk-rule);
-    stroke-width: 2;
-  }
-  .desk-paper {
-    fill: var(--desk-paper);
-    stroke: var(--desk-ink);
-    stroke-width: 2;
-    stroke-linejoin: round;
-  }
-  .desk-paper-2 {
-    fill: var(--desk-paper-2);
-  }
-  .desk-spine {
-    stroke: var(--desk-ink-soft);
-    stroke-width: 1.5;
-  }
-  .desk-rule {
-    fill: none;
-    stroke: var(--desk-rule);
-    stroke-width: 1.3;
-  }
-  .desk-stroke {
-    fill: none;
-    stroke: var(--desk-ink);
-    stroke-width: 2.4;
-    stroke-linecap: round;
-    opacity: 0.5;
-  }
-  .desk-stroke-accent {
-    stroke: var(--desk-accent);
-    opacity: 0.7;
-  }
-  .desk-stroke-soft {
-    opacity: 0.25;
-  }
-  .desk-glass {
-    fill: color-mix(in oklch, var(--desk-paper) 70%, transparent);
-    stroke: var(--desk-ink);
-    stroke-width: 2;
-  }
-  .desk-glass-top {
-    fill: var(--desk-paper);
-    stroke: var(--desk-ink);
-    stroke-width: 1.6;
-  }
-  .desk-glass-glint {
-    stroke: var(--desk-paper);
-    stroke-width: 2;
-    stroke-linecap: round;
-    opacity: 0.8;
-  }
-  .desk-inkfill {
-    fill: var(--desk-ink);
-    opacity: 0.82;
-  }
-  .desk-cork {
-    fill: var(--desk-accent);
-    stroke: var(--desk-ink);
-    stroke-width: 1.6;
-  }
-  .desk-handle {
-    stroke: var(--desk-ink);
-    stroke-width: 5;
-    stroke-linecap: round;
-  }
-  .desk-ferrule {
-    fill: var(--desk-sun);
-    stroke: var(--desk-ink);
-    stroke-width: 1.6;
-    stroke-linejoin: round;
-  }
-  .desk-bristle {
-    fill: var(--desk-ink);
-    opacity: 0.8;
-  }
-  .desk-drop {
-    fill: var(--desk-ink);
-    opacity: 0.55;
-  }
-  .desk-drop-soft {
-    opacity: 0.28;
-  }
-  .desk-spark {
-    fill: var(--desk-sun);
-    opacity: 0.8;
-  }
-  .desk-spark-soft {
-    opacity: 0.45;
   }
 
   /* ---- layout ------------------------------------------------------------------------------- */
@@ -999,33 +818,6 @@
     text-transform: none;
   }
 
-  /* ---- wings: the copybook and the inkwell -------------------------------------------------- */
-  .script-wing-card {
-    border: 2px solid var(--play-line, #172a45);
-    background: var(--desk-paper);
-    box-shadow: 4px 4px 0 var(--desk-shadow);
-    color: var(--desk-ink);
-  }
-  :global(html.dark) .script-wing-card {
-    border-color: rgba(255, 253, 247, 0.45);
-  }
-  .script-book {
-    border-radius: 12px 8px 12px 9px / 9px 12px 8px 12px;
-  }
-  .script-book-row {
-    border-bottom: 1px dashed var(--desk-rule);
-  }
-  .script-book-letter {
-    font-family: var(--font-display, 'DM Serif Display', serif);
-  }
-  .script-ink {
-    border-radius: 10px 14px 9px 13px / 13px 9px 14px 10px;
-  }
-  .script-ink svg {
-    width: 4.2rem;
-    height: auto;
-  }
-
   /* ---- motion ------------------------------------------------------------------------------- */
   @keyframes script-ink-drop {
     0% {
@@ -1085,7 +877,7 @@
     }
   }
 
-  /* ---- wide screens: the wings appear ------------------------------------------------------- */
+  /* ---- wide screens: five letters to a row -------------------------------------------------- */
   @media (min-width: 700px) {
     .script-grid {
       grid-template-columns: repeat(5, 1fr);
@@ -1124,17 +916,6 @@
   @media (min-width: 1024px) {
     .script {
       padding-block-start: 1.2rem;
-    }
-    .script-theatre {
-      grid-template-columns: 7rem minmax(0, 1fr) 7rem;
-      align-items: start;
-    }
-    .script-wing {
-      position: sticky;
-      top: 3.5rem;
-      display: grid;
-      justify-items: center;
-      margin-block-start: 3.5rem;
     }
   }
 
