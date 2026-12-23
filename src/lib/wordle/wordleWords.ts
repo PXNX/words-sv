@@ -23,9 +23,9 @@ export function evaluateWordleGuess(answer: string, guess: string): WordleMark[]
   const normalizedGuess = normalizePlayableWord(guess);
   if (
     [...normalizedAnswer].length !== [...normalizedGuess].length ||
-    ![3, 4, 5, 6, 7].includes([...normalizedAnswer].length)
+    ![2, 3, 4, 5, 6, 7].includes([...normalizedAnswer].length)
   )
-    throw new Error('Wordle words must contain three to seven letters.');
+    throw new Error('Wordle words must contain two to seven letters.');
 
   const marks: WordleMark[] = Array([...normalizedAnswer].length).fill('absent');
   const remaining = [...normalizedAnswer];
