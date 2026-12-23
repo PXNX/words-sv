@@ -11,7 +11,7 @@
   const voices = voiceEngineIds.map((id) => voiceEngines[id]).filter((engine) => engine.model || engine.licence);
 </script>
 
-<LegalPage title="Quellen und Dank" kicker="Worauf WordCircle aufbaut">
+<LegalPage title="Quellen und Dank" kicker="Worauf WordCircle aufbaut" lang="de">
   <p>
     WordCircle läuft auf deinem Gerät und nutzt dafür die Arbeit vieler anderer. Hier steht, was von wem stammt und
     unter welcher Lizenz.

@@ -2,7 +2,12 @@
   import type { Snippet } from 'svelte';
   import { operator } from '#lib/legal/operator.js';
 
-  let { title, kicker, children }: { title: string; kicker: string; children: Snippet } = $props();
+  let {
+    title,
+    kicker,
+    lang = 'en',
+    children,
+  }: { title: string; kicker: string; lang?: string; children: Snippet } = $props();
 </script>
 
 <svelte:head>
@@ -12,7 +17,7 @@
 <!-- The legal pages are written in English for every interface language; German law still governs them. -->
 <section
   class="legal-page flex-1 min-h-0 m-0 px-[clamp(1rem,5vw,2rem)] pb-[clamp(1rem,5vw,2rem)] pt-[clamp(2.9rem,10vw,3.6rem)] overflow-x-hidden overflow-y-auto bg-transparent"
-  lang="en"
+  {lang}
   dir="ltr"
   aria-label={title}
 >
@@ -24,9 +29,13 @@
   </h1>
   <article class="panel-play mt-[1.2rem] mx-auto max-w-[40rem] px-[clamp(.9rem,4vw,1.4rem)] py-4">
     {@render children()}
-    <p class="legal-updated">Last updated: {operator.updated}</p>
+    <p class="legal-updated" lang="en">Last updated: {operator.updated}</p>
   </article>
-  <nav class="mt-4 flex justify-center gap-4 text-[.84rem] font-extrabold" aria-label="Legal">
+  <nav
+    class="mt-4 flex flex-wrap justify-center gap-x-4 gap-y-2 text-[.84rem] font-extrabold"
+    aria-label="Legal"
+    lang="en"
+  >
     <a href="/imprint">Legal notice</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/withdrawal"
       >Withdrawal</a
     >
@@ -63,6 +72,7 @@
   .legal-page :global(ul) {
     margin: 0 0 0.45rem;
     padding-inline-start: 1.1rem;
+    list-style: disc;
   }
   .legal-page :global(a) {
     color: var(--color-accent);
