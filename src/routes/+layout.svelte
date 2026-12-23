@@ -4,7 +4,7 @@
   import { resolve } from '$app/paths';
   // resolve() is overloaded per route; past 25 routes TS can no longer match a union path against it.
   const resolvePath = resolve as (path: Path) => string;
-  import { goto, onNavigate } from '$app/navigation';
+  import { afterNavigate, goto, onNavigate } from '$app/navigation';
   import { page, updated } from '$app/state';
   import { onMount } from 'svelte';
   import { startModeTimer, stopModeTimer } from '#lib/stats/telemetry.js';
@@ -156,6 +156,15 @@
     });
   });
 
+  // After a client-side navigation the focused link is gone and focus falls back to <body>, so
+  // keyboard and screen-reader users restart from the top of the document. Only that case is
+  // taken over: a dialog or input that focused itself on the new page keeps its focus.
+  afterNavigate((navigation) => {
+    if (navigation.type === 'popstate') return;
+    if (document.activeElement !== document.body) return;
+    document.querySelector<HTMLElement>('main.game-shell')?.focus({ preventScroll: true });
+  });
+
   // Badges bring character items: check at startup and whenever a mode moves the streak (each one
   // does after practice). Language items unlock from the words practised in each language.
   $effect(() => {
@@ -259,7 +268,7 @@
   {#if !hydrated}
     <StartupLoader />
   {:else}
-    <main class="game-shell">
+    <main class="game-shell" tabindex="-1">
       <section
         class="game-paper"
         class:paper-wide={isHome}
@@ -383,6 +392,10 @@
   }
   :global(html.dark .game-shell) {
     background-color: #213a5d;
+  }
+  /* Focused programmatically after a navigation, not a control: no ring around the whole page. */
+  :global(.game-shell:focus) {
+    outline: none;
   }
   .game-paper {
     position: relative;
