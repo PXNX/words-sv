@@ -3,7 +3,7 @@
   import { vocabScore } from '#lib/games/groupGameRules.js';
   import { recordAnswer } from '#lib/profile/cosmetics.svelte.js';
   import { onMount, tick, untrack } from 'svelte';
-  import { playSuccessSound, playErrorSound } from '#lib/feedback/sounds.js';
+  import { playComboSound, playErrorSound } from '#lib/feedback/sounds.js';
   import { settings } from '#lib/state/settings.svelte.js';
   import { spokenWord, wordPools, wordDefinitions } from '#lib/data/vocabulary.js';
   import { m } from '#lib/paraglide/messages.js';
@@ -35,6 +35,9 @@
   import IconClose from '~icons/material-symbols/close-rounded';
   import IconVolume from '~icons/material-symbols/volume-up-rounded';
   import GenderedWord from '#lib/learn/GenderedWord.svelte';
+  import { PlayRun } from '#lib/play/run.svelte.js';
+  import RunHud from '#lib/play/RunHud.svelte';
+  import RunResult from '#lib/play/RunResult.svelte';
   import SessionDots, { type DotState } from '#lib/learn/SessionDots.svelte';
   import { gradeFromAnswer, type Grade } from '#lib/review/scheduler.js';
   import type { ReviewProgress } from '#lib/vocab/spacedRepetition.js';
@@ -78,7 +81,6 @@
     again: m.learning_again({}, { locale: settings.interfaceLocale }),
     hard: m.learning_hard({}, { locale: settings.interfaceLocale }),
     known: m.learning_known({}, { locale: settings.interfaceLocale }),
-    recapTitle: m.vocab_recap_title({}, { locale: settings.interfaceLocale }),
     recapScore: (correct: number, total: number) =>
       m.vocab_recap_score({ correct, total }, { locale: settings.interfaceLocale }),
     recapTricky: m.vocab_recap_tricky({}, { locale: settings.interfaceLocale }),
@@ -154,6 +156,7 @@
   $effect(() => {
     if (sessionDone) endGroupRun();
   });
+  const run = new PlayRun();
   let sessionId = $state(0);
   let attempted = $state<string[]>([]);
   let tricky = $state<string[]>([]);
@@ -346,6 +349,7 @@
     repairCount = 0;
     repairDone = false;
     firstKinds = {};
+    run.restart();
     sessionId += 1;
   }
   function startSection() {
@@ -516,8 +520,9 @@
     recordReview(settings.lang, word, correct, 'vocab', Date.now(), grade, {
       presentation: { image: Boolean(currentPicture), animation: false },
     });
+    const combo = run.answer(correct ? (shaky ? 0.6 : 1) : 0);
     if (correct) {
-      playSuccessSound(settings.sound, 'vocab');
+      playComboSound(settings.sound, combo);
       // The repair reward qualifies the day itself; a normal event would race its sync.
       if (!(repairMode && repairAvailable)) void settings.recordStreak('vocab_correct');
     } else {
@@ -572,6 +577,9 @@
   }
   function finishSession() {
     cancelSpeech();
+    // Only a fresh round of six words can be compared with others; the short ones after it have no record.
+    const fresh = !dueMode && !repairMode && section.length === 6;
+    run.finish(fresh ? `vocab:${settings.lang}:${settings.vocabularyLevel}` : undefined);
     sessionDone = true;
   }
   function continueLearning() {
@@ -640,7 +648,7 @@
 <svelte:window onkeydown={handleKeydown} />
 
 <section
-  class="quiz-stage flex-1 min-h-0 grid justify-items-center gap-4 p-[clamp(1rem,4vw,2rem)] overflow-x-hidden overflow-y-auto bg-[color:#ede4d5] dark:bg-[color:#213a5d] bg-[image:radial-gradient(circle_at_50%_15%,rgba(230,165,39,.18),transparent_34%),linear-gradient(rgba(23,42,69,.018)_1px,transparent_1px),linear-gradient(90deg,rgba(23,42,69,.018)_1px,transparent_1px)] bg-[length:auto,24px_24px,24px_24px]"
+  class="quiz-stage flex-1 min-h-0 grid grid-cols-[minmax(0,1fr)] justify-items-center gap-4 p-[clamp(1rem,4vw,2rem)] overflow-x-hidden overflow-y-auto bg-[color:#ede4d5] dark:bg-[color:#213a5d] bg-[image:radial-gradient(circle_at_50%_15%,rgba(230,165,39,.18),transparent_34%),linear-gradient(rgba(23,42,69,.018)_1px,transparent_1px),linear-gradient(90deg,rgba(23,42,69,.018)_1px,transparent_1px)] bg-[length:auto,24px_24px,24px_24px]"
   aria-label={labels.title}
 >
   <header class="flex items-end justify-center gap-[.6rem]">
@@ -666,6 +674,7 @@
       size="sm"
     />
   </header>
+  {#if audioReady && !sessionDone && currentWord}<RunHud {run} />{/if}
   {#if audioReady && repairMode && !sessionDone}
     <div class="w-[min(100%,28rem)] grid gap-[.3rem] px-[.9rem] py-[.65rem] panel-play text-center" aria-live="polite">
       <p class="m-0 text-accent text-[.8125rem] font-black tracking-[.12em] uppercase">{labels.repairTitle}</p>
@@ -706,12 +715,9 @@
       </div>
     </div>
   {:else if sessionDone}
-    <div
-      class="recap w-[min(100%,28rem)] grid justify-items-center gap-[.7rem] p-[clamp(1.2rem,6vw,2rem)] panel-play text-center"
-    >
+    <RunResult {run}>
       {#if firstTry.length}<PhysicsTiles mode="rain" letters={[...(firstTry[0] ?? '')].slice(0, 9)} size={30} />{/if}
-      <p class="m-0 text-accent text-[.8125rem] font-black tracking-[.12em] uppercase">{labels.recapTitle}</p>
-      <p class="m-0 text-base-content font-['DM_Serif_Display'] text-[clamp(1.3rem,6vw,1.9rem)] leading-[1.15]">
+      <p class="m-0 text-base-content/70 text-[.9rem] font-extrabold">
         {labels.recapScore(firstTry.length, attempted.length)}
       </p>
       {#if tricky.length}
@@ -725,14 +731,18 @@
               {displayWord(word)}
             </li>{/each}
         </ul>
-        <button type="button" class="btn-play btn-play-ink" onclick={startTricky}
-          >{labels.recapPractise(tricky.length)}</button
-        >
       {:else}
         <p class="m-0 text-success text-[.9rem] font-extrabold">{labels.recapNone}</p>
       {/if}
-      <button type="button" class="btn-play btn-play-soft" onclick={startSection}>{labels.recapNew}</button>
-    </div>
+      {#snippet actions()}
+        {#if tricky.length}<button type="button" class="btn-play btn-play-go" onclick={startTricky}
+            >{labels.recapPractise(tricky.length)}</button
+          >{/if}
+        <button type="button" class="btn-play {tricky.length ? 'btn-play-soft' : 'btn-play-go'}" onclick={startSection}
+          >{labels.recapNew}</button
+        >
+      {/snippet}
+    </RunResult>
   {:else if !currentWord}
     <div
       class="max-w-[24rem] m-0 p-[1.2rem] border border-accent/42 bg-[rgba(255,253,247,.8)] text-accent text-[.9rem] font-bold leading-[1.45] text-center"
@@ -976,7 +986,7 @@
   /* One height for every kind of card, before and after the answer. */
   .quiz-card {
     width: min(100%, 28rem);
-    height: 13.2rem;
+    height: clamp(13.2rem, 29svh, 17rem);
     display: grid;
     align-content: center;
     justify-items: center;
@@ -1274,14 +1284,6 @@
   .quiz-tile:focus-visible {
     outline: 3px dashed var(--sun);
     outline-offset: 3px;
-  }
-  .recap {
-    position: relative;
-    overflow: hidden;
-  }
-  .recap > :global(:not(.physics-tiles)) {
-    position: relative;
-    z-index: 1;
   }
   :global(html.dark) .quiz-type input {
     border-color: var(--ink-deep);

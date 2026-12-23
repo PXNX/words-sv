@@ -292,7 +292,6 @@
   "today_marked": "{count} واژه را علامت زدی — آن‌ها را مرور کن",
   "today_done": "برای امروز همه‌چیز انجام شد.",
   "today_start": "شروع",
-  "vocab_recap_title": "دوره تمام شد",
   "vocab_recap_score": "{correct} از {total} واژه در اولین تلاش درست بود.",
   "vocab_recap_tricky": "این واژه‌ها به یک دوره دیگر نیاز دارند",
   "vocab_recap_practise": "تمرین {count} واژه دشوار",

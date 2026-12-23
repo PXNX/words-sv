@@ -236,7 +236,6 @@
   "today_marked": "Ты отметил {count} слов — повтори их",
   "today_done": "На сегодня всё сделано.",
   "today_start": "Начать",
-  "vocab_recap_title": "Круг завершён",
   "vocab_recap_score": "{correct} из {total} слов верно с первой попытки.",
   "vocab_recap_tricky": "Эти слова нужно повторить ещё раз",
   "vocab_recap_practise": "Повторить сложные слова ({count})",

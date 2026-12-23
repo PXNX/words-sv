@@ -45,6 +45,17 @@ export function playSuccessSound(enabled: boolean, kind: SuccessSound) {
   haptic('success');
 }
 
+// A pentatonic ladder: every right answer in a row sounds one step higher and never out of tune.
+const comboSteps = [0, 2, 4, 7, 9, 12, 14, 16];
+
+/** The sound of a right answer inside a round, higher with every one in a row (`combo` starts at 1). */
+export function playComboSound(enabled: boolean, combo: number) {
+  const step = comboSteps[Math.min(comboSteps.length, Math.max(1, combo)) - 1]!;
+  const root = 523.25 * 2 ** (step / 12);
+  playNotes(enabled, combo >= 7 ? [root, root * 1.26, root * 1.5] : [root, root * 1.5]);
+  haptic('success');
+}
+
 export function playErrorSound(enabled: boolean, kind: ErrorSound) {
   playNotes(enabled, errorNoteSets[kind]);
   haptic('error');

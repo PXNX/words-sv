@@ -357,7 +357,6 @@
   "invite_preview_caption": "Deine Figur, dein Name und die Stufen, die du in deinen Sprachen erreicht hast.",
   "profile_levels_title": "Deine Stufen",
   "profile_levels_none": "Noch keine Stufe – übe ein paar Wörter, dann erscheint sie hier.",
-  "vocab_recap_title": "Runde geschafft",
   "vocab_recap_score": "{correct} von {total} Wörtern gleich beim ersten Mal richtig.",
   "vocab_recap_tricky": "Diese Wörter brauchen noch eine Runde",
   "vocab_recap_practise": "Die {count} schwierigen Wörter üben",
@@ -1648,5 +1647,14 @@
   "room_not_in_list": "Dieses Wort kenne ich nicht",
   "room_shuffle": "Buchstaben mischen",
   "room_draw": "Zeichne dieses Wort",
-  "room_tie": "Unentschieden!"
+  "room_tie": "Unentschieden!",
+  "run_points": "Punkte",
+  "run_right": "Richtig",
+  "run_best_combo": "Beste Serie",
+  "run_stars_label": "{count} von 3 Sternen",
+  "run_stars_none": "Beim nächsten Mal klappt’s!",
+  "run_stars_one": "Ein guter Anfang!",
+  "run_stars_two": "Stark gemacht!",
+  "run_stars_three": "Großartig!",
+  "run_again": "Noch eine Runde"
 }

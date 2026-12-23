@@ -236,7 +236,6 @@
   "today_marked": "आपने {count} शब्द चिह्नित किए — उन्हें दोहराएँ",
   "today_done": "आज के लिए सब पूरा हुआ।",
   "today_start": "शुरू करें",
-  "vocab_recap_title": "दौर पूरा",
   "vocab_recap_score": "{total} में से {correct} शब्द पहली बार में सही।",
   "vocab_recap_tricky": "इन शब्दों को एक और दौर चाहिए",
   "vocab_recap_practise": "{count} कठिन शब्दों का अभ्यास करें",

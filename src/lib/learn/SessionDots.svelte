@@ -20,9 +20,12 @@
 <style>
   .session-dots {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
     gap: 0.3rem;
-    margin: 0;
+    /* A round grows with every miss; a long one takes a second line instead of the page's width. */
+    max-width: 15rem;
+    margin: 0 auto;
     padding: 0;
     list-style: none;
   }

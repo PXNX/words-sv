@@ -236,7 +236,6 @@
   "today_marked": "Marcaste {count} palavras — repete-as",
   "today_done": "Tudo feito por hoje.",
   "today_start": "Começar",
-  "vocab_recap_title": "Ronda concluída",
   "vocab_recap_score": "{correct} de {total} palavras certas à primeira.",
   "vocab_recap_tricky": "Estas palavras precisam de outra ronda",
   "vocab_recap_practise": "Praticar as {count} palavras difíceis",

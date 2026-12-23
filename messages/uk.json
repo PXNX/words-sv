@@ -235,7 +235,6 @@
   "today_marked": "Ти позначив {count} слів — повтори їх",
   "today_done": "На сьогодні все зроблено.",
   "today_start": "Почати",
-  "vocab_recap_title": "Коло завершено",
   "vocab_recap_score": "{correct} з {total} слів правильно з першої спроби.",
   "vocab_recap_tricky": "Ці слова треба повторити ще раз",
   "vocab_recap_practise": "Повторити складні слова ({count})",

@@ -292,7 +292,6 @@
   "today_marked": "علّمت {count} كلمات — راجعها",
   "today_done": "تم إنجاز كل شيء اليوم.",
   "today_start": "ابدأ",
-  "vocab_recap_title": "اكتملت الجولة",
   "vocab_recap_score": "{correct} من {total} كلمات صحيحة من المحاولة الأولى.",
   "vocab_recap_tricky": "هذه الكلمات تحتاج إلى جولة أخرى",
   "vocab_recap_practise": "تدرّب على الكلمات الصعبة ({count})",

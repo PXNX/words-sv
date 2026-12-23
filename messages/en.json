@@ -357,7 +357,6 @@
   "invite_preview_caption": "Your character, your name and the levels you reached in your languages.",
   "profile_levels_title": "Your levels",
   "profile_levels_none": "No level yet – practise a few words and it shows up here.",
-  "vocab_recap_title": "Round complete",
   "vocab_recap_score": "{correct} of {total} words right on the first try.",
   "vocab_recap_tricky": "These words need another round",
   "vocab_recap_practise": "Practise the {count} tricky words",
@@ -1648,5 +1647,14 @@
   "room_not_in_list": "I don't know this word",
   "room_shuffle": "Shuffle letters",
   "room_draw": "Draw this word",
-  "room_tie": "It's a tie!"
+  "room_tie": "It's a tie!",
+  "run_points": "Points",
+  "run_right": "Correct",
+  "run_best_combo": "Best combo",
+  "run_stars_label": "{count} of 3 stars",
+  "run_stars_none": "You'll get it next time!",
+  "run_stars_one": "A good start!",
+  "run_stars_two": "Nicely done!",
+  "run_stars_three": "Brilliant!",
+  "run_again": "Another round"
 }

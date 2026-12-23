@@ -1,6 +1,7 @@
 <!--
   Points that were just won or lost, floating up from where they were earned. Give every gain its own
-  `id`, so the same amount twice in a row pops twice. The parent is the positioning context.
+  `id`, so the same amount twice in a row pops twice. The parent is the positioning context; `--pop-from`
+  says how far down in it they start.
 -->
 <script lang="ts">
   let { id, points }: { id: number; points: number } = $props();
@@ -15,7 +16,7 @@
 <style>
   .score-pop {
     position: absolute;
-    inset-block-start: 1rem;
+    inset-block-start: var(--pop-from, 1rem);
     inset-inline: 0;
     z-index: 5;
     display: block;

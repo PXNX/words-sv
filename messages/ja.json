@@ -236,7 +236,6 @@
   "today_marked": "{count}語をマークしました――復習しましょう",
   "today_done": "今日はすべて完了。",
   "today_start": "開始",
-  "vocab_recap_title": "ラウンド完了",
   "vocab_recap_score": "{total}語中{correct}語を最初の試行で正解。",
   "vocab_recap_tricky": "これらの単語はもう一周必要です",
   "vocab_recap_practise": "苦手な{count}語を練習",

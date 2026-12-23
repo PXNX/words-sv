@@ -236,7 +236,6 @@
   "today_marked": "Σήμανε {count} λέξεις — επανάλαβέ τες",
   "today_done": "Όλα έτοιμα για σήμερα.",
   "today_start": "Ξεκίνα",
-  "vocab_recap_title": "Ο γύρος ολοκληρώθηκε",
   "vocab_recap_score": "{correct} από {total} λέξεις σωστές με την πρώτη.",
   "vocab_recap_tricky": "Αυτές οι λέξεις θέλουν άλλον έναν γύρο",
   "vocab_recap_practise": "Εξάσκησε τις {count} δύσκολες λέξεις",

@@ -236,7 +236,6 @@
   "today_marked": "你标记了 {count} 个单词——复习它们吧",
   "today_done": "今天全部完成。",
   "today_start": "开始",
-  "vocab_recap_title": "本轮完成",
   "vocab_recap_score": "首次尝试答对 {correct}/{total} 个单词。",
   "vocab_recap_tricky": "这些单词需要再来一轮",
   "vocab_recap_practise": "练习 {count} 个难记单词",
