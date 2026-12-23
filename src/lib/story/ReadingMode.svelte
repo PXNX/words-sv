@@ -2,14 +2,21 @@
   import { num } from '#lib/format/num.svelte.js';
   import { logAnswer } from '#lib/progress/eventLog.js';
   import { unlockCosmetic } from '#lib/profile/cosmetics.svelte.js';
-  import { onMount, tick } from 'svelte';
+  import { onMount, tick, untrack } from 'svelte';
+  import { prefersReducedMotion } from 'svelte/motion';
   import { page } from '$app/state';
   import { goto } from '$app/navigation';
   import { m } from '#lib/paraglide/messages.js';
   import { getTextDirection } from '#lib/paraglide/runtime.js';
   import { settings } from '#lib/state/settings.svelte.js';
   import { scriptDirection } from '#lib/script/script.js';
-  import { playErrorSound, playSuccessSound } from '#lib/feedback/sounds.js';
+  import { playComboSound, playErrorSound } from '#lib/feedback/sounds.js';
+  import { haptic } from '#lib/feedback/haptics.js';
+  import { PlayRun } from '#lib/play/run.svelte.js';
+  import RunHud from '#lib/play/RunHud.svelte';
+  import RunResult from '#lib/play/RunResult.svelte';
+  import { questionShare, solvedShares } from './questionRun';
+  import ReadingCover from './ReadingCover.svelte';
   import { readingCatalog } from './storyPacks.svelte';
   import { isCorrectAnswer, readingParagraphs } from './prose';
   import { shelfProgress } from './shelfProgress';
@@ -106,6 +113,7 @@
   let solved = $state<Record<string, Record<number, true>>>({});
   let wrong = $state<Record<string, Record<number, string[]>>>({});
   let ready = $state(false);
+  let view = $state<HTMLElement | null>(null);
   let paper = $state<HTMLElement | null>(null);
   let sheet = $state<Sheet | null>(null);
   let highlighted = $state<Highlight | null>(null);
@@ -131,6 +139,11 @@
     }
     return order;
   }
+  // The questions of a text are one round. Its result only celebrates a text finished just now, not one
+  // that was finished on an earlier visit.
+  const run = new PlayRun();
+  let justFinished = $state(false);
+  let questionList = $state<HTMLElement | null>(null);
   let speechSupported = $state(false);
   let voices = $state<SpeechSynthesisVoice[]>([]);
 
@@ -145,6 +158,22 @@
   const firstTry = $derived(
     current ? current.questions.filter((_, index) => currentSolved[index] && !currentWrong[index]?.length).length : 0,
   );
+
+  // Every text starts its own round, with the points of the questions already solved in it.
+  $effect(() => {
+    const id = current?.id;
+    if (!ready || !id) return;
+    untrack(() => {
+      run.restart();
+      for (const share of solvedShares(current!.questions.length, currentSolved, currentWrong)) run.answer(share);
+      run.gain = { id: 0, points: 0 };
+      justFinished = false;
+    });
+  });
+
+  function show(element: Element | null | undefined, block: ScrollLogicalPosition = 'center') {
+    element?.scrollIntoView({ behavior: prefersReducedMotion.current ? 'auto' : 'smooth', block });
+  }
 
   function readSaved(): SavedReading | null {
     try {
@@ -388,7 +417,6 @@
     if (option === undefined || currentWrong[next.index]?.includes(option)) return;
     event.preventDefault();
     choose(option, next.index);
-    void paper?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
 
   function choose(option: string, index: number) {
@@ -409,18 +437,48 @@
         if (Object.values(currentWrong).every((options) => options.length === 0)) unlockCosmetic('reading');
         void settings.recordStreak('reading_completed');
       }
-      playSuccessSound(settings.sound, 'vocab');
+      run.answer(questionShare(currentWrong[index]?.length ?? 0));
+      playComboSound(settings.sound, run.combo);
+      haptic('success');
+      void moveOn(item, nextSolved);
     } else {
       wrong = { ...wrong, [item.id]: { ...currentWrong, [index]: [...(currentWrong[index] ?? []), option] } };
       playErrorSound(settings.sound, 'vocab');
+      haptic('error');
     }
+  }
+
+  // The right answer is seen landing first; then the next open question comes up, or the result.
+  async function moveOn(item: NonNullable<typeof current>, answers: Record<number, true>) {
+    const done = item.questions.every((_, index) => answers[index]);
+    await new Promise((resolve) => setTimeout(resolve, 650));
+    if (current?.id !== item.id) return;
+    if (done) {
+      run.finish(`reading:${item.language}:${item.id}`);
+      justFinished = true;
+      await tick();
+    }
+    show(questionList?.querySelector(done ? '.run-result' : 'li:not(.solved)'));
+  }
+
+  // The same text once more: its questions open up again.
+  async function again() {
+    const id = current?.id;
+    if (!id) return;
+    solved = { ...solved, [id]: {} };
+    wrong = { ...wrong, [id]: {} };
+    run.restart();
+    justFinished = false;
+    lastAnswered = null;
+    await tick();
+    show(paper, 'start');
   }
 
   async function select(id: string) {
     lastAnswered = null;
     currentId = id;
     await tick();
-    paper?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    view?.scrollTo({ top: 0, behavior: prefersReducedMotion.current ? 'auto' : 'smooth' });
   }
 
   onMount(() => {
@@ -529,12 +587,27 @@
   {/each}
 {/snippet}
 
+{#snippet recapActions()}
+  {#if nextItem}
+    <button type="button" class="btn-play btn-play-go reading-nav" onclick={() => void select(nextItem.id)}
+      >{labels.recapNext}</button
+    >
+  {/if}
+  <button type="button" class="btn-play btn-play-soft reading-nav" onclick={() => void again()}
+    >{m.run_again({}, { locale: settings.interfaceLocale })}</button
+  >
+  {#if current?.keyWords.length}
+    <button type="button" class="btn-play btn-play-soft reading-nav" onclick={markKeyWords}>{labels.recapMark}</button>
+  {/if}
+{/snippet}
+
 <svelte:head>
   <title>{current ? `${current.title} · WordCircle` : `${labels.title} · WordCircle`}</title>
 </svelte:head>
 
 <section
   class="reading-view"
+  bind:this={view}
   aria-label={labels.title}
   dir={interfaceDirection}
   lang={settings.interfaceLocale}
@@ -542,6 +615,11 @@
 >
   {#if current}
     <header class="reading-header">
+      {#key current.id}<ReadingCover
+          scene={current.scene}
+          cast={current.cast}
+          mood={justFinished ? 'happy' : 'neutral'}
+        />{/key}
       <p class="reading-kicker">{labels.kicker} · {current.level.toUpperCase()}</p>
       <h1 lang={current.language} dir={scriptDirection(current.language)}>{current.title}</h1>
       <p class="reading-subtitle" lang={current.language} dir={scriptDirection(current.language)}>{current.subtitle}</p>
@@ -598,8 +676,11 @@
     {/if}
 
     {#if current.questions.length}
-      <section class="reading-questions" aria-label={labels.questions}>
+      <section class="reading-questions" aria-label={labels.questions} bind:this={questionList}>
         <h2>{labels.questions}</h2>
+        {#if !justFinished}<div class="reading-hud">
+            <RunHud {run} done={answered} total={current.questions.length} />
+          </div>{/if}
         <p class="reading-keys" aria-hidden="true">
           {m.reading_keys(
             {
@@ -645,7 +726,13 @@
             </li>
           {/each}
         </ol>
-        {#if answered === current.questions.length}
+        {#if justFinished}
+          <RunResult {run} character={current.cast[0] ?? 'mia'}>
+            {#snippet actions()}
+              {@render recapActions()}
+            {/snippet}
+          </RunResult>
+        {:else if answered === current.questions.length}
           <div class="reading-recap">
             <p class="reading-score">
               {m.story_score(
@@ -653,26 +740,8 @@
                 { locale: settings.interfaceLocale },
               )}
             </p>
-            <div class="reading-recap-actions">
-              {#if current.keyWords.length}
-                <button type="button" class="btn-play btn-play-soft reading-nav" onclick={markKeyWords}
-                  >{labels.recapMark}</button
-                >
-              {/if}
-              {#if nextItem}
-                <button type="button" class="btn-play btn-play-ink reading-nav" onclick={() => void select(nextItem.id)}
-                  >{labels.recapNext}</button
-                >
-              {/if}
-            </div>
+            <div class="reading-recap-actions">{@render recapActions()}</div>
           </div>
-        {:else}
-          <p class="reading-score">
-            {m.story_reading_progress(
-              { answered: num(answered), total: num(current.questions.length) },
-              { locale: settings.interfaceLocale },
-            )}
-          </p>
         {/if}
       </section>
     {/if}
@@ -801,15 +870,20 @@
     display: flex;
     flex-direction: column;
     gap: 0.8rem;
-    padding: clamp(0.65rem, 3vw, 1.1rem) clamp(0.7rem, 3.4vw, 1.35rem) clamp(1rem, 3vw, 1.3rem);
+    --side: clamp(0.7rem, 3.4vw, 1.35rem);
+    padding: 0 var(--side) clamp(1rem, 3vw, 1.3rem);
     overflow-y: auto;
   }
   .reading-header {
     display: grid;
     justify-items: center;
     gap: 0.28rem;
-    padding-top: 0.3rem;
     text-align: center;
+  }
+  .reading-header > :global(.reading-cover) {
+    justify-self: stretch;
+    margin-inline: calc(-1 * var(--side));
+    margin-block-end: 0.5rem;
   }
   .reading-kicker {
     margin: 0;
@@ -1076,14 +1150,16 @@
     font-weight: 800;
   }
   .reading-questions {
+    --panel: #fffdf7;
+    --panel-pad: clamp(0.85rem, 4vw, 1.2rem);
     width: min(100%, 44rem);
     margin: 0 auto;
     display: grid;
     gap: 0.55rem;
-    padding: clamp(0.85rem, 4vw, 1.2rem);
+    padding: var(--panel-pad);
     border: 1px solid rgba(23, 42, 69, 0.2);
     border-radius: 1.15rem;
-    background: #fffdf7;
+    background: var(--panel);
     box-shadow: 0 8px 20px rgba(23, 42, 69, 0.07);
   }
   .reading-questions h2 {
@@ -1092,6 +1168,16 @@
     font-family: 'DM Serif Display', serif;
     font-size: 1.15rem;
     font-weight: 400;
+  }
+  /* The score stays in sight while the questions scroll by, in line with the home button. */
+  .reading-hud {
+    position: sticky;
+    z-index: 2;
+    inset-block-start: 0;
+    margin-inline: calc(-1 * var(--panel-pad));
+    padding: 0.7rem 2.9rem 0.4rem;
+    border-radius: 0 0 1rem 1rem;
+    background: var(--panel);
   }
   .reading-questions ol {
     display: grid;
@@ -1588,6 +1674,9 @@
     border-color: rgba(255, 253, 247, 0.24);
     background: #152b47;
     box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);
+  }
+  :global(html.dark) .reading-questions {
+    --panel: #152b47;
   }
   :global(html.dark) .reading-paragraph {
     color: rgba(255, 253, 247, 0.9);

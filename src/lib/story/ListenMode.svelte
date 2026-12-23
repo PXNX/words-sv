@@ -42,8 +42,10 @@
   import { wavBlob } from '#lib/audio/wav.js';
   import { cancelJobsExcept, runJob, type JobControl, type JobProgress } from '#lib/audio/backgroundJobs.svelte.js';
   import { playBing, playChime, playSoundEffect, soundEffectSeconds, type SoundEffect } from '#lib/feedback/sounds.js';
-  import StoryCharacter from './StoryCharacter.svelte';
   import StoryScene from './StoryScene.svelte';
+  import ListenQuiz from './ListenQuiz.svelte';
+  import ListenStage from './ListenStage.svelte';
+  import { listenQuestions } from './listenQuiz';
   import BackgroundOffer from '#lib/audio/BackgroundOffer.svelte';
   import IconHeadphones from '~icons/material-symbols/headphones-rounded';
   import IconPlay from '~icons/material-symbols/play-arrow-rounded';
@@ -194,6 +196,8 @@
   let liveToken = 0;
   // A finished session ends on a recap; between saved audios the player carries on by itself.
   let sessionDone = $state(false);
+  // Another saved audio follows by itself; only the last one ends with its questions.
+  let moreFollows = $state(false);
 
   const standardMode = $derived(!settings.clipVoices);
   const download = $derived(Math.round((naturalState.progress[settings.lang] ?? 0) * 100));
@@ -399,6 +403,7 @@
     playChime(soundEnabled);
     // Let the chime ring out, then hand over to the next audio. Without a next one the recap stays.
     const next = nextSession();
+    moreFollows = next !== null;
     if (!next) return;
     const token = generation;
     void wait(NEXT_AUDIO_DELAY * 1000).then(() => {
@@ -1117,18 +1122,32 @@
   function storyKey(story: Story) {
     return `${settings.lang}|${story.level}|${textIn(story.title, settings.lang)}`;
   }
-  function sessionScene(session: SavedAudio): SceneId | undefined {
-    if (session.scene) return session.scene;
+  // The story behind a saved audio; it is found by its title, which is all a saved audio knows of it.
+  function sessionStory(session: SavedAudio): Story | undefined {
     const title = sessionTitle(session);
     return storiesFor(session.language as Language, session.level as VocabularyLevel, true).find(
       (story) => story.title[session.language as Language] === title,
-    )?.scene;
+    );
+  }
+  function sessionScene(session: SavedAudio): SceneId | undefined {
+    return session.scene ?? sessionStory(session)?.scene;
   }
   const currentSession = $derived(currentId ? (history.find((session) => session.id === currentId) ?? null) : null);
   const currentScene = $derived(
     liveSession?.story.scene ?? (currentSession ? sessionScene(currentSession) : undefined),
   );
   const currentWeather = $derived(liveSession?.story.weather ?? currentSession?.weather);
+  const heardStory = $derived(liveSession?.story ?? (currentSession ? sessionStory(currentSession) : undefined));
+  const speaker = $derived.by((): CharacterId | null => {
+    const who = liveSession?.segments[segmentIndexAt(liveSession, position)]?.speaker;
+    return who && heardStory?.cast.includes(who as CharacterId) ? (who as CharacterId) : null;
+  });
+  // Recorded audio always holds the same draw of a story's details, so its questions fit as well.
+  const questions = $derived.by(() => {
+    if (!sessionDone || moreFollows || !heardStory) return [];
+    const heard = !liveSession && recordedStories(settings.lang) ? pinnedPlaythrough(heardStory) : heardStory;
+    return listenQuestions(heard, settings.lang, settings.firstName, QUESTION_COUNT);
+  });
   function onLoadedMetadata() {
     if (!audio) return;
     if (Number.isFinite(audio.duration) && audio.duration > 0) duration = audio.duration;
@@ -1298,27 +1317,34 @@
   });
 </script>
 
+{#snippet recapActions()}
+  <button type="button" class="btn-play btn-play-ink btn-play-sm" onclick={startSession}>{labels.newAudio}</button>
+  <button type="button" class="btn-play btn-play-soft btn-play-sm" onclick={replaySession}>{labels.recapReplay}</button>
+{/snippet}
+
 <section class="listen-view" aria-label={labels.listen}>
   <header class="listen-header" dir={interfaceDirection} lang={settings.interfaceLocale}>
     <p>{labels.listen} · {settings.vocabularyLevel.toUpperCase()}</p>
     <h1 lang={settings.lang} dir={scriptDirection(settings.lang)}>
-      {phase === 'ready' ? currentStory : labels.listen}
+      {phase === 'ready' ? currentStory : phase === 'generating' && generatingTitle ? generatingTitle : labels.listen}
     </h1>
   </header>
 
-  <div class="listen-card" class:alone={phase !== 'ready'}>
+  <div class="listen-card">
     {#if phase === 'preparing'}
-      <div class="listen-state" aria-live="polite">
-        <span class="listen-pulse" aria-hidden="true"><IconHeadphones /></span>
-        <p>{labels.download}</p>
-        <div class="listen-bar"><span style={`width:${download}%`}></span></div>
-        <small>{num(downloadMegabytes)} / {num(downloadTotalMegabytes)} MB</small>
-        <small aria-live="polite"
-          >{downloadRemaining !== null && downloadRemaining >= 1
-            ? m.voice_quality_remaining({ time: formatTime(downloadRemaining) }, { locale: settings.interfaceLocale })
-            : '\u00a0'}</small
-        >
-        <small class="listen-next">{m.voice_download_next({}, { locale: settings.interfaceLocale })}</small>
+      <div class="listen-panel" aria-live="polite">
+        <ListenStage waiting />
+        <div class="listen-text">
+          <p>{labels.download}</p>
+          <div class="listen-bar"><span style={`width:${download}%`}></span></div>
+          <small>{num(downloadMegabytes)} / {num(downloadTotalMegabytes)} MB</small>
+          <small aria-live="polite"
+            >{downloadRemaining !== null && downloadRemaining >= 1
+              ? m.voice_quality_remaining({ time: formatTime(downloadRemaining) }, { locale: settings.interfaceLocale })
+              : '\u00a0'}</small
+          >
+          <small class="listen-next">{m.voice_download_next({}, { locale: settings.interfaceLocale })}</small>
+        </div>
       </div>
     {:else if phase === 'words'}
       <WordBankLoader
@@ -1332,33 +1358,25 @@
         oncontinue={cancelWordBank}
       />
     {:else if phase === 'generating'}
-      <div class="listen-state listen-generating" class:has-scene={generatingScene} aria-live="polite">
-        {#if generatingScene}
-          <span class="listen-generating-bg" aria-hidden="true"
-            ><StoryScene scene={generatingScene} weather={generatingWeather} /></span
-          >
-        {/if}
-        <div class="listen-generating-content">
-          <span class="listen-walk" aria-hidden="true"
-            ><span class="listen-walker"><StoryCharacter id="lilith" mood="happy" /></span></span
-          >
-          <p class="listen-current" lang={settings.lang} dir={scriptDirection(settings.lang)}>
-            {generatingTitle || labels.audio}
-          </p>
-          <p class="listen-audio-dot">
+      <div class="listen-panel" aria-live="polite">
+        <ListenStage scene={generatingScene} weather={generatingWeather} waiting />
+        <div class="listen-text">
+          <p>
             {m.listen_audio_batch(
               { current: num(batchIndex), total: num(batchTotal), percent: num(Math.round(progress * 100)) },
               { locale: settings.interfaceLocale },
             )}
           </p>
           <div class="listen-bar"><span style={`width:${progress * 100}%`}></span></div>
-          <div class="listen-eta">
-            {#if eta !== null && eta >= 1}<small
-                >{m.voice_quality_remaining({ time: formatTime(eta) }, { locale: settings.interfaceLocale })}</small
-              >{/if}
-          </div>
-          <small class="listen-part"
-            >{m.story_loader_parts({ done: num(done), total: num(total) }, { locale: settings.interfaceLocale })}</small
+          <small
+            >{eta !== null && eta >= 1
+              ? m.voice_quality_remaining({ time: formatTime(eta) }, { locale: settings.interfaceLocale })
+              : '\u00a0'}</small
+          >
+          <small
+            >{total > 0
+              ? m.story_loader_parts({ done: num(done), total: num(total) }, { locale: settings.interfaceLocale })
+              : '\u00a0'}</small
           >
           {#if generatingJobKey}<BackgroundOffer
               jobKey={generatingJobKey}
@@ -1366,104 +1384,105 @@
             />{/if}
         </div>
       </div>
-    {:else if phase === 'loading'}
-      <div class="listen-state" aria-live="polite">
-        <span class="listen-pulse" aria-hidden="true"><IconHeadphones /></span>
-        <p>{labels.loading}</p>
-      </div>
     {:else if phase === 'error'}
-      <div class="listen-state" aria-live="polite">
-        <span class="listen-pulse" aria-hidden="true"><IconHeadphones /></span>
-        <p>{error}</p>
-        <button type="button" class="btn-play btn-play-ink btn-play-sm" onclick={startSession}>{labels.again}</button>
+      <div class="listen-panel" aria-live="polite">
+        <ListenStage waiting />
+        <div class="listen-text">
+          <p>{error}</p>
+          <button type="button" class="btn-play btn-play-ink btn-play-sm" onclick={startSession}>{labels.again}</button>
+        </div>
       </div>
     {:else if phase === 'ready'}
-      {#if sessionDone}
-        <div class="listen-player listen-recap">
-          <span class="listen-pulse" aria-hidden="true"><IconHeadphones /></span>
-          <p class="listen-recap-title">{labels.recapTitle}</p>
-          <p lang={settings.lang} dir={scriptDirection(settings.lang)}>{currentStory}</p>
-          <div class="listen-recap-actions">
-            <button type="button" class="btn-play btn-play-ink btn-play-sm" onclick={replaySession}
-              >{labels.recapReplay}</button
-            >
-            <button type="button" class="btn-play btn-play-soft btn-play-sm" onclick={startSession}
+      {#if sessionDone && questions.length}
+        <div class="listen-panel listen-asking">
+          <ListenStage scene={currentScene} weather={currentWeather} cast={heardStory?.cast} />
+          <div class="listen-text">
+            <ListenQuiz
+              {questions}
+              runKey={`listen:${settings.lang}:${heardStory?.id}`}
+              character={heardStory?.cast[0]}
+              actions={recapActions}
+            />
+          </div>
+        </div>
+      {:else if sessionDone}
+        <div class="listen-panel">
+          <ListenStage scene={currentScene} weather={currentWeather} cast={heardStory?.cast} />
+          <div class="listen-text">
+            <p class="listen-recap-title">{labels.recapTitle}</p>
+            <div class="listen-recap-actions">{@render recapActions()}</div>
+          </div>
+        </div>
+      {:else}
+        <div class="listen-panel">
+          <ListenStage
+            scene={currentScene}
+            weather={currentWeather}
+            cast={heardStory?.cast}
+            speaker={playing ? speaker : null}
+            {playing}
+          />
+          <div class="listen-text">
+            <input
+              class="listen-seek"
+              type="range"
+              min="0"
+              max={duration}
+              step="0.1"
+              value={position}
+              oninput={seek}
+              aria-label={labels.listen}
+              style:--heard="{duration ? (position / duration) * 100 : 0}%"
+            />
+            <div class="listen-time"><span>{formatTime(position)}</span><span>{formatTime(duration)}</span></div>
+            <div class="listen-controls">
+              <button
+                type="button"
+                class="listen-control"
+                onclick={prevTrack}
+                aria-label={labels.previous}
+                title={labels.previous}><IconSkipPrevious aria-hidden="true" /></button
+              >
+              <button
+                type="button"
+                class="listen-control"
+                onclick={() => skip(-15)}
+                aria-label={labels.back}
+                title={labels.back}><IconRewind aria-hidden="true" /></button
+              >
+              <button
+                type="button"
+                class="listen-control listen-control-main"
+                onclick={togglePlay}
+                aria-label={playing ? labels.pause : labels.play}
+                title={playing ? labels.pause : labels.play}
+                >{#if playing}<IconPause aria-hidden="true" />{:else}<IconPlay aria-hidden="true" />{/if}</button
+              >
+              <button
+                type="button"
+                class="listen-control"
+                onclick={() => skip(15)}
+                aria-label={labels.forward}
+                title={labels.forward}><IconForward aria-hidden="true" /></button
+              >
+              <button
+                type="button"
+                class="listen-control"
+                onclick={nextTrack}
+                aria-label={labels.next}
+                title={labels.next}><IconSkipNext aria-hidden="true" /></button
+              >
+            </div>
+            <button type="button" class="btn-play btn-play-sm listen-new" onclick={startSession}
               >{labels.newAudio}</button
             >
           </div>
         </div>
-      {:else}
-        <div class="listen-player">
-          <div class="listen-player-row">
-            <span class="listen-art" class:has-scene={currentScene} class:playing aria-hidden="true">
-              {#if currentScene}
-                <span class="listen-art-bg"><StoryScene scene={currentScene} weather={currentWeather} /></span>
-              {/if}
-              <span class="listen-wave"
-                >{#each [0, 1, 2, 3, 4] as bar (bar)}<span style={`--bar:${bar}`}></span>{/each}</span
-              >
-            </span>
-            <div class="listen-now">
-              <p lang={settings.lang} dir={scriptDirection(settings.lang)}>{currentStory}</p>
-            </div>
-          </div>
-          <input
-            class="listen-seek"
-            type="range"
-            min="0"
-            max={duration}
-            step="0.1"
-            value={position}
-            oninput={seek}
-            aria-label={labels.listen}
-          />
-          <div class="listen-time"><span>{formatTime(position)}</span><span>{formatTime(duration)}</span></div>
-          <div class="listen-controls">
-            <button
-              type="button"
-              class="listen-control"
-              onclick={prevTrack}
-              aria-label={labels.previous}
-              title={labels.previous}><IconSkipPrevious aria-hidden="true" /></button
-            >
-            <button
-              type="button"
-              class="listen-control"
-              onclick={() => skip(-15)}
-              aria-label={labels.back}
-              title={labels.back}><IconRewind aria-hidden="true" /></button
-            >
-            <button
-              type="button"
-              class="listen-control listen-control-main"
-              onclick={togglePlay}
-              aria-label={playing ? labels.pause : labels.play}
-              title={playing ? labels.pause : labels.play}
-              >{#if playing}<IconPause aria-hidden="true" />{:else}<IconPlay aria-hidden="true" />{/if}</button
-            >
-            <button
-              type="button"
-              class="listen-control"
-              onclick={() => skip(15)}
-              aria-label={labels.forward}
-              title={labels.forward}><IconForward aria-hidden="true" /></button
-            >
-            <button
-              type="button"
-              class="listen-control"
-              onclick={nextTrack}
-              aria-label={labels.next}
-              title={labels.next}><IconSkipNext aria-hidden="true" /></button
-            >
-          </div>
-          <button type="button" class="btn-play btn-play-sm listen-new" onclick={startSession}>{labels.newAudio}</button
-          >
-        </div>
       {/if}
     {:else}
-      <div class="listen-state" aria-live="polite">
-        <span class="listen-pulse" aria-hidden="true"><IconHeadphones /></span>
-        <p>{labels.loading}</p>
+      <div class="listen-panel" aria-live="polite">
+        <ListenStage waiting />
+        <div class="listen-text"><p>{labels.loading}</p></div>
       </div>
     {/if}
   </div>
@@ -1554,188 +1573,92 @@
     letter-spacing: -0.03em;
     line-height: 1;
   }
+  /* As high as the round buttons beside it, so a long title starts below them. */
+  .listen-header p {
+    display: grid;
+    place-content: center;
+    min-height: 1.9rem;
+  }
   .listen-card {
-    flex: none;
-    display: grid;
-    place-items: center;
-    padding: 0.4rem 0;
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
   }
-  /* While only the loader is on screen, it sits in the middle of the free space. */
-  .listen-card.alone {
-    flex: 1 1 auto;
-    align-content: center;
-  }
-  .listen-state,
-  .listen-player {
-    width: min(100%, 26rem);
-    display: grid;
-    justify-items: center;
-    gap: 0.65rem;
-    padding: clamp(1.25rem, 6vw, 2rem);
-    border: 1px solid rgba(23, 42, 69, 0.22);
-    border-radius: 1.15rem;
-    background: #fffdf7;
-    box-shadow: 0 8px 20px rgba(23, 42, 69, 0.08);
+  /* The picture takes whatever height is left, so the player fills the screen on every phone. */
+  .listen-panel {
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+    width: min(100%, 40rem);
+    overflow: hidden;
+    border: 2px solid var(--play-line);
+    border-radius: 1.4rem;
+    background: var(--surface);
+    box-shadow: 4px 5px 0 var(--play-line);
+    color: var(--text);
     text-align: center;
   }
-  .listen-state p,
-  .listen-now p {
+  .listen-panel > :global(.listen-stage) {
+    flex-basis: clamp(10rem, 34svh, 22rem);
+  }
+  /* While the questions are asked, they need the room more than the picture. */
+  .listen-asking > :global(.listen-stage) {
+    flex-basis: clamp(7rem, 20svh, 12rem);
+    min-height: 7rem;
+  }
+  /* The panel is the frame of the result, and on a low screen the picture gives way to it. */
+  .listen-asking :global(.run-result) {
+    padding: 0.2rem 0 0.4rem;
+    border-color: transparent;
+    background: none;
+    box-shadow: none;
+  }
+  @media (max-height: 779px) {
+    .listen-asking:has(:global(.run-result)) > :global(.listen-stage) {
+      display: none;
+    }
+    .listen-asking:has(:global(.run-result)) > .listen-text {
+      flex: 1;
+      align-content: center;
+    }
+  }
+  .listen-text {
+    display: grid;
+    flex: none;
+    justify-items: center;
+    gap: 0.55rem;
+    padding: 1rem 1.1rem 1.2rem;
+  }
+  .listen-text p {
     margin: 0;
-    color: #172a45;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 0.95rem;
     font-weight: 800;
     line-height: 1.4;
   }
-  .listen-state small {
-    color: #596477;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 0.8125rem;
+  .listen-text small {
+    color: var(--text-soft);
+    font-size: var(--text-sm);
     font-weight: 800;
   }
-  .listen-pulse,
-  .listen-art {
-    display: grid;
-    place-items: center;
-    width: 4.4rem;
-    height: 4.4rem;
-    border: 2px solid #172a45;
-    border-radius: 48% 52% 46% 54% / 54% 46% 52% 48%;
-    background: #f7e2b0;
-    color: #a45e38;
-  }
-  .listen-art {
-    position: relative;
-    overflow: hidden;
-  }
-  .listen-art.has-scene {
-    background: #cfe6f2;
-  }
-  .listen-art-bg {
-    position: absolute;
-    inset: 0;
-  }
-  .listen-art-bg :global(.story-scene) {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-  }
-  .listen-art-bg :global(.story-scene *) {
-    animation-play-state: paused;
-  }
-  .listen-art.playing .listen-art-bg :global(.story-scene *) {
-    animation-play-state: running;
-  }
-  .listen-pulse {
-    animation: listen-pulse 1.8s ease-in-out infinite;
-  }
-  .listen-pulse :global(svg) {
-    width: 2rem;
-    height: 2rem;
-  }
   .listen-bar {
-    width: min(100%, 16rem);
-    height: 0.42rem;
+    width: min(100%, 18rem);
+    height: 0.8rem;
     overflow: hidden;
+    border: 2px solid var(--play-line);
     border-radius: 999px;
-    background: rgba(23, 42, 69, 0.12);
+    background: var(--surface-2);
   }
   .listen-bar span {
     display: block;
     height: 100%;
-    border-radius: inherit;
-    background: linear-gradient(90deg, #e6a527, #a45e38);
+    background: var(--sun);
     transition: width 0.2s ease;
   }
-  .listen-generating {
-    position: relative;
-    overflow: hidden;
-    padding-top: 0.8rem;
-  }
-  .listen-generating.has-scene {
-    background: #cfe6f2;
-  }
-  .listen-generating-bg {
-    position: absolute;
-    inset: 0;
-  }
-  .listen-generating-bg :global(.story-scene) {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-  }
-  .listen-generating-bg :global(.story-scene *) {
-    animation-play-state: paused;
-  }
-  .listen-generating::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, rgba(255, 253, 247, 0.52), rgba(255, 253, 247, 0.78));
-  }
-  .listen-generating-content {
-    position: relative;
-    z-index: 1;
-    display: grid;
-    justify-items: center;
-    gap: 0.65rem;
-    width: 100%;
-  }
-  .listen-current {
-    font-family: 'DM Serif Display', serif !important;
-    font-size: 1.05rem !important;
-    font-weight: 400 !important;
-    line-height: 1.15 !important;
-  }
-  .listen-part {
-    color: #596477;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 0.8125rem;
-    font-weight: 800;
-  }
-  .listen-walk {
-    position: relative;
-    display: block;
-    width: 100%;
-    height: 5.4rem;
-    overflow: hidden;
-  }
-  .listen-walker {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 3.6rem;
-    height: 5.2rem;
-    transform-origin: 50% 100%;
-    animation: listen-walk 8s ease-in-out infinite;
-  }
-  .listen-walker :global(.story-character) {
-    display: block;
-    width: 100%;
-    height: 100%;
-    transform-origin: 50% 100%;
-    animation: listen-bob 0.34s ease-in-out infinite alternate;
-  }
-  .listen-eta {
-    min-height: 1.1em;
-    display: flex;
-    justify-content: space-between;
-    gap: 0.5rem;
-    width: min(100%, 16rem);
-  }
-  .listen-player {
-    gap: 0.55rem;
-  }
-  .listen-recap {
-    justify-items: center;
-  }
   .listen-recap-title {
-    font-family: 'DM Serif Display', serif !important;
-    font-size: 1.25rem !important;
-    font-weight: 400 !important;
-    line-height: 1.15 !important;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    line-height: 1.15;
   }
   .listen-recap-actions {
     display: flex;
@@ -1743,61 +1666,53 @@
     justify-content: center;
     gap: 0.45rem;
   }
-  .listen-player-row {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-  }
-  .listen-now {
-    display: grid;
-    gap: 0.15rem;
-    justify-items: flex-start;
-  }
-  .listen-now p {
-    font-family: 'DM Serif Display', serif;
-    font-size: 1.25rem;
-    font-weight: 400;
-  }
-  .listen-wave {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    gap: 0.18rem;
-    width: 2.25rem;
-    height: 1.9rem;
-    padding: 0.4rem 0.45rem;
-    border-radius: 999px;
-    background: rgba(255, 253, 247, 0.86);
-  }
-  .listen-wave span {
-    width: 0.24rem;
-    height: 100%;
-    border-radius: 999px;
-    background: #a45e38;
-    transform: scaleY(0.32);
-    transform-origin: bottom;
-    animation: listen-level 1s ease-in-out infinite alternate;
-    animation-delay: calc(var(--bar) * -0.17s);
-    animation-play-state: paused;
-  }
-  .listen-wave span:nth-child(2) {
-    height: 74%;
-  }
-  .listen-wave span:nth-child(3) {
-    height: 92%;
-  }
-  .listen-wave span:nth-child(4) {
-    height: 64%;
-  }
-  .listen-art.playing .listen-wave span {
-    animation-play-state: running;
-  }
   .listen-seek {
     width: 100%;
-    accent-color: #a45e38;
+    height: 1.7rem;
+    margin: 0;
+    appearance: none;
+    background: none;
     cursor: pointer;
+  }
+  .listen-seek::-webkit-slider-runnable-track {
+    height: 0.75rem;
+    border: 2px solid var(--play-line);
+    border-radius: 999px;
+    background: linear-gradient(to right, var(--skill-hear) var(--heard), var(--surface-2) var(--heard));
+  }
+  .listen-seek:dir(rtl)::-webkit-slider-runnable-track {
+    background: linear-gradient(to left, var(--skill-hear) var(--heard), var(--surface-2) var(--heard));
+  }
+  .listen-seek::-moz-range-track {
+    height: 0.5rem;
+    border: 2px solid var(--play-line);
+    border-radius: 999px;
+    background: var(--surface-2);
+  }
+  .listen-seek::-moz-range-progress {
+    height: 0.5rem;
+    border-radius: 999px;
+    background: var(--skill-hear);
+  }
+  .listen-seek::-webkit-slider-thumb {
+    width: 1.4rem;
+    height: 1.4rem;
+    margin-block-start: -0.45rem;
+    appearance: none;
+    border: 2px solid var(--play-line);
+    border-radius: 50%;
+    background: var(--sun);
+  }
+  .listen-seek::-moz-range-thumb {
+    width: 1.2rem;
+    height: 1.2rem;
+    border: 2px solid var(--play-line);
+    border-radius: 50%;
+    background: var(--sun);
+  }
+  .listen-seek:focus-visible {
+    outline: 3px dashed var(--sun);
+    outline-offset: 2px;
   }
   .listen-time {
     display: flex;
@@ -1819,8 +1734,8 @@
   .listen-control {
     display: grid;
     place-items: center;
-    width: 2.5rem;
-    height: 2.5rem;
+    width: 2.8rem;
+    height: 2.8rem;
     padding: 0;
     border: 1px solid rgba(23, 42, 69, 0.25);
     border-radius: 50%;
@@ -1843,8 +1758,8 @@
     height: 1.2rem;
   }
   .listen-control-main {
-    width: 3.5rem;
-    height: 3.5rem;
+    width: 4.2rem;
+    height: 4.2rem;
     border-color: #172a45;
     background: #172a45;
     color: #fffdf7;
@@ -2008,46 +1923,6 @@
     animation: listen-level 0.9s ease-in-out infinite alternate;
     animation-delay: calc(var(--bar) * -0.2s);
   }
-  @keyframes listen-pulse {
-    0%,
-    100% {
-      transform: scale(1);
-      box-shadow: 0 0 0 0 rgba(230, 165, 39, 0.32);
-    }
-    50% {
-      transform: scale(1.035);
-      box-shadow: 0 0 0 0.55rem rgba(230, 165, 39, 0);
-    }
-  }
-  @keyframes listen-walk {
-    0%,
-    8% {
-      left: 4%;
-      transform: scaleX(1);
-    }
-    46% {
-      left: calc(100% - 4rem);
-      transform: scaleX(1);
-    }
-    50%,
-    58% {
-      left: calc(100% - 4rem);
-      transform: scaleX(-1);
-    }
-    96%,
-    100% {
-      left: 4%;
-      transform: scaleX(-1);
-    }
-  }
-  @keyframes listen-bob {
-    from {
-      transform: translateY(0) rotate(-2deg);
-    }
-    to {
-      transform: translateY(-2px) rotate(2deg);
-    }
-  }
   @keyframes listen-level {
     from {
       transform: scaleY(0.28);
@@ -2057,16 +1932,7 @@
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .listen-pulse,
-    .listen-wave span,
     .listen-mini-wave span {
-      animation: none;
-    }
-    .listen-walker {
-      animation: none;
-      left: 38%;
-    }
-    .listen-walker :global(.story-character) {
       animation: none;
     }
     .listen-control,
@@ -2079,39 +1945,11 @@
   :global(html.dark) .listen-history h2 {
     color: #fffdf7;
   }
-  :global(html.dark) .listen-state,
-  :global(html.dark) .listen-player {
-    border-color: rgba(255, 253, 247, 0.36);
-    background: #213a5d;
-  }
-  :global(html.dark) .listen-state p,
-  :global(html.dark) .listen-now p {
-    color: #fffdf7;
-  }
-  :global(html.dark) .listen-state small,
   :global(html.dark) .listen-time {
     color: rgba(255, 253, 247, 0.72);
   }
-  :global(html.dark) .listen-generating::after {
-    background: linear-gradient(180deg, rgba(23, 42, 69, 0.58), rgba(23, 42, 69, 0.84));
-  }
-  :global(html.dark) .listen-part {
-    color: rgba(255, 253, 247, 0.72);
-  }
-  :global(html.dark) .listen-art {
-    border-color: #e6a527;
-    background: #2b4a70;
-    color: #e6a527;
-  }
-  :global(html.dark) .listen-wave {
-    background: rgba(23, 42, 69, 0.86);
-  }
-  :global(html.dark) .listen-wave span,
   :global(html.dark) .listen-mini-wave span {
     background: #e6a527;
-  }
-  :global(html.dark) .listen-bar {
-    background: rgba(255, 253, 247, 0.16);
   }
   :global(html.dark) .listen-control {
     border-color: rgba(255, 253, 247, 0.32);
@@ -2158,12 +1996,5 @@
   :global(html.dark) .listen-history-item:hover {
     border-color: rgba(255, 253, 247, 0.5);
     box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
-  }
-  /* A desktop sheet has room for a fuller player. */
-  @media (min-width: 1024px) {
-    .listen-state,
-    .listen-player {
-      width: min(100%, 36rem);
-    }
   }
 </style>

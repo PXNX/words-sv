@@ -11,11 +11,17 @@
   import { settings } from '#lib/state/settings.svelte.js';
   import type { Language } from '#lib/data/vocabulary.js';
   import { scriptDirection } from '#lib/script/script.js';
+  import { haptic } from '#lib/feedback/haptics.js';
+  import { PlayRun } from '#lib/play/run.svelte.js';
+  import RunHud from '#lib/play/RunHud.svelte';
+  import RunResult from '#lib/play/RunResult.svelte';
+  import { questionShare, solvedShares } from './questionRun';
+  import { remainingSeconds } from './waitTime';
   import {
     playBing,
+    playComboSound,
     playErrorSound,
     playSoundEffect,
-    playSuccessSound,
     soundEffectSeconds,
     startCrackle,
     stopSoundEffects,
@@ -212,6 +218,11 @@
   let solved = $state<Record<number, true>>({});
   // A first finish gets a small celebration; a replay does not.
   let celebrate = $state(false);
+  // The questions of a story are its round; the result is the last page of a story read just now,
+  // not of one that was already finished when the learner came back.
+  const score = new PlayRun();
+  let readNow = $state(false);
+  let resultOpen = $state(false);
   let transcript = $state<HTMLElement | null>(null);
   let speechSupported = $state(false);
   const lipSync = new LipSync();
@@ -270,6 +281,9 @@
     story ? story.beats.flatMap((beat, index) => (isInteractive(beat) ? [index] : [])) : [],
   );
   const firstTry = $derived(interactiveIndices.filter((index) => !wrong[index]?.length).length);
+  const answered = $derived(interactiveIndices.filter((index) => solved[index]).length);
+  // The last page is still to come: the points of the questions in this story.
+  const resultAhead = $derived(finished && readNow && !resultOpen && interactiveIndices.length > 0);
   const ballThrown = $derived(
     Boolean(story?.beats.slice(0, revealed).some((beat) => beat.kind === 'narration' && beat.prop === 'ball')),
   );
@@ -410,6 +424,9 @@
     wrong = {};
     solved = {};
     celebrate = false;
+    score.restart();
+    readNow = true;
+    resultOpen = false;
     orders = playthrough.beats.map((beat) => (isInteractive(beat) ? shuffledOrder(beat.options.length) : []));
     reaction = null;
     audioDone = 0;
@@ -437,6 +454,11 @@
     solved = progress.solved;
     orders = progress.orders;
     reaction = null;
+    score.restart();
+    for (const share of solvedShares(story.beats.length, solved, wrong)) score.answer(share);
+    score.gain = { id: 0, points: 0 };
+    readNow = !finished;
+    resultOpen = false;
     const total = progress.story.beats.length;
     audioTotal = total;
     audioDone = Math.min(progress.audioDone, total);
@@ -585,6 +607,11 @@
     return candidates[Math.floor(Math.random() * candidates.length)]!;
   }
   function advance() {
+    if (resultAhead) {
+      cancelSpeech();
+      resultOpen = true;
+      return;
+    }
     if (!story || awaitingAnswer || revealed >= story.beats.length) return;
     revealed += 1;
     reaction = null;
@@ -607,7 +634,7 @@
     }
     if (event.key !== 'Enter' && event.key !== ' ') return;
     event.preventDefault();
-    if (finished) start(pickStory(story?.id));
+    if (finished && !resultAhead) start(pickStory(story?.id));
     else advance();
   }
 
@@ -622,7 +649,9 @@
       if (beat.focus && !wrong[index]?.length) clearMissedWord(lang, beat.focus, true);
       solved = { ...solved, [index]: true };
       if (settings.sound) cancelSpeech();
-      playSuccessSound(settings.sound, 'vocab');
+      score.answer(questionShare(wrong[index]?.length ?? 0));
+      playComboSound(settings.sound, score.combo);
+      haptic('success');
       if (revealed === story.beats.length && !story.generated) markCompleted(story.id);
       void continueAfter(beat);
       return;
@@ -634,6 +663,7 @@
     wrong = { ...wrong, [index]: [...(wrong[index] ?? []), option] };
     if (settings.sound) cancelSpeech();
     playErrorSound(settings.sound, 'vocab');
+    haptic('error');
   }
   // A right answer carries the story on by itself: after the chime, whoever asked pronounces the
   // practised word, then the next beat follows (unless the learner already moved on).
@@ -826,7 +856,7 @@
         // Estimate how long the remaining beats will take based on the ones prepared in this visit.
         const elapsed = performance.now() - audioGenerationStart;
         const prepared = Math.max(1, audioDone - counted);
-        audioGenerationEta = Math.max(0, (audioTotal - audioDone) * (elapsed / prepared));
+        audioGenerationEta = remainingSeconds(elapsed, prepared, audioTotal - audioDone);
       },
     );
   }
@@ -1084,7 +1114,37 @@
   />
 {/if}
 
-{#if story && audioReady}
+{#snippet finishActions()}
+  <button type="button" class="btn-play btn-play-ink story-primary" onclick={() => start(pickStory(story?.id))}
+    >{labels.next}</button
+  >
+  <button type="button" class="btn-play story-secondary" onclick={() => written && start(written)}
+    >{labels.again}</button
+  >
+  {#if !story?.generated}<button
+      type="button"
+      class="btn-play btn-play-sun"
+      onclick={() => {
+        const generated = storyForYou();
+        if (generated) start(generated);
+      }}>{labels.practiceWords}</button
+    >{/if}
+{/snippet}
+
+{#if story && audioReady && resultOpen}
+  <!-- The last page: the place of the story, with what the learner understood of it -->
+  <section class="story-end" aria-label={labels.title} dir={interfaceDirection} lang={settings.interfaceLocale}>
+    <span class="story-end-place" aria-hidden="true"><StoryScene scene={story.scene} weather={story.weather} /></span>
+    <header class="story-header">
+      <h1 {lang} dir={learningDirection}>{textIn(story.title, lang)}</h1>
+    </header>
+    <ConfettiBurst active={celebrate && score.stars < 3} />
+    <RunResult run={score} character={story.cast[0] ?? 'mia'}>
+      <p class="story-end-note">{labels.finished}</p>
+      {#snippet actions()}{@render finishActions()}{/snippet}
+    </RunResult>
+  </section>
+{:else if story && audioReady}
   <section class="story-view" aria-label={labels.title}>
     {#if speechSupported}<button
         type="button"
@@ -1099,6 +1159,7 @@
     <header class="story-header" dir={interfaceDirection} lang={settings.interfaceLocale}>
       <p>{story.generated ? labels.forYou : labels.title} · {story.level.toUpperCase()}</p>
       <h1 {lang} dir={learningDirection}>{textIn(story.title, lang)}</h1>
+      {#if interactiveIndices.length}<RunHud run={score} done={answered} total={interactiveIndices.length} />{/if}
     </header>
 
     <div class="story-stage">
@@ -1283,7 +1344,7 @@
         <p class="story-keys" aria-hidden="true">
           {m.story_keys({ count: current.options.length }, { locale: settings.interfaceLocale })}
         </p>
-      {:else if finished}
+      {:else if finished && !resultAhead}
         <div class="story-finished" dir={interfaceDirection} lang={settings.interfaceLocale}>
           <ConfettiBurst active={celebrate} />
           <strong>{labels.finished}</strong>
@@ -1293,24 +1354,7 @@
                 { locale: settings.interfaceLocale },
               )}</span
             >{/if}
-          <div>
-            <button type="button" class="btn-play story-secondary" onclick={() => written && start(written)}
-              >{labels.again}</button
-            >
-            <button
-              type="button"
-              class="btn-play btn-play-ink story-primary"
-              onclick={() => start(pickStory(story?.id))}>{labels.next}</button
-            >
-            {#if !story.generated}<button
-                type="button"
-                class="btn-play btn-play-sun"
-                onclick={() => {
-                  const generated = storyForYou();
-                  if (generated) start(generated);
-                }}>{labels.practiceWords}</button
-              >{/if}
-          </div>
+          <div>{@render finishActions()}</div>
         </div>
       {:else}
         <button
@@ -1336,8 +1380,47 @@
   .story-header {
     display: grid;
     gap: 0.2rem;
-    padding-top: 0.35rem;
+    padding-top: 0.15rem;
     text-align: center;
+  }
+  .story-header :global(.run-hud) {
+    margin-block-start: 0.3rem;
+  }
+  .story-end {
+    position: relative;
+    isolation: isolate;
+    flex: 1 1 auto;
+    min-height: 0;
+    display: grid;
+    align-content: safe center;
+    gap: 0.9rem;
+    padding: 3.4rem 0.9rem 1.2rem;
+    overflow-y: auto;
+  }
+  .story-end-place {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+  }
+  .story-end-place :global(svg) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .story-end .story-header {
+    justify-self: center;
+    padding: 0.5rem 1rem 0.6rem;
+    border: 2px solid var(--play-line);
+    border-radius: 1rem;
+    background: var(--surface);
+  }
+  .story-end .story-header h1 {
+    font-size: clamp(1.2rem, 5vw, 1.6rem);
+  }
+  .story-end-note {
+    margin: 0;
+    color: var(--text-soft);
+    font-weight: 800;
   }
   /* Mirrors the home button in the top-left corner, kept clear of the settings gear in the toolbar
      (a 2.2rem round button at the same corner) so neither swallows the other's taps. */
@@ -1351,7 +1434,11 @@
     width: 1rem;
     height: 1rem;
   }
+  /* As high as the round buttons beside it, so a long title starts below them. */
   .story-header p {
+    display: grid;
+    place-content: center;
+    min-height: 1.9rem;
     margin: 0;
     color: #a45e38;
     font-family: 'DM Sans', sans-serif;
@@ -1373,11 +1460,17 @@
   .story-stage {
     position: relative;
     flex: none;
-    height: clamp(9.5rem, 30svh, 13rem);
+    height: clamp(9.5rem, 32svh, 18rem);
     overflow: hidden;
     border: 1px solid rgba(23, 42, 69, 0.22);
     border-radius: 1.15rem;
     box-shadow: 0 8px 20px rgba(23, 42, 69, 0.08);
+  }
+  /* A tall phone has room for a bigger stage above the dialogue. */
+  @media (min-height: 780px) and (max-width: 640px) {
+    .story-stage {
+      height: 37svh;
+    }
   }
   .story-cast {
     position: absolute;
@@ -1939,9 +2032,22 @@
     width: 0.9rem;
     height: 0.9rem;
   }
+  /* On its own line below the question, so it never squeezes the text it is about. */
+  .story-prompt--question:has(.story-try-again) {
+    flex-wrap: wrap;
+    row-gap: 0.2rem;
+  }
+  .story-prompt--question .story-prompt-text {
+    flex-basis: calc(100% - 2.4rem);
+  }
   .story-prompt--question .story-try-again {
+    flex-basis: 100%;
     font-size: 0.84rem;
     font-weight: 900;
+    text-align: center;
+  }
+  :global(html.dark) .story-prompt .story-try-again {
+    color: #ffc2b8;
   }
   .story-options {
     display: grid;
@@ -1988,6 +2094,19 @@
   @media (pointer: coarse) {
     .story-keys {
       display: none;
+    }
+  }
+  /* A short phone needs the room for the dialogue. */
+  @media (max-height: 700px) {
+    .story-stage {
+      height: 25svh;
+    }
+    .story-view > .story-header p {
+      display: none;
+    }
+    .story-view > .story-header h1 {
+      padding-inline: 2.4rem 4.8rem;
+      font-size: 1.3rem;
     }
   }
   .story-finished {

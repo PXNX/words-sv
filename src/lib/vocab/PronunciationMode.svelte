@@ -13,7 +13,16 @@
   import { recordReview } from '#lib/review/ledger.js';
   import { recordActivity } from '#lib/progress/activity.js';
   import { recordMissedWord } from '#lib/story/missedWords.js';
-  import { playSuccessSound } from '#lib/feedback/sounds.js';
+  import { playComboSound } from '#lib/feedback/sounds.js';
+  import { haptic } from '#lib/feedback/haptics.js';
+  import { PlayRun } from '#lib/play/run.svelte.js';
+  import RunResult from '#lib/play/RunResult.svelte';
+  import type { CharacterId } from '#lib/story/stories.js';
+  import MicDeck from '#lib/oral/MicDeck.svelte';
+  import MissedLines from '#lib/oral/MissedLines.svelte';
+  import OralStage from '#lib/oral/OralStage.svelte';
+  import SelfRating from '#lib/oral/SelfRating.svelte';
+  import { attemptShare, drawRound, ORAL_ROUND } from '#lib/oral/round.js';
   import { pronounceable } from '#lib/story/speech.js';
   import {
     naturalReady,
@@ -27,7 +36,6 @@
     recognitionOwnsMic,
     recognitionSupported as canRecognize,
   } from '#lib/voice/speechRecognition.js';
-  import IconVolume from '~icons/material-symbols/volume-up-rounded';
   import IconCheck from '~icons/material-symbols/check-rounded';
   import IconClose from '~icons/material-symbols/close-rounded';
   import IconMic from '~icons/material-symbols/mic-rounded';
@@ -58,7 +66,19 @@
   type SavedPronunciation = { fingerprint: string; word: string; heard: string; matched: boolean };
 
   let { words }: { words: string[] } = $props();
-  let currentWord = $state('');
+  // Eight words make a round; somebody else says each of them.
+  const SPEAKERS: readonly CharacterId[] = ['paul', 'mia', 'oma', 'tobias', 'kim', 'leo', 'jana', 'tom'];
+  let round = $state.raw<string[]>([]);
+  let position = $state(0);
+  let roundId = $state(0);
+  let finished = $state(false);
+  // How often this word went wrong, and whether it has given its points already.
+  let misses = $state(0);
+  let booked = $state(false);
+  let cheer = $state(0);
+  let tricky = $state.raw<string[]>([]);
+  const run = new PlayRun();
+  const currentWord = $derived(round[position] ?? '');
   let speechSupported = $state(false);
   let naturalAvailable = $state(false);
   let micSupported = $state(false);
@@ -110,6 +130,9 @@
   const spelling = $derived(currentWord ? (wordMetadata[settings.lang][currentWord]?.spelling ?? currentWord) : '');
   const definition = $derived(currentWord ? (wordDefinitions[settings.lang][currentWord] ?? null) : null);
   const ipa = $derived(spelling ? transcribeToIpa(spelling, settings.lang) : '');
+  const who = $derived(SPEAKERS[position % SPEAKERS.length]!);
+  // Nothing can check the word: no recogniser, no microphone, or no permission for it.
+  const deaf = $derived(!recognitionSupported || !micSupported || micDenied);
   const waveState = $derived(
     matchState === 'correct'
       ? 'correct'
@@ -255,14 +278,72 @@
     const saved = readPronunciationProgress();
     if (!saved || !candidates.includes(saved.word)) return false;
     restoring = true;
-    currentWord = saved.word;
+    startRound([saved.word]);
     heard = saved.heard;
     heardIpa = heard ? transcribeToIpa(heard, settings.lang) : '';
     matchState = saved.matched ? 'correct' : saved.heard ? 'incorrect' : 'idle';
     correction = matchState === 'incorrect' ? ipaDiff(heardIpa, ipa) : null;
+    if (saved.matched) {
+      booked = true;
+      run.answer(true);
+    }
     return true;
   }
+  /** A new round; `first` are words it has to begin with (the one the learner left the page at). */
+  function startRound(first: string[] = []) {
+    const others = candidates.filter((word) => !first.includes(word));
+    round = [...first, ...drawRound(others, ORAL_ROUND - first.length, Math.random, round)];
+    position = 0;
+    roundId += 1;
+    finished = false;
+    tricky = [];
+    run.restart();
+    clearAttempt();
+  }
   function nextWord() {
+    if (finished) {
+      startRound();
+      savePronunciationProgress();
+      return;
+    }
+    if (!booked) {
+      run.answer(false);
+      tricky = [...tricky, spelling];
+    }
+    if (position < round.length - 1) {
+      position += 1;
+      clearAttempt();
+      savePronunciationProgress();
+      return;
+    }
+    stopAudio();
+    stopListening();
+    run.finish(round.length === ORAL_ROUND ? `pronunciation:${settings.lang}:${settings.vocabularyLevel}` : undefined);
+    finished = true;
+  }
+  // A word gives its points once, with the first attempt that worked.
+  function succeed(share: number) {
+    cheer += 1;
+    if (!booked) {
+      booked = true;
+      run.answer(share);
+    }
+    playComboSound(settings.sound, run.combo);
+    haptic('success');
+  }
+  // Where nothing can hear the learner, their own word earns points and the day, but no review.
+  function rate(grade: 'again' | 'hard' | 'good') {
+    if (grade === 'again') {
+      void speak();
+      return;
+    }
+    succeed(grade === 'good' ? 1 : 0.6);
+    void settings.recordStreak('pronunciation_practised');
+    nextWord();
+  }
+  function clearAttempt() {
+    misses = 0;
+    booked = false;
     showDefinition = false;
     matchState = 'idle';
     liveHeard = '';
@@ -271,8 +352,6 @@
     correction = null;
     recognitionStalled = false;
     consecutiveErrors = 0;
-    currentWord = candidates.length > 0 ? candidates[Math.floor(Math.random() * candidates.length)]! : '';
-    savePronunciationProgress();
   }
   function clearRestartTimer() {
     if (restartTimer !== null) window.clearTimeout(restartTimer);
@@ -335,9 +414,10 @@
       if (!attempt.matched) recordMissedWord(settings.lang, currentWord);
     }
     if (attempt.matched) {
-      playSuccessSound(settings.sound, 'pronunciation');
+      succeed(attemptShare('good', misses));
       stopListening();
     } else {
+      misses += 1;
       // Say the word back the right way; speak() pauses the recogniser so it won't grade the sample.
       void speak();
     }
@@ -486,7 +566,10 @@
       refreshVoices();
       window.speechSynthesis.addEventListener('voiceschanged', refreshVoices);
     }
-    if (!restorePronunciationProgress()) nextWord();
+    if (!restorePronunciationProgress()) {
+      startRound();
+      savePronunciationProgress();
+    }
     return () => {
       stopAudio();
       stopListening();
@@ -500,6 +583,7 @@
   $effect(() => {
     // Restart listening for every new word so the learner never has to press a button.
     currentWord;
+    roundId;
     untrack(() => {
       stopAudio();
       stopListening();
@@ -518,7 +602,7 @@
     if (event.key === ' ' && event.target instanceof Element && event.target.closest('button, a, [role="button"]'))
       return;
     const action = pronunciationKeyAction(event.key, { speaking, micSupported });
-    if (!action) return;
+    if (!action || (finished && action !== 'next')) return;
     event.preventDefault();
     if (action === 'play') void speak();
     else if (action === 'next') nextWord();
@@ -530,127 +614,110 @@
 
 <svelte:window onkeydown={handleKeydown} />
 
-<section
-  class="flex-1 min-h-0 grid content-center justify-items-center gap-4 p-[clamp(1rem,4vw,2rem)] overflow-y-auto bg-[color:#ede4d5] dark:bg-[color:#213a5d]"
-  aria-label={m.pronunciation_practice({}, { locale: settings.interfaceLocale })}
->
-  {#if currentWord}
-    <h1
-      class="m-0 text-center text-base-content font-['DM_Serif_Display'] text-[clamp(1.4rem,6vw,2rem)] font-normal leading-none"
-    >
-      {m.pronunciation_title({}, { locale: settings.interfaceLocale })}
-    </h1>
-    <article
-      class="w-[min(100%,26rem)] lg:w-[min(100%,40rem)] grid justify-items-center gap-5 p-[clamp(1.4rem,7vw,2.2rem)] rounded-2xl border border-neutral bg-neutral-content shadow-[0_12px_30px_rgba(23,42,69,.12)]"
-    >
-      <div class="grid justify-items-center gap-1 text-center">
-        <div class="flex items-center gap-[.5rem]">
+{#snippet ending()}
+  <RunResult {run} character={who}>
+    <MissedLines lines={tricky} words most={8} />
+    {#snippet actions()}
+      <button type="button" class="btn-play btn-play-go" onclick={nextWord}
+        >{m.run_again({}, { locale: settings.interfaceLocale })}</button
+      >
+    {/snippet}
+  </RunResult>
+{/snippet}
+
+{#if currentWord}
+  <OralStage
+    label={m.pronunciation_practice({}, { locale: settings.interfaceLocale })}
+    title={m.pronunciation_title({}, { locale: settings.interfaceLocale })}
+    level={settings.vocabularyLevel.toUpperCase()}
+    accent="speak"
+    {run}
+    done={position + (booked ? 1 : 0)}
+    total={round.length}
+    {who}
+    mood={matchState === 'correct' ? 'happy' : matchState === 'incorrect' ? 'worried' : 'neutral'}
+    talking={speaking}
+    live={listening && !speaking}
+    {cheer}
+    result={finished ? ending : undefined}
+  >
+    {#snippet bubble()}
+      <div class="word-line">
+        {#key currentWord}
           <p
-            class="m-0 text-base-content font-['DM_Serif_Display'] text-[clamp(2rem,10vw,3.3rem)] tracking-[.05em] leading-tight"
+            class="word"
+            class:right={matchState === 'correct'}
             lang={settings.lang}
             dir={scriptDirection(settings.lang)}
           >
             {spelling}
           </p>
-          <button
-            type="button"
-            class="btn-play btn-play-soft btn-play-round btn-play-sm flex-none"
-            onclick={() => (showDefinition = !showDefinition)}
-            aria-expanded={showDefinition}
-            aria-label={showDefinition
-              ? m.pronunciation_hide_meaning({}, { locale: settings.interfaceLocale })
-              : m.pronunciation_show_meaning({}, { locale: settings.interfaceLocale })}
-            ><IconHelp aria-hidden="true" /></button
-          >
-        </div>
-        {#if matchState === 'incorrect' && correction}
-          <p
-            class="m-0 text-[1rem] font-mono tracking-[.03em]"
-            lang={settings.lang}
-            title={m.pronunciation_legend({}, { locale: settings.interfaceLocale })}
-            aria-label={m.pronunciation_correct_ipa({ ipa }, { locale: settings.interfaceLocale })}
-          >
-            /{#each correction as segment, index (index)}<span
-                class={segment.status === 'match'
-                  ? 'text-accent/80'
-                  : segment.status === 'sub'
-                    ? 'px-[.05em] rounded-sm bg-error/15 text-error font-bold underline decoration-2 underline-offset-[3px]'
-                    : segment.status === 'extra'
-                      ? 'text-error/60 text-[.6em] align-super'
-                      : 'px-[.05em] rounded-sm bg-error/15 text-error/60 line-through'}
-                >{segment.status === 'extra' ? `+${segment.char}` : segment.char}</span
-              >{/each}/
-          </p>
-        {:else if ipa}<p
-            class="m-0 text-accent/80 text-[.95rem] font-mono tracking-[.02em]"
-            lang={settings.lang}
-            aria-label={m.pronunciation_ipa({ ipa }, { locale: settings.interfaceLocale })}
-          >
-            /{ipa}/
-          </p>{/if}
-        {#if showDefinition}<p
-            class="m-0 mt-[.4rem] max-w-[22rem] text-base-content/70 text-[.9rem] font-bold leading-[1.4]"
-            lang={settings.lang}
-            dir={scriptDirection(settings.lang)}
-          >
-            {definition ?? m.pronunciation_no_definition({}, { locale: settings.interfaceLocale })}
-            <a
-              class="text-accent font-extrabold underline underline-offset-2"
-              href={wiktionaryUrl(settings.lang, spelling)}
-              target="_blank"
-              rel="noreferrer">Wiktionary</a
-            >
-          </p>{/if}
-      </div>
-
-      <div class="flex items-center gap-[.6rem]">
+        {/key}
         <button
           type="button"
-          class="btn-play btn-play-ink btn-play-round flex-none"
-          onclick={speak}
-          disabled={!canPlay}
-          aria-label={speaking
-            ? m.pronunciation_playing({}, { locale: settings.interfaceLocale })
-            : m.pronunciation_play({}, { locale: settings.interfaceLocale })}><IconVolume aria-hidden="true" /></button
+          class="btn-play btn-play-soft btn-play-round btn-play-sm flex-none"
+          onclick={() => (showDefinition = !showDefinition)}
+          aria-expanded={showDefinition}
+          aria-label={showDefinition
+            ? m.pronunciation_hide_meaning({}, { locale: settings.interfaceLocale })
+            : m.pronunciation_show_meaning({}, { locale: settings.interfaceLocale })}
+          ><IconHelp aria-hidden="true" /></button
         >
-        <div class={`wave-panel wave-state-${waveState}`} aria-hidden="true">
-          {#each waveform as level, index (index)}
-            <span
-              class="wave-bar"
-              class:wave-active={speaking || (exclusiveMic && listening && hearingSound)}
-              style={`--wave-delay:${index * 40}ms;--wave-height:${level}rem;`}
-            ></span>
-          {/each}
-        </div>
-        {#if micSupported}
-          <button
-            type="button"
-            class="wave-toggle"
-            onclick={toggleListening}
-            aria-label={listening
-              ? m.pronunciation_pause_listening({}, { locale: settings.interfaceLocale })
-              : m.pronunciation_resume_listening({}, { locale: settings.interfaceLocale })}
-          >
-            {#if listening}<IconMic class="w-[1.05rem] h-[1.05rem]" aria-hidden="true" />{:else}<IconMicOff
-                class="w-[1.05rem] h-[1.05rem]"
-                aria-hidden="true"
-              />{/if}
-          </button>
-        {/if}
       </div>
+      {#if matchState === 'incorrect' && correction}
+        <p
+          class="ipa"
+          lang={settings.lang}
+          title={m.pronunciation_legend({}, { locale: settings.interfaceLocale })}
+          aria-label={m.pronunciation_correct_ipa({ ipa }, { locale: settings.interfaceLocale })}
+        >
+          /{#each correction as segment, index (index)}<span
+              class={segment.status === 'match'
+                ? ''
+                : segment.status === 'sub'
+                  ? 'px-[.05em] rounded-sm bg-error/15 text-error font-bold underline decoration-2 underline-offset-[3px]'
+                  : segment.status === 'extra'
+                    ? 'text-error/60 text-[.6em] align-super'
+                    : 'px-[.05em] rounded-sm bg-error/15 text-error/60 line-through'}
+              >{segment.status === 'extra' ? `+${segment.char}` : segment.char}</span
+            >{/each}/
+        </p>
+      {:else if ipa}<p
+          class="ipa"
+          lang={settings.lang}
+          aria-label={m.pronunciation_ipa({ ipa }, { locale: settings.interfaceLocale })}
+        >
+          /{ipa}/
+        </p>{/if}
+      {#if showDefinition}<p class="definition" lang={settings.lang} dir={scriptDirection(settings.lang)}>
+          {definition ?? m.pronunciation_no_definition({}, { locale: settings.interfaceLocale })}
+          <a
+            class="text-accent font-extrabold underline underline-offset-2"
+            href={wiktionaryUrl(settings.lang, spelling)}
+            target="_blank"
+            rel="noreferrer">Wiktionary</a
+          >
+        </p>{/if}
+    {/snippet}
 
-      <div
-        class="min-h-[2.6rem] grid justify-items-center content-start gap-[.35rem] text-center text-[.9rem] font-extrabold"
-        role="status"
-        aria-live="polite"
-      >
+    {#snippet deck()}
+      <div class={`wave-panel wave-state-${waveState}`} aria-hidden="true">
+        {#each waveform as level, index (index)}
+          <span
+            class="wave-bar"
+            class:wave-active={speaking || (exclusiveMic && listening && hearingSound)}
+            style={`--wave-delay:${index * 40}ms;--wave-height:${level}rem;`}
+          ></span>
+        {/each}
+      </div>
+      <div class="state" role="status" aria-live="polite">
         {#if recognitionNeedsTap}
           <button type="button" class="btn-play btn-play-sm" onclick={() => startListening(true)}
             ><IconMic aria-hidden="true" />{m.pronunciation_tap_start({}, { locale: settings.interfaceLocale })}</button
           >
         {:else if recognitionStalled}
           <p class="flex items-center gap-[.35rem] m-0 text-error">
-            <IconMicOff class="w-[1rem] h-[1rem]" aria-hidden="true" />{m.pronunciation_recognizing(
+            <IconMicOff class="flex-none w-[1rem] h-[1rem]" aria-hidden="true" />{m.pronunciation_recognizing(
               {},
               { locale: settings.interfaceLocale },
             )}
@@ -660,20 +727,20 @@
           >
         {:else if matchState === 'correct'}
           <p class="flex items-center gap-[.35rem] m-0 text-success">
-            <IconCheck class="w-[1.1rem] h-[1.1rem]" aria-hidden="true" />{m.pronunciation_great(
+            <IconCheck class="flex-none w-[1.1rem] h-[1.1rem]" aria-hidden="true" />{m.pronunciation_great(
               {},
               { locale: settings.interfaceLocale },
             )}
           </p>
         {:else if matchState === 'incorrect'}
           <p class="flex items-center gap-[.35rem] m-0 text-error">
-            <IconClose class="w-[1.1rem] h-[1.1rem]" aria-hidden="true" />{m.pronunciation_not_quite(
+            <IconClose class="flex-none w-[1.1rem] h-[1.1rem]" aria-hidden="true" />{m.pronunciation_not_quite(
               {},
               { locale: settings.interfaceLocale },
             )}{#if heard}
               — {m.pronunciation_heard({ heard }, { locale: settings.interfaceLocale })}{/if}.
           </p>
-          <p class="m-0 text-base-content/55 font-bold">
+          <p class="hint">
             {speaking
               ? m.pronunciation_listen_correct({}, { locale: settings.interfaceLocale })
               : correction
@@ -681,7 +748,7 @@
                 : m.pronunciation_try_again({}, { locale: settings.interfaceLocale })}
           </p>
         {:else if listening && !recognitionSupported}
-          <p class="m-0 text-base-content/50 font-bold">
+          <p class="hint">
             {m.pronunciation_cannot_check({}, { locale: settings.interfaceLocale })}
           </p>
         {:else if listening}
@@ -692,7 +759,7 @@
           </p>
         {:else if micDenied}
           <p class="flex items-center gap-[.35rem] m-0 text-error">
-            <IconMicOff class="w-[1rem] h-[1rem]" aria-hidden="true" />{m.pronunciation_mic_blocked(
+            <IconMicOff class="flex-none w-[1rem] h-[1rem]" aria-hidden="true" />{m.pronunciation_mic_blocked(
               {},
               { locale: settings.interfaceLocale },
             )}
@@ -701,28 +768,108 @@
             >{m.pronunciation_retry({}, { locale: settings.interfaceLocale })}</button
           >
         {:else if !micSupported}
-          <p class="m-0 text-base-content/50 font-bold">
+          <p class="hint">
             {m.pronunciation_no_mic({}, { locale: settings.interfaceLocale })}
           </p>
         {:else}
-          <p class="m-0 text-base-content/50 font-bold">
+          <p class="hint">
             {m.pronunciation_tap_mic({}, { locale: settings.interfaceLocale })}
           </p>
         {/if}
       </div>
-    </article>
-    <button
-      type="button"
-      class={`btn-play ${matchState === 'correct' ? 'btn-play-go' : 'btn-play-ink'}`}
-      onclick={nextWord}>{m.pronunciation_next({}, { locale: settings.interfaceLocale })}</button
-    >
-    <p class="pronunciation-keys" aria-hidden="true">
-      {m.pronunciation_keys({}, { locale: settings.interfaceLocale })}
-    </p>
-  {:else}<p class="text-accent font-bold">{m.pronunciation_none({}, { locale: settings.interfaceLocale })}</p>{/if}
-</section>
+      <MicDeck
+        supported={micSupported}
+        {listening}
+        tone={listening ? 'live' : matchState === 'correct' ? 'good' : matchState === 'incorrect' ? 'retry' : 'idle'}
+        canHear={canPlay}
+        ready={booked}
+        onlisten={() => void speak()}
+        onmic={toggleListening}
+        onnext={nextWord}
+        names={{
+          listen: speaking
+            ? m.pronunciation_playing({}, { locale: settings.interfaceLocale })
+            : m.pronunciation_play({}, { locale: settings.interfaceLocale }),
+          mic: listening
+            ? m.pronunciation_pause_listening({}, { locale: settings.interfaceLocale })
+            : m.pronunciation_resume_listening({}, { locale: settings.interfaceLocale }),
+          next: m.pronunciation_next({}, { locale: settings.interfaceLocale }),
+        }}
+      />
+      {#if deaf && !booked}<SelfRating onrate={rate} />{/if}
+      <p class="pronunciation-keys" aria-hidden="true">
+        {m.pronunciation_keys({}, { locale: settings.interfaceLocale })}
+      </p>
+    {/snippet}
+  </OralStage>
+{:else}
+  <section
+    class="flex-1 grid place-content-center p-6"
+    aria-label={m.pronunciation_practice({}, { locale: settings.interfaceLocale })}
+  >
+    <p class="text-accent font-bold">{m.pronunciation_none({}, { locale: settings.interfaceLocale })}</p>
+  </section>
+{/if}
 
 <style>
+  .word-line {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    max-width: 100%;
+  }
+  .word {
+    min-width: 0;
+    margin: 0;
+    overflow-wrap: anywhere;
+    font-family: var(--font-display);
+    font-size: clamp(2.1rem, 11vw, 3.6rem);
+    line-height: 1.1;
+    animation: word-in 0.35s var(--ease-spring);
+  }
+  .word.right {
+    text-decoration: underline;
+    text-decoration-color: var(--go);
+    text-decoration-thickness: 0.1em;
+    text-underline-offset: 0.14em;
+  }
+  .ipa {
+    margin: 0;
+    color: var(--text-soft);
+    font-family: ui-monospace, monospace;
+    font-size: 1.05rem;
+    letter-spacing: 0.03em;
+  }
+  .definition {
+    max-width: 24rem;
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+  .state {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 0.35rem;
+    min-height: 2.4rem;
+    font-size: 0.9rem;
+    font-weight: 800;
+    line-height: 1.35;
+    text-align: center;
+    text-wrap: balance;
+  }
+  .hint {
+    margin: 0;
+    color: var(--text-soft);
+  }
+  @keyframes word-in {
+    from {
+      opacity: 0;
+      scale: 0.9;
+    }
+  }
   .wave-panel {
     display: flex;
     align-items: center;
@@ -786,20 +933,6 @@
       transform: scaleY(1.6);
     }
   }
-  .wave-toggle {
-    display: grid;
-    place-items: center;
-    width: 2.05rem;
-    height: 2.05rem;
-    flex: none;
-    border: 1px solid rgba(23, 42, 69, 0.24);
-    border-radius: 50%;
-    background: transparent;
-    color: #a45e38;
-  }
-  .wave-toggle:active {
-    transform: scale(0.94);
-  }
   .listening-dot {
     width: 0.4rem;
     height: 0.4rem;
@@ -819,6 +952,9 @@
     }
   }
   @media (prefers-reduced-motion: reduce) {
+    .word {
+      animation: none;
+    }
     .wave-bar.wave-active {
       animation: none;
       transform: scaleY(0.8);
@@ -830,10 +966,6 @@
   :global(html.dark) .wave-panel {
     border-color: rgba(255, 253, 247, 0.2);
     background: rgba(255, 253, 247, 0.06);
-  }
-  :global(html.dark) .wave-toggle {
-    border-color: rgba(255, 253, 247, 0.32);
-    color: #e6a527;
   }
   .pronunciation-keys {
     margin: 0;

@@ -20,6 +20,11 @@ translated.
 - Everybody's score, progress and reactions show live, a podium closes each match, and a rematch is one tap away
 - Every game that can be played together has a button for it, next to its tutorial and settings
 
+#### learning
+
+- The listening lab plays rounds of eight sentences in noisy places: type what you hear and the hidden word tiles open one by one
+- After a story in Listen, a few questions check what you understood
+
 #### site
 
 - Documentation in the app: a Documentation entry in the settings opens the project's technical pages (voice engines, offline use, experiments, right-to-left, TTS research) as readable pages
@@ -34,12 +39,18 @@ translated.
 #### learning
 
 - A vocabulary round with many wrong answers no longer pushes the page wider than the phone
+- The home button no longer covers the heading in shadowing, speaking and the listening lab
+- The waiting screen of a story is readable again and shows the time left in whole seconds
 
 ### Improved
 
 #### learning
 
 - Vocabulary rounds count points: right answers in a row build a combo that pays more and sounds higher each time, and the round ends with up to three stars and your best result to beat
+- Shadowing, speaking and pronunciation come in short rounds with points, too, and without a microphone you rate yourself
+- Questions about reading texts and stories earn points, and each text ends with a result
+- Listen shows the place of the story and its people while it plays
+- While the voice records its words for the first time, Lilith takes a walk over the hills
 
 #### play
 
