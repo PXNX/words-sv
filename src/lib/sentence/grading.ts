@@ -76,10 +76,10 @@ type Analysis = {
 };
 
 const MIN_WORDS: Record<GradeMode, number> = { short: 5, full: 30 };
-const GOOD_WORDS: Record<GradeMode, number> = { short: 10, full: 60 };
+export const GOOD_WORDS: Record<GradeMode, number> = { short: 10, full: 60 };
 const MAX_WORDS: Record<GradeMode, number> = { short: 45, full: 220 };
 const MIN_SENTENCES: Record<GradeMode, number> = { short: 1, full: 3 };
-const GOOD_SENTENCES: Record<GradeMode, number> = { short: 2, full: 5 };
+export const GOOD_SENTENCES: Record<GradeMode, number> = { short: 2, full: 5 };
 
 function analyze(text: string): Analysis {
   const trimmed = text.trim();

@@ -1,16 +1,13 @@
 <!--
-  The writing HUD: level, completed rounds, the daily streak and the words in the text, each as a
-  letterpress slip. It only reads existing state - the writing flow itself is untouched.
+  The writing HUD beside the title: the level, and from a tablet on the completed rounds and the daily
+  streak, each as a letterpress slip. It only reads existing state.
 -->
 <script lang="ts">
   import { num } from '#lib/format/num.svelte.js';
   import { m } from '#lib/paraglide/messages.js';
   import { settings } from '#lib/state/settings.svelte.js';
   import IconArticle from '~icons/material-symbols/article-rounded';
-  import IconEditNote from '~icons/material-symbols/edit-note-rounded';
   import IconFire from '~icons/fluent-emoji-flat/fire';
-
-  let { words }: { words: number } = $props();
 
   const locale = $derived({ locale: settings.interfaceLocale });
   const level = $derived(settings.vocabularyLevel.toUpperCase());
@@ -27,7 +24,7 @@
     <span class="whud-level-mark" aria-hidden="true">{level}</span>
   </span>
   <span
-    class="whud-slip relative inline-flex items-center gap-[0.28rem] min-h-[1.7rem] px-2 py-[0.16rem] rounded-[7px_4px_7px_5px] text-[0.75rem] font-black tracking-[0.05em]"
+    class="whud-slip whud-extra relative inline-flex items-center gap-[0.28rem] min-h-[1.7rem] px-2 py-[0.16rem] rounded-[7px_4px_7px_5px] text-[0.75rem] font-black tracking-[0.05em]"
     role="img"
     aria-label={m.scribble_rounds({ count: num(rounds) }, locale)}
   >
@@ -37,7 +34,7 @@
     <b aria-hidden="true">{rounds}</b>
   </span>
   <span
-    class="whud-slip whud-streak relative inline-flex items-center gap-[0.28rem] min-h-[1.7rem] px-2 py-[0.16rem] rounded-[7px_4px_7px_5px] text-[0.75rem] font-black tracking-[0.05em]"
+    class="whud-slip whud-extra whud-streak relative inline-flex items-center gap-[0.28rem] min-h-[1.7rem] px-2 py-[0.16rem] rounded-[7px_4px_7px_5px] text-[0.75rem] font-black tracking-[0.05em]"
     role="img"
     aria-label={`${m.streak({}, locale)}: ${streak}`}
   >
@@ -45,16 +42,6 @@
       ><IconFire /></span
     >
     <b aria-hidden="true">{streak}</b>
-  </span>
-  <span
-    class="whud-slip whud-words relative inline-flex items-center gap-[0.28rem] min-h-[1.7rem] px-2 py-[0.16rem] rounded-[7px_4px_7px_5px] text-[0.75rem] font-black tracking-[0.05em] ms-auto"
-    role="img"
-    aria-label={m.sentence_words({ count: num(words) }, locale)}
-  >
-    <span class="whud-icon inline-grid place-items-center w-[0.95rem] h-[0.95rem] flex-none" aria-hidden="true"
-      ><IconEditNote /></span
-    >
-    <b aria-hidden="true">{words}</b>
   </span>
 </div>
 
@@ -94,16 +81,21 @@
     background: repeating-linear-gradient(0deg, rgba(23, 42, 69, 0.045) 0 1px, transparent 1px 3px);
     pointer-events: none;
   }
+  @media (max-width: 639px) {
+    .whud-extra {
+      display: none;
+    }
+  }
   .whud-icon :global(svg) {
     width: 100%;
     height: 100%;
   }
   .whud-level {
-    border-color: color-mix(in oklch, var(--skill-write) 60%, #172a45);
+    border-color: color-mix(in srgb, var(--skill-write) 60%, #172a45);
     background: linear-gradient(
       180deg,
-      color-mix(in oklch, var(--skill-write) 22%, #fffdf7),
-      color-mix(in oklch, var(--skill-write) 10%, #fffdf7)
+      color-mix(in srgb, var(--skill-write) 22%, #fffdf7),
+      color-mix(in srgb, var(--skill-write) 10%, #fffdf7)
     );
   }
   .whud-level-mark {
@@ -125,7 +117,7 @@
     color: #fffdf7;
   }
   :global(html.dark) .whud-level {
-    background: linear-gradient(180deg, color-mix(in oklch, var(--skill-write) 35%, #213a5d), #213a5d);
+    background: linear-gradient(180deg, color-mix(in srgb, var(--skill-write) 35%, #213a5d), #213a5d);
   }
   :global(html.dark) .whud-streak {
     background: linear-gradient(180deg, rgba(230, 165, 39, 0.3), #213a5d);

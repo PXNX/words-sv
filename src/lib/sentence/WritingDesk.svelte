@@ -9,7 +9,10 @@
   let { mode = 'short', children }: { mode?: 'short' | 'full'; children: Snippet } = $props();
 </script>
 
-<div class="wd relative grid grid-cols-[minmax(0,1fr)] justify-items-center w-full max-w-5xl mx-auto" data-mode={mode}>
+<div
+  class="wd relative grid grid-cols-[minmax(0,1fr)] justify-items-center flex-1 shrink-0 w-full max-w-5xl mx-auto"
+  data-mode={mode}
+>
   <aside class="wd-wing wd-wing-start hidden" aria-hidden="true">
     <svg class="wd-art w-[min(100%,13rem)] h-auto overflow-visible" viewBox="0 0 200 240">
       <g class="wd-shadow"><ellipse cx="100" cy="222" rx="72" ry="8" /></g>
@@ -56,7 +59,7 @@
   </aside>
 
   <div
-    class="wd-panel panel-play relative z-[1] grid gap-[0.8rem] w-[min(100%,44rem)] p-[clamp(0.85rem,2.6vw,1.25rem)] rotate-[-0.2deg]"
+    class="wd-panel panel-play relative z-[1] flex flex-col gap-[0.7rem] w-[min(100%,44rem)] p-[clamp(0.75rem,2.6vw,1.25rem)] rotate-[-0.2deg]"
   >
     <span
       class="wd-tape absolute -top-[0.65rem] left-1/2 z-[2] w-[5.5rem] h-5 -translate-x-1/2 rotate-[-1.6deg] opacity-[0.85]"
@@ -146,18 +149,18 @@
   .wd::before {
     content: '';
     position: absolute;
-    inset: -1.2rem -0.8rem;
+    inset: -0.8rem;
     z-index: 0;
     border-radius: 2.2rem;
     background:
-      radial-gradient(58% 48% at 12% 18%, color-mix(in oklch, var(--skill-write) 13%, transparent), transparent 70%),
-      radial-gradient(48% 58% at 92% 78%, color-mix(in oklch, var(--sun) 10%, transparent), transparent 70%),
+      radial-gradient(58% 48% at 12% 18%, color-mix(in srgb, var(--skill-write) 13%, transparent), transparent 70%),
+      radial-gradient(48% 58% at 92% 78%, color-mix(in srgb, var(--sun) 10%, transparent), transparent 70%),
       repeating-linear-gradient(45deg, rgba(23, 42, 69, 0.03) 0 1px, transparent 1px 7px);
     pointer-events: none;
   }
   :global(html.dark) .wd::before {
     background:
-      radial-gradient(58% 48% at 12% 18%, color-mix(in oklch, var(--skill-write) 28%, transparent), transparent 70%),
+      radial-gradient(58% 48% at 12% 18%, color-mix(in srgb, var(--skill-write) 28%, transparent), transparent 70%),
       radial-gradient(48% 58% at 92% 78%, rgba(230, 165, 39, 0.08), transparent 70%),
       repeating-linear-gradient(45deg, rgba(255, 253, 247, 0.025) 0 1px, transparent 1px 7px);
   }
@@ -165,19 +168,19 @@
   /* Layered over .panel-play with more specificity, so the desk paper wins in both themes. */
   .wd .wd-panel {
     background:
-      radial-gradient(120% 70% at 100% 0%, color-mix(in oklch, var(--skill-write) 8%, transparent), transparent 60%),
+      radial-gradient(120% 70% at 100% 0%, color-mix(in srgb, var(--skill-write) 8%, transparent), transparent 60%),
       linear-gradient(180deg, #fffdf7, #fdf8ec);
   }
   :global(html.dark) .wd .wd-panel {
     background:
-      radial-gradient(120% 70% at 100% 0%, color-mix(in oklch, var(--skill-write) 24%, transparent), transparent 60%),
+      radial-gradient(120% 70% at 100% 0%, color-mix(in srgb, var(--skill-write) 24%, transparent), transparent 60%),
       linear-gradient(180deg, #213a5d, #1b3354);
   }
 
   /* A strip of tape and a staple: the panel looks pinned to the desk rather than floating. */
   .wd-tape {
     border-inline: 1px dashed rgba(164, 94, 56, 0.28);
-    background: color-mix(in oklch, var(--sun-soft) 85%, transparent);
+    background: color-mix(in srgb, var(--sun-soft) 85%, transparent);
   }
   :global(html.dark) .wd-tape {
     background: rgba(230, 165, 39, 0.28);
@@ -239,7 +242,7 @@
     fill: var(--wd-ink);
   }
   .wd-body-top {
-    fill: color-mix(in oklch, var(--wd-ink) 70%, var(--wd-paper));
+    fill: color-mix(in srgb, var(--wd-ink) 70%, var(--wd-paper));
   }
   .wd-typebars path {
     stroke: var(--wd-paper);

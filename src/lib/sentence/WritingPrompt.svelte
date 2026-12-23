@@ -1,25 +1,69 @@
 <!--
-  A prompt as a pinned desk note. The pin, the tilt and the torn edge are decoration; the prompt
+  A prompt as a pinned desk note, with Oma beside it: she asked, and she reads the answer. The pin, the tilt and the torn edge are decoration; the prompt
   text, and anything the page puts inside it (a hint toggle, a model text), stays plain.
 -->
 <script lang="ts">
   import type { Snippet } from 'svelte';
+  import StoryCharacter from '#lib/story/StoryCharacter.svelte';
+  import type { Mood } from '#lib/story/stories.js';
 
-  let { topic, hint, children }: { topic: string; hint?: string | undefined; children?: Snippet } = $props();
+  let {
+    topic,
+    hint,
+    mood = 'curious',
+    cheer = 0,
+    children,
+  }: {
+    topic: string;
+    hint?: string | undefined;
+    mood?: Mood;
+    /** Goals reached so far: the reader hops with every new one. */
+    cheer?: number;
+    children?: Snippet;
+  } = $props();
 </script>
 
-<div class="wp">
-  <span class="wp-pin" aria-hidden="true"></span>
-  <p class="wp-topic">{topic}</p>
-  {#if hint}
-    <p class="wp-hint">{hint}</p>
-  {/if}
-  {#if children}
-    <div class="wp-extra">{@render children()}</div>
-  {/if}
+<div class="wp-row">
+  {#key cheer}
+    <span class="wp-reader" class:hop={cheer > 0} aria-hidden="true"><StoryCharacter id="oma" {mood} /></span>
+  {/key}
+  <div class="wp">
+    <span class="wp-pin" aria-hidden="true"></span>
+    <p class="wp-topic">{topic}</p>
+    {#if hint}
+      <p class="wp-hint">{hint}</p>
+    {/if}
+    {#if children}
+      <div class="wp-extra">{@render children()}</div>
+    {/if}
+  </div>
 </div>
 
 <style>
+  .wp-row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: end;
+    gap: 0.5rem;
+  }
+  .wp-reader {
+    width: 4.2rem;
+    height: 5.2rem;
+    transform-origin: 50% 100%;
+  }
+  .wp-reader :global(.story-character) {
+    width: 100%;
+    height: 100%;
+  }
+  .wp-reader.hop {
+    animation: wp-hop 0.5s ease-out;
+  }
+  @keyframes wp-hop {
+    40% {
+      translate: 0 -0.55rem;
+      rotate: -3deg;
+    }
+  }
   .wp {
     position: relative;
     display: grid;
@@ -47,10 +91,9 @@
   .wp-pin {
     position: absolute;
     top: -0.55rem;
-    left: 50%;
+    inset-inline-start: calc(50% - 0.5rem);
     width: 1rem;
     height: 1rem;
-    translate: -50% 0;
     border-radius: 50%;
     background: radial-gradient(circle at 35% 30%, #ff9d8a, #c0392b 60%, #7d231b);
     box-shadow:
@@ -60,11 +103,10 @@
   .wp-pin::after {
     content: '';
     position: absolute;
-    left: 50%;
+    inset-inline-start: calc(50% - 0.175rem);
     top: 70%;
     width: 0.35rem;
     height: 0.6rem;
-    translate: -50% 0;
     background: linear-gradient(180deg, #7d231b, transparent);
     clip-path: polygon(0 0, 100% 0, 50% 100%);
     opacity: 0.55;
@@ -113,7 +155,8 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .wp {
+    .wp,
+    .wp-reader.hop {
       animation: none;
     }
   }

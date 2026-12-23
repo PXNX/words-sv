@@ -19,6 +19,8 @@
     dir,
     state = 'empty',
     label,
+    readonly = false,
+    area = $bindable(),
     onkeydown,
   }: {
     value?: string;
@@ -28,6 +30,10 @@
     dir?: 'ltr' | 'rtl';
     state?: FieldState;
     label?: string;
+    /** A finished page: shown with its seal, not edited. */
+    readonly?: boolean;
+    /** The textarea itself, for a page that puts words in at the caret. */
+    area?: HTMLTextAreaElement | undefined;
     onkeydown?: (event: KeyboardEvent) => void;
   } = $props();
 
@@ -41,7 +47,7 @@
   <span class="ms-under ms-under-2 absolute" aria-hidden="true"></span>
   <span class="ms-under ms-under-1 absolute" aria-hidden="true"></span>
   <span
-    class="ms-clip absolute top-0 end-[1.6rem] z-[3] w-[0.7rem] h-[2.1rem] rounded-[999px] rotate-[7deg] opacity-70"
+    class="ms-clip absolute -top-2 end-[1.6rem] z-[3] w-[0.7rem] h-[1.8rem] rounded-[999px] rotate-[7deg] opacity-70"
     aria-hidden="true"
   ></span>
   <div class="ms-sheet relative z-[1] overflow-hidden">
@@ -54,6 +60,8 @@
     <textarea
       class="ms-area relative z-[1] block w-full pt-[0.7rem] pe-4 pb-[0.8rem] ps-[3.1rem] text-[1rem] leading-[1.7rem] resize-y"
       bind:value
+      bind:this={area}
+      {readonly}
       {placeholder}
       {rows}
       {lang}
@@ -177,7 +185,7 @@
     outline: none;
   }
   .ms-area::placeholder {
-    color: color-mix(in oklch, #243449 45%, transparent);
+    color: color-mix(in srgb, #243449 45%, transparent);
     font-weight: 600;
     font-style: italic;
   }
@@ -213,10 +221,10 @@
 
   /* Typing: the margin breathes and the page takes the writing colour. */
   .ms[data-state='typing'] .ms-sheet {
-    border-color: color-mix(in oklch, var(--skill-write) 55%, #172a45);
+    border-color: color-mix(in srgb, var(--skill-write) 55%, #172a45);
     box-shadow:
       3px 4px 0 rgba(23, 42, 69, 0.16),
-      0 0 0 3px color-mix(in oklch, var(--skill-write) 14%, transparent);
+      0 0 0 3px color-mix(in srgb, var(--skill-write) 14%, transparent);
   }
   .ms[data-state='typing'] .ms-margin {
     animation: ms-margin 2.4s ease-in-out infinite;
