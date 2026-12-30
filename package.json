@@ -10,7 +10,7 @@
     "dev": "bun --smol scripts/shake-ai-wasm.ts && bun --smol x vite dev --host 0.0.0.0",
     "build": "bun --smol scripts/shake-ai-wasm.ts && bun --smol x vite build && bun --smol scripts/og.ts",
     "preview": "bun --smol x vite preview --host 0.0.0.0",
-    "check": "bun --smol x svelte-kit sync && bun --smol check --no-script && bun --smol x svelte-check --tsconfig ./tsconfig.json",
+    "check": "bun --smol x svelte-kit sync && bun --smol check --no-script && bun --smol x svelte-check --incremental --tsconfig ./tsconfig.json",
     "check:fast": "bun --smol x svelte-kit sync && bun --smol check -i --no-script",
     "test": "bun --smol test",
     "test:e2e": "playwright test",

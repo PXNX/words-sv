@@ -25,7 +25,9 @@ advisory Lighthouse pass. Never report a change as clean without having seen at 
   `bun run dev` and stop it when done (`pkill -f "vite dev"`); do not leave it running.
 - The machine is shared and memory-tight (12 GiB for everything). Run heavy commands one at a time,
   prefer `bun --smol run <script>`, and bound them: `timeout 180 bun --smol run check`.
-- `svelte-check` growing past ~1 GiB is stuck, not slow: kill the whole process tree and report it.
+- `bun run check` is incremental: a few seconds and about 1 GB with a warm cache, 15 s and up to 2.6 GB
+  on the first run in a fresh checkout. That memory is normal; only a run that hits its `timeout` is
+  stuck. The cache is in `.svelte-kit`; delete that folder if a result looks wrong.
 - `bun test` runs the files in one process by default; do not add `--parallel` on this
   memory-tight machine.
 
