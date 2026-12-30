@@ -38,6 +38,10 @@ translated.
 
 ### Fixed
 
+#### stories
+
+- English stories now call the character Grandma and use English animal sounds instead of the German Oma, Muh and Miau
+
 #### home
 
 - The letters above the group picture are no longer cut off on wide screens

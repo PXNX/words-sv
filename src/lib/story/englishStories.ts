@@ -35,7 +35,7 @@ export const englishStories: Story[] = [
         kind: 'narration',
         text: english('Tom opens the cupboard. There is flour and sugar, but there are no eggs.'),
       },
-      { kind: 'line', speaker: 'mia', text: english('Oh no. I can borrow two eggs from Oma next door.') },
+      { kind: 'line', speaker: 'mia', text: english('Oh no. I can borrow two eggs from Grandma next door.') },
       {
         kind: 'narration',
         text: english(
@@ -49,7 +49,7 @@ export const englishStories: Story[] = [
           'Tom mixes the flour, milk and eggs. Mia puts butter in a hot pan. Lilith sits on a chair and watches.',
         ),
       },
-      { kind: 'line', speaker: 'lilith', mood: 'curious', sfx: 'meow', text: english('Miau?') },
+      { kind: 'line', speaker: 'lilith', mood: 'curious', sfx: 'meow', text: english('Meow?') },
       {
         kind: 'line',
         speaker: 'mia',
@@ -97,7 +97,7 @@ export const englishStories: Story[] = [
       {
         kind: 'question',
         prompt: english('Where does Mia get the eggs?'),
-        options: [english('From Oma next door'), english('From the supermarket'), english('From Lilith')],
+        options: [english('From Grandma next door'), english('From the supermarket'), english('From Lilith')],
       },
       {
         kind: 'question',
@@ -121,15 +121,15 @@ export const englishStories: Story[] = [
       {
         kind: 'narration',
         text: english(
-          'Kim and Oma walk into the city library. It is quiet and smells of paper and old wood. Oma wants a big book for the weekend.',
+          'Kim and Grandma walk into the city library. It is quiet and smells of paper and old wood. Grandma wants a big book for the weekend.',
         ),
       },
-      { kind: 'line', speaker: 'kim', text: english('Oma, do you have a library card?') },
+      { kind: 'line', speaker: 'kim', text: english('Grandma, do you have a library card?') },
       { kind: 'line', speaker: 'oma', text: english('No, I do not. I had one many years ago.') },
       {
         kind: 'narration',
         text: english(
-          'Kim shows Oma the small desk near the door. A friendly woman gives Oma a white card and a welcome list.',
+          'Kim shows Grandma the small desk near the door. A friendly woman gives Grandma a white card and a welcome list.',
         ),
       },
       { kind: 'line', speaker: 'oma', mood: 'happy', text: english('Thank you! Can I take three books at a time?') },
@@ -137,13 +137,13 @@ export const englishStories: Story[] = [
       {
         kind: 'line',
         speaker: 'kim',
-        text: english('Look, Oma! Here are the large-print books. The letters are nice and big.'),
+        text: english('Look, Grandma! Here are the large-print books. The letters are nice and big.'),
       },
       { kind: 'line', speaker: 'oma', text: english('Wonderful. I would like a mystery story from Scotland.') },
       {
         kind: 'narration',
         text: english(
-          'Oma finds a red book about a lost train. Kim finds a comic about a brave mouse. Then Kim sees a small sign.',
+          'Grandma finds a red book about a lost train. Kim finds a comic about a brave mouse. Then Kim sees a small sign.',
         ),
       },
       { kind: 'line', speaker: 'kim', text: english('Shhh! In the library we must be quiet.') },
@@ -156,7 +156,7 @@ export const englishStories: Story[] = [
       {
         kind: 'narration',
         text: english(
-          'They sit by the window for a while. Oma reads the first page, and Kim draws the mouse. Then Oma asks the learner a question.',
+          'They sit by the window for a while. Grandma reads the first page, and Kim draws the mouse. Then Grandma asks the learner a question.',
         ),
       },
       {
@@ -173,30 +173,30 @@ export const englishStories: Story[] = [
           english('I never open anything with pages.'),
         ],
       },
-      { kind: 'narration', text: english('Before they leave, Oma puts her new white card in her coat pocket.') },
+      { kind: 'narration', text: english('Before they leave, Grandma puts her new white card in her coat pocket.') },
       {
         kind: 'question',
-        prompt: english('Where are Kim and Oma?'),
+        prompt: english('Where are Kim and Grandma?'),
         options: [english('In the library'), english('In a bakery'), english('At the airport')],
       },
       {
         kind: 'question',
-        prompt: english('Why does Oma need a card?'),
+        prompt: english('Why does Grandma need a card?'),
         options: [english('To take books home'), english('To buy coffee'), english('To open the door')],
       },
       {
         kind: 'question',
-        prompt: english('How long can Oma keep the books?'),
+        prompt: english('How long can Grandma keep the books?'),
         options: [english('For three weeks'), english('For one hour'), english('For one year')],
       },
       {
         kind: 'question',
-        prompt: english('What kind of book does Oma want?'),
+        prompt: english('What kind of book does Grandma want?'),
         options: [english('A mystery story'), english('A cookbook about soup'), english('A book about cars')],
       },
       {
         kind: 'question',
-        prompt: english('Where does Oma put her card at the end?'),
+        prompt: english('Where does Grandma put her card at the end?'),
         options: [english('In her coat pocket'), english('In the red book'), english('On the window')],
       },
     ],
@@ -299,7 +299,7 @@ export const englishStories: Story[] = [
     beats: [
       {
         kind: 'narration',
-        text: english('Oma and Mia go to the market on Saturday morning. They want to buy food for a picnic.'),
+        text: english('Grandma and Mia go to the market on Saturday morning. They want to buy food for a picnic.'),
       },
       { kind: 'line', speaker: 'oma', text: english('Mia, we need bread, cheese and apples. And maybe a small cake.') },
       { kind: 'line', speaker: 'mia', mood: 'happy', text: english('Good plan! I can carry the basket.') },
@@ -314,7 +314,7 @@ export const englishStories: Story[] = [
         kind: 'narration',
         text: english('Mia puts the bread and cheese in the basket. Then she sees a stall with red apples.'),
       },
-      { kind: 'line', speaker: 'mia', text: english('Look, Oma! The apples are on sale today.') },
+      { kind: 'line', speaker: 'mia', text: english('Look, Grandma! The apples are on sale today.') },
       { kind: 'line', speaker: 'oma', text: english('Let us take six. One for each of us and a few for later.') },
       {
         kind: 'narration',
@@ -339,7 +339,7 @@ export const englishStories: Story[] = [
       },
       {
         kind: 'question',
-        prompt: english('Where do Oma and Mia go?'),
+        prompt: english('Where do Grandma and Mia go?'),
         options: [english('To the market'), english('To the doctor'), english('To the airport')],
       },
       {
@@ -350,7 +350,11 @@ export const englishStories: Story[] = [
       {
         kind: 'question',
         prompt: english('Why does Mia feel worried?'),
-        options: [english('She cannot find the basket.'), english('She lost her shoes.'), english('Oma is sleeping.')],
+        options: [
+          english('She cannot find the basket.'),
+          english('She lost her shoes.'),
+          english('Grandma is sleeping.'),
+        ],
       },
       {
         kind: 'question',
@@ -389,7 +393,7 @@ export const englishStories: Story[] = [
         text: english('They find Lilith behind the armchair. She is sleeping on a small mountain of socks.'),
       },
       { kind: 'line', speaker: 'mia', text: english('Look at that! She has five socks, two scarves and a tea towel.') },
-      { kind: 'line', speaker: 'lilith', mood: 'sleepy', sfx: 'purr', text: english('Miau...') },
+      { kind: 'line', speaker: 'lilith', mood: 'sleepy', sfx: 'purr', text: english('Meow...') },
       { kind: 'line', speaker: 'tom', mood: 'laughing', text: english('Lilith, that is my favourite running sock!') },
       {
         kind: 'narration',
@@ -925,7 +929,7 @@ export const englishStories: Story[] = [
         kind: 'narration',
         text: english('She finds five eggs in the straw. One is still warm. Then she hears a loud noise behind her.'),
       },
-      { kind: 'line', speaker: 'fritz', text: english('Muh! Sorry, that was Berta. She wants to say hello.') },
+      { kind: 'line', speaker: 'fritz', text: english('Moo! Sorry, that was Berta. She wants to say hello.') },
       { kind: 'line', speaker: 'mia', mood: 'surprised', text: english('She is much bigger than I remembered!') },
       {
         kind: 'narration',
@@ -1490,10 +1494,10 @@ export const englishStories: Story[] = [
       {
         kind: 'narration',
         text: english(
-          'Oma and Leo are going to the north of Scotland on the night train. They have a small compartment with two beds, a window and a little table.',
+          'Grandma and Leo are going to the north of Scotland on the night train. They have a small compartment with two beds, a window and a little table.',
         ),
       },
-      { kind: 'line', speaker: 'leo', text: english('Oma, have you ever slept on a train before?') },
+      { kind: 'line', speaker: 'leo', text: english('Grandma, have you ever slept on a train before?') },
       {
         kind: 'line',
         speaker: 'oma',
@@ -1529,7 +1533,7 @@ export const englishStories: Story[] = [
       {
         kind: 'narration',
         text: english(
-          'Oma pours the tea. It is hot and sweet. Leo listens while the station clock ticks slowly and other passengers walk past with suitcases.',
+          'Grandma pours the tea. It is hot and sweet. Leo listens while the station clock ticks slowly and other passengers walk past with suitcases.',
         ),
       },
       { kind: 'line', speaker: 'leo', text: english('I did not know that he had worked on a fishing boat.') },
@@ -1541,7 +1545,7 @@ export const englishStories: Story[] = [
       {
         kind: 'narration',
         text: english(
-          'Finally the train starts to move. The lights of the station slide away. Oma opens the window a little and the night air smells of rain and fresh fields.',
+          'Finally the train starts to move. The lights of the station slide away. Grandma opens the window a little and the night air smells of rain and fresh fields.',
         ),
       },
       { kind: 'line', speaker: 'leo', text: english('The bed looks narrow. Is it comfortable?') },
@@ -1568,7 +1572,7 @@ export const englishStories: Story[] = [
       },
       {
         kind: 'question',
-        prompt: english('Where are Oma and Leo travelling?'),
+        prompt: english('Where are Grandma and Leo travelling?'),
         options: [
           english('To the north of Scotland'),
           english('To the south of Spain'),
@@ -1581,17 +1585,17 @@ export const englishStories: Story[] = [
         options: [
           english('There is an obstacle on the track.'),
           english('The driver is sleeping.'),
-          english('Oma lost the tickets.'),
+          english('Grandma lost the tickets.'),
         ],
       },
       {
         kind: 'question',
         prompt: english('What do they drink while they wait?'),
-        options: [english("Tea from Oma's flask"), english('Cold lemonade'), english('Coffee from the driver')],
+        options: [english("Tea from Grandma's flask"), english('Cold lemonade'), english('Coffee from the driver')],
       },
       {
         kind: 'question',
-        prompt: english('What story does Oma tell?'),
+        prompt: english('What story does Grandma tell?'),
         options: [
           english("A story about Leo's grandfather and the wrong island"),
           english('A story about a train without wheels'),
@@ -2091,7 +2095,7 @@ export const englishStories: Story[] = [
       {
         kind: 'narration',
         text: english(
-          'Oma and Leo call a meeting in the back room. They invite customers, teachers and local writers. Twenty people sit on small chairs between shelves of poetry and travel guides.',
+          'Grandma and Leo call a meeting in the back room. They invite customers, teachers and local writers. Twenty people sit on small chairs between shelves of poetry and travel guides.',
         ),
       },
       {
@@ -2174,7 +2178,7 @@ export const englishStories: Story[] = [
       },
       {
         kind: 'question',
-        prompt: english('What solution do Oma and Leo propose?'),
+        prompt: english('What solution do Grandma and Leo propose?'),
         options: [
           english('A community cooperative buys the shop.'),
           english('They close the shop and sell the books online.'),
@@ -2196,7 +2200,7 @@ export const englishStories: Story[] = [
         options: [
           english('The community has contributed almost half of the price.'),
           english('The shop has no customers.'),
-          english('Oma is the bank director.'),
+          english('Grandma is the bank director.'),
         ],
       },
       {
@@ -2538,7 +2542,7 @@ export const englishStories: Story[] = [
       {
         kind: 'line',
         speaker: 'kim',
-        text: english('Oma, why do they leave the plinth empty? Would it not look better with a new statue?'),
+        text: english('Grandma, why do they leave the plinth empty? Would it not look better with a new statue?'),
       },
       {
         kind: 'line',
@@ -2616,7 +2620,7 @@ export const englishStories: Story[] = [
       {
         kind: 'narration',
         text: english(
-          "Before leaving, Oma stands silently in front of the plinth. On the wall behind it, a new panel lists the dates of the object's journey and names the communities that kept asking for its return.",
+          "Before leaving, Grandma stands silently in front of the plinth. On the wall behind it, a new panel lists the dates of the object's journey and names the communities that kept asking for its return.",
         ),
       },
       {
@@ -2653,7 +2657,7 @@ export const englishStories: Story[] = [
       },
       {
         kind: 'question',
-        prompt: english('How does Oma answer visitors who want beauty without politics?'),
+        prompt: english('How does Grandma answer visitors who want beauty without politics?'),
         options: [
           english('Beauty and justice can be understood together.'),
           english('Museums should not show old objects.'),
@@ -3013,7 +3017,7 @@ export const englishStories: Story[] = [
         kind: 'line',
         speaker: 'sabine',
         mood: 'happy',
-        text: english('Good morning, Oma! You remembered the way again. That is wonderful.'),
+        text: english('Good morning, Grandma! You remembered the way again. That is wonderful.'),
       },
       {
         kind: 'line',
@@ -3079,7 +3083,7 @@ export const englishStories: Story[] = [
       {
         kind: 'narration',
         text: english(
-          "Later, the waitress brings a small cake with one candle. It is not Oma's birthday, but the café celebrates the day of the week. Everyone sings a song from the old funfair.",
+          "Later, the waitress brings a small cake with one candle. It is not Grandma's birthday, but the café celebrates the day of the week. Everyone sings a song from the old funfair.",
         ),
       },
       {
@@ -3108,7 +3112,7 @@ export const englishStories: Story[] = [
       },
       {
         kind: 'question',
-        prompt: english('How did Oma find the café?'),
+        prompt: english('How did Grandma find the café?'),
         options: [
           english('She followed the smell of coffee.'),
           english('She read the street sign correctly.'),
@@ -3136,7 +3140,11 @@ export const englishStories: Story[] = [
       {
         kind: 'question',
         prompt: english('What does the café celebrate on that day?'),
-        options: [english('The day of the week'), english("Oma's real birthday"), english("The waitress's retirement")],
+        options: [
+          english('The day of the week'),
+          english("Grandma's real birthday"),
+          english("The waitress's retirement"),
+        ],
       },
     ],
   },
@@ -3180,7 +3188,7 @@ export const englishStories: Story[] = [
       {
         kind: 'narration',
         text: english(
-          'Robert works slowly. He separates the old glue with a thin knife, gathers the loose sections and sews them again with linen thread. Oma watches from a wooden stool.',
+          'Robert works slowly. He separates the old glue with a thin knife, gathers the loose sections and sews them again with linen thread. Grandma watches from a wooden stool.',
         ),
       },
       {
@@ -3222,7 +3230,7 @@ export const englishStories: Story[] = [
       {
         kind: 'narration',
         text: english(
-          "When the diary is ready, Oma opens it carefully. A list of names, a pressed ticket and a recipe in her grandfather's hand are still there. She reads one line aloud and has to pause.",
+          "When the diary is ready, Grandma opens it carefully. A list of names, a pressed ticket and a recipe in her grandfather's hand are still there. She reads one line aloud and has to pause.",
         ),
       },
       { kind: 'line', speaker: 'robert', text: english('Take your time. Books are patient too.') },
@@ -3243,7 +3251,7 @@ export const englishStories: Story[] = [
       },
       {
         kind: 'question',
-        prompt: english('What does Oma bring to Robert?'),
+        prompt: english('What does Grandma bring to Robert?'),
         options: [
           english("Her grandfather's damaged diary"),
           english('A new novel with a blue cover'),
@@ -3279,7 +3287,7 @@ export const englishStories: Story[] = [
       },
       {
         kind: 'question',
-        prompt: english('What does Oma find still inside the diary?'),
+        prompt: english('What does Grandma find still inside the diary?'),
         options: [
           english('A list of names, a pressed ticket and a recipe'),
           english('A modern credit card and a map'),
@@ -3628,7 +3636,7 @@ export const englishStories: Story[] = [
       {
         kind: 'narration',
         text: english(
-          "The lighthouse on the northern cliff has been automated for years, but its keeper's cottage still holds a heavy ledger on the kitchen table. Oma and Hans, who grew up on the island, open it on a wet October afternoon.",
+          "The lighthouse on the northern cliff has been automated for years, but its keeper's cottage still holds a heavy ledger on the kitchen table. Grandma and Hans, who grew up on the island, open it on a wet October afternoon.",
         ),
       },
       {
@@ -3667,7 +3675,7 @@ export const englishStories: Story[] = [
       {
         kind: 'narration',
         text: english(
-          'Oma turns carefully to a page with a pressed feather. Beside it the keeper noted a ship that had lost its mast but reached the harbour at dawn. The ink is faded, yet the relief in his words remains.',
+          'Grandma turns carefully to a page with a pressed feather. Beside it the keeper noted a ship that had lost its mast but reached the harbour at dawn. The ink is faded, yet the relief in his words remains.',
         ),
       },
       {
@@ -3740,7 +3748,7 @@ export const englishStories: Story[] = [
       },
       {
         kind: 'question',
-        prompt: english('What does Oma call the ledger?'),
+        prompt: english('What does Grandma call the ledger?'),
         options: [
           english('A chronicle of care.'),
           english('A useless old notebook.'),
@@ -3953,7 +3961,7 @@ export const englishStories: Story[] = [
       {
         kind: 'narration',
         text: english(
-          'It is Saturday morning and Mia visits Oma. The sun is shining, and the garden is still wet from the night.',
+          'It is Saturday morning and Mia visits Grandma. The sun is shining, and the garden is still wet from the night.',
         ),
       },
       { kind: 'line', speaker: 'oma', text: english('Good morning, Mia! Are you ready for our walk?') },
@@ -3961,7 +3969,7 @@ export const englishStories: Story[] = [
       {
         kind: 'narration',
         text: english(
-          'Oma looks under the table and behind the door. Mia looks in the hall and under the coat. No second boot.',
+          'Grandma looks under the table and behind the door. Mia looks in the hall and under the coat. No second boot.',
         ),
       },
       {
@@ -3986,7 +3994,7 @@ export const englishStories: Story[] = [
       {
         kind: 'narration',
         text: english(
-          'Mia washes the boot with the hose. Oma finds a dry pair of socks. Soon the two red boots shine in the sun.',
+          'Mia washes the boot with the hose. Grandma finds a dry pair of socks. Soon the two red boots shine in the sun.',
         ),
       },
       { kind: 'line', speaker: 'oma', text: english('{name}, what do you wear when it rains?') },
@@ -4001,7 +4009,7 @@ export const englishStories: Story[] = [
       },
       {
         kind: 'question',
-        prompt: english('Who visits Oma?'),
+        prompt: english('Who visits Grandma?'),
         options: [english('Mia'), english('Tom'), english('Paul')],
       },
       {
@@ -4099,7 +4107,7 @@ export const englishStories: Story[] = [
       {
         kind: 'question',
         prompt: english('Whose birthday is it?'),
-        options: [english("Grandpa's"), english("Oma's"), english("Tom's")],
+        options: [english("Grandpa's"), english("Grandma's"), english("Tom's")],
       },
       {
         kind: 'question',
@@ -4229,13 +4237,13 @@ export const englishStories: Story[] = [
     beats: [
       {
         kind: 'narration',
-        text: english("Kim and Oma go into a small pet shop. They want to buy a fish for Kim's room."),
+        text: english("Kim and Grandma go into a small pet shop. They want to buy a fish for Kim's room."),
       },
       {
         kind: 'line',
         speaker: 'kim',
         mood: 'happy',
-        text: english('Look, Oma! A fish with orange fins and a black spot!'),
+        text: english('Look, Grandma! A fish with orange fins and a black spot!'),
       },
       {
         kind: 'line',
@@ -4258,7 +4266,7 @@ export const englishStories: Story[] = [
       {
         kind: 'narration',
         text: english(
-          'At home, Kim puts water in the bowl. Oma holds the bag and Fips swims into the new home. The fish turns around once and shows its orange fins.',
+          'At home, Kim puts water in the bowl. Grandma holds the bag and Fips swims into the new home. The fish turns around once and shows its orange fins.',
         ),
       },
       {
@@ -4284,7 +4292,7 @@ export const englishStories: Story[] = [
       },
       {
         kind: 'question',
-        prompt: english('Where do Kim and Oma go?'),
+        prompt: english('Where do Kim and Grandma go?'),
         options: [english('To a pet shop'), english('To a bakery'), english('To the station')],
       },
       {
@@ -4312,7 +4320,7 @@ export const englishStories: Story[] = [
       },
       {
         kind: 'question',
-        prompt: english('What promise does Oma mention?'),
+        prompt: english('What promise does Grandma mention?'),
         options: [
           english('A fish needs food and clean water every day.'),
           english('A fish can walk on Sundays.'),
@@ -4566,7 +4574,7 @@ export const englishStories: Story[] = [
       {
         kind: 'narration',
         text: english(
-          'Oma and Tom are shopping at the market. Tom carries a box of tomatoes, and Oma has a bag full of fresh bread.',
+          'Grandma and Tom are shopping at the market. Tom carries a box of tomatoes, and Grandma has a bag full of fresh bread.',
         ),
       },
       {
@@ -4609,7 +4617,7 @@ export const englishStories: Story[] = [
       {
         kind: 'narration',
         text: english(
-          'Outside the thunder rolls over the roofs. Inside, Oma cuts the bread and Tom puts slices of tomato on top. The café guests smile and share their cheese.',
+          'Outside the thunder rolls over the roofs. Inside, Grandma cuts the bread and Tom puts slices of tomato on top. The café guests smile and share their cheese.',
         ),
       },
       { kind: 'line', speaker: 'oma', text: english('{name}, what do you do when a storm surprises you?') },
@@ -4624,7 +4632,7 @@ export const englishStories: Story[] = [
       },
       {
         kind: 'question',
-        prompt: english('What are Oma and Tom buying?'),
+        prompt: english('What are Grandma and Tom buying?'),
         options: [english('Vegetables and bread'), english('Books and maps'), english('Shoes and hats')],
       },
       {
@@ -4679,7 +4687,7 @@ export const englishStories: Story[] = [
           'Mia is cleaning the cupboard when she finds a small wooden box. Inside is an old black-and-white photo of a family in front of a shop.',
         ),
       },
-      { kind: 'line', speaker: 'mia', mood: 'curious', text: english('Oma, come and look! Who are these people?') },
+      { kind: 'line', speaker: 'mia', mood: 'curious', text: english('Grandma, come and look! Who are these people?') },
       {
         kind: 'line',
         speaker: 'oma',
@@ -4714,7 +4722,7 @@ export const englishStories: Story[] = [
         kind: 'line',
         speaker: 'mia',
         mood: 'surprised',
-        text: english('Oma, there is a photo of the same shop on this website! The bakery still exists.'),
+        text: english('Grandma, there is a photo of the same shop on this website! The bakery still exists.'),
       },
       { kind: 'line', speaker: 'oma', text: english('Really? Then we must visit it this summer.') },
       {
@@ -4742,9 +4750,9 @@ export const englishStories: Story[] = [
         kind: 'question',
         prompt: english('Who is in the photo?'),
         options: [
-          english("Oma's grandmother and great-uncle"),
+          english("Grandma's grandmother and great-uncle"),
           english('Mia and Tom at school'),
-          english('Oma and her teacher'),
+          english('Grandma and her teacher'),
         ],
       },
       {
@@ -5954,7 +5962,7 @@ export const englishStories: Story[] = [
       {
         kind: 'narration',
         text: english(
-          'The town museum is preparing an exhibition about ordinary life in the 1970s. The curator has asked Oma and Kim to choose twelve objects from a storeroom full of boxes.',
+          'The town museum is preparing an exhibition about ordinary life in the 1970s. The curator has asked Grandma and Kim to choose twelve objects from a storeroom full of boxes.',
         ),
       },
       {
@@ -6024,7 +6032,7 @@ export const englishStories: Story[] = [
       },
       {
         kind: 'question',
-        prompt: english('What exhibition are Oma and Kim helping with?'),
+        prompt: english('What exhibition are Grandma and Kim helping with?'),
         options: [
           english('An exhibition about ordinary life in the 1970s'),
           english('A painting exhibition from the Renaissance'),
@@ -6033,7 +6041,7 @@ export const englishStories: Story[] = [
       },
       {
         kind: 'question',
-        prompt: english('Why does Oma value a mended sock?'),
+        prompt: english('Why does Grandma value a mended sock?'),
         options: [
           english('It shows daily life and the care people took to repair things.'),
           english('It belonged to a famous general.'),
@@ -6042,12 +6050,12 @@ export const englishStories: Story[] = [
       },
       {
         kind: 'question',
-        prompt: english('What object makes Oma remember her mother?'),
+        prompt: english('What object makes Grandma remember her mother?'),
         options: [english('A stained recipe book'), english('A transistor radio'), english('A football scarf')],
       },
       {
         kind: 'question',
-        prompt: english('What worry does Oma express about the exhibition?'),
+        prompt: english('What worry does Grandma express about the exhibition?'),
         options: [
           english("One family's kitchen cannot represent everyone."),
           english('The museum has too many visitors.'),
@@ -6701,7 +6709,7 @@ export const englishStories: Story[] = [
       {
         kind: 'narration',
         text: english(
-          'At the public hearing, Hans speaks for the farmers, and Oma brings photographs of disappearing birds. The trust changes its plan: half the hills become a reserve, and sheep stay on the rest.',
+          'At the public hearing, Hans speaks for the farmers, and Grandma brings photographs of disappearing birds. The trust changes its plan: half the hills become a reserve, and sheep stay on the rest.',
         ),
       },
       {
@@ -6769,7 +6777,7 @@ export const englishStories: Story[] = [
       },
       {
         kind: 'question',
-        prompt: english('What does Oma say about boundaries?'),
+        prompt: english('What does Grandma say about boundaries?'),
         options: [
           english('A boundary that can move is better than a wall that never listens.'),
           english('Boundaries should be made of concrete.'),
@@ -7018,7 +7026,7 @@ export const englishStories: Story[] = [
     beats: [
       {
         kind: 'narration',
-        text: english('Oma gives Leo a shopping list for the market: bread, tomatoes, cheese, apples and a lemon.'),
+        text: english('Grandma gives Leo a shopping list for the market: bread, tomatoes, cheese, apples and a lemon.'),
       },
       { kind: 'line', speaker: 'oma', text: english('Leo, please do not forget the lemon. We need it for the soup.') },
       { kind: 'line', speaker: 'leo', text: english('One lemon. I will remember.') },
@@ -7028,7 +7036,7 @@ export const englishStories: Story[] = [
       },
       {
         kind: 'narration',
-        text: english('At home, Oma opens the bags and looks at the table. There are no lemons anywhere.'),
+        text: english('At home, Grandma opens the bags and looks at the table. There are no lemons anywhere.'),
       },
       { kind: 'line', speaker: 'oma', mood: 'curious', text: english('Leo, where is the lemon?') },
       {
@@ -7066,7 +7074,7 @@ export const englishStories: Story[] = [
       },
       {
         kind: 'question',
-        prompt: english("What is on Oma's shopping list?"),
+        prompt: english("What is on Grandma's shopping list?"),
         options: [
           english('Bread, tomatoes, cheese, apples and a lemon'),
           english('Fish, rice and coffee'),
@@ -7075,7 +7083,7 @@ export const englishStories: Story[] = [
       },
       {
         kind: 'question',
-        prompt: english('What does Oma need the lemon for?'),
+        prompt: english('What does Grandma need the lemon for?'),
         options: [english('For the soup'), english('For a birthday present'), english('For the baker')],
       },
       {
@@ -7089,7 +7097,7 @@ export const englishStories: Story[] = [
       },
       {
         kind: 'question',
-        prompt: english('Where does Oma buy lemons?'),
+        prompt: english('Where does Grandma buy lemons?'),
         options: [english('At the baker on the corner'), english('At the station'), english('In the library')],
       },
       {
@@ -7331,7 +7339,7 @@ export const englishStories: Story[] = [
       {
         kind: 'narration',
         text: english(
-          'At first it feels strange. Oma begins with a breathing exercise, and Kim claps the beat for a folk song. The singing is uneven, but nobody gives up.',
+          'At first it feels strange. Grandma begins with a breathing exercise, and Kim claps the beat for a folk song. The singing is uneven, but nobody gives up.',
         ),
       },
       {
@@ -7950,7 +7958,7 @@ export const englishStories: Story[] = [
       {
         kind: 'narration',
         text: english(
-          "In the town museum storeroom, Oma and Kim are cataloguing tools from workshops that no longer exist: a cooper's adze, a saddler's needle, a miller's sieve.",
+          "In the town museum storeroom, Grandma and Kim are cataloguing tools from workshops that no longer exist: a cooper's adze, a saddler's needle, a miller's sieve.",
         ),
       },
       {
@@ -8033,7 +8041,7 @@ export const englishStories: Story[] = [
       },
       {
         kind: 'question',
-        prompt: english('What are Oma and Kim cataloguing?'),
+        prompt: english('What are Grandma and Kim cataloguing?'),
         options: [
           english('Tools from vanished workshops'),
           english('Modern kitchen appliances'),
@@ -8060,7 +8068,7 @@ export const englishStories: Story[] = [
       },
       {
         kind: 'question',
-        prompt: english('What does Oma say about words without an English equivalent?'),
+        prompt: english('What does Grandma say about words without an English equivalent?'),
         options: [
           english('Keep the local word; its original name belongs to the place.'),
           english('Invent a new English word for every tool.'),
@@ -8230,7 +8238,7 @@ export const englishStories: Story[] = [
       {
         kind: 'narration',
         text: english(
-          'Above the town, inside an old stone storehouse, Oma and Kumar are helping to build a "library of last copies": books, seeds and recordings that exist in only a few places on earth.',
+          'Above the town, inside an old stone storehouse, Grandma and Kumar are helping to build a "library of last copies": books, seeds and recordings that exist in only a few places on earth.',
         ),
       },
       {
@@ -8320,7 +8328,7 @@ export const englishStories: Story[] = [
       },
       {
         kind: 'question',
-        prompt: english('Why does Oma say one copy is never enough?'),
+        prompt: english('Why does Grandma say one copy is never enough?'),
         options: [
           english('A server can fail or a species can disappear.'),
           english('Readers always borrow books.'),
@@ -8347,7 +8355,7 @@ export const englishStories: Story[] = [
       },
       {
         kind: 'question',
-        prompt: english('What does Oma call the library at the end?'),
+        prompt: english('What does Grandma call the library at the end?'),
         options: [
           english('A letter to people we will never meet.'),
           english('An ark that sinks.'),

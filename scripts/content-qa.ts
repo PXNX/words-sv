@@ -10,6 +10,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { TENSE_GAPS } from '../src/lib/grammar/tenseGaps';
 import { curatedExercises } from '../src/lib/grammar/sentenceBuilder';
+import { findLanguageLeaks } from '../src/lib/story/languageLeak';
 import { stories } from '../src/lib/story/stories';
 
 type Finding = { severity: 'error' | 'warning'; where: string; problem: string };
@@ -74,6 +75,10 @@ for (const story of stories) {
         warning(where, 'question without a question mark');
     }
   });
+}
+
+for (const leak of findLanguageLeaks(stories)) {
+  error(`story:${leak.story}:${leak.field}`, `wrong-language word "${leak.term}" in ${leak.language} text`);
 }
 
 const gapIds = new Set<string>();

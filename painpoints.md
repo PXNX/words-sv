@@ -908,3 +908,53 @@ name, verdict, verdict_note, criteria, sources`) and an empty entities/places/re
 | P1       | Run full `bun run check` and `bun run build` when host memory allows; validate level slicing of `englishStories.ts` in production build and confirm CI green after `messages:compile` fix                             | available RAM was ~2.2–3.2 GiB; `check` was SIGTERM-killed; build skipped                                              |
 | P1       | Add deterministic `scripts/content-stats.ts` (per-level story/sentence counts, themes/scenes/cast, leak candidates) and language-leak checks to `qa:content`/tests                                                    | §10.2–10.3, §10.6                                                                                                      |
 | P2       | Reconcile the root content files' size by splitting per level/corpus or adding a data-driven generator; remove `research/Content and speech review/manual-todo.md.lock` and align research folder layout              | `germanStories.ts` 21,973 lines; `englishStories.ts` 8,359 lines; kit scaffold under `research/`                       |
+
+---
+
+## 13. Implemented painpoint fixes (content and subagents follow-up, 2026-12-30)
+
+### 13.1 Language leak fixed and made deterministic
+
+- Replaced all 83 occurrences of `Oma` in `src/lib/story/englishStories.ts` with `Grandma`; also
+  replaced the animal sounds `Miau` -> `Meow` and `Muh` -> `Moo` in English-only stories. Base
+  multilingual stories were already clean.
+- Added `src/lib/story/languageLeak.ts` (`findLanguageLeaks(stories)`). It scans only the language
+  slots a story is actually offered in (so `german()`/`english()` copies of other slots do not
+  produce false positives) for German leak words in English texts and English leak words in
+  German texts.
+- Hooked the check into `scripts/content-qa.ts` as an error (`story:<id>:<field>: wrong-language
+word ...`), so `bun run qa:content` and CI fail if a leak returns.
+- Added `tests/content-language.test.ts`: full corpus has zero leaks, a synthetic `Oma` leak is
+  caught with story/field/term, language-limited stories do not scan irrelevant slots, and every
+  English-only story has `languages: ['en']`.
+
+### 13.2 Deterministic content statistics script
+
+- Added `scripts/content-stats.ts` and package script `bun run content:stats` (`--json` for
+  machines). It reports, deterministically:
+  - story totals by language and level, split between multilingual, German-only and English-only;
+  - story beat-count min/max/total, scene and cast distributions, question/reply counts;
+  - curated vs pool sentence counts by language/level;
+  - duplicate titles per language;
+  - full language-leak listing.
+- First run exposed further open data quality issues (documented, not silently fixed): some base
+  multilingual stories have only 3–5 beats (the existing tests only enforce ≥10 beats for the
+  new German/English-only corpora); pre-existing duplicate titles across the corpus are
+  `Verspätung` ×2, `Der erste Arbeitstag` ×2, `Beim Arzt` ×2, `Es lohnt sich` ×2. These are now
+  measurable in one command before the next content wave.
+
+### 13.3 Verification and remaining work
+
+- Checks after the fixes: `bun run check:fast` (0 errors), `bun run lint` (0 problems),
+  `bun run fmt:check` (all formatted), `bun run qa:content` (0 errors, 13 pre-existing vocabulary
+  warnings), `bun run content:stats` (leaks 0), full `bun run test` **11,169 pass, 0 fail across
+  193 files**.
+- Still open from §12: the three subagent findings files had still not been written at last
+  inspection (`research/Content and speech review/findings/` only `.gitkeep`); the final research
+  report and ledger stay pending until they deliver. Full `bun run check`/`bun run build` remain
+  unrun locally because available host RAM stayed below the ~4 GiB threshold (~2.8 GiB), so CI's
+  fresh-checkout `check`, `test`, `tinyasr` and `build` jobs are the remaining validation of the
+  CI fix and `englishStories` level-slice bundling. Corpus files remain large (`germanStories.ts`
+  ~22k lines, `englishStories.ts` ~8.4k lines); a split per level/corpus or generator remains a
+  P2 refactor. The `research/` scaffold is still untracked and its lock file can be removed once
+  research completes.

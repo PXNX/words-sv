@@ -19,6 +19,7 @@
     "budget": "bun --smol scripts/bundle-budget.ts",
     "pictures": "bun --smol scripts/picture-coverage.ts",
     "qa:content": "bun --smol scripts/content-qa.ts",
+    "content:stats": "bun --smol scripts/content-stats.ts",
     "tinyasr:check": "bun --smol scripts/tinyasr.ts check",
     "voices:build": "bun --smol scripts/build-character-voices.ts",
     "lint": "bun --smol lint",
