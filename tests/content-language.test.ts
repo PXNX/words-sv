@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { curatedExercises } from '../src/lib/grammar/sentenceBuilder';
 import { findLanguageLeaks } from '../src/lib/story/languageLeak';
 import { englishStories } from '../src/lib/story/englishStories';
 import { stories, type Story } from '../src/lib/story/stories';
@@ -42,5 +43,14 @@ describe('story language leaks', () => {
       expect(story.title.en).toBeTruthy();
       for (const leak of findLanguageLeaks([story])) expect(leak.story).not.toBe(story.id);
     }
+  });
+});
+
+describe('curated sentence agreement', () => {
+  it('uses singular agreement with the nearer subject in the not-only construction', () => {
+    const english = curatedExercises('en', 'c1').find((exercise) => exercise.id.includes('Not only citizens'));
+    expect(english?.id).toBe('Not only citizens but also the administration demands more transparency.');
+    const german = curatedExercises('de', 'c1').find((exercise) => exercise.id.includes('Nicht nur die Bürger'));
+    expect(german?.id).toBe('Nicht nur die Bürger, sondern auch die Verwaltung fordert mehr Transparenz.');
   });
 });
