@@ -24,6 +24,7 @@ import {
   tinyAsrVadUrl,
 } from '../src/lib/voice/tinyAsrFiles';
 import { instantiateTinyAsr, loadTinyAsrModel } from '../src/lib/voice/tinyAsrCore';
+import { clearTinyAsrProgress, setTinyAsrProgress, tinyAsrProgress } from '../src/lib/voice/tinyAsrProgress.svelte';
 import {
   createWorkerClient,
   type Call,
@@ -175,6 +176,17 @@ describe('TinyASR integrity and download helpers', () => {
     } finally {
       vi.unstubAllGlobals();
     }
+  });
+
+  it('tracks and clears per-language download progress', () => {
+    setTinyAsrProgress('de', 10, 100);
+    setTinyAsrProgress('en', 25, 50);
+    expect(tinyAsrProgress.de).toEqual({ loaded: 10, total: 100 });
+    expect(tinyAsrProgress.en).toEqual({ loaded: 25, total: 50 });
+    clearTinyAsrProgress('de');
+    expect(tinyAsrProgress.de).toBeUndefined();
+    expect(tinyAsrProgress.en).toEqual({ loaded: 25, total: 50 });
+    clearTinyAsrProgress('en');
   });
 
   it('rejects a zero allocation before touching WASM memory', () => {

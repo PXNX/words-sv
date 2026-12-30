@@ -1646,5 +1646,6 @@
   "coach_focus_due_one": "Repeat 1 word",
   "today_due_one": "1 word is due – that is quick",
   "today_marked_one": "You marked 1 word – repeat it",
-  "models_delete_language": "Delete language pack"
+  "models_delete_language": "Delete language pack",
+  "recognition_downloading": "Downloading the speech model … {percent} %"
 }

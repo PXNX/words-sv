@@ -73,6 +73,7 @@
   import { vocabularyLevels } from '#lib/data/vocabulary.js';
   import { isTypingTarget, quizKeyAction } from '#lib/learn/keyboard.js';
   import { formatDate } from '#lib/format/format.js';
+  import SpeechModelProgress from '#lib/voice/SpeechModelProgress.svelte';
   import {
     createRecognizer,
     recognitionErrorMessage,
@@ -850,6 +851,7 @@
             {spoken}{#if hearing}
               <span>{hearing}</span>{/if}{#if !spoken && !hearing}<span>{m.mock_speaking_empty({}, locale)}</span>{/if}
           </p>
+          <SpeechModelProgress {language} />
           {#if recognitionError}<p class="mock-words" role="alert">{recognitionError}</p>{/if}
           <p class="mock-words">{m.sentence_words({ count: num(spokenWords) }, locale)}</p>
           <button type="button" class="btn-play btn-play-ink mock-cta" onclick={finish} disabled={!spoken && !hearing}

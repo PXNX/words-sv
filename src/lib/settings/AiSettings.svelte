@@ -114,9 +114,9 @@
     medium: m.models_tier_medium({}, { locale }),
     large: m.models_tier_large({}, { locale }),
   });
-  const languageName = $derived(
-    new Intl.DisplayNames([locale], { type: 'language' }).of(settings.lang) ?? settings.lang,
-  );
+  const languageLabel = (language: Language) =>
+    new Intl.DisplayNames([locale], { type: 'language' }).of(language) ?? language;
+  const languageName = $derived(languageLabel(settings.lang));
   const mb = (value: number) => formatBytes(value * 1_000_000, settings.formatContext);
 
   // --- story voices ---------------------------------------------------------------------------
@@ -293,6 +293,7 @@
   } | null>(null);
   let tinyAsrCached = $state<Partial<Record<Language, boolean>>>({});
   const tinyAsrCurrentCached = $derived(Boolean(tinyAsrCached[lang]));
+  const cachedTinyAsrLanguages = $derived(TINYASR_LANGUAGES.filter((language) => Boolean(tinyAsrCached[language])));
   const tinyAsrStatus = $derived(tinyAsrDownload?.language === lang ? tinyAsrDownload : null);
   async function downloadTinyAsr() {
     const language = lang;
@@ -327,7 +328,7 @@
   // --- stored data ------------------------------------------------------------------------------
   let sizes = $state<Partial<Record<StoredGroup, number>>>({});
   let stored = $state<Partial<Record<StoredGroup, boolean>>>({});
-  let confirming = $state<StoredGroup | 'tinyasr-lang' | null>(null);
+  let confirming = $state<StoredGroup | `tinyasr-lang:${Language}` | null>(null);
   let summary = $state({ usage: 0, quota: 0, persisted: false });
 
   async function refresh() {
@@ -349,14 +350,15 @@
     summary = await storageSummary();
   }
 
-  async function removeTinyAsrLanguage() {
-    if (confirming !== 'tinyasr-lang') {
-      confirming = 'tinyasr-lang';
+  async function removeTinyAsrLanguage(language: Language) {
+    const key = `tinyasr-lang:${language}` as const;
+    if (confirming !== key) {
+      confirming = key;
       return;
     }
     confirming = null;
     unloadTinyAsr();
-    await deleteTinyAsrLanguage(lang);
+    await deleteTinyAsrLanguage(language);
     await refresh();
   }
 
@@ -646,12 +648,12 @@
               <button
                 type="button"
                 class="btn-play btn-play-sm btn-play-soft"
-                class:confirm={confirming === 'tinyasr-lang'}
-                onclick={removeTinyAsrLanguage}
+                class:confirm={confirming === `tinyasr-lang:${lang}`}
+                onclick={() => removeTinyAsrLanguage(lang)}
                 onblur={() => {
-                  if (confirming === 'tinyasr-lang') confirming = null;
+                  if (confirming === `tinyasr-lang:${lang}`) confirming = null;
                 }}
-                ><IconDelete aria-hidden="true" />{confirming === 'tinyasr-lang'
+                ><IconDelete aria-hidden="true" />{confirming === `tinyasr-lang:${lang}`
                   ? m.models_confirm({}, { locale })
                   : m.models_delete_language({}, { locale })}</button
               >
@@ -668,6 +670,27 @@
               >
             {/if}
           </div>
+          {#if cachedTinyAsrLanguages.some((language) => language !== lang)}
+            <ul class="tinyasr-pack-list" aria-label={m.models_downloads({}, { locale })}>
+              {#each cachedTinyAsrLanguages.filter((language) => language !== lang) as language (language)}
+                <li class="tinyasr-pack">
+                  <span>{languageLabel(language)}</span>
+                  <button
+                    type="button"
+                    class="btn-play btn-play-sm btn-play-soft"
+                    class:confirm={confirming === `tinyasr-lang:${language}`}
+                    onclick={() => removeTinyAsrLanguage(language)}
+                    onblur={() => {
+                      if (confirming === `tinyasr-lang:${language}`) confirming = null;
+                    }}
+                    ><IconDelete aria-hidden="true" />{confirming === `tinyasr-lang:${language}`
+                      ? m.models_confirm({}, { locale })
+                      : m.models_delete_language({}, { locale })}</button
+                  >
+                </li>
+              {/each}
+            </ul>
+          {/if}
         </li>
       {/if}
     </ul>
@@ -1216,5 +1239,19 @@
   }
   :global(html.dark) .model-warn {
     color: #fcd34d;
+  }
+
+  .tinyasr-pack-list {
+    display: grid;
+    gap: 0.4rem;
+    margin: 0.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .tinyasr-pack {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
   }
 </style>

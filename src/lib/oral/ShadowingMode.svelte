@@ -27,6 +27,7 @@
     type Recognition,
   } from '#lib/voice/speechRecognition.js';
   import MicDeck from './MicDeck.svelte';
+  import SpeechModelProgress from '#lib/voice/SpeechModelProgress.svelte';
   import MissedLines from './MissedLines.svelte';
   import OralStage from './OralStage.svelte';
   import SelfRating from './SelfRating.svelte';
@@ -323,6 +324,7 @@
               : m.shadowing_retry({}, { locale })}
         {/if}
       </p>
+      <SpeechModelProgress language={lang} />
       <MicDeck
         {supported}
         {listening}

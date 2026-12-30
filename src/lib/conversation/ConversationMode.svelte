@@ -42,6 +42,7 @@
     type Turn,
   } from './conversation.js';
   import { partnerFor, pickPartner, talkableCast, type Partner } from './partners.js';
+  import SpeechModelProgress from '#lib/voice/SpeechModelProgress.svelte';
   import {
     createRecognizer,
     recognitionErrorMessage,
@@ -994,6 +995,7 @@
           >
         {/if}
       {/if}
+      <SpeechModelProgress language={lang} />
       {#if recognitionError}<p class="talk-hint" role="status">{recognitionError}</p>{/if}
       {#if recognitionSupported && !recognitionLocal}<p class="talk-hint">{labels.cloudRecognition}</p>{/if}
       {#if typing}

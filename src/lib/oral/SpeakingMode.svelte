@@ -24,6 +24,7 @@
     type Recognition,
   } from '#lib/voice/speechRecognition.js';
   import MicDeck from './MicDeck.svelte';
+  import SpeechModelProgress from '#lib/voice/SpeechModelProgress.svelte';
   import OralStage from './OralStage.svelte';
   import SelfRating from './SelfRating.svelte';
   import { keywordShare, usedKeywords } from './round.js';
@@ -325,6 +326,7 @@
         {:else if !supported}{m.shadowing_no_mic({}, { locale })}{:else if recognitionError}<b>{recognitionError}</b
           >{:else if deaf}{m.pronunciation_mic_blocked({}, { locale })}{/if}
       </p>
+      <SpeechModelProgress language={lang} />
       <MicDeck
         {supported}
         {listening}

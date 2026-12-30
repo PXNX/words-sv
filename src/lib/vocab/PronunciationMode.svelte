@@ -19,6 +19,7 @@
   import RunResult from '#lib/play/RunResult.svelte';
   import type { CharacterId } from '#lib/story/stories.js';
   import MicDeck from '#lib/oral/MicDeck.svelte';
+  import SpeechModelProgress from '#lib/voice/SpeechModelProgress.svelte';
   import MissedLines from '#lib/oral/MissedLines.svelte';
   import OralStage from '#lib/oral/OralStage.svelte';
   import SelfRating from '#lib/oral/SelfRating.svelte';
@@ -722,6 +723,7 @@
           ></span>
         {/each}
       </div>
+      <SpeechModelProgress language={settings.lang} />
       <div class="state" role="status" aria-live="polite">
         {#if recognitionNeedsTap}
           <button type="button" class="btn-play btn-play-sm" onclick={() => startListening(true)}

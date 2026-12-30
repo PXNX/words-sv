@@ -12,6 +12,7 @@ import { settings } from '#lib/state/settings.svelte.js';
 import type { Language } from '#lib/data/vocabulary.js';
 import { tinyAsrMissingBytesCached } from './tinyAsrFiles.js';
 import { tinyAsrModelFor } from './tinyAsrModels.js';
+import { clearTinyAsrProgress, setTinyAsrProgress } from './tinyAsrProgress.svelte.js';
 import type { LoadProgress, TinyAsrProtocol } from './tinyAsr.worker.js';
 
 export type { LoadProgress };
@@ -91,15 +92,22 @@ async function loadPack(
     );
     if (!allowed) throw new Error('download-declined');
   }
-  await engine.request(
-    'load',
-    { file: model.file },
-    {
-      onUpdate: ({ loaded, total }: LoadProgress) => onProgress?.(loaded, total),
-      timeoutMs: TINYASR_LOAD_TIMEOUT_MS,
-    },
-  );
-  loadedFile = model.file;
+  try {
+    await engine.request(
+      'load',
+      { file: model.file },
+      {
+        onUpdate: ({ loaded, total }: LoadProgress) => {
+          setTinyAsrProgress(language, loaded, total);
+          onProgress?.(loaded, total);
+        },
+        timeoutMs: TINYASR_LOAD_TIMEOUT_MS,
+      },
+    );
+    loadedFile = model.file;
+  } finally {
+    clearTinyAsrProgress(language);
+  }
 }
 
 /**
