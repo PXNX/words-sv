@@ -958,3 +958,53 @@ word ...`), so `bun run qa:content` and CI fail if a leak returns.
   ~22k lines, `englishStories.ts` ~8.4k lines); a split per level/corpus or generator remains a
   P2 refactor. The `research/` scaffold is still untracked and its lock file can be removed once
   research completes.
+
+---
+
+## 14. Deep-research results and corrections (2026-12-30)
+
+Three retried subagents completed their research batches and wrote findings under
+`research/Content and speech review/findings/`. The synthesis is in
+`reports/2026-12-30-content-and-speech-review.md`.
+
+### 14.1 Erratum: TinyASR licence is Apache-2.0
+
+Earlier entries in this file (§1 item 8, §3.1, §3.5, §9.4, §12) claimed TinyASR and its model
+packs were GPL-3.0-or-later. That was factually wrong: upstream TinyASR (library, WASM builds and
+model packs) is **Apache-2.0**, and `static/tinyasr/LICENSE.txt` was already the Apache License 2.0
+text. The GPL claims were corrected in `src/lib/voice/tinyAsrFiles.ts`,
+`src/lib/voice/tinyAsrModels.ts`, `docs/voice-engines.md`, `static/tinyasr/README.md`,
+`src/routes/credits/+page.svelte` and `todo.md`; attribution notes for Silero VAD (MIT) and YODAS
+v3 training data (CC BY 3.0) were added, and `scripts/tinyasr.ts check` now verifies the Apache
+header and rejects contradictory GPL-3.0-or-later claims in the TinyASR notice files. The
+historical text above is kept as a record of what was believed at the time.
+
+### 14.2 Other verified findings and corrections
+
+- **Sentence builder (P0):** the English C1 curated sentence
+  `Not only citizens but also the administration demand more transparency.` was ungrammatical
+  (nearest subject singular); corrected to `demands`. The paired German sentence was corrected
+  from `fordern` to `fordert`; regression assertions were added in
+  `tests/content-language.test.ts`.
+- **Sentence builder (P1):** generated pools use only an A1/A2 lexicon (34 nouns, 19 verbs, 24
+  adjectives, 4 modals; zero B1+ items), so C1/C2 generated items are elementary; mechanical
+  `weil` frames produce implausible "happy because" sentences and structure sampling is skewed;
+  curated spillover yields 124 German / 82 English cross-level duplicate IDs. Tests only validate
+  conjugation/agreement on the A2 pool and `qa:content` does not inspect generated pools.
+- **Story corpus (P0/P1):** 29 of 42 base stories have 3–5 beats and escape the existing length
+  and filler tests (which only cover `germanStories`/`englishStories`); four duplicate German
+  titles cross base/file boundaries; three base stories marked `languages: ["de"]` are labeled
+  multilingual by `content-stats` and still carry German `title.en`; English is 105 stories vs 217
+  German and lacks 12 scenes and 17 cast ids. These are open for the next content wave.
+- **Speech recognition (P0/P1):** all functional §9 fixes are present and pass targeted checks,
+  but no real browser/microphone E2E test exists; single-thread `beam=1` performance/memory is
+  unmeasured; first-use speaking-mode download lacks progress/explicit consent on Wi-Fi; worker
+  crash/timeout can leave `loadedFile` stale; `LocalRecognizer.fail()` does not cancel queued
+  utterances and `abort()` does not cancel in-flight transcription; mode UIs discard
+  `RecognitionError.message`; language variant choices remain static; runtime downloads are not
+  SHA-verified.
+- **Alternatives:** TinyASR remains the best fit for all 13 app languages at 30–39 MB per pack;
+  Whisper via existing transformers.js and sherpa-onnx are the best benchmark candidates;
+  Moonshine verified models are English-only (legacy multilingual models have a non-commercial
+  licence carve-out); Parakeet TDT 0.6B is much larger and misses Arabic/Farsi/Japanese/Chinese;
+  Vosk is older with per-model licences. No switch is justified before a measured benchmark.
