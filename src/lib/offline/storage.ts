@@ -5,6 +5,7 @@
  * only knows their names, so keep it in step when an engine changes where it stores things.
  */
 import { formatNumber, learningContext, type FormatContext } from '#lib/format/format.js';
+import { TINYASR_CACHE } from '#lib/voice/tinyAsrFiles.js';
 export type StoredGroup =
   | 'piper'
   | 'supertonic'
@@ -33,7 +34,7 @@ export const storedGroups: Record<StoredGroup, Store> = {
   // voice/bark.worker.ts downloads its four model files there (offline/resumableDownload.ts).
   bark: { caches: [{ cache: 'bark-models-v1' }] },
   // voice/tinyAsr.worker.ts downloads the model pack and VAD there (offline/resumableDownload.ts).
-  tinyasr: { caches: [{ cache: 'tinyasr-models-v1' }] },
+  tinyasr: { caches: [{ cache: TINYASR_CACHE }] },
   // voice/woof.worker.ts keeps its three graphs and the voice file in its own cache.
   woof: { caches: [{ cache: 'woof-models-v1' }] },
   // WebLLM (conversation/llm.worker.ts)

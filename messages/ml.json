@@ -414,7 +414,5 @@
   "speaking_prompts_good": "Good! You used {count} keywords.",
   "speaking_prompts_try": "Try to include some of the keywords in your answer.",
   "speaking_prompts_empty": "No prompts available for this language yet.",
-  "listening_lab_slow": "മന്ദഗതിയിൽ പ്ലേ ചെയ്യുക",
-  "ai_recognition_tinyasr": "TinyASR (Telegram)",
-  "ai_recognition_tinyasr_hint": "Telegram-ന്റെ ചെറിയ സ്പീച്ച് മോഡൽ: ഒരിക്കൽ ഡൗൺലോഡ് ചെയ്താൽ നിങ്ങളുടെ ഉപകരണത്തിൽ തന്നെ ട്രാൻസ്ക്രൈബ് ചെയ്യും. ആപ്പിലെ എല്ലാ ഭാഷകൾക്കും പ്രവർത്തിക്കുന്നു."
+  "listening_lab_slow": "മന്ദഗതിയിൽ പ്ലേ ചെയ്യുക"
 }

@@ -34,10 +34,12 @@ const pages = routes
 // ~20 MB ONNX runtime) are left out: most learners never pick them, and their models need a network
 // connection for the first download anyway. They are fetched when first used.
 const ON_DEMAND = [
-  /\/(llm|supertonic|styleTts)\.worker-[^/]+\.js$/,
+  /\/(llm|supertonic|styleTts|tinyAsr)\.worker-[^/]+\.js$/,
   /\/workers\/assets\/ort-[^/]+\.wasm$/,
   // The shaken ONNX runtime (scripts/shake-ai-wasm.ts): fetched when a voice engine first runs.
   /\/ort\/[^/]+\.wasm$/,
+  // TinyASR's WASM engine (static/tinyasr/): fetched with the first recognition, then cached.
+  /\/tinyasr\//,
   // The pre-recorded voice banks under static/voices/<set>/ (docs/voice-engines.md): only a
   // learner who picks one fetches them.
   /\/voices\/[^/]+\//,

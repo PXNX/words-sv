@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { SpeechSegmenter } from '../src/lib/voice/barkRecognizer';
+import { SpeechSegmenter } from '../src/lib/voice/speechSegmenter';
 
 const RATE = 16000;
 const FRAME = Math.round(RATE * 0.02);

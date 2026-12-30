@@ -955,7 +955,5 @@
   "speaking_prompts_good": "Good! You used {count} keywords.",
   "speaking_prompts_try": "Try to include some of the keywords in your answer.",
   "speaking_prompts_empty": "No prompts available for this language yet.",
-  "listening_lab_slow": "پخش آهسته",
-  "ai_recognition_tinyasr": "TinyASR (Telegram)",
-  "ai_recognition_tinyasr_hint": "مدل گفتار کوچک Telegram: یک بار دانلود می‌شود و بعد روی دستگاه شما رونویسی می‌کند. برای همه زبان‌های برنامه کار می‌کند."
+  "listening_lab_slow": "پخش آهسته"
 }

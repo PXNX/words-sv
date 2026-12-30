@@ -73,9 +73,33 @@ same properties and events whichever engine runs underneath:
 - **Bark** (`settings.recognitionEngine`, English only): Conway Research's Underdog Bark 3.0,
   CC-BY-4.0, a NeMo FastConformer encoder with an LSTM prediction network and a TDT joiner,
   converted to ONNX for sherpa-onnx (`velddev/Underdog-Bark-3.0-sherpa-onnx`, ~685 MB int8). It
-  runs on the app's own ONNX runtime in `voice/bark.worker.ts`, entirely on the device, and is
-  the only recognizer that works offline. Other languages always use the browser's recognizer,
-  and Bark fills in where the browser has none.
+  runs on the app's own ONNX runtime in `voice/bark.worker.ts`, entirely on the device. Other
+  languages always use the browser's recognizer or TinyASR.
+- **TinyASR** (`settings.recognitionEngine`, all app languages): Telegram's TinyASR (library by
+  `dkaraush/tinyasr`, GPL-3.0-or-later; model packs `TelegramMessenger/TinyASR`, GPL-3.0-or-later),
+  a quantized INT4 Zapformer running in WebAssembly in `voice/tinyAsr.worker.ts`. One pack covers
+  a language group (30-39 MB per pack plus the shared 1.9 MB Silero VAD; see
+  `voice/tinyAsrModels.ts`: `en/ru/uk`, `fr/de`, `es/it/pt`, and one each for `el`, `ar`, `fa`,
+  `ja`, `zh`). The engine binary is the single-threaded, SIMD128 build in `static/tinyasr/`
+  (relaxed SIMD first, plain fallback); the upstream multithreaded build needs COOP/COEP headers,
+  which the static deployment does not send. The WASM binaries are pinned to upstream commit
+  `c2e03f26442ab2e4b9e14c3919a85eede2f86d84` (API version 10) and the models to Hugging Face
+  revision `0b8ad96c026b90e3d47e20fa2b3d7b0c87a68239` in `voice/tinyAsrFiles.ts`. The
+  `tinyasr` cache group counts and deletes the downloaded packs and VAD; `bun run tinyasr:check`
+  verifies their pinned hashes, and `bun scripts/tinyasr.ts transcribe --wav FILE` runs a
+  deterministic transcription check against a pinned model. Recognition uses one utterance at a
+  time (energy endpointing in `voice/speechSegmenter.ts`, up to 20 s; the optional `tinypar`
+  paragraph model is not loaded). The microphone asks for raw audio (no browser echo
+  cancellation/AGC) and the worker resamples to 16 kHz with the demo's 3-tap average plus linear
+  interpolation (`voice/tinyAsrAudio.ts`). Chinese/Japanese word pieces use TinyASR's `join` flag,
+  so characters are not space-separated. `static/tinyasr/LICENSE.txt` carries the GPL notice; the
+  credits page names the engine.
+
+The fallback order in `voice/speechRecognition.ts` is: the chosen engine where it can hear the
+language; then the browser's recognizer; then TinyASR for any language; then Bark for English
+(only when TinyASR cannot run). Explicitly choosing Bark still wins for English. Choosing TinyASR
+or needing it as a fallback downloads the current language's pack through the same
+`offline/resumableDownload.ts` cache and asks for consent on metered connections.
 
 The front end (`voice/barkFeatures.ts`) is NeMo's log-mel: 128 mel bins, a 25 ms Povey window
 every 10 ms, pre-emphasis, the log guard `2^-24` and per-feature normalization. It is
@@ -83,12 +107,13 @@ bit-identical to kaldi-native-fbank's NeMo configuration, the front end sherpa-o
 model family with, checked against a compiled kaldi-native-fbank during the port. The decoder
 (`voice/barkTransducer.ts`) is sherpa-onnx's greedy TDT loop: best token and best duration per
 frame, the decoder advancing on non-blank tokens, with its guards against a frame that never ends.
-`voice/barkRecognizer.ts` records the microphone, cuts utterances at pauses (energy endpointing)
-and transcribes each with the worker; results arrive per utterance, not live.
+`voice/barkRecognizer.ts` and `voice/tinyAsrRecognizer.ts` share the microphone capture and
+endpointing base in `voice/localRecognizer.ts` and `voice/speechSegmenter.ts`; results arrive per
+utterance, not live.
 
-The four model files download through `offline/resumableDownload.ts` into the Cache API (a broken
-connection resumes where it stopped) and the settings' storage section counts and deletes them with
-the other models.
+Bark's four model files and TinyASR's pack + VAD download through
+`offline/resumableDownload.ts` into the Cache API (a broken connection resumes where it stopped)
+and the settings' storage section counts and deletes them with the other models.
 
 ## Pre-recorded engines
 

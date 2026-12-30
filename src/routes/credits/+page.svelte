@@ -57,6 +57,16 @@
     {/each}
   </ul>
 
+  <h2>Spracherkennung</h2>
+  <ul>
+    <li>
+      <strong>TinyASR</strong> von Telegram (<a href="https://github.com/dkaraush/tinyasr">dkaraush/tinyasr</a>),
+      GPL-3.0-or-later; die quantisierten Modelle stammen von
+      <a href="https://huggingface.co/TelegramMessenger/TinyASR">TelegramMessenger/TinyASR</a>. Die
+      Sprachaktivitätserkennung nutzt <strong>Silero VAD</strong> (MIT).
+    </li>
+  </ul>
+
   <h2>Software</h2>
   <ul>
     <li><strong>Svelte</strong> und <strong>SvelteKit</strong>, MIT-Lizenz.</li>

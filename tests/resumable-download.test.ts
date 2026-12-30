@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { forgetDownload, isDownloaded, resumableDownload } from '../src/lib/offline/resumableDownload';
+import { forgetDownload, isCached, isDownloaded, resumableDownload } from '../src/lib/offline/resumableDownload';
 
 // The Cache API as the download uses it: string keys, stored bytes.
 class FakeCache {
@@ -96,6 +96,19 @@ describe('resumable downloads', () => {
     expect(await isDownloaded('https://files/size.bin', 'models')).toBe(true);
     cache.store.set('https://files/whole.bin', file);
     expect(await isDownloaded('https://files/whole.bin', 'models')).toBe(true);
+  });
+
+  it('checks the cache offline without asking the network', async () => {
+    const cache = install();
+    const { fetcher } = fakeFetch();
+    expect(await isCached('https://files/none.bin', 'models')).toBe(false);
+    cache.store.set('https://files/size.bin?size', new TextEncoder().encode('100'));
+    expect(await isCached('https://files/size.bin', 'models')).toBe(false);
+    cache.store.set('https://files/size.bin?chunk=0', file);
+    expect(await isCached('https://files/size.bin', 'models')).toBe(true);
+    cache.store.set('https://files/whole.bin', file);
+    expect(await isCached('https://files/whole.bin', 'models')).toBe(true);
+    expect(fetcher).not.toHaveBeenCalled();
   });
 
   it('forgets one file and leaves the others', async () => {

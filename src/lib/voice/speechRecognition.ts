@@ -6,7 +6,8 @@
  *
  * Which engine runs: the learner's choice (settings.recognitionEngine). Bark only hears English, so
  * every other language falls back to the browser or TinyASR. Where the browser has no recognizer, a
- * local model fills in.
+ * local model fills in: TinyASR (all app languages) unless the learner explicitly chose Bark for
+ * English, because TinyASR is much smaller than Bark's 685 MB model.
  */
 import { settings } from '#lib/state/settings.svelte.js';
 import type { Language } from '#lib/data/vocabulary.js';
@@ -18,6 +19,7 @@ import { TinyAsrRecognizer } from './tinyAsrRecognizer.js';
 export type RecognitionResult = ArrayLike<{ transcript: string }> & { isFinal: boolean };
 // `resultIndex` is the first result that changed, as the browser's events carry it.
 export type RecognitionEvent = { resultIndex: number; results: ArrayLike<RecognitionResult> };
+export type RecognitionError = { error: string; message?: string };
 export type Recognition = {
   lang: string;
   continuous: boolean;
@@ -29,7 +31,7 @@ export type Recognition = {
   // The browser's recognizer can be asked to run on the device; the local engine always does.
   processLocally?: boolean;
   onresult: ((event: RecognitionEvent) => void) | null;
-  onerror: ((event: { error: string }) => void) | null;
+  onerror: ((event: RecognitionError) => void) | null;
   onend: (() => void) | null;
   onsoundstart: (() => void) | null;
   onsoundend: (() => void) | null;
@@ -56,12 +58,11 @@ export function recognitionEngine(
   available: { browser: boolean; bark: boolean; tinyasr: boolean },
 ): 'browser' | 'bark' | 'tinyasr' | null {
   if (chosen === 'tinyasr' && available.tinyasr) return 'tinyasr';
-  // Bark is an English model: other languages always go to the browser's recognizer. It also
-  // fills in when the browser has no recognizer at all, like Piper does for the browser's voices.
-  const bark = language === 'en' && available.bark && (chosen === 'bark' || !available.browser);
-  if (bark) return 'bark';
+  // Bark is an English model: choosing it only runs for English.
+  if (chosen === 'bark' && language === 'en' && available.bark) return 'bark';
   if (available.browser) return 'browser';
-  // No browser recognizer: TinyASR can hear any language, Bark can hear English.
+  // No browser recognizer: TinyASR can hear every app language and downloads only 30-39 MB per
+  // language group, so it fills in before Bark's ~685 MB English model.
   if (available.tinyasr) return 'tinyasr';
   if (language === 'en' && available.bark) return 'bark';
   return null;

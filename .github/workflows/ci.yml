@@ -51,6 +51,14 @@ jobs:
       - uses: ./.github/actions/setup-bun
       - run: bun run qa:content
 
+  tinyasr:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-bun
+      - run: bun run tinyasr:check
+
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 20

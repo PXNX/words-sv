@@ -22,7 +22,7 @@ describe('choosing the speech recognizer', () => {
     expect(recognitionEngine('browser', 'en', both)).toBe('browser');
   });
 
-  it('lets Bark fill in where the browser has no recognizer', () => {
+  it('lets Bark fill in for English when TinyASR cannot run and the browser has no recognizer', () => {
     expect(recognitionEngine('bark', 'en', { browser: false, bark: true, tinyasr: false })).toBe('bark');
     expect(recognitionEngine('browser', 'en', { browser: false, bark: true, tinyasr: false })).toBe('bark');
   });
@@ -45,5 +45,10 @@ describe('choosing the speech recognizer', () => {
   it('lets TinyASR fill in for any language when the browser has no recognizer', () => {
     expect(recognitionEngine('browser', 'de', { browser: false, bark: false, tinyasr: true })).toBe('tinyasr');
     expect(recognitionEngine('tinyasr', 'fa', { browser: false, bark: false, tinyasr: true })).toBe('tinyasr');
+  });
+
+  it('prefers TinyASR over Bark as the browserless fallback unless Bark was explicitly chosen', () => {
+    expect(recognitionEngine('browser', 'en', { browser: false, bark: true, tinyasr: true })).toBe('tinyasr');
+    expect(recognitionEngine('bark', 'en', { browser: false, bark: true, tinyasr: true })).toBe('bark');
   });
 });

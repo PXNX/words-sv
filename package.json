@@ -18,11 +18,12 @@
     "budget": "bun --smol scripts/bundle-budget.ts",
     "pictures": "bun --smol scripts/picture-coverage.ts",
     "qa:content": "bun --smol scripts/content-qa.ts",
+    "tinyasr:check": "bun --smol scripts/tinyasr.ts check",
     "voices:build": "bun --smol scripts/build-character-voices.ts",
     "lint": "bun --smol lint",
     "fmt": "bun --smol fmt",
     "fmt:check": "bun --smol fmt --check",
-    "ci": "bun --smol run lint && bun --smol run check && bun --smol run test",
+    "ci": "bun --smol run lint && bun --smol run check && bun --smol run tinyasr:check && bun --smol run test",
     "shake:wasm": "bun --smol scripts/shake-ai-wasm.ts",
     "train:wasm": "bun scripts/train-onnx-voice.ts"
   },

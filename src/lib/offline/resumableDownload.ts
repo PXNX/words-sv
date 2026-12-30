@@ -104,6 +104,19 @@ export async function resumableDownload(
   return bytes;
 }
 
+/** Whether every chunk (or the whole file) of `url` is in the cache, without touching the network. */
+export async function isCached(url: string, cacheName: string): Promise<boolean> {
+  if (typeof caches === 'undefined') return false;
+  const cache = await caches.open(cacheName);
+  if (await cache.match(url)) return true;
+  const remembered = await cache.match(sizeKey(url));
+  const total = remembered ? Number(await remembered.text()) || 0 : 0;
+  if (!total) return false;
+  for (let index = 0; index < Math.ceil(total / CHUNK_BYTES); index += 1)
+    if (!(await cache.match(chunkKey(url, index)))) return false;
+  return true;
+}
+
 /** Whether every chunk (or the whole file) of `url` is already stored, i.e. it opens offline. */
 export async function isDownloaded(url: string, cacheName: string): Promise<boolean> {
   const cache = await caches.open(cacheName);

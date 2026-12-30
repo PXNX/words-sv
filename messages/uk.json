@@ -466,7 +466,5 @@
   "speaking_prompts_good": "Good! You used {count} keywords.",
   "speaking_prompts_try": "Try to include some of the keywords in your answer.",
   "speaking_prompts_empty": "No prompts available for this language yet.",
-  "listening_lab_slow": "Повільно",
-  "ai_recognition_tinyasr": "TinyASR (Telegram)",
-  "ai_recognition_tinyasr_hint": "Невелика мовна модель Telegram: завантажується один раз, а потім розпізнає мовлення на вашому пристрої. Працює для всіх мов у застосунку."
+  "listening_lab_slow": "Повільно"
 }

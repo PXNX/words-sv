@@ -121,7 +121,5 @@
   "speaking_prompts_good": "Good! You used {count} keywords.",
   "speaking_prompts_try": "Try to include some of the keywords in your answer.",
   "speaking_prompts_empty": "No prompts available for this language yet.",
-  "listening_lab_slow": "Reproducir lento",
-  "ai_recognition_tinyasr": "TinyASR (Telegram)",
-  "ai_recognition_tinyasr_hint": "El modelo de voz pequeño de Telegram: se descarga una vez y luego transcribe en tu dispositivo. Funciona para todos los idiomas de la app."
+  "listening_lab_slow": "Reproducir lento"
 }

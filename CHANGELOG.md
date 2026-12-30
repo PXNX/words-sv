@@ -12,6 +12,12 @@ translated.
 
 ## Unreleased
 
+### New
+
+#### voice
+
+- TinyASR joins the speech recognizers: a small on-device model for all app languages (30–39 MB per language pack, chosen in the settings; the browser's recognizer stays the default)
+
 ### Improved
 
 #### play

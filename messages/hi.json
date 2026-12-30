@@ -414,7 +414,5 @@
   "speaking_prompts_good": "Good! You used {count} keywords.",
   "speaking_prompts_try": "Try to include some of the keywords in your answer.",
   "speaking_prompts_empty": "No prompts available for this language yet.",
-  "listening_lab_slow": "धीमा चलाएँ",
-  "ai_recognition_tinyasr": "TinyASR (Telegram)",
-  "ai_recognition_tinyasr_hint": "Telegram का छोटा स्पीच मॉडल: एक बार डाउनलोड होने के बाद यह आपके डिवाइस पर ही ट्रांसक्राइब करता है। ऐप की हर भाषा के लिए काम करता है।"
+  "listening_lab_slow": "धीमा चलाएँ"
 }
