@@ -126,6 +126,16 @@
     width: 1rem;
     height: 1rem;
   }
+  @media (pointer: coarse), (max-width: 720px), (max-height: 520px) {
+    .invite-button {
+      min-height: 2.75rem;
+      padding-inline: 0.85rem;
+    }
+    .invite-close {
+      min-width: 2.75rem;
+      min-height: 2.75rem;
+    }
+  }
   .invite-sheet {
     width: min(100% - 2rem, 26rem);
     margin: auto auto max(1rem, env(safe-area-inset-bottom));

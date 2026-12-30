@@ -454,7 +454,7 @@
     flex: none;
     align-items: center;
     gap: 0.35rem;
-    min-height: 2.5rem;
+    min-height: 2.75rem;
     padding: 0.3rem 0.9rem;
     border: 2px solid var(--play-line);
     border-radius: 999px;

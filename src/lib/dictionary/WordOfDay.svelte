@@ -386,4 +386,15 @@
       display: grid;
     }
   }
+  @media (pointer: coarse), (max-width: 720px), (max-height: 520px) {
+    .home-word-listen,
+    .home-word-repeat {
+      width: 2.75rem;
+      height: 2.75rem;
+    }
+    .home-word-link {
+      min-height: 2.75rem;
+      padding-inline: 0.25rem;
+    }
+  }
 </style>

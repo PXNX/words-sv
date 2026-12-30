@@ -1023,4 +1023,89 @@
       gap: 0.3rem;
     }
   }
+
+  /* On a phone held upright, the answers sit in the thumb zone above the bottom edge while the
+     verdict's room stays reserved, so choosing an answer never shifts the row under the finger. */
+  @media (max-width: 720px) and (min-height: 560px) {
+    .grammar-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-inline: clamp(0.85rem, 4vw, 1.25rem) !important;
+      padding-bottom: max(0.85rem, env(safe-area-inset-bottom, 0px)) !important;
+      scroll-padding-bottom: max(0.85rem, env(safe-area-inset-bottom, 0px));
+    }
+    .grammar-play {
+      flex: 1 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(0.55rem, 1.6svh, 0.9rem);
+      min-height: 0;
+      margin-block-start: calc(0.55rem - clamp(3.4rem, 9vh, 5.5rem));
+    }
+    .grammar-play > :global(*) {
+      flex-shrink: 0;
+    }
+    .grammar-card-wrap {
+      align-content: start;
+    }
+    .grammar-feedback:not(.is-filled) {
+      display: none;
+    }
+    .grammar-choices,
+    .forms-card {
+      margin-block-start: auto;
+    }
+    /* The verdict grows upward while the answers stay pinned to the bottom edge, so choosing an
+       answer never shifts the row under the finger. */
+    .grammar-choices {
+      display: flex;
+      flex-direction: column-reverse;
+    }
+    .forms-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .forms-prompt {
+      order: 1;
+    }
+    .forms-card .grammar-feedback-forms {
+      order: 2;
+      width: 100%;
+    }
+    .forms-row {
+      order: 3;
+    }
+    .grammar-play > :global(.order-tiles),
+    .grammar-feedback-order {
+      margin-block-start: auto;
+    }
+    .grammar-rule {
+      min-height: 0;
+    }
+  }
+
+  /* A short landscape screen keeps the exercise compact enough that the whole answer area fits. */
+  @media (max-height: 520px) {
+    .grammar-stage {
+      padding-inline: clamp(0.75rem, 3vw, 1.25rem) !important;
+      padding-bottom: max(0.45rem, env(safe-area-inset-bottom, 0px)) !important;
+    }
+    .grammar-play {
+      gap: clamp(0.35rem, 1.2svh, 0.6rem);
+      margin-block-start: calc(0.45rem - clamp(3.4rem, 9vh, 5.5rem));
+    }
+    .grammar-head {
+      min-height: 2.2rem;
+    }
+    .grammar-title {
+      font-size: clamp(1.2rem, 4.6vh, 1.5rem);
+    }
+    .grammar-choices,
+    .grammar-choices-grid {
+      gap: 0.4rem;
+    }
+  }
 </style>

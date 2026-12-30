@@ -194,4 +194,16 @@
     background: #1f4a32;
     color: #8fd6a2;
   }
+  @media (pointer: coarse), (max-width: 720px), (max-height: 520px) {
+    .account-terms {
+      min-height: 2.75rem;
+      align-items: center;
+    }
+    .account-action.quiet {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
+      padding-inline: 0.25rem;
+    }
+  }
 </style>

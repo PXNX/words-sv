@@ -1179,6 +1179,20 @@
     width: 1.05rem;
     height: 1.05rem;
   }
+  @media (pointer: coarse), (max-width: 720px), (max-height: 520px) {
+    .scribble-back {
+      width: 2.75rem;
+      height: 2.75rem;
+    }
+    .scribble-choice-row button,
+    .scribble-reroll {
+      min-height: 2.75rem;
+      padding-inline: 0.85rem;
+    }
+    .scribble-spell input {
+      min-height: 2.75rem;
+    }
+  }
 
   /* ---- drawing: the word label, the pad and the done button --------------------------------- */
   .scribble-word-label {

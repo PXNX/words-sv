@@ -338,4 +338,10 @@
       transition: none;
     }
   }
+  @media (pointer: coarse), (max-width: 720px), (max-height: 520px) {
+    .memory-grid {
+      grid-template-columns: repeat(auto-fill, minmax(1.5rem, 1fr));
+      gap: 5px;
+    }
+  }
 </style>

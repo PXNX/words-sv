@@ -517,4 +517,11 @@
       animation: none;
     }
   }
+  @media (pointer: coarse), (max-width: 720px), (max-height: 520px) {
+    .links button,
+    .hint-toggle {
+      min-height: 2.75rem;
+      padding-inline: 0.85rem;
+    }
+  }
 </style>

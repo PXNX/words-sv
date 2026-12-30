@@ -501,6 +501,22 @@ html.dark {
     width: 0.9rem;
     height: 0.9rem;
   }
+  /* Fingers are less precise than a pointer: every play control keeps a full 44px target. */
+  @media (pointer: coarse), (max-width: 720px), (max-height: 520px) {
+    .btn-play,
+    .btn-play-sm {
+      min-height: 2.75rem;
+    }
+    .btn-play-round,
+    .btn-play-round.btn-play-sm {
+      width: 2.75rem;
+      height: 2.75rem;
+      min-height: 2.75rem;
+    }
+    .field-play {
+      min-height: 2.75rem;
+    }
+  }
   /* Answer tiles: sentence case, larger type, left-aligned when they hold longer text */
   .btn-play-choice {
     min-height: 3.1rem;

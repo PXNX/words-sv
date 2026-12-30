@@ -319,13 +319,15 @@
       </SettingRow>
       {#if settings.vocabularyLevel !== 'a1'}
         <SettingRow label={m.include_lower({}, locale)} labelFor="setting-include-lower"
-          ><input
-            id="setting-include-lower"
-            type="checkbox"
-            class="toggle toggle-sm toggle-primary"
-            checked={settings.includeLowerVocabulary}
-            onchange={(event) => toggleIncludeLower((event.currentTarget as HTMLInputElement).checked)}
-          /></SettingRow
+          ><label class="toggle-hit"
+            ><input
+              id="setting-include-lower"
+              type="checkbox"
+              class="toggle toggle-sm toggle-primary"
+              checked={settings.includeLowerVocabulary}
+              onchange={(event) => toggleIncludeLower((event.currentTarget as HTMLInputElement).checked)}
+            /></label
+          ></SettingRow
         >
       {/if}
       <SettingRow label={m.style_title({}, locale)} stacked><LearningStylePicker /></SettingRow>
@@ -334,14 +336,16 @@
     <SettingsGroup id="reminders" index={2} accent="#d9546a" title={m.settings_section_reminders({}, locale)}>
       {#snippet icon()}<IconBell />{/snippet}
       <SettingRow label={m.notifications({}, locale)} hint={remindersHint} labelFor="setting-reminders"
-        >{#snippet icon()}<IconBell />{/snippet}<input
-          id="setting-reminders"
-          type="checkbox"
-          class="toggle toggle-sm toggle-primary"
-          checked={remindersOn}
-          disabled={remindersBusy}
-          onchange={(event) => void toggleReminders(event.currentTarget as HTMLInputElement)}
-        /></SettingRow
+        >{#snippet icon()}<IconBell />{/snippet}<label class="toggle-hit"
+          ><input
+            id="setting-reminders"
+            type="checkbox"
+            class="toggle toggle-sm toggle-primary"
+            checked={remindersOn}
+            disabled={remindersBusy}
+            onchange={(event) => void toggleReminders(event.currentTarget as HTMLInputElement)}
+          /></label
+        ></SettingRow
       >
     </SettingsGroup>
 
@@ -358,22 +362,27 @@
         </Segmented>
       </SettingRow>
       <SettingRow label={m.sound({}, locale)} labelFor="setting-sound"
-        >{#snippet icon()}{#if settings.sound}<IconVolume />{:else}<IconVolumeOff />{/if}{/snippet}<input
-          id="setting-sound"
-          type="checkbox"
-          class="toggle toggle-sm toggle-primary"
-          checked={settings.sound}
-          onchange={(event) => settings.setSound((event.currentTarget as HTMLInputElement).checked)}
-        /></SettingRow
+        >{#snippet icon()}{#if settings.sound}<IconVolume />{:else}<IconVolumeOff />{/if}{/snippet}<label
+          class="toggle-hit"
+          ><input
+            id="setting-sound"
+            type="checkbox"
+            class="toggle toggle-sm toggle-primary"
+            checked={settings.sound}
+            onchange={(event) => settings.setSound((event.currentTarget as HTMLInputElement).checked)}
+          /></label
+        ></SettingRow
       >
       <SettingRow label={m.vibration({}, locale)} labelFor="setting-vibration"
-        >{#snippet icon()}<IconVibrate />{/snippet}<input
-          id="setting-vibration"
-          type="checkbox"
-          class="toggle toggle-sm toggle-primary"
-          checked={settings.vibration}
-          onchange={(event) => settings.setVibration((event.currentTarget as HTMLInputElement).checked)}
-        /></SettingRow
+        >{#snippet icon()}<IconVibrate />{/snippet}<label class="toggle-hit"
+          ><input
+            id="setting-vibration"
+            type="checkbox"
+            class="toggle toggle-sm toggle-primary"
+            checked={settings.vibration}
+            onchange={(event) => settings.setVibration((event.currentTarget as HTMLInputElement).checked)}
+          /></label
+        ></SettingRow
       >
       <h3 class="settings-sub">{m.settings_section_formats({}, locale)}</h3>
       <SettingRow label={m.format_as({}, locale)} hint={m.format_hint({}, locale)}
@@ -420,13 +429,15 @@
         label={m.settings_usage_stats({}, locale)}
         hint={m.settings_usage_stats_hint({}, locale)}
         labelFor="setting-usage-stats"
-        >{#snippet icon()}<IconStats />{/snippet}<input
-          id="setting-usage-stats"
-          type="checkbox"
-          class="toggle toggle-sm toggle-primary"
-          checked={usageStats}
-          onchange={(event) => toggleUsageStats((event.currentTarget as HTMLInputElement).checked)}
-        /></SettingRow
+        >{#snippet icon()}<IconStats />{/snippet}<label class="toggle-hit"
+          ><input
+            id="setting-usage-stats"
+            type="checkbox"
+            class="toggle toggle-sm toggle-primary"
+            checked={usageStats}
+            onchange={(event) => toggleUsageStats((event.currentTarget as HTMLInputElement).checked)}
+          /></label
+        ></SettingRow
       >
       <h3 class="settings-sub">{m.settings_section_backup({}, locale)}</h3>
       <BackupSettings />
@@ -636,6 +647,13 @@
     border-radius: 0.9rem;
     background: color-mix(in srgb, #34824d 6%, transparent);
   }
+  .toggle-hit {
+    display: grid;
+    place-items: center;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    cursor: pointer;
+  }
   .settings-language-pair :global(.setting-row) {
     padding: 0;
   }
@@ -784,6 +802,19 @@
     .settings-me,
     .settings-nav {
       transition: none;
+    }
+  }
+  @media (pointer: coarse), (max-width: 720px), (max-height: 520px) {
+    .settings-link,
+    .settings-nav,
+    .settings-legal a {
+      min-height: 2.75rem;
+    }
+    .settings-legal a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 2.75rem;
     }
   }
 </style>

@@ -934,4 +934,19 @@
   :global(html.dark) .coach-hero {
     background: radial-gradient(circle at 15% 0%, rgba(230, 165, 39, 0.18), transparent 55%), #213a5d;
   }
+  @media (pointer: coarse), (max-width: 720px), (max-height: 520px) {
+    .coach-how-button {
+      width: 2.75rem;
+      height: 2.75rem;
+      top: -0.6rem;
+      inset-inline-end: -0.6rem;
+    }
+    .coach-hero-text {
+      padding-inline-end: 2.7rem;
+    }
+    .coach-goal input {
+      min-height: 2.75rem;
+      padding-inline: 0.6rem;
+    }
+  }
 </style>

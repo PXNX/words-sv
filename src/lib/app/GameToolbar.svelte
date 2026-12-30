@@ -305,6 +305,12 @@
     width: 1.1rem;
     height: 1.1rem;
   }
+  @media (pointer: coarse), (max-width: 720px), (max-height: 520px) {
+    .game-sheet-close {
+      width: 2.75rem;
+      height: 2.75rem;
+    }
+  }
   .game-sheet-body {
     display: grid;
     gap: 0.8rem;

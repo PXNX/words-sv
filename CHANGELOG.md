@@ -36,6 +36,10 @@ translated.
 
 ### Improved
 
+#### mobile
+
+- Controls across the app are easier to reach on a phone: grammar answers sit at the bottom of the screen and stay still when the verdict appears, and buttons, chips, inputs, settings options, tutorial dots, conversation controls and game tools have larger touch targets with safe-area padding
+
 #### learning
 
 - Satzbau rounds are more balanced across sentence structures, use only hand-checked sentences at C1 and C2, and a new round no longer repeats the previous one's cards when there are enough others; on a keyboard, multi-digit tile numbers pick tiles past 9

@@ -856,4 +856,17 @@
       opacity: 0.8;
     }
   }
+  @media (pointer: coarse), (max-width: 720px), (max-height: 520px) {
+    .avatar-part {
+      min-height: 2.75rem;
+      padding-inline: 0.85rem;
+    }
+    .avatar-choices.swatches {
+      grid-template-columns: repeat(auto-fill, minmax(2.75rem, 1fr));
+    }
+    .avatar-swatch {
+      width: 2.75rem;
+      height: 2.75rem;
+    }
+  }
 </style>

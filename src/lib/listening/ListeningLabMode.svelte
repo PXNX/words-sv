@@ -456,6 +456,12 @@
     text-underline-offset: 0.2em;
     cursor: pointer;
   }
+  @media (pointer: coarse), (max-width: 720px), (max-height: 520px) {
+    .reveal {
+      min-height: 2.75rem;
+      padding-inline: 0.85rem;
+    }
+  }
   .empty {
     margin: 0;
     font-weight: 800;

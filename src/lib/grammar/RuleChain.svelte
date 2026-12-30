@@ -148,4 +148,13 @@
       animation: none;
     }
   }
+  @media (pointer: coarse), (max-width: 720px), (max-height: 520px) {
+    .rule-chain {
+      gap: 0.2rem;
+      font-size: 0.8rem;
+    }
+    .rule-chain span {
+      padding: 0.2rem 0.45rem;
+    }
+  }
 </style>

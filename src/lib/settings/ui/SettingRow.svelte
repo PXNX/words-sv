@@ -97,4 +97,10 @@
     flex-wrap: wrap;
     gap: 0.5rem 0.9rem;
   }
+  @media (pointer: coarse), (max-width: 720px), (max-height: 520px) {
+    .setting-row-label > label,
+    .setting-row-label > span {
+      min-height: 2.75rem;
+    }
+  }
 </style>

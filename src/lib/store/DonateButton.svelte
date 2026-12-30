@@ -165,6 +165,15 @@
     outline: 2px solid #e6a527;
     outline-offset: 2px;
   }
+  @media (pointer: coarse), (max-width: 720px), (max-height: 520px) {
+    .donate-toggle {
+      min-height: 2.75rem;
+      padding-inline: 0.2rem;
+    }
+    .donate-field {
+      min-height: 2.75rem;
+    }
+  }
   .donate small {
     color: color-mix(in srgb, currentColor 62%, transparent);
     font-size: 0.8rem;

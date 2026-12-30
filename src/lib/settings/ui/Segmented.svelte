@@ -235,4 +235,11 @@
       opacity: 0.7;
     }
   }
+  @media (pointer: coarse), (max-width: 720px), (max-height: 520px) {
+    .segmented button {
+      min-width: 2.75rem;
+      min-height: 2.75rem;
+      padding-inline: 0.5rem;
+    }
+  }
 </style>

@@ -1338,6 +1338,11 @@
     width: 1rem;
     height: 1rem;
   }
+  @media (pointer: coarse), (max-width: 720px), (max-height: 520px) {
+    .reading-nav {
+      min-height: 2.75rem;
+    }
+  }
   .reading-empty {
     margin: auto;
     max-width: 24rem;

@@ -1579,8 +1579,8 @@
     }
   }
   .wheel-shuffle {
-    width: 2.6rem;
-    height: 2.6rem;
+    width: 2.75rem;
+    height: 2.75rem;
   }
   .wheel-shuffle :global(svg) {
     width: 1.3rem;

@@ -250,9 +250,17 @@
     box-shadow: none;
   }
   /* The shortcuts are for a keyboard. */
-  @media (pointer: coarse) {
+  @media (pointer: coarse), (max-width: 720px), (max-height: 520px) {
     .order-tile-num {
       display: none;
+    }
+    .order-strip,
+    .order-slot,
+    .order-tile {
+      min-height: 2.75rem;
+    }
+    .order-strip {
+      min-width: 2.5rem;
     }
   }
 

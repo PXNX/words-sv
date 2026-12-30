@@ -1847,4 +1847,21 @@
   :global(html.dark) .mock-certificate::before {
     border-color: rgba(240, 184, 119, 0.25);
   }
+  @media (pointer: coarse), (max-width: 720px), (max-height: 520px) {
+    .mock-skip,
+    .mock-help-btn,
+    .mock-help-action,
+    .mock-practice-link {
+      min-height: 2.75rem;
+    }
+    .mock-help-btn,
+    .mock-help-action {
+      display: inline-flex;
+      align-items: center;
+      padding-inline: 0.6rem;
+    }
+    .mock-skip {
+      padding-inline: 0.85rem;
+    }
+  }
 </style>

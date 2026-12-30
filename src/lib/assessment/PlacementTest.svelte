@@ -1190,4 +1190,12 @@
       transition: none;
     }
   }
+  @media (pointer: coarse), (max-width: 720px), (max-height: 520px) {
+    .exam-skip {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
+      padding-inline: 0.85rem;
+    }
+  }
 </style>

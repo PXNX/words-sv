@@ -244,4 +244,50 @@
   :global(html.dark) .tutorial-skip {
     color: rgba(255, 253, 247, 0.7);
   }
+  @media (pointer: coarse), (max-width: 720px) {
+    .tutorial-dots {
+      gap: 0;
+    }
+    .tutorial-dot {
+      position: relative;
+      width: 2.75rem;
+      height: 2.75rem;
+      background: transparent;
+    }
+    :global(html.dark) .tutorial-dot {
+      background: transparent;
+    }
+    .tutorial-dot::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: 999px;
+      background: rgba(23, 42, 69, 0.2);
+      translate: -50% -50%;
+      transition:
+        width 0.25s ease,
+        background 0.25s ease;
+    }
+    .tutorial-dot.active {
+      width: 2.75rem;
+      background: transparent;
+    }
+    .tutorial-dot.active::before {
+      width: 1.3rem;
+      background: #e6a527;
+    }
+    :global(html.dark) .tutorial-dot::before {
+      background: rgba(255, 253, 247, 0.25);
+    }
+    :global(html.dark) .tutorial-dot.active::before {
+      background: #e6a527;
+    }
+    .tutorial-skip {
+      min-height: 2.75rem;
+      padding: 0.5rem 0.65rem;
+    }
+  }
 </style>

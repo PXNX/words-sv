@@ -413,4 +413,13 @@
   .profile-gift {
     margin-top: 0.2rem;
   }
+  @media (pointer: coarse), (max-width: 720px), (max-height: 520px) {
+    .profile-edit {
+      width: 2.75rem;
+      height: 2.75rem;
+    }
+    .profile-name-input {
+      min-height: 2.75rem;
+    }
+  }
 </style>

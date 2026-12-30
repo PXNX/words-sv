@@ -1562,7 +1562,7 @@
     display: grid;
     gap: 0.55rem;
     justify-items: center;
-    padding: 1rem 0 0.2rem;
+    padding: 1rem 0 max(0.35rem, env(safe-area-inset-bottom, 0px));
     /* The paper's own colour, so the talk fades out behind the controls. */
     --wall: #ede4d5;
     background: linear-gradient(transparent, var(--wall) 1rem);
@@ -1782,6 +1782,33 @@
     .talk-dots span,
     .talk-mic.listening::after {
       animation: none;
+    }
+  }
+  @media (pointer: coarse), (max-width: 720px), (max-height: 520px) {
+    .talk-cast-chip,
+    .talk-audio-option,
+    .talk-word,
+    .talk-choice,
+    .talk-show-choices,
+    .talk-error-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 2.75rem;
+    }
+    .talk-cast-chip,
+    .talk-audio-option,
+    .talk-choice,
+    .talk-show-choices,
+    .talk-error-btn {
+      padding-inline: 0.85rem;
+    }
+    .talk-replay {
+      width: 2.75rem;
+      height: 2.75rem;
+    }
+    .talk-type input {
+      min-height: 2.75rem;
     }
   }
 </style>

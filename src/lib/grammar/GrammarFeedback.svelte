@@ -154,4 +154,34 @@
       animation: none;
     }
   }
+  @media (pointer: coarse), (max-width: 720px), (max-height: 520px) {
+    .verdict {
+      position: relative;
+      gap: 0.3rem;
+      padding: 0.65rem 0.65rem 0.55rem;
+    }
+    .verdict-stamp {
+      position: absolute;
+      top: 0.3rem;
+      inset-inline-start: 0.45rem;
+      width: 2rem;
+      height: 2rem;
+    }
+    .verdict-stamp :global(svg) {
+      width: 1.05rem;
+      height: 1.05rem;
+    }
+    .verdict-title {
+      padding-inline: 1.6rem;
+      font-size: 1rem;
+    }
+    .verdict-answer {
+      padding: 0.12rem 0.55rem;
+      font-size: 1.05rem;
+    }
+    .verdict-actions {
+      margin-top: 0;
+      gap: 0.4rem;
+    }
+  }
 </style>

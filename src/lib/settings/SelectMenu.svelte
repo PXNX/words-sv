@@ -224,4 +224,13 @@
     background: #e6a527;
     color: #172a45;
   }
+  @media (pointer: coarse), (max-width: 720px), (max-height: 520px) {
+    .select-trigger {
+      min-height: 2.75rem;
+      padding-inline: 0.65rem;
+    }
+    .select-option {
+      min-height: 2.75rem;
+    }
+  }
 </style>

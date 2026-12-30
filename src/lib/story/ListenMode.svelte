@@ -1654,7 +1654,7 @@
   }
   .listen-seek {
     width: 100%;
-    height: 1.7rem;
+    height: 2.75rem;
     margin: 0;
     appearance: none;
     background: none;

@@ -138,4 +138,10 @@
     justify-content: flex-end;
     gap: 0.5rem;
   }
+  @media (pointer: coarse), (max-width: 720px), (max-height: 520px) {
+    .flag-button {
+      width: 2.75rem;
+      height: 2.75rem;
+    }
+  }
 </style>

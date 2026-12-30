@@ -838,4 +838,24 @@
       max-width: 64rem;
     }
   }
+  @media (pointer: coarse), (max-width: 720px), (max-height: 520px) {
+    .dictionary-search {
+      padding-block: 0.15rem;
+    }
+    .dictionary-search input {
+      min-height: 2.75rem;
+    }
+    .dictionary-dice {
+      width: 2.75rem;
+      height: 2.75rem;
+    }
+    .dictionary-level-chip,
+    .dictionary-recent button {
+      min-height: 2.75rem;
+      padding-inline: 0.8rem;
+    }
+    .dictionary-more {
+      min-height: 2.75rem;
+    }
+  }
 </style>

@@ -1290,6 +1290,15 @@
     outline: 3px dashed var(--sun);
     outline-offset: 2px;
   }
+  @media (pointer: coarse), (max-width: 720px), (max-height: 520px) {
+    .home-chips button {
+      min-height: 2.75rem;
+      padding-inline: 0.9rem;
+    }
+    .home-today-start {
+      min-height: 2.75rem;
+    }
+  }
   @media (hover: hover) {
     .home-chips button:hover:not(.selected) {
       border-color: var(--line);

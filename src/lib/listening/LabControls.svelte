@@ -226,4 +226,19 @@
       animation: none;
     }
   }
+  @media (pointer: coarse), (max-width: 720px), (max-height: 520px) {
+    .place {
+      min-width: 2.75rem;
+      height: 2.75rem;
+    }
+    .noise {
+      min-height: 2.75rem;
+    }
+    .noise input {
+      height: 2.75rem;
+    }
+    .accent select {
+      min-height: 2.75rem;
+    }
+  }
 </style>
