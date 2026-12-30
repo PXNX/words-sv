@@ -98,7 +98,7 @@
   "ABGESEHEN": {
     "levels": ["b2"],
     "type": "verb",
-    "definition": "Ablassen von etwas; in „abgesehen von“: außer."
+    "definition": "Außerhalb einer genannten Sache; auch: von etwas ablassen."
   },
   "ABHÄNGEN": {
     "levels": ["b2"],
@@ -912,7 +912,7 @@
   "ANSCHLIESSEN": {
     "levels": ["a1"],
     "type": "verb",
-    "definition": "Ein Gerät mit Strom oder mit anderen verbinden; auch: sich jemandem anschließen."
+    "definition": "Ein Gerät mit Strom oder einem Netz verbinden; auch: zu einer Gruppe stoßen."
   },
   "ANSCHLIESSEND": {
     "levels": ["a2"],
@@ -1755,7 +1755,7 @@
     "type": "noun",
     "genus": "neuter",
     "article": "das",
-    "definition": "Wie groß etwas ist; das ganze Ausmaß."
+    "definition": "Die Größe oder der Umfang eines Zustands, oft eines Schadens."
   },
   "AUSNAHME": {
     "levels": ["b1"],
@@ -2558,7 +2558,7 @@
   "BEITRAGEN": {
     "levels": ["c1"],
     "type": "verb",
-    "definition": "Einen Teil zu etwas beitragen; mithelfen."
+    "definition": "Einen Teil zu einem Ergebnis leisten; mithelfen."
   },
   "BEKÄMPFEN": {
     "levels": ["b2"],
@@ -4142,7 +4142,7 @@
   "DARSTELLEN": {
     "levels": ["b2"],
     "type": "verb",
-    "definition": "Zeigen oder abbilden; etwas sein (z. B. ein Problem darstellen)."
+    "definition": "Zeigen oder abbilden; etwas Bestimmtes sein, etwa ein Problem."
   },
   "DARSTELLUNG": {
     "levels": ["b1"],
@@ -5229,7 +5229,7 @@
   "EINRICHTEN": {
     "levels": ["c1"],
     "type": "verb",
-    "definition": "Einrichten und ausstatten; ein System in Betrieb nehmen."
+    "definition": "Möbel in einen Raum stellen und ihn ausstatten; ein System in Betrieb nehmen."
   },
   "EINRICHTUNG": {
     "levels": ["b1"],
@@ -11522,7 +11522,7 @@
     "type": "noun",
     "genus": "feminine",
     "article": "die",
-    "definition": "Eine kranke Person."
+    "definition": "Eine Person, die unter einer Erkrankung leidet."
   },
   "KRANKENHAUS": {
     "levels": ["a2"],
@@ -13843,7 +13843,7 @@
   "NACHDENKEN": {
     "levels": ["b1"],
     "type": "verb",
-    "definition": "Über etwas gründlich nachdenken; sich Gedanken machen."
+    "definition": "Über etwas gründlich nachgrübeln; sich Gedanken machen."
   },
   "NACHFRAGE": {
     "levels": ["b1"],
@@ -14776,7 +14776,7 @@
   "PASSEND": {
     "levels": ["b1"],
     "type": "adjective",
-    "definition": "Gut zu etwas passend; richtig ausgesucht."
+    "definition": "Gut zu einem Zweck oder einer Gelegenheit geeignet."
   },
   "PASSIEREN": {
     "levels": ["a2"],
@@ -19834,7 +19834,7 @@
   "ÜBERNEHMEN": {
     "levels": ["b2"],
     "type": "verb",
-    "definition": "Etwas von jemandem übernehmen; Verantwortung tragen."
+    "definition": "Sich um etwas kümmern oder es von jemand anderem an sich nehmen; Verantwortung tragen."
   },
   "ÜBERPRÜFEN": {
     "levels": ["b1"],
@@ -20885,7 +20885,7 @@
   "VERDANKEN": {
     "levels": ["b2"],
     "type": "verb",
-    "definition": "Etwas Gutes jemandem zu verdanken haben."
+    "definition": "Etwas Gutes dem Einfluss oder der Hilfe einer Person zuschreiben."
   },
   "VERDEUTLICHEN": {
     "levels": ["b1"],
@@ -21354,7 +21354,7 @@
   "VERPFLICHTEN": {
     "levels": ["b2"],
     "type": "verb",
-    "definition": "Jemanden zu etwas verpflichten; sich selbst verbindlich versprechen."
+    "definition": "Jemanden binden, etwas zu tun; sich selbst verbindlich zusagen."
   },
   "VERPFLICHTUNG": {
     "levels": ["b2"],
@@ -21477,7 +21477,7 @@
   "VERSTÄNDIGEN": {
     "levels": ["c1"],
     "type": "verb",
-    "definition": "Sich mit jemandem verständigen; sich abstimmen."
+    "definition": "Sich mit jemandem absprechen; eine gemeinsame Lösung finden."
   },
   "VERSTÄNDLICH": {
     "levels": ["b2"],

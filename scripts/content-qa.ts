@@ -11,7 +11,7 @@ import { join } from 'node:path';
 import { TENSE_GAPS } from '../src/lib/grammar/tenseGaps';
 import { curatedExercises, matchOrder, orderExercisePool, sentenceTokens } from '../src/lib/grammar/sentenceBuilder';
 import { findLanguageLeaks } from '../src/lib/story/languageLeak';
-import { legacyShortBaseStoryIds, stories } from '../src/lib/story/stories';
+import { stories } from '../src/lib/story/stories';
 
 type Finding = { severity: 'error' | 'warning'; where: string; problem: string };
 const findings: Finding[] = [];
@@ -58,7 +58,6 @@ for (const file of readdirSync(data).sort()) {
 }
 
 const storyIds = new Set<string>();
-const legacyShort = new Set<string>(legacyShortBaseStoryIds);
 const storyLanguages = (story: (typeof stories)[number]): Array<'de' | 'en'> =>
   story.languages
     ? story.languages.filter((language): language is 'de' | 'en' => language === 'de' || language === 'en')
@@ -67,7 +66,7 @@ for (const story of stories) {
   if (storyIds.has(story.id)) error(`story:${story.id}`, 'duplicate story id');
   storyIds.add(story.id);
   const languages = storyLanguages(story);
-  if (languages.length && story.beats.length < 10 && !legacyShort.has(story.id))
+  if (languages.length && story.beats.length < 10)
     error(`story:${story.id}`, `only ${story.beats.length} beats; German/English stories need at least 10`);
   for (const language of languages) {
     const titleWhere = `story:${story.id}:${language}`;

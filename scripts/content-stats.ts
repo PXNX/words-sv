@@ -7,7 +7,7 @@ import { vocabularyLevels } from '../src/lib/data/vocabulary';
 import { englishStories } from '../src/lib/story/englishStories';
 import { germanStories } from '../src/lib/story/germanStories';
 import { findLanguageLeaks } from '../src/lib/story/languageLeak';
-import { legacyShortBaseStoryIds, stories, type Story } from '../src/lib/story/stories';
+import { stories, type Story } from '../src/lib/story/stories';
 import { readingTexts } from '../src/lib/story/readingTexts';
 
 const asJson = process.argv.includes('--json');
@@ -33,7 +33,6 @@ function storyWords(story: Story, language: 'de' | 'en'): number {
 }
 
 const baseStories = stories.filter((story) => !germanStories.includes(story) && !englishStories.includes(story));
-const legacyShort = new Set<string>(legacyShortBaseStoryIds);
 const storyStats = Object.fromEntries(
   languages.map((language) => {
     const available = availableStories(language);
@@ -55,7 +54,6 @@ const storyStats = Object.fromEntries(
             baseGermanOnly: base.filter((story) => story.languages?.length === 1 && story.languages[0] === 'de').length,
             germanFile: germanOnly.length,
             englishFile: englishOnly.length,
-            legacyShort: base.filter((story) => legacyShort.has(story.id)).length,
             beats: {
               min: beats.length ? Math.min(...beats) : 0,
               max: beats.length ? Math.max(...beats) : 0,
@@ -163,7 +161,6 @@ const report = {
     baseGermanOnly: baseStories.filter((story) => story.languages?.length === 1 && story.languages[0] === 'de').length,
     germanOffered: availableStories('de').length,
     englishOffered: availableStories('en').length,
-    legacyShortBaseStories: legacyShortBaseStoryIds.length,
     storyLanguageLeaks: leaks.length,
   },
   stories: storyStats,
@@ -171,7 +168,6 @@ const report = {
   duplicateTitles: { de: titleCounts('de'), en: titleCounts('en') },
   duplicatePrompts,
   readingTexts: readingStats,
-  legacyShortBaseStoryIds: [...legacyShortBaseStoryIds],
   languageLeaks: leaks,
 };
 
@@ -183,7 +179,6 @@ if (asJson) {
       `${report.totals.baseOfferedDe} offered in German, ${report.totals.baseOfferedEn} in English, ` +
       `${report.totals.baseGermanOnly} German-only; ${report.totals.germanStoriesFile} German-file entries, ` +
       `${report.totals.englishStoriesFile} English-file entries); ` +
-      `legacy short base stories: ${report.totals.legacyShortBaseStories}; ` +
       `language leaks: ${report.totals.storyLanguageLeaks}`,
   );
   for (const language of languages) {

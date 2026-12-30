@@ -1258,7 +1258,7 @@ export const germanStories: Story[] = [
       },
       {
         kind: 'question',
-        prompt: german('Welche Farbe hat der Ball?'),
+        prompt: german('Welche Farbe hat der Ball auf der Geburtstagsfeier?'),
         options: [german('{colour}'), german('Blau'), german('{colour#1}')],
       },
       {
@@ -5269,7 +5269,7 @@ export const germanStories: Story[] = [
       { kind: 'narration', text: german('Mia und Tom sitzen still am Tisch. Es ist ein schöner Abend.') },
       {
         kind: 'question',
-        prompt: german('Wo ist Mia?'),
+        prompt: german('Wo ist Mia am Nachmittag?'),
         options: [german('In der Küche'), german('Im Garten'), german('Im Bad')],
       },
       {
@@ -5279,7 +5279,7 @@ export const germanStories: Story[] = [
       },
       {
         kind: 'question',
-        prompt: german('Was isst Tom?'),
+        prompt: german('Was isst Tom zum Tee?'),
         options: [german('Kuchen'), german('Brot'), german('Fisch')],
       },
       {
@@ -5289,7 +5289,7 @@ export const germanStories: Story[] = [
       },
       {
         kind: 'question',
-        prompt: german('Wo schläft Lilith?'),
+        prompt: german('Wo schläft Lilith am Nachmittag?'),
         options: [german('Auf dem Sofa'), german('In der Küche'), german('Im Bett')],
       },
     ],
@@ -5331,7 +5331,7 @@ export const germanStories: Story[] = [
       },
       {
         kind: 'question',
-        prompt: german('Wie ist das Wetter?'),
+        prompt: german('Wie ist das Wetter an der Bushaltestelle?'),
         options: [german('Es regnet'), german('Es schneit'), german('Die Sonne scheint')],
       },
       {
@@ -5375,7 +5375,7 @@ export const germanStories: Story[] = [
       },
       {
         kind: 'question',
-        prompt: german('Was ist in dem Paket?'),
+        prompt: german('Was ist in dem braunen Paket?'),
         options: [german('Ein Handy'), german('Ein Buch'), german('Ein Pullover')],
       },
       {
@@ -5451,7 +5451,7 @@ export const germanStories: Story[] = [
       },
       {
         kind: 'question',
-        prompt: german('Was sucht Mia?'),
+        prompt: german('Was sucht Mia auf dem Flohmarkt?'),
         options: [german('Eine Lampe'), german('Einen Tisch'), german('Ein Fahrrad')],
       },
       {
@@ -5776,12 +5776,12 @@ export const germanStories: Story[] = [
       },
       {
         kind: 'question',
-        prompt: german('Was isst Tom?'),
+        prompt: german('Was isst Tom im Restaurant?'),
         options: [german('Suppe und Fleisch mit Kartoffeln'), german('Salat und Kaffee'), german('Pizza und Bier')],
       },
       {
         kind: 'question',
-        prompt: german('Was trinkt Mia?'),
+        prompt: german('Was trinkt Mia im Restaurant?'),
         options: [german('Ein Glas Wasser'), german('Ein Bier'), german('Ein Tee')],
       },
       {
@@ -5820,7 +5820,7 @@ export const germanStories: Story[] = [
       { kind: 'line', speaker: 'tom', text: german('Hier, bitte. Einen schönen Tag noch!') },
       {
         kind: 'question',
-        prompt: german('Wo sind Mia und Tom?'),
+        prompt: german('Wo kaufen Mia und Tom ein?'),
         options: [german('Im Supermarkt'), german('Im Schwimmbad'), german('In der Schule')],
       },
       {
@@ -5916,7 +5916,7 @@ export const germanStories: Story[] = [
       { kind: 'line', speaker: 'tom', text: german('Morgen schauen wir uns die Stadt an.') },
       {
         kind: 'question',
-        prompt: german('Wo sind Mia und Tom?'),
+        prompt: german('Wo übernachten Mia und Tom?'),
         options: [german('Im Hotel'), german('Im Bahnhof'), german('Im Supermarkt')],
       },
       {
@@ -5967,7 +5967,7 @@ export const germanStories: Story[] = [
       { kind: 'line', speaker: 'mia', text: german('Hier, bitte. Bis zum nächsten Mal!') },
       {
         kind: 'question',
-        prompt: german('Wo ist Mia?'),
+        prompt: german('Wo ist Mia beim Friseur?'),
         options: [german('Beim Friseur'), german('Im Supermarkt'), german('Im Fitnessstudio')],
       },
       {
@@ -6467,7 +6467,7 @@ export const germanStories: Story[] = [
       { kind: 'line', speaker: 'mia', text: german('Hier, bitte. Einen schönen Tag noch!') },
       {
         kind: 'question',
-        prompt: german('Wo sind Mia und Tom?'),
+        prompt: german('Wo gehen Mia und Tom einkaufen?'),
         options: [german('Auf dem Markt'), german('Im Kino'), german('Im Schwimmbad')],
       },
       {
@@ -6482,7 +6482,7 @@ export const germanStories: Story[] = [
       },
       {
         kind: 'question',
-        prompt: german('Was kosten die Sachen zusammen?'),
+        prompt: german('Was kosten die Sachen auf dem Markt zusammen?'),
         options: [german('Zwölf Euro vierzig'), german('Zwanzig Euro'), german('Fünf Euro')],
       },
     ],
@@ -6526,7 +6526,7 @@ export const germanStories: Story[] = [
       },
       {
         kind: 'question',
-        prompt: german('Was sucht Mia?'),
+        prompt: german('Was sucht Mia in der Bibliothek?'),
         options: [german('Ein Wörterbuch für Deutsch'), german('Ein Kochbuch'), german('Ein Bilderbuch')],
       },
       {
@@ -6990,7 +6990,7 @@ export const germanStories: Story[] = [
       { kind: 'line', speaker: 'mia', text: german('Ja, gern. Dann kaufen wir auch Blumen für den Balkon.') },
       {
         kind: 'question',
-        prompt: german('Wo sind Mia und Tom?'),
+        prompt: german('Wo frühstücken Mia und Tom?'),
         options: [german('Auf dem Markt'), german('Im Kino'), german('In der Schule')],
       },
       {
@@ -7000,7 +7000,7 @@ export const germanStories: Story[] = [
       },
       {
         kind: 'question',
-        prompt: german('Was kostet alles zusammen?'),
+        prompt: german('Was kostet das Frühstück auf dem Markt zusammen?'),
         options: [german('Zwölf Euro fünfzig'), german('Zwei Euro'), german('Zwanzig Euro')],
       },
       {
@@ -7008,7 +7008,11 @@ export const germanStories: Story[] = [
         prompt: german('Warum muss Ali wechseln?'),
         options: [german('Tom hat nur einen großen Schein'), german('Tom hat kein Geld'), german('Tom möchte Kaffee')],
       },
-      { kind: 'question', prompt: german('Was kauft Tom?'), options: [german('Obst'), german('Brot'), german('Käse')] },
+      {
+        kind: 'question',
+        prompt: german('Was kauft Tom für das Frühstück?'),
+        options: [german('Obst'), german('Brot'), german('Käse')],
+      },
       {
         kind: 'question',
         prompt: german('Wie sind die Brötchen?'),
@@ -7116,7 +7120,7 @@ export const germanStories: Story[] = [
       },
       {
         kind: 'question',
-        prompt: german('Wie ist das Wetter?'),
+        prompt: german('Wie ist das Wetter im Park?'),
         options: [german('Sonnig und schön'), german('Es regnet'), german('Es schneit')],
       },
       {
@@ -7859,7 +7863,7 @@ export const germanStories: Story[] = [
       },
       {
         kind: 'question',
-        prompt: german('Wozu dient die Fiktionsbescheinigung?'),
+        prompt: german('Wozu dient die Fiktionsbescheinigung laut Frau Kim?'),
         options: [
           german('Sie erlaubt weiterhin Arbeit und Aufenthalt, bis die Karte fertig ist'),
           german('Sie ersetzt den Reisepass dauerhaft'),
@@ -7868,7 +7872,7 @@ export const germanStories: Story[] = [
       },
       {
         kind: 'question',
-        prompt: german('Wie hoch ist die Gebühr?'),
+        prompt: german('Wie hoch ist die Gebühr für die neue Karte?'),
         options: [german('93 Euro'), german('20 Euro'), german('114 Euro')],
       },
     ],
@@ -9031,7 +9035,7 @@ export const germanStories: Story[] = [
       },
       {
         kind: 'question',
-        prompt: german('Wann fährt der Bus ab?'),
+        prompt: german('Wann fährt der Bus am Morgen ab?'),
         options: [german('Um neun Uhr'), german('Um elf Uhr'), german('Um Viertel vor neun')],
       },
       {
@@ -13262,7 +13266,7 @@ export const germanStories: Story[] = [
       },
       {
         kind: 'question',
-        prompt: german('Warum ärgert sich Mia?'),
+        prompt: german('Warum ärgert sich Mia über den Computer?'),
         options: [
           german('Der Computer zeigt nur noch Zahlen an.'),
           german('Tom hat ihren Kaffee getrunken.'),
@@ -16663,8 +16667,8 @@ export const germanStories: Story[] = [
         to: 'mia',
         options: [
           german('Mein Regenschirm ist blau.'),
-          german('Mein Regenschirm ist ein Brötchen.'),
-          german('Ich habe keine Schuhe, nur Suppe.'),
+          german('Mein Regenschirm ist schwarz.'),
+          german('Ich habe meinen Regenschirm zu Hause vergessen.'),
         ],
       },
       {
@@ -16767,7 +16771,7 @@ export const germanStories: Story[] = [
       },
       {
         kind: 'question',
-        prompt: german('Was ist in dem Paket?'),
+        prompt: german('Was ist in der Kiste?'),
         options: [german('Toms neue Schuhe'), german('Ein neuer Tisch'), german('Ein Buch über Katzen')],
       },
       {
@@ -18744,8 +18748,8 @@ export const germanStories: Story[] = [
         to: 'sabine',
         options: [
           german('Mit der Fähre, weil man das Wasser spürt.'),
-          german('Nur über Brücken aus Zucker.'),
-          german('Ich bleibe für immer im Warteraum.'),
+          german('Lieber über die Brücke, weil es schneller geht.'),
+          german('Ich fahre lieber mit dem Zug.'),
         ],
       },
       {
@@ -19018,8 +19022,8 @@ export const germanStories: Story[] = [
         to: 'oma',
         options: [
           german('Ich backe am liebsten Kuchen mit Äpfeln.'),
-          german('Ich backe am liebsten alte Schuhe.'),
-          german('Ich backe nur aus Steinen.'),
+          german('Ich backe am liebsten Brot.'),
+          german('Ich backe lieber Kekse als Kuchen.'),
         ],
       },
       {
@@ -20427,8 +20431,8 @@ export const germanStories: Story[] = [
         to: 'tom',
         options: [
           german('Ich mag schweres Roggenbrot mit Kruste.'),
-          german('Ich mag Luft in Form eines Steins.'),
-          german('Ich esse nur Brotbilder.'),
+          german('Ich mag lieber helle Brötchen.'),
+          german('Ich esse morgens meistens Müsli.'),
         ],
       },
       {
@@ -21398,7 +21402,7 @@ export const germanStories: Story[] = [
       },
       {
         kind: 'question',
-        prompt: german('Wie endet der Streit?'),
+        prompt: german('Wie endet der Streit um den Baum?'),
         options: [
           german('Die Straße wird schmaler geplant und der Baum bleibt stehen.'),
           german('Der Baum wird gefällt und die Straße zweispurig gebaut.'),
@@ -21687,7 +21691,7 @@ export const germanStories: Story[] = [
         options: [
           german('Das Wasser bleibt auf den Beeten und der Keller bleibt trocken.'),
           german('Die ganze Straße schwimmt weg.'),
-          german('Die Kanalisation explodiert.'),
+          german('Das Wasser läuft ungehindert in die Flüsse.'),
         ],
       },
     ],

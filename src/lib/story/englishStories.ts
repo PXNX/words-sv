@@ -65,8 +65,8 @@ export const englishStories: Story[] = [
         to: 'tom',
         options: [
           english('Yes, please! I love pancakes.'),
-          english('No, thank you. I am a frying pan.'),
-          english('I am not hungry. I ate the kitchen table.'),
+          english('No, thank you. I had a big breakfast.'),
+          english('I don’t like sweet food in the morning.'),
         ],
       },
       {
@@ -1074,8 +1074,8 @@ export const englishStories: Story[] = [
         to: 'jana',
         options: [
           english('Yes, I ride to work every morning.'),
-          english('No, I travel everywhere by submarine.'),
-          english('I sold my bicycle to a talking goat.'),
+          english('No, I usually take the bus to work.'),
+          english('I walk to work because it is close.'),
         ],
       },
       {
@@ -1581,7 +1581,7 @@ export const englishStories: Story[] = [
       },
       {
         kind: 'question',
-        prompt: english('Why is the train late?'),
+        prompt: english('Why is the night train delayed?'),
         options: [
           english('There is an obstacle on the track.'),
           english('The driver is sleeping.'),
@@ -7763,8 +7763,8 @@ export const englishStories: Story[] = [
         to: 'jana',
         options: [
           english('Yes, if I had good company and books.'),
-          english('No, my phone is my only friend.'),
-          english('I would use a toaster as a phone instead.'),
+          english('No, I need it for work and family.'),
+          english('Maybe for one day, but not for two.'),
         ],
       },
       {
@@ -8360,6 +8360,807 @@ export const englishStories: Story[] = [
           english('A letter to people we will never meet.'),
           english('An ark that sinks.'),
           english('A warehouse of dead things.'),
+        ],
+      },
+    ],
+  },
+
+  // Genre and format variety wave: fable, mystery, adventure, expository, historical and
+  // speculative stories with different beat shapes, question counts and reply placement.
+  {
+    id: 'a1-english-clever-crow',
+    level: 'a1',
+    scene: 'forest',
+    cast: ['crow', 'fox'],
+    languages: ['en'],
+    title: english('The Clever Crow'),
+    beats: [
+      {
+        kind: 'narration',
+        text: english(
+          'It is a hot summer day in the forest. A black crow flies from tree to tree. He is very thirsty.',
+        ),
+      },
+      {
+        kind: 'narration',
+        text: english(
+          'He finds a tall glass jug under an oak tree. There is a little water at the bottom, but his beak cannot reach it.',
+        ),
+      },
+      { kind: 'line', speaker: 'fox', text: english('Good morning, Crow! Can I help you? I am very clever.') },
+      { kind: 'line', speaker: 'crow', text: english('Thank you, Fox, but this is my problem. I need a plan.') },
+      {
+        kind: 'narration',
+        text: english('Fox walks away. Crow looks around. He sees many small grey stones on the path.'),
+      },
+      {
+        kind: 'narration',
+        text: english('Crow picks up one stone with his beak and drops it into the jug. Plop!'),
+      },
+      {
+        kind: 'narration',
+        text: english('Then he carries a second stone, and a third. The water comes up a little every time.'),
+      },
+      { kind: 'line', speaker: 'fox', text: english('What are you doing? That will take all day!') },
+      { kind: 'line', speaker: 'crow', text: english('Maybe. But I am not giving up.') },
+      {
+        kind: 'narration',
+        text: english(
+          'After an hour, the jug is full of stones and the water is near the top. Crow drinks slowly and feels happy.',
+        ),
+      },
+      { kind: 'line', speaker: 'fox', text: english('You are not only patient, Crow. You are really clever.') },
+      {
+        kind: 'question',
+        prompt: english('Why is the crow thirsty?'),
+        options: [
+          english('The day is very hot.'),
+          english('He ate too many stones.'),
+          english('He is afraid of the fox.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: english('What does the crow put into the jug?'),
+        options: [english('Small stones'), english('Leaves and flowers'), english('Cold milk')],
+      },
+      {
+        kind: 'question',
+        prompt: english('How does the crow feel at the end?'),
+        options: [
+          english('Happy and no longer thirsty'),
+          english('Angry with the fox'),
+          english('Still thirsty and tired'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: english('What can we learn from the crow?'),
+        options: [
+          english('Patience and small steps can solve a problem.'),
+          english('It is better to wait for a fox.'),
+          english('Never drink water from a jug.'),
+        ],
+      },
+    ],
+  },
+  {
+    id: 'a2-english-clock-in-the-attic',
+    level: 'a2',
+    scene: 'attic',
+    cast: ['mia', 'leo', 'oma'],
+    languages: ['en'],
+    title: english('The Clock in the Attic'),
+    beats: [
+      {
+        kind: 'narration',
+        text: english('On Saturday morning, Mia and Leo help Grandma clean the attic above her old house.'),
+      },
+      {
+        kind: 'narration',
+        text: english(
+          'Behind a box of winter coats, Leo finds a small wooden clock. Its hands stand still at half past four.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'leo',
+        text: english('This clock looks very old. Do you know where it came from, Grandma?'),
+      },
+      {
+        kind: 'line',
+        speaker: 'oma',
+        text: english('It was on the wall of your great-grandfather’s shop. It stopped on the day he closed the shop.'),
+      },
+      {
+        kind: 'narration',
+        text: english('Mia turns the clock over. A small paper note is folded under the wooden back.'),
+      },
+      {
+        kind: 'line',
+        speaker: 'mia',
+        text: english("Listen to this: 'If the clock is wound again, the shop bell will ring once more.'"),
+      },
+      {
+        kind: 'narration',
+        text: english(
+          'Leo looks for a key, but there is no key in the box. Mia checks the pockets of an old coat and smiles.',
+        ),
+      },
+      { kind: 'line', speaker: 'mia', text: english('Look! A brass key with a small bell on it.') },
+      {
+        kind: 'narration',
+        text: english('She winds the clock carefully. The old hands move, and a soft bell rings through the attic.'),
+      },
+      {
+        kind: 'line',
+        speaker: 'oma',
+        text: english('That sound takes me back fifty years. I used to hear it every morning before school.'),
+      },
+      { kind: 'line', speaker: 'leo', text: english('Why did your great-grandfather close the shop?') },
+      {
+        kind: 'line',
+        speaker: 'oma',
+        text: english(
+          'The street changed. New shops opened, and fewer people walked past his door. But he never stopped repairing clocks for his neighbours.',
+        ),
+      },
+      { kind: 'line', speaker: 'oma', text: english('Would you like to carry the clock downstairs with me?') },
+      {
+        kind: 'reply',
+        to: 'oma',
+        options: [
+          english('Yes, let’s put it on the mantelpiece where everyone can see it.'),
+          english('No, let’s leave it in the dark attic for another fifty years.'),
+          english('Yes, but please sell it at the market this afternoon.'),
+        ],
+      },
+      {
+        kind: 'narration',
+        text: english('They put the clock on the mantelpiece downstairs. At exactly half past four, it rings again.'),
+      },
+      {
+        kind: 'question',
+        prompt: english('Where do Mia and Leo find the clock?'),
+        options: [
+          english('Behind a box of winter coats in the attic.'),
+          english('In the kitchen next to the fridge.'),
+          english('Under the old tree outside.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: english('What time do the hands of the clock show?'),
+        options: [english('Half past four'), english('Five past three'), english('Ten to six')],
+      },
+      {
+        kind: 'question',
+        prompt: english('Why does Grandma know the sound of the clock so well?'),
+        options: [
+          english('She heard it every morning before school.'),
+          english('She bought the clock last year.'),
+          english('Leo told her about it.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: english('Why did the clock not work at first?'),
+        options: [
+          english('Nobody had wound it with its key.'),
+          english('It was broken into two pieces.'),
+          english('The attic was too cold.'),
+        ],
+      },
+    ],
+  },
+  {
+    id: 'b1-english-signal-in-the-snow',
+    level: 'b1',
+    scene: 'alps',
+    cast: ['leo', 'jana', 'simon'],
+    languages: ['en'],
+    title: english('The Signal in the Snow'),
+    beats: [
+      {
+        kind: 'narration',
+        text: english(
+          'Every winter, Leo and his team check the weather station above the village. This year, Jana and Simon join him as volunteers.',
+        ),
+      },
+      {
+        kind: 'narration',
+        text: english(
+          'On the second night, a green light flashes on the radio in the kitchen. Three short beeps, then three long ones.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'simon',
+        text: english('That is not our station code. Someone is sending a message from the north ridge.'),
+      },
+      {
+        kind: 'line',
+        speaker: 'jana',
+        text: english('The old soldier hut there has been closed for twenty years. Nobody should be inside.'),
+      },
+      {
+        kind: 'narration',
+        text: english(
+          'They put on warm coats and take torches. The snow is deep, and the wind erases their footprints behind them.',
+        ),
+      },
+      {
+        kind: 'narration',
+        text: english(
+          'Near the ridge, they find a small metal box fixed to a young pine tree. The box is connected to a solar panel.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'leo',
+        text: english('It looks like an automatic weather sensor. Perhaps a research team left it here last summer.'),
+      },
+      {
+        kind: 'narration',
+        text: english(
+          "Jana opens the cover carefully. Inside, a tiny screen shows the temperature, the wind speed and a question: 'Are the birds back?'",
+        ),
+      },
+      { kind: 'line', speaker: 'simon', text: english('What birds? There is no bird data on this screen.') },
+      {
+        kind: 'narration',
+        text: english('They look up. Three dark shapes circle above the valley and land on the old radar antenna.'),
+      },
+      {
+        kind: 'line',
+        speaker: 'jana',
+        text: english(
+          "The sensor isn't a secret message. It's part of a project that watches how wildlife returns after the winter.",
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'leo',
+        text: english("Then we should answer the question. Let's record a photo for the scientists."),
+      },
+      { kind: 'line', speaker: 'simon', text: english('Can you hold the torch while I clean the snow off the panel?') },
+      {
+        kind: 'reply',
+        to: 'simon',
+        options: [
+          english('Of course, I’ll hold it steady.'),
+          english('No, I think we should leave it until summer.'),
+          english('I will throw the sensor into the snow.'),
+        ],
+      },
+      {
+        kind: 'narration',
+        text: english('Soon the panel shines in the torchlight and the green light burns steadily again.'),
+      },
+      {
+        kind: 'question',
+        prompt: english('Why do Leo, Jana and Simon leave the station at night?'),
+        options: [
+          english('They see a strange radio signal.'),
+          english('They want to go skiing in the dark.'),
+          english('Their kitchen is too warm.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: english('What does the metal box measure?'),
+        options: [
+          english('Temperature and wind speed.'),
+          english('Music from the village.'),
+          english('Traffic on the mountain road.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: english('What are the three dark shapes in the sky?'),
+        options: [
+          english('Birds circling above the valley.'),
+          english('Small airplanes from the city.'),
+          english('Snow clouds.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: english('Why does Simon ask for help with the panel?'),
+        options: [
+          english('Snow on the panel could stop the battery charging.'),
+          english('He wants to build a new sensor.'),
+          english('He cannot find his torch.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: english('What is the purpose of the project?'),
+        options: [
+          english('To watch how wildlife returns after winter.'),
+          english('To build a new ski lift.'),
+          english('To warn villagers about bears.'),
+        ],
+      },
+    ],
+  },
+  {
+    id: 'b2-english-library-that-would-not-close',
+    level: 'b2',
+    scene: 'library',
+    cast: ['selma', 'becker', 'robert'],
+    languages: ['en'],
+    title: english('The Library That Would Not Close'),
+    beats: [
+      {
+        kind: 'narration',
+        text: english(
+          'In 2019, the town of Linden had a problem. Its small public library was old, and the council wanted to spend the money on a new car park instead.',
+        ),
+      },
+      {
+        kind: 'narration',
+        text: english(
+          'The building had only two rooms, a leaking roof and one computer. But 1,400 people borrowed books there every month.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'selma',
+        text: english(
+          'We asked residents what the library meant to them. Parents came because children could read after school; older people came because it was warm and someone always said hello.',
+        ),
+      },
+      {
+        kind: 'narration',
+        text: english(
+          'Selma, a teacher, collected 1,800 signatures in two weeks. Robert, a retired carpenter, repaired the chairs and shelves for free.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'robert',
+        text: english(
+          'The council said the building was too expensive to keep. We replied with numbers: a repair cost 60,000 euros; a new building would cost five times as much.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'becker',
+        text: english(
+          'A library is not only a store of books. It is one of the few indoor places where anyone can stay without spending money.',
+        ),
+      },
+      {
+        kind: 'narration',
+        text: english(
+          'The council agreed to a six-month trial: volunteers would run the library two afternoons a week, while the town paid for heating and electricity.',
+        ),
+      },
+      {
+        kind: 'narration',
+        text: english(
+          'At first, some neighbours doubted the plan. They asked what would happen if volunteers became ill or moved away.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'selma',
+        text: english(
+          'We wrote a clear plan and trained twelve people. When one volunteer was away, another took the desk. The schedule became a shared calendar.',
+        ),
+      },
+      {
+        kind: 'narration',
+        text: english(
+          'By the end of the year, visits had risen by nearly a third. The library started a monthly repair café, a homework club and a shelf of books in three languages.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'becker',
+        text: english(
+          'The experiment changed the argument. People stopped asking whether the library was profitable and began asking what it made possible.',
+        ),
+      },
+      {
+        kind: 'narration',
+        text: english(
+          'Today, the roof no longer leaks, and the council pays a part-time librarian. The volunteers still run the repair café and the reading club.',
+        ),
+      },
+      {
+        kind: 'question',
+        prompt: english('What did the council initially want to spend the money on?'),
+        options: [english('A new car park'), english('Books for schools'), english('A larger library building')],
+      },
+      {
+        kind: 'question',
+        prompt: english('How did Selma and Robert argue for keeping the library?'),
+        options: [
+          english('They collected signatures and showed repair costs.'),
+          english('They asked the council to close it for a year.'),
+          english('They bought a new computer themselves.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: english('What did the six-month trial involve?'),
+        options: [
+          english('Volunteers ran it two afternoons a week.'),
+          english('The library closed on every weekend.'),
+          english('The council sold the old building.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: english('Why did some neighbours doubt the volunteer plan?'),
+        options: [
+          english('They worried about reliability when volunteers were absent.'),
+          english('They thought books were too expensive.'),
+          english('They wanted a cinema instead.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: english("What does Becker mean by asking what the library 'made possible'?"),
+        options: [
+          english('The library’s social value matters more than profit alone.'),
+          english('The library should charge for entry.'),
+          english('Every building needs a new roof.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: english('Which statement best describes the outcome?'),
+        options: [
+          english('The library gained visitors and found a mixed funding model.'),
+          english('The town turned the library into a car park.'),
+          english('Volunteers stopped running all events.'),
+        ],
+      },
+    ],
+  },
+  {
+    id: 'c1-english-cartographers-daughter',
+    level: 'c1',
+    scene: 'cliffs',
+    cast: ['oma', 'albert', 'hans'],
+    languages: ['en'],
+    title: english('The Cartographer’s Daughter'),
+    beats: [
+      {
+        kind: 'narration',
+        text: english(
+          'The map lay open on the table in the old customs house: a line of ink following the coast from north to south, with three small islands drawn off a headland that no longer existed.',
+        ),
+      },
+      {
+        kind: 'narration',
+        text: english(
+          "Its title named my great-great-aunt, Clara: 'Survey of the North Coast, completed 1887'. For years, local historians had described her only as the daughter of a famous cartographer.",
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'albert',
+        text: english(
+          "Her father's maps are famous. Yet the careful notes in the margins of this one are in a different hand.",
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'oma',
+        text: english(
+          "That is because the hand is Clara's. My grandmother told me she walked the coast alone when her father was ill.",
+        ),
+      },
+      {
+        kind: 'narration',
+        text: english(
+          "Albert turned the sheet towards the window. Beneath a cluster of rocks, a small inscription read: 'Land moved in the winter storms. Positions taken again in April.'",
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'hans',
+        text: english('If she corrected her father’s soundings, why was her name left out of the published chart?'),
+      },
+      {
+        kind: 'line',
+        speaker: 'oma',
+        text: english(
+          'Because a map was considered a public document, and a woman’s name on a survey was thought to invite doubt.',
+        ),
+      },
+      {
+        kind: 'narration',
+        text: english(
+          "They compared the 1887 manuscript with a printed chart from 1890. Two shoals were marked in Clara's hand and then omitted from the final engraving.",
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'albert',
+        text: english(
+          'Omitting them would save the cost of printing a new plate. It would also have put fishing boats at risk.',
+        ),
+      },
+      {
+        kind: 'narration',
+        text: english(
+          'In the margin of the archival folder, Hans found a letter from Clara to the harbour master, asking that the corrected positions be recorded before the herring season began.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'hans',
+        text: english('The request was granted, but not under her name. The letter itself tells us who did the work.'),
+      },
+      {
+        kind: 'line',
+        speaker: 'oma',
+        text: english('Then the map is not only a picture of the coast. It is a record of who was allowed to speak.'),
+      },
+      {
+        kind: 'narration',
+        text: english(
+          'They decided to exhibit the manuscript beside the printed chart, with a short note about its author and the two missing shoals.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'albert',
+        text: english("Would you hang the manuscript beside her father's portrait, or on its own?"),
+      },
+      {
+        kind: 'reply',
+        to: 'albert',
+        options: [
+          english('Beside it, with a note explaining which parts are hers.'),
+          english('Under her father’s name only, as the old chart did.'),
+          english('In a drawer, because the story is too uncertain.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: english('Who drew the coast survey mentioned in the title?'),
+        options: [
+          english('Clara, with corrections in her own hand.'),
+          english('Clara’s father alone.'),
+          english('A team of railway engineers.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: english('What did Clara note in April?'),
+        options: [
+          english('That winter storms had moved the land.'),
+          english('That her father had returned from sea.'),
+          english('That the harbour would close.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: english('Why was Clara’s name left out of the published chart?'),
+        options: [
+          english('A woman’s name on a survey would have invited doubt.'),
+          english('She asked for it to be removed.'),
+          english('The printer lost the manuscript.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: english('What happened to two shoals marked in the manuscript?'),
+        options: [
+          english('They were omitted from the printed chart.'),
+          english('They were renamed after her father.'),
+          english('They disappeared because the sea dried up.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: english('What does Grandma mean by calling the map a record of who was allowed to speak?'),
+        options: [
+          english('Maps reflect the social conditions of their makers.'),
+          english('Maps can only be drawn by sailors.'),
+          english('The coast has never changed.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: english('What would be the strongest reason to display the manuscript beside the printed chart?'),
+        options: [
+          english('It shows both the original work and what the final map changed.'),
+          english('It proves that printed maps are always wrong.'),
+          english('It makes the room look older.'),
+        ],
+      },
+    ],
+  },
+  {
+    id: 'c2-english-museum-of-forgetting',
+    level: 'c2',
+    scene: 'library',
+    cast: ['simon', 'selma', 'jana'],
+    languages: ['en'],
+    title: english('The Museum of Forgetting'),
+    beats: [
+      {
+        kind: 'narration',
+        text: english(
+          'The museum opened in a former railway warehouse with little publicity and a rule that visitors found unsettling: nothing brought inside would be returned.',
+        ),
+      },
+      {
+        kind: 'narration',
+        text: english(
+          "Its collection consisted of objects that had been deliberately abandoned — letters never sent, watches stopped at particular hours, a wedding ring, a child's drawing folded into an envelope addressed to no one.",
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'selma',
+        text: english(
+          'Most museums promise to preserve what we value. We wanted to explore what people choose to leave behind, and whether forgetting can be a kind of freedom.',
+        ),
+      },
+      {
+        kind: 'narration',
+        text: english(
+          'Selma, the curator, insisted that the exhibits should not be labelled as failures. Each item was displayed with a short note explaining why its owner had chosen to part with it.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'simon',
+        text: english(
+          'At first I thought the project was sentimental. Then I noticed that every object raised the same question: what remains of a life when a particular memory is removed?',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'jana',
+        text: english(
+          'And who decides what counts as forgetting? A person may throw away a letter and still remember it every day.',
+        ),
+      },
+      {
+        kind: 'narration',
+        text: english(
+          'The philosopher Jana was invited to advise the museum, though she remained sceptical of its central claim.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'jana',
+        text: english(
+          'An object is not a memory. Destroying a photograph does not erase an experience; it only changes what reminders are available. The museum risks confusing the sign with the thing itself.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'selma',
+        text: english(
+          'Perhaps, but we do not claim to delete memories. We exhibit the act of choosing what to keep and what to let go.',
+        ),
+      },
+      {
+        kind: 'narration',
+        text: english(
+          'Visitors moved through the room with an unusual silence. One man stood for a long time before a pair of broken glasses; a woman wrote a letter and fed it into a machine that shredded it before her eyes.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'simon',
+        text: english(
+          'The machine is the only piece visitors can use. Some people find it therapeutic, while others walk away before pressing the button.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'jana',
+        text: english(
+          'That hesitation is the most honest part of the exhibition. It shows that letting go is rarely a single decision.',
+        ),
+      },
+      {
+        kind: 'narration',
+        text: english(
+          "Late that evening, Selma and Simon disagreed about the museum's final room. Selma wanted a wall of blank paper; Simon argued for a mirror.",
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'simon',
+        text: english(
+          'Blank paper suggests that anything can be written again, but it hides the person who chose what to lose. A mirror at least shows that forgetting is never only about the past; it also changes the one who remembers.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'jana',
+        text: english(
+          '{name}, if you could remove one memory and keep the lesson it taught, would that be a gift or a loss?',
+        ),
+      },
+      {
+        kind: 'reply',
+        to: 'jana',
+        options: [
+          english('A loss, because the lesson would no longer feel like mine.'),
+          english('A gift, because painful details only slow us down.'),
+          english('Neither, because memories can be stored in objects.'),
+        ],
+      },
+      {
+        kind: 'narration',
+        text: english(
+          "The museum never resolved the argument. Visitors leaving through the warehouse door were given a small card bearing a single sentence: 'You are allowed to begin again, but you are not allowed to pretend you did not choose.'",
+        ),
+      },
+      {
+        kind: 'question',
+        prompt: english("What is unusual about the museum's rule for objects brought inside?"),
+        options: [
+          english('They are never returned to their owners.'),
+          english('They are sold at the end of the day.'),
+          english('They must be older than one hundred years.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: english('Why does Selma say the exhibits are not labelled as failures?'),
+        options: [
+          english('They represent deliberate choices about what to leave behind.'),
+          english('They were all made by famous artists.'),
+          english('They have not been examined yet.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: english("What is Jana's main objection to the museum?"),
+        options: [
+          english('An object is only a reminder, not the memory itself.'),
+          english('The museum charges too much for entry.'),
+          english('Objects should never be displayed in glass cases.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: english('What does the hesitation before the shredding machine illustrate?'),
+        options: [
+          english('Letting go is rarely a simple or painless decision.'),
+          english('Visitors do not understand how machines work.'),
+          english('The museum needs better lighting.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: english('Why does Simon prefer a mirror to a wall of blank paper?'),
+        options: [
+          english('A mirror acknowledges that forgetting transforms the person who remembers.'),
+          english('A mirror is cheaper to install.'),
+          english('Blank paper reminds visitors of their childhood.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: english('What does the card at the exit suggest about starting again?'),
+        options: [
+          english('A new beginning still carries responsibility for one’s choices.'),
+          english('People should forget everything without regret.'),
+          english('Museums should not tell visitors what to feel.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: english('Which question best captures the disagreement among Selma, Simon and Jana?'),
+        options: [
+          english('Whether forgetting is a tool for freedom or an illusion that hides its cost.'),
+          english('Whether the warehouse should be turned into a railway station.'),
+          english('Whether visitors should be allowed to take photographs indoors.'),
         ],
       },
     ],

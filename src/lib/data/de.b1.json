@@ -489,7 +489,7 @@
     "type": "noun",
     "genus": "neuter",
     "article": "das",
-    "definition": "Wie groß etwas ist; das ganze Ausmaß."
+    "definition": "Die Größe oder der Umfang eines Zustands, oft eines Schadens."
   },
   "Ausnahme": {
     "type": "noun",
@@ -4413,7 +4413,7 @@
   },
   "nachdenken": {
     "type": "verb",
-    "definition": "Über etwas gründlich nachdenken; sich Gedanken machen."
+    "definition": "Über etwas gründlich nachgrübeln; sich Gedanken machen."
   },
   "Nachfrage": {
     "type": "noun",
@@ -4719,7 +4719,7 @@
   },
   "passend": {
     "type": "adjective",
-    "definition": "Gut zu etwas passend; richtig ausgesucht."
+    "definition": "Gut zu einem Zweck oder einer Gelegenheit geeignet."
   },
   "Pech": {
     "type": "noun",

@@ -1,28 +1,23 @@
 import { describe, expect, it } from 'vitest';
 import { englishStories } from '../src/lib/story/englishStories.js';
 import { germanStories } from '../src/lib/story/germanStories.js';
-import { legacyShortBaseStoryIds, stories, type Story } from '../src/lib/story/stories.js';
+import { stories, type Story } from '../src/lib/story/stories.js';
 
 const languages = ['de', 'en'] as const;
 const baseStories = stories.filter((story) => !germanStories.includes(story) && !englishStories.includes(story));
-const legacyShort = new Set<string>(legacyShortBaseStoryIds);
 const offeredIn = (language: 'de' | 'en'): Story[] =>
   stories.filter((story) => (!story.languages || story.languages.includes(language)) && Boolean(story.title[language]));
 
 describe('story corpus', () => {
-  it('keeps the 29 legacy short base stories as the only stories under 10 beats', () => {
-    expect(legacyShortBaseStoryIds.length).toBe(29);
-    const baseIds = new Set(baseStories.map((story) => story.id));
-    for (const id of legacyShortBaseStoryIds) {
-      expect(baseIds.has(id), `legacy allowlist id ${id} is not a base story`).toBe(true);
-    }
+  it('keeps every story at ten or more beats, including the shared base stories', () => {
     for (const language of languages) {
       const short = offeredIn(language)
         .filter((story) => story.beats.length < 10)
         .map((story) => story.id)
         .sort();
-      expect(short, `${language} stories under 10 beats`).toEqual([...legacyShortBaseStoryIds].sort());
+      expect(short, `${language} stories under 10 beats`).toEqual([]);
     }
+    expect(baseStories.length).toBeGreaterThan(0);
   });
 
   it('keeps every title unique across all stories offered in German and in English', () => {
@@ -76,7 +71,7 @@ describe('story corpus', () => {
     expect(problems).toEqual([]);
   });
 
-  it('rejects word-list filler outside the documented legacy base stories', () => {
+  it('rejects word-list filler in every story', () => {
     const checks: Array<{ language: 'de' | 'en'; pattern: RegExp }> = [
       {
         language: 'de',
@@ -91,7 +86,6 @@ describe('story corpus', () => {
     const fillers: string[] = [];
     for (const { language, pattern } of checks) {
       for (const story of offeredIn(language)) {
-        if (legacyShort.has(story.id)) continue;
         story.beats.forEach((beat, index) => {
           if (beat.kind !== 'line' && beat.kind !== 'narration') return;
           for (const sentence of beat.text[language].split(/(?<=[.!?])\s+/u))
