@@ -52,6 +52,21 @@ describe('download consent', () => {
     expect(consent.downloadConsent.pending).toBeNull();
   });
 
+  it('asks on Wi-Fi when the caller requires confirmation', async () => {
+    const consent = await fresh();
+    setConnection({ type: 'wifi' });
+    const first = consent.confirmDownload(35, 'TinyASR', { always: true });
+    expect(consent.downloadConsent.pending).toMatchObject({ megabytes: 35, name: 'TinyASR', reason: 'confirm' });
+    consent.answerDownload(false);
+    await expect(first).resolves.toBe(false);
+    const second = consent.confirmDownload(35, 'TinyASR', { always: true });
+    expect(consent.downloadConsent.pending?.reason).toBe('confirm');
+    consent.answerDownload(true);
+    await expect(second).resolves.toBe(true);
+    await expect(consent.confirmDownload(35, 'TinyASR', { always: true })).resolves.toBe(true);
+    expect(consent.downloadConsent.pending).toBeNull();
+  });
+
   it('answers an older open ask with no when a new download is asked about', async () => {
     const consent = await fresh();
     setConnection({ type: 'cellular' });

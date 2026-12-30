@@ -33,6 +33,7 @@
   } from '#lib/story/naturalVoices.svelte.js';
   import {
     createRecognizer,
+    recognitionErrorMessage,
     recognitionOwnsMic,
     recognitionSupported as canRecognize,
   } from '#lib/voice/speechRecognition.js';
@@ -96,6 +97,7 @@
   let matchState = $state<'idle' | 'correct' | 'incorrect'>('idle');
   let correction = $state<CorrectionSegment[] | null>(null);
   let recognitionStalled = $state(false);
+  let recognitionError = $state('');
   // The browser refused to start the recogniser without a tap (iOS Safari outside a user gesture).
   let recognitionNeedsTap = $state(false);
   // Mobile browsers (Android Chrome, iOS Safari) can't share the microphone between getUserMedia and
@@ -351,6 +353,7 @@
     heardIpa = '';
     correction = null;
     recognitionStalled = false;
+    recognitionError = '';
     consecutiveErrors = 0;
   }
   function clearRestartTimer() {
@@ -390,6 +393,7 @@
   function handleResult(event: SpeechRecognitionEventLike) {
     consecutiveErrors = 0;
     recognitionStalled = false;
+    recognitionError = '';
     const result = event.results[event.results.length - 1];
     if (!result) return;
     const transcripts = Array.from(result, (alternative) => alternative.transcript).filter((transcript) =>
@@ -457,6 +461,12 @@
       }
       // "no-speech" just means the mic heard silence — that's normal while waiting for the learner to talk, not a failure.
       if (event.error === 'no-speech' || event.error === 'aborted') return;
+      const detail = recognitionErrorMessage(event);
+      if (detail) {
+        recognitionError = detail;
+        recognitionStalled = true;
+        return;
+      }
       consecutiveErrors += 1;
       if (consecutiveErrors >= MAX_CONSECUTIVE_ERRORS) recognitionStalled = true;
     };
@@ -492,6 +502,7 @@
   }
   function retryAfterStall() {
     recognitionStalled = false;
+    recognitionError = '';
     consecutiveErrors = 0;
     stopListening();
     void startListening(true);
@@ -501,6 +512,7 @@
     const session = ++listenSession;
     startedByTap = fromTap;
     recognitionNeedsTap = false;
+    recognitionError = '';
     if (exclusiveMic && recognitionSupported) {
       listening = true;
       // Started synchronously (no await before it) so a tap still counts as the gesture iOS requires.
@@ -717,10 +729,8 @@
           >
         {:else if recognitionStalled}
           <p class="flex items-center gap-[.35rem] m-0 text-error">
-            <IconMicOff class="flex-none w-[1rem] h-[1rem]" aria-hidden="true" />{m.pronunciation_recognizing(
-              {},
-              { locale: settings.interfaceLocale },
-            )}
+            <IconMicOff class="flex-none w-[1rem] h-[1rem]" aria-hidden="true" />{recognitionError ||
+              m.pronunciation_recognizing({}, { locale: settings.interfaceLocale })}
           </p>
           <button type="button" class="btn-play btn-play-sm" onclick={retryAfterStall}
             >{m.pronunciation_retry({}, { locale: settings.interfaceLocale })}</button

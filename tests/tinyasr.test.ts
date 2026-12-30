@@ -1,11 +1,32 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { resampleTo16k, TINYASR_SAMPLE_RATE } from '../src/lib/voice/tinyAsrAudio';
 import { joinTinyAsrWords, parseTinyAsrWords } from '../src/lib/voice/tinyAsrText';
-import { TINYASR_LANGUAGES, TINYASR_MODELS } from '../src/lib/voice/tinyAsrModels';
-import { TINYASR_API_VERSION, TINYASR_WASM_FILES } from '../src/lib/voice/tinyAsrFiles';
-import { instantiateTinyAsr } from '../src/lib/voice/tinyAsrCore';
+import {
+  TINYASR_LANGUAGES,
+  TINYASR_MODELS,
+  assertTinyAsrLanguage,
+  tinyAsrLanguageSupported,
+  tinyAsrModelForFile,
+} from '../src/lib/voice/tinyAsrModels';
+import {
+  TINYASR_API_VERSION,
+  TINYASR_VAD_BYTES,
+  TINYASR_WASM_FILES,
+  sha256Hex,
+  tinyAsrDownloadBytes,
+  tinyAsrMissingBytes,
+  verifyTinyAsrSha256,
+} from '../src/lib/voice/tinyAsrFiles';
+import { instantiateTinyAsr, loadTinyAsrModel } from '../src/lib/voice/tinyAsrCore';
+import {
+  createWorkerClient,
+  type Call,
+  type Port,
+  type ReplyMessage,
+  type RequestMessage,
+} from '../src/lib/workers/protocol';
 
 describe('TinyASR language packs', () => {
   it('maps every app language to a valid pack and language code', () => {
@@ -93,4 +114,84 @@ describe('TinyASR WASM builds', () => {
       expect(wasm.tinyasr_version()).toBe(TINYASR_API_VERSION);
     });
   }
+});
+
+describe('TinyASR integrity and download helpers', () => {
+  it('hashes bytes and rejects mismatches with a clear error', async () => {
+    const bytes = new TextEncoder().encode('abc');
+    await expect(sha256Hex(bytes)).resolves.toBe('ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad');
+    await expect(
+      verifyTinyAsrSha256(bytes, 'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad', 'test.bin'),
+    ).resolves.toBeUndefined();
+    await expect(verifyTinyAsrSha256(bytes, '0'.repeat(64), 'model.tzf.gz')).rejects.toThrow(
+      /model\.tzf\.gz.*SHA-256/u,
+    );
+  });
+
+  it('does not count the shared VAD again when it is already cached', () => {
+    const model = { bytes: 1_000 };
+    expect(tinyAsrDownloadBytes(model)).toBe(1_000 + TINYASR_VAD_BYTES);
+    expect(tinyAsrDownloadBytes(model, { vadCached: true })).toBe(1_000);
+    expect(tinyAsrMissingBytes(model, { packCached: false, vadCached: false })).toBe(1_000 + TINYASR_VAD_BYTES);
+    expect(tinyAsrMissingBytes(model, { packCached: false, vadCached: true })).toBe(1_000);
+    expect(tinyAsrMissingBytes(model, { packCached: true, vadCached: false })).toBe(TINYASR_VAD_BYTES);
+    expect(tinyAsrMissingBytes(model, { packCached: true, vadCached: true })).toBe(0);
+  });
+
+  it('finds pack metadata by file and checks the pack language list', () => {
+    expect(tinyAsrModelForFile('en-ru-uk.tzf.gz')).toMatchObject({ file: 'en-ru-uk.tzf.gz', lang: 'en' });
+    expect(tinyAsrModelForFile('missing.tzf.gz')).toBeNull();
+    expect(tinyAsrLanguageSupported(['en', 'ru'], 'en')).toBe(true);
+    expect(tinyAsrLanguageSupported(['en', 'ru'], 'de')).toBe(false);
+    expect(() => assertTinyAsrLanguage(['en', 'ru'], 'de', 'en-ru-uk.tzf.gz')).toThrow(/no language de.*en, ru/u);
+    expect(() => assertTinyAsrLanguage(['en'], 'en', 'en.tzf.gz')).not.toThrow();
+  });
+
+  it('rejects a zero allocation before touching WASM memory', () => {
+    const wasm = {
+      memory: new WebAssembly.Memory({ initial: 1 }),
+      tinyasr_alloc: () => 0,
+      tinyasr_dealloc: () => {
+        throw new Error('should not deallocate');
+      },
+    } as unknown as Parameters<typeof loadTinyAsrModel>[0];
+    expect(() => loadTinyAsrModel(wasm, new Uint8Array([1]), new Uint8Array([2]))).toThrow(/could not allocate/iu);
+  });
+});
+
+type ProbeProtocol = { work: Call<Record<never, never>, string> };
+
+describe('worker client restart reporting', () => {
+  it('reports timeouts and worker crashes to onRestart and fails waiting calls', async () => {
+    vi.useFakeTimers();
+    try {
+      const listeners = new Map<string, (event: unknown) => void>();
+      const port = {
+        postMessage: vi.fn(),
+        addEventListener(type: string, listener: (event: unknown) => void) {
+          listeners.set(type, listener);
+        },
+        terminate: vi.fn(),
+      } as unknown as Port<ReplyMessage<ProbeProtocol>, RequestMessage<ProbeProtocol>>;
+      const reasons: string[] = [];
+      const client = createWorkerClient<ProbeProtocol>(() => port, {
+        onRestart: (reason) => reasons.push(reason),
+        crashMessage: 'worker_crashed',
+      });
+      const timedOut = client.request('work', {}, { timeoutMs: 50 });
+      const timeoutAssertion = expect(timedOut).rejects.toThrow('timeout');
+      await vi.advanceTimersByTimeAsync(50);
+      await timeoutAssertion;
+      expect(reasons).toEqual(['timeout']);
+      expect(port.terminate).toHaveBeenCalledOnce();
+
+      const crashed = client.request('work', {});
+      const crashAssertion = expect(crashed).rejects.toThrow('worker_crashed');
+      listeners.get('error')?.({ message: '' });
+      await crashAssertion;
+      expect(reasons).toEqual(['timeout', 'worker_crashed']);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
 });

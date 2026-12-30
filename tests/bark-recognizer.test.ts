@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { SpeechSegmenter } from '../src/lib/voice/speechSegmenter';
+import { LocalRecognizer } from '../src/lib/voice/localRecognizer';
 
 const RATE = 16000;
 const FRAME = Math.round(RATE * 0.02);
@@ -52,5 +53,85 @@ describe('speech segmenter', () => {
     // Three frames of sound (the minimum to start) and then quiet: under the minimum length.
     const { utterances } = collect(segmenter, [speech(3), silence(50)]);
     expect(utterances).toHaveLength(0);
+  });
+});
+
+class FakeLocalRecognizer extends LocalRecognizer {
+  readonly calls: Array<{ resolve: (text: string) => void; reject: (error: unknown) => void }> = [];
+
+  protected transcribe(): Promise<string> {
+    return new Promise((resolve, reject) => this.calls.push({ resolve, reject }));
+  }
+}
+
+function begin(rec: LocalRecognizer) {
+  const internal = rec as unknown as { started: boolean; cancelled: boolean; session: number; results: unknown[] };
+  internal.started = true;
+  internal.cancelled = false;
+  internal.session += 1;
+  internal.results = [];
+}
+
+function enqueue(rec: LocalRecognizer, value: number) {
+  (rec as unknown as { enqueue(utterance: Float32Array): void }).enqueue(new Float32Array([value]));
+}
+
+const flush = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
+
+describe('local recognizer lifecycle', () => {
+  it('drops queued utterances and fires error and end once after failure', async () => {
+    const rec = new FakeLocalRecognizer();
+    const errors: Array<{ error: string; message?: string }> = [];
+    let ends = 0;
+    let results = 0;
+    rec.onerror = (event) => errors.push(event);
+    rec.onend = () => (ends += 1);
+    rec.onresult = () => (results += 1);
+    begin(rec);
+    enqueue(rec, 1);
+    enqueue(rec, 2);
+    await flush();
+    expect(rec.calls).toHaveLength(1);
+
+    rec.calls[0]!.reject(new Error('boom'));
+    await flush();
+    expect(errors).toEqual([{ error: 'recognition-failed', message: 'boom' }]);
+    expect(ends).toBe(1);
+    expect(rec.calls).toHaveLength(1);
+    expect(results).toBe(0);
+  });
+
+  it('ignores an in-flight transcription result after abort', async () => {
+    const rec = new FakeLocalRecognizer();
+    let events = 0;
+    rec.onresult = () => (events += 1);
+    rec.onend = () => (events += 1);
+    rec.onerror = () => (events += 1);
+    begin(rec);
+    enqueue(rec, 1);
+    await flush();
+    expect(rec.calls).toHaveLength(1);
+
+    rec.abort();
+    rec.calls[0]!.resolve('too late');
+    await flush();
+    expect(events).toBe(0);
+  });
+
+  it('ignores an in-flight transcription failure after abort', async () => {
+    const rec = new FakeLocalRecognizer();
+    let events = 0;
+    rec.onresult = () => (events += 1);
+    rec.onend = () => (events += 1);
+    rec.onerror = () => (events += 1);
+    begin(rec);
+    enqueue(rec, 1);
+    await flush();
+    expect(rec.calls).toHaveLength(1);
+
+    rec.abort();
+    rec.calls[0]!.reject(new Error('late failure'));
+    await flush();
+    expect(events).toBe(0);
   });
 });

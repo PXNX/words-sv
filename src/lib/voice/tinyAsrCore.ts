@@ -43,6 +43,12 @@ const REQUIRED_EXPORTS = [
   'tinyasr_file_free',
 ] as const;
 
+const ERROR_BUFFER_BYTES = 512;
+// Engine strings are small error messages or word JSON; never scan an unbounded WASM memory.
+const MAX_STRING_BYTES = 16 * 1024 * 1024;
+const encoder = new TextEncoder();
+const decoder = new TextDecoder();
+
 export function instantiateTinyAsr(bytes: BufferSource): TinyAsrWasm {
   const module = new WebAssembly.Module(bytes);
   const instance = new WebAssembly.Instance(module, {
@@ -67,28 +73,44 @@ function memory(wasm: TinyAsrWasm): Uint8Array {
 function readString(wasm: TinyAsrWasm, ptr: number): string {
   if (!ptr) return '';
   const view = memory(wasm);
-  let end = ptr;
-  while (view[end]) end += 1;
-  return new TextDecoder().decode(view.slice(ptr, end));
+  if (ptr >= view.length) throw new Error('TinyASR returned an out-of-bounds string pointer');
+  const maxEnd = Math.min(view.length, ptr + MAX_STRING_BYTES);
+  const length = view.subarray(ptr, maxEnd).indexOf(0);
+  if (length === -1) throw new Error('TinyASR returned an unterminated string');
+  return decoder.decode(view.subarray(ptr, ptr + length));
 }
 
-function writeBytes(wasm: TinyAsrWasm, bytes: Uint8Array): number {
-  const ptr = wasm.tinyasr_alloc(bytes.length);
-  memory(wasm).set(bytes, ptr);
+type Allocation = { ptr: number; length: number };
+
+function allocate(wasm: TinyAsrWasm, size: number, label: string): number {
+  const ptr = wasm.tinyasr_alloc(size);
+  if (!ptr) throw new Error(`TinyASR could not allocate ${label} (${size} bytes)`);
   return ptr;
 }
 
-function writeString(wasm: TinyAsrWasm, value: string): number {
-  return writeBytes(wasm, new TextEncoder().encode(`${value}\0`));
+function writeBytes(wasm: TinyAsrWasm, bytes: Uint8Array): Allocation {
+  if (bytes.length === 0) return { ptr: 0, length: 0 };
+  const ptr = allocate(wasm, bytes.length, 'input buffer');
+  memory(wasm).set(bytes, ptr);
+  return { ptr, length: bytes.length };
+}
+
+function encodeCString(value: string): Uint8Array {
+  return encoder.encode(`${value}\0`);
 }
 
 function withPcm(wasm: TinyAsrWasm, samples: Float32Array, run: (ptr: number) => void): void {
-  const ptr = wasm.tinyasr_alloc(samples.length * 4);
-  new Float32Array(wasm.memory.buffer, ptr, samples.length).set(samples);
+  if (samples.length === 0) {
+    run(0);
+    return;
+  }
+  const size = samples.length * 4;
+  const ptr = allocate(wasm, size, 'audio buffer');
   try {
+    new Float32Array(wasm.memory.buffer, ptr, samples.length).set(samples);
     run(ptr);
   } finally {
-    wasm.tinyasr_dealloc(ptr, samples.length * 4);
+    wasm.tinyasr_dealloc(ptr, size);
   }
 }
 
@@ -99,15 +121,23 @@ export type TinyAsrLoadedModel = {
 
 /** Copies the uncompressed .tzf model and the Silero VAD into WASM memory and loads them. */
 export function loadTinyAsrModel(wasm: TinyAsrWasm, asr: Uint8Array, vad: Uint8Array): TinyAsrLoadedModel {
-  const asrPtr = writeBytes(wasm, asr);
-  const vadPtr = writeBytes(wasm, vad);
-  const err = wasm.tinyasr_alloc(512);
-  memory(wasm)[err] = 0;
-  const handle = wasm.tinyasr_load(asrPtr, asr.length, vadPtr, vad.length, err, 512);
-  const message = readString(wasm, err);
-  wasm.tinyasr_dealloc(err, 512);
-  wasm.tinyasr_dealloc(asrPtr, asr.length);
-  wasm.tinyasr_dealloc(vadPtr, vad.length);
+  let asrBuffer: Allocation = { ptr: 0, length: 0 };
+  let vadBuffer: Allocation = { ptr: 0, length: 0 };
+  let err = 0;
+  let handle: number;
+  let message: string;
+  try {
+    asrBuffer = writeBytes(wasm, asr);
+    vadBuffer = writeBytes(wasm, vad);
+    err = allocate(wasm, ERROR_BUFFER_BYTES, 'error buffer');
+    memory(wasm)[err] = 0;
+    handle = wasm.tinyasr_load(asrBuffer.ptr, asr.length, vadBuffer.ptr, vad.length, err, ERROR_BUFFER_BYTES);
+    message = readString(wasm, err);
+  } finally {
+    if (err) wasm.tinyasr_dealloc(err, ERROR_BUFFER_BYTES);
+    if (vadBuffer.ptr) wasm.tinyasr_dealloc(vadBuffer.ptr, vadBuffer.length);
+    if (asrBuffer.ptr) wasm.tinyasr_dealloc(asrBuffer.ptr, asrBuffer.length);
+  }
   if (!handle) throw new Error(message || 'Could not load the TinyASR model');
   const languages: string[] = [];
   const count = wasm.tinyasr_lang_count(handle);
@@ -116,7 +146,7 @@ export function loadTinyAsrModel(wasm: TinyAsrWasm, asr: Uint8Array, vad: Uint8A
 }
 
 export function freeTinyAsrModel(wasm: TinyAsrWasm, handle: number): void {
-  wasm.tinyasr_free(handle);
+  if (handle) wasm.tinyasr_free(handle);
 }
 
 export type TranscribeOptions = {
@@ -135,13 +165,21 @@ export function transcribeTinyAsrPcm(
   pcm: Float32Array,
   { beam = 1, chunkSize = 80000, onWords }: TranscribeOptions = {},
 ): TinyAsrWord[] {
-  const langPtr = writeString(wasm, lang);
-  const err = wasm.tinyasr_alloc(512);
-  memory(wasm)[err] = 0;
-  const session = wasm.tinyasr_file_new(model, langPtr, beam, err, 512);
-  const message = readString(wasm, err);
-  wasm.tinyasr_dealloc(err, 512);
-  wasm.tinyasr_dealloc(langPtr, new TextEncoder().encode(`${lang}\0`).length);
+  const langBytes = encodeCString(lang);
+  let langBuffer: Allocation = { ptr: 0, length: 0 };
+  let err = 0;
+  let session: number;
+  let message: string;
+  try {
+    langBuffer = writeBytes(wasm, langBytes);
+    err = allocate(wasm, ERROR_BUFFER_BYTES, 'error buffer');
+    memory(wasm)[err] = 0;
+    session = wasm.tinyasr_file_new(model, langBuffer.ptr, beam, err, ERROR_BUFFER_BYTES);
+    message = readString(wasm, err);
+  } finally {
+    if (err) wasm.tinyasr_dealloc(err, ERROR_BUFFER_BYTES);
+    if (langBuffer.ptr) wasm.tinyasr_dealloc(langBuffer.ptr, langBuffer.length);
+  }
   if (!session) throw new Error(message || 'Could not start TinyASR recognition');
 
   const words: TinyAsrWord[] = [];

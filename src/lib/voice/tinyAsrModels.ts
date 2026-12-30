@@ -108,3 +108,19 @@ export const TINYASR_LANGUAGES = Object.keys(TINYASR_MODELS) as Language[];
 export function tinyAsrModelFor(language: Language): TinyAsrModel {
   return TINYASR_MODELS[language];
 }
+
+/** The pinned metadata for a pack file, so a worker can verify downloads by file name. */
+export function tinyAsrModelForFile(file: string): TinyAsrModel | null {
+  for (const model of Object.values(TINYASR_MODELS)) if (model.file === file) return model;
+  return null;
+}
+
+export function tinyAsrLanguageSupported(languages: readonly string[], lang: string): boolean {
+  return languages.includes(lang);
+}
+
+/** Throws a clear error before tinyasr_file_new when a pack does not contain the app language. */
+export function assertTinyAsrLanguage(languages: readonly string[], lang: string, file: string): void {
+  if (!tinyAsrLanguageSupported(languages, lang))
+    throw new Error(`${file} has no language ${lang} (has ${languages.join(', ') || 'none'})`);
+}

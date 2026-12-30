@@ -73,7 +73,12 @@
   import { vocabularyLevels } from '#lib/data/vocabulary.js';
   import { isTypingTarget, quizKeyAction } from '#lib/learn/keyboard.js';
   import { formatDate } from '#lib/format/format.js';
-  import { createRecognizer, recognitionSupported, type Recognition } from '#lib/voice/speechRecognition.js';
+  import {
+    createRecognizer,
+    recognitionErrorMessage,
+    recognitionSupported,
+    type Recognition,
+  } from '#lib/voice/speechRecognition.js';
 
   type Phase = 'loading' | 'intro' | 'section-intro' | 'questions' | 'writing' | 'speaking' | 'result' | 'unavailable';
 
@@ -117,6 +122,7 @@
   let spoken = $state('');
   let hearing = $state('');
   let listening = $state(false);
+  let recognitionError = $state('');
   // Drives the listen button's bars while the word audio plays.
   const wordSpeaking = createSpeaking();
   let spokenRubric = $state<RubricScore | null>(null);
@@ -478,6 +484,7 @@
     if (listening) return;
     const next = createRecognizer({ language, lang: speechLocale() });
     if (!next) return;
+    recognitionError = '';
     next.lang = speechLocale();
     next.continuous = true;
     next.interimResults = true;
@@ -491,8 +498,9 @@
       }
       hearing = interim.trim();
     };
-    next.onerror = () => {
+    next.onerror = (event) => {
       listening = false;
+      recognitionError = recognitionErrorMessage(event) ?? '';
     };
     next.onend = () => {
       // Browsers end a continuous session after a pause; keep listening until the learner stops.
@@ -842,6 +850,7 @@
             {spoken}{#if hearing}
               <span>{hearing}</span>{/if}{#if !spoken && !hearing}<span>{m.mock_speaking_empty({}, locale)}</span>{/if}
           </p>
+          {#if recognitionError}<p class="mock-words" role="alert">{recognitionError}</p>{/if}
           <p class="mock-words">{m.sentence_words({ count: num(spokenWords) }, locale)}</p>
           <button type="button" class="btn-play btn-play-ink mock-cta" onclick={finish} disabled={!spoken && !hearing}
             >{m.mock_finish({}, locale)}</button

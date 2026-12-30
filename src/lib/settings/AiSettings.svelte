@@ -14,7 +14,7 @@
   import type { Language } from '#lib/data/vocabulary.js';
   import { barkSupported, prepareBark, unloadBark } from '#lib/voice/bark.js';
   import { prepareTinyAsr, tinyAsrSupported, unloadTinyAsr } from '#lib/voice/tinyAsr.js';
-  import { tinyAsrDownloadBytes, tinyAsrPackCached } from '#lib/voice/tinyAsrFiles.js';
+  import { tinyAsrDownloadBytes, tinyAsrMissingBytesCached, tinyAsrPackCached } from '#lib/voice/tinyAsrFiles.js';
   import { TINYASR_MODELS, TINYASR_LANGUAGES, tinyAsrModelFor } from '#lib/voice/tinyAsrModels.js';
   import { unloadWoof } from '#lib/voice/woof.js';
   import { runJob } from '#lib/audio/backgroundJobs.svelte.js';
@@ -292,14 +292,18 @@
   async function downloadTinyAsr() {
     const language = lang;
     const model = tinyAsrModelFor(language);
-    const bytes = tinyAsrDownloadBytes(model);
-    if (!(await confirmDownload(bytes / 1_000_000, m.ai_recognition_tinyasr({}, { locale })))) return;
+    const bytes = await tinyAsrMissingBytesCached(model).catch(() => tinyAsrDownloadBytes(model));
+    if (bytes > 0 && !(await confirmDownload(bytes / 1_000_000, m.ai_recognition_tinyasr({}, { locale })))) return;
     tinyAsrDownload = { language, progress: 0, loaded: 0, total: bytes };
     try {
-      await prepareTinyAsr(language, (loaded, total) => {
-        if (tinyAsrDownload?.language === language)
-          tinyAsrDownload = { language, progress: total ? loaded / total : 0, loaded, total };
-      });
+      await prepareTinyAsr(
+        language,
+        (loaded, total) => {
+          if (tinyAsrDownload?.language === language)
+            tinyAsrDownload = { language, progress: total ? loaded / total : 0, loaded, total };
+        },
+        { confirm: false },
+      );
       if (tinyAsrDownload?.language === language) tinyAsrDownload = null;
     } catch (error) {
       if (tinyAsrDownload?.language === language) {

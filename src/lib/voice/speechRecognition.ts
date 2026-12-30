@@ -9,6 +9,7 @@
  * local model fills in: TinyASR (all app languages) unless the learner explicitly chose Bark for
  * English, because TinyASR is much smaller than Bark's 685 MB model.
  */
+import { m } from '#lib/paraglide/messages.js';
 import { settings } from '#lib/state/settings.svelte.js';
 import type { Language } from '#lib/data/vocabulary.js';
 import { barkSupported } from './bark.js';
@@ -20,6 +21,20 @@ export type RecognitionResult = ArrayLike<{ transcript: string }> & { isFinal: b
 // `resultIndex` is the first result that changed, as the browser's events carry it.
 export type RecognitionEvent = { resultIndex: number; results: ArrayLike<RecognitionResult> };
 export type RecognitionError = { error: string; message?: string };
+
+/**
+ * A user-visible message for a recognition failure, or null when the event only carries a
+ * conventional error code the mode already handles. Known local errors are translated; other
+ * messages (download integrity, worker crash) are passed through unchanged.
+ */
+export function recognitionErrorMessage(event: RecognitionError): string | null {
+  const message = event.message?.trim();
+  if (!message) return null;
+  const locale = settings.interfaceLocale;
+  if (message === 'download-declined') return m.recognition_download_declined({}, { locale });
+  if (message === 'timeout') return m.recognition_error_timeout({}, { locale });
+  return message;
+}
 export type Recognition = {
   lang: string;
   continuous: boolean;

@@ -5,6 +5,7 @@
  * INT4 pack (.tzf.gz, 30-39 MB) per language group plus a Silero VAD file. All downloads go
  * through offline/resumableDownload.ts into the Cache API under the pinned Hugging Face revision
  * (voice/tinyAsrFiles.ts), so a broken connection resumes and the engine works offline afterwards.
+ * Every downloaded file and the fetched WASM are checked against their pinned SHA-256 before use.
  *
  * Calls are serialized here because serveWorker runs concurrent handlers and TinyASR model packs
  * share one WASM linear memory (loading a different pack frees the previous model handle). The
@@ -12,8 +13,17 @@
  * with a model that was freed or replaced.
  */
 import { serveWorker, type Call } from '#lib/workers/protocol.js';
-import { resumableDownload } from '#lib/offline/resumableDownload.js';
-import { TINYASR_CACHE, TINYASR_WASM_FILES, tinyAsrModelUrl, tinyAsrVadUrl } from './tinyAsrFiles.js';
+import { forgetDownload, resumableDownload } from '#lib/offline/resumableDownload.js';
+import {
+  TINYASR_CACHE,
+  TINYASR_VAD_FILE,
+  TINYASR_VAD_SHA256,
+  TINYASR_WASM_FILES,
+  tinyAsrModelUrl,
+  tinyAsrVadUrl,
+  verifyTinyAsrSha256,
+} from './tinyAsrFiles.js';
+import { assertTinyAsrLanguage, tinyAsrModelForFile } from './tinyAsrModels.js';
 import {
   freeTinyAsrModel,
   instantiateTinyAsr,
@@ -34,8 +44,8 @@ export type TinyAsrProtocol = {
 let wasm: TinyAsrWasm | null = null;
 let wasmLoading: Promise<TinyAsrWasm> | null = null;
 let vad: Uint8Array | null = null;
-// The loaded model handle, and which pack file it came from.
-let model: { file: string; handle: number } | null = null;
+// The loaded model handle, which pack file it came from, and the language codes it contains.
+let model: { file: string; handle: number; languages: string[] } | null = null;
 
 async function gunzip(bytes: Uint8Array): Promise<Uint8Array> {
   const head = bytes.subarray(0, 2);
@@ -46,17 +56,26 @@ async function gunzip(bytes: Uint8Array): Promise<Uint8Array> {
 
 async function fetchWasm(): Promise<ArrayBuffer> {
   // The relaxed-SIMD build is smaller and faster; fall back to the plain one.
+  let failure: string | null = null;
   for (const build of TINYASR_WASM_FILES) {
     try {
       const res = await fetch(build.path, { cache: 'force-cache' });
-      if (!res.ok) continue;
+      if (!res.ok) {
+        failure = `${build.name}: HTTP ${res.status}`;
+        continue;
+      }
       const bytes = await res.arrayBuffer();
-      if (WebAssembly.validate(bytes)) return bytes;
-    } catch {
-      /* try the next build */
+      await verifyTinyAsrSha256(new Uint8Array(bytes), build.sha256, build.name);
+      if (!WebAssembly.validate(bytes)) {
+        failure = `${build.name}: invalid WebAssembly`;
+        continue;
+      }
+      return bytes;
+    } catch (error) {
+      failure = error instanceof Error ? error.message : String(error);
     }
   }
-  throw new Error('TinyASR WebAssembly engine could not be loaded');
+  throw new Error(`TinyASR WebAssembly engine could not be loaded${failure ? ` (${failure})` : ''}`);
 }
 
 async function ensureWasm(): Promise<TinyAsrWasm> {
@@ -71,11 +90,30 @@ async function ensureWasm(): Promise<TinyAsrWasm> {
   return wasmLoading;
 }
 
+async function downloadVerified(
+  url: string,
+  expectedSha: string,
+  label: string,
+  onProgress: (loaded: number, total: number) => void,
+): Promise<Uint8Array> {
+  const bytes = await resumableDownload(url, TINYASR_CACHE, onProgress);
+  try {
+    await verifyTinyAsrSha256(bytes, expectedSha, label);
+  } catch (error) {
+    // A damaged cache entry would otherwise make every retry fail on the same bytes.
+    await forgetDownload(url, TINYASR_CACHE).catch(() => undefined);
+    throw error;
+  }
+  return bytes;
+}
+
 async function ensureModel(
   file: string,
   onProgress: (p: LoadProgress) => void,
-): Promise<{ file: string; handle: number }> {
+): Promise<{ file: string; handle: number; languages: string[] }> {
   if (model?.file === file) return model;
+  const meta = tinyAsrModelForFile(file);
+  if (!meta) throw new Error(`Unknown TinyASR model pack: ${file}`);
   const w = await ensureWasm();
 
   // One combined progress bar across the VAD and the model pack.
@@ -95,10 +133,10 @@ async function ensureModel(
   };
 
   if (!vad) {
-    const vadGz = await resumableDownload(tinyAsrVadUrl(), TINYASR_CACHE, track('vad'));
+    const vadGz = await downloadVerified(tinyAsrVadUrl(), TINYASR_VAD_SHA256, TINYASR_VAD_FILE, track('vad'));
     vad = await gunzip(vadGz);
   }
-  const modelGz = await resumableDownload(tinyAsrModelUrl(file), TINYASR_CACHE, track(file));
+  const modelGz = await downloadVerified(tinyAsrModelUrl(file), meta.sha256, file, track(file));
   const asr = await gunzip(modelGz);
 
   // A different pack was loaded before: free it before loading the new one.
@@ -107,13 +145,14 @@ async function ensureModel(
     model = null;
   }
   const loaded = loadTinyAsrModel(w, asr, vad);
-  model = { file, handle: loaded.handle };
+  model = { file, handle: loaded.handle, languages: loaded.languages };
   return model;
 }
 
 async function transcribe(file: string, lang: string, pcm: Float32Array, sampleRate: number): Promise<string> {
   const w = await ensureWasm();
   const loaded = await ensureModel(file, () => undefined);
+  assertTinyAsrLanguage(loaded.languages, lang, file);
   const audio = resampleTo16k(pcm, sampleRate);
   return transcribeTinyAsrText(w, loaded.handle, lang, audio);
 }

@@ -9,6 +9,12 @@
  * - quantized model packs: https://huggingface.co/TelegramMessenger/TinyASR (Apache-2.0)
  * - Silero VAD (bundled into the VAD file): https://github.com/snakers4/silero-vad (MIT)
  *
+ * Model packs and the VAD live in the Cache API bucket TINYASR_CACHE (see offline/storage.ts).
+ * The WASM binaries are served from static/tinyasr/ and kept in the service worker's on-demand
+ * cache (see src/service-worker.ts); they are not part of TINYASR_CACHE or the storage summary.
+ * The worker verifies every downloaded pack, the VAD and the fetched WASM against the pinned
+ * SHA-256 values below before using them.
+ *
  * Run `bun scripts/tinyasr.ts check` after changing any of these constants; it verifies the
  * checked-in WASM hashes and the mapping metadata without touching the network.
  */
@@ -45,17 +51,59 @@ export const TINYASR_WASM_FILES = [
 export const tinyAsrModelUrl = (file: string): string => `${TINYASR_HF_BASE}/${file}`;
 export const tinyAsrVadUrl = (): string => `${TINYASR_HF_BASE}/${TINYASR_VAD_FILE}`;
 
+export type TinyAsrCacheState = {
+  packCached: boolean;
+  vadCached: boolean;
+};
+
+/** Bytes still missing for a model pack; a cached shared VAD is not counted again. */
+export function tinyAsrMissingBytes(model: { bytes: number }, state: TinyAsrCacheState): number {
+  return (state.packCached ? 0 : model.bytes) + (state.vadCached ? 0 : TINYASR_VAD_BYTES);
+}
+
 /** Bytes downloaded the first time a language is used: the pack plus the shared Silero VAD. */
-export function tinyAsrDownloadBytes(model: { bytes: number }): number {
-  return model.bytes + TINYASR_VAD_BYTES;
+export function tinyAsrDownloadBytes(model: { bytes: number }, options: { vadCached?: boolean } = {}): number {
+  return tinyAsrMissingBytes(model, { packCached: false, vadCached: options.vadCached ?? false });
+}
+
+async function cached(url: string): Promise<boolean> {
+  if (typeof caches === 'undefined') return false;
+  try {
+    return await isCached(url, TINYASR_CACHE);
+  } catch {
+    return false;
+  }
+}
+
+/** Whether the gzip model pack for `file` is complete in the Cache API. */
+export function tinyAsrModelCached(file: string): Promise<boolean> {
+  return cached(tinyAsrModelUrl(file));
+}
+
+/** Whether the shared Silero VAD file is complete in the Cache API. */
+export function tinyAsrVadCached(): Promise<boolean> {
+  return cached(tinyAsrVadUrl());
 }
 
 /** Whether this language's model pack and the shared VAD are complete in the Cache API. */
 export async function tinyAsrPackCached(file: string): Promise<boolean> {
-  if (typeof caches === 'undefined') return false;
-  try {
-    return (await isCached(tinyAsrModelUrl(file), TINYASR_CACHE)) && (await isCached(tinyAsrVadUrl(), TINYASR_CACHE));
-  } catch {
-    return false;
-  }
+  return (await tinyAsrModelCached(file)) && (await tinyAsrVadCached());
+}
+
+/** The bytes a load still has to download, using the Cache API state where available. */
+export async function tinyAsrMissingBytesCached(model: { file: string; bytes: number }): Promise<number> {
+  const [packCached, vadCached] = await Promise.all([tinyAsrModelCached(model.file), tinyAsrVadCached()]);
+  return tinyAsrMissingBytes(model, { packCached, vadCached });
+}
+
+export async function sha256Hex(bytes: Uint8Array): Promise<string> {
+  const digest = await crypto.subtle.digest('SHA-256', bytes as unknown as BufferSource);
+  return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, '0')).join('');
+}
+
+/** Verifies a downloaded or fetched file against its pinned SHA-256; throws a clear error on mismatch. */
+export async function verifyTinyAsrSha256(bytes: Uint8Array, expected: string, label: string): Promise<void> {
+  const actual = await sha256Hex(bytes);
+  if (actual !== expected)
+    throw new Error(`TinyASR ${label} failed its SHA-256 check (expected ${expected}, got ${actual})`);
 }

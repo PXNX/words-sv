@@ -44,6 +44,7 @@
   import { partnerFor, pickPartner, talkableCast, type Partner } from './partners.js';
   import {
     createRecognizer,
+    recognitionErrorMessage,
     recognitionSupported as canRecognize,
     type Recognition,
   } from '#lib/voice/speechRecognition.js';
@@ -163,6 +164,7 @@
   let cheer = $state(false);
   let recognitionCtor: RecognitionCtor | null = null;
   let recognitionSupported = $state(false);
+  let recognitionError = $state('');
   // Chrome can recognise speech on the device; elsewhere the browser's recogniser may use a server.
   // null until asked: the probe binds the browser's speech service, so it waits for real use.
   let recognitionLocal = $state<boolean | null>(null);
@@ -365,6 +367,7 @@
     if (phase === 'speaking' && !interrupting) return;
     if (!interrupting) stopAudio();
     stopListening();
+    recognitionError = '';
     const instance = createRecognizer({ language: lang, lang: speechLocale() });
     if (!instance) return;
     recognition = instance;
@@ -393,6 +396,7 @@
     instance.onerror = (event) => {
       if (recognition !== instance) return;
       if (event.error === 'not-allowed' || event.error === 'service-not-allowed') recognitionSupported = false;
+      recognitionError = recognitionErrorMessage(event) ?? '';
     };
     instance.onend = () => {
       if (recognition !== instance) return;
@@ -844,6 +848,7 @@
       {/if}
       <p class="talk-privacy"><IconLock aria-hidden="true" /> {labels.privacy}</p>
       {#if !recognitionSupported}<p class="talk-hint">{labels.noRecognition}</p>{/if}
+      {#if recognitionError}<p class="talk-hint" role="status">{recognitionError}</p>{/if}
     </article>
   {:else}
     <header class="talk-header">
@@ -989,6 +994,7 @@
           >
         {/if}
       {/if}
+      {#if recognitionError}<p class="talk-hint" role="status">{recognitionError}</p>{/if}
       {#if recognitionSupported && !recognitionLocal}<p class="talk-hint">{labels.cloudRecognition}</p>{/if}
       {#if typing}
         <form

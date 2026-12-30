@@ -120,17 +120,18 @@ export abstract class LocalRecognizer implements Recognition {
 
   private enqueue(utterance: Float32Array) {
     const sampleRate = this.context?.sampleRate ?? 48000;
+    const session = this.session;
     this.work = this.work.then(async () => {
-      if (this.cancelled) return;
+      if (this.cancelled || session !== this.session) return;
       let text: string;
       try {
         text = await this.transcribe(utterance, sampleRate);
       } catch (error) {
-        if (this.cancelled) return;
+        if (this.cancelled || session !== this.session) return;
         this.fail('recognition-failed', error instanceof Error ? error.message : String(error));
         return;
       }
-      if (this.cancelled || !text) return;
+      if (this.cancelled || session !== this.session || !text) return;
       this.results.push(resultOf(text));
       this.onresult?.({ resultIndex: this.results.length - 1, results: this.results.slice() });
       // Like the browser's recognizer without `continuous`: one utterance ends the session.
@@ -162,7 +163,10 @@ export abstract class LocalRecognizer implements Recognition {
   }
 
   private fail(error: string, message?: string) {
+    if (this.cancelled) return;
     this.started = false;
+    this.cancelled = true;
+    this.session += 1;
     this.segmenter = null;
     this.release();
     this.onerror?.({ error, ...(message ? { message } : {}) });

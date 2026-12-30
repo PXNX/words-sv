@@ -17,7 +17,12 @@
   import { promptsForLang } from './speakingPrompts';
   import { speakingKeyAction } from './speakingKeys.js';
   import { isTypingTarget } from '#lib/learn/keyboard.js';
-  import { createRecognizer, recognitionSupported, type Recognition } from '#lib/voice/speechRecognition.js';
+  import {
+    createRecognizer,
+    recognitionErrorMessage,
+    recognitionSupported,
+    type Recognition,
+  } from '#lib/voice/speechRecognition.js';
   import MicDeck from './MicDeck.svelte';
   import OralStage from './OralStage.svelte';
   import SelfRating from './SelfRating.svelte';
@@ -50,6 +55,7 @@
   let cheer = $state(0);
   // The microphone or the recogniser refused: the learner rates themselves from then on.
   let deaf = $state(false);
+  let recognitionError = $state('');
   let recognition: Recognition | null = null;
   const run = new PlayRun();
   const speaking = createSpeaking();
@@ -107,6 +113,7 @@
     interim = '';
     scored = false;
     booked = false;
+    recognitionError = '';
   }
 
   function speakPrompt() {
@@ -139,6 +146,7 @@
     heard = '';
     interim = '';
     scored = false;
+    recognitionError = '';
     const rec = createRecognizer({ language: lang, lang: speechLocale(lang) });
     if (!rec) return;
     recognition = rec;
@@ -163,7 +171,10 @@
     rec.onerror = (event) => {
       listening = false;
       // Silence is no failure; a refused microphone or an unreachable recogniser is.
-      if (event.error !== 'no-speech' && event.error !== 'aborted') deaf = true;
+      if (event.error !== 'no-speech' && event.error !== 'aborted') {
+        deaf = true;
+        recognitionError = recognitionErrorMessage(event) ?? '';
+      }
     };
     // One verdict per attempt, once the learner stopped talking.
     rec.onend = () => {
@@ -311,10 +322,8 @@
               ? m.speaking_prompts_good({ count: String(used.length) }, { locale })
               : m.speaking_prompts_try({}, { locale })}</b
           >
-        {:else if !supported}{m.shadowing_no_mic({}, { locale })}{:else if deaf}{m.pronunciation_mic_blocked(
-            {},
-            { locale },
-          )}{/if}
+        {:else if !supported}{m.shadowing_no_mic({}, { locale })}{:else if recognitionError}<b>{recognitionError}</b
+          >{:else if deaf}{m.pronunciation_mic_blocked({}, { locale })}{/if}
       </p>
       <MicDeck
         {supported}

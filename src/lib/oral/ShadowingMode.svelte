@@ -20,7 +20,12 @@
   import type { CharacterId } from '#lib/story/stories.js';
   import { shadowingKeyAction } from './shadowingKeys.js';
   import { isTypingTarget } from '#lib/learn/keyboard.js';
-  import { createRecognizer, recognitionSupported, type Recognition } from '#lib/voice/speechRecognition.js';
+  import {
+    createRecognizer,
+    recognitionErrorMessage,
+    recognitionSupported,
+    type Recognition,
+  } from '#lib/voice/speechRecognition.js';
   import MicDeck from './MicDeck.svelte';
   import MissedLines from './MissedLines.svelte';
   import OralStage from './OralStage.svelte';
@@ -57,6 +62,7 @@
   let cheer = $state(0);
   // The microphone or the recogniser refused: the learner rates themselves from then on.
   let deaf = $state(false);
+  let recognitionError = $state('');
   let missed = $state.raw<string[]>([]);
   let recognition: Recognition | null = null;
   const run = new PlayRun();
@@ -98,6 +104,7 @@
     score = null;
     misses = 0;
     booked = false;
+    recognitionError = '';
   }
 
   function speak() {
@@ -133,6 +140,7 @@
     interim = '';
     verdict = 'idle';
     score = null;
+    recognitionError = '';
     const rec = createRecognizer({ language: lang, lang: speechLocale(lang) });
     if (!rec) return;
     recognition = rec;
@@ -159,7 +167,10 @@
     rec.onerror = (event) => {
       listening = false;
       // Silence is no failure; a refused microphone or an unreachable recogniser is.
-      if (event.error !== 'no-speech' && event.error !== 'aborted') deaf = true;
+      if (event.error !== 'no-speech' && event.error !== 'aborted') {
+        deaf = true;
+        recognitionError = recognitionErrorMessage(event) ?? '';
+      }
     };
     rec.onend = () => {
       listening = false;
@@ -301,10 +312,8 @@
     {#if target}
       <p class="verdict {verdict}" role="status">
         {#if verdict === 'idle'}
-          {#if !supported}{m.shadowing_no_mic({}, { locale })}{:else if deaf}{m.pronunciation_mic_blocked(
-              {},
-              { locale },
-            )}{/if}
+          {#if !supported}{m.shadowing_no_mic({}, { locale })}{:else if recognitionError}<b>{recognitionError}</b
+            >{:else if deaf}{m.pronunciation_mic_blocked({}, { locale })}{/if}
         {:else}
           <b class="pop-in">{score}%</b>
           {verdict === 'good'

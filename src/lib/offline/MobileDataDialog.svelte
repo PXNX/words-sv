@@ -9,6 +9,7 @@
   import { formatBytes } from './storage.js';
   import { answerDownload, downloadConsent } from './downloadConsent.svelte.js';
   import IconSignal from '~icons/material-symbols/signal-cellular-alt-rounded';
+  import IconDownload from '~icons/material-symbols/download-rounded';
 
   const locale = $derived({ locale: settings.interfaceLocale });
   const pending = $derived(downloadConsent.pending);
@@ -38,23 +39,34 @@
       aria-describedby="data-body"
       transition:fly={{ y: 220, duration: ms(240), easing: cubicOut }}
     >
-      <span class="data-icon" aria-hidden="true"><IconSignal /></span>
+      <span class="data-icon" aria-hidden="true">
+        {#if pending.reason === 'confirm'}<IconDownload />{:else}<IconSignal />{/if}
+      </span>
       <h2 id="data-title">
-        {pending.reason === 'save-data' ? m.mobile_data_title_saver({}, locale) : m.mobile_data_title({}, locale)}
+        {pending.reason === 'confirm'
+          ? m.download_confirm_title({}, locale)
+          : pending.reason === 'save-data'
+            ? m.mobile_data_title_saver({}, locale)
+            : m.mobile_data_title({}, locale)}
       </h2>
       <p id="data-body">
-        {m.mobile_data_body(
-          { name: pending.name, size: formatBytes(pending.megabytes * 1_000_000, settings.formatContext) },
-          locale,
-        )}
+        {pending.reason === 'confirm'
+          ? m.download_confirm_body(
+              { name: pending.name, size: formatBytes(pending.megabytes * 1_000_000, settings.formatContext) },
+              locale,
+            )
+          : m.mobile_data_body(
+              { name: pending.name, size: formatBytes(pending.megabytes * 1_000_000, settings.formatContext) },
+              locale,
+            )}
       </p>
       <div class="data-actions">
-        <button type="button" class="btn-play btn-play-soft" onclick={() => answerDownload(false)}
-          >{m.mobile_data_wait({}, locale)}</button
-        >
-        <button type="button" class="btn-play btn-play-ink" onclick={() => answerDownload(true)}
-          >{m.mobile_data_go({}, locale)}</button
-        >
+        <button type="button" class="btn-play btn-play-soft" onclick={() => answerDownload(false)}>
+          {pending.reason === 'confirm' ? m.download_confirm_cancel({}, locale) : m.mobile_data_wait({}, locale)}
+        </button>
+        <button type="button" class="btn-play btn-play-ink" onclick={() => answerDownload(true)}>
+          {pending.reason === 'confirm' ? m.download_confirm_go({}, locale) : m.mobile_data_go({}, locale)}
+        </button>
       </div>
     </div>
   </div>
