@@ -4,7 +4,7 @@ Scope of this report: the work in this thread that adds Telegram's
 [TinyASR](https://huggingface.co/TelegramMessenger/TinyASR) as a third speech-to-text engine
 (`tinyasr`) next to Browser and Bark in `words-sv`, plus this write-up pass.
 
-- Repository: `/home/nyx/words-sv` (branch `main`, base commit `dbe6adb7`)
+- Repository: `words-sv` (branch `main`, base commit `dbe6adb7`)
 - Integration work: 2026-12-27; write-up: 2026-12-30
 - Session: `ses_d49006110ffesxSl5fwqsDxWUL` (single agent; see §5 about subagents)
 - Working tree at write-up time: 20 modified files, 4 new TS files and `static/tinyasr/`
