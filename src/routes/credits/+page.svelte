@@ -61,9 +61,10 @@
   <ul>
     <li>
       <strong>TinyASR</strong> von Telegram (<a href="https://github.com/dkaraush/tinyasr">dkaraush/tinyasr</a>),
-      GPL-3.0-or-later; die quantisierten Modelle stammen von
+      Apache-2.0; die quantisierten Modelle stammen von
       <a href="https://huggingface.co/TelegramMessenger/TinyASR">TelegramMessenger/TinyASR</a>. Die
-      Sprachaktivitätserkennung nutzt <strong>Silero VAD</strong> (MIT).
+      Sprachaktivitätserkennung nutzt <strong>Silero VAD</strong> (MIT). Die Trainingsdaten stammen überwiegend aus YODAS
+      v3 (CC BY 3.0).
     </li>
   </ul>
 

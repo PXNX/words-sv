@@ -76,7 +76,7 @@ same properties and events whichever engine runs underneath:
   runs on the app's own ONNX runtime in `voice/bark.worker.ts`, entirely on the device. Other
   languages always use the browser's recognizer or TinyASR.
 - **TinyASR** (`settings.recognitionEngine`, all app languages): Telegram's TinyASR (library by
-  `dkaraush/tinyasr`, GPL-3.0-or-later; model packs `TelegramMessenger/TinyASR`, GPL-3.0-or-later),
+  `dkaraush/tinyasr`, Apache-2.0; model packs `TelegramMessenger/TinyASR`, Apache-2.0),
   a quantized INT4 Zapformer running in WebAssembly in `voice/tinyAsr.worker.ts`. One pack covers
   a language group (30-39 MB per pack plus the shared 1.9 MB Silero VAD; see
   `voice/tinyAsrModels.ts`: `en/ru/uk`, `fr/de`, `es/it/pt`, and one each for `el`, `ar`, `fa`,
@@ -92,7 +92,7 @@ same properties and events whichever engine runs underneath:
   paragraph model is not loaded). The microphone asks for raw audio (no browser echo
   cancellation/AGC) and the worker resamples to 16 kHz with the demo's 3-tap average plus linear
   interpolation (`voice/tinyAsrAudio.ts`). Chinese/Japanese word pieces use TinyASR's `join` flag,
-  so characters are not space-separated. `static/tinyasr/LICENSE.txt` carries the GPL notice; the
+  so characters are not space-separated. `static/tinyasr/LICENSE.txt` carries the Apache-2.0 notice (plus Silero VAD MIT and YODAS v3 CC BY 3.0 attribution); the
   credits page names the engine.
 
 The fallback order in `voice/speechRecognition.ts` is: the chosen engine where it can hear the

@@ -5,8 +5,8 @@
  * model files the code and tests were written against.
  *
  * Upstream:
- * - library and WASM demo: https://github.com/dkaraush/tinyasr (GPL-3.0-or-later)
- * - quantized model packs: https://huggingface.co/TelegramMessenger/TinyASR (GPL-3.0-or-later)
+ * - library and WASM demo: https://github.com/dkaraush/tinyasr (Apache-2.0)
+ * - quantized model packs: https://huggingface.co/TelegramMessenger/TinyASR (Apache-2.0)
  * - Silero VAD (bundled into the VAD file): https://github.com/snakers4/silero-vad (MIT)
  *
  * Run `bun scripts/tinyasr.ts check` after changing any of these constants; it verifies the

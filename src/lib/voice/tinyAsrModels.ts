@@ -5,7 +5,7 @@
  * needs for the language the learner is studying.
  *
  * Model files come from https://huggingface.co/TelegramMessenger/TinyASR at the revision pinned
- * in tinyAsrFiles.ts (GPL-3.0-or-later). `bytes` and `sha256` describe the gzip file as served
+ * in tinyAsrFiles.ts (Apache-2.0). `bytes` and `sha256` describe the gzip file as served
  * by Hugging Face; `scripts/tinyasr.ts` checks downloads against them.
  */
 import type { Language } from '#lib/data/vocabulary.js';

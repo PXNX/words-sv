@@ -89,6 +89,21 @@ function check(): void {
   for (const file of ['LICENSE.txt', 'README.md']) {
     if (!existsSync(join(STATIC_DIR, file))) problems.push(`static/tinyasr/${file}: missing`);
   }
+  const licensePath = join(STATIC_DIR, 'LICENSE.txt');
+  if (existsSync(licensePath) && !/Apache License\s+Version 2\.0/u.test(readFileSync(licensePath, 'utf8')))
+    problems.push('static/tinyasr/LICENSE.txt: expected Apache License 2.0');
+  const noticeFiles = [
+    'static/tinyasr/README.md',
+    'src/lib/voice/tinyAsrFiles.ts',
+    'src/lib/voice/tinyAsrModels.ts',
+    'docs/voice-engines.md',
+    'src/routes/credits/+page.svelte',
+  ];
+  for (const file of noticeFiles) {
+    const path = join(ROOT, file);
+    if (existsSync(path) && /GPL-3\.0-or-later/u.test(readFileSync(path, 'utf8')))
+      problems.push(`${file}: contradicts Apache-2.0 TinyASR licence (found GPL-3.0-or-later)`);
+  }
 
   if (problems.length) {
     console.error(`TinyASR check failed (${problems.length}):`);

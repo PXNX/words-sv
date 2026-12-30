@@ -14,8 +14,9 @@ Both files are byte-identical to `web/tinyasr-relaxed.wasm` and `web/tinyasr.was
 [`TelegramMessenger/TinyASR`](https://huggingface.co/TelegramMessenger/TinyASR) at the Hugging Face
 revision pinned in `src/lib/voice/tinyAsrFiles.ts` (`0b8ad96c026b90e3d47e20fa2b3d7b0c87a68239`).
 
-TinyASR (library and models) is licensed under GPL-3.0-or-later; see `LICENSE.txt`. Silero VAD is
-MIT-licensed.
+TinyASR (library and models) is licensed under Apache-2.0; see `LICENSE.txt`. Silero VAD is
+MIT-licensed. The model pack training data comes primarily from YODAS v3 (ESPnet, CC BY 3.0);
+see the upstream Hugging Face model card for per-source attribution.
 
 Verify the checked-in files and pinned metadata after changing anything:
 

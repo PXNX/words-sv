@@ -442,4 +442,4 @@ wired in" list instead (commit `bed3a0d`). What would unblock each:
       from `dkaraush/tinyasr` commit `c2e03f26`, pinned INT4 packs from HF revision `0b8ad96c`),
       covering all 13 app languages in 8 language packs. Shares `voice/localRecognizer.ts` /
       `voice/speechSegmenter.ts` with Bark, pins hashes via `bun run tinyasr:check`, ships the
-      GPL notice and credits entry. Follow-up: optional COOP/COEP headers for the 4-thread build.
+      Apache-2.0 notice and credits entry. Follow-up: optional COOP/COEP headers for the 4-thread build.
