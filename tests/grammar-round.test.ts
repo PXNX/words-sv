@@ -12,6 +12,7 @@ import {
   topicStars,
 } from '../src/lib/grammar/round';
 import { GRAMMAR_TOPICS, topicsForLang } from '../src/lib/grammar/topics';
+import { pickRandomSection } from '../src/lib/grammar/learning';
 
 describe('a missed grammar card', () => {
   it('comes back three cards later with its key untouched', () => {
@@ -119,5 +120,31 @@ describe('the answers of a gap card', () => {
     expect(choiceGrid(['fantastischer', 'fantastischen', 'fantastisches'])).toEqual({ columns: 1, size: 'large' });
     expect(choiceGrid(['am', 'im', 'auf', 'an']).columns).toBe(2);
     expect(choiceGrid([])).toEqual({ columns: 1, size: 'large' });
+  });
+});
+
+describe('a fresh grammar section', () => {
+  it('avoids the previous round when enough other keys are available', () => {
+    const keys = Array.from({ length: 12 }, (_, index) => `order:${index}`);
+    const previous = keys.slice(0, 6);
+    const next = pickRandomSection(keys, () => 0.42, 6, previous);
+    expect(next).toHaveLength(6);
+    expect(next.every((key) => !previous.includes(key))).toBe(true);
+    expect(new Set(next).size).toBe(6);
+  });
+
+  it('fills up from the previous round when the pool is too small', () => {
+    const keys = ['a', 'b', 'c', 'd'];
+    const next = pickRandomSection(keys, () => 0.1, 3, ['a', 'b']);
+    expect(next).toHaveLength(3);
+    expect(new Set(next).size).toBe(3);
+    expect(next).toContain('c');
+    expect(next).toContain('d');
+    expect(next.filter((key) => ['a', 'b'].includes(key))).toHaveLength(1);
+  });
+
+  it('does not change the pick without a previous section', () => {
+    const keys = ['a', 'b', 'c', 'd'];
+    expect(pickRandomSection(keys, () => 0, 2)).toEqual(pickRandomSection(keys, () => 0, 2, []));
   });
 });

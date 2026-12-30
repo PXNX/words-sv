@@ -40,11 +40,26 @@ export function articleChoiceOptions(
   return shuffled([correctArticle, ...shuffled(distractors, random).slice(0, size - 1)], random);
 }
 
-// Picks a random subset of keys for one practice section. Unlike `pickLearningSection`
+// Picks a random subset of keys for one practice section, preferring keys that were not in the
+// previous section so consecutive rounds bring fresh cards. Unlike `pickLearningSection`
 // (vocab/learning.ts), this doesn't require the entries to be bare dictionary words — grammar
 // queue entries are `kind:WORD` keys, so no letters-only filter is applied here.
-export function pickRandomSection(keys: string[], random: () => number, size: number): string[] {
-  return shuffled(keys, random).slice(0, Math.min(size, keys.length));
+export function pickRandomSection(
+  keys: string[],
+  random: () => number,
+  size: number,
+  avoid: readonly string[] = [],
+): string[] {
+  const count = Math.min(size, keys.length);
+  if (count === 0 || avoid.length === 0) return shuffled(keys, random).slice(0, count);
+  const skipped = new Set(avoid);
+  const fresh = keys.filter((key) => !skipped.has(key));
+  if (fresh.length >= count) return shuffled(fresh, random).slice(0, count);
+  const repeated = shuffled(
+    keys.filter((key) => skipped.has(key)),
+    random,
+  );
+  return [...shuffled(fresh, random), ...repeated].slice(0, count);
 }
 
 export type LanguageGrammarProgress = { itemsPracticed: number; totalRepetitions: number };

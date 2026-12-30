@@ -14,6 +14,8 @@ import {
   shuffleTiles,
   type OrderExercise,
   orderKeyAction,
+  orderKeyboardCommit,
+  orderKeyboardStep,
 } from '../src/lib/grammar/sentenceBuilder';
 import { shuffled } from '../src/lib/grammar/learning';
 import { vocabularyLevels } from '../src/lib/data/vocabulary';
@@ -240,6 +242,24 @@ describe('composed German sentences', () => {
     ).toBe('Das Mädchen ist glücklich, weil es ein neues Buch liest.');
   });
 
+  it('keeps the subject adjective and determiner in a German weil frame', () => {
+    const exercise = composeSentence('de', {
+      structure: 'weil',
+      subject: { noun: 'woman', determiner: 'definite', adjective: 'young' },
+      verb: 'read',
+      object: { noun: 'book', determiner: 'indefinite', adjective: 'new' },
+    });
+    expect(exercise!.answers[0]).toBe('Die junge Frau ist glücklich, weil sie ein neues Buch liest.');
+    expect(exercise!.answers).toContain('Weil sie ein neues Buch liest, ist die junge Frau glücklich.');
+    const indefinite = composeSentence('de', {
+      structure: 'weil',
+      subject: { noun: 'woman', determiner: 'indefinite', adjective: 'young' },
+      verb: 'read',
+      object: { noun: 'book', determiner: 'indefinite' },
+    });
+    expect(indefinite!.answers[0]).toBe('Eine junge Frau ist glücklich, weil sie ein Buch liest.');
+  });
+
   it('accepts the dass or weil clause in front, with the main clause inverted', () => {
     expect(
       composeSentence('de', {
@@ -258,6 +278,52 @@ describe('composed German sentences', () => {
         object: { noun: 'bread', determiner: 'indefinite', adjective: 'fresh' },
       })!.answers,
     ).toContain('Dass der Mann ein frisches Brot kauft, glaube ich.');
+  });
+
+  it('rejects implausible modal and weil combinations', () => {
+    expect(
+      composeSentence('de', {
+        structure: 'modal',
+        modal: 'must',
+        subject: { noun: 'student' },
+        verb: 'need',
+        object: { noun: 'bread', determiner: 'indefinite', adjective: 'fresh' },
+      }),
+    ).toBeNull();
+    expect(
+      composeSentence('de', {
+        structure: 'modal',
+        modal: 'want',
+        subject: { noun: 'woman' },
+        verb: 'lose',
+        object: { noun: 'umbrella', determiner: 'definite' },
+      }),
+    ).toBeNull();
+    expect(
+      composeSentence('de', {
+        structure: 'modal',
+        modal: 'can',
+        subject: { noun: 'teacher' },
+        verb: 'find',
+        object: { noun: 'umbrella', determiner: 'indefinite', adjective: 'big' },
+      }),
+    ).toBeNull();
+    expect(
+      composeSentence('de', {
+        structure: 'weil',
+        subject: { noun: 'man' },
+        verb: 'wash',
+        object: { noun: 'bag', determiner: 'indefinite' },
+      }),
+    ).toBeNull();
+    expect(
+      composeSentence('de', {
+        structure: 'weil',
+        subject: { noun: 'man' },
+        verb: 'carry',
+        object: { noun: 'bag', determiner: 'indefinite' },
+      }),
+    ).toBeNull();
   });
 
   it('refuses words that do not go together', () => {
@@ -465,6 +531,61 @@ describe('composed English sentences', () => {
     ).toContain('In the evening, the child does not read an old book.');
   });
 
+  it('keeps the subject adjective and determiner in an English because frame', () => {
+    const exercise = composeSentence('en', {
+      structure: 'weil',
+      subject: { noun: 'woman', determiner: 'definite', adjective: 'young' },
+      verb: 'read',
+      object: { noun: 'book', determiner: 'indefinite', adjective: 'new' },
+    });
+    expect(exercise!.answers).toEqual([
+      'The young woman is happy because she reads a new book.',
+      'Because she reads a new book, the young woman is happy.',
+    ]);
+    const indefinite = composeSentence('en', {
+      structure: 'weil',
+      subject: { noun: 'woman', determiner: 'indefinite', adjective: 'young' },
+      verb: 'read',
+      object: { noun: 'book', determiner: 'indefinite' },
+    });
+    expect(indefinite!.answers[0]).toBe('A young woman is happy because she reads a book.');
+    expect(
+      composeSentence('en', {
+        structure: 'modal',
+        modal: 'must',
+        subject: { noun: 'student' },
+        verb: 'need',
+        object: { noun: 'bread', determiner: 'indefinite', adjective: 'fresh' },
+      }),
+    ).toBeNull();
+    expect(
+      composeSentence('en', {
+        structure: 'modal',
+        modal: 'can',
+        subject: { noun: 'teacher' },
+        verb: 'find',
+        object: { noun: 'umbrella', determiner: 'indefinite', adjective: 'big' },
+      }),
+    ).toBeNull();
+    expect(
+      composeSentence('en', {
+        structure: 'modal',
+        modal: 'can',
+        subject: { noun: 'woman' },
+        verb: 'lose',
+        object: { noun: 'umbrella', determiner: 'definite' },
+      }),
+    ).toBeNull();
+    expect(
+      composeSentence('en', {
+        structure: 'weil',
+        subject: { noun: 'woman' },
+        verb: 'wash',
+        object: { noun: 'bike', determiner: 'indefinite' },
+      }),
+    ).toBeNull();
+  });
+
   it('leaves out German-only time words and modals', () => {
     expect(
       composeSentence('en', {
@@ -559,24 +680,43 @@ describe('the word-order pool', () => {
     }
   });
 
-  it('uses the conjugation table for the German verb', () => {
+  it('uses the conjugation table for the German verb on every level', () => {
     const forms = new Set(Object.values(verbConjugations).flatMap((entry) => entry.forms));
-    for (const exercise of orderExercisePool('de', 'a2')) {
-      const verb = exercise.parts.find((item) => item.role === 'verb');
-      if (verb) expect(forms.has(verb.tokens[0]!), exercise.id).toBe(true);
+    for (const level of vocabularyLevels) {
+      for (const exercise of orderExercisePool('de', level)) {
+        const verb = exercise.parts.find((item) => item.role === 'verb');
+        if (verb) expect(forms.has(verb.tokens[0]!), exercise.id).toBe(true);
+      }
     }
   });
 
-  it('agrees English verbs: -s after he, she, it and singular nouns, do/does in questions', () => {
-    for (const exercise of orderExercisePool('en', 'a2')) {
-      const subject = exercise.parts.find((item) => item.role === 'subject');
-      const verb = exercise.parts.find((item) => item.role === 'verb');
-      if (!subject || !verb) continue;
-      const singular = !['I', 'you', 'we', 'they'].includes(subject.tokens[0]!);
-      if (exercise.structure === 'question' || exercise.structure === 'wquestion' || exercise.structure === 'negation')
-        expect(verb.tokens[0], exercise.id).toBe(singular ? 'does' : 'do');
-      else if (exercise.structure === 'statement' || exercise.structure === 'inversion')
-        expect(verb.tokens[0]!.endsWith('s'), exercise.id).toBe(singular);
+  it('agrees English verbs on every level: -s after he, she, it and singular nouns, do/does in questions', () => {
+    for (const level of vocabularyLevels) {
+      for (const exercise of orderExercisePool('en', level)) {
+        if (exercise.structure === 'curated') continue;
+        const subject = exercise.parts.find((item) => item.role === 'subject');
+        const verb = exercise.parts.find((item) => item.role === 'verb');
+        if (!subject || !verb) continue;
+        if (exercise.structure === 'modal') {
+          expect(['can', 'must'], exercise.id).toContain(verb.tokens[0]);
+          continue;
+        }
+        const singular = !['I', 'you', 'we', 'they'].includes(subject.tokens[0]!);
+        if (
+          exercise.structure === 'question' ||
+          exercise.structure === 'wquestion' ||
+          exercise.structure === 'negation'
+        )
+          expect(verb.tokens[0], exercise.id).toBe(singular ? 'does' : 'do');
+        else if (
+          exercise.structure === 'statement' ||
+          exercise.structure === 'inversion' ||
+          exercise.structure === 'dative' ||
+          exercise.structure === 'dass' ||
+          exercise.structure === 'weil'
+        )
+          expect(verb.tokens[0]!.endsWith('s'), exercise.id).toBe(singular);
+      }
     }
   });
 
@@ -587,10 +727,10 @@ describe('the word-order pool', () => {
   });
 
   it('leaves out a German noun whose vocabulary entry names another gender', () => {
-    const metadata = { APFEL: { spelling: 'Apfel', type: 'noun', gender: 'feminine' as const } };
+    const metadata = { BUCH: { spelling: 'Buch', type: 'noun', gender: 'feminine' as const } };
     const pool = orderExercisePool('de', 'a1', { metadata, count: 60 });
-    expect(pool.some((exercise) => exercise.tokens.includes('Apfel'))).toBe(false);
-    expect(orderExercisePool('de', 'a1', { count: 60 }).some((exercise) => exercise.tokens.includes('Apfel'))).toBe(
+    expect(pool.some((exercise) => exercise.tokens.includes('Buch'))).toBe(false);
+    expect(orderExercisePool('de', 'a1', { count: 60 }).some((exercise) => exercise.tokens.includes('Buch'))).toBe(
       true,
     );
   });
@@ -664,5 +804,71 @@ describe('ordering words from the keyboard', () => {
   it('does nothing once the order was checked', () => {
     expect(orderKeyAction('1', 5, [], true)).toBeNull();
     expect(orderKeyAction('Backspace', 5, [0], true)).toBeNull();
+    expect(orderKeyboardStep('1', 12, [], '', true)).toEqual({ action: null, buffer: '', handled: false });
+  });
+
+  it('picks tiles beyond 9 by typing a multi-digit number or committing with Enter', () => {
+    const first = orderKeyboardStep('1', 12, [], '');
+    expect(first).toEqual({ action: null, buffer: '1', handled: true });
+    expect(orderKeyboardStep('0', 12, [], first.buffer)).toEqual({
+      action: { type: 'pick', index: 9 },
+      buffer: '',
+      handled: true,
+    });
+    expect(orderKeyboardStep('2', 12, [], '')).toEqual({
+      action: { type: 'pick', index: 1 },
+      buffer: '',
+      handled: true,
+    });
+    expect(orderKeyboardStep('9', 12, [], '')).toEqual({
+      action: { type: 'pick', index: 8 },
+      buffer: '',
+      handled: true,
+    });
+    expect(orderKeyboardStep('Enter', 12, [], first.buffer)).toEqual({
+      action: { type: 'pick', index: 0 },
+      buffer: '',
+      handled: true,
+    });
+    expect(orderKeyboardCommit(12, [], first.buffer)).toEqual({
+      action: { type: 'pick', index: 0 },
+      buffer: '',
+      handled: true,
+    });
+    const one = orderKeyboardStep('1', 14, [], '');
+    expect(orderKeyboardStep('4', 14, [], one.buffer)).toEqual({
+      action: { type: 'pick', index: 13 },
+      buffer: '',
+      handled: true,
+    });
+    // Backspace trims a pending number before it undoes a picked tile.
+    expect(orderKeyboardStep('Backspace', 12, [0], first.buffer)).toEqual({
+      action: null,
+      buffer: '',
+      handled: true,
+    });
+    expect(orderKeyboardStep('Backspace', 12, [0], '')).toEqual({
+      action: { type: 'undo' },
+      buffer: '',
+      handled: true,
+    });
+    expect(orderKeyboardStep('0', 12, [], '')).toEqual({ action: null, buffer: '', handled: true });
+    expect(orderKeyAction('10', 12, [])).toEqual({ type: 'pick', index: 9 });
+  });
+
+  it('makes every tile number up to 17 reachable from the keyboard', () => {
+    for (const tiles of [10, 12, 14, 17]) {
+      for (let number = 1; number <= tiles; number += 1) {
+        let buffer = '';
+        let action: ReturnType<typeof orderKeyboardStep>['action'] = null;
+        for (const digit of String(number)) {
+          const step = orderKeyboardStep(digit, tiles, [], buffer);
+          buffer = step.buffer;
+          if (step.action) action = step.action;
+        }
+        if (!action && buffer) action = orderKeyboardCommit(tiles, [], buffer).action;
+        expect(action, `${tiles}:${number}`).toEqual({ type: 'pick', index: number - 1 });
+      }
+    }
   });
 });

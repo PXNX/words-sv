@@ -1,6 +1,6 @@
 <script lang="ts">
   import { recordAnswer } from '#lib/profile/cosmetics.svelte.js';
-  import { untrack } from 'svelte';
+  import { onDestroy, untrack } from 'svelte';
   import { page } from '$app/state';
   import { playComboSound, playErrorSound, playSuccessSound } from '#lib/feedback/sounds.js';
   import { num } from '#lib/format/num.svelte.js';
@@ -54,7 +54,9 @@
     isSentenceLanguage,
     matchOrder,
     orderExercisePool,
-    orderKeyAction,
+    orderKeyboardCommit,
+    orderKeyboardStep,
+    orderKeyTimeoutMs,
     shuffleTiles,
   } from '#lib/grammar/sentenceBuilder.js';
   import IconCheck from '~icons/material-symbols/check-rounded';
@@ -236,6 +238,9 @@
   let selectedOrder = $state<number[]>([]);
   // The correct sentence the learner built, with its punctuation, once it matches.
   let orderSolution = $state<string | null>(null);
+  // A typed number that may still become a multi-digit tile (1 → tile 1, 10 or 12).
+  let orderKeyBuffer = $state('');
+  let orderKeyTimer: ReturnType<typeof setTimeout> | undefined;
   // The typed form in the Formen mode and how much credit it earned.
   let typedForm = $state('');
   let formScore = $state<FormScore | null>(null);
@@ -290,7 +295,16 @@
       return {};
     }
   }
+  function clearOrderKeys() {
+    if (orderKeyTimer !== undefined) {
+      clearTimeout(orderKeyTimer);
+      orderKeyTimer = undefined;
+    }
+    orderKeyBuffer = '';
+  }
+  onDestroy(clearOrderKeys);
   function startSection() {
+    clearOrderKeys();
     reviewProgress = loadProgress();
     const prioritized = prioritizeLearningWords(eligibleKeys, reviewProgress);
     // Words the learner marked in reading (or got wrong elsewhere) take up to three slots, so the
@@ -299,7 +313,8 @@
     const dueFirst = prioritized.filter((key) => dueKeys.has(key.toLocaleUpperCase()));
     const focus = dueFirst.slice(0, 3);
     const rest = prioritized.filter((key) => !focus.includes(key));
-    section = [...focus, ...pickRandomSection(rest, random, 6 - focus.length)];
+    const previous = section;
+    section = [...focus, ...pickRandomSection(rest, random, 6 - focus.length, previous)];
     startRound(section);
     fresh = section.length === 6;
   }
@@ -415,6 +430,7 @@
     else recordMissedGrammarWord(currentKey);
   }
   function resetPrompt() {
+    clearOrderKeys();
     secondGo = false;
     typedForm = '';
     formScore = null;
@@ -429,12 +445,14 @@
   }
   function toggleOrderWord(index: number) {
     if (answerStatus) return;
+    clearOrderKeys();
     haptic('tap');
     if (selectedOrder.includes(index)) selectedOrder = selectedOrder.filter((item) => item !== index);
     else chooseOrderWord(index);
   }
   function chooseOrderWord(index: number) {
     if (answerStatus || selectedOrder.includes(index)) return;
+    clearOrderKeys();
     const next = [...selectedOrder, index];
     selectedOrder = next;
     if (next.length === orderWords.length && currentOrderExercise) {
@@ -454,21 +472,40 @@
     }
   }
   function resetOrder() {
+    clearOrderKeys();
     secondGo = true;
     selectedOrder = [];
     answerStatus = null;
     orderSolution = null;
   }
-  // On a desktop: a number picks a word tile or an answer, Backspace takes the last tile back,
-  // and Enter moves on once the verdict is in.
+  function handleOrderKey(key: string): boolean {
+    const step = orderKeyboardStep(key, orderWords.length, selectedOrder, orderKeyBuffer, answerStatus !== null);
+    if (!step.handled) return false;
+    if (orderKeyTimer !== undefined) {
+      clearTimeout(orderKeyTimer);
+      orderKeyTimer = undefined;
+    }
+    orderKeyBuffer = step.buffer;
+    if (step.action?.type === 'pick') chooseOrderWord(step.action.index);
+    else if (step.action?.type === 'undo') selectedOrder = selectedOrder.slice(0, -1);
+    if (orderKeyBuffer) {
+      orderKeyTimer = setTimeout(() => {
+        orderKeyTimer = undefined;
+        const pending = orderKeyBuffer;
+        orderKeyBuffer = '';
+        const committed = orderKeyboardCommit(orderWords.length, selectedOrder, pending, answerStatus !== null);
+        if (committed.action?.type === 'pick') chooseOrderWord(committed.action.index);
+      }, orderKeyTimeoutMs);
+    }
+    return true;
+  }
+  // On a desktop: a number picks a word tile or an answer, multi-digit tile numbers wait briefly
+  // for the next digit or Enter, Backspace takes the last tile back, and Enter moves on once the
+  // verdict is in.
   function handleGrammarKeydown(event: KeyboardEvent) {
     if (done || event.metaKey || event.ctrlKey || event.altKey || isTypingTarget(event.target)) return;
     if (grammarMode === 'order') {
-      const action = orderKeyAction(event.key, orderWords.length, selectedOrder, answerStatus !== null);
-      if (!action) return;
-      event.preventDefault();
-      if (action.type === 'pick') chooseOrderWord(action.index);
-      else selectedOrder = selectedOrder.slice(0, -1);
+      if (handleOrderKey(event.key)) event.preventDefault();
       return;
     }
     // Choices and forms share the quiz keys: digits pick a slip, Enter continues after an answer.
@@ -640,10 +677,13 @@
             ontoggle={toggleOrderWord}
           />{/key}
 
-        <!-- The number shortcuts stop at 9, so the hint does too even when the sentence has more tiles. -->
+        <!-- Multi-digit tile numbers wait for the next digit, Enter or a short timeout. -->
         {#if answerStatus === null}
           <p class="grammar-keys" aria-hidden="true">
-            {m.order_keys({ count: Math.min(orderWords.length, 9) }, { locale: settings.interfaceLocale })}
+            {m.order_keys({ count: orderWords.length }, { locale: settings.interfaceLocale })}
+            {#if orderKeyBuffer}
+              <span class="grammar-key-buffer">{orderKeyBuffer}</span>
+            {/if}
           </p>
         {/if}
 
@@ -858,6 +898,14 @@
     font-weight: 800;
     letter-spacing: 0.04em;
     text-align: center;
+  }
+  .grammar-key-buffer {
+    display: inline-block;
+    margin-inline-start: 0.45em;
+    padding: 0.05em 0.35em;
+    border-radius: 0.3em;
+    background: var(--mode-accent);
+    color: #fffdf7;
   }
   @media (pointer: coarse) {
     .grammar-keys {

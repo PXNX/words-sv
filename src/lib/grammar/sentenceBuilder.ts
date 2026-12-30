@@ -344,8 +344,10 @@ type VerbEntry = {
   noModal?: true;
   /** A was-question means something else ("Was hat er?" asks what is wrong with him). */
   noWh?: true;
-  /** Nothing to be glad about, so it stays out of "… is happy because …". */
+  /** Nothing to be glad about, so it stays out of "… is happy because …" and modal sentences. */
   unwelcome?: true;
+  /** Plausible cause for "… is happy because …"; only these verbs enter the weil frame. */
+  happyCause?: true;
 };
 
 const VERBS: Record<string, VerbEntry> = {
@@ -357,8 +359,17 @@ const VERBS: Record<string, VerbEntry> = {
     objects: ['food', 'drink', 'reading', 'thing'],
     time: ['food', 'drink', 'reading'],
     except: ['letter'],
+    happyCause: true,
   },
-  eat: { level: 'a1', de: 'ESSEN', en: { base: 'eat' }, subjects: ['person'], objects: ['food'], time: ['food'] },
+  eat: {
+    level: 'a1',
+    de: 'ESSEN',
+    en: { base: 'eat' },
+    subjects: ['person'],
+    objects: ['food'],
+    time: ['food'],
+    happyCause: true,
+  },
   drink: {
     level: 'a1',
     de: 'TRINKEN',
@@ -366,6 +377,7 @@ const VERBS: Record<string, VerbEntry> = {
     subjects: ['person'],
     objects: ['drink'],
     time: ['drink'],
+    happyCause: true,
   },
   read: {
     level: 'a1',
@@ -374,6 +386,7 @@ const VERBS: Record<string, VerbEntry> = {
     subjects: ['person'],
     objects: ['reading'],
     time: ['reading'],
+    happyCause: true,
   },
   write: {
     level: 'a1',
@@ -383,6 +396,7 @@ const VERBS: Record<string, VerbEntry> = {
     objects: ['reading'],
     time: ['reading'],
     only: ['letter', 'book'],
+    happyCause: true,
   },
   search: {
     level: 'a1',
@@ -399,6 +413,7 @@ const VERBS: Record<string, VerbEntry> = {
     subjects: ['person', 'animal'],
     objects: ['animal', 'thing'],
     time: ['animal'],
+    happyCause: true,
   },
   find: {
     level: 'a1',
@@ -407,6 +422,8 @@ const VERBS: Record<string, VerbEntry> = {
     subjects: ['person', 'animal'],
     objects: ['thing'],
     time: [],
+    noModal: true,
+    happyCause: true,
   },
   need: {
     level: 'a1',
@@ -415,6 +432,7 @@ const VERBS: Record<string, VerbEntry> = {
     subjects: ['person'],
     objects: ['thing', 'food', 'drink'],
     time: ['food', 'drink'],
+    noModal: true,
   },
   have: {
     level: 'a1',
@@ -424,6 +442,7 @@ const VERBS: Record<string, VerbEntry> = {
     objects: ['thing', 'animal'],
     time: [],
     noWh: true,
+    happyCause: true,
   },
   like: {
     level: 'a1',
@@ -444,6 +463,7 @@ const VERBS: Record<string, VerbEntry> = {
     objects: ['drink', 'food'],
     time: ['drink', 'food'],
     only: ['coffee', 'tea', 'soup'],
+    happyCause: true,
   },
   take: {
     level: 'a1',
@@ -655,10 +675,11 @@ const part = (role: Role, tokens: string[], extra: Partial<Part> = {}): Part => 
  * a time adverb may sit anywhere among them, except before a pronoun subject or after an
  * indefinite noun phrase ("kauft heute einen Apfel", not "kauft einen Apfel heute").
  */
-function germanMiddleFields(core: Part[], time: Part | undefined): Part[][] {
+function germanMiddleFields(core: Part[], time: Part | undefined, keepTimeBeforeEnd = false): Part[][] {
   if (!time) return [core];
   const orders: Part[][] = [];
   for (let index = 0; index <= core.length; index += 1) {
+    if (keepTimeBeforeEnd && index === core.length) continue;
     const before = core.slice(0, index);
     if (before.some((item) => item.indefinite)) break;
     if (index === 0 && core[0]?.role === 'subject' && core[0].pronoun) continue;
@@ -673,6 +694,10 @@ function germanMainClauseOrders(parts: Part[], fronted: Role): Part[][] {
   const time = parts.find((item) => item.role === 'time');
   const core = parts.filter((item) => ['subject', 'recipient', 'object'].includes(item.role));
   const tail = parts.filter((item) => ['neg', 'infinitive'].includes(item.role));
+  // In a dative sentence with both objects, neutral German keeps the time phrase before the
+  // accusative object rather than at the very end ("zeigt der Lehrerin am Abend den Schirm").
+  const keepTimeBeforeEnd =
+    core.some((item) => item.role === 'recipient') && core.some((item) => item.role === 'object');
   const orders: Part[][] = [];
   const frontable = [
     fronted,
@@ -682,7 +707,7 @@ function germanMainClauseOrders(parts: Part[], fronted: Role): Part[][] {
     const front = parts.find((item) => item.role === role);
     if (!front) continue;
     const rest = core.filter((item) => item !== front);
-    for (const middle of germanMiddleFields(rest, front === time ? undefined : time))
+    for (const middle of germanMiddleFields(rest, front === time ? undefined : time, keepTimeBeforeEnd))
       orders.push([front, verb, ...middle, ...tail]);
   }
   return orders;
@@ -792,19 +817,21 @@ function isCompatible(language: SentenceLanguage, spec: SentenceSpec): boolean {
     if (!time || !time[language] || verb.time.length === 0) return false;
     if (object && !verb.time.includes(object.kind)) return false;
     if (language === 'en' && spec.structure === 'dative') return false;
+    // "Jeden Tag keinen Apfel" reads as an awkward scope clash; German negation stays without a time phrase.
+    if (language === 'de' && spec.structure === 'negation') return false;
   }
   if (spec.structure === 'inversion' && !spec.time) return false;
   if (spec.structure === 'modal') {
     const modal = spec.modal ? MODALS[spec.modal] : undefined;
-    if (!modal || !modal[language] || verb.noModal) return false;
+    if (!modal || !modal[language] || verb.noModal || verb.unwelcome) return false;
   } else if (spec.modal) return false;
   if (spec.structure === 'dass' && !(spec.frame && DASS_FRAMES[spec.frame])) return false;
   // "weil" restates the subject as a pronoun, so a noun subject needs one; English nouns like
-  // "teacher" have none that is safe.
+  // "teacher" have none that is safe. Only verbs that can plausibly make someone happy fit.
   if (spec.structure === 'weil' && 'noun' in spec.subject && language === 'en' && !NOUNS[spec.subject.noun]!.en.pronoun)
     return false;
   if ((spec.structure === 'dass' || spec.structure === 'weil') && !('noun' in spec.subject)) return false;
-  if (spec.structure === 'weil' && verb.unwelcome) return false;
+  if (spec.structure === 'weil' && (!verb.happyCause || verb.unwelcome)) return false;
   return true;
 }
 
@@ -891,7 +918,7 @@ function germanExercise(spec: SentenceSpec): OrderExercise {
       const frame =
         spec.structure === 'dass'
           ? part('frame', DASS_FRAMES[spec.frame!]!.de.split(' '))
-          : part('frame', [...germanNounPhrase(subjectNoun!, 'nominative', 'definite'), 'ist', 'glücklich']);
+          : part('frame', [...subjectPart.tokens, 'ist', 'glücklich']);
       const conj = part('conj', [spec.structure]);
       // After weil the subject is restated as er/sie/es.
       const clauseSubject =
@@ -1023,7 +1050,7 @@ function englishExercise(spec: SentenceSpec): OrderExercise {
       break;
     }
     case 'weil': {
-      const frame = part('frame', [...englishNounPhrase(subjectNoun!, 'definite'), 'is', 'happy']);
+      const frame = part('frame', [...subjectPart.tokens, 'is', 'happy']);
       const restated = part('subject', [subjectNoun!.pronoun!], { pronoun: true });
       const clause = [
         part('conj', ['because']),
@@ -1349,7 +1376,11 @@ const CURATED: Record<SentenceLanguage, CuratedSentence[]> = {
     { level: 'c2', answers: ['Gesetzt den Fall, er sagt ab, wer übernimmt dann die Leitung?'] },
     {
       level: 'a1',
-      answers: ['Am Morgen trinkt sie einen warmen Tee.', 'Sie trinkt am Morgen einen warmen Tee.'],
+      answers: [
+        'Am Morgen trinkt sie einen warmen Tee.',
+        'Sie trinkt am Morgen einen warmen Tee.',
+        'Einen warmen Tee trinkt sie am Morgen.',
+      ],
     },
     {
       level: 'a1',
@@ -1361,7 +1392,11 @@ const CURATED: Record<SentenceLanguage, CuratedSentence[]> = {
     },
     {
       level: 'a1',
-      answers: ['Wir gehen heute mit dem Hund spazieren.', 'Heute gehen wir mit dem Hund spazieren.'],
+      answers: [
+        'Wir gehen heute mit dem Hund spazieren.',
+        'Heute gehen wir mit dem Hund spazieren.',
+        'Mit dem Hund gehen wir heute spazieren.',
+      ],
     },
     {
       level: 'a1',
@@ -1374,6 +1409,7 @@ const CURATED: Record<SentenceLanguage, CuratedSentence[]> = {
         'Ich habe gestern meiner Großmutter einen Brief geschrieben.',
         'Gestern habe ich meiner Großmutter einen Brief geschrieben.',
         'Meiner Großmutter habe ich gestern einen Brief geschrieben.',
+        'Einen Brief habe ich gestern meiner Großmutter geschrieben.',
       ],
     },
     {
@@ -1385,13 +1421,18 @@ const CURATED: Record<SentenceLanguage, CuratedSentence[]> = {
     },
     {
       level: 'a2',
-      answers: ['Nach dem Frühstück räumt er die Küche auf.', 'Er räumt nach dem Frühstück die Küche auf.'],
+      answers: [
+        'Nach dem Frühstück räumt er die Küche auf.',
+        'Er räumt nach dem Frühstück die Küche auf.',
+        'Die Küche räumt er nach dem Frühstück auf.',
+      ],
     },
     {
       level: 'a2',
       answers: [
         'Die Kinder haben im Garten einen Schneemann gebaut.',
         'Im Garten haben die Kinder einen Schneemann gebaut.',
+        'Einen Schneemann haben die Kinder im Garten gebaut.',
       ],
     },
     {
@@ -1459,11 +1500,19 @@ const CURATED: Record<SentenceLanguage, CuratedSentence[]> = {
     },
     {
       level: 'a1',
-      answers: ['Ich trinke morgens einen Kaffee.', 'Morgens trinke ich einen Kaffee.'],
+      answers: [
+        'Ich trinke morgens einen Kaffee.',
+        'Morgens trinke ich einen Kaffee.',
+        'Einen Kaffee trinke ich morgens.',
+      ],
     },
     {
       level: 'a2',
-      answers: ['Wir haben am Wochenende unsere Freunde besucht.', 'Am Wochenende haben wir unsere Freunde besucht.'],
+      answers: [
+        'Wir haben am Wochenende unsere Freunde besucht.',
+        'Am Wochenende haben wir unsere Freunde besucht.',
+        'Unsere Freunde haben wir am Wochenende besucht.',
+      ],
     },
     {
       level: 'a2',
@@ -1471,13 +1520,18 @@ const CURATED: Record<SentenceLanguage, CuratedSentence[]> = {
     },
     {
       level: 'a2',
-      answers: ['Er möchte im Sommer nach Italien fahren.', 'Im Sommer möchte er nach Italien fahren.'],
+      answers: [
+        'Er möchte im Sommer nach Italien fahren.',
+        'Im Sommer möchte er nach Italien fahren.',
+        'Nach Italien möchte er im Sommer fahren.',
+      ],
     },
     {
       level: 'a2',
       answers: [
         'Ich habe meinen Schlüssel in der Tasche gefunden.',
         'In der Tasche habe ich meinen Schlüssel gefunden.',
+        'Meinen Schlüssel habe ich in der Tasche gefunden.',
       ],
     },
     {
@@ -1524,7 +1578,14 @@ const CURATED: Record<SentenceLanguage, CuratedSentence[]> = {
       ],
     },
     { level: 'a1', answers: ['Die Sonne scheint heute besonders hell.', 'Heute scheint die Sonne besonders hell.'] },
-    { level: 'a1', answers: ['Mein Vater kocht am Sonntag eine Suppe.', 'Am Sonntag kocht mein Vater eine Suppe.'] },
+    {
+      level: 'a1',
+      answers: [
+        'Mein Vater kocht am Sonntag eine Suppe.',
+        'Am Sonntag kocht mein Vater eine Suppe.',
+        'Eine Suppe kocht mein Vater am Sonntag.',
+      ],
+    },
     { level: 'a1', answers: ['Wo wohnt deine neue Nachbarin?'] },
     {
       level: 'a2',
@@ -1568,7 +1629,14 @@ const CURATED: Record<SentenceLanguage, CuratedSentence[]> = {
     { level: 'a1', answers: ['We buy fresh bread every morning.', 'Every morning, we buy fresh bread.'] },
     { level: 'a2', answers: ['I have ordered a coffee.'] },
     { level: 'a2', answers: ['She reads a book in the evening.', 'In the evening, she reads a book.'] },
-    { level: 'a2', answers: ['We get up at seven every morning.', 'Every morning, we get up at seven.'] },
+    {
+      level: 'a2',
+      answers: [
+        'We get up at seven every morning.',
+        'Every morning, we get up at seven.',
+        'At seven every morning, we get up.',
+      ],
+    },
     { level: 'a2', answers: ['Does he call his mother every day?'] },
     { level: 'b1', answers: ['I am staying at home because I am ill.', 'Because I am ill, I am staying at home.'] },
     { level: 'b1', answers: ['She says that she will come tomorrow.'] },
@@ -1699,7 +1767,10 @@ const CURATED: Record<SentenceLanguage, CuratedSentence[]> = {
       level: 'a2',
       answers: ['He wants to travel to Italy in the summer.', 'In the summer, he wants to travel to Italy.'],
     },
-    { level: 'a2', answers: ['I found my key in the pocket of my coat.'] },
+    {
+      level: 'a2',
+      answers: ['I found my key in the pocket of my coat.', 'In the pocket of my coat, I found my key.'],
+    },
     {
       level: 'b1',
       answers: [
@@ -1806,8 +1877,21 @@ const STRUCTURES_BY_LEVEL: Record<VocabularyLevel, Array<Exclude<SentenceStructu
   a2: ['statement', 'inversion', 'question', 'wquestion', 'negation', 'modal', 'dative'],
   b1: ['inversion', 'question', 'wquestion', 'negation', 'modal', 'dative', 'dass', 'weil'],
   b2: ['inversion', 'wquestion', 'modal', 'dative', 'dass', 'weil'],
-  c1: ['inversion', 'modal', 'dative', 'dass', 'weil'],
-  c2: ['inversion', 'modal', 'dative', 'dass', 'weil'],
+  c1: [],
+  c2: [],
+};
+
+/**
+ * Generated sentences come from the A1/A2 lexicon only, so high levels get none and B1/B2 get a
+ * small, balanced set on top of their curated sentences.
+ */
+const GENERATED_LIMITS_BY_LEVEL: Record<VocabularyLevel, number> = {
+  a1: 28,
+  a2: 28,
+  b1: 16,
+  b2: 12,
+  c1: 0,
+  c2: 0,
 };
 
 function atOrBelow(level: VocabularyLevel, limit: VocabularyLevel): boolean {
@@ -1831,7 +1915,7 @@ function pick<T>(values: readonly T[], random: () => number): T | undefined {
 }
 
 export type PoolOptions = {
-  /** How many generated sentences to aim for (curated ones come on top). */
+  /** How many generated sentences to aim for, capped by the level's limit (curated ones come on top). */
   count?: number;
   random?: () => number;
   /**
@@ -1848,7 +1932,8 @@ export function orderExercisePool(
   options: PoolOptions = {},
 ): OrderExercise[] {
   const random = options.random ?? seededRandom(`${language}:${level}`);
-  const count = options.count ?? 28;
+  const levelLimit = GENERATED_LIMITS_BY_LEVEL[level];
+  const limit = Math.max(0, Math.min(options.count ?? levelLimit, levelLimit));
   const metadata = options.metadata;
   const nounIds = Object.keys(NOUNS).filter((id) => {
     const entry = NOUNS[id]!;
@@ -1869,22 +1954,25 @@ export function orderExercisePool(
   const structures = STRUCTURES_BY_LEVEL[level];
   const generated = new Map<string, OrderExercise>();
 
-  for (let attempt = 0; attempt < count * 40 && generated.size < count; attempt += 1) {
-    const structure = pick(structures, random)!;
-    const verbId = pick(
-      structure === 'dative'
-        ? verbIds.filter((id) => VERBS[id]!.recipient)
-        : verbIds.filter((id) => !VERBS[id]!.recipient),
-      random,
-    );
-    if (!verbId) continue;
+  const buildCandidate = (structure: Exclude<SentenceStructure, 'curated'>): OrderExercise | null => {
+    const verbPool = verbIds.filter((id) => {
+      const entry = VERBS[id]!;
+      if (structure === 'dative') return Boolean(entry.recipient);
+      if (structure === 'modal') return !entry.noModal && !entry.unwelcome;
+      if (structure === 'weil') return Boolean(entry.happyCause) && !entry.unwelcome;
+      return true;
+    });
+    const verbId = pick(verbPool, random);
+    if (!verbId) return null;
     const verb = VERBS[verbId]!;
     const usePronoun = structure !== 'dass' && structure !== 'weil' && random() < 0.3;
-    const subjectId = pick(
-      subjects.filter((id) => verb.subjects.includes(NOUNS[id]!.kind as 'person' | 'animal')),
-      random,
-    );
-    if (!usePronoun && !subjectId) continue;
+    const subjectPool = subjects.filter((id) => {
+      if (!verb.subjects.includes(NOUNS[id]!.kind as 'person' | 'animal')) return false;
+      if (structure === 'weil' && language === 'en' && !NOUNS[id]!.en.pronoun) return false;
+      return true;
+    });
+    const subjectId = pick(subjectPool, random);
+    if (!usePronoun && !subjectId) return null;
     const subjectAdjectives = subjectId
       ? NOUNS[subjectId]!.adjectives.filter((id) => atOrBelow(ADJECTIVES[id]!.level, level))
       : [];
@@ -1900,6 +1988,7 @@ export function orderExercisePool(
       nounIds.filter((id) => fitsObject(verb, id) && id !== subjectId),
       random,
     );
+    if (structure !== 'wquestion' && !objectId) return null;
     const objectAdjectives = objectId
       ? NOUNS[objectId]!.adjectives.filter((id) => atOrBelow(ADJECTIVES[id]!.level, level))
       : [];
@@ -1920,8 +2009,19 @@ export function orderExercisePool(
             random,
           )
         : undefined;
-    const wantsTime = structure === 'inversion' || (verb.time.length > 0 && random() < 0.5);
-    const time = wantsTime ? pick(timeIds, random) : undefined;
+    if (structure === 'dative' && !recipientId) return null;
+    const objectKind = object && objectId ? NOUNS[objectId]!.kind : undefined;
+    const canTakeTime =
+      structure !== 'negation' &&
+      verb.time.length > 0 &&
+      (!objectKind || verb.time.includes(objectKind)) &&
+      !(structure === 'dative' && language === 'en');
+    if (structure === 'inversion' && !canTakeTime) return null;
+    const wantsTime = structure === 'inversion' || (canTakeTime && random() < 0.5);
+    const time = wantsTime && canTakeTime ? pick(timeIds, random) : undefined;
+    if (structure === 'inversion' && !time) return null;
+    const modalId = structure === 'modal' ? pick(modalIds, random) : undefined;
+    if (structure === 'modal' && !modalId) return null;
     const spec: SentenceSpec = {
       structure,
       subject,
@@ -1929,19 +2029,37 @@ export function orderExercisePool(
       ...(object ? { object } : {}),
       ...(recipientId ? { recipient: { noun: recipientId, determiner: 'definite' as Determiner } } : {}),
       ...(time ? { time } : {}),
-      ...(structure === 'modal' ? { modal: pick(modalIds, random)! } : {}),
+      ...(modalId ? { modal: modalId } : {}),
       ...(structure === 'dass' ? { frame: pick(Object.keys(DASS_FRAMES), random)! } : {}),
     };
-    const exercise = composeSentence(language, spec);
-    if (exercise && !generated.has(exercise.id)) generated.set(exercise.id, exercise);
+    return composeSentence(language, spec);
+  };
+
+  if (limit > 0 && structures.length > 0) {
+    const base = Math.floor(limit / structures.length);
+    const remainder = limit % structures.length;
+    structures.forEach((structure, index) => {
+      const quota = base + (index < remainder ? 1 : 0);
+      let made = 0;
+      let attempts = 0;
+      const maxAttempts = Math.max(120, quota * 240);
+      while (made < quota && attempts < maxAttempts) {
+        attempts += 1;
+        const exercise = buildCandidate(structure);
+        if (exercise && !generated.has(exercise.id)) {
+          generated.set(exercise.id, exercise);
+          made += 1;
+        }
+      }
+    });
   }
 
-  const levelIndex = vocabularyLevels.indexOf(level);
-  const curated = [
-    ...curatedExercises(language, level),
-    ...(levelIndex > 0 ? curatedExercises(language, vocabularyLevels[levelIndex - 1]!) : []),
-  ];
-  return [...generated.values(), ...curated.filter((exercise) => !generated.has(exercise.id))];
+  const pool = new Map<string, OrderExercise>();
+  for (const exercise of generated.values()) pool.set(exercise.id, exercise);
+  for (const exercise of curatedExercises(language, level)) {
+    if (!pool.has(exercise.id)) pool.set(exercise.id, exercise);
+  }
+  return [...pool.values()];
 }
 
 /** Shuffles the tiles so they don't already spell out a correct answer, when that is possible. */
@@ -1958,9 +2076,15 @@ export function shuffleTiles(
 
 export type OrderKeyAction = { type: 'pick'; index: number } | { type: 'undo' } | null;
 
+export type OrderKeyStep = { action: OrderKeyAction; buffer: string; handled: boolean };
+
+/** How long a typed number waits for a possible second digit before it commits to the tile. */
+export const orderKeyTimeoutMs = 800;
+
 /**
- * What a key does while ordering a sentence's words: a number picks that tile (if it is still
- * free), Backspace takes the last picked one back. Nothing happens once the order is checked.
+ * What a single key does while ordering a sentence's words: a number (1, or a multi-digit tile
+ * number like 12) picks that tile (if it is still free), Backspace takes the last picked one back.
+ * Nothing happens once the order is checked.
  */
 export function orderKeyAction(
   key: string,
@@ -1970,7 +2094,54 @@ export function orderKeyAction(
 ): OrderKeyAction {
   if (checked) return null;
   if (key === 'Backspace') return selected.length ? { type: 'undo' } : null;
-  if (!/^[1-9]$/u.test(key)) return null;
+  if (!/^[1-9][0-9]*$/u.test(key)) return null;
   const index = Number(key) - 1;
   return index < tiles && !selected.includes(index) ? { type: 'pick', index } : null;
+}
+
+/** Commits a pending multi-digit number to its tile (Enter or the digit timeout in the page). */
+export function orderKeyboardCommit(
+  tiles: number,
+  selected: readonly number[],
+  buffer: string,
+  checked = false,
+): OrderKeyStep {
+  if (checked || !buffer) return { action: null, buffer: '', handled: false };
+  const index = Number(buffer) - 1;
+  const action =
+    Number.isInteger(index) && index >= 0 && index < tiles && !selected.includes(index)
+      ? { type: 'pick' as const, index }
+      : null;
+  return { action, buffer: '', handled: true };
+}
+
+/**
+ * What a key does in the multi-digit tile picker. Numbers that could still become a longer tile
+ * (for example "1" when there are 12 tiles) wait in the buffer for the next digit, Enter or the
+ * timeout; a number that can only mean one tile picks it right away.
+ */
+export function orderKeyboardStep(
+  key: string,
+  tiles: number,
+  selected: readonly number[],
+  buffer = '',
+  checked = false,
+): OrderKeyStep {
+  if (checked) return { action: null, buffer: '', handled: false };
+  if (key === 'Enter') return orderKeyboardCommit(tiles, selected, buffer, checked);
+  if (key === 'Backspace') {
+    if (buffer) return { action: null, buffer: buffer.slice(0, -1), handled: true };
+    return { action: selected.length ? { type: 'undo' } : null, buffer: '', handled: selected.length > 0 };
+  }
+  if (!/^[0-9]$/u.test(key)) return { action: null, buffer, handled: false };
+  const next = `${buffer}${key}`;
+  if (next.startsWith('0')) return { action: null, buffer, handled: true };
+  const number = Number(next);
+  if (!Number.isInteger(number) || number < 1 || number > tiles) {
+    return { action: null, buffer, handled: true };
+  }
+  if (number * 10 <= tiles) return { action: null, buffer: next, handled: true };
+  const index = number - 1;
+  const action = !selected.includes(index) ? { type: 'pick' as const, index } : null;
+  return { action, buffer: '', handled: true };
 }
