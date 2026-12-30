@@ -5,6 +5,7 @@
   the release as seen.
 -->
 <script lang="ts">
+  import { goto } from '$app/navigation';
   import { num } from '#lib/format/num.svelte.js';
   import { onMount } from 'svelte';
   import { m } from '#lib/paraglide/messages.js';
@@ -13,7 +14,6 @@
   import StoryCharacter from '#lib/story/StoryCharacter.svelte';
   import { haptic } from '#lib/feedback/haptics.js';
   import { lastSeenVersion, markVersionSeen } from './changelogSeen.js';
-  import { changelogSheet } from './changelogSheet.svelte.js';
   import { releases } from './releases.js';
   import { whatsNew, type WhatsNew } from './whatsNew.js';
 
@@ -60,10 +60,10 @@
   function close() {
     news = null;
   }
-  // "Everything new" hands over to the version history sheet, which the settings share.
+  // "Everything new" closes the sheet and opens the full version history page.
   function showChangelog() {
     close();
-    changelogSheet.open = true;
+    void goto('/changelog');
   }
 </script>
 

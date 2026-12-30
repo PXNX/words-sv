@@ -1647,5 +1647,6 @@
   "today_due_one": "1 Wort ist fällig – das geht schnell",
   "today_marked_one": "Du hast 1 Wort markiert – wiederhole es",
   "models_delete_language": "Sprachpaket löschen",
-  "recognition_downloading": "Sprachmodell wird heruntergeladen … {percent} %"
+  "recognition_downloading": "Sprachmodell wird heruntergeladen … {percent} %",
+  "changelog_lead": "Alle Änderungen an WordCircle, neueste zuerst."
 }

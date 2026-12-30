@@ -24,7 +24,6 @@
   import { unseenReleases } from '#lib/app/changelog.js';
   import { lastSeenVersion } from '#lib/app/changelogSeen.js';
   import { releases } from '#lib/app/releases.js';
-  import { changelogSheet } from '#lib/app/changelogSheet.svelte.js';
   import {
     nativeDigitsFor,
     offersCalendarChoice,
@@ -233,10 +232,6 @@
 
   // A dot on the version row until the learner has opened the version history for the newest release.
   let hasUnseenRelease = $state(false);
-  function openChangelog() {
-    hasUnseenRelease = false;
-    changelogSheet.open = true;
-  }
 
   onMount(() => {
     hasUnseenRelease = unseenReleases(releases, lastSeenVersion()).length > 0;
@@ -451,7 +446,7 @@
             class="rtl:rotate-180"
           /></a
         >{/if}
-      <button type="button" class="settings-nav" onclick={openChangelog}>
+      <a class="settings-nav" href="/changelog">
         <IconUpdate aria-hidden="true" />
         <span
           >{m.changelog_settings({}, locale)}{#if hasUnseenRelease}<i
@@ -460,7 +455,7 @@
             ></i>{/if}<small dir="ltr">{m.changelog_version({ date: __APP_VERSION__ }, locale)}</small></span
         >
         <IconChevronRight aria-hidden="true" class="rtl:rotate-180" />
-      </button>
+      </a>
       <a class="settings-nav" href="/docs"
         ><IconDocs aria-hidden="true" /><span>{m.settings_docs({}, locale)}</span><IconChevronRight
           aria-hidden="true"

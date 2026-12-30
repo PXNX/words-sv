@@ -457,7 +457,6 @@ These pages navigate only through buttons (the home button, the dock is absent) 
 
 | URL            | Now goes to   |
 | -------------- | ------------- |
-| `/changelog`   | `/settings`   |
 | `/stats`       | `/progress`   |
 | `/impressum`   | `/imprint`    |
 | `/datenschutz` | `/privacy`    |

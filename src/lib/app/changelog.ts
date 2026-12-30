@@ -1,6 +1,6 @@
 // Parses CHANGELOG.md (maintained by hand and scripts/release.ts) into typed day entries for the
-// version history sheet (app/ChangelogSheet.svelte). The changelog is kept by UTC day, not by SemVer
-// release: one `## YYYY-MM-DD` heading per day, newest first. The "Unreleased" section is skipped.
+// version history page (/changelog). The changelog is kept by UTC day, not by SemVer release:
+// one `## YYYY-MM-DD` heading per day, newest first. The "Unreleased" section is skipped.
 
 export const CHANGE_TYPES = ['new', 'improved', 'fixed', 'migration', 'known'] as const;
 export type ChangeType = (typeof CHANGE_TYPES)[number];

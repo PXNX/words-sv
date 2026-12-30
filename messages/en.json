@@ -1647,5 +1647,6 @@
   "today_due_one": "1 word is due – that is quick",
   "today_marked_one": "You marked 1 word – repeat it",
   "models_delete_language": "Delete language pack",
-  "recognition_downloading": "Downloading the speech model … {percent} %"
+  "recognition_downloading": "Downloading the speech model … {percent} %",
+  "changelog_lead": "Everything that changed in WordCircle, newest first."
 }

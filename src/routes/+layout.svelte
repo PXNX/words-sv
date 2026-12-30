@@ -99,7 +99,8 @@
       routePath === '/repeat' ||
       routePath === '/dictionary' ||
       routePath === '/insights' ||
-      routePath === '/profile',
+      routePath === '/profile' ||
+      routePath === '/changelog',
   );
   // The hub pages share the dock; inside a mode the corner's home button leads back instead.
   const isHub = $derived(isHome || (isListPage && routePath !== '/insights'));
@@ -296,7 +297,6 @@
     {#await import('#lib/app/WhatsNewSheet.svelte') then { default: WhatsNewSheet }}<WhatsNewSheet
         menu={isHub}
       />{/await}
-    {#await import('#lib/app/ChangelogSheet.svelte') then { default: ChangelogSheet }}<ChangelogSheet />{/await}
     {#await import('#lib/offline/MobileDataDialog.svelte') then { default: MobileDataDialog }}<MobileDataDialog
       />{/await}
     {#await import('#lib/audio/BackgroundJobsBadge.svelte') then { default: BackgroundJobsBadge }}<BackgroundJobsBadge
