@@ -19,10 +19,11 @@ import { verbConjugations } from './verbs';
  * - English: third-person -s (buys, carries, washes, has), a vs. an, no article for uncountable
  *   nouns, do-support for questions and negation, and modals with the bare infinitive.
  *
- * Each exercise lists every order that is correct, not only the one it was built from: in German
- * any one constituent can open a main clause and a time adverb can move within the middle field.
+ * Generated exercises list the natural orders the generator builds, not only the one it was
+ * built from: in German a constituent can open a main clause and a time adverb can move within the
+ * middle field; curated exercises add the common natural alternatives of their sentence.
  * Structures the lexicon can't build (perfect tense, separable verbs, relative clauses …) come from
- * a short list of hand-checked sentences per level.
+ * a growing list of hand-checked sentences per level.
  */
 
 export type SentenceLanguage = 'de' | 'en';
@@ -92,7 +93,7 @@ const NOUNS: Record<string, NounEntry> = {
     adjectives: ['small', 'friendly'],
   },
   teacher: {
-    level: 'a1',
+    level: 'b1',
     kind: 'person',
     de: { word: 'Lehrerin', gender: 'feminine' },
     en: { word: 'teacher' },
@@ -113,7 +114,7 @@ const NOUNS: Record<string, NounEntry> = {
     adjectives: ['old', 'friendly'],
   },
   student: {
-    level: 'a2',
+    level: 'a1',
     kind: 'person',
     de: { word: 'Student', gender: 'masculine' },
     en: { word: 'student' },
@@ -127,7 +128,7 @@ const NOUNS: Record<string, NounEntry> = {
     adjectives: ['small', 'black', 'old'],
   },
   cat: {
-    level: 'a1',
+    level: 'a2',
     kind: 'animal',
     de: { word: 'Katze', gender: 'feminine' },
     en: { word: 'cat', pronoun: 'it' },
@@ -199,7 +200,7 @@ const NOUNS: Record<string, NounEntry> = {
     adjectives: ['cold'],
   },
   juice: {
-    level: 'a2',
+    level: 'a1',
     kind: 'drink',
     de: { word: 'Saft', gender: 'masculine', mass: true },
     en: { word: 'juice', mass: true },
@@ -256,7 +257,7 @@ const NOUNS: Record<string, NounEntry> = {
     adjectives: ['small', 'old'],
   },
   ball: {
-    level: 'a1',
+    level: 'a2',
     kind: 'thing',
     de: { word: 'Ball', gender: 'masculine' },
     en: { word: 'ball' },
@@ -284,7 +285,7 @@ const NOUNS: Record<string, NounEntry> = {
     adjectives: ['black', 'old', 'big'],
   },
   present: {
-    level: 'a2',
+    level: 'a1',
     kind: 'thing',
     de: { word: 'Geschenk', gender: 'neuter' },
     en: { word: 'present' },
@@ -533,8 +534,8 @@ const VERBS: Record<string, VerbEntry> = {
 const MODALS: Record<string, { level: VocabularyLevel; de: string; en: string }> = {
   can: { level: 'a2', de: 'KÖNNEN', en: 'can' },
   must: { level: 'a2', de: 'MÜSSEN', en: 'must' },
-  want: { level: 'a2', de: 'WOLLEN', en: '' },
-  wouldLike: { level: 'a2', de: 'MÖCHTEN', en: '' },
+  want: { level: 'a2', de: 'WOLLEN', en: 'want to' },
+  wouldLike: { level: 'a2', de: 'MÖCHTEN', en: 'would like to' },
 };
 
 // English has no habitual reading for "today" or "now" with the simple present, so those stay German.
@@ -816,7 +817,6 @@ function isCompatible(language: SentenceLanguage, spec: SentenceSpec): boolean {
     const time = TIMES[spec.time];
     if (!time || !time[language] || verb.time.length === 0) return false;
     if (object && !verb.time.includes(object.kind)) return false;
-    if (language === 'en' && spec.structure === 'dative') return false;
     // "Jeden Tag keinen Apfel" reads as an awkward scope clash; German negation stays without a time phrase.
     if (language === 'de' && spec.structure === 'negation') return false;
   }
@@ -826,6 +826,7 @@ function isCompatible(language: SentenceLanguage, spec: SentenceSpec): boolean {
     if (!modal || !modal[language] || verb.noModal || verb.unwelcome) return false;
   } else if (spec.modal) return false;
   if (spec.structure === 'dass' && !(spec.frame && DASS_FRAMES[spec.frame])) return false;
+  if (spec.structure !== 'dass' && spec.frame) return false;
   // "weil" restates the subject as a pronoun, so a noun subject needs one; English nouns like
   // "teacher" have none that is safe. Only verbs that can plausibly make someone happy fit.
   if (spec.structure === 'weil' && 'noun' in spec.subject && language === 'en' && !NOUNS[spec.subject.noun]!.en.pronoun)
@@ -1067,9 +1068,11 @@ function englishExercise(spec: SentenceSpec): OrderExercise {
       break;
     }
     default: {
+      const modalWords = spec.structure === 'modal' ? MODALS[spec.modal!]!.en.split(' ') : [];
+      if (modalWords[0] === 'want' && thirdSingular) modalWords[0] = 'wants';
       const verbParts =
         spec.structure === 'modal'
-          ? [part('verb', [MODALS[spec.modal!]!.en]), part('infinitive', [verb.en.base, ...particle])]
+          ? [part('verb', modalWords), part('infinitive', [verb.en.base, ...particle])]
           : [part('verb', [finiteLexical, ...particle])];
       const base = [subjectPart, ...verbParts, ...objects];
       // A time phrase goes at the end or, set off by a comma, in front.
@@ -1111,8 +1114,8 @@ export function composeSentence(language: SentenceLanguage, spec: SentenceSpec):
 }
 
 // ---------------------------------------------------------------------------------------------
-// Hand-checked sentences for structures the builder doesn't make. Alternatives list the other
-// correct orders of the same words.
+// Hand-checked sentences for structures the builder doesn't make. Alternatives list the common
+// natural orders of the same words, not every grammatically possible permutation.
 
 type CuratedSentence = { level: VocabularyLevel; answers: string[] };
 
@@ -1335,7 +1338,7 @@ const CURATED: Record<SentenceLanguage, CuratedSentence[]> = {
       level: 'c1',
       answers: [
         'Dadurch, dass er täglich übt, macht er schnelle Fortschritte.',
-        'Er macht schnelle Fortschritte dadurch, dass er täglich übt.',
+        'Er macht dadurch schnelle Fortschritte, dass er täglich übt.',
       ],
     },
     { level: 'c1', answers: ['Kaum hatte er das Haus verlassen, begann es zu regnen.'] },
@@ -1362,7 +1365,7 @@ const CURATED: Record<SentenceLanguage, CuratedSentence[]> = {
         'Sie war verschwunden, ohne dass es jemand bemerkt hätte.',
       ],
     },
-    { level: 'c2', answers: ['Wer auch immer das behauptet hat, er irrt sich.'] },
+    { level: 'c2', answers: ['Wer auch immer das behauptet hat, der irrt sich.'] },
     { level: 'c2', answers: ['Es bleibt abzuwarten, ob sich die Lage bessern wird.'] },
     {
       level: 'c2',
@@ -1559,7 +1562,7 @@ const CURATED: Record<SentenceLanguage, CuratedSentence[]> = {
       ],
     },
     { level: 'c1', answers: ['Die Ergebnisse der Studie legen nahe, dass die Maßnahme wirkt.'] },
-    { level: 'c1', answers: ['Anders als erwartet, verlief die Abstimmung friedlich.'] },
+    { level: 'c1', answers: ['Anders als erwartet verlief die Abstimmung friedlich.'] },
     { level: 'c1', answers: ['Es lässt sich nicht leugnen, dass das System an Grenzen stößt.'] },
     { level: 'c2', answers: ['Der Vorwurf, die Behörde habe versagt, ist nicht von der Hand zu weisen.'] },
     {
@@ -1569,7 +1572,7 @@ const CURATED: Record<SentenceLanguage, CuratedSentence[]> = {
         'Die Ministerin hielt ungeachtet der Kritik an ihrem Plan fest.',
       ],
     },
-    { level: 'c2', answers: ['Die Folgen der Entscheidung sind erst in Generationen absehbar.'] },
+    { level: 'c2', answers: ['Die Folgen der Entscheidung werden erst nach Generationen sichtbar.'] },
     {
       level: 'c2',
       answers: [
@@ -1841,15 +1844,183 @@ const CURATED: Record<SentenceLanguage, CuratedSentence[]> = {
       ],
     },
     { level: 'b1', answers: ['Can you explain to me how this machine works?'] },
-    { level: 'b2', answers: ['The higher the rent rises, the more families leave the city centre.'] },
+    { level: 'b2', answers: ['The higher the rent, the more families leave the city centre.'] },
     { level: 'b2', answers: ['It is assumed that public support is slowly increasing.'] },
     { level: 'b2', answers: ['The government is under pressure to find quick solutions.'] },
     { level: 'c1', answers: ['The measure was introduced despite considerable concerns.'] },
-    { level: 'c1', answers: ['As far as I have followed the debate, there is no compromise yet.'] },
+    { level: 'c1', answers: ['As far as I can follow the debate, there is no compromise yet.'] },
     { level: 'c1', answers: ['Not only citizens but also the administration demands more transparency.'] },
     { level: 'c2', answers: ['The results suggest that the reform has failed to meet its aims.'] },
     { level: 'c2', answers: ['Although the forecasts were grim, the market remained surprisingly stable.'] },
     { level: 'c2', answers: ['Even though the project failed, it changed the debate.'] },
+    // A2 depth wave: everyday situations with past, future and connectors.
+    { level: 'a2', answers: ['The blue jacket was too expensive, so she bought the red one.'] },
+    {
+      level: 'a2',
+      answers: [
+        'While we were waiting for the bus, it began to rain.',
+        'It began to rain while we were waiting for the bus.',
+      ],
+    },
+    {
+      level: 'a2',
+      answers: [
+        'Before we left the house, we turned off all the lights.',
+        'We turned off all the lights before we left the house.',
+      ],
+    },
+    { level: 'a2', answers: ['The children have already eaten their sandwiches in the park.'] },
+    // B1 depth wave: relatives, conditionals, past perfect, purpose and connectors.
+    {
+      level: 'b1',
+      answers: [
+        'My neighbour has been repairing his old bicycle since Monday.',
+        'Since Monday, my neighbour has been repairing his old bicycle.',
+      ],
+    },
+    {
+      level: 'b1',
+      answers: [
+        'If you leave the window open, the cat will jump onto the table.',
+        'The cat will jump onto the table if you leave the window open.',
+      ],
+    },
+    {
+      level: 'b1',
+      answers: [
+        'The station was closed for two hours because of the storm.',
+        'Because of the storm, the station was closed for two hours.',
+      ],
+    },
+    { level: 'b1', answers: ['She asked her brother to help her carry the shopping upstairs.'] },
+    {
+      level: 'b1',
+      answers: [
+        'By the time we arrived at the cinema, the film had already started.',
+        'The film had already started by the time we arrived at the cinema.',
+      ],
+    },
+    {
+      level: 'b1',
+      answers: [
+        'Although the instructions were clear, nobody knew how to open the box.',
+        'Nobody knew how to open the box although the instructions were clear.',
+      ],
+    },
+    { level: 'b1', answers: ['We are looking forward to hearing from you as soon as possible.'] },
+    { level: 'b1', answers: ['You must not park your car in front of the fire station.'] },
+    // B2 depth wave: inversion, conditionals, relative clauses and formal connectors.
+    {
+      level: 'b2',
+      answers: [
+        'Had we known about the roadworks, we would have left home much earlier.',
+        'We would have left home much earlier had we known about the roadworks.',
+      ],
+    },
+    { level: 'b2', answers: ['The new bridge, which took three years to build, was opened to traffic last Friday.'] },
+    {
+      level: 'b2',
+      answers: [
+        'If the negotiations had gone differently, the contract might never have been signed.',
+        'The contract might never have been signed if the negotiations had gone differently.',
+      ],
+    },
+    { level: 'b2', answers: ['The more carefully you plan the journey, the less stressful the first day will be.'] },
+    { level: 'b2', answers: ['Having finished the report early, she decided to take the afternoon off.'] },
+    { level: 'b2', answers: ['Neither the manager nor the employees wanted to accept the new schedule.'] },
+    {
+      level: 'b2',
+      answers: ['The village relies on tourism, which brings in most of its income during the summer.'],
+    },
+    {
+      level: 'b2',
+      answers: [
+        'Despite the heavy rain, the outdoor concert continued as planned.',
+        'The outdoor concert continued as planned despite the heavy rain.',
+      ],
+    },
+    { level: 'b2', answers: ['The company is committed to reducing its waste by half before the end of next year.'] },
+    // C1 depth wave: formal inversion, cleft sentences and concessive structures.
+    {
+      level: 'c1',
+      answers: [
+        'Should the weather improve, we will continue the hike along the ridge.',
+        'We will continue the hike along the ridge should the weather improve.',
+      ],
+    },
+    { level: 'c1', answers: ['Not until the results had been checked twice did the team publish its conclusions.'] },
+    { level: 'c1', answers: ['The extent to which the new rules affect small businesses remains unclear.'] },
+    {
+      level: 'c1',
+      answers: ['Had it not been for her quick thinking, the situation might have become far worse.'],
+    },
+    {
+      level: 'c1',
+      answers: ['What is often overlooked is the amount of unpaid work that goes into caring for relatives.'],
+    },
+    {
+      level: 'c1',
+      answers: [
+        'Despite being criticised by several experts, the proposal was accepted without amendment.',
+        'The proposal was accepted without amendment despite being criticised by several experts.',
+      ],
+    },
+    { level: 'c1', answers: ['It remains to be seen whether the agreement will hold for more than a few months.'] },
+    { level: 'c1', answers: ['The more we rely on automated decisions, the harder it becomes to challenge them.'] },
+    { level: 'c1', answers: ['Such was the demand for tickets that the theatre added a second performance.'] },
+    {
+      level: 'c1',
+      answers: ['Rather than waiting for instructions, she took the initiative and contacted the supplier herself.'],
+    },
+    {
+      level: 'c1',
+      answers: ['Little did the residents suspect how much the new road would change their neighbourhood.'],
+    },
+    // C2 depth wave: marked inversion, cleft structures and nuanced argument.
+    {
+      level: 'c2',
+      answers: ['Were it not for the generosity of local volunteers, the shelter would have closed years ago.'],
+    },
+    {
+      level: 'c2',
+      answers: ['No sooner had the minister begun speaking than the protesters rose to their feet.'],
+    },
+    { level: 'c2', answers: ['So ingrained are these habits that people rarely question where they come from.'] },
+    {
+      level: 'c2',
+      answers: ['It is precisely because the evidence is incomplete that the committee has postponed its verdict.'],
+    },
+    {
+      level: 'c2',
+      answers: ['What the report fails to address is the extent to which poverty shapes educational outcomes.'],
+    },
+    {
+      level: 'c2',
+      answers: ['Much as I admire her determination, I cannot support a strategy that ignores its costs.'],
+    },
+    {
+      level: 'c2',
+      answers: ['The question is not whether automation will change work, but on whose terms it will do so.'],
+    },
+    {
+      level: 'c2',
+      answers: ['To have preserved such a fragile ecosystem for so long is a remarkable achievement.'],
+    },
+    {
+      level: 'c2',
+      answers: ['Scarcely had the agreement been signed when both sides began accusing each other of bad faith.'],
+    },
+    {
+      level: 'c2',
+      answers: [
+        'Notwithstanding the criticism it attracted, the reform produced measurable improvements in access to care.',
+      ],
+    },
+    {
+      level: 'c2',
+      answers: ['The more carefully the assumptions are examined, the more questionable the conclusion appears.'],
+    },
+    { level: 'c2', answers: ['It would be misleading to suggest that the two approaches are mutually exclusive.'] },
   ],
 };
 
@@ -2012,10 +2183,7 @@ export function orderExercisePool(
     if (structure === 'dative' && !recipientId) return null;
     const objectKind = object && objectId ? NOUNS[objectId]!.kind : undefined;
     const canTakeTime =
-      structure !== 'negation' &&
-      verb.time.length > 0 &&
-      (!objectKind || verb.time.includes(objectKind)) &&
-      !(structure === 'dative' && language === 'en');
+      structure !== 'negation' && verb.time.length > 0 && (!objectKind || verb.time.includes(objectKind));
     if (structure === 'inversion' && !canTakeTime) return null;
     const wantsTime = structure === 'inversion' || (canTakeTime && random() < 0.5);
     const time = wantsTime && canTakeTime ? pick(timeIds, random) : undefined;

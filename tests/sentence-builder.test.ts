@@ -586,7 +586,7 @@ describe('composed English sentences', () => {
     ).toBeNull();
   });
 
-  it('leaves out German-only time words and modals', () => {
+  it('leaves out German-only time words while building want and would like', () => {
     expect(
       composeSentence('en', {
         structure: 'inversion',
@@ -597,12 +597,52 @@ describe('composed English sentences', () => {
       }),
     ).toBeNull();
     expect(
-      composeSentence('en', {
-        structure: 'modal',
-        modal: 'wouldLike',
+      sentence(
+        composeSentence('en', {
+          structure: 'modal',
+          modal: 'wouldLike',
+          subject: { noun: 'man' },
+          verb: 'eat',
+          object: { noun: 'apple', determiner: 'indefinite' },
+        }),
+      ),
+    ).toBe('The man would like to eat an apple.');
+    expect(
+      sentence(
+        composeSentence('en', {
+          structure: 'modal',
+          modal: 'want',
+          subject: { noun: 'woman' },
+          verb: 'buy',
+          object: { noun: 'apple', determiner: 'indefinite' },
+        }),
+      ),
+    ).toBe('The woman wants to buy an apple.');
+  });
+
+  it('accepts a dative sentence with a time phrase', () => {
+    const exercise = composeSentence('en', {
+      structure: 'dative',
+      subject: { noun: 'woman' },
+      verb: 'give',
+      recipient: { noun: 'child', determiner: 'definite' },
+      object: { noun: 'apple', determiner: 'indefinite' },
+      time: 'everyDay',
+    });
+    expect(exercise!.answers).toEqual([
+      'The woman gives the child an apple every day.',
+      'Every day, the woman gives the child an apple.',
+    ]);
+  });
+
+  it('rejects a frame on a structure that does not take one', () => {
+    expect(
+      composeSentence('de', {
+        structure: 'statement',
         subject: { noun: 'man' },
-        verb: 'eat',
-        object: { noun: 'apple', determiner: 'indefinite' },
+        verb: 'read',
+        object: { noun: 'book', determiner: 'definite' },
+        frame: 'think',
       }),
     ).toBeNull();
   });
@@ -698,7 +738,7 @@ describe('the word-order pool', () => {
         const verb = exercise.parts.find((item) => item.role === 'verb');
         if (!subject || !verb) continue;
         if (exercise.structure === 'modal') {
-          expect(['can', 'must'], exercise.id).toContain(verb.tokens[0]);
+          expect(['can', 'must', 'want', 'wants', 'would'], exercise.id).toContain(verb.tokens[0]);
           continue;
         }
         const singular = !['I', 'you', 'we', 'they'].includes(subject.tokens[0]!);
@@ -787,6 +827,14 @@ describe('curated sentences', () => {
     for (const level of levels) expect(counts[level], level).toBeGreaterThanOrEqual(5);
     for (const level of ['b2', 'c1', 'c2'] as const) expect(counts[level], level).toBeGreaterThanOrEqual(15);
     const ids = levels.flatMap((level) => curatedExercises('de', level).map((exercise) => exercise.id));
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it('has a solid set of English sentences on every level too, comparable with German', () => {
+    const counts = Object.fromEntries(levels.map((level) => [level, curatedExercises('en', level).length]));
+    for (const level of levels) expect(counts[level], level).toBeGreaterThanOrEqual(15);
+    for (const level of ['b1', 'b2', 'c1', 'c2'] as const) expect(counts[level], level).toBeGreaterThanOrEqual(20);
+    const ids = levels.flatMap((level) => curatedExercises('en', level).map((exercise) => exercise.id));
     expect(new Set(ids).size).toBe(ids.length);
   });
 });
