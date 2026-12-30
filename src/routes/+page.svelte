@@ -884,60 +884,15 @@
     border-radius: 50% 46% 52% 48% / 48% 52% 46% 50%;
     background: var(--paper);
     color: var(--clay);
-    animation:
-      home-today-glow 2.8s ease-in-out infinite,
-      homeIconBob 3s ease-in-out infinite;
-    will-change: transform;
-  }
-  .home-today.needs-practice .home-today-icon {
-    animation:
-      home-today-glow 2.8s ease-in-out infinite,
-      homeIconHeartbeat 1.8s ease-in-out infinite;
   }
   @media (hover: hover) {
     .home-today.needs-practice:hover {
       animation: none;
     }
   }
-  @keyframes homeIconHeartbeat {
-    0%,
-    100% {
-      transform: scale(1);
-    }
-    14% {
-      transform: scale(1.12);
-    }
-    28% {
-      transform: scale(1);
-    }
-    42% {
-      transform: scale(1.08);
-    }
-    56% {
-      transform: scale(1);
-    }
-  }
   .home-today-icon :global(svg) {
     width: 1.3rem;
     height: 1.3rem;
-  }
-  @keyframes home-today-glow {
-    0%,
-    100% {
-      box-shadow: 0 0 0 0 rgba(230, 165, 39, 0);
-    }
-    50% {
-      box-shadow: 0 0 0 0.35rem rgba(230, 165, 39, 0.35);
-    }
-  }
-  @keyframes homeIconBob {
-    0%,
-    100% {
-      transform: translateY(0);
-    }
-    50% {
-      transform: translateY(-3px);
-    }
   }
   .home-today-copy {
     display: grid;

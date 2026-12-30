@@ -76,6 +76,7 @@ translated.
 
 #### home
 
+- The compass icon in the Today card stays still instead of pulsing and bobbing
 - The letters above the group picture are no longer cut off on wide screens
 
 #### play
