@@ -18950,4 +18950,1524 @@ export const germanStories: Story[] = [
       },
     ],
   },
+  {
+    id: 'a1-german-kuchenbus',
+    level: 'a1',
+    scene: 'station',
+    cast: ['mia', 'oma'],
+    languages: ['de'],
+    title: german('Der Kuchen im Bus'),
+    beats: [
+      {
+        kind: 'narration',
+        text: german(
+          'Mia hat einen Apfelkuchen gebacken. Sie möchte den Kuchen zu ihrer Freundin Lena bringen. Oma begleitet sie zur Bushaltestelle.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'oma',
+        text: german('Der Kuchen sieht sehr gut aus. Aber halte die Dose fest, der Bus fährt schnell um die Ecke.'),
+      },
+      { kind: 'line', speaker: 'mia', text: german('Keine Sorge, Oma. Ich halte die Dose mit beiden Händen.') },
+      {
+        kind: 'narration',
+        text: german('Der Bus kommt. Mia und Oma steigen ein. Eine Frau mit einem großen Hund sitzt neben der Tür.'),
+      },
+      { kind: 'line', speaker: 'oma', text: german('Guten Morgen! Fährt dieser Bus zum Marktplatz?') },
+      {
+        kind: 'narration',
+        text: german('Der Fahrer nickt. Der Bus fährt los. Mia sieht aus dem Fenster und summt ein Lied.'),
+      },
+      {
+        kind: 'narration',
+        text: german(
+          'Plötzlich bremst der Bus. Die Kuchendose rutscht von Mias Knien. Oma fängt sie mit einer Hand auf.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'mia',
+        mood: 'surprised',
+        text: german('Oma! Das war schnell! Ist der Kuchen noch ganz?'),
+      },
+      {
+        kind: 'line',
+        speaker: 'oma',
+        mood: 'laughing',
+        text: german('Ja, die Dose ist stark und der Kuchen riecht wunderbar.'),
+      },
+      {
+        kind: 'narration',
+        text: german(
+          'Am Marktplatz steigen sie aus. Lena wartet schon. Mia öffnet die Dose, und alle sehen den ganzen Kuchen.',
+        ),
+      },
+      { kind: 'line', speaker: 'mia', mood: 'happy', text: german('Der Kuchen hat die Fahrt überlebt!') },
+      { kind: 'line', speaker: 'oma', text: german('{name}, was backst du am liebsten?') },
+      {
+        kind: 'reply',
+        to: 'oma',
+        options: [
+          german('Ich backe am liebsten Kuchen mit Äpfeln.'),
+          german('Ich backe am liebsten alte Schuhe.'),
+          german('Ich backe nur aus Steinen.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Wen besucht Mia mit dem Kuchen?'),
+        options: [german('Ihre Freundin Lena'), german('Den Bäcker'), german('Herrn Becker')],
+      },
+      {
+        kind: 'question',
+        prompt: german('Wo warten Mia und Oma?'),
+        options: [german('An der Bushaltestelle'), german('Am Flughafen'), german('Im Kino')],
+      },
+      {
+        kind: 'question',
+        prompt: german('Was passiert, als der Bus bremst?'),
+        options: [
+          german('Die Kuchendose rutscht, aber Oma fängt sie auf.'),
+          german('Der Kuchen fällt aus dem Fenster.'),
+          german('Der Bus fährt rückwärts.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Wer wartet am Marktplatz?'),
+        options: [german('Lena'), german('Oma'), german('Der Busfahrer')],
+      },
+      {
+        kind: 'question',
+        prompt: german('Wie ist der Kuchen am Ende?'),
+        options: [german('Ganz und noch in der Dose'), german('Verbrannt und schwarz'), german('Im Bus vergessen')],
+      },
+    ],
+  },
+  {
+    id: 'a1-german-hund-frieda',
+    level: 'a1',
+    scene: 'park',
+    cast: ['tom', 'oma'],
+    languages: ['de'],
+    title: german('Frieda und der Ball'),
+    beats: [
+      {
+        kind: 'narration',
+        text: german(
+          'Tom und Oma sitzen im Park auf einer Bank. Neben ihnen liegt der Hund Frieda von Frau Koch. Frieda ist braun und sehr neugierig.',
+        ),
+      },
+      { kind: 'line', speaker: 'tom', text: german('Sieh mal, Frieda hat einen roten Ball in der Schnauze!') },
+      {
+        kind: 'line',
+        speaker: 'oma',
+        text: german('Der Ball gehört bestimmt einem Kind. Wir fangen Frieda und suchen das Kind.'),
+      },
+      {
+        kind: 'narration',
+        text: german('Frieda will nicht kommen. Sie läuft um die Bank und wedelt mit dem Schwanz. Tom lacht.'),
+      },
+      { kind: 'line', speaker: 'tom', text: german('Frieda, bleib stehen! Wir möchten nur den Ball sehen.') },
+      {
+        kind: 'narration',
+        text: german(
+          'Oma hat eine Idee. Sie nimmt ein Stück Brot aus ihrer Tasche und legt es auf den Boden. Frieda kommt sofort.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'oma',
+        mood: 'happy',
+        text: german('Gut so, Frieda. Jetzt können wir den Ball nehmen.'),
+      },
+      {
+        kind: 'narration',
+        text: german(
+          'Tom nimmt den Ball. Auf ihm steht ein Name: „Jan“. Ein kleiner Junge kommt gelaufen. Er ist der Sohn von Frau Koch.',
+        ),
+      },
+      { kind: 'line', speaker: 'tom', text: german('Hallo Jan! Ist das dein Ball? Frieda hat ihn gefunden.') },
+      {
+        kind: 'narration',
+        text: german(
+          'Jan strahlt. Er wirft den Ball noch einmal für Frieda. Die Hündin springt hoch in die Luft und fängt ihn.',
+        ),
+      },
+      { kind: 'line', speaker: 'oma', text: german('Jetzt alle zusammen: Frieda ist die beste Ballfängerin im Park!') },
+      { kind: 'line', speaker: 'tom', text: german('{name}, magst du Hunde?') },
+      {
+        kind: 'reply',
+        to: 'tom',
+        options: [
+          german('Ja, ich mag Hunde sehr.'),
+          german('Nein, ich habe Angst vor Fahrrädern.'),
+          german('Hunde sind immer aus Papier.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Wem gehört der Hund Frieda?'),
+        options: [german('Frau Koch und ihrem Sohn Jan'), german('Tom und Oma'), german('Einem Bäcker')],
+      },
+      {
+        kind: 'question',
+        prompt: german('Was hat Frieda in der Schnauze?'),
+        options: [german('Einen roten Ball'), german('Ein Buch'), german('Einen Apfel')],
+      },
+      {
+        kind: 'question',
+        prompt: german('Wie lockt Oma Frieda zu sich?'),
+        options: [german('Mit einem Stück Brot'), german('Mit einem Fahrrad'), german('Mit einer Kiste')],
+      },
+      {
+        kind: 'question',
+        prompt: german('Was macht Jan, als er den Ball bekommt?'),
+        options: [
+          german('Er wirft den Ball noch einmal für Frieda.'),
+          german('Er geht sofort nach Hause.'),
+          german('Er gibt Frieda das Brot.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Wie nennt Oma Frieda am Ende?'),
+        options: [german('Die beste Ballfängerin im Park'), german('Die kleinste Ente'), german('Den schnellsten Bus')],
+      },
+    ],
+  },
+  {
+    id: 'a2-german-nachtwanderung',
+    level: 'a2',
+    scene: 'forest',
+    cast: ['oma', 'kim'],
+    languages: ['de'],
+    title: german('Die Nachtwanderung'),
+    beats: [
+      {
+        kind: 'narration',
+        text: german(
+          'Im Herbst machen Oma und Kim eine Nachtwanderung im Wald. Eine Führerin erklärt den Weg, und alle Kinder tragen Taschenlampen.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'kim',
+        mood: 'curious',
+        text: german('Oma, warum gehen wir im Dunkeln? Man sieht ja fast nichts!'),
+      },
+      {
+        kind: 'line',
+        speaker: 'oma',
+        text: german('Deshalb machen wir es. Wenn man langsamer geht, hört man plötzlich viel mehr.'),
+      },
+      {
+        kind: 'narration',
+        text: german('Die Gruppe läuft durch die Bäume. Die Taschenlampen leuchten nur kleine Kreise auf den Boden.'),
+      },
+      { kind: 'line', speaker: 'kim', text: german('Ich habe Angst im Wald. Was ist, wenn ein Wildschwein kommt?') },
+      {
+        kind: 'line',
+        speaker: 'oma',
+        text: german('Wildschweine wollen keine Menschen treffen. Wir machen leise Geräusche und gehen auf dem Weg.'),
+      },
+      {
+        kind: 'narration',
+        text: german(
+          'Plötzlich ruft die Führerin: „Halt! Hört ihr den Uhu?“ Alle stehen still. Ein tiefes „Hu-huu“ kommt aus den hohen Bäumen.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'kim',
+        mood: 'surprised',
+        text: german('Oh! Das ist ein echter Uhu! Sein Ruf klingt wie ein Fragezeichen.'),
+      },
+      {
+        kind: 'narration',
+        text: german(
+          'Die Führerin zeigt nach oben. Zwischen den Ästen sieht Kim zwei gelbe Augen, die im Licht der Lampe leuchten.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'oma',
+        text: german('Siehst du? Im Wald ist nichts leer. Überall leben Tiere, die am Tag schlafen.'),
+      },
+      {
+        kind: 'narration',
+        text: german(
+          'Am Ende der Wanderung gibt es warmen Kakao im alten Forsthaus. Kim hält die Tasse mit beiden Händen und lächelt.',
+        ),
+      },
+      { kind: 'line', speaker: 'kim', mood: 'happy', text: german('Das war das beste Abenteuer in diesem Jahr.') },
+      { kind: 'line', speaker: 'oma', text: german('{name}, würdest du auch gern bei Nacht in den Wald gehen?') },
+      {
+        kind: 'reply',
+        to: 'oma',
+        options: [
+          german('Ja, aber nur mit einer Lampe und Freunden.'),
+          german('Nein, ich gehe nur am Mittag in den Keller.'),
+          german('Ja, aber ich nehme mein Sofa mit.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Was machen Oma und Kim im Wald?'),
+        options: [german('Eine Nachtwanderung'), german('Ein Picknick am Morgen'), german('Einen Umzug')],
+      },
+      {
+        kind: 'question',
+        prompt: german('Warum gehen sie im Dunkeln?'),
+        options: [
+          german('Weil man dann langsamer geht und mehr hört.'),
+          german('Weil die Sonne zu heiß ist.'),
+          german('Weil der Weg am Tag gesperrt ist.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Wovor hat Kim Angst?'),
+        options: [german('Vor einem Wildschwein'), german('Vor einem Auto'), german('Vor dem Kakao')],
+      },
+      {
+        kind: 'question',
+        prompt: german('Welches Tier hören sie im Wald?'),
+        options: [german('Einen Uhu'), german('Einen Elefanten'), german('Eine Kuh')],
+      },
+      {
+        kind: 'question',
+        prompt: german('Was gibt es am Ende der Wanderung?'),
+        options: [german('Warmen Kakao im Forsthaus'), german('Einen neuen Fernseher'), german('Eine lange Prüfung')],
+      },
+    ],
+  },
+  {
+    id: 'a2-german-waschmaschine',
+    level: 'a2',
+    scene: 'home',
+    cast: ['mia', 'kim', 'robert'],
+    languages: ['de'],
+    title: german('Die kaputte Waschmaschine'),
+    beats: [
+      {
+        kind: 'narration',
+        text: german(
+          'Mia und Kim möchten Wäsche waschen. Mia drückt den Knopf, aber die Waschmaschine macht nur ein leises Klicken.',
+        ),
+      },
+      { kind: 'line', speaker: 'mia', text: german('Oh nein. Sie bleibt stehen. Und der Boden wird schon nass!') },
+      { kind: 'line', speaker: 'kim', text: german('Schnell, zieh den Stecker! Ich hole einen Eimer und Handtücher.') },
+      {
+        kind: 'narration',
+        text: german(
+          'Kim und Mia wischen das Wasser auf. Zum Glück ist es nur ein kleiner See. Dann klingelt das Telefon.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'mia',
+        text: german('Hallo Robert? Unsere Waschmaschine ist kaputt. Kannst du heute vorbeikommen?'),
+      },
+      {
+        kind: 'line',
+        speaker: 'robert',
+        text: german('Ich komme in einer halben Stunde. Macht bitte keine neuen Programme.'),
+      },
+      {
+        kind: 'narration',
+        text: german(
+          'Robert kommt mit einem Werkzeugkoffer. Er öffnet die Rückseite der Maschine und schaut lange auf den Schlauch.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'robert',
+        text: german('Der Schlauch ist alt und hat ein Loch. Das Wasser läuft aus dem Behälter.'),
+      },
+      {
+        kind: 'line',
+        speaker: 'kim',
+        text: german('Können wir das reparieren oder müssen wir eine neue Maschine kaufen?'),
+      },
+      {
+        kind: 'line',
+        speaker: 'robert',
+        text: german('Wir brauchen nur einen neuen Schlauch. Das kostet weniger als ein Mittagessen.'),
+      },
+      {
+        kind: 'narration',
+        text: german(
+          'Robert tauscht den Schlauch aus. Mia und Kim geben die nasse Wäsche in den Trockner. Nach einer Stunde läuft die Maschine wieder.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'mia',
+        mood: 'happy',
+        text: german('Danke, Robert! Du hast unsere Maschine und den Abend gerettet.'),
+      },
+      {
+        kind: 'line',
+        speaker: 'robert',
+        text: german('Gern. Und merkt euch: Ein Schlauch ist kein Grund für eine neue Maschine.'),
+      },
+      { kind: 'line', speaker: 'kim', text: german('{name}, was machst du, wenn ein Gerät zu Hause kaputtgeht?') },
+      {
+        kind: 'reply',
+        to: 'kim',
+        options: [
+          german('Ich frage jemanden, der es reparieren kann.'),
+          german('Ich werfe es sofort aus dem Fenster.'),
+          german('Ich singe ihm ein Lied und warte.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Was ist mit der Waschmaschine?'),
+        options: [
+          german('Sie macht ein Klicken und bleibt stehen.'),
+          german('Sie wird plötzlich ein Fahrrad.'),
+          german('Sie kocht Suppe.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Was machen Mia und Kim zuerst?'),
+        options: [
+          german('Sie ziehen den Stecker und wischen das Wasser auf.'),
+          german('Sie kaufen eine neue Maschine.'),
+          german('Sie rufen die Feuerwehr.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Wer kommt zur Hilfe?'),
+        options: [german('Robert'), german('Herr Becker'), german('Oma')],
+      },
+      {
+        kind: 'question',
+        prompt: german('Was ist kaputt?'),
+        options: [german('Ein alter Schlauch'), german('Die Küchentür'), german('Der Trockner und das Sofa')],
+      },
+      {
+        kind: 'question',
+        prompt: german('Was sagt Robert am Ende?'),
+        options: [
+          german('Ein Schlauch ist kein Grund für eine neue Maschine.'),
+          german('Die Maschine ist zu alt zum Reparieren.'),
+          german('Wir müssen alles wegwerfen.'),
+        ],
+      },
+    ],
+  },
+  {
+    id: 'b1-german-fahrradspur',
+    level: 'b1',
+    scene: 'town',
+    cast: ['leo', 'jana'],
+    languages: ['de'],
+    title: german('Die Spur am Fluss'),
+    beats: [
+      {
+        kind: 'narration',
+        text: german(
+          'Leo und Jana fahren mit dem Fahrrad am Fluss entlang. Auf dem Weg neben der alten Mühle liegt eine schwarze Kameratasche.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'jana',
+        mood: 'curious',
+        text: german('Sieh mal! Die Tasche ist ganz nass. Bestimmt hat sie jemand verloren.'),
+      },
+      {
+        kind: 'line',
+        speaker: 'leo',
+        text: german('Wir dürfen sie nicht einfach mitnehmen. Lass uns die Polizei oder das Fundbüro informieren.'),
+      },
+      {
+        kind: 'narration',
+        text: german(
+          'Jana öffnet die Tasche vorsichtig. Darin liegt eine Kamera und ein Notizbuch. Auf der ersten Seite steht ein Name: „Mila“.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'jana',
+        text: german('Auf dem Foto im Notizbuch ist die alte Brücke zu sehen. Vielleicht wohnt Mila in der Nähe.'),
+      },
+      {
+        kind: 'line',
+        speaker: 'leo',
+        text: german('Vielleicht hat sie ein Café oder ein Geschäft in der Nähe besucht.'),
+      },
+      {
+        kind: 'narration',
+        text: german(
+          'Leo findet im Adressbuch seines Handys einen Eintrag für eine Fotografin mit dem Namen Mila. Sie hat eine kleine Ausstellung im Café am Fluss.',
+        ),
+      },
+      { kind: 'line', speaker: 'leo', mood: 'happy', text: german('Wir gehen ins Café und fragen nach ihr.') },
+      {
+        kind: 'narration',
+        text: german(
+          'Im Café hängt ein Plakat: „Meine Fotos vom Fluss. Heute Abend um sieben.“ Die Frau hinter der Theke nickt, als Leo die Tasche zeigt.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'jana',
+        text: german(
+          'Sie ist heute Morgen mit dem Fahrrad am Fluss gefahren. Die Tasche muss ihr vom Gepäckträger gefallen sein.',
+        ),
+      },
+      {
+        kind: 'narration',
+        text: german(
+          'Mila kommt wenig später. Sie ist erleichtert, als sie die Kamera sieht. Auf der Speicherkarte sind die Fotos für ihre Ausstellung.',
+        ),
+      },
+      { kind: 'line', speaker: 'leo', text: german('Es ist alles da. Nichts ist kaputt.') },
+      {
+        kind: 'line',
+        speaker: 'jana',
+        mood: 'happy',
+        text: german('Und wir sind heute Abend zur Ausstellung eingeladen!'),
+      },
+      { kind: 'line', speaker: 'leo', text: german('{name}, was würdest du tun, wenn du eine fremde Tasche findest?') },
+      {
+        kind: 'reply',
+        to: 'leo',
+        options: [
+          german('Ich würde sie ins Fundbüro bringen oder nach dem Besitzer suchen.'),
+          german('Ich würde sie ohne Nachricht behalten.'),
+          german('Ich würde sie in den Fluss werfen.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Was finden Leo und Jana am Fluss?'),
+        options: [german('Eine schwarze Kameratasche'), german('Ein Fahrrad ohne Räder'), german('Einen Briefkasten')],
+      },
+      {
+        kind: 'question',
+        prompt: german('Warum öffnen sie die Tasche nur vorsichtig?'),
+        options: [
+          german('Sie wollen den Inhalt prüfen, ohne fremdes Eigentum zu beschädigen.'),
+          german('Weil die Tasche aus Papier ist.'),
+          german('Weil sie keine Hände haben.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Woran erkennen sie, dass Mila Fotografin ist?'),
+        options: [
+          german('An der Kamera, dem Notizbuch und der Ausstellung im Café.'),
+          german('An ihrem Fahrradhelm.'),
+          german('An einem Brief an die Polizei.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Was hätte mit den Fotos passieren können?'),
+        options: [
+          german('Sie wären mit der Kamera verloren gegangen.'),
+          german('Sie wären im Café verbrannt.'),
+          german('Sie wären zu groß geworden.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Was machen Leo und Jana am Abend?'),
+        options: [
+          german('Sie gehen zu Milas Ausstellung.'),
+          german('Sie fahren zurück zur alten Mühle.'),
+          german('Sie kaufen eine neue Kamera.'),
+        ],
+      },
+    ],
+  },
+  {
+    id: 'b1-german-hof-fest',
+    level: 'b1',
+    scene: 'square',
+    cast: ['sabine', 'ali', 'tom'],
+    languages: ['de'],
+    title: german('Das Fest im Hof'),
+    beats: [
+      {
+        kind: 'narration',
+        text: german(
+          'Der Innenhof zwischen den alten Häusern ist grau und voller Fahrräder. Sabine möchte dort im Sommer ein Fest für alle Nachbarn organisieren.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'ali',
+        text: german('Ein Fest im Hof? Das klingt gut. Ich kann meinen Grill mitbringen und Brot backen.'),
+      },
+      {
+        kind: 'line',
+        speaker: 'tom',
+        text: german('Und ich kenne eine Band aus der Nachbarschaft. Sie spielt Jazz und Folk.'),
+      },
+      {
+        kind: 'line',
+        speaker: 'sabine',
+        text: german(
+          'Zuerst brauchen wir die Erlaubnis der Hausverwaltung. Außerdem müssen wir prüfen, ob genug Strom für die Musik vorhanden ist.',
+        ),
+      },
+      {
+        kind: 'narration',
+        text: german(
+          'Sie schreiben einen Brief an alle Hausbewohner. Einige ältere Nachbarn haben Angst vor Lärm bis Mitternacht.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'sabine',
+        text: german(
+          'Wie wäre es, wenn wir um zehn Uhr mit der lauten Musik aufhören und danach nur noch leise Gitarre spielen?',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'ali',
+        mood: 'happy',
+        text: german('Einverstanden. Ich mache außerdem eine lange Tafel mit Speisen aus meinem Laden.'),
+      },
+      {
+        kind: 'narration',
+        text: german(
+          'Am Festtag hängen Laternen zwischen den Fenstern. Kinder malen mit Kreide auf den Boden, und Tom baut eine kleine Bühne aus Paletten.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'tom',
+        text: german(
+          'Die Band kommt um sechs. Bis dahin müssen wir die Kabel sicher unter einer Matte verstecken, damit niemand darüber stolpert.',
+        ),
+      },
+      {
+        kind: 'narration',
+        text: german(
+          'Um sieben Uhr beginnt das Fest. Ali grillt Gemüse und Fladenbrot, und die Nachbarn bringen Salate und Kuchen mit.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'sabine',
+        mood: 'happy',
+        text: german(
+          'Schaut mal! Alle sitzen zusammen: die Kinder, die alten Damen und die Studenten aus dem Haus nebenan.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'ali',
+        text: german('Ein Hof ist erst dann ein Hof, wenn Menschen darin essen und lachen.'),
+      },
+      { kind: 'line', speaker: 'tom', text: german('{name}, welches Essen bringst du zu einem Hoffest mit?') },
+      {
+        kind: 'reply',
+        to: 'tom',
+        options: [
+          german('Ich bringe einen Salat und selbstgemachtes Brot.'),
+          german('Ich bringe nur leere Teller mit.'),
+          german('Ich bringe einen Fernseher ohne Stecker.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Was möchte Sabine im Hof organisieren?'),
+        options: [
+          german('Ein Fest für alle Nachbarn'),
+          german('Einen neuen Parkplatz'),
+          german('Eine Prüfung für die Schule'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Was bringt Ali zum Fest mit?'),
+        options: [german('Grill und Fladenbrot'), german('Eine Bühne aus Paletten'), german('Lautsprecher und Kabel')],
+      },
+      {
+        kind: 'question',
+        prompt: german('Was ist Toms Beitrag?'),
+        options: [
+          german('Er kennt eine Band und baut eine Bühne.'),
+          german('Er schreibt einen Brief an die Hausverwaltung.'),
+          german('Er malt mit Kreide auf den Boden.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Wie lösen sie das Problem mit dem Lärm?'),
+        options: [
+          german('Laute Musik endet um zehn, danach leise Gitarre.'),
+          german('Das Fest findet ohne Musik statt.'),
+          german('Die Nachbarn ziehen für eine Nacht aus.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Was macht das Fest am Ende besonders?'),
+        options: [
+          german('Alle Generationen sitzen zusammen und lachen.'),
+          german('Es regnet die ganze Zeit.'),
+          german('Niemand bringt Essen mit.'),
+        ],
+      },
+    ],
+  },
+  {
+    id: 'b2-german-schule-glocken',
+    level: 'b2',
+    scene: 'school',
+    cast: ['becker', 'sabine'],
+    languages: ['de'],
+    title: german('Die Schule ohne Glocken'),
+    beats: [
+      {
+        kind: 'narration',
+        text: german(
+          'Die Gesamtschule testet für ein Jahr einen späteren Schulbeginn. Statt um acht Uhr beginnt der Unterricht um neun Uhr; dafür endet die letzte Stunde etwas später.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'becker',
+        text: german(
+          'Die Schlafforschung ist eindeutig: Jugendliche sind am Morgen biologisch später müde und wacher als Erwachsene.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'sabine',
+        text: german(
+          'Aber die Eltern müssen zur Arbeit. Wenn die Kinder erst um neun Uhr anfangen, wer passt vorher auf die Kleinen auf?',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'becker',
+        text: german(
+          'Die Schule öffnet um sieben Uhr mit einem Frühstücksraum und Hausaufgabenhilfe. Niemand muss allein zu Hause bleiben.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'sabine',
+        text: german('Und die Busse? Der Verkehrsbetrieb hat seinen Fahrplan nicht geändert.'),
+      },
+      {
+        kind: 'narration',
+        text: german(
+          'Auf dem Pausenhof hängen Plakate: „Mehr Schlaf, bessere Noten!“ und daneben „Wer bringt mein Kind um acht zur Arbeit?“',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'becker',
+        text: german(
+          'Nach vier Wochen sehen wir erste Zahlen. Die Verspätungen sind um ein Drittel gesunken, und die Schüler essen mehr Frühstück.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'sabine',
+        text: german('Aber die Sportvereine klagen, dass ihre Trainingszeiten später beginnen.'),
+      },
+      {
+        kind: 'line',
+        speaker: 'becker',
+        text: german(
+          'Man kann nicht alle Termine auf einmal ändern. Wichtig ist, dass wir ehrlich auswerten und nicht nur ein Plakat aufhängen.',
+        ),
+      },
+      {
+        kind: 'narration',
+        text: german(
+          'Nach einem Jahr stimmt die Schulkonferenz ab. Der Beginn bleibt bei acht Uhr dreißig, ein Kompromiss zwischen Schlaf und Alltag.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'sabine',
+        mood: 'happy',
+        text: german(
+          'Acht Uhr dreißig ist nicht perfekt, aber es ist eine vernünftige Entscheidung mit Rücksicht auf beide Seiten.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'becker',
+        text: german('Und die Schulglocke klingelt jetzt zwanzig Minuten später ins Leben.'),
+      },
+      { kind: 'line', speaker: 'sabine', text: german('{name}, wann beginnt für dich ein guter Schultag?') },
+      {
+        kind: 'reply',
+        to: 'sabine',
+        options: [
+          german('Wenn ich ausgeschlafen habe und in Ruhe frühstücken konnte.'),
+          german('Wenn ich schon um fünf Uhr in der Schule sitze.'),
+          german('Erst nachmittags, bitte.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Was testet die Schule?'),
+        options: [
+          german('Einen späteren Schulbeginn um neun Uhr'),
+          german('Unterricht am Samstag'),
+          german('Keine Pausen mehr'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Was sagen Eltern, die arbeiten müssen?'),
+        options: [
+          german('Sie fragen, wer die kleineren Kinder vorher betreut.'),
+          german('Sie wollen den Unterricht um sechs Uhr morgens.'),
+          german('Sie fordern längere Sommerferien.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Wie reagiert die Schule auf das Betreuungsproblem?'),
+        options: [
+          german('Sie öffnet um sieben mit Frühstücksraum und Hausaufgabenhilfe.'),
+          german('Sie schließt die Türen um sieben.'),
+          german('Die Kinder bleiben allein zu Hause.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Was zeigen die ersten Ergebnisse nach vier Wochen?'),
+        options: [
+          german('Weniger Verspätungen und mehr Frühstück.'),
+          german('Mehr Fahrradunfälle.'),
+          german('Alle Schüler schlafen im Klassenzimmer.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Welchen Kompromiss beschließt die Schulkonferenz?'),
+        options: [
+          german('Unterrichtsbeginn um acht Uhr dreißig'),
+          german('Unterricht nur am Nachmittag'),
+          german('Rückkehr zum alten Modell um sieben Uhr'),
+        ],
+      },
+    ],
+  },
+  {
+    id: 'b2-german-flussbaden',
+    level: 'b2',
+    scene: 'park',
+    cast: ['jana', 'fritz'],
+    languages: ['de'],
+    title: german('Baden im Fluss?'),
+    beats: [
+      {
+        kind: 'narration',
+        text: german(
+          'Vor dreißig Jahren war das Baden im Fluss verboten: Fabriken leiteten Abwasser hinein. Heute ist das Wasser wieder sauber, und die Gemeinde prüft ein neues Badeufer.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'jana',
+        mood: 'happy',
+        text: german(
+          'Das Wasser ist klar genug, um die Steine zu sehen. Ein Badeplatz am Fluss wäre im Sommer wunderbar.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'fritz',
+        text: german(
+          'Wunderbar für Menschen, gefährlich für Fische. Jedes Jahr kommen mehr Erholungssuchende, und die Ufer werden zertrampelt.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'jana',
+        text: german('Man kann ein Badeufer mit Schwimmzone abgrenzen und die geschützten Bereiche sperren.'),
+      },
+      {
+        kind: 'line',
+        speaker: 'fritz',
+        text: german('Und die Strömung? Der Fluss sieht ruhig aus, aber nach Regen wird er schnell und gefährlich.'),
+      },
+      {
+        kind: 'line',
+        speaker: 'jana',
+        text: german('Dann brauchen wir Warnschilder, Rettungsschwimmer und eine Ampel, die bei Hochwasser rot zeigt.'),
+      },
+      {
+        kind: 'narration',
+        text: german(
+          'Sie organisieren eine öffentliche Begehung. Fachleute messen die Wasserqualität und markieren Stellen mit starker Strömung.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'fritz',
+        text: german(
+          'Die Messung zeigt, dass das Wasser nach starkem Regen Bakterien enthält. Ein Bad in diesen Tagen wäre riskant.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'jana',
+        text: german(
+          'Also keine festen Öffnungszeiten im Sommer, sondern tägliche Proben und eine klare App, die grün oder rot anzeigt.',
+        ),
+      },
+      {
+        kind: 'narration',
+        text: german(
+          'Einige Anwohner beklagen sich über Parkplätze. Die Gemeinde schlägt vor, den Badeplatz nur zu Fuß und mit dem Fahrrad zu erreichen.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'fritz',
+        mood: 'happy',
+        text: german(
+          'Dann bleiben die Ufer frei, und die Kinder lernen gleich, dass sauberes Wasser keine Selbstverständlichkeit ist.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'jana',
+        text: german('{name}, würdest du in einem Fluss baden, wenn das Wasser geprüft ist?'),
+      },
+      {
+        kind: 'reply',
+        to: 'jana',
+        options: [
+          german('Ja, wenn die Messwerte grün zeigen und Rettungsschwimmer da sind.'),
+          german('Nein, ich bade nur in Limonade.'),
+          german('Nur bei Sturm und starkem Regen.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Warum durfte man früher nicht im Fluss baden?'),
+        options: [
+          german('Fabriken leiteten Abwasser hinein.'),
+          german('Der Fluss war ausgetrocknet.'),
+          german('Es gab keine Badehosen.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Was befürchtet Fritz für die Natur?'),
+        options: [
+          german('Die Ufer werden zertrampelt und die Fische gestört.'),
+          german('Die Fische werden zu groß.'),
+          german('Der Fluss fließt rückwärts.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Warum ist der Fluss nach Regen gefährlich?'),
+        options: [
+          german('Er wird schnell und das Wasser kann Bakterien enthalten.'),
+          german('Er wird zu warm.'),
+          german('Er verwandelt sich in Eis.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Wie soll über die Wasserqualität informiert werden?'),
+        options: [
+          german('Durch tägliche Proben und eine App mit grün oder rot.'),
+          german('Durch ein einziges Plakat im Frühling.'),
+          german('Gar nicht, man sieht es ja.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Was schlägt die Gemeinde für die Anreise vor?'),
+        options: [
+          german('Nur zu Fuß oder mit dem Fahrrad'),
+          german('Ein Parkhaus direkt am Wasser'),
+          german('Hubschrauberlandeplatz für jedes Kind'),
+        ],
+      },
+    ],
+  },
+  {
+    id: 'c1-german-lokalzeitung',
+    level: 'c1',
+    scene: 'office',
+    cast: ['sabine', 'simon'],
+    languages: ['de'],
+    title: german('Die letzte Lokalzeitung'),
+    beats: [
+      {
+        kind: 'narration',
+        text: german(
+          'Die Lokalzeitung erscheint seit 140 Jahren. Nun kündigt der Verlag an, die Druckausgabe einzustellen und nur noch eine kleine Redaktion im Internet zu betreiben.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'sabine',
+        text: german(
+          'Wenn die Zeitung verschwindet, erfährt niemand mehr, warum der Busfahrplan geändert wird oder wer im Stadtrat für den neuen Park stimmt.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'simon',
+        text: german(
+          'Lokale Zeitungen sterben nicht aus Neugier, sondern weil Anzeigen ins Internet abgewandert sind. Jede vierte Gemeinde hat keine eigene Redaktion mehr.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'sabine',
+        text: german(
+          'Und was passiert dann? Menschen informieren sich über Facebook-Gruppen, in denen Gerüchte schneller sind als Fakten.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'simon',
+        text: german(
+          'Die Forschung nennt das eine Wüste der Nachrichten. Weniger Kontrolle, mehr Korruption, weniger Menschen, die bei Wahlen mitmachen.',
+        ),
+      },
+      {
+        kind: 'narration',
+        text: german(
+          'Sabine und Simon sitzen im Büro der Redaktion. An der Wand hängt eine alte Schreibmaschine, auf dem Tisch liegen die letzten Leserbriefe.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'sabine',
+        text: german(
+          'Könnten wir die Zeitung als Genossenschaft weiterführen? Das hat in anderen Städten funktioniert.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'simon',
+        text: german(
+          'Dann brauchen wir Leserinnen und Leser, die Anteile kaufen. Aber viele junge Menschen lesen lieber kostenlose Nachrichten auf dem Handy.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'sabine',
+        text: german(
+          'Vielleicht müssen wir aufhören, nur Zeitung zu machen. Wir könnten einen Newsletter, einen Podcast und eine wöchentliche Sprechstunde im Rathaus anbieten.',
+        ),
+      },
+      {
+        kind: 'narration',
+        text: german(
+          'Sie organisieren eine Versammlung im Gemeindesaal. Über hundert Menschen kommen, und viele bringen alte Ausgaben mit Fotos ihrer Familien mit.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'simon',
+        text: german(
+          'Die Leute sagen, sie lesen die Geburtstags- und Sterbeanzeigen. Das sind nicht nur Daten, sondern Erinnerungen.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'sabine',
+        mood: 'happy',
+        text: german(
+          'Wir gründen eine Genossenschaft mit dreihundert Mitgliedern. Die alte Druckmaschine bleibt für Sonderausgaben stehen.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'simon',
+        text: german('{name}, was müsste eine gute lokale Zeitung für dich enthalten?'),
+      },
+      {
+        kind: 'reply',
+        to: 'simon',
+        options: [
+          german('Berichte über Dinge, die wirklich in meiner Straße passieren.'),
+          german('Nur Horoskope und Gewinnspiele.'),
+          german('Nichts; Gerüchte reichen mir.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Was plant der Verlag?'),
+        options: [
+          german('Die Druckausgabe einzustellen und nur noch online zu arbeiten'),
+          german('Die Zeitung zu verkaufen'),
+          german('Ein Fernsehstudio zu bauen'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Warum verschwinden Lokalzeitungen laut Simon?'),
+        options: [
+          german('Anzeigen sind ins Internet abgewandert.'),
+          german('Die Leute können nicht lesen.'),
+          german('Papier ist verboten.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Was ist eine Wüste der Nachrichten?'),
+        options: [
+          german('Ein Ort ohne verlässliche lokale Information.'),
+          german('Eine Wüste ohne Wasser.'),
+          german('Ein Laden ohne Bücher.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Wie wollen Sabine und Simon die Zeitung retten?'),
+        options: [
+          german('Als Genossenschaft mit Lesern und neuen Formaten.'),
+          german('Durch Werbung für Autos.'),
+          german('Durch ein Verbot von sozialen Medien.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Was lesen viele Menschen besonders gern?'),
+        options: [
+          german('Geburtstags- und Sterbeanzeigen'),
+          german('Nur Meldungen über Prominente'),
+          german('Nur Anzeigen für Telefone'),
+        ],
+      },
+    ],
+  },
+  {
+    id: 'c1-german-denkmal',
+    level: 'c1',
+    scene: 'square',
+    cast: ['oma', 'becker'],
+    languages: ['de'],
+    title: german('Das Denkmal für alle?'),
+    beats: [
+      {
+        kind: 'narration',
+        text: german(
+          'Auf dem Marktplatz steht ein Denkmal aus dem 19. Jahrhundert. Es zeigt einen General zu Pferd, der in der Geschichte auch Kriege geführt hat. Nun soll der Platz neu gestaltet werden.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'oma',
+        text: german(
+          'Meine Großmutter erzählte, dass der Platz früher ein Viehmarkt war. Das Denkmal stand damals noch gar nicht.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'becker',
+        text: german(
+          'Ein Denkmal sagt immer mehr über die Zeit aus, in der es errichtet wurde, als über die Person, die es zeigt.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'oma',
+        text: german('Manche wollen es abreißen, andere möchten es beschützen. Ich finde beides zu einfach.'),
+      },
+      {
+        kind: 'line',
+        speaker: 'becker',
+        text: german(
+          'Die Stadt schlägt vor, das Denkmal zu versetzen und eine ausführliche Tafel neben die Figuren zu stellen.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'oma',
+        text: german('Wenn man die Geschichte daneben schreibt, bleibt das Denkmal ein Teil der Debatte.'),
+      },
+      {
+        kind: 'narration',
+        text: german(
+          'In einer Ausstellung im Rathaus hängen Pläne und Fotos. Kinder haben den Platz gemalt, und einige wollen dort lieber einen Spielbrunnen haben.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'becker',
+        text: german(
+          'Wir könnten die freie Fläche für alle öffnen: einen Brunnen, Bäume und ein Denkmal mit Erklärung.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'oma',
+        text: german('Aber wer entscheidet, welche Erklärung dort steht? Ein Text kann auch steif und leer wirken.'),
+      },
+      {
+        kind: 'line',
+        speaker: 'becker',
+        text: german(
+          'Deshalb sollte der Text von Schülerinnen, Historikern und Anwohnern gemeinsam geschrieben werden.',
+        ),
+      },
+      {
+        kind: 'narration',
+        text: german(
+          'Am Ende einigen sich die Bürger auf einen Wettbewerb für eine neue Tafel und einen Platz zum Sitzen. Das Reiterstandbild bleibt, aber nicht mehr allein.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'oma',
+        mood: 'happy',
+        text: german('So wird der Platz kein Museum der Helden, sondern ein Ort, an dem man nachfragen darf.'),
+      },
+      {
+        kind: 'line',
+        speaker: 'becker',
+        text: german('{name}, was würdest du mit einem umstrittenen Denkmal machen?'),
+      },
+      {
+        kind: 'reply',
+        to: 'becker',
+        options: [
+          german('Ich würde es umdeuten und die Geschichte sichtbar erklären.'),
+          german('Ich würde es einfach heimlich morgens abreißen.'),
+          german('Ich würde ein zweites Denkmal daneben setzen, das größer ist.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Was zeigt das Denkmal auf dem Marktplatz?'),
+        options: [german('Einen General zu Pferd'), german('Eine Bäckerin mit Brot'), german('Einen Zug')],
+      },
+      {
+        kind: 'question',
+        prompt: german('Was sagt Becker über Denkmäler?'),
+        options: [
+          german('Sie sagen mehr über ihre Entstehungszeit als über die dargestellte Person.'),
+          german('Sie sind immer harmlos.'),
+          german('Sie wurden alle im 20. Jahrhundert gebaut.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Was schlägt die Stadt vor?'),
+        options: [
+          german('Das Denkmal zu versetzen und mit einer Tafel zu erklären.'),
+          german('Das Denkmal zu verkaufen.'),
+          german('Den Platz zu überdachen.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Warum sagt Oma, dass beides zu einfach ist?'),
+        options: [
+          german('Abreißen oder Bewahren löst die Frage der Erinnerung nicht.'),
+          german('Sie mag weder Pferde noch Denkmäler.'),
+          german('Sie hat die Abstimmung gewonnen.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Was passiert am Ende?'),
+        options: [
+          german('Die Bürger wählen einen Wettbewerb für Tafel und Platzgestaltung.'),
+          german('Das Denkmal wird heimlich gestohlen.'),
+          german('Der Platz wird ein Parkplatz.'),
+        ],
+      },
+    ],
+  },
+  {
+    id: 'c2-german-zeichensprache',
+    level: 'c2',
+    scene: 'library',
+    cast: ['sabine', 'kumar'],
+    languages: ['de'],
+    title: german('Die Sprache der Hände'),
+    beats: [
+      {
+        kind: 'narration',
+        text: german(
+          'In der Stadtbibliothek findet ein Abend über Gebärdensprachen statt. Sabine dolmetscht, und Kumar moderiert die Diskussion über eine neue automatische Übersetzungsapp.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'kumar',
+        text: german(
+          'Die App soll Videos in Echtzeit in Gebärdensprache übersetzen. Das klingt wunderbar, doch viele Gehörlose sind skeptisch.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'sabine',
+        text: german(
+          'Weil Gebärden nicht Wörter für Wörter ersetzen. Eine kleine Bewegung der Augenbrauen kann eine Frage, Ironie oder Höflichkeit ausdrücken.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'kumar',
+        text: german('Die Entwickler sagen, ihre Kamera erkenne schon zweitausend Zeichen mit hoher Genauigkeit.'),
+      },
+      {
+        kind: 'line',
+        speaker: 'sabine',
+        text: german(
+          'Genauigkeit beim Erkennen ist noch nicht Verstehen. Ein Avatar kann dieselbe Gebärde zeigen, aber den Rhythmus und die Mimik falsch setzen.',
+        ),
+      },
+      {
+        kind: 'narration',
+        text: german(
+          'Im Publikum meldet sich eine gehörlose Frau. Sie erzählt, dass sie in der Schule gezwungen wurde, laut zu sprechen, obwohl sie ihre eigene Sprache längst beherrschte.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'kumar',
+        text: german('Welche Rolle spielt die Anerkennung der Gebärdensprache als eigene Sprache?'),
+      },
+      {
+        kind: 'line',
+        speaker: 'sabine',
+        text: german(
+          'Eine rechtliche Rolle! In Deutschland ist die Deutsche Gebärdensprache seit 2002 als Sprache anerkannt. Trotzdem fehlen Dolmetscher an vielen Schulen und Ämtern.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'kumar',
+        text: german(
+          'Die App könnte überall dort helfen, wo kein Mensch Zeit hat. Aber sie darf nicht die einzige Lösung sein, denn Sprachen brauchen Beziehungen.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'sabine',
+        text: german(
+          'Genau. Technik kann eine Brücke sein, aber eine Brücke ohne Menschen auf beiden Seiten bleibt leer.',
+        ),
+      },
+      {
+        kind: 'narration',
+        text: german(
+          'Am Ende beschließt die Bibliothek, die App nur als Ergänzung anzubieten und weiterhin bezahlte Dolmetscher für Veranstaltungen zu engagieren.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'kumar',
+        text: german('Vielleicht ist die beste Übersetzung die, die den Menschen nicht unsichtbar macht.'),
+      },
+      { kind: 'line', speaker: 'sabine', mood: 'happy', text: german('Und die, die zuhört, bevor sie antwortet.') },
+      {
+        kind: 'line',
+        speaker: 'kumar',
+        text: german('{name}, wie können wir im Alltag besser auf gehörlose Menschen zugehen?'),
+      },
+      {
+        kind: 'reply',
+        to: 'kumar',
+        options: [
+          german('Indem wir ihnen direkt ins Gesicht sehen, deutlich sprechen und Geduld haben.'),
+          german('Indem wir sehr laut schreien.'),
+          german('Indem wir sie ignorieren und ihnen Zettel geben.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Worum geht es bei der Diskussion in der Bibliothek?'),
+        options: [
+          german('Um eine App, die Gebärdensprache übersetzen soll'),
+          german('Um eine neue Bibliotheksordnung'),
+          german('Um einen Kurs für Bauchredner'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Warum zweifelt Sabine an der App?'),
+        options: [
+          german('Gebärden umfassen auch Mimik, Rhythmus und Höflichkeit, die schwer zu übersetzen sind.'),
+          german('Sie glaubt, Kameras funktionieren nicht.'),
+          german('Sie versteht die Entwickler nicht.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Was erzählt die gehörlose Frau aus dem Publikum?'),
+        options: [
+          german('Sie musste in der Schule sprechen lernen, obwohl sie ihre Gebärdensprache beherrschte.'),
+          german('Sie hat die App erfunden.'),
+          german('Sie möchte die Bibliothek schließen.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Seit wann ist die Deutsche Gebärdensprache in Deutschland anerkannt?'),
+        options: [german('Seit 2002'), german('Seit 1990'), german('Noch gar nicht')],
+      },
+      {
+        kind: 'question',
+        prompt: german('Wie soll die Bibliothek die App einsetzen?'),
+        options: [
+          german('Nur als Ergänzung, weiterhin mit bezahlten Dolmetschern.'),
+          german('Als einzige Lösung ohne Dolmetscher.'),
+          german('Sie wird verboten.'),
+        ],
+      },
+    ],
+  },
+  {
+    id: 'c2-german-letzter-baecker',
+    level: 'c2',
+    scene: 'town',
+    cast: ['oma', 'tom'],
+    languages: ['de'],
+    title: german('Der letzte Bäcker'),
+    beats: [
+      {
+        kind: 'narration',
+        text: german(
+          'Im Dorf gibt es nur noch eine Bäckerei. Tom steht früh um halb fünf am Ofen, während Oma den Teig mit den Händen formt. Draußen dämmert der Morgen über den Dächern.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'oma',
+        text: german(
+          'Früher gab es hier vier Bäcker. Heute fährt die halbe Gemeinde zwanzig Kilometer zum Supermarkt.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'tom',
+        text: german('Die Fabrik backt Brot in Minuten. Unser Roggenbrot braucht drei Tage Reife.'),
+      },
+      {
+        kind: 'line',
+        speaker: 'oma',
+        text: german('Und trotzdem kommen alte Leute nur wegen des Geruchs von warmem Brot in den Laden.'),
+      },
+      {
+        kind: 'line',
+        speaker: 'tom',
+        text: german('Die junge Generation bestellt online. Wenn wir nicht liefern, verlieren wir auch sie.'),
+      },
+      {
+        kind: 'narration',
+        text: german(
+          'Tom öffnet die Tür zum Laden. Der Backofen wärmt den Raum. Auf dem Tisch liegt ein Brief der Stadt: Eine neue Bäckerei aus der Großstadt will im Supermarkt einen Laden eröffnen.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'oma',
+        text: german('Zwanzig Sorten Brot und keine Handschrift. Aber die Miete ist für uns fast zu hoch.'),
+      },
+      {
+        kind: 'line',
+        speaker: 'tom',
+        text: german(
+          'Vielleicht sollten wir nicht gegen sie kämpfen, sondern unser Handwerk zeigen. Wir könnten Backkurse für Schulen anbieten.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'oma',
+        text: german('Und ein Abonnement mit Brot am Samstag, das die Nachbarn füreinander abholen.'),
+      },
+      {
+        kind: 'narration',
+        text: german(
+          'Am Samstag hängen die Kinder der Grundschule Teigtaschen in die Auslage. Die Eltern kaufen Brot und hören Tom zu, der erklärt, warum der Sauerteig lebt.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'tom',
+        mood: 'happy',
+        text: german(
+          'Der Supermarkt hat den Laden tatsächlich eröffnet. Aber unser Brot verkauft sich besser, weil die Leute wissen, wer es gebacken hat.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'oma',
+        text: german('Ein Dorf braucht nicht nur Getreide, sondern auch einen Ort, an dem man sich trifft.'),
+      },
+      { kind: 'line', speaker: 'tom', text: german('{name}, welches Brot oder Gebäck magst du am liebsten?') },
+      {
+        kind: 'reply',
+        to: 'tom',
+        options: [
+          german('Ich mag schweres Roggenbrot mit Kruste.'),
+          german('Ich mag Luft in Form eines Steins.'),
+          german('Ich esse nur Brotbilder.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Wann arbeitet Tom an der Bäckerei?'),
+        options: [
+          german('Früh um halb fünf am Ofen'),
+          german('Nur am Nachmittag'),
+          german('Von Mitternacht bis drei Uhr'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Wie unterscheidet sich das Dorfbrot vom Supermarktbrot?'),
+        options: [
+          german('Es braucht Tage zur Reife und wird von Hand gemacht.'),
+          german('Es wird in Minuten aus Plastik hergestellt.'),
+          german('Es kommt aus dem Ausland.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Was plant die Großstadt-Bäckerei?'),
+        options: [
+          german('Einen Laden im Supermarkt zu eröffnen.'),
+          german('Die Dorfbäckerei zu kaufen.'),
+          german('Ein Backmuseum zu bauen.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Was machen die Kinder in der Bäckerei?'),
+        options: [
+          german('Sie hängen Teigtaschen in die Auslage und lernen vom Sauerteig.'),
+          german('Sie kaufen den ganzen Supermarkt leer.'),
+          german('Sie schließen die Bäckerei.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Was sagt Oma am Ende über das Dorf?'),
+        options: [
+          german('Es braucht einen Ort, an dem man sich trifft.'),
+          german('Ein Dorf braucht nur einen Parkplatz.'),
+          german('Das Dorf soll alle Bäckereien schließen.'),
+        ],
+      },
+    ],
+  },
 ];

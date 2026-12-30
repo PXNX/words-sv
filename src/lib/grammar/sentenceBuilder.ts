@@ -1445,6 +1445,84 @@ const CURATED: Record<SentenceLanguage, CuratedSentence[]> = {
     { level: 'c2', answers: ['Dem Gutachten zufolge hätte die Sanierung deutlich günstiger ausfallen können.'] },
     { level: 'c2', answers: ['Wer glaubt, eine solche Frage lasse sich mit einer Statistik beantworten, irrt.'] },
     { level: 'c2', answers: ['Ohne dass die Öffentlichkeit davon erfahren hätte, wurde der Vertrag unterzeichnet.'] },
+    {
+      level: 'a1',
+      answers: ['Der Bäcker verkauft warmes Brot.', 'Warmes Brot verkauft der Bäcker.'],
+    },
+    {
+      level: 'a1',
+      answers: ['Am Samstag spielt mein Bruder Fußball.', 'Mein Bruder spielt am Samstag Fußball.'],
+    },
+    {
+      level: 'a1',
+      answers: ['Die Kinder gehen in die Schule.', 'In die Schule gehen die Kinder.'],
+    },
+    {
+      level: 'a1',
+      answers: ['Ich trinke morgens einen Kaffee.', 'Morgens trinke ich einen Kaffee.'],
+    },
+    {
+      level: 'a2',
+      answers: ['Wir haben am Wochenende unsere Freunde besucht.', 'Am Wochenende haben wir unsere Freunde besucht.'],
+    },
+    {
+      level: 'a2',
+      answers: ['Die Lehrerin erklärt uns die neue Aufgabe.', 'Uns erklärt die Lehrerin die neue Aufgabe.'],
+    },
+    {
+      level: 'a2',
+      answers: ['Er möchte im Sommer nach Italien fahren.', 'Im Sommer möchte er nach Italien fahren.'],
+    },
+    {
+      level: 'a2',
+      answers: [
+        'Ich habe meinen Schlüssel in der Tasche gefunden.',
+        'In der Tasche habe ich meinen Schlüssel gefunden.',
+      ],
+    },
+    {
+      level: 'b1',
+      answers: [
+        'Obwohl es stark regnete, gingen die Kinder nach draußen.',
+        'Die Kinder gingen nach draußen, obwohl es stark regnete.',
+      ],
+    },
+    { level: 'b1', answers: ['Mein Nachbar, der aus Polen kommt, spricht vier Sprachen.'] },
+    { level: 'b1', answers: ['Sie fragte mich, warum ich so spät gekommen war.'] },
+    { level: 'b1', answers: ['Je mehr ich lese, desto besser verstehe ich die Texte.'] },
+    { level: 'b2', answers: ['Die Entscheidung, die gestern getroffen wurde, hat viele überrascht.'] },
+    {
+      level: 'b2',
+      answers: ['Dank der neuen Technik sparen wir viel Zeit.', 'Wir sparen dank der neuen Technik viel Zeit.'],
+    },
+    { level: 'b2', answers: ['Es ist wichtig, dass alle die Regeln kennen.'] },
+    { level: 'b2', answers: ['Mir wurde gesagt, dass der Termin verschoben wurde.'] },
+    {
+      level: 'c1',
+      answers: [
+        'Sofern die Finanzierung gesichert ist, beginnt das Projekt im Herbst.',
+        'Das Projekt beginnt im Herbst, sofern die Finanzierung gesichert ist.',
+      ],
+    },
+    { level: 'c1', answers: ['Die Ergebnisse der Studie legen nahe, dass die Maßnahme wirkt.'] },
+    { level: 'c1', answers: ['Anders als erwartet, verlief die Abstimmung friedlich.'] },
+    { level: 'c1', answers: ['Es lässt sich nicht leugnen, dass das System an Grenzen stößt.'] },
+    { level: 'c2', answers: ['Der Vorwurf, die Behörde habe versagt, ist nicht von der Hand zu weisen.'] },
+    {
+      level: 'c2',
+      answers: [
+        'Ungeachtet der Kritik hielt die Ministerin an ihrem Plan fest.',
+        'Die Ministerin hielt ungeachtet der Kritik an ihrem Plan fest.',
+      ],
+    },
+    { level: 'c2', answers: ['Die Folgen der Entscheidung sind erst in Generationen absehbar.'] },
+    {
+      level: 'c2',
+      answers: [
+        'Was immer die Beweggründe des Täters waren, die Tat bleibt unentschuldbar.',
+        'Die Tat bleibt unentschuldbar, was immer die Beweggründe des Täters waren.',
+      ],
+    },
   ],
   en: [
     { level: 'a1', answers: ['I learn English every day.', 'Every day, I learn English.'] },
@@ -1560,6 +1638,78 @@ const CURATED: Record<SentenceLanguage, CuratedSentence[]> = {
     { level: 'c2', answers: ['It is not so much the cost that worries residents as the loss of green space.'] },
     { level: 'c2', answers: ['Having been warned about the storm, the sailors decided to remain in harbour.'] },
     { level: 'c2', answers: ['Under no circumstances should such sensitive information be shared without consent.'] },
+    {
+      level: 'a1',
+      answers: ['The baker sells warm bread every morning.', 'Every morning, the baker sells warm bread.'],
+    },
+    {
+      level: 'a1',
+      answers: ['My brother plays football on Saturdays.', 'On Saturdays, my brother plays football.'],
+    },
+    {
+      level: 'a1',
+      answers: ['The children go to school by bike.', 'By bike, the children go to school.'],
+    },
+    {
+      level: 'a1',
+      answers: ['I drink a cup of coffee every morning.', 'Every morning, I drink a cup of coffee.'],
+    },
+    {
+      level: 'a2',
+      answers: ['We visited our friends at the weekend.', 'At the weekend, we visited our friends.'],
+    },
+    { level: 'a2', answers: ['The teacher explained the new task to us.'] },
+    {
+      level: 'a2',
+      answers: ['He wants to travel to Italy in the summer.', 'In the summer, he wants to travel to Italy.'],
+    },
+    { level: 'a2', answers: ['I found my key in the pocket of my coat.'] },
+    {
+      level: 'b1',
+      answers: [
+        'Although it rained heavily, the children went outside.',
+        'The children went outside, although it rained heavily.',
+      ],
+    },
+    { level: 'b1', answers: ['My neighbour, who comes from Poland, speaks four languages.'] },
+    { level: 'b1', answers: ['She asked me why I had come home so late.'] },
+    { level: 'b1', answers: ['The more I read, the better I understand the texts.'] },
+    { level: 'b2', answers: ['The decision that was made yesterday surprised many people.'] },
+    {
+      level: 'b2',
+      answers: [
+        'Thanks to the new technology, we save a lot of time.',
+        'We save a lot of time thanks to the new technology.',
+      ],
+    },
+    { level: 'b2', answers: ['It is important that everyone knows the rules.'] },
+    { level: 'b2', answers: ['I was told that the meeting had been postponed.'] },
+    {
+      level: 'c1',
+      answers: [
+        'Provided that the funding is secured, the project will start in autumn.',
+        'The project will start in autumn, provided that the funding is secured.',
+      ],
+    },
+    { level: 'c1', answers: ['The findings of the study suggest that the measure is effective.'] },
+    { level: 'c1', answers: ['Contrary to expectations, the vote passed peacefully.'] },
+    { level: 'c1', answers: ['It cannot be denied that the system is reaching its limits.'] },
+    { level: 'c2', answers: ['The accusation that the authority had failed cannot simply be dismissed.'] },
+    {
+      level: 'c2',
+      answers: [
+        'Despite the criticism, the minister stuck to her plan.',
+        'The minister stuck to her plan despite the criticism.',
+      ],
+    },
+    { level: 'c2', answers: ['The consequences of the decision will only become clear to future generations.'] },
+    {
+      level: 'c2',
+      answers: [
+        'Whatever the motives of the offender were, the act remains inexcusable.',
+        'The act remains inexcusable, whatever the motives of the offender were.',
+      ],
+    },
   ],
 };
 
@@ -1629,7 +1779,7 @@ export function orderExercisePool(
   options: PoolOptions = {},
 ): OrderExercise[] {
   const random = options.random ?? seededRandom(`${language}:${level}`);
-  const count = options.count ?? 24;
+  const count = options.count ?? 28;
   const metadata = options.metadata;
   const nounIds = Object.keys(NOUNS).filter((id) => {
     const entry = NOUNS[id]!;
