@@ -27,10 +27,11 @@ export type ReadingText = {
 };
 
 /*
- * One written text per level, deliberately dense: everyday vocabulary at A1 and A2, work and
- * civic life at B1 and B2, and essayistic prose at C1 and C2. Dialogue is part of the prose and
- * carries an explicit speech style (says, shouts, whispers, asks, ...), so the reader always knows
- * who is speaking and how.
+ * Written texts per level, deliberately dense: everyday vocabulary at A1 and A2, work and civic
+ * life at B1 and B2, and essayistic or literary prose at C1 and C2. Each of the base languages
+ * (German and English) has one text per level; newer languages have their own originals. Dialogue
+ * is part of the prose and carries an explicit speech style (says, shouts, whispers, asks, ...),
+ * so the reader always knows who is speaking and how.
  */
 export const readingTexts: ReadingText[] = [
   {
@@ -1599,6 +1600,511 @@ export const readingTexts: ReadingText[] = [
       { prompt: 'Τι πίνει η οικογένεια το πρωί;', options: ['Τσάι', 'Καφέ', 'Νερό'] },
       { prompt: 'Τι αγοράζουν στην αγορά;', options: ['Φρούτα, κρέας και ψωμί', 'Βιβλία και ρούχα', 'Γάλα και τσάι'] },
       { prompt: 'Τι κάνει η Mia το βράδυ;', options: ['Διαβάζει', 'Γράφει', 'Μαγειρεύει'] },
+    ],
+  },
+  {
+    id: 'reading-en-a1-new-neighbour',
+    level: 'a1',
+    scene: 'home',
+    cast: ['mia', 'tom', 'selma', 'oma'],
+    languages: ['en'],
+    title: 'A New Neighbour',
+    subtitle: 'Mia and Tom meet the family next door on a rainy Saturday.',
+    keyWords: ['neighbour', 'rainy', 'umbrella', 'truck', 'box', 'kitchen', 'cake', 'garden', 'tomorrow', 'welcome'],
+    blocks: [
+      { kind: 'heading', text: 'Saturday morning' },
+      {
+        kind: 'paragraph',
+        text: 'It is Saturday morning. Mia and Tom are at home. It is raining and the sky is grey. Mia looks out of the window. A small truck stops in front of the empty house next door.',
+      },
+      {
+        kind: 'paragraph',
+        text: 'A woman, a man and a little girl get out of the truck. They carry boxes into the house. The girl has a red umbrella. She waves at Mia.',
+      },
+      { kind: 'quote', speaker: 'mia', text: 'Good morning! Do you need help? We live next door.', speech: 'call' },
+      {
+        kind: 'quote',
+        speaker: 'selma',
+        text: 'Oh, yes, please! I am Selma. This is my daughter, Lina. We are very tired.',
+        speech: 'sigh',
+      },
+      {
+        kind: 'paragraph',
+        text: 'Tom makes tea, and Mia carries two boxes. The boxes are heavy. One box has books in it, and one box has cups and plates.',
+      },
+      { kind: 'quote', speaker: 'tom', text: 'Where do the books go?', speech: 'ask' },
+      { kind: 'quote', speaker: 'selma', text: 'In the small room next to the kitchen, please.', speech: 'say' },
+      { kind: 'heading', text: 'In the evening' },
+      {
+        kind: 'paragraph',
+        text: 'In the evening, Oma comes to the door. She has a big cake and a warm smile. The new neighbours are happy. They all sit together in the kitchen and eat cake.',
+      },
+      { kind: 'quote', speaker: 'selma', text: 'Thank you! You are very kind neighbours.', speech: 'laugh' },
+      { kind: 'quote', speaker: 'mia', text: 'Come to our garden tomorrow! We can play with Lina.', speech: 'say' },
+    ],
+    questions: [
+      {
+        prompt: 'Where is the truck?',
+        options: ['In front of the house next door', 'In the garden', 'At the station'],
+      },
+      { prompt: 'What does Lina have in her hand?', options: ['A red umbrella', 'A small dog', 'A birthday cake'] },
+      { prompt: 'What does Oma bring in the evening?', options: ['A cake', 'A box of books', 'A bicycle'] },
+    ],
+  },
+  {
+    id: 'reading-en-a2-missing-bicycle',
+    level: 'a2',
+    scene: 'town',
+    cast: ['leo', 'kim', 'hans'],
+    languages: ['en'],
+    title: 'The Missing Bicycle',
+    subtitle: 'Leo’s bicycle disappears from the market square, and the clues lead next door.',
+    keyWords: ['bicycle', 'square', 'bakery', 'workshop', 'note', 'window', 'borrow', 'repair', 'suddenly', 'thank'],
+    blocks: [
+      { kind: 'heading', text: 'After school' },
+      {
+        kind: 'paragraph',
+        text: 'On Tuesday afternoon, Leo rode his bicycle to the market square. He parked it next to the fountain and went to the library. When he came back an hour later, the bicycle was not there.',
+      },
+      {
+        kind: 'paragraph',
+        text: 'Leo looked behind the fountain and under the trees. Nothing. He felt worried because his bicycle was old but very special: his grandfather had given it to him.',
+      },
+      { kind: 'quote', speaker: 'leo', text: 'Kim! Have you seen my bicycle? It was right here!', speech: 'shout' },
+      {
+        kind: 'quote',
+        speaker: 'kim',
+        text: 'No, but I saw Hans from the bakery five minutes ago. He was pushing a blue bicycle towards his workshop.',
+        speech: 'say',
+      },
+      {
+        kind: 'paragraph',
+        text: 'Leo and Kim walked to the bakery. The door was open, and a warm smell of bread filled the street. Hans was cleaning a bicycle wheel.',
+      },
+      { kind: 'quote', speaker: 'hans', text: 'Ah, Leo! Is this your bicycle?', speech: 'ask' },
+      { kind: 'quote', speaker: 'leo', text: 'Yes! Why did you take it?', speech: 'ask' },
+      {
+        kind: 'quote',
+        speaker: 'hans',
+        text: 'Your bicycle was in front of the bakery door, and a delivery van could not pass. I moved it here. I also saw that the front tyre was flat, so I fixed it.',
+        speech: 'say',
+      },
+      {
+        kind: 'paragraph',
+        text: 'Hans gave Leo a small note. “Your bicycle is in the workshop next door,” it said. The note had fallen behind the bakery window, so Leo had not seen it.',
+      },
+      {
+        kind: 'quote',
+        speaker: 'leo',
+        text: 'Thank you, Hans. Next time I will park it at the bike rack.',
+        speech: 'laugh',
+      },
+      { kind: 'paragraph', text: 'Leo rode home on his bicycle. The tyre was perfect again.' },
+    ],
+    questions: [
+      {
+        prompt: 'Where did Leo park his bicycle?',
+        options: ['Next to the fountain', 'Behind the library', 'Inside the bakery'],
+      },
+      {
+        prompt: 'Why did Hans take the bicycle?',
+        options: ['It blocked the bakery door', 'He wanted to sell it', 'Leo asked him to take it'],
+      },
+      {
+        prompt: 'What was wrong with the bicycle?',
+        options: ['The front tyre was flat', 'The bell was broken', 'The colour was old'],
+      },
+    ],
+  },
+  {
+    id: 'reading-en-b1-night-train',
+    level: 'b1',
+    scene: 'station',
+    cast: ['sabine', 'paul', 'jana'],
+    languages: ['en'],
+    title: 'The Night Train to the Coast',
+    subtitle: 'A delayed train, a stormy sky and a stranger who knows more than she says.',
+    keyWords: [
+      'platform',
+      'delay',
+      'announcement',
+      'harbour',
+      'journey',
+      'stranger',
+      'promise',
+      'lighthouse',
+      'courage',
+      'arrive',
+    ],
+    blocks: [
+      { kind: 'heading', text: 'A late departure' },
+      {
+        kind: 'paragraph',
+        text: 'The night train to the coast was supposed to leave at ten o’clock. At ten past ten, the platform was still full of passengers, and the departure board showed a delay of forty minutes.',
+      },
+      {
+        kind: 'quote',
+        speaker: 'sabine',
+        text: 'If the train is late again, we will miss the last bus to the harbour.',
+        speech: 'sigh',
+      },
+      {
+        kind: 'quote',
+        speaker: 'jana',
+        text: 'Do not worry. The bus waits when the train is late. I phoned the station this afternoon.',
+        speech: 'say',
+      },
+      {
+        kind: 'quote',
+        speaker: 'paul',
+        text: 'You phoned? How did you know the train would be late?',
+        speech: 'ask',
+      },
+      {
+        kind: 'paragraph',
+        text: 'Jana smiled and did not answer. She held a small leather bag on her knees and looked at the dark sky through the glass roof.',
+      },
+      { kind: 'heading', text: 'On board' },
+      {
+        kind: 'paragraph',
+        text: 'When the train finally arrived, the three friends found seats next to the window. Rain ran down the glass in thin lines. An old man in a grey coat sat opposite them and read a newspaper without turning the pages.',
+      },
+      {
+        kind: 'quote',
+        speaker: 'paul',
+        text: 'Excuse me, sir. Is the lighthouse near the station open to visitors?',
+        speech: 'ask',
+      },
+      {
+        kind: 'quote',
+        speaker: 'jana',
+        text: 'The lighthouse closed in 1994. But my grandmother kept the key. She was the last keeper on that coast.',
+        speech: 'say',
+      },
+      { kind: 'paragraph', text: 'The old man looked up from his newspaper for the first time.' },
+      {
+        kind: 'quote',
+        speaker: 'jana',
+        text: 'She told me that a light is only useful if someone is watching it.',
+        speech: 'whisper',
+      },
+      { kind: 'heading', text: 'The harbour' },
+      {
+        kind: 'paragraph',
+        text: 'At two in the morning, the train stopped beside the sea. The wind had dropped, and the clouds had moved away from the moon. A bus was waiting in front of the station, exactly as Jana had promised.',
+      },
+      { kind: 'quote', speaker: 'sabine', text: 'You really did know. Thank you, Jana.', speech: 'laugh' },
+      {
+        kind: 'paragraph',
+        text: 'They walked down to the harbour. At the end of the pier, the dark shape of the lighthouse stood against the sky.',
+      },
+    ],
+    questions: [
+      {
+        prompt: 'Why was Sabine worried on the platform?',
+        options: ['They might miss the last bus', 'She had lost her ticket', 'The train was too expensive'],
+      },
+      {
+        prompt: 'What do we learn about Jana’s grandmother?',
+        options: [
+          'She was the last lighthouse keeper',
+          'She worked on the night train',
+          'She lived in the harbour hotel',
+        ],
+      },
+      {
+        prompt: 'How does the story suggest that Jana knew the train would be late?',
+        options: [
+          'She had already checked with the station and bus',
+          'She worked for the railway company',
+          'She had read it in the old man’s newspaper',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'reading-en-b2-repair-cafe',
+    level: 'b2',
+    scene: 'workshop',
+    cast: ['robert', 'becker', 'selma'],
+    languages: ['en'],
+    title: 'The Repair Café',
+    subtitle: 'Why a monthly workshop for broken toasters and torn coats is about more than saving money.',
+    keyWords: [
+      'repair',
+      'volunteer',
+      'workshop',
+      'spare part',
+      'lamp',
+      'sewing machine',
+      'throw away',
+      'donation',
+      'confidence',
+      'sustainable',
+    ],
+    blocks: [
+      {
+        kind: 'paragraph',
+        text: 'Every first Saturday of the month, the community workshop on Market Street opens its doors for a repair café. People bring broken lamps, radios, bicycles, chairs and clothes. Volunteers with tools and experience try to fix them, and visitors stay to watch.',
+      },
+      { kind: 'heading', text: 'More than a free repair' },
+      {
+        kind: 'paragraph',
+        text: 'Robert, a retired electrician, has been a volunteer since the café opened three years ago. He says the most important part of his work is not the screwdriver.',
+      },
+      {
+        kind: 'quote',
+        speaker: 'robert',
+        text: 'People often arrive convinced that their old toaster is worthless. When they see that a loose wire was the only problem, they start to trust their own judgement again. That confidence goes beyond one appliance.',
+        speech: 'say',
+      },
+      {
+        kind: 'paragraph',
+        text: 'According to the European Environment Agency, extending the life of electrical goods by just a few years can significantly reduce electronic waste. Yet manufacturers sometimes make repair difficult by gluing components together or refusing to sell spare parts.',
+      },
+      {
+        kind: 'quote',
+        speaker: 'becker',
+        text: 'This is where the law starts to matter. Consumers should not have to fight for the right to repair what they already own.',
+        speech: 'say',
+      },
+      { kind: 'heading', text: 'A social space' },
+      {
+        kind: 'paragraph',
+        text: 'Selma, who runs the sewing table, points out that the café also creates something that cannot be measured in kilograms of waste avoided. Neighbours who would never meet in the street sit together for an hour, comparing buttons and sharing advice.',
+      },
+      {
+        kind: 'quote',
+        speaker: 'selma',
+        text: 'Some visitors only come for a cup of tea at first. Then they return with a torn jacket, and later they bring a friend who wants to learn how to mend a hem.',
+        speech: 'say',
+      },
+      {
+        kind: 'paragraph',
+        text: 'The café asks for a small donation, but nobody is turned away if they cannot pay. The volunteers emphasise that they cannot fix everything, and that safety always comes first: a damaged heater is not a suitable project for a Saturday morning.',
+      },
+      {
+        kind: 'paragraph',
+        text: 'For Robert, the monthly workshop is a quiet protest against a culture of replacement. He believes that a society which knows how to mend things is also more careful about the resources it uses.',
+      },
+    ],
+    questions: [
+      {
+        prompt: 'What does Robert consider the most valuable result of the repair café?',
+        options: [
+          'People regain confidence in their own judgement',
+          'Visitors save a lot of money on new appliances',
+          'The workshop sells repaired machines',
+        ],
+      },
+      {
+        prompt: 'What obstacle to repair does the text mention?',
+        options: [
+          'Components glued together and unavailable spare parts',
+          'A shortage of volunteers with tools',
+          'Strict laws against repairing heaters',
+        ],
+      },
+      {
+        prompt: 'Why does Selma mention visitors who only come for tea at first?',
+        options: [
+          'To show how the café builds neighbourhood ties',
+          'To prove that the tea is the best in town',
+          'To explain why the café needs more donations',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'reading-en-c1-lighthouse-letter',
+    level: 'c1',
+    scene: 'library',
+    cast: ['oma', 'albert', 'hans'],
+    languages: ['en'],
+    title: 'The Lighthouse Keeper’s Letter',
+    subtitle: 'In an archive on the coast, an unsent letter from 1908 slowly changes what a town remembers.',
+    keyWords: [
+      'archive',
+      'keeper',
+      'manuscript',
+      'correspondence',
+      'reputation',
+      'testimony',
+      'dismiss',
+      'reluctantly',
+      'inevitable',
+      'erasure',
+    ],
+    blocks: [
+      {
+        kind: 'paragraph',
+        text: 'The letter had remained inside a shipping ledger for more than a century. When Hans, the archivist, unfolded it, the paper had thinned to the texture of a leaf and the ink had faded to the colour of weak tea. It was dated November 1908 and addressed to the Board of Trade, though it had clearly never been posted.',
+      },
+      { kind: 'heading', text: 'A disputed night' },
+      {
+        kind: 'paragraph',
+        text: 'That winter, a steamer called the Mary Ann had struck the rocks below the lighthouse during a gale. The official inquiry concluded that the light had failed because the keeper had been asleep. His name had been removed from the harbour records, and for generations the story had been told as a caution against negligence.',
+      },
+      {
+        kind: 'quote',
+        speaker: 'oma',
+        text: 'Everyone in the town knew the story when I was a girl. We were told he drank, that he could not be trusted with a lamp. Nobody asked who had written that down.',
+        speech: 'sigh',
+      },
+      {
+        kind: 'paragraph',
+        text: 'The letter offered a different account. The keeper wrote that he had seen the light fail twice in the preceding month and had reported a cracked lens to the inspector. No repair had been authorised. On the night of the wreck, he had been on the gallery in the rain because he did not trust the machinery to hold.',
+      },
+      { kind: 'heading', text: 'What records remember' },
+      {
+        kind: 'paragraph',
+        text: 'Albert, a local historian, read the letter twice before speaking. He pointed out that it was not proof. It was one man’s testimony, written in his own defence, and it might have been self-serving.',
+      },
+      {
+        kind: 'quote',
+        speaker: 'albert',
+        text: 'But that is precisely why it matters. We treated the inspector’s summary as if it were the whole truth, and we treated this voice as if it did not exist. An archive is never neutral when someone decides whose words are worth keeping.',
+        speech: 'say',
+      },
+      {
+        kind: 'paragraph',
+        text: 'The three of them examined the ledger for letters of reply. There was none. Yet a marginal note in another hand, almost certainly the inspector’s, recommended that the keeper’s complaint be “set aside pending further observation”. The observation had never taken place.',
+      },
+      { kind: 'heading', text: 'A quieter revision' },
+      {
+        kind: 'paragraph',
+        text: 'The town did not rename a street or erect a statue. Instead, Hans displayed the letter beside the official report in the small museum above the archive, with a card explaining that both accounts were incomplete. Visitors were invited to read the documents and draw their own conclusions.',
+      },
+      {
+        kind: 'quote',
+        speaker: 'oma',
+        text: 'It is not that I want a new villain. I would rather live in a town that can admit it was too sure of itself.',
+        speech: 'say',
+      },
+      {
+        kind: 'paragraph',
+        text: 'Albert agreed, cautiously. The past, he suggested, does not become more truthful when we replace one simple story with another. Sometimes the most honest thing a town can do is leave a question open.',
+      },
+    ],
+    questions: [
+      {
+        prompt: 'What was the immediate effect of the 1908 inquiry?',
+        options: [
+          'The keeper was blamed and erased from the records',
+          'The lighthouse was closed for repairs',
+          'The inspector was dismissed from his post',
+        ],
+      },
+      {
+        prompt: 'Why does Albert consider the letter significant?',
+        options: [
+          'It exposes how unquestioned official accounts can silence other voices',
+          'It proves beyond doubt that the keeper was innocent',
+          'It reveals that the steamer was deliberately wrecked',
+        ],
+      },
+      {
+        prompt: 'What can be inferred from the marginal note?',
+        options: [
+          'The keeper’s warning was postponed rather than investigated',
+          'The inspector wrote a full apology',
+          'The Board of Trade ordered a new lens',
+        ],
+      },
+    ],
+  },
+  {
+    id: 'reading-en-c2-unfinished-things',
+    level: 'c2',
+    scene: 'attic',
+    cast: ['simon', 'jana', 'selma'],
+    languages: ['en'],
+    title: 'The Museum of Unfinished Things',
+    subtitle:
+      'An attic exhibition asks whether a work is defined by its completion or by the possibility it keeps alive.',
+    keyWords: [
+      'unfinished',
+      'exhibition',
+      'completion',
+      'possibility',
+      'curator',
+      'fragment',
+      'intention',
+      'provisional',
+      'consecrate',
+      'ambiguity',
+    ],
+    blocks: [
+      {
+        kind: 'paragraph',
+        text: 'The exhibition occupies a single attic above a former printing house. There are no labels beside the objects, only a sentence printed in small type above the stairs: “Every finished thing was once an unfinished one, and every unfinished thing remains, in some sense, a promise.”',
+      },
+      { kind: 'heading', text: 'The appeal of the fragment' },
+      {
+        kind: 'paragraph',
+        text: 'Selma, who curated the collection, has gathered six decades of abandoned projects: a clock without hands, a bridge model spanning only half a table, a notebook whose last page is dated and otherwise blank, a raincoat sewn for a child who was never born, and a set of letters addressed to a house that was never built.',
+      },
+      {
+        kind: 'quote',
+        speaker: 'selma',
+        text: 'People assume an exhibition should explain failure or celebrate persistence. I am interested in neither. I want visitors to notice how much of their own attachment to an object comes from what they imagine it might still become.',
+        speech: 'say',
+      },
+      {
+        kind: 'paragraph',
+        text: 'Simon, who designed the lighting, found the project initially contrived. He argued that completion is not merely the final stage of work but an ethical obligation: a chair that cannot hold weight, a bridge that stops halfway across a river, a medical trial that is abandoned without publishing its data—each leaves others to bear the cost of its indeterminacy.',
+      },
+      {
+        kind: 'quote',
+        speaker: 'simon',
+        text: 'We are seduced by potential because it never has to disappoint us. A finished clock can be wrong; an unfinished one can still be perfect. But institutions cannot run on perfect possibilities. They need decisions.',
+        speech: 'say',
+      },
+      { kind: 'heading', text: 'Between intention and accident' },
+      {
+        kind: 'paragraph',
+        text: 'Jana, a philosopher, suggested that the disagreement rested on a hidden assumption. Both of them spoke as though unfinishedness were a property of the object, when it might be better understood as a relation between the object and the practices that surround it.',
+      },
+      {
+        kind: 'quote',
+        speaker: 'jana',
+        text: 'A fragment in a museum is not the same fragment on a workbench. Once it is framed and lit, the institution does not merely preserve it; it turns incompletion into a kind of aesthetic value. The question is what that transformation allows us to see, and what it quietly forgives.',
+        speech: 'say',
+      },
+      {
+        kind: 'paragraph',
+        text: 'Visitors moved slowly through the room. Some found the raincoat unbearably sentimental; others stopped for a long time before the blank page. Simon conceded that the attic had changed his mind about one thing: the exhibition did not ask him to prefer the unfinished, only to recognise how much of his confidence in completion depended on things he preferred not to examine.',
+      },
+      {
+        kind: 'paragraph',
+        text: 'At the exit, the curator had placed a final object: a small wooden box filled with blank labels and a pencil. Beside it, another sentence invited visitors to write what they would leave unfinished, if they could choose. By the end of the first week, the box was already half full.',
+      },
+    ],
+    questions: [
+      {
+        prompt: 'What is Selma’s main interest in the exhibition?',
+        options: [
+          'How viewers’ attachment depends on imagined potential',
+          'Documenting the historical causes of failed projects',
+          'Proving that unfinished work is superior to finished work',
+        ],
+      },
+      {
+        prompt: 'What ethical concern does Simon raise?',
+        options: [
+          'Unfinished projects can leave others to bear real costs',
+          'Museums should not display objects without labels',
+          'Artists have a duty to destroy abandoned work',
+        ],
+      },
+      {
+        prompt: 'What does Jana suggest about displaying a fragment in a museum?',
+        options: [
+          'Framing it gives incompletion a new aesthetic value',
+          'It proves the object was never meant to be finished',
+          'It removes all ambiguity from the artist’s intention',
+        ],
+      },
     ],
   },
 ];

@@ -24,6 +24,26 @@ describe('story language leaks', () => {
     ]);
   });
 
+  it('catches lowercase leaks in both directions', () => {
+    const story: Story = {
+      id: 'test-lower-leak',
+      level: 'a1',
+      scene: 'home',
+      cast: ['mia'],
+      languages: ['en'],
+      title: { de: 'Test', en: 'Test' } as Story['title'],
+      beats: [{ kind: 'narration', text: { de: 'Test', en: 'Mia visits oma next door.' } as Story['title'] }],
+    };
+    expect(findLanguageLeaks([story])).toMatchObject([{ story: 'test-lower-leak', term: 'oma' }]);
+    const german: Story = {
+      ...story,
+      id: 'test-lower-de-leak',
+      languages: ['de'],
+      beats: [{ kind: 'narration', text: { de: 'Mia sagt please.', en: 'Test' } as Story['title'] }],
+    };
+    expect(findLanguageLeaks([german])).toMatchObject([{ story: 'test-lower-de-leak', term: 'please' }]);
+  });
+
   it('does not scan irrelevant language slots of language-limited stories', () => {
     const story: Story = {
       id: 'test-de-only',

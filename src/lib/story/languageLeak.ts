@@ -6,8 +6,11 @@
  */
 import type { Story, StoryBeat } from './stories';
 
-const ENGLISH_LEAK_TERMS = /\b(Oma|Opa|Muh|Miau|Wuff|Herr|Frau|Danke|Bitte|Hallo|Tschüss|Moin)\b/gu;
-const GERMAN_LEAK_TERMS = /\b(Grandma|Grandpa|Moo|Meow|Woof|Mrs|Mr|Thanks|Please|Hello|Goodbye)\b/gu;
+// Case-insensitive: a lowercase Oma or English please in the wrong language is still a leak.
+const ENGLISH_LEAK_TERMS =
+  /\b(Oma|Opa|Muh|Miau|Wuff|Herr|Frau|Danke|Bitte|Hallo|Tschüss|Moin|Guten|Morgen|Straße|Küche|Wohnung|Bahnhof|Flughafen|Krankenhaus|Geschwister|Großmutter|Großvater|Enkel|Mädchen|Frühstück|Mittagessen|Abendessen|Regenschirm|Zettel|Brötchen|Schlüssel|Fahrrad|Flugzeug)\b/giu;
+const GERMAN_LEAK_TERMS =
+  /\b(Grandma|Grandpa|Grandmother|Grandfather|Moo|Meow|Woof|Mrs|Mr|Thanks|Thank|Please|Hello|Goodbye|Morning|Evening|School|House|Street|Kitchen|Station|Airport|Breakfast|Dinner|Friend|Family|Children|Water|Bread|Coffee|Milk|Apple|Dog|Cat|Country|Garden|Holiday|Weather)\b/giu;
 
 export type LanguageLeak = {
   story: string;

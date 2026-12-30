@@ -9,7 +9,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { TENSE_GAPS } from '../src/lib/grammar/tenseGaps';
-import { curatedExercises } from '../src/lib/grammar/sentenceBuilder';
+import { curatedExercises, matchOrder, orderExercisePool, sentenceTokens } from '../src/lib/grammar/sentenceBuilder';
 import { findLanguageLeaks } from '../src/lib/story/languageLeak';
 import { legacyShortBaseStoryIds, stories } from '../src/lib/story/stories';
 
@@ -99,6 +99,7 @@ for (const story of stories) {
 
 for (const language of ['de', 'en'] as const) {
   const titles = new Map<string, string>();
+  const prompts = new Map<string, string>();
   for (const story of stories) {
     if (story.languages && !story.languages.includes(language)) continue;
     const title = story.title[language]?.trim() ?? '';
@@ -106,6 +107,14 @@ for (const language of ['de', 'en'] as const) {
     const previous = titles.get(title);
     if (previous) error(`story:${story.id}`, `duplicate ${language} title "${title}" (also ${previous})`);
     else titles.set(title, story.id);
+    for (const beat of story.beats) {
+      if (beat.kind !== 'question') continue;
+      const prompt = (beat.prompt[language] ?? '').trim().toLocaleLowerCase();
+      if (!prompt) continue;
+      const owner = prompts.get(prompt);
+      if (owner && owner !== story.id) warning(`story:${story.id}`, 'question prompt repeated in another story');
+      else if (!owner) prompts.set(prompt, story.id);
+    }
   }
 }
 
@@ -127,14 +136,60 @@ for (const gap of TENSE_GAPS) {
 
 for (const language of ['de', 'en'] as const) {
   const ids = new Set<string>();
+  const poolIds = new Map<string, string>();
   for (const level of ['a1', 'a2', 'b1', 'b2', 'c1', 'c2'] as const) {
-    for (const exercise of curatedExercises(language, level)) {
+    const own = curatedExercises(language, level);
+    const ownIds = new Set(own.map((exercise) => exercise.id));
+    for (const exercise of own) {
       const where = `order:${language}:${exercise.id}`;
       if (ids.has(exercise.id)) error(where, 'the same sentence twice');
       ids.add(exercise.id);
       if (exercise.tokens.length < 3) warning(where, 'fewer than three words to order');
       if (!/[.!?]$/u.test(exercise.answers[0]!)) warning(where, 'sentence without end punctuation');
     }
+    const pool = orderExercisePool(language, level);
+    if (pool.length < 10) error(`order-pool:${language}:${level}`, `only ${pool.length} exercises in the default pool`);
+    const generatedStructures = new Map<string, number>();
+    for (const exercise of pool) {
+      const where = `order:${language}:${level}:${exercise.id}`;
+      const previous = poolIds.get(exercise.id);
+      if (previous) error(where, `exercise id also appears in the ${previous} pool`);
+      poolIds.set(exercise.id, level);
+      const expected = [...exercise.tokens]
+        .map((token) => token.toLocaleLowerCase())
+        .sort()
+        .join(' ');
+      for (const answer of exercise.answers) {
+        const actual = [...sentenceTokens(answer)]
+          .map((token) => token.toLocaleLowerCase())
+          .sort()
+          .join(' ');
+        if (actual !== expected) error(where, `answer uses different words: ${answer}`);
+        if (matchOrder(exercise, sentenceTokens(answer)) !== answer)
+          error(where, `answer does not match itself: ${answer}`);
+        if (/\b(muss .*brauchen|will .*verlieren|kann .*finden|must need|happy because .*washes)\b/iu.test(answer))
+          error(where, `implausible sentence: ${answer}`);
+      }
+      if (exercise.structure === 'curated') {
+        if (!ownIds.has(exercise.id)) error(where, `curated sentence from another level appears in the ${level} pool`);
+      } else {
+        generatedStructures.set(exercise.structure, (generatedStructures.get(exercise.structure) ?? 0) + 1);
+      }
+    }
+    for (const id of ownIds) {
+      if (!pool.some((exercise) => exercise.id === id))
+        error(`order-pool:${language}:${level}`, `curated sentence missing from pool: ${id}`);
+    }
+    if (generatedStructures.size > 0) {
+      const counts = [...generatedStructures.values()];
+      if (Math.max(...counts) - Math.min(...counts) > 1)
+        error(
+          `order-pool:${language}:${level}`,
+          `generated structures are unbalanced: ${JSON.stringify([...generatedStructures])}`,
+        );
+    }
+    if ((level === 'c1' || level === 'c2') && generatedStructures.size > 0)
+      error(`order-pool:${language}:${level}`, 'generated A1/A2 sentences appear at C1/C2');
   }
 }
 

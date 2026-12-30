@@ -2305,7 +2305,7 @@ export const englishStories: Story[] = [
         kind: 'line',
         speaker: 'sabine',
         mood: 'happy',
-        text: english('{name}, would you rather trust a fast ferry on a calm sea or a slow ferry in a storm?'),
+        text: english('Would you rather trust a fast ferry on a calm sea or a slow ferry in a storm?'),
       },
       {
         kind: 'reply',
@@ -2940,12 +2940,12 @@ export const englishStories: Story[] = [
       },
       {
         kind: 'line',
-        speaker: 'kumar',
-        text: english('{name}, what would you do if a joke could not be translated word for word?'),
+        speaker: 'mia',
+        text: english('What would you do if a joke could not be translated word for word?'),
       },
       {
         kind: 'reply',
-        to: 'kumar',
+        to: 'mia',
         options: [
           english('I would try to keep the feeling, even if the words change.'),
           english('I would explain it in Morse code.'),
@@ -3891,12 +3891,12 @@ export const englishStories: Story[] = [
       },
       {
         kind: 'line',
-        speaker: 'kumar',
-        text: english('{name}, what is a word in a language you know that English cannot hold in one piece?'),
+        speaker: 'mia',
+        text: english('What is a word in a language you know that English cannot hold in one piece?'),
       },
       {
         kind: 'reply',
-        to: 'kumar',
+        to: 'mia',
         options: [
           english('There is a word for the comfort of a familiar meal after a long journey.'),
           english('No word; all languages are identical.'),
@@ -5210,7 +5210,7 @@ export const englishStories: Story[] = [
           'They swap the boxes and laugh together. The woman invites them for tea in the afternoon, and Kumar promises to bring biscuits.',
         ),
       },
-      { kind: 'line', speaker: 'mia', text: english('{name}, what would you do if you received the wrong parcel?') },
+      { kind: 'line', speaker: 'mia', text: english('What would you do if you received the wrong parcel?') },
       {
         kind: 'reply',
         to: 'mia',
@@ -5892,12 +5892,12 @@ export const englishStories: Story[] = [
       },
       {
         kind: 'line',
-        speaker: 'kumar',
-        text: english('{name}, what would you ask an elder before recording their language?'),
+        speaker: 'becker',
+        text: english('What would you ask an elder before recording their language?'),
       },
       {
         kind: 'reply',
-        to: 'kumar',
+        to: 'becker',
         options: [
           english('Whether they want it recorded and who may listen to it.'),
           english('Whether they know any jokes about the weather.'),
@@ -6863,7 +6863,7 @@ export const englishStories: Story[] = [
       {
         kind: 'line',
         speaker: 'mia',
-        text: english('{name}, when someone is silent, how do you understand what they mean?'),
+        text: english('When someone is silent, how do you understand what they mean?'),
       },
       {
         kind: 'reply',
@@ -8172,12 +8172,12 @@ export const englishStories: Story[] = [
       },
       {
         kind: 'line',
-        speaker: 'kumar',
-        text: english('{name}, what kind of unpaid work do you think society depends on most?'),
+        speaker: 'sabine',
+        text: english('What kind of unpaid work do you think society depends on most?'),
       },
       {
         kind: 'reply',
-        to: 'kumar',
+        to: 'sabine',
         options: [
           english('Looking after children and elderly relatives.'),
           english('Watching advertisements.'),
@@ -8305,12 +8305,12 @@ export const englishStories: Story[] = [
       },
       {
         kind: 'line',
-        speaker: 'kumar',
-        text: english('{name}, if you could save one book, one seed or one song for the future, what would it be?'),
+        speaker: 'oma',
+        text: english('If you could save one book, one seed or one song for the future, what would it be?'),
       },
       {
         kind: 'reply',
-        to: 'kumar',
+        to: 'oma',
         options: [
           english('A story my family tells, written down with all its mistakes.'),
           english('A single receipt from the supermarket.'),

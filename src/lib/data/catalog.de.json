@@ -23644,5 +23644,474 @@
     "levels": ["a1"],
     "definition": "In der Mitte von zwei Dingen oder Personen.",
     "type": "preposition"
+  },
+  "ABWÄGUNG": {
+    "levels": ["c2"],
+    "definition": "Das sorgfältige Vergleichen von Gründen oder Möglichkeiten.",
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die"
+  },
+  "ANMUT": {
+    "levels": ["c2"],
+    "definition": "Eine besondere, natürliche Eleganz in Aussehen oder Bewegung.",
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die"
+  },
+  "ARGWOHN": {
+    "levels": ["c2"],
+    "definition": "Ein leiser Verdacht, dass etwas nicht ehrlich gemeint ist.",
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der"
+  },
+  "AUSPRÄGUNG": {
+    "levels": ["c2"],
+    "definition": "Die besondere Form, in der etwas deutlich hervortritt.",
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die"
+  },
+  "BEHARRLICHKEIT": {
+    "levels": ["c2"],
+    "definition": "Die Eigenschaft, trotz Hindernissen nicht aufzugeben.",
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die"
+  },
+  "BELANG": {
+    "levels": ["c2"],
+    "definition": "Ein Punkt, der für eine Sache wichtig oder relevant ist.",
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der"
+  },
+  "BESCHEIDENHEIT": {
+    "levels": ["c2"],
+    "definition": "Die Haltung, das eigene Können nicht in den Vordergrund zu stellen.",
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die"
+  },
+  "BESCHAFFENHEIT": {
+    "levels": ["c2"],
+    "definition": "Die Art und Weise, wie etwas aufgebaut oder geartet ist.",
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die"
+  },
+  "BESTÄNDIGKEIT": {
+    "levels": ["c2"],
+    "definition": "Die Fähigkeit, über lange Zeit gleich zu bleiben oder anzudauern.",
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die"
+  },
+  "ERMESSEN": {
+    "levels": ["c2"],
+    "definition": "Die Einschätzung, die jemand nach eigenem Urteil vornimmt.",
+    "type": "noun",
+    "genus": "neuter",
+    "article": "das"
+  },
+  "ERÖRTERUNG": {
+    "levels": ["c2"],
+    "definition": "Eine ausführliche schriftliche oder mündliche Untersuchung eines Themas.",
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die"
+  },
+  "FEHLSCHLUSS": {
+    "levels": ["c2"],
+    "definition": "Eine Schlussfolgerung, die aus unzureichenden Gründen abgeleitet wurde.",
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der"
+  },
+  "GEFÜGE": {
+    "levels": ["c2"],
+    "definition": "Die Art, wie verschiedene Teile zu einem Ganzen verbunden sind.",
+    "type": "noun",
+    "genus": "neuter",
+    "article": "das"
+  },
+  "GELTUNG": {
+    "levels": ["c2"],
+    "definition": "Die Anerkennung, die einer Regel oder Aussage zukommt.",
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die"
+  },
+  "HERLEITUNG": {
+    "levels": ["c2"],
+    "definition": "Die schrittweise Erklärung, woher ein Ergebnis oder Begriff stammt.",
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die"
+  },
+  "HINGABE": {
+    "levels": ["c2"],
+    "definition": "Die aufrichtige Bereitschaft, sich einer Sache ganz zu widmen.",
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die"
+  },
+  "INBEGRIFF": {
+    "levels": ["c2"],
+    "definition": "Die vollkommene Verkörperung einer bestimmten Eigenschaft oder Sache.",
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der"
+  },
+  "LÄUTERUNG": {
+    "levels": ["c2"],
+    "definition": "Ein innerer Prozess, durch den jemand klarer oder reifer wird.",
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die"
+  },
+  "LEITBILD": {
+    "levels": ["c2"],
+    "definition": "Ein vorbildhaftes Beispiel, an dem sich eine Entwicklung orientiert.",
+    "type": "noun",
+    "genus": "neuter",
+    "article": "das"
+  },
+  "MUSSE": {
+    "levels": ["c2"],
+    "definition": "Die freie Zeit, in der man ohne Eile etwas tun kann.",
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die"
+  },
+  "NACHHALL": {
+    "levels": ["c2"],
+    "definition": "Die Wirkung, die ein Ereignis noch nachträglich auslöst.",
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der"
+  },
+  "NIEDERGANG": {
+    "levels": ["c2"],
+    "definition": "Der allmähliche Verlust von Bedeutung, Macht oder Erfolg.",
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der"
+  },
+  "NUANCE": {
+    "levels": ["c2"],
+    "definition": "Ein feiner Unterschied in Bedeutung, Ton oder Farbe.",
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die"
+  },
+  "PRÄGNANZ": {
+    "levels": ["c2"],
+    "definition": "Die Fähigkeit, etwas kurz und besonders treffend auszudrücken.",
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die"
+  },
+  "RÜCKHALT": {
+    "levels": ["c2"],
+    "definition": "Die Unterstützung, die jemand durch andere oder eine Gruppe erfährt.",
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der"
+  },
+  "SCHWELLE": {
+    "levels": ["c2"],
+    "definition": "Die untere Begrenzung einer Tür; auch ein Übergang zwischen zwei Zuständen.",
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die"
+  },
+  "SELBSTVERSTÄNDNIS": {
+    "levels": ["c2"],
+    "definition": "Die Vorstellung, die eine Person oder Gruppe von sich selbst hat.",
+    "type": "noun",
+    "genus": "neuter",
+    "article": "das"
+  },
+  "SINNBILD": {
+    "levels": ["c2"],
+    "definition": "Ein Zeichen, das einen größeren Gedanken oder Wert sichtbar macht.",
+    "type": "noun",
+    "genus": "neuter",
+    "article": "das"
+  },
+  "SPANNUNGSFELD": {
+    "levels": ["c2"],
+    "definition": "Ein Bereich, in dem unterschiedliche Kräfte oder Interessen aufeinanderwirken.",
+    "type": "noun",
+    "genus": "neuter",
+    "article": "das"
+  },
+  "TRAGWEITE": {
+    "levels": ["c2"],
+    "definition": "Die Bedeutung und die möglichen Folgen einer Entscheidung.",
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die"
+  },
+  "ÜBERMASS": {
+    "levels": ["c2"],
+    "definition": "Ein Umfang, der deutlich über dem angemessenen Rahmen liegt.",
+    "type": "noun",
+    "genus": "neuter",
+    "article": "das"
+  },
+  "UNBILL": {
+    "levels": ["c2"],
+    "definition": "Unverdiente Härte oder ein ungerechtes Missgeschick.",
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die"
+  },
+  "VERFLECHTUNG": {
+    "levels": ["c2"],
+    "definition": "Die enge Verbindung verschiedener Bereiche oder Interessen.",
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die"
+  },
+  "VERHEISSUNG": {
+    "levels": ["c2"],
+    "definition": "Eine Aussicht auf etwas Gutes, das in der Zukunft liegt.",
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die"
+  },
+  "VERMÄCHTNIS": {
+    "levels": ["c2"],
+    "definition": "Etwas, das jemand nach dem Tod oder Abschied hinterlässt.",
+    "type": "noun",
+    "genus": "neuter",
+    "article": "das"
+  },
+  "WECHSELWIRKUNG": {
+    "levels": ["c2"],
+    "definition": "Der Einfluss, den zwei Dinge wechselseitig aufeinander ausüben.",
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die"
+  },
+  "WESENSZUG": {
+    "levels": ["c2"],
+    "definition": "Eine ausgeprägte Eigenschaft, die den Charakter einer Sache bestimmt.",
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der"
+  },
+  "WIDERHALL": {
+    "levels": ["c2"],
+    "definition": "Eine Reaktion oder Zustimmung, die eine Aussage hervorruft.",
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der"
+  },
+  "ZÄSUR": {
+    "levels": ["c2"],
+    "definition": "Ein deutlicher Einschnitt, der einen Abschnitt beendet und einen neuen beginnt.",
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die"
+  },
+  "ZUGZWANG": {
+    "levels": ["c2"],
+    "definition": "Die Lage, in der jemand zu einer Handlung gezwungen ist.",
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der"
+  },
+  "ZERWÜRFNIS": {
+    "levels": ["c2"],
+    "definition": "Ein ernster Streit, der eine enge Beziehung zerstört.",
+    "type": "noun",
+    "genus": "neuter",
+    "article": "das"
+  },
+  "HERLEITEN": {
+    "levels": ["c2"],
+    "definition": "Etwas schrittweise aus einem Ursprung oder einer Regel erklären.",
+    "type": "verb"
+  },
+  "INNEWOHNEN": {
+    "levels": ["c2"],
+    "definition": "Als Eigenschaft fest mit einer Sache verbunden sein.",
+    "type": "verb"
+  },
+  "OBSIEGEN": {
+    "levels": ["c2"],
+    "definition": "In einem Streit oder Verfahren den Sieg davontragen.",
+    "type": "verb"
+  },
+  "VERNEHMEN": {
+    "levels": ["c2"],
+    "definition": "Etwas mit den Sinnen aufnehmen oder jemanden offiziell befragen.",
+    "type": "verb"
+  },
+  "WIDERFAHREN": {
+    "levels": ["c2"],
+    "definition": "Jemandem geschehen, ohne dass die Person es beeinflussen kann.",
+    "type": "verb"
+  },
+  "ENTBEHREN": {
+    "levels": ["c2"],
+    "definition": "Ohne etwas Bestimmtes auskommen müssen.",
+    "type": "verb"
+  },
+  "ERACHTEN": {
+    "levels": ["c2"],
+    "definition": "Etwas nach reiflicher Überlegung für richtig oder nötig halten.",
+    "type": "verb"
+  },
+  "VERANLASSEN": {
+    "levels": ["c2"],
+    "definition": "Jemanden dazu bringen, etwas Bestimmtes zu tun.",
+    "type": "verb"
+  },
+  "VORHERRSCHEN": {
+    "levels": ["c2"],
+    "definition": "In einem Bereich am häufigsten oder stärksten vertreten sein.",
+    "type": "verb"
+  },
+  "ZUWIDERLAUFEN": {
+    "levels": ["c2"],
+    "definition": "Im Gegensatz zu etwas stehen; einer Absicht entgegenwirken.",
+    "type": "verb"
+  },
+  "INNEHALTEN": {
+    "levels": ["c2"],
+    "definition": "Für einen Moment mit einer Tätigkeit aufhören.",
+    "type": "verb"
+  },
+  "VERWEHREN": {
+    "levels": ["c2"],
+    "definition": "Jemandem etwas untersagen oder den Zugang dazu blockieren.",
+    "type": "verb"
+  },
+  "BEHARRLICH": {
+    "levels": ["c2"],
+    "definition": "Mit großer Ausdauer und ohne nachzugeben.",
+    "type": "adjective"
+  },
+  "BEZEICHNEND": {
+    "levels": ["c2"],
+    "definition": "So typisch für etwas, dass es dessen Wesen gut zeigt.",
+    "type": "adjective"
+  },
+  "EINLEUCHTEND": {
+    "levels": ["c2"],
+    "definition": "Leicht zu verstehen, weil es in sich logisch ist.",
+    "type": "adjective"
+  },
+  "ENTBEHRLICH": {
+    "levels": ["c2"],
+    "definition": "Nicht unbedingt notwendig; verzichtbar.",
+    "type": "adjective"
+  },
+  "FACETTENREICH": {
+    "levels": ["c2"],
+    "definition": "Mit vielen verschiedenen Seiten oder Erscheinungsformen.",
+    "type": "adjective"
+  },
+  "FOLGERICHTIG": {
+    "levels": ["c2"],
+    "definition": "Sich logisch aus dem Vorherigen ergebend.",
+    "type": "adjective"
+  },
+  "GELÄUFIG": {
+    "levels": ["c2"],
+    "definition": "Allgemein bekannt und daher leicht zu verwenden.",
+    "type": "adjective"
+  },
+  "HINDERLICH": {
+    "levels": ["c2"],
+    "definition": "Eine Absicht erschwerend oder blockierend.",
+    "type": "adjective"
+  },
+  "MASSGEBLICH": {
+    "levels": ["c2"],
+    "definition": "Entscheidend für eine Sache; von großer Bedeutung.",
+    "type": "adjective"
+  },
+  "MÜHELOS": {
+    "levels": ["c2"],
+    "definition": "Ohne sichtbare Anstrengung oder Schwierigkeit.",
+    "type": "adjective"
+  },
+  "NAHELIEGEND": {
+    "levels": ["c2"],
+    "definition": "Sich unmittelbar aus der Lage anbietend.",
+    "type": "adjective"
+  },
+  "NEBENSÄCHLICH": {
+    "levels": ["c2"],
+    "definition": "Von geringer Bedeutung; nicht im Zentrum stehend.",
+    "type": "adjective"
+  },
+  "OFFENKUNDIG": {
+    "levels": ["c2"],
+    "definition": "Deutlich zu erkennen und kaum zu bestreiten.",
+    "type": "adjective"
+  },
+  "UNMISSVERSTÄNDLICH": {
+    "levels": ["c2"],
+    "definition": "So deutlich, dass kein Zweifel oder Irrtum möglich bleibt.",
+    "type": "adjective"
+  },
+  "UNWEIGERLICH": {
+    "levels": ["c2"],
+    "definition": "Sich nicht vermeiden lassend; mit Sicherheit.",
+    "type": "adjective"
+  },
+  "VERGEBLICH": {
+    "levels": ["c2"],
+    "definition": "Ohne den erhofften Erfolg; erfolglos.",
+    "type": "adjective"
+  },
+  "RÜCKBLICKEND": {
+    "levels": ["c2"],
+    "definition": "Im Nachhinein betrachtet.",
+    "type": "adverb"
+  },
+  "SCHLECHTHIN": {
+    "levels": ["c2"],
+    "definition": "In höchstem Ausmaß; ohne Einschränkung.",
+    "type": "adverb"
+  },
+  "VORWIEGEND": {
+    "levels": ["c2"],
+    "definition": "Zum größten Teil; überwiegend.",
+    "type": "adverb"
+  },
+  "WOMÖGLICH": {
+    "levels": ["c2"],
+    "definition": "Möglicherweise; vielleicht.",
+    "type": "adverb"
+  },
+  "ZUWEILEN": {
+    "levels": ["c2"],
+    "definition": "Von Zeit zu Zeit; manchmal.",
+    "type": "adverb"
+  },
+  "ZUGLEICH": {
+    "levels": ["c2"],
+    "definition": "Zur gleichen Zeit; gleichzeitig.",
+    "type": "adverb"
+  },
+  "BISWEILEN": {
+    "levels": ["c2"],
+    "definition": "Manchmal; hin und wieder.",
+    "type": "adverb"
+  },
+  "REGENSCHIRM": {
+    "levels": ["a2"],
+    "definition": "Ein zusammenhaltbares Gestell mit Stoff, das vor Regen schützt.",
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der"
   }
 }

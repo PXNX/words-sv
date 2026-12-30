@@ -3554,5 +3554,11 @@
   "zusammenfassen": {
     "type": "verb",
     "definition": "Das Wichtigste in kurzen Worten wiedergeben."
+  },
+  "Regenschirm": {
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der",
+    "definition": "Ein zusammenhaltbares Gestell mit Stoff, das vor Regen schützt."
   }
 }

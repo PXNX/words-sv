@@ -12,5 +12,391 @@
   "wertlos": {
     "definition": "Ohne Wert oder Nutzen.",
     "type": "adjective"
+  },
+  "Abwägung": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Das sorgfältige Vergleichen von Gründen oder Möglichkeiten."
+  },
+  "Anmut": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Eine besondere, natürliche Eleganz in Aussehen oder Bewegung."
+  },
+  "Argwohn": {
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der",
+    "definition": "Ein leiser Verdacht, dass etwas nicht ehrlich gemeint ist."
+  },
+  "Ausprägung": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Die besondere Form, in der etwas deutlich hervortritt."
+  },
+  "Beharrlichkeit": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Die Eigenschaft, trotz Hindernissen nicht aufzugeben."
+  },
+  "Belang": {
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der",
+    "definition": "Ein Punkt, der für eine Sache wichtig oder relevant ist."
+  },
+  "Bescheidenheit": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Die Haltung, das eigene Können nicht in den Vordergrund zu stellen."
+  },
+  "Beschaffenheit": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Die Art und Weise, wie etwas aufgebaut oder geartet ist."
+  },
+  "Beständigkeit": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Die Fähigkeit, über lange Zeit gleich zu bleiben oder anzudauern."
+  },
+  "Ermessen": {
+    "type": "noun",
+    "genus": "neuter",
+    "article": "das",
+    "definition": "Die Einschätzung, die jemand nach eigenem Urteil vornimmt."
+  },
+  "Erörterung": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Eine ausführliche schriftliche oder mündliche Untersuchung eines Themas."
+  },
+  "Fehlschluss": {
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der",
+    "definition": "Eine Schlussfolgerung, die aus unzureichenden Gründen abgeleitet wurde."
+  },
+  "Gefüge": {
+    "type": "noun",
+    "genus": "neuter",
+    "article": "das",
+    "definition": "Die Art, wie verschiedene Teile zu einem Ganzen verbunden sind."
+  },
+  "Geltung": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Die Anerkennung, die einer Regel oder Aussage zukommt."
+  },
+  "Herleitung": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Die schrittweise Erklärung, woher ein Ergebnis oder Begriff stammt."
+  },
+  "Hingabe": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Die aufrichtige Bereitschaft, sich einer Sache ganz zu widmen."
+  },
+  "Inbegriff": {
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der",
+    "definition": "Die vollkommene Verkörperung einer bestimmten Eigenschaft oder Sache."
+  },
+  "Läuterung": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Ein innerer Prozess, durch den jemand klarer oder reifer wird."
+  },
+  "Leitbild": {
+    "type": "noun",
+    "genus": "neuter",
+    "article": "das",
+    "definition": "Ein vorbildhaftes Beispiel, an dem sich eine Entwicklung orientiert."
+  },
+  "Muße": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Die freie Zeit, in der man ohne Eile etwas tun kann."
+  },
+  "Nachhall": {
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der",
+    "definition": "Die Wirkung, die ein Ereignis noch nachträglich auslöst."
+  },
+  "Niedergang": {
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der",
+    "definition": "Der allmähliche Verlust von Bedeutung, Macht oder Erfolg."
+  },
+  "Nuance": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Ein feiner Unterschied in Bedeutung, Ton oder Farbe."
+  },
+  "Prägnanz": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Die Fähigkeit, etwas kurz und besonders treffend auszudrücken."
+  },
+  "Rückhalt": {
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der",
+    "definition": "Die Unterstützung, die jemand durch andere oder eine Gruppe erfährt."
+  },
+  "Schwelle": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Die untere Begrenzung einer Tür; auch ein Übergang zwischen zwei Zuständen."
+  },
+  "Selbstverständnis": {
+    "type": "noun",
+    "genus": "neuter",
+    "article": "das",
+    "definition": "Die Vorstellung, die eine Person oder Gruppe von sich selbst hat."
+  },
+  "Sinnbild": {
+    "type": "noun",
+    "genus": "neuter",
+    "article": "das",
+    "definition": "Ein Zeichen, das einen größeren Gedanken oder Wert sichtbar macht."
+  },
+  "Spannungsfeld": {
+    "type": "noun",
+    "genus": "neuter",
+    "article": "das",
+    "definition": "Ein Bereich, in dem unterschiedliche Kräfte oder Interessen aufeinanderwirken."
+  },
+  "Tragweite": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Die Bedeutung und die möglichen Folgen einer Entscheidung."
+  },
+  "Übermaß": {
+    "type": "noun",
+    "genus": "neuter",
+    "article": "das",
+    "definition": "Ein Umfang, der deutlich über dem angemessenen Rahmen liegt."
+  },
+  "Unbill": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Unverdiente Härte oder ein ungerechtes Missgeschick."
+  },
+  "Verflechtung": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Die enge Verbindung verschiedener Bereiche oder Interessen."
+  },
+  "Verheißung": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Eine Aussicht auf etwas Gutes, das in der Zukunft liegt."
+  },
+  "Vermächtnis": {
+    "type": "noun",
+    "genus": "neuter",
+    "article": "das",
+    "definition": "Etwas, das jemand nach dem Tod oder Abschied hinterlässt."
+  },
+  "Wechselwirkung": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Der Einfluss, den zwei Dinge wechselseitig aufeinander ausüben."
+  },
+  "Wesenszug": {
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der",
+    "definition": "Eine ausgeprägte Eigenschaft, die den Charakter einer Sache bestimmt."
+  },
+  "Widerhall": {
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der",
+    "definition": "Eine Reaktion oder Zustimmung, die eine Aussage hervorruft."
+  },
+  "Zäsur": {
+    "type": "noun",
+    "genus": "feminine",
+    "article": "die",
+    "definition": "Ein deutlicher Einschnitt, der einen Abschnitt beendet und einen neuen beginnt."
+  },
+  "Zugzwang": {
+    "type": "noun",
+    "genus": "masculine",
+    "article": "der",
+    "definition": "Die Lage, in der jemand zu einer Handlung gezwungen ist."
+  },
+  "Zerwürfnis": {
+    "type": "noun",
+    "genus": "neuter",
+    "article": "das",
+    "definition": "Ein ernster Streit, der eine enge Beziehung zerstört."
+  },
+  "herleiten": {
+    "type": "verb",
+    "definition": "Etwas schrittweise aus einem Ursprung oder einer Regel erklären."
+  },
+  "innewohnen": {
+    "type": "verb",
+    "definition": "Als Eigenschaft fest mit einer Sache verbunden sein."
+  },
+  "obsiegen": {
+    "type": "verb",
+    "definition": "In einem Streit oder Verfahren den Sieg davontragen."
+  },
+  "vernehmen": {
+    "type": "verb",
+    "definition": "Etwas mit den Sinnen aufnehmen oder jemanden offiziell befragen."
+  },
+  "widerfahren": {
+    "type": "verb",
+    "definition": "Jemandem geschehen, ohne dass die Person es beeinflussen kann."
+  },
+  "entbehren": {
+    "type": "verb",
+    "definition": "Ohne etwas Bestimmtes auskommen müssen."
+  },
+  "erachten": {
+    "type": "verb",
+    "definition": "Etwas nach reiflicher Überlegung für richtig oder nötig halten."
+  },
+  "veranlassen": {
+    "type": "verb",
+    "definition": "Jemanden dazu bringen, etwas Bestimmtes zu tun."
+  },
+  "vorherrschen": {
+    "type": "verb",
+    "definition": "In einem Bereich am häufigsten oder stärksten vertreten sein."
+  },
+  "zuwiderlaufen": {
+    "type": "verb",
+    "definition": "Im Gegensatz zu etwas stehen; einer Absicht entgegenwirken."
+  },
+  "innehalten": {
+    "type": "verb",
+    "definition": "Für einen Moment mit einer Tätigkeit aufhören."
+  },
+  "verwehren": {
+    "type": "verb",
+    "definition": "Jemandem etwas untersagen oder den Zugang dazu blockieren."
+  },
+  "beharrlich": {
+    "type": "adjective",
+    "definition": "Mit großer Ausdauer und ohne nachzugeben."
+  },
+  "bezeichnend": {
+    "type": "adjective",
+    "definition": "So typisch für etwas, dass es dessen Wesen gut zeigt."
+  },
+  "einleuchtend": {
+    "type": "adjective",
+    "definition": "Leicht zu verstehen, weil es in sich logisch ist."
+  },
+  "entbehrlich": {
+    "type": "adjective",
+    "definition": "Nicht unbedingt notwendig; verzichtbar."
+  },
+  "facettenreich": {
+    "type": "adjective",
+    "definition": "Mit vielen verschiedenen Seiten oder Erscheinungsformen."
+  },
+  "folgerichtig": {
+    "type": "adjective",
+    "definition": "Sich logisch aus dem Vorherigen ergebend."
+  },
+  "geläufig": {
+    "type": "adjective",
+    "definition": "Allgemein bekannt und daher leicht zu verwenden."
+  },
+  "hinderlich": {
+    "type": "adjective",
+    "definition": "Eine Absicht erschwerend oder blockierend."
+  },
+  "maßgeblich": {
+    "type": "adjective",
+    "definition": "Entscheidend für eine Sache; von großer Bedeutung."
+  },
+  "mühelos": {
+    "type": "adjective",
+    "definition": "Ohne sichtbare Anstrengung oder Schwierigkeit."
+  },
+  "naheliegend": {
+    "type": "adjective",
+    "definition": "Sich unmittelbar aus der Lage anbietend."
+  },
+  "nebensächlich": {
+    "type": "adjective",
+    "definition": "Von geringer Bedeutung; nicht im Zentrum stehend."
+  },
+  "offenkundig": {
+    "type": "adjective",
+    "definition": "Deutlich zu erkennen und kaum zu bestreiten."
+  },
+  "unmissverständlich": {
+    "type": "adjective",
+    "definition": "So deutlich, dass kein Zweifel oder Irrtum möglich bleibt."
+  },
+  "unweigerlich": {
+    "type": "adjective",
+    "definition": "Sich nicht vermeiden lassend; mit Sicherheit."
+  },
+  "vergeblich": {
+    "type": "adjective",
+    "definition": "Ohne den erhofften Erfolg; erfolglos."
+  },
+  "rückblickend": {
+    "type": "adverb",
+    "definition": "Im Nachhinein betrachtet."
+  },
+  "schlechthin": {
+    "type": "adverb",
+    "definition": "In höchstem Ausmaß; ohne Einschränkung."
+  },
+  "vorwiegend": {
+    "type": "adverb",
+    "definition": "Zum größten Teil; überwiegend."
+  },
+  "womöglich": {
+    "type": "adverb",
+    "definition": "Möglicherweise; vielleicht."
+  },
+  "zuweilen": {
+    "type": "adverb",
+    "definition": "Von Zeit zu Zeit; manchmal."
+  },
+  "zugleich": {
+    "type": "adverb",
+    "definition": "Zur gleichen Zeit; gleichzeitig."
+  },
+  "bisweilen": {
+    "type": "adverb",
+    "definition": "Manchmal; hin und wieder."
   }
 }

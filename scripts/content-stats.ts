@@ -8,6 +8,7 @@ import { englishStories } from '../src/lib/story/englishStories';
 import { germanStories } from '../src/lib/story/germanStories';
 import { findLanguageLeaks } from '../src/lib/story/languageLeak';
 import { legacyShortBaseStoryIds, stories, type Story } from '../src/lib/story/stories';
+import { readingTexts } from '../src/lib/story/readingTexts';
 
 const asJson = process.argv.includes('--json');
 const languages = ['de', 'en'] as const;
@@ -23,6 +24,14 @@ function countBy<T extends string>(values: readonly T[]): Record<string, number>
   return Object.fromEntries([...values].sort().map((value) => [value, values.filter((item) => item === value).length]));
 }
 
+function storyWords(story: Story, language: 'de' | 'en'): number {
+  return story.beats.reduce((total, beat) => {
+    if (beat.kind !== 'line' && beat.kind !== 'narration') return total;
+    const text = beat.text[language] ?? '';
+    return total + text.split(/\s+/u).filter((word) => /\p{L}/u.test(word)).length;
+  }, 0);
+}
+
 const baseStories = stories.filter((story) => !germanStories.includes(story) && !englishStories.includes(story));
 const legacyShort = new Set<string>(legacyShortBaseStoryIds);
 const storyStats = Object.fromEntries(
@@ -35,6 +44,9 @@ const storyStats = Object.fromEntries(
         const germanOnly = list.filter((story) => germanStories.includes(story));
         const englishOnly = list.filter((story) => englishStories.includes(story));
         const beats = list.map((story) => story.beats.length);
+        const words = list.map((story) => storyWords(story, language));
+        const questions = list.map((story) => story.beats.filter((beat) => beat.kind === 'question').length);
+        const sortedWords = [...words].sort((a, b) => a - b);
         return [
           level,
           {
@@ -48,6 +60,15 @@ const storyStats = Object.fromEntries(
               min: beats.length ? Math.min(...beats) : 0,
               max: beats.length ? Math.max(...beats) : 0,
               total: beats.reduce((sum, count) => sum + count, 0),
+            },
+            words: {
+              min: sortedWords[0] ?? 0,
+              median: sortedWords.length ? sortedWords[Math.floor(sortedWords.length / 2)]! : 0,
+              max: sortedWords.at(-1) ?? 0,
+            },
+            questions: {
+              min: questions.length ? Math.min(...questions) : 0,
+              max: questions.length ? Math.max(...questions) : 0,
             },
           },
         ];
@@ -95,6 +116,41 @@ const titleCounts = (language: 'de' | 'en') => {
   return [...map.entries()].filter(([, count]) => count > 1).map(([title, count]) => ({ title, count }));
 };
 
+const duplicatePrompts = Object.fromEntries(
+  languages.map((language) => {
+    const map = new Map<string, Set<string>>();
+    for (const story of availableStories(language)) {
+      for (const beat of story.beats) {
+        if (beat.kind !== 'question') continue;
+        const prompt = (beat.prompt[language] ?? '').trim().toLocaleLowerCase();
+        if (!prompt) continue;
+        const owners = map.get(prompt) ?? new Set<string>();
+        owners.add(story.id);
+        map.set(prompt, owners);
+      }
+    }
+    return [
+      language,
+      [...map.entries()]
+        .filter(([, owners]) => owners.size > 1)
+        .map(([prompt, owners]) => ({ prompt, stories: [...owners] })),
+    ];
+  }),
+);
+
+const readingStats = Object.fromEntries(
+  languages.map((language) => [
+    language,
+    Object.fromEntries(
+      levels.map((level) => [
+        level,
+        readingTexts.filter((text) => text.level === level && (!text.languages || text.languages.includes(language)))
+          .length,
+      ]),
+    ),
+  ]),
+);
+
 const report = {
   generatedAt: 'deterministic',
   totals: {
@@ -113,6 +169,8 @@ const report = {
   stories: storyStats,
   sentences: sentenceStats,
   duplicateTitles: { de: titleCounts('de'), en: titleCounts('en') },
+  duplicatePrompts,
+  readingTexts: readingStats,
   legacyShortBaseStoryIds: [...legacyShortBaseStoryIds],
   languageLeaks: leaks,
 };
@@ -136,6 +194,8 @@ if (asJson) {
       console.log(
         `  ${level}: ${row.total} (base ${row.base}, German file ${row.germanFile}, ` +
           `English file ${row.englishFile}); beats ${row.beats.min}-${row.beats.max}; ` +
+          `words ${row.words.min}/${row.words.median}/${row.words.max}; questions ${row.questions.min}-${row.questions.max}; ` +
+          `reading texts ${readingStats[language]![level]}; ` +
           `sentences curated ${sentenceStats[language]![level]!.curated}, pool ${sentenceStats[language]![level]!.pool}`,
       );
     }
@@ -156,6 +216,7 @@ if (asJson) {
     return list.length ? list.map((d) => `${d.title} x${d.count}`).join('; ') : 'none';
   };
   console.log(`\nDuplicate titles: de: ${dupsText('de')}; en: ${dupsText('en')}`);
+  console.log(`Duplicate question prompts: de ${duplicatePrompts.de!.length}, en ${duplicatePrompts.en!.length}`);
   if (leaks.length) {
     console.log('\nLanguage leaks:');
     for (const leak of leaks.slice(0, 50))

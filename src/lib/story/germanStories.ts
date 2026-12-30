@@ -577,16 +577,14 @@ export const germanStories: Story[] = [
         kind: 'line',
         speaker: 'mia',
         mood: 'curious',
-        text: german('{name}, hilf Kumar doch mal. Wie heißt es richtig?'),
+        text: german('Wie heißt es richtig?'),
       },
       { kind: 'reply', to: 'mia', options: [german('die Katze'), german('der Katze'), german('das Katze')] },
       {
         kind: 'line',
         speaker: 'kumar',
         mood: 'happy',
-        text: german(
-          'Die Katze! Danke, {name}. Also: Die Katze sitzt auf meinem Heft – und die Katze hat Hunger, glaube ich.',
-        ),
+        text: german('Die Katze! Danke. Also: Die Katze sitzt auf meinem Heft – und die Katze hat Hunger, glaube ich.'),
       },
       {
         kind: 'narration',
@@ -623,13 +621,13 @@ export const germanStories: Story[] = [
       },
       {
         kind: 'line',
-        speaker: 'kumar',
+        speaker: 'tom',
         mood: 'curious',
-        text: german('{name}, du lernst doch auch Deutsch. Wie lernst du neue Wörter?'),
+        text: german('Du lernst doch auch Deutsch. Wie lernst du neue Wörter?'),
       },
       {
         kind: 'reply',
-        to: 'kumar',
+        to: 'tom',
         options: [
           german('Jeden Tag ein bisschen, zum Beispiel zehn Minuten am Morgen.'),
           german('Nur einmal im Jahr, aber dann zehn Stunden lang.'),
@@ -1467,7 +1465,7 @@ export const germanStories: Story[] = [
         kind: 'line',
         speaker: 'mia',
         mood: 'curious',
-        text: german('Und du, {name}? Was ist dein Vorsatz für das neue Jahr?'),
+        text: german('Und du? Was ist dein Vorsatz für das neue Jahr?'),
       },
       {
         kind: 'reply',
@@ -2002,7 +2000,7 @@ export const germanStories: Story[] = [
         speaker: 'fritz',
         mood: 'curious',
         text: german(
-          '{name}, was meinst du: Welches Tier passt zu jemandem, der viel arbeitet und in einer kleinen Wohnung lebt?',
+          'Was meinst du: Welches Tier passt zu jemandem, der viel arbeitet und in einer kleinen Wohnung lebt?',
         ),
       },
       {
@@ -2559,7 +2557,7 @@ export const germanStories: Story[] = [
         kind: 'line',
         speaker: 'kim',
         mood: 'curious',
-        text: german('{name}, Sie sind als Begleitung hier. Haben Sie noch eine Frage zum Verfahren?'),
+        text: german('Gut, dass Sie da sind. Haben Sie noch eine Frage zum Verfahren?'),
       },
       {
         kind: 'reply',
@@ -3142,7 +3140,7 @@ export const germanStories: Story[] = [
         speaker: 'simon',
         mood: 'curious',
         text: german(
-          '{name}, Sie sind unser zweiter Testnutzer. Wenn Sie eine einzige Funktion priorisieren müssten – welche wäre das und warum?',
+          'Sie sind unser zweiter Testnutzer. Wenn Sie eine einzige Funktion priorisieren müssten – welche wäre das und warum?',
         ),
       },
       {
@@ -3519,7 +3517,7 @@ export const germanStories: Story[] = [
         kind: 'line',
         speaker: 'mia',
         mood: 'curious',
-        text: german('{name}, du kennst dich doch ein bisschen aus. Was sollen wir zuerst machen?'),
+        text: german('Du kennst dich doch ein bisschen aus. Was sollen wir zuerst machen?'),
       },
       {
         kind: 'reply',
@@ -4516,7 +4514,7 @@ export const germanStories: Story[] = [
       {
         kind: 'line',
         speaker: 'albert',
-        text: german('Guten Morgen, {name}. Es ist neun Uhr und zwölf Sekunden. Und von Kumar fehlt jede Spur.'),
+        text: german('Guten Morgen. Es ist neun Uhr und zwölf Sekunden. Und von Kumar fehlt jede Spur.'),
       },
       {
         kind: 'narration',
@@ -4552,13 +4550,13 @@ export const germanStories: Story[] = [
       },
       {
         kind: 'line',
-        speaker: 'kumar',
+        speaker: 'albert',
         mood: 'happy',
-        text: german('Currywurst! Endlich etwas mit Curry. {name}, nimmst du deine mit oder ohne Darm?'),
+        text: german('Hier gibt es Currywurst! Willst du deine mit oder ohne Darm?'),
       },
       {
         kind: 'reply',
-        to: 'kumar',
+        to: 'albert',
         options: [
           german('Ohne Darm, bitte, und dazu Pommes.'),
           german('Mit Darm, aber bitte ohne Wurst.'),
@@ -5544,6 +5542,10 @@ export const germanStories: Story[] = [
         text: german('Leider ja. Erst waren es neun Euro, dann neunundvierzig, jetzt achtundfünfzig Euro im Monat.'),
       },
       {
+        kind: 'narration',
+        text: german('Herr Bäuerle schiebt Mia eine Broschüre über den Tresen und tippt weiter.'),
+      },
+      {
         kind: 'line',
         speaker: 'banker',
         text: german('Mit dem Ticket kann man in ganz Deutschland Bus und Bahn fahren. Aber nicht mit dem ICE.'),
@@ -6361,7 +6363,7 @@ export const germanStories: Story[] = [
         kind: 'line',
         speaker: 'kim',
         mood: 'curious',
-        text: german('{name}, du hast doch schon viele Bewerbungen gelesen: Was würdest du im Anschreiben betonen?'),
+        text: german('Du hast doch schon viele Bewerbungen gelesen: Was würdest du im Anschreiben betonen?'),
       },
       {
         kind: 'reply',
@@ -7439,7 +7441,7 @@ export const germanStories: Story[] = [
         kind: 'line',
         speaker: 'robert',
         text: german(
-          'Gute Idee. Ich frage die Hausverwaltung. Aber der Sessel muss bis Freitag verschwinden. Sonst räume ich ihn selbst weg. {name}, du wohnst auch hier. Was schlägst du für den Keller vor?',
+          'Gute Idee. Ich frage die Hausverwaltung. Aber der Sessel muss bis Freitag verschwinden. Sonst räume ich ihn selbst weg. Du wohnst auch hier. Was schlägst du für den Keller vor?',
         ),
       },
       {
@@ -7819,7 +7821,7 @@ export const germanStories: Story[] = [
         speaker: 'kumar',
         mood: 'happy',
         text: german(
-          'Jetzt kann ich endlich durchatmen. Beim nächsten Termin bringe ich alle Kopien doppelt mit. {name}, danke, dass du mich begleitet hast. Was nimmst du von diesem Termin mit?',
+          'Jetzt kann ich endlich durchatmen. Beim nächsten Termin bringe ich alle Kopien doppelt mit. Danke, dass du mich begleitet hast. Was nimmst du von diesem Termin mit?',
         ),
       },
       {
@@ -17975,7 +17977,7 @@ export const germanStories: Story[] = [
       {
         kind: 'line',
         speaker: 'becker',
-        text: german('{name}, wo würdest du ein Theaterstück aufführen, wenn es keine Bühne gäbe?'),
+        text: german('Wo würdest du ein Theaterstück aufführen, wenn es keine Bühne gäbe?'),
       },
       {
         kind: 'reply',
@@ -20286,12 +20288,12 @@ export const germanStories: Story[] = [
       { kind: 'line', speaker: 'sabine', mood: 'happy', text: german('Und die, die zuhört, bevor sie antwortet.') },
       {
         kind: 'line',
-        speaker: 'kumar',
-        text: german('{name}, wie können wir im Alltag besser auf gehörlose Menschen zugehen?'),
+        speaker: 'sabine',
+        text: german('Wie können wir im Alltag besser auf gehörlose Menschen zugehen?'),
       },
       {
         kind: 'reply',
-        to: 'kumar',
+        to: 'sabine',
         options: [
           german('Indem wir ihnen direkt ins Gesicht sehen, deutlich sprechen und Geduld haben.'),
           german('Indem wir sehr laut schreien.'),

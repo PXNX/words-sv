@@ -102,6 +102,29 @@ describe('story corpus', () => {
     expect(fillers).toEqual([]);
   });
 
+  it('keeps the learner name out of stories that play Kumar, so the stand-in cannot talk to itself', () => {
+    const collisions: string[] = [];
+    for (const story of stories) {
+      for (const language of languages) {
+        for (const beat of story.beats) {
+          const texts: string[] = [];
+          if (beat.kind === 'line' || beat.kind === 'narration') texts.push(beat.text[language] ?? '');
+          else if (beat.kind === 'question') {
+            texts.push(beat.prompt[language] ?? '');
+            texts.push(...beat.options.map((option) => option[language] ?? ''));
+          } else texts.push(...beat.options.map((option) => option[language] ?? ''));
+          for (const text of texts) {
+            if (text.includes('{name}') && /Kumar|Кумар/u.test(text))
+              collisions.push(`${story.id}:${language}: ${text}`);
+            if (beat.kind === 'line' && beat.speaker === 'kumar' && text.includes('{name}'))
+              collisions.push(`${story.id}:${language}: Kumar speaks to {name}`);
+          }
+        }
+      }
+    }
+    expect(collisions).toEqual([]);
+  });
+
   it('contains no app-scaffold narration about the learner', () => {
     const hits: string[] = [];
     for (const language of languages) {
