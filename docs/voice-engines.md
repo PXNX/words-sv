@@ -77,7 +77,7 @@ same properties and events whichever engine runs underneath:
   languages always use the browser's recognizer or TinyASR.
 - **TinyASR** (`settings.recognitionEngine`, all app languages): Telegram's TinyASR (library by
   `dkaraush/tinyasr`, Apache-2.0; model packs `TelegramMessenger/TinyASR`, Apache-2.0),
-  a quantized INT4 Zapformer running in WebAssembly in `voice/tinyAsr.worker.ts`. One pack covers
+  a quantized INT4 Zipformer running in WebAssembly in `voice/tinyAsr.worker.ts`. One pack covers
   a language group (30-39 MB per pack plus the shared 1.9 MB Silero VAD; see
   `voice/tinyAsrModels.ts`: `en/ru/uk`, `fr/de`, `es/it/pt`, and one each for `el`, `ar`, `fa`,
   `ja`, `zh`). The engine binary is the single-threaded, SIMD128 build in `static/tinyasr/`
@@ -98,8 +98,9 @@ same properties and events whichever engine runs underneath:
 
 The fallback order in `voice/speechRecognition.ts` is: the chosen engine where it can hear the
 language; then the browser's recognizer; then TinyASR for any language; then Bark for English
-(only when TinyASR cannot run). Explicitly choosing Bark still wins for English. Choosing TinyASR
-or needing it as a fallback downloads the current language's pack through the same
+(only when TinyASR cannot run). Explicitly choosing Bark still wins for English; for any other
+language it prefers the on-device TinyASR when available before falling back to the browser.
+Choosing TinyASR or needing it as a fallback downloads the current language's pack through the same
 `offline/resumableDownload.ts` cache. When a pack or the shared VAD is not cached yet, a speaking
 mode asks for confirmation before downloading it, even on Wi-Fi (the settings page's download
 button is already explicit and shows progress). The worker checks the pinned SHA-256 of the
@@ -120,8 +121,9 @@ utterance, not live.
 
 Bark's four model files and TinyASR's pack + VAD download through
 `offline/resumableDownload.ts` into the Cache API (a broken connection resumes where it stopped)
-and the settings' storage section counts them with the other models; deleting the `tinyasr` group
-removes all downloaded TinyASR languages at once.
+and the settings' storage section counts them with the other models. The TinyASR card deletes the
+current language's pack (a shared pack covers its whole language group); deleting the `tinyasr`
+group in the storage list removes all packs and the shared VAD at once.
 
 ## Pre-recorded engines
 

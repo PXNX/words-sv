@@ -355,3 +355,18 @@ No web query failed or was blocked. Queries run: Day & Bamford ten principles; l
 - No native-speaker copy editor signed off; grammar judgments are mine. The "unverified but plausible" facts in §D need source checks before being labelled errors.
 - The working tree was being modified concurrently by another session during this audit (Oma→Grandma/Meow/Moo fix, `languageLeak.ts`, `content-stats.ts`, `tests/content-language.test.ts`, `painpoints.md` commit 52303421). Stats above use the current corpus structure (string-only Oma fixes do not change counts/beats/word totals materially); re-run `bun scripts/content-stats.ts --json` after parallel work lands.
 - `scripts/content-stats.ts` labels the 42 base entries "multilingual", which includes 3 German-only entries; the corrected effective counts are used in §B. English `readingTexts` has 0 entries and German 1 per level (~250–400 words); if reading texts are part of the intended extensive-reading volume, that is a separate gap worth its own audit.
+
+## Follow-up resolution status (2026-12-30)
+
+- Concrete errors in §D fixed (garage, Fischerboote, müde/wacher, theatre umbrella, cheap parts,
+  old/old, an drei Häusern, learner meta-line, Ali self-reference, windowsill, seed question, eggs,
+  foreign-country non-sequitur, fahrradspur/theaterprobe logic); `b1-banker` narration added.
+- Duplicate titles fixed; 29 legacy short base stories allowlisted with corpus guards; three
+  de-only base stories got real English titles.
+- Kumar/`{name}` collision resolved by removing placeholders from the 20 Kumar stories; corpus
+  test added. Language-leak checker now case-insensitive and broader.
+- English reading texts added for all six levels; `de.c2.json` expanded from 3 to 79 entries;
+  level-fit word/question stats and duplicate-prompt reporting added.
+- Open editorial debt: rewrite/retire the 29 legacy base fillers; English parity (105 vs 217
+  stories); template/absurd-distractor reduction; A1 vocabulary simplification; C1/C2 length and
+  syntax depth; genre/cast/scene expansion; story `keyWords` metadata.

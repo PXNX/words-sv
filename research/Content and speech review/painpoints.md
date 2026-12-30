@@ -1,5 +1,20 @@
-# Pain points
+# Pain points — content and speech review
 
-| ID  | Pain point | Severity | Consequence | State |
-| --- | ---------- | -------- | ----------- | ----- |
-| P1  |            |          |             |       |
+Observed during the 2026-12-30 research pass and the implementation follow-ups.
+
+| ID  | Pain point                                                                                               | Severity | Consequence                                                                                                                                                                           | State                                                                                                  |
+| --- | -------------------------------------------------------------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| P1  | Research subagents deferred writing findings until late exploration finished                             | High     | At the first observation point all three had spent 28-62 tool calls and `findings/` was still empty; work was only recovered by retrying.                                             | Mitigated: findings delivered; future prompts should demand an early stub file.                        |
+| P2  | Initial research subagent runs failed/hit rate limits and had to be retried                              | High     | Extra wall-clock time and some findings only arrived in retry addenda.                                                                                                                | Recorded; retries completed.                                                                           |
+| P3  | Subagents started with zero shared context and re-read the same corpus/config files                      | Medium   | Duplicate 28-62 tool-call explorations and context cost.                                                                                                                              | Mitigated next time by passing corpus stats and bounded slices.                                        |
+| P4  | Deep-research kit scaffold is candidate-record oriented, not a software-review schema                    | Medium   | `data/*.json` stayed empty and findings had to be Markdown notes; `manual-todo`/`painpoints` needed manual reconciliation.                                                            | Fixed for this project: ledger, manual-todo and painpoints populated; no software-review schema added. |
+| P5  | First implementation pass stopped at headline P0/P1 items                                                | High     | Left concrete fixes open: curated copy errors, `de.c2` only 3 words, English reading texts zero, `{name}`/Kumar collision, speech fallback/consent/storage residuals, QA blind spots. | Fixed in follow-up pass (`reports/2026-12-30-followup-implementation-plan.md`).                        |
+| P6  | No live browser/microphone or mobile device in the host session                                          | High     | TinyASR accuracy/perf is only verified in Bun host probe and pure tests.                                                                                                              | Open external validation gate.                                                                         |
+| P7  | Legacy content debt (29 short base fillers, no B1-C2 generated lexicon, corpus-wide CEFR/length targets) | Medium   | Guarded by tests/allowlists and documented; not rewritten in one pass.                                                                                                                | Open content-wave work.                                                                                |
+
+## Process fixes applied
+
+- Findings stub-first rule and bounded slices are documented in root `painpoints.md` §11.6.
+- The review ledger, manual TODO and this retrospective are now populated instead of empty scaffold.
+- Follow-up implementation plan and resolution status are recorded in
+  `reports/2026-12-30-followup-implementation-plan.md`.

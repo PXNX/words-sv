@@ -336,3 +336,17 @@ Additional alternative facts: `SenseVoice` covers zh/en/ja/ko/yue only (3/13 app
 - `https://alphacephei.com/vosk/models`; `https://alphacephei.com/vosk/`; `https://raw.githubusercontent.com/alphacep/vosk-api/master/{README.md,COPYING}`; `https://registry.npmjs.org/vosk-browser` — model sizes/WER/licences, Apache code, npm vosk-browser 0.0.8 (GitHub repo 404).
 - `https://huggingface.co/DataoceanAI/dolphin-base` + README; `https://raw.githubusercontent.com/DataoceanAI/Dolphin/main/languages.md`; `https://huggingface.co/api/models/facebook/mms-1b-all`; `https://huggingface.co/facebook/omniASR-CTC-300M/raw/main/README.md` + tree API — Dolphin/MMS/Omnilingual data and licences.
 - Local verification of commit 39a29eed diff, `static/tinyasr/LICENSE.txt` byte identity, and repo grep for Apache-2.0/GPL.
+
+## Follow-up resolution status (2026-12-30)
+
+- Attribution wording/check finished: `docs/voice-engines.md` typo fixed; `tinyasr:check` asserts
+  Apache-2.0 + Silero VAD MIT + YODAS v3 CC BY 3.0 phrases in README/credits/docs.
+- Lifecycle, restart/timeout reset, runtime SHA-256/language validation, timeouts, PCM transfer,
+  error-message UI and Wi-Fi confirmation from the first implementation pass remain in place.
+- `confirmDownload({ always: true })` now asks per new pack download; Bark chosen for non-English
+  prefers on-device TinyASR before browser; per-language TinyASR cache helpers (`tinyAsrLanguageBytes`,
+  `deleteTinyAsrLanguage`) + tests and a current-language delete action in AI settings added.
+- Open external/UX debt: real browser/microphone E2E and mobile performance/accuracy; inline
+  download progress in speaking modes; automatic fallback to browser on TinyASR init failure;
+  whole-cache `tinyasr` storage group delete remains alongside per-language current-pack delete;
+  language variants/pack choices remain static.

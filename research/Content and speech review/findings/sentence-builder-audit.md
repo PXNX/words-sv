@@ -169,3 +169,14 @@ Invariants to keep: all answers of an exercise have exactly the same token multi
 {"date":"2026-12-30","kind":"negative","target":"article/gender/verb-second canonical outputs","status":"no-defect-found","note":"germanNounPhrase/englishNounPhrase/thirdPerson tables checked; canonical generated sentence tokens well-formed; no wrong article/case found in sampled generated canonical sentences"}
 {"date":"2026-12-30","kind":"source-check","urls":["https://www.duden.de/sprachwissen/sprachratgeber/%E2%80%9Eund%E2%80%9C,-%E2%80%9Enicht-nur-%E2%80%93-sondern-auch%E2%80%9C,-%E2%80%9Esowohl-%E2%80%93-als-auch%E2%80%9C-%E2%80%93-Verb-bei","https://www.duden.de/sprachwissen/sprachratgeber/Das-Komma-vor-wie-und-als","https://deutschegrammatik20.de/komplexer-satz/ubersicht-satzverbindung/satzverbindung-kaum-dass"],"status":"confirmed","note":"Duden proximity rule for nicht nur/sondern auch and comma with als erwartet; kaum dass valid but veraltend"}
 ```
+
+## Follow-up resolution status (2026-12-30)
+
+- P0 copy issues (all five flags + `Wer auch immer ... er irrt sich`) fixed in `sentenceBuilder.ts`.
+- Lexicon levels aligned with vocabulary packs; `Regenschirm` added to `de.a2` + catalog.
+- English `want to` / `would like to` modals and dative + time enabled; curated English cards
+  expanded by 36 entries (now 19/21/24/24/26/27 across A1–C2).
+- Generated pools audited by `scripts/content-qa.ts`; test coverage expanded.
+- Deferred: B1–C2 generated lexicon/structures (C1/C2 remain curated-only; B1/B2 capped), comma
+  tiles, feature metadata for word-order misses (taxonomy has no order feature yet), native-speaker
+  pass over remaining lexical combinations.

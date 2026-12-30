@@ -27,3 +27,13 @@ Deep research project for `words-sv`, as of 2026-12-30.
 ## Method
 
 Research is split across three parallel subagent batches that write their own finding files (per the deep-research skill), with deterministic scripts for corpus counts and code/file citations. The main agent verifies key claims against the repository and upstream sources, writes the synthesis, and records limitations and negatives explicitly. No unverified claim is promoted to fact.
+
+## Delivery status (2026-12-30)
+
+- All three findings files are delivered under `findings/` (with resumed-pass addenda).
+- Final synthesis: `reports/2026-12-30-content-and-speech-review.md`.
+- Implementation follow-up plan and resolution status: `reports/2026-12-30-followup-implementation-plan.md`.
+- Ledger: `data/research-ledger.jsonl`; manual targets/negative evidence: `manual-todo.md`;
+  retrospective: `painpoints.md`.
+- Known limits remain recorded in those files (real browser/mobile testing, native-speaker review,
+  legacy short base stories, B1-C2 generated lexicon).

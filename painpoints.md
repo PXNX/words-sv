@@ -1096,3 +1096,46 @@ spazieren.` and the other audited orders).
   short base stories; updated pool sizes above.
 - Full `bun run check` / `bun run build` were not run locally because available host RAM stayed
   around 1.4 GiB (below the ~4 GiB rule); CI remains the build check.
+
+---
+
+## 16. Follow-up investigation and fixes after the review (2026-12-30)
+
+The user asked where the earlier subagents stopped finding results and to fix the remaining pain
+points. Investigation found both process and code gaps, planned in
+`reports/2026-12-30-followup-implementation-plan.md` and closed as follows:
+
+- **Process artifacts:** the project scaffold's `data/research-ledger.jsonl` was empty,
+  `manual-todo.md` said "none" everywhere, and its `painpoints.md` was a blank template. All three
+  are now populated with the actual audit/probe ledger, open validation targets and subagent
+  pain points; the project README records delivery status.
+- **Sentence builder:** fixed the five flagged curated copy errors plus the `Wer auch immer ... er
+irrt sich` construction; aligned lexicon levels with the vocabulary packs and added
+  `Regenschirm` to `de.a2`/catalog; enabled English `want to`/`would like to` modals and English
+  dative+time sentences; added 4 A2, 8 B1, 9 B2, 11 C1 and 12 C2 English curated sentences
+  (English curated counts now 19/21/24/24/26/27); extended `content-qa` to audit generated pools
+  (unique IDs across levels, token equality, answer matching, semantic bans, quotas, curated
+  completeness) and corrected the "every correct order" comments.
+- **Story content and curriculum:** resolved the Kumar/`{name}` collision by removing `{name}`
+  placeholders from the 20 Kumar stories and moving question lines away from Kumar where needed
+  (corpus test added); hardened `languageLeak.ts` to case-insensitive matching with broader terms;
+  expanded `de.c2.json` from 3 to 79 entries (76 new nouns/verbs/adjectives/adverbs, catalog
+  updated); added six original English reading texts (A1-C2, varied genres/questions/key words);
+  added word/question/reading-text statistics and duplicate-prompt reporting to `content-stats`
+  and duplicate-prompt warnings to `content-qa`; wrapped the consecutive banker lines in
+  `b1-banker` with narration. The 29 legacy short base stories stay allowlisted as explicit
+  editorial debt.
+- **Speech residuals:** corrected `Zapformer` -> `Zipformer`; extended `tinyasr:check` to assert
+  the Apache-2.0 + Silero VAD MIT + YODAS v3 CC BY 3.0 attribution phrases in README/credits/docs;
+  `confirmDownload({ always: true })` now asks for each new TinyASR pack instead of reusing the
+  session-wide approval; choosing Bark for a non-English language now prefers on-device TinyASR
+  before the browser; added per-language TinyASR storage helpers (`tinyAsrLanguageBytes`,
+  `deleteTinyAsrLanguage`), tests, and a current-language "Delete language pack" action in
+  settings while the storage list still deletes the whole `tinyasr` cache group.
+- **Verification:** `check:fast` 0 errors (553 files), `lint` 0 problems (535 files), `fmt:check`
+  all 930 files, `qa:content` 0 errors (13 vocabulary-definition warnings + 31 duplicate-prompt
+  warnings), `tinyasr:check` OK, full `bun --smol run test` **11,292 pass / 0 fail across 195
+  files**, and `content-stats` shows 0 duplicate titles, 0 language leaks, 1 reading text per
+  language and level, duplicate prompts de 21 / en 4. Full `bun run check`/`bun run build` and real
+  browser/microphone tests remain blocked by host memory (~2.4 GiB available at check time, below
+  the ~4 GiB rule) and the lack of a live microphone/device session.

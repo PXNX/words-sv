@@ -291,3 +291,41 @@ Schlüssel habe ich in der Tasche gefunden.`, `Unsere Freunde haben wir am Woche
 Docs updated alongside: `docs/voice-engines.md` now describes confirmation, integrity checks,
 timeouts/restart reset, error display and whole-cache deletion accurately; `CHANGELOG.md`
 Unreleased has the user-visible entries.
+
+---
+
+## Follow-up implementation (2026-12-30, after the first implementation pass)
+
+The follow-up plan is in [`reports/2026-12-30-followup-implementation-plan.md`](2026-12-30-followup-implementation-plan.md).
+It closed the remaining concrete findings the first pass left open:
+
+- **Sentence builder:** fixed all five flagged curated copy errors and the resumptive `er` in
+  `Wer auch immer ...`; aligned lexicon levels with the vocabulary packs (`teacher` b1, `student`
+  a1, `cat` a2, `juice` a1, `ball` a2, `present` a1) and added `Regenschirm` to `de.a2`/catalog;
+  enabled English `want to` / `would like to` modals and English dative + time phrases; added 36
+  English curated sentences (A2/B1/B2/C1/C2) bringing curated counts to 19/21/24/24/26/27; extended
+  `scripts/content-qa.ts` to audit generated pools (unique IDs across levels, token equality,
+  answer matching, semantic bans, structure balance, curated completeness) and corrected the
+  "every correct order" comments.
+- **Stories and curriculum:** removed `{name}` placeholders from all 20 Kumar stories and moved
+  question lines off Kumar where needed, with a corpus test against reinroduction; made
+  `languageLeak.ts` case-insensitive and broader; expanded `de.c2.json` from 3 to 79 entries and
+  updated `catalog.de.json`; added six original English reading texts (A1–C2, varied genres,
+  questions and key words); added level-fit word/question statistics, reading-text counts and
+  duplicate-prompt reporting to `content-stats` and duplicate-prompt warnings to `content-qa`;
+  wrapped consecutive banker lines in `b1-banker` with narration. The 29 legacy short base stories
+  remain documented allowlist/editorial debt.
+- **Speech residuals:** fixed the `Zapformer` typo, asserted the attribution phrases in
+  `tinyasr:check`, made `confirmDownload({ always: true })` ask per new pack download, made Bark
+  chosen for non-English prefer on-device TinyASR over the browser, added per-language TinyASR
+  cache helpers with tests and a current-language delete action in the AI settings card (shared
+  packs cover their language group; the storage group delete still removes all packs + VAD).
+- **Research process artifacts:** populated the project ledger, manual TODO, retrospective and
+  README delivery status; added a resolution status section to the plan.
+
+Still open after this pass: real browser/microphone E2E and mobile accuracy/performance; native-
+speaker editorial pass over legacy base stories, generated lexical combinations and remaining
+curated B2–C2 sentences; B1–C2 generated lexicon/structures; English parity (105 vs 217 stories);
+rewriting or retiring the 29 legacy short base stories; inline download progress UI in speaking
+modes; automatic fallback to browser recognition if TinyASR initialisation fails; full `bun run
+check`/`bun run build` locally (host memory ~1.4 GiB available; CI validates the build).
