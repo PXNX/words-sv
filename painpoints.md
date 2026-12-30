@@ -244,7 +244,8 @@ Ambiguities and decisions not validated:
 
 ## 4. Implementation pain points and latent bugs
 
-These are issues in the code as written. Nothing here was fixed during the write-up pass.
+These were the issues in the code as written on 2026-12-27. The fixes landed in the follow-up
+pass of 2026-12-30 and are listed in §9; the original findings stay here for the record.
 
 ### 4.1 Loading state is not keyed by language/pack (race)
 
@@ -535,3 +536,109 @@ Not verified:
 12. Consider using TinyASR's language identification (`tinylid`) or adjusting fallback order so
     TinyASR can be the general no-browser fallback for every language (including English) when
     that is what the learner expects.
+
+---
+
+## 9. Implemented painpoint fixes (2026-12-30)
+
+The 2026-12-27 snapshot was committed as `ad21e134` and `3e4bbeee`. The follow-up pass then
+addressed the P0/P1 items above, with deterministic checks instead of manual steps where possible.
+
+### 9.1 Engine correctness
+
+- **Early `tinyasr_file_next` pieces are no longer discarded.** A Bun probe against the real
+  pinned WASM build and the `en-ru-uk.tzf.gz` + `silero_vad.onnx.gz` files showed the engine emits
+  `And so my fellow Americans.` during the first 5 s push and the rest after `finish`. The worker
+  now drains every piece during push and after finish into one word list via
+  `voice/tinyAsrCore.ts` (`transcribeTinyAsrPcm` / `transcribeTinyAsrText`). This recovered the
+  full JFK sentence the old code would have truncated.
+- **JSON shape and spacing verified.** The upstream C source (`src/ffi.rs`, `src/text.rs`) confirms
+  words are `{text, start, end}` plus `join: true` for Chinese characters / Khmer syllables and
+  other units after the first in a word. `voice/tinyAsrText.ts` parses and joins them; tests cover
+  Latin spacing, Chinese `join` (no spaces), paragraph breaks and malformed JSON.
+- **Concurrency fixed.** `tinyAsr.worker.ts` serializes `load` and `transcribe` calls through an
+  exclusive queue so loading another pack cannot free a model handle in use; `tinyAsr.ts` tracks
+  loads per pack file (not one global promise), making concurrent language requests safe; idle
+  release now resets `loadedFile` via `releaseWhenIdle(..., { onRelease })`.
+- **Errors are no longer swallowed.** `LocalRecognizer` catches engine errors and emits
+  `{ error: 'recognition-failed', message }` followed by `onend`; `RecognitionError` carries the
+  optional message. Capability detection (`tinyAsrSupported`) now also requires
+  `DecompressionStream` and `caches`, so unsupported webviews fall back to the browser instead of
+  failing at load time.
+- **Fallback precedence documented and changed.** Browserless fallback now prefers TinyASR (all
+  app languages, 30–39 MB packs) over Bark's ~685 MB English model unless Bark was explicitly
+  chosen; tests cover both cases.
+
+### 9.2 Audio pipeline
+
+- `TinyAsrRecognizer` asks `getUserMedia` for raw audio (`echoCancellation`, `noiseSuppression`,
+  `autoGainControl` false), matching the upstream web demo's note that TinyASR was trained on raw
+  audio.
+- `voice/tinyAsrAudio.ts` resamples with the demo's 3-tap average (when downsampling by ≥2x) plus
+  linear interpolation; tests check lengths, identity at 16 kHz and the 3-tap impulse response.
+- The microphone plumbing and `SpeechSegmenter` were extracted into `voice/localRecognizer.ts` and
+  `voice/speechSegmenter.ts`; `BarkRecognizer` and `TinyAsrRecognizer` are thin subclasses with no
+  duplicated capture/error/stop code. (Still uses `ScriptProcessorNode`; an AudioWorklet port is a
+  remaining P2 refactor.)
+
+### 9.3 Per-language downloads, UI and storage
+
+- `offline/resumableDownload.ts` gained `isCached(url, cacheName)`: cache-only completeness check
+  without HEAD requests/network. The TinyASR settings refresh uses it per language pack + VAD
+  (`tinyAsrPackCached`), so the card shows whether the current learning language's pack is
+  downloaded rather than whether any pack exists.
+- The card shows the learning language, the real download size including the shared VAD
+  (`tinyAsrDownloadBytes`), per-language progress/error state, and correct fallback text when
+  another language is cached/being downloaded.
+- On-demand speaking-mode loads now go through `confirmDownload` on metered connections, using the
+  same `TinyASR (Telegram)` message as the settings button; a declined consent fails cleanly with
+  `recognition-failed`. Models are fetched from a pinned Hugging Face revision
+  (`0b8ad96c…`), not `main`.
+- `storage.ts` imports the shared `TINYASR_CACHE` constant; the service worker leaves the TinyASR
+  WASM and worker out of precache (`ON_DEMAND`: `/tinyasr/` and `tinyAsr.worker-*.js`) and caches
+  them when first used.
+
+### 9.4 Pinning, notices, docs and translations
+
+- `voice/tinyAsrFiles.ts` pins upstream commit `c2e03f26…` (API version 10, checked-in WASM
+  hashes), Hugging Face revision `0b8ad96c…`, VAD hash, and lists the two WASM builds with their
+  SHA-256. `voice/tinyAsrModels.ts` now carries exact pack `bytes` and `sha256` for all 8 packs /
+  13 languages.
+- New deterministic script `scripts/tinyasr.ts`:
+  - `bun scripts/tinyasr.ts check` (or `bun run tinyasr:check`) verifies WASM hashes + validation +
+    instantiation/version, mapping completeness/consistency, VAD metadata, and
+    `static/tinyasr/{LICENSE.txt,README.md}` offline. Added to `package.json`'s `ci` script and a
+    `tinyasr` job in `.github/workflows/ci.yml`.
+  - `bun scripts/tinyasr.ts transcribe --wav FILE --language en --expect TEXT` downloads/verifies
+    the pinned pack and VAD into a cache and runs the same WASM core + resampler as the worker.
+    Verified on 2026-12-30 with the 11 s `jfk.wav` sample (16 kHz mono, English): exact transcript
+    `And so my fellow Americans. Ask not what your country can do for you. Ask what you can do for your country.`
+    (`TinyASR 10, en (en), en-ru-uk.tzf.gz`).
+- Added `static/tinyasr/LICENSE.txt` (GPL-3.0-or-later from upstream) and
+  `static/tinyasr/README.md` (source commit, HF revision, hashes, commands), a credits entry
+  ("Spracherkennung") linking to TinyASR, docs updates to `docs/voice-engines.md` and
+  `docs/offline.md`, a `CHANGELOG.md` entry under Unreleased → New → voice, and a `todo.md` item.
+  The unreviewed TinyASR strings in 13 non-base locales were removed so those locales fall back to
+  German like Bark does; only `de.json` and `en.json` keep the keys.
+- New tests `tests/tinyasr.test.ts` (mapping, text join, resampler, both WASM builds) and
+  `tests/resumable-download.test.ts` (`isCached` offline check); `tests/speech-recognition.test.ts`
+  expanded to 10 cases.
+
+### 9.5 Verification after the fixes (2026-12-30)
+
+| Check                                                                                                                                   | Result                                                                                                             |
+| --------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `bun run tinyasr:check`                                                                                                                 | ✓ 2 WASM builds, 13 app languages, 8 packs                                                                         |
+| `bun scripts/tinyasr.ts transcribe --wav jfk.wav --language en --expect …`                                                              | ✓ exact JFK transcript (first phrase included)                                                                     |
+| `bun run check:fast`                                                                                                                    | ✓ No type errors in 546 files                                                                                      |
+| `bun --smol test tests/tinyasr.test.ts tests/speech-recognition.test.ts tests/bark-recognizer.test.ts tests/resumable-download.test.ts` | 29 pass                                                                                                            |
+| `bun --smol test` (full suite)                                                                                                          | 11,157 pass, 0 fail, 191 files                                                                                     |
+| `bun --smol run lint`                                                                                                                   | ✓ No problems in 528 files                                                                                         |
+| `bun --smol run fmt:check`                                                                                                              | ✓ all files formatted                                                                                              |
+| `bun run build`                                                                                                                         | ✓ exit 0; built `tinyAsr.worker-*.js`, copied `static/tinyasr/`; service-worker manifest excludes it from precache |
+
+Still open (reported honestly): no real browser/microphone UI test was possible (no browser tool
+in this session); AudioWorklet migration, optional COOP/COEP + multithreaded WASM, actual browser
+memory/perf measurements, and accuracy evaluation across the 13 app languages were not done. The
+`stored.tinyasr` storage summary still reports one total cache group and deleting it removes all
+downloaded TinyASR language packs at once; UI only distinguishes the current learning language.
