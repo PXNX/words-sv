@@ -642,3 +642,269 @@ in this session); AudioWorklet migration, optional COOP/COEP + multithreaded WAS
 memory/perf measurements, and accuracy evaluation across the 13 app languages were not done. The
 `stored.tinyasr` storage summary still reports one total cache group and deleting it removes all
 downloaded TinyASR language packs at once; UI only distinguishes the current learning language.
+
+---
+
+## 10. Content-variety waves (2026-12-30): pain points
+
+Scope: the three follow-up content waves in commits `5cf55ca2`, `f39540ba` and `d62c0b61`
+(plus the CI fix `5457832c`), adding 66 English-only stories, 42 German-only stories, 158
+hand-checked word-order sentences and raising the generated sentence pool from 18 to 28. The
+corpus is now `germanStories.ts` (21,973 lines, 175 entries), `englishStories.ts` (8,359 lines,
+66 entries), `stories.ts` (6,752 lines) and `sentenceBuilder.ts` (1,976 lines); counts at the end
+of the third wave were 105 English stories (16–19 per level) and 217 German stories (25–44 per
+level).
+
+### 10.1 Hand-authoring giant TypeScript corpus files is error-prone
+
+Writing 30–60 story objects and dozens of curated sentences as one large TypeScript edit each
+repeatedly produced defects that only showed up on a later read, grep, test or build:
+
+- `germanStories.ts` `b1-german-fahrradspur` was committed into the working file with invalid calls
+  `englishErrorHack()` and `englishQuestionHack()` left in from drafting; caught by inspection and
+  replaced manually.
+- `germanStories.ts` `b1-german-altstadt` had `englishHack()` as a question option and
+  `'Sie schließen die Altstadt bürgend?'`; caught by grep and fixed.
+- `germanStories.ts` `a1-german-teich` was initially written with an incomplete beat and malformed
+  `german('Kann ich helfen?']`; repaired only after printing the tail of the file.
+- `germanStories.ts` `c1-german-denkmal` had `german('Einen Zug']` (missing `)`); fixed after a
+  grep/test pass.
+- `englishStories.ts` `a2-english-storm-market` was given `languages: ['de']` by mistake; noticed
+  while reviewing the edit and fixed before tests.
+- Smaller correctness/idiom/logic defects found during self-review: `Die Kuchen dose` (split word),
+  `Lemonade` instead of `Limonade` in a German story, `Gebärden Sprache` instead of
+  `Gebärdensprache`, `fur fair` instead of `funfair`, `big wave jumps over the beach` (a wave
+  rolls onto the beach), `The room becomes quiet` in a park story, `Hallo` in two English stories,
+  a postcard story whose "wrong town" logic did not match the address (rewritten to
+  Newquay Road vs Newquay Lane), a class-trip beat where the teacher asked for a suitcase that was
+  already present, `Frau Yilmaz' Küche` / `Herr Hansen` register slips, and a German story naming
+  the cat `Müşteri` ("customer") which was changed to `Pamuk`.
+
+There is no pre-write content linter. `svelte-check` catches syntax/type errors only after the
+whole edit is written, and tests catch only the invariants they encode. A deterministic snippet
+generator or a smaller content AST/JSON authoring format would avoid a class of these slips.
+
+### 10.2 German vocabulary leaked into English-only stories (open defect)
+
+The story-corpus subagent found that `englishStories.ts` contains **79 lines with `\bOma\b`** in
+English prose, questions and reply options, even though `characterNames.oma.en` is `"Grandma"`.
+Examples:
+
+- `a1-english-pancakes` line 38: `I can borrow two eggs from Oma next door.` and an answer option
+  `From Oma next door`.
+- `a1-english-library-card` line 124 onward: `Kim and Oma walk into the city library... Oma wants a
+big book... Oma, do you have a library card?`
+- Many of the other 77 occurrences are in the same pattern (narration, dialogue, prompts, options
+  and questions).
+
+This is a real user-visible flaw: English learners read a German kinship term, and it contradicts
+the localised character name used elsewhere in the app. A grep of `stories.ts` found no
+`en: ... Oma` in the base multilingual translations (`grep -c` = 0), so the immediate problem is
+in the new English-only corpus. Related risks in the same design: both `german()` and `english()`
+fill **every** `playableLanguages` slot with the same text, so a language leak in one helper
+automatically propagates to all language slots; the German helper's `Story.languages: ['de']`
+filter only protects learners if it is set correctly. The current tests do not check
+language-leakage, which is why this passed three commits and the full suite.
+
+### 10.3 Localisation, CEFR level and semantic checks remain manual
+
+- `tests/german-stories.test.ts` only validated German-only stories; `tests/english-stories.test.ts`
+  was added during this work for English-only stories. Neither checks that the language of the
+  prose matches `story.languages`.
+- `scripts/content-qa.ts` originally iterated only `germanStories`; it now iterates all `stories`,
+  but still checks only empty text, doubled spaces, option uniqueness, end punctuation and duplicate
+  ids, not CEFR vocabulary ranges, grammar, translation parity, or content facts.
+- The corpus tests enforce structural invariants (unique titles/ids/openings, replies addressed
+  to the previous speaker, cast membership, at least 10 beats, level prefix) but not that texts are
+  about their title, that questions have exactly one right answer, or that English translations are
+  not identical to German for a nontrivial string (the subagent's translation scan flagged many
+  base-story values equal to German — some are intentional names/placeholders such as "Tom", but a
+  real review still has to separate those from mistakes).
+- Curated word-order sentence tests check that all alternative answers use exactly the same token
+  multiset and follow mechanical German/English invariants. They do not prove that every listed
+  order is idiomatic or that the sentence is semantically natural at its level. The 158 new
+  hand-checked sentences therefore rely on author proofreading; examples that deserve a native
+  reviewer pass include the fronted-object alternatives and the ambiguous relative-clause
+  alternative considered and deliberately left as a single answer.
+- The generated pool has deterministic seeded output; raising its target from 18 to 24 to 28
+  preserves the earlier generated sequence but only while the lexicon and generator loop stay
+  unchanged. Any future lexicon edits will reshape review keys, so changes need a migration check.
+
+### 10.4 Adding a new story corpus file has hidden integration requirements
+
+`englishStories.ts` had to be wired into:
+
+- `src/lib/story/stories.ts` (import and spread)
+- `vite.config.ts` `levelSlicePlugin([...])` file list — otherwise `?level=` build-time slicing
+  silently ignores the new corpus
+- `tests/level-slice.test.ts` corpus list and filter (`stories.filter(... !englishStories.includes)`)
+- `scripts/content-qa.ts` import/loop
+- `tests/english-stories.test.ts` and the changelog
+
+Forgetting any one of these can pass unit tests locally while shipping a wrong bundle or missing
+level slices. A registry or helper that derives the corpus list from one source would remove this
+repetition.
+
+### 10.5 Build/test/CI friction uncovered by the content waves
+
+- **CI failed on fresh checkouts** for `check` and `test` because `src/lib/paraglide` is gitignored
+  and only generated by the Vite plugin during dev/build. Local working trees had it because
+  `paraglide-js compile` had been run manually, masking the failure (CI logs showed 14 TS2307
+  errors plus test import errors: `Cannot find module '../paraglide/runtime.js'`, including from
+  `src/lib/voice/tinyAsr.ts` and `src/lib/i18n/messages.ts`). Fixed in `5457832c` by adding
+  `messages:compile` and prepending it to `check`, `check:fast` and `test`, plus a `tinyasr` CI
+  job; local checks then run the compile every time.
+- **Host memory pressure**: available RAM dropped to ~2.2–3.2 GiB during the later work while
+  unrelated host services (Spanner, OpenCode, headless Chrome, MCP nodes) were active. A full
+  `bun run check` was terminated by SIGTERM (the first part reported no type errors; the
+  `svelte-check` step was killed); `bun run build` was not run at all in the last two turns.
+  Verification relied on `check:fast` (type-only svelte-check), `lint`, `fmt:check`, `qa:content`
+  and the full `bun run test` (11,165 pass). Production build/level-slice integration with the
+  new English corpus file is therefore only proven by the `level-slice` unit test and CI, not by a
+  local `vite build` in these turns. AGENTS.md's "do not start another heavy job under ~4 GiB
+  available" rule was the deciding constraint.
+- **Lint catches only lint rules**: a `no-useless-escape` warning for `\"Anna M.\"` inside a
+  single-quoted TypeScript string in `englishStories.ts` appeared only when running `lint`, not
+  from the formatter/type check; fixed by using plain quotes.
+- **Concurrent repo activity**: while these commits were made, another session committed
+  `8644be9a docs(painpoints): Remove local checkout path from the TinyASR report` on `main` between
+  our commits. Always fetch/check status before committing; local `main` was clean and push
+  fast-forwarded after the other commit.
+- **Changelog drift**: each wave updated the same "stories" bullets ("at least ten" -> "fourteen"
+  -> "sixteen", "18" -> "30" -> "42" new German stories) because counts kept changing; a final
+  pass must reconcile the numbers or the changelog becomes inaccurate.
+
+### 10.6 Process pain: repeated "more variety" waves with no spec or measurement script
+
+The user asked "give a whole lot more variety in German and English stories and formable
+sentences" repeatedly, with no target counts, themes or acceptance criteria beyond
+"super creative, correct and indepth". Each wave repeated corpus counting, file reading, manual
+authoring, proofreading, formatting, testing and changelog edits. We had no committed script
+that answers "which themes/scenes/levels/cast are underrepresented, which new sentences repeat
+old patterns, and how many unique stories exist per level" before writing; the counts were
+computed ad hoc with one-off `bun -e` commands. A deterministic `scripts/content-stats.ts` and a
+pre-authoring checklist would make the next content wave faster and safer.
+
+---
+
+## 11. Deep research subagents: what they struggled with (observed 2026-12-30, 07:47–07:56 UTC)
+
+### 11.1 Setup and delivery failure
+
+Three general-purpose subagents were spawned in parallel for the deep-research project
+`research/Content and speech review/`:
+
+| Batch                     | Session                          | Observed activity at write-up time (07:53–07:56 UTC)                                                 |
+| ------------------------- | -------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Story corpus audit        | `ses_d3a14a788ffeU54Dlj3R4bz32N` | 41 tool calls, still reasoning/reviewing at 07:55, **no findings file written**                      |
+| Sentence builder audit    | `ses_d3a14a787ffeE6WPfHwCF5ym6N` | 28 tool calls, still reading `vocabulary.ts`/grammar metadata at 07:53, **no findings file written** |
+| Speech recognition review | `ses_d3a14a781ffeflmrfuwR6ClRT2` | 62 tool calls, still reviewing mode error handlers/upstream at 07:54, **no findings file written**   |
+
+`research/Content and speech review/findings/` contained only `.gitkeep` throughout. Every prompt
+explicitly said "Write the file early and update as you go so partial work survives", yet all
+three subagents deferred writing their output markdown until late exploration was complete. If a
+child had been cancelled or the parent context compacted, none of the research would have
+survived in files. The parent received no completed `<background-result>` before the user asked
+for this painpoints document, so this section records only mid-flight, directly observed
+behaviour, not their final conclusions.
+
+### 11.2 Story-corpus subagent struggles
+
+- The corpus is huge (21,973 + 8,359 + 6,752 lines) and spread across three files with helpers;
+  the subagent spent dozens of calls reading tests, README, files, grepping `CHANGELOG.md` and
+  language metadata, and running `qa:content`.
+- It wrote temporary analysis scripts under `/tmp/opencode`; one failed with
+  `error: Module not found "/tmp/opencode/dump-stories.ts"` because the script file had not
+  survived or was written at another path, forcing a retry. It also produced a 4,831-line dump to
+  `/tmp/opencode/recent-en.txt` to make the recent stories readable.
+- It wrote and ran translation-consistency scanners over the base 7-language stories and got very
+  noisy output: identical-to-German values are everywhere because names/placeholders such as
+  `Tom` are identical by design. Distinguishing real translation gaps from intentional
+  same-name values required extra filter logic.
+- It did find the concrete `Oma` leakage in `englishStories.ts` (79 lines), and was still checking
+  whether base multilingual English uses `Oma` (a grep found 0 `en: .*Oma` in `stories.ts`), plus
+  whether "Grandpa"/"Grandma" vs "Oma"/"Opa" was consistent with `characterNames`.
+
+### 11.3 Sentence-builder subagent struggles
+
+- `spannercg_explore` returned only one file (`sentenceBuilder.ts`, 41 symbols); the subagent
+  still had to read the 1,976-line file in 700-line chunks plus `cases.ts`, `round.ts`,
+  `content-qa.ts`, `package.json`, `vocabulary.ts`, tests and `src/routes/grammar/+page.svelte`.
+- Its first test run was healthy (`47 pass, 0 fail, 6402 expect()`), but that did not answer the
+  real question (whether generated and curated sentences are grammatical/idiomatic at every
+  level), so it continued investigating `wordMetadata`/`warmLanguage` loading and the generated
+  metadata proxy. That is slow reasoning-heavy work with little automated support.
+- No findings file was written by 07:53; the batch had not yet moved from exploration to
+  synthesis.
+
+### 11.4 Speech-recognition subagent struggles
+
+- It read ~60 tool calls worth of local files (`painpoints.md`, `docs/voice-engines.md`,
+  `tinyAsr*.ts`, `localRecognizer`, `speechRecognition`, `bark`, `scripts/tinyasr.ts`, tests, CI,
+  settings, storage, service worker, `vite.config.ts`) and reused cached upstream copies in
+  `/tmp/opencode/tinyasr` (`include_tinyasr.h`, `src_ffi.rs`, `web/build.sh`, `web/index.html`).
+- A search for downloaded model caches (`find ~/.cache/words-sv ... /tmp ...`) returned exit code
+  2 with no output; the subagent had to rely on source inspection and the pinned script instead
+  of reproducing a browser/local model load.
+- It kept finding open concerns beyond the already-fixed painpoints (e.g. first-use download
+  surprise on Wi-Fi, mode error handling, whether all fixes were genuinely verified in a browser)
+  and was still reasoning at 07:54, with no findings file.
+
+### 11.5 Shared subagent/tooling friction
+
+- **No synchronous wait for native subagents**: `subagent` returns immediately and results arrive
+  only when a child goes idle. While the children were working, the user asked for a painpoints
+  document; the parent could not wait for or retrieve their findings synchronously. The parent
+  had to inspect the OpenCode SQLite DB read-only (`sqlite3` CLI is not installed; Python
+  `sqlite3` had to be used against the ~2.1 GB `opencode.db`; a first query re-used one cursor for
+  nested queries and only printed one of three children, then had to be fixed with fetchall).
+- **Subagents start with zero shared context**: each needed a long prompt restating repo paths,
+  goals and rules; all three still re-read the same README/profile/config and repo files,
+  duplicating work and burning 28–62 tool calls each. None had produced a durable artifact after
+  7–8 minutes.
+- **The deep-research kit's default scaffold fights a software audit**: `research_kit.py init`
+  created a candidate-review schema (`verdicts: match|partial|excluded|no`, `required_fields:
+name, verdict, verdict_note, criteria, sources`) and an empty entities/places/records pipeline.
+  A code/content audit is not a batch of candidate records, so the subagents were told to write
+  Markdown notes; those do not feed `research_kit.py merge/check` without conversion. It also
+  left a `manual-todo.md.lock` file and placed the project under `research/` instead of the
+  skill's documented `research_notes/<title>/` layout; the final report still has to be written
+  manually into `reports/`.
+- **Scope ambiguity**: the earlier user answer "All of these" referred to four research scopes
+  (on-device STT options, TinyASR audit, expanding `painpoints.md`, subagent history), but the
+  thread then pivoted to three content-variety waves. When "research deeply using subagents"
+  came again, the parent bundled content + speech review into one project without a clarifying
+  question. If the user expected only the earlier four scopes or only content pedagogy, some
+  batch work is misallocated.
+- **Resource contention**: subagents launched while available host RAM was only ~2.3 GiB (Spanner,
+  OpenCode, headless Chrome, MCP nodes running). They were told to be read-only, but read/test
+  commands compete for the same constrained 9–13 GiB host; a full build was already off limits.
+
+### 11.6 Suggestions for the next research pass
+
+1. Make the findings file path the **first tool action** for every subagent and require an
+   initial stub with the methodology/stats headings before reading code.
+2. Give each subagent a bounded slice: e.g. one level or one corpus file per batch, with the count
+   script/output handed to it; don't assign "whole corpus + pedagogy + web comparison" in one
+   batch.
+3. Provide a simple Markdown/JSON template and a single output folder; skip the candidate-registry
+   `research_kit.py` config for code/content reviews or add a software-review schema.
+4. Prefer synchronous delegation (`delegate_task mode: wait` within its 45 s limit or wait for
+   background-result delivery) when the parent will need to synthesize immediately; otherwise tell
+   the user the research is running and do not ask for a synthesis doc until results arrive.
+5. For content validation, add a real language-leak test (no German kinship/common words in
+   English-only prose unless allowlisted, and vice versa), a translation-parity report that
+   distinguishes intentional names, a CEFR vocabulary check, and a semantic/native review sample
+   for curated sentences.
+
+---
+
+## 12. Open items from this pass (not fixed while documenting)
+
+| Priority | Item                                                                                                                                                                                                                  | Evidence / location                                                                                                    |
+| -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| P0       | Replace `Oma` with English equivalent (`Grandma` or a renamed character) in `englishStories.ts` (79 lines) and add a language-leak regression test                                                                    | `src/lib/story/englishStories.ts` lines e.g. 38, 100, 124, 127, 188; `tests/english-stories.test.ts` has no leak check |
+| P1       | Collect the three subagent findings files (currently missing at write-up time), synthesize `reports/2026-12-30-content-and-speech-review.md`, fill `data/research-ledger.jsonl` and reconcile project `painpoints.md` | `research/Content and speech review/findings/` only `.gitkeep`; child sessions listed in §11.1                         |
+| P1       | Run full `bun run check` and `bun run build` when host memory allows; validate level slicing of `englishStories.ts` in production build and confirm CI green after `messages:compile` fix                             | available RAM was ~2.2–3.2 GiB; `check` was SIGTERM-killed; build skipped                                              |
+| P1       | Add deterministic `scripts/content-stats.ts` (per-level story/sentence counts, themes/scenes/cast, leak candidates) and language-leak checks to `qa:content`/tests                                                    | §10.2–10.3, §10.6                                                                                                      |
+| P2       | Reconcile the root content files' size by splitting per level/corpus or adding a data-driven generator; remove `research/Content and speech review/manual-todo.md.lock` and align research folder layout              | `germanStories.ts` 21,973 lines; `englishStories.ts` 8,359 lines; kit scaffold under `research/`                       |
