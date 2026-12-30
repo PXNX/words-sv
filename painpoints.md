@@ -1,0 +1,537 @@
+# Pain points — adding TinyASR as a speech-to-text model
+
+Scope of this report: the work in this thread that adds Telegram's
+[TinyASR](https://huggingface.co/TelegramMessenger/TinyASR) as a third speech-to-text engine
+(`tinyasr`) next to Browser and Bark in `words-sv`, plus this write-up pass.
+
+- Repository: `/home/nyx/words-sv` (branch `main`, base commit `dbe6adb7`)
+- Integration work: 2026-12-27; write-up: 2026-12-30
+- Session: `ses_d49006110ffesxSl5fwqsDxWUL` (single agent; see §5 about subagents)
+- Working tree at write-up time: 20 modified files, 4 new TS files and `static/tinyasr/`
+  untracked; nothing committed
+- Checks at write-up time: `check:fast`, `lint`, `fmt:check`, `tests/speech-recognition.test.ts`,
+  `tests/locales.test.ts` and the full `bun --smol test` suite all green; full `check`, `build`
+  and browser/device verification not run (see §6)
+
+---
+
+## 1. Top pain points (for reviewers in a hurry)
+
+| #   | Pain point                                                                                                                                                                                  | Severity      | Current state                                                                           |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- | --------------------------------------------------------------------------------------- |
+| 1   | TinyASR has no browser/JS API docs; the only integration reference is a 55 KB HTML page with inline script templates, reverse-engineered over curl                                          | High          | `tinyAsr.worker.ts` is a hand-port of the demo's worker; unverified at runtime          |
+| 2   | No end-to-end browser test: WASM load, model download, microphone capture and actual transcription were never exercised                                                                     | High          | Only static checks and pure-function tests pass                                         |
+| 3   | Multi-language load races: the client's `loading` promise is not keyed by language, and the worker can start/free model loads while another is in flight                                    | High (latent) | Code review finding; likely only hit when switching learning language during a download |
+| 4   | `tinyasr_file_next` pieces emitted during `push` are discarded; long utterances can lose their early text                                                                                   | High (latent) | Code review finding; utterances are up to 20 s, pushed in 5 s chunks                    |
+| 5   | `join` spacing for CJK/other scripts is copied from the demo without verifying the file-API JSON shape (`{"text","start","end"}` in the header vs `join` used in code)                      | Medium-high   | Could insert spaces into Chinese/Japanese or mis-join Khmer                             |
+| 6   | Single-threaded WASM forced by missing COOP/COEP headers (`vercel.json` has none), while the demo uses a 4-thread `crossOriginIsolated` build                                               | Medium        | Correctness should be fine; speed is unmeasured, likely slower than benchmark numbers   |
+| 7   | Upstream is unpinned: WASM was taken from GitHub `main`, model packs/VAD are fetched at runtime from HF `main`; no checksums or version pin                                                 | Medium        | `tinyasr_load` checks model/library versions, so upstream drift can break loading later |
+| 8   | Licence/attribution incomplete: TinyASR and its models are GPL-3.0-or-later; no notice/licence file was added for the bundled WASM                                                          | Medium        | Comment in `tinyAsrModels.ts` mentions GPL-3.0 only                                     |
+| 9   | Settings/storage UI treats any cached TinyASR pack as "downloaded/in use", cannot show which language packs exist, and silently downloads a 30–38 MB pack on first use from a speaking mode | Medium        | `stored.tinyasr` is a single Cache API bucket                                           |
+| 10  | `docs/voice-engines.md`, changelog, `todo.md` and attribution were not updated to mention TinyASR                                                                                           | Medium        | Documentation gap                                                                       |
+| 11  | Harness/tool churn: repeated server restarts and Code Mode namespace changes, two failed `edit` calls, no subagent/delegate or browser tools, memory rules blocked full check/build         | Low-medium    | Cost re-reading and re-running commands; left verification gaps                         |
+| 12  | `spannercg_explore` returned 45 symbols across 4 files, none of the actual STT files, for a detailed STT query                                                                              | Low-medium    | Fell back to `grep`                                                                     |
+
+---
+
+## 2. Discovery and architecture pain points
+
+### 2.1 `spannercg_explore` missed the speech-recognition code
+
+Query used (natural language, "speech to text STT transcription audio microphone model whisper
+recognition TinyASR how is speech recognition implemented what models are supported") returned:
+
+- "Found 45 symbols across 4 files"
+- Files shown: `src/lib/story/naturalVoices.svelte.ts`, `src/lib/voice/recordedVoices.ts`,
+  `src/lib/vocab/PronunciationMode.svelte`, `src/lib/audio/audioContext.ts`
+- Blast radius/relations: mostly TTS voices, `ChatModelSize`, `CloudModelSettings`,
+  `AudioContextConstructor`, `browserRecognitionCtor`
+- Output was truncated to the output budget
+
+What was missing: the actual STT implementation — `src/lib/voice/speechRecognition.ts`,
+`bark.ts`, `bark.worker.ts`, `barkRecognizer.ts`, `barkFeatures.ts`, `barkTransducer.ts` — plus
+`AiSettings.svelte`, `settings.svelte.ts` and `storage.ts`. The query matched the TTS/story-voice
+side of `voice/` instead because those files contain the words "voice", "audio", "model" and
+"speech".
+
+Workaround: a manual `grep -rn "#speech\|transcribe\|whisper\|speech-to-text\|TinyASR\|speechRecognition" src/lib`
+gave the right files immediately.
+
+Why it hurt: the explore call was the first tool step and returned a confident-looking but
+off-target map. It also burned context on 45 unrelated symbols. Next time, query with exact known
+file/symbol names (`speechRecognition recognitionEngine createRecognizer bark`) or grep when the
+index returns a different feature.
+
+### 2.2 The recognition architecture is implicit and spread across many files
+
+There is a clean adapter interface in `src/lib/voice/speechRecognition.ts` (`Recognition` mirrors
+the browser's `SpeechRecognition`, `createRecognizer()`, `recognitionSupported()`,
+`recognitionOwnsMic()`), but adding an engine touched:
+
+- `src/lib/state/settings.svelte.ts`: `RecognitionEngine` union, `recognitionEngines` list,
+  localStorage key `wordcircle-recognition-engine-v1`, setter and comment
+- `src/lib/voice/speechRecognition.ts`: engine choice logic, availability probing, factory
+- new `src/lib/voice/tinyAsrModels.ts`, `tinyAsr.ts`, `tinyAsr.worker.ts`,
+  `tinyAsrRecognizer.ts`
+- `src/lib/settings/AiSettings.svelte`: import, `groupNames`, card markup, download/delete
+  handlers, `unloadTinyAsr` in `remove()`
+- `src/lib/offline/storage.ts`: `StoredGroup` union and `storedGroups` cache entry
+- `messages/*.json` (15 locale files)
+- `tests/speech-recognition.test.ts`
+
+Other friction:
+
+- `PronunciationMode.svelte` declares its own duplicate `SpeechRecognitionLike` types but
+  actually calls `createRecognizer`; easy to misread at first as an engine bypass.
+- Recognizer classes (`BarkRecognizer`) mix three concerns: mic capture with
+  `ScriptProcessorNode`, energy endpointing (`SpeechSegmenter`), and transcription. For TinyASR
+  I copied this and imported `SpeechSegmenter` from `barkRecognizer.ts`, creating an awkward
+  dependency and a near-duplicate class. A shared base recognizer/segmenter module would be
+  cleaner.
+- `docs/voice-engines.md` has a "Speech recognition" section, but it still lists only Browser and
+  Bark. It was found only during this write-up pass. There is no checklist for adding a speech
+  engine, so docs, changelog, `todo.md` and licence notes were missed.
+
+### 2.3 Locale catalogs are incomplete and insertion is brittle
+
+- Only `messages/de.json` and `messages/en.json` had `ai_recognition_bark` /
+  `ai_recognition_bark_hint`; the other 13 locale files do not contain the Bark keys at all (they
+  fall back to German per `tests/locales.test.ts`/repo convention).
+- The insertion script anchored on `ai_recognition_bark_hint`. Result: keys inserted next to
+  Bark in `de` and `en`, appended at end-of-file in the other 13 files.
+- I wrote Turkish/other-language-free translations myself for all 13 non-base locales rather than
+  only adding German/English; those translations have not been reviewed by native speakers or a
+  translator.
+- `tests/locales.test.ts` enforces that Persian and Arabic write the cast names in their own
+  script but the brand **Telegram in Latin**. My first Persian/Arabic hints used local script
+  (`تلگرام`, `تيليجرام`) and failed two tests. Only the full suite run surfaced it; the targeted
+  `speech-recognition` test did not.
+
+---
+
+## 3. Upstream TinyASR integration pain points
+
+### 3.1 No JS/browser documentation on the model card
+
+The Hugging Face card describes:
+
+- a Rust library / C API (`dkaraush/tinyasr`)
+- `models/*.tzf.gz` INT4 packs (75 languages, ~30–38 MiB) and `checkpoints/float32/*.safetensors`
+- "Quick Start" only with `cargo build` and `hf download`
+
+The actual browser integration lives in
+`https://github.com/dkaraush/tinyasr/blob/main/web/index.html` — a 55,024-byte HTML file with
+four inline `<script type="text/plain">` templates (`threads-src`, `worker-src`, `helper-src`,
+`lid-src`), not a reusable JS package. There is no npm package, no browser API reference, no
+TypeScript definitions.
+
+What had to be reverse-engineered by fetching raw files with `curl` and `sed`/`grep` slices:
+
+- `include/tinyasr.h`: C API, version 10, memory ownership rules (returned strings are UTF-8 JSON
+  owned by the object until the next call; audio must be 16 kHz mono float in [-1, 1]; one
+  language per recognition, no list)
+- `web/build.sh`: WASM target builds (`tinyasr.wasm`, `tinyasr-relaxed.wasm`,
+  `tinyasr-mt.wasm`, `tinyasr-mt-relaxed.wasm`), memory limits, exported TLS/stack symbols
+- `web/index.html` worker script: `tinyasr_alloc` / `tinyasr_dealloc`, passing byte pointers and
+  lengths, `tinyasr_load(asr, asrLen, vad, vadLen, err, errLen)`, creating `tinyasr_file` vs
+  session, draining `tinyasr_file_next`, JSON event format, gzip handling
+- The demo's `fetchModelFile` appends `.gz` to a name and retries without it; `gunzip` peeks at
+  the 1f 8b magic bytes and handles servers that already decoded gzip.
+
+Missing/ambiguous in docs: whether `tinyasr_free` is in the minimal WASM exports (the header
+lists it; the demo never frees models; my worker calls it only if present via optional typing);
+exact JSON schema of `tinyasr_file_next` results (`{"text","start","end"}` in the header, but the
+demo's renderer reads `w.join` and `\n` / `\n\n` items); thread/memory lifetime rules when
+reusing one WASM instance across multiple model packs.
+
+### 3.2 Mapping 13 app languages to 38 model packs
+
+The `Language` type has 13 values; TinyASR ships 38 language-group packs. Table used in
+`src/lib/voice/tinyAsrModels.ts`:
+
+| App language | Pack file            | Lang code passed to TinyASR | Pack bytes (HF API) | `mb` shown |
+| ------------ | -------------------- | --------------------------- | ------------------- | ---------- |
+| `en`         | `en-ru-uk.tzf.gz`    | `en`                        | 33,400,935          | 33         |
+| `ru`         | `en-ru-uk.tzf.gz`    | `ru`                        | 33,400,935          | 33         |
+| `uk`         | `en-ru-uk.tzf.gz`    | `uk`                        | 33,400,935          | 33         |
+| `de`         | `fr-de.tzf.gz`       | `de`                        | 32,274,593          | 32         |
+| `fr`         | `fr-de.tzf.gz`       | `fr`                        | 32,274,593          | 32         |
+| `es`         | `en-es-it-pt.tzf.gz` | `es`                        | 32,201,841          | 32         |
+| `it`         | `en-es-it-pt.tzf.gz` | `it`                        | 32,201,841          | 32         |
+| `pt`         | `en-es-it-pt.tzf.gz` | `pt`                        | 32,201,841          | 32         |
+| `el`         | `el.tzf.gz`          | `el`                        | 35,845,004          | 36         |
+| `ar`         | `ar.tzf.gz`          | `ar`                        | 31,288,180          | 31         |
+| `fa`         | `fa.tzf.gz`          | `fa`                        | 35,815,690          | 36         |
+| `ja`         | `ja.tzf.gz`          | `ja`                        | 38,764,152          | 39         |
+| `zh`         | `zh.tzf.gz`          | `zh-Hans`                   | 37,248,428          | 37         |
+
+Ambiguities and decisions not validated:
+
+- **English is in multiple packs**: the repo has `en-ru-uk`, `en-es-it-pt`, `en-fa` and `en-km`.
+  I followed the demo's `MODEL_OF` (index 0 → `en-ru-uk`). No accuracy comparison between the
+  English variants was done.
+- **Chinese variants**: pack languages are `zh-Hans` and `zh-Hant`; I picked `zh-Hans`. The app
+  has no Simplified/Traditional setting, so Traditional learners get Simplified output.
+- **Japanese variants**: `ja`, `ja-Hira`, `ja-Kana`; I picked `ja` (standard).
+- **Arabic variants**: `ar` plus 11 dialect codes; I picked `ar` (standard). App dialect
+  setting does not influence speech recognition.
+- The demo's `MODEL_OF` maps raw codes through a `code(file, lang)` helper and has rules for
+  variants; my mapping is a static table and not derived from `tinyasr_lang()` at runtime.
+- `mb` constants were rounded by hand from HF byte sizes; VAD (~1.9 MB) and WASM (~1.7 MB) are
+  excluded from the shown size on the card, despite being part of the first download. The comment
+  says so, but the download-consent dialog shows the smaller number.
+- The model card's benchmark table uses MiB (~31.9 MiB English etc.) while the UI passes `mb` as
+  decimal megabytes to `formatBytes(mb * 1_000_000)` (`AiSettings.svelte`), so values differ
+  slightly between card, consent dialog and progress bar (progress switches to actual byte totals
+  reported by `resumableDownload`).
+
+### 3.3 Compression, memory and load path
+
+- HF serves `.tzf.gz` and `silero_vad.onnx.gz`. `resumableDownload` caches the gzip bytes.
+  `tinyasr_load` needs the uncompressed `.tzf` and VAD, so the worker calls
+  `DecompressionStream('gzip')` on the full model bytes before copying them into WASM memory.
+- Peak memory during load is large and unmeasured: gzip bytes from cache + decompressed
+  `Uint8Array` + `put()` copy into WASM linear memory, while the VAD is also kept as an
+  uncompressed `Uint8Array` permanently in JS. On low-memory phones / Telegram Mini App webviews
+  this could cause a worker crash; no memory measurement was done.
+- `tinyAsrSupported()` only checks `'Worker' in window && 'WebAssembly' in window`. It does not
+  check `DecompressionStream`, yet the worker needs `DecompressionStream('gzip')` for the
+  downloaded `.gz` files. Older Safari/iOS webviews or older Android WebViews could pass
+  `tinyAsrSupported()` and then fail at load time; `TinyAsrRecognizer` swallows transcription
+  errors, so the user would just see no result. (Exact minimum browser versions were not checked.)
+- The bundled WASM files are served from absolute paths `/tinyasr/tinyasr-relaxed.wasm` and
+  `/tinyasr/tinyasr.wasm`; if the app is ever deployed under a non-root base path, these fetches
+  break. The worker comment says the WASM is "cached alongside the models", but `fetchWasm` uses
+  `fetch(url, { cache: 'force-cache' })` (HTTP cache), not the Cache API `tinyasr-models-v1`, so
+  `storage.ts` does not count or delete those ~1.7 MB.
+
+### 3.4 Threading and performance
+
+- The demo selects a multithreaded WASM build only when
+  `self.crossOriginIsolated && typeof SharedArrayBuffer === 'function'`, creating helper Workers
+  and a shared `WebAssembly.Memory`.
+- `vercel.json` has no COOP/COEP headers (`grep "Cross-Origin\|coep\|coop" vercel.json` is
+  empty), so `SharedArrayBuffer` / cross-origin isolation is unavailable. I bundled and load the
+  single-threaded builds only.
+- Consequences: the model card's speed figures (~60× realtime Chrome, 4 threads) do not apply;
+  single-threaded WASM throughput and latency on mid-range phones are unmeasured. Beam is set to
+  `1` (greedy) in `tinyasr_file_new`, copied from the demo's `BEAM = 1` comment that greedy is
+  faster in WASM (beam 4 ~20% slower), trading accuracy for speed.
+- The relaxed-SIMD build is tried first, falling back to the plain build if
+  `WebAssembly.validate` rejects it. The fallback path was not run in a browser either.
+
+### 3.5 Upstream pinning and licence
+
+- The WASM binaries were downloaded on 2026-12-27 from `raw.githubusercontent.com/dkaraush/tinyasr/main/web/`
+  (`tinyasr-relaxed.wasm` 861 KB, `tinyasr.wasm` 866 KB, `ls -lh`) with no commit SHA pinned or
+  recorded in the repo. Runtime model packs and `silero_vad.onnx.gz` are fetched from
+  `https://huggingface.co/TelegramMessenger/TinyASR/resolve/main/models/...` — also an
+  unpinned `main`.
+- TinyASR validates model/library compatibility in `tinyasr_load` and rejects mismatched files,
+  so a future upstream change to model format or library version can break the app with a load
+  error even though nothing in this repo changed. Recording a commit SHA and model revision (or
+  checksums) would make builds reproducible.
+- Licence: TinyASR's model card states the library, quantized models and checkpoints are
+  GPL-3.0-or-later. No `LICENSE`/`NOTICE`/attribution file was added to the repo for the bundled
+  WASM binaries, and `docs/voice-engines.md` (which records engine licences for other voices) was
+  not updated.
+- A quick header check during the write-up pass showed HF's `resolve` endpoint answers with a 302
+  to its CDN, `access-control-allow-origin` for the origin and `accept-ranges: bytes`, so the
+  CORS/Range assumptions of `resumableDownload` look plausible — but that was `curl`, not a
+  browser test.
+
+---
+
+## 4. Implementation pain points and latent bugs
+
+These are issues in the code as written. Nothing here was fixed during the write-up pass.
+
+### 4.1 Loading state is not keyed by language/pack (race)
+
+`src/lib/voice/tinyAsr.ts:38-55`:
+
+```ts
+if (loadedFile === file) return Promise.resolve();
+if (loading) return loading;
+loading = engine.request('load', { file }, ...).then(() => { loadedFile = file; })...
+```
+
+If `prepareTinyAsr('de')` is in flight and `prepareTinyAsr('en')` is called, the second call
+returns the German load promise and resolves after the German pack loaded; then
+`transcribeTinyAsr` requests transcription with the English `file` and `lang` while the client
+believes `loadedFile = 'fr-de.tzf.gz'`. The worker's `ensureModel` also only shares a load when
+`modelLoading?.file === file` (`tinyAsr.worker.ts:128-182`); a second file starts a parallel
+load that can call `tinyasr_free` on the model handle of the first (`lines 158-162`), and if a
+transcription session is using it concurrently the worker could crash. The demo avoids this by
+keeping a `models` map per file and never freeing.
+
+At normal UI speed only one recognizer/mode runs at a time and learning-language switches mid
+download are unlikely, but the pattern is unsafe.
+
+### 4.2 `tinyasr_file_next` results during push are discarded
+
+`src/lib/voice/tinyAsr.worker.ts:215-221`:
+
+```ts
+withPcm(chunk, (ptr) => w.tinyasr_file_push(session, ptr, chunk.length));
+while (w.tinyasr_file_next(session)) {
+  /* drain */
+}
+```
+
+Per `include/tinyasr.h`, `tinyasr_file_push` processes chunks and `tinyasr_file_next` returns
+ready pieces "when more audio is needed ... drain ready pieces with tinyasr_file_next". Audio is
+pushed in 80,000-sample (5 s at 16 kHz) chunks; utterances can be up to 20 s
+(`barkRecognizer.ts` `MAX_UTTERANCE_SECONDS`). If the sliding window emits ready pieces before
+`tinyasr_file_finish`, those transcript pieces are thrown away and only pieces returned after
+`finish` are collected. For long utterances this could truncate the beginning of the transcript.
+The correct approach is to accumulate every piece returned by all `tinyasr_file_next` calls (or
+use the session API / feed all audio in one push). This was not tested against real audio.
+
+### 4.3 Result JSON fields and script spacing unverified
+
+The header says `tinyasr_file_next` returns an array of `{"text","start","end"}` objects (JSON
+comments in the header only mention `join=true` for paragraphing). The worker parses
+`Array<{ text?: string; join?: boolean }>` and inserts a space before every item unless
+`item.join` is true or the previous text ends with a space, and treats `"\n"` / `"\n\n"` as
+spaces (`tinyAsr.worker.ts:232-241`). This spacing logic was copied from the demo's word renderer
+(`spans(ws)` reads `.join`), but I never confirmed that file-result items actually carry `join`.
+If they do not:
+
+- Chinese/Japanese output may get spaces inserted between every token;
+- Khmer or other scripts that rely on `join` may be spaced wrongly;
+- paragraph/line breaks would be flattened to spaces instead of newlines (we do not load
+  `tinypar`).
+
+### 4.4 Audio pipeline differs from the reference demo
+
+The demo's `openMic` comment says the model was trained on raw audio and asks for
+`getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } })`
+(demo `index.html` ~line 762). It resamples in an `AudioWorklet` with a 3-tap average before
+linear interpolation (`r >= 2 ? (a+b+d)/3 : b`). My implementation inherited `BarkRecognizer`'s
+`getUserMedia({ audio: true })` (browser echo cancellation/noise suppression/AGC on) and uses a
+plain linear interpolation resampler in `tinyAsr.worker.ts:185-197` without the 3-tap average or
+any anti-aliasing low-pass. It also uses `ScriptProcessorNode` on the main thread rather than
+`AudioWorklet`. This may reduce recognition accuracy; no audio comparison was done.
+
+The demo also notes a 16 kHz `AudioContext` can yield silence on some 48 kHz setups; we use
+`new AudioContext()` and resample after capture, which avoids that specific issue but differs
+from the tested pipeline.
+
+### 4.5 Errors are swallowed
+
+`TinyAsrRecognizer.enqueue` does `transcribeTinyAsr(...).catch(() => '')` and returns silently
+when the text is empty (copied from Bark). For TinyASR, a missing/failed model download,
+missing `DecompressionStream`, WASM instantiation error or memory crash all become "no result"
+with no `onerror`, no visible message, and no hint that a 30–38 MB pack may still need
+downloading. A failed first-use download looks like the microphone is broken.
+
+### 4.6 Idle release leaves `loadedFile` stale
+
+`releaseWhenIdle` (`src/lib/workers/idleRelease.ts`) restarts the worker 5 minutes after the last
+call (`client.restart('idle')`). `tinyAsr.ts` wraps the client without an `onRelease` callback,
+so its module-level `loadedFile` still equals the previous pack after the worker restarts.
+`prepareTinyAsr` then resolves immediately as "already loaded"; the next `transcribe` request
+goes to a fresh worker whose `model` is null, so `ensureModel` silently reloads the pack from
+cache with no progress UI. Bark has the same pattern (`loaded` flag never reset on idle).
+Also, after a worker crash or timeout the client state is stale too.
+
+### 4.7 Settings/storage UI is per cache bucket, not per language
+
+`src/lib/settings/AiSettings.svelte` and `src/lib/offline/storage.ts`:
+
+- `stored.tinyasr` reflects whether _any_ entry exists in the single `tinyasr-models-v1` cache.
+  After downloading German, switching the learning language to English still shows the TinyASR
+  card as downloaded/in use while the English pack is absent.
+- Because `resumableDownload` writes 8 MB chunks and a size entry to the Cache API as it goes,
+  an interrupted download leaves entries in the cache; after reload `stored.tinyasr` becomes
+  true although no complete pack exists.
+- `remove('tinyasr')` deletes the whole cache: every language pack at once. There is no
+  per-language delete or size breakdown; the storage summary only shows one total.
+- `tinyAsrReady(language)` in `src/lib/voice/tinyAsr.ts:28-31` is exported but unused anywhere.
+- Selecting tinyasr in settings does not download; later speaking modes call
+  `transcribeTinyAsr` → `prepareTinyAsr`, which downloads the current language's 30–38 MB pack
+  on demand without the consent dialog that `downloadTinyAsr` shows (`confirmDownload` only
+  exists in the settings button). This is inherited behaviour from Bark (`transcribeBark` →
+  `prepareBark`), but TinyASR's per-language pack makes surprise downloads more likely.
+- `tinyAsrDownload` progress is a single global UI state; switching language or deleting while
+  a download runs can show mismatched progress; the initial `total` uses the rounded `mb`
+  constant and then jumps to actual bytes reported by `resumableDownload`.
+- The card's `model-facts` shows `mb(tinyAsrModel.mb)` for the currently selected learning
+  language, but the "downloaded" state is global as above.
+
+### 4.8 Fallback precedence and test coverage
+
+`recognitionEngine` in `src/lib/voice/speechRecognition.ts`:
+
+- If browser recognizer is missing, language is `en`, Bark is available, and TinyASR is also
+  available: Bark wins (`bark` check is evaluated first), even if the learner would prefer
+  TinyASR as the general local fallback. If TinyASR was explicitly chosen it wins immediately.
+  This may be intended (preserve previous Bark fallback), but it is undocumented.
+- Tests only cover the pure decision function (`tests/speech-recognition.test.ts`: 9 cases,
+  browser/bark/tinyasr choices, fallbacks, null). There are no tests for the language→pack
+  mapping, `resampleTo16k`, `gunzip`, `prepareTinyAsr` concurrency, worker protocol or recognizer.
+
+### 4.9 Duplication and minor code-quality issues
+
+- `TinyAsrRecognizer` is a near copy of `BarkRecognizer` (~170 lines duplicated: capture,
+  segmenter wiring, enqueue, stop/abort, release), and imports `SpeechSegmenter` from
+  `barkRecognizer.ts`, although that file's comments say "Bark".
+- `resultOf` is duplicated in both recognizer files.
+- `TinyAsrRecognizer` uses `new AudioContext()` directly rather than the app's
+  `createAudioContext()` wrapper from `audioContext.ts`; copied from Bark.
+- `Wasm` typing marks `tinyasr_free` optional because the demo never calls it and export
+  presence was not verified; if absent, switching packs leaks old model handles in WASM memory.
+- Worker code duplicates cache name string `'tinyasr-models-v1'` in `tinyAsr.worker.ts` and
+  `storage.ts`; they can drift independently (same pattern as Bark).
+- `messages/*.json` other locales now contain two English/German-ish machine translations at
+  EOF, while their Bark strings are missing and fall back to German; inconsistent catalogs.
+- Missing docs/changelog/todo updates (see §1 item 10).
+
+---
+
+## 5. Subagent involvement — factual record
+
+**No subagents were spawned in this session.** The session record has zero child sessions
+(`session_v2.parent_id` = this session returns none), and the 103 tool calls were only:
+`shell` ×87, `edit` ×14, `execute` ×1 (`spannercg_explore`), `webfetch` ×1. There was no
+`delegate_task`, `subagent`, `Agent`/`Task` call, nor any background child worktree. So there is
+no observed "what subagents struggled with" to report from this task; anything claiming
+otherwise would be invented. If subagent records were expected from another thread, host or
+worktree, they are not attached to this session.
+
+What did act as a proxy for an explore subagent, and struggled:
+
+- **`spannercg_explore`** (single call): returned the wrong feature area (TTS/story voices) for
+  a natural-language STT query, missed every speech-recognition file, listed unrelated blast
+  radius (`ChatModelSize`, `CloudModelSettings`, etc.), and had its output truncated. See §2.1.
+  Manual `grep` was faster and correct.
+
+What a subagent would likely have struggled with if this task had been delegated (handoff
+hazards, not observed failures):
+
+- The only working browser reference was upstream raw HTML fetched with `curl`; it is not in the
+  repo and not in the HF model card. A subagent without that context would likely try to use the
+  HF `safetensors` checkpoints or native API instead of the WASM ABI.
+- The working tree has 20 modified + untracked files from this session; any reviewer subagent
+  given only a commit or branch would see none of it because nothing was committed.
+- The language→pack table (which pack covers which app language, variant codes `zh-Hans`, `ar`,
+  `ja`) had to be derived from the demo's `MODEL_OF`/`MODELS` arrays and HF API listings.
+- The repo's locale test rule (Persian/Arabic brand in Latin) is easy to miss; the targeted STT
+  test passes while the full suite fails on it.
+- The environment forbids heavy parallel builds per `AGENTS.md`; a subagent running full
+  `check`/`build` alongside this session could have exhausted the host's 12 GiB RAM.
+- Browser/mic/WASM runtime verification was unavailable (no browser tool enabled and no
+  microphone), so even a subagent could only have done static verification.
+
+---
+
+## 6. Harness, tooling and process pain points
+
+- **Server restarts / Code Mode catalog churn**: multiple system updates during the session
+  announced "The server restarted while you were working. Continue from where you left off
+  without repeating completed work." and tool-catalog edits adding/removing namespaces
+  (`t3-code-a61d8c856b618723`, `t3u-a61d8c85-factory-board`,
+  `t3u-a61d8c85-slate-layout`; later `browser` became unavailable / denied by session
+  permissions). One turn boundary was interrupted mid-work, requiring re-reading state. No
+  work was lost, but it cost context and confidence about which tools existed.
+- **Failed `edit` calls**: two edits failed with "Could not find oldString ... It must match
+  exactly, including whitespace and indentation" (one on `tinyAsr.worker.ts` where the
+  replacement was already applied, one attempting to rewrite `tests/speech-recognition.test.ts`).
+  Workaround was writing whole files via `cat <<'TS'` shell heredocs; later `bun fmt` fixed
+  indentation/format issues in the heredoc-written files.
+- **Memory budget**: repo rules say check free memory and avoid full builds; I used
+  `bun run check:fast` instead of full `bun run check`, skipped `bun run build` and bundle
+  budget, and used `timeout` on every heavy command. As a result, worker bundling (Vite module
+  worker + `new URL(..., import.meta.url)` + aliases inside worker), static asset copying and
+  PWA precache of `static/tinyasr/` were never verified.
+- **No browser/device tool**: session permissions deny `browser` and this host/thread has no
+  preview/device tool enabled for this model; there is no way to open the app, click through
+  settings, record audio, or download the model. All runtime verification gaps in §6 follow from
+  this.
+- **Test output truncation**: `bun --smol test | tail -15` hid which two tests failed; I had to
+  rerun piping through `grep -B5 -A30 "^(fail)"` (or read the full output) to see
+  `tests/locales.test.ts:60`. The full suite is fast (~3.4 s), so full rerun after fixes was
+  cheap; it subsequently passed 11,147 tests across 190 files.
+- **`fmt` vs `fmt:check` confusion**: `bun fmt` (with space) is the script name (`bun run fmt`)
+  and also invokes the built-in formatter twice-looking output (`$ bun --smol fmt --check`
+  printed twice); `fmt:check` initially failed on the new files until formatted.
+- **Shell DB inspection during this write-up**: `sqlite3` CLI is not installed; I used Python's
+  `sqlite3` module against the ~2.1 GB `~/.local/share/opencode/opencode.db` to verify the
+  subagent count and reconstruct tool history. One broad query ran long enough to be treated as
+  a background/running process; the useful queries used `substr(data, ...)`/filters. Not part of
+  the product code, but it is why the factual subagent statement in §5 is trustworthy.
+- **Output/tool budget**: the HF page and upstream raw HTML are large; `spannercg_explore`
+  output was truncated by budget; I fetched the demo in several `sed`/`grep` slices.
+
+---
+
+## 7. Verification log and gaps
+
+Commands actually run for the integration (2026-12-27 / 2026-12-30):
+
+| Check                          | Command                                                        | Result                                                                                                        |
+| ------------------------------ | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Fast types/Svelte              | `timeout 180 bun run check:fast`                               | ✓ No type errors in 538 files (after fixing `BlobPart` typing and test availability fixture)                  |
+| Engine-choice tests            | `timeout 120 bun --smol test tests/speech-recognition.test.ts` | 9 pass, 0 fail                                                                                                |
+| Full suite (before locale fix) | `timeout 180 bun --smol test`                                  | 11145 pass, **2 fail** — `tests/locales.test.ts:60` fa/ar Telegram-in-Latin for `ai_recognition_tinyasr_hint` |
+| Locale tests after fix         | `timeout 120 bun --smol test tests/locales.test.ts`            | 19 pass, 0 fail                                                                                               |
+| Full suite after fixes         | `timeout 180 bun --smol test`                                  | **11147 pass, 0 fail**, 1 snapshot, 106,832 expects, 190 files                                                |
+| Lint                           | `timeout 120 bun --smol run lint`                              | ✓ No problems in 520 files                                                                                    |
+| Format check                   | `timeout 120 bun --smol run fmt:check`                         | Initially failed on `tinyAsr.ts`, `tinyAsr.worker.ts`; after `bun --smol run fmt`: all 898 files formatted    |
+
+Not verified:
+
+- No full `bun run check` (only `check:fast`; full `svelte-check` skipped under host memory rules)
+- No `bun run build` / `bun run budget` / PWA service-worker precache check
+- No browser run: no WASM instantiation, model download, Cache API behavior, CORS/Range
+  download from the app origin, Worker bundling, UI rendering, microphone permission or actual
+  transcription/accuracy test
+- No Safari/iOS/Telegram Mini App compatibility check for `DecompressionStream`, worker module
+  support, WASM relaxed SIMD fallback
+- No measurement of memory, single-thread speed, or comparison of beam=1 vs beam=4/CJK spacing
+- No commit/push; changes remain uncommitted in the working tree
+
+---
+
+## 8. Suggested follow-ups (prioritized)
+
+**P0 — before trusting the feature**
+
+1. Browser smoke test in a real browser: open settings, download one pack, select TinyASR, record
+   German/English/Chinese/Japanese utterances, verify final text, spacing and punctuation;
+   check console for worker errors and Cache API contents.
+2. Fix `tinyAsr.worker.ts` result draining: collect all `tinyasr_file_next` outputs during push
+   and finish, and confirm the JSON field names (`text`, `join?`, `start`, `end`) against the
+   actual WASM build.
+3. Fix the concurrency paths: key `loading`/`modelLoading` by file, serialize model loads, never
+   free a model while a session may use it (or mirror the demo's `models` map).
+4. Exercise language switching and `DecompressionStream` availability; add capability check to
+   `tinyAsrSupported()` or make failure visible via `onerror` instead of `.catch(() => '')`.
+
+**P1 — product quality**
+
+5. Align the audio pipeline with the reference demo: raw mic constraints, anti-aliased/3-tap
+   16 kHz resampling or AudioWorklet, or measure accuracy impact before deciding.
+6. Make downloads/consent/storage per language: show which pack is cached for the current
+   language, expose `tinyAsrReady`, require confirmation for on-demand downloads in speaking
+   modes (and show download progress/errors there), count WASM bytes in the tinyasr storage
+   group, and decide whether deleting removes one or all packs.
+7. Pin upstream: record the TinyASR commit SHA for the WASM binaries and a model revision or
+   checksum; add a GPL-3.0-or-later notice/attribution file and update `docs/voice-engines.md`,
+   the changelog (`src/lib/app/changelog.ts` / `CHANGELOG.md`) and `todo.md`.
+8. Add tests for `tinyAsrModels` coverage (all 13 `Language` keys), resampler, gzip handling and
+   the engine-choice fallback precedence; update translations only in base locales or have the
+   13 extra hints reviewed.
+
+**P2 — refactors/performance**
+
+9. Extract shared mic-capture/endpointing recognizer base from `BarkRecognizer` /
+   `TinyAsrRecognizer`; remove `resultOf` duplication and `barkRecognizer` coupling.
+10. Decide whether to enable COOP/COEP + multithreaded WASM (if hosting allows) or document the
+    single-thread performance trade-off; measure latency/CPU.
+11. Run full `bun run check` and `bun run build` once host memory is available, and verify PWA
+    offline caching of `static/tinyasr/` and model caches.
+12. Consider using TinyASR's language identification (`tinylid`) or adjusting fallback order so
+    TinyASR can be the general no-browser fallback for every language (including English) when
+    that is what the learner expects.
