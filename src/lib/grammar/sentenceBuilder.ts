@@ -1523,6 +1523,42 @@ const CURATED: Record<SentenceLanguage, CuratedSentence[]> = {
         'Die Tat bleibt unentschuldbar, was immer die Beweggründe des Täters waren.',
       ],
     },
+    { level: 'a1', answers: ['Die Sonne scheint heute besonders hell.', 'Heute scheint die Sonne besonders hell.'] },
+    { level: 'a1', answers: ['Mein Vater kocht am Sonntag eine Suppe.', 'Am Sonntag kocht mein Vater eine Suppe.'] },
+    { level: 'a1', answers: ['Wo wohnt deine neue Nachbarin?'] },
+    {
+      level: 'a2',
+      answers: [
+        'Ich habe das Fenster geöffnet und die Küche geputzt.',
+        'Ich habe die Küche geputzt und das Fenster geöffnet.',
+      ],
+    },
+    {
+      level: 'a2',
+      answers: [
+        'Sie will nächste Woche ihre Tante in Hamburg besuchen.',
+        'Nächste Woche will sie ihre Tante in Hamburg besuchen.',
+      ],
+    },
+    { level: 'a2', answers: ['Hast du deine Medikamente schon genommen?'] },
+    { level: 'b1', answers: ['Der Film, den wir gestern gesehen haben, war sehr spannend.'] },
+    {
+      level: 'b1',
+      answers: [
+        'Sie zog nach Berlin, weil sie dort studieren wollte.',
+        'Weil sie dort studieren wollte, zog sie nach Berlin.',
+      ],
+    },
+    { level: 'b1', answers: ['Kannst du mir erklären, wie dieses Gerät funktioniert?'] },
+    { level: 'b2', answers: ['Je höher die Mieten steigen, desto mehr Familien verlassen die Innenstadt.'] },
+    { level: 'b2', answers: ['Es wird angenommen, dass die Zustimmung langsam zunimmt.'] },
+    { level: 'b2', answers: ['Die Regierung steht unter Druck, schnelle Lösungen zu finden.'] },
+    { level: 'c1', answers: ['Die Maßnahme wurde trotz erheblicher Bedenken in Kraft gesetzt.'] },
+    { level: 'c1', answers: ['Soweit ich die Diskussion verfolgt habe, gibt es noch keinen Kompromiss.'] },
+    { level: 'c1', answers: ['Nicht nur die Bürger, sondern auch die Verwaltung fordern mehr Transparenz.'] },
+    { level: 'c2', answers: ['Die Ergebnisse lassen darauf schließen, dass die Reform ihre Ziele verfehlt hat.'] },
+    { level: 'c2', answers: ['Obgleich die Prognosen düster waren, blieb der Markt überraschend stabil.'] },
+    { level: 'c2', answers: ['Wenngleich das Vorhaben scheiterte, hat es die Debatte verändert.'] },
   ],
   en: [
     { level: 'a1', answers: ['I learn English every day.', 'Every day, I learn English.'] },
@@ -1710,6 +1746,39 @@ const CURATED: Record<SentenceLanguage, CuratedSentence[]> = {
         'The act remains inexcusable, whatever the motives of the offender were.',
       ],
     },
+    { level: 'a1', answers: ['The sun is very bright today.', 'Today, the sun is very bright.'] },
+    { level: 'a1', answers: ['My father cooks soup on Sundays.', 'On Sundays, my father cooks soup.'] },
+    { level: 'a1', answers: ['Where does your new neighbour live?'] },
+    {
+      level: 'a2',
+      answers: ['I opened the window and cleaned the kitchen.', 'I cleaned the kitchen and opened the window.'],
+    },
+    {
+      level: 'a2',
+      answers: [
+        'She wants to visit her aunt in London next week.',
+        'Next week, she wants to visit her aunt in London.',
+      ],
+    },
+    { level: 'a2', answers: ['Have you taken your medicine yet?'] },
+    { level: 'b1', answers: ['The film that we saw yesterday was really exciting.'] },
+    {
+      level: 'b1',
+      answers: [
+        'She moved to Berlin because she wanted to study there.',
+        'Because she wanted to study there, she moved to Berlin.',
+      ],
+    },
+    { level: 'b1', answers: ['Can you explain to me how this machine works?'] },
+    { level: 'b2', answers: ['The higher the rent rises, the more families leave the city centre.'] },
+    { level: 'b2', answers: ['It is assumed that public support is slowly increasing.'] },
+    { level: 'b2', answers: ['The government is under pressure to find quick solutions.'] },
+    { level: 'c1', answers: ['The measure was introduced despite considerable concerns.'] },
+    { level: 'c1', answers: ['As far as I have followed the debate, there is no compromise yet.'] },
+    { level: 'c1', answers: ['Not only citizens but also the administration demand more transparency.'] },
+    { level: 'c2', answers: ['The results suggest that the reform has failed to meet its aims.'] },
+    { level: 'c2', answers: ['Although the forecasts were grim, the market remained surprisingly stable.'] },
+    { level: 'c2', answers: ['Even though the project failed, it changed the debate.'] },
   ],
 };
 

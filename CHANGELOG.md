@@ -20,7 +20,7 @@ translated.
 
 #### stories
 
-- Many more English stories across every level (at least fourteen per level), from everyday life and small mysteries to community projects and debates, plus 30 new German stories
+- Many more English stories across every level (at least sixteen per level), from everyday life and small mysteries to community projects and debates, plus 42 new German stories
 - Over a hundred new hand-checked German and English word-order sentences and a larger generated sentence pool, so the Satzbau rounds keep offering new material
 
 ### Improved

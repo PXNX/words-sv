@@ -20470,4 +20470,1504 @@ export const germanStories: Story[] = [
       },
     ],
   },
+  {
+    id: 'a1-german-hausschuhe',
+    level: 'a1',
+    scene: 'home',
+    cast: ['mia', 'tom', 'lilith'],
+    languages: ['de'],
+    title: german('Die verschwundenen Hausschuhe'),
+    beats: [
+      {
+        kind: 'narration',
+        text: german('Tom sucht am Morgen seine Hausschuhe. Er hat nur einen grauen Hausschuh. Der andere ist weg.'),
+      },
+      { kind: 'line', speaker: 'tom', text: german('Mia, hast du meinen zweiten Hausschuh gesehen?') },
+      { kind: 'line', speaker: 'mia', text: german('Nein. Aber Lilith sitzt im Flur und sieht sehr zufrieden aus.') },
+      {
+        kind: 'narration',
+        text: german(
+          'Mia und Tom gehen in den Flur. Lilith liegt auf dem Teppich. Unter ihrem Bauch ist etwas Graues.',
+        ),
+      },
+      { kind: 'line', speaker: 'tom', mood: 'curious', text: german('Lilith! Ist das mein Hausschuh?') },
+      { kind: 'line', speaker: 'lilith', mood: 'sleepy', sfx: 'purr', text: german('Miau.') },
+      {
+        kind: 'narration',
+        text: german('Mia kniet sich hin. Lilith hält den Hausschuh mit beiden Pfoten fest und schnurrt weiter.'),
+      },
+      {
+        kind: 'line',
+        speaker: 'mia',
+        mood: 'laughing',
+        text: german('Sie liebt deinen Hausschuh. Er ist warm und weich.'),
+      },
+      { kind: 'line', speaker: 'tom', text: german('Und ich brauche ihn für meine kalten Füße.') },
+      {
+        kind: 'narration',
+        text: german(
+          'Mia holt einen alten Pullover und legt ihn in einen Korb. Lilith springt sofort in den Korb und lässt den Hausschuh los.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'tom',
+        mood: 'happy',
+        text: german('Danke, Mia. Jetzt habe ich zwei Hausschuhe und Lilith hat einen neuen Platz.'),
+      },
+      { kind: 'line', speaker: 'mia', text: german('{name}, was macht deine Katze mit Dingen, die sie gern hat?') },
+      {
+        kind: 'reply',
+        to: 'mia',
+        options: [
+          german('Sie versteckt sie in einer Kiste.'),
+          german('Sie schreibt damit Briefe.'),
+          german('Sie kocht Suppe daraus.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Was sucht Tom am Morgen?'),
+        options: [german('Seinen zweiten Hausschuh'), german('Seine Jacke'), german('Seine Brille')],
+      },
+      {
+        kind: 'question',
+        prompt: german('Wo ist Lilith?'),
+        options: [german('Im Flur auf dem Teppich'), german('Im Garten'), german('In der Küche')],
+      },
+      {
+        kind: 'question',
+        prompt: german('Was macht Lilith mit dem Hausschuh?'),
+        options: [
+          german('Sie hält ihn mit den Pfoten fest und schnurrt.'),
+          german('Sie wirft ihn aus dem Fenster.'),
+          german('Sie frisst ihn auf.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Was gibt Mia Lilith als neues Bett?'),
+        options: [
+          german('Einen Korb mit einem alten Pullover'),
+          german('Eine Kiste voller Steine'),
+          german('Toms neuen Schuh'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Wie endet die Geschichte?'),
+        options: [
+          german('Tom hat seine Hausschuhe, Lilith hat einen neuen Platz.'),
+          german('Tom findet den Schuh nie wieder.'),
+          german('Lilith zieht aus.'),
+        ],
+      },
+    ],
+  },
+  {
+    id: 'a1-german-erster-schnee',
+    level: 'a1',
+    scene: 'park',
+    cast: ['mia', 'oma'],
+    languages: ['de'],
+    title: german('Der erste Schnee'),
+    beats: [
+      {
+        kind: 'narration',
+        text: german('Mia wacht auf und sieht aus dem Fenster. Alles ist weiß. Der erste Schnee ist gefallen.'),
+      },
+      {
+        kind: 'line',
+        speaker: 'mia',
+        mood: 'happy',
+        text: german('Oma, schau! Die Straße ist weiß und die Bäume auch!'),
+      },
+      {
+        kind: 'line',
+        speaker: 'oma',
+        text: german('Dann ziehen wir unsere warmen Mäntel und Mützen an und gehen in den Park.'),
+      },
+      { kind: 'narration', text: german('Im Park sind die Wege still. Mia hört ihre Schritte im Schnee knirschen.') },
+      { kind: 'line', speaker: 'mia', text: german('Der Schnee ist so weich. Ich möchte einen Schneemann bauen!') },
+      {
+        kind: 'narration',
+        text: german(
+          'Sie rollen drei Kugeln. Die größte Kugel wird der Bauch, die mittlere der Kopf. Oma findet zwei kleine Steine für die Augen.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'oma',
+        text: german('Hier ist noch eine Karotte aus meiner Tasche. Die Nase ist gerettet.'),
+      },
+      {
+        kind: 'line',
+        speaker: 'mia',
+        mood: 'laughing',
+        text: german('Der Schneemann sieht aus wie ein kleiner Riese mit einer langen Nase!'),
+      },
+      {
+        kind: 'narration',
+        text: german(
+          'Ein Vogel sitzt auf einem Ast und schüttelt Schnee auf Mias Mütze. Mia lacht und wirft ihm ein paar Körner hin.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'oma',
+        text: german('Die Vögel finden im Winter schwer Futter. Das war eine gute Idee.'),
+      },
+      { kind: 'line', speaker: 'mia', text: german('Morgen besuchen wir den Schneemann wieder!') },
+      { kind: 'line', speaker: 'oma', text: german('{name}, was machst du gern im Schnee?') },
+      {
+        kind: 'reply',
+        to: 'oma',
+        options: [
+          german('Ich baue gern Schneemänner und rodel.'),
+          german('Ich schließe den Schnee in den Kühlschrank.'),
+          german('Ich esse gern zwanzig Schneebälle.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Was sieht Mia am Morgen aus dem Fenster?'),
+        options: [german('Alles ist weiß vom Schnee.'), german('Die Sonne brennt heiß.'), german('Es regnet stark.')],
+      },
+      {
+        kind: 'question',
+        prompt: german('Was möchten Mia und Oma im Park bauen?'),
+        options: [german('Einen Schneemann'), german('Ein Boot'), german('Ein Zelt')],
+      },
+      {
+        kind: 'question',
+        prompt: german('Was wird die Nase des Schneemanns?'),
+        options: [german('Eine Karotte'), german('Ein Apfel'), german('Ein Schlüssel')],
+      },
+      {
+        kind: 'question',
+        prompt: german('Was macht der Vogel auf dem Ast?'),
+        options: [
+          german('Er schüttelt Schnee auf Mias Mütze.'),
+          german('Er singt ein Lied.'),
+          german('Er klaut die Karotte.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Warum wirft Mia Körner hin?'),
+        options: [
+          german('Weil die Vögel im Winter schwer Futter finden.'),
+          german('Weil sie die Vögel fangen möchte.'),
+          german('Weil der Schneemann Hunger hat.'),
+        ],
+      },
+    ],
+  },
+  {
+    id: 'a2-german-gitarre',
+    level: 'a2',
+    scene: 'attic',
+    cast: ['leo', 'oma'],
+    languages: ['de'],
+    title: german('Die Gitarre vom Dachboden'),
+    beats: [
+      {
+        kind: 'narration',
+        text: german(
+          'Oma und Leo räumen den Dachboden auf. Zwischen alten Koffern und Fotos finden sie eine braune Gitarre.',
+        ),
+      },
+      { kind: 'line', speaker: 'leo', mood: 'curious', text: german('Oma, ist das deine Gitarre?') },
+      {
+        kind: 'line',
+        speaker: 'oma',
+        text: german('Ja! Ich habe sie als junges Mädchen gespielt. Aber eine Saite ist gerissen.'),
+      },
+      {
+        kind: 'narration',
+        text: german(
+          'Leo zieht vorsichtig an den Saiten. Fünf Saiten klingen noch, die sechste hängt schlapp herunter.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'leo',
+        text: german('Können wir sie reparieren? Dann könntest du mir ein Lied beibringen.'),
+      },
+      {
+        kind: 'line',
+        speaker: 'oma',
+        mood: 'happy',
+        text: german('Das ist eine gute Idee. Im Musikgeschäft am Markt gibt es neue Saiten.'),
+      },
+      {
+        kind: 'narration',
+        text: german(
+          'Im Musikgeschäft zeigt der Verkäufer Leo, wie man die Saite aufzieht. Es ist nicht schwer, aber man muss vorsichtig sein.',
+        ),
+      },
+      { kind: 'line', speaker: 'leo', text: german('Darf ich sie aufziehen? Ich möchte es lernen.') },
+      {
+        kind: 'narration',
+        text: german('Leo dreht die Saite langsam fester. Oma hört die neue Saite klingen und lächelt.'),
+      },
+      {
+        kind: 'line',
+        speaker: 'oma',
+        text: german('Das klingt wie früher. Aber ich muss die Griffe erst wieder üben.'),
+      },
+      { kind: 'line', speaker: 'leo', text: german('Dann üben wir zusammen. Du die Gitarre und ich das Zuhören.') },
+      {
+        kind: 'line',
+        speaker: 'oma',
+        mood: 'laughing',
+        text: german('Abgemacht. Sonntags gibt es bei uns ein kleines Hauskonzert.'),
+      },
+      { kind: 'line', speaker: 'leo', text: german('{name}, spielst du ein Instrument?') },
+      {
+        kind: 'reply',
+        to: 'leo',
+        options: [
+          german('Ja, ich spiele ein bisschen Klavier.'),
+          german('Ja, ich spiele die Kaffeemaschine.'),
+          german('Nein, ich habe keine Hände.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Was finden Oma und Leo auf dem Dachboden?'),
+        options: [german('Eine braune Gitarre'), german('Ein neues Fahrrad'), german('Ein Klavier')],
+      },
+      {
+        kind: 'question',
+        prompt: german('Was ist an der Gitarre kaputt?'),
+        options: [german('Eine Saite ist gerissen.'), german('Der Griff fehlt.'), german('Das Holz ist aus Papier.')],
+      },
+      {
+        kind: 'question',
+        prompt: german('Wer zieht die neue Saite auf?'),
+        options: [german('Leo'), german('Oma'), german('Der Verkäufer')],
+      },
+      {
+        kind: 'question',
+        prompt: german('Was muss Oma wieder üben?'),
+        options: [german('Die Griffe auf der Gitarre'), german('Das Klavierspielen'), german('Das Singen im Chor')],
+      },
+      {
+        kind: 'question',
+        prompt: german('Was wollen sie sonntags machen?'),
+        options: [
+          german('Ein kleines Hauskonzert'),
+          german('Einen Umzug organisieren'),
+          german('Die Gitarre verkaufen'),
+        ],
+      },
+    ],
+  },
+  {
+    id: 'a2-german-klassenfahrt',
+    level: 'a2',
+    scene: 'station',
+    cast: ['becker', 'jana'],
+    languages: ['de'],
+    title: german('Die Klassenfahrt'),
+    beats: [
+      {
+        kind: 'narration',
+        text: german(
+          'Die Klasse 9b fährt auf Klassenfahrt nach München. Herr Becker zählt am Bahnhof die Koffer und die Schüler.',
+        ),
+      },
+      { kind: 'line', speaker: 'becker', text: german('Koffer eins, zwei, drei... Jana, wo steht dein Koffer?') },
+      {
+        kind: 'line',
+        speaker: 'jana',
+        mood: 'worried',
+        text: german('Er steht noch dort hinten! Der blaue mit dem gelben Band.'),
+      },
+      {
+        kind: 'narration',
+        text: german(
+          'Der Zug fährt ein. Alle steigen ein. Jana stellt ihren Koffer ins Gepäckfach und setzt sich ans Fenster.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'jana',
+        mood: 'surprised',
+        text: german('Herr Becker, hier liegt ein anderer Koffer auf meinem Platz!'),
+      },
+      { kind: 'line', speaker: 'becker', text: german('Sieh mal, er ist auch blau. Aber dein gelbes Band fehlt.') },
+      {
+        kind: 'narration',
+        text: german(
+          'Jana schaut nach hinten. Ein Junge aus der Parallelklasse hält ihren Koffer in der Hand und sucht verwirrt nach seinem Platz.',
+        ),
+      },
+      { kind: 'line', speaker: 'jana', text: german('Hallo! Ist das mein Koffer? Er hat ein gelbes Band.') },
+      {
+        kind: 'line',
+        speaker: 'becker',
+        text: german('Schau nur, der Junge hat deinen Koffer. Und du hast seinen Koffer genommen.'),
+      },
+      {
+        kind: 'narration',
+        text: german(
+          'Jana und der Junge tauschen die Koffer und lachen. Der Zug fährt los. München ist noch zwei Stunden entfernt.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'jana',
+        mood: 'happy',
+        text: german('Hoffentlich passiert das nicht noch einmal mit den Betten im Hostel!'),
+      },
+      { kind: 'line', speaker: 'becker', text: german('{name}, warst du schon einmal auf einer Klassenfahrt?') },
+      {
+        kind: 'reply',
+        to: 'becker',
+        options: [
+          german('Ja, wir sind einmal ans Meer gefahren.'),
+          german('Nein, ich fahre nur mit dem Aufzug.'),
+          german('Ja, wir haben drei Jahre im Zug geschlafen.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Wohin fährt die Klasse 9b?'),
+        options: [german('Nach München'), german('Nach Hamburg'), german('Nach Wien')],
+      },
+      {
+        kind: 'question',
+        prompt: german('Was macht Herr Becker am Bahnhof?'),
+        options: [
+          german('Er zählt die Koffer und die Schüler.'),
+          german('Er kauft eine Fahrkarte.'),
+          german('Er schläft auf der Bank.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Wie erkennt Jana ihren Koffer?'),
+        options: [german('An dem gelben Band'), german('An der roten Farbe'), german('An einem schwarzen Griff')],
+      },
+      {
+        kind: 'question',
+        prompt: german('Wessen Koffer hat Jana zuerst genommen?'),
+        options: [
+          german('Den Koffer eines Jungen aus der Parallelklasse'),
+          german('Den Koffer von Herrn Becker'),
+          german('Den Koffer der Klasse 9a'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Wie lange fahren sie noch bis München?'),
+        options: [german('Zwei Stunden'), german('Zehn Minuten'), german('Zwei Tage')],
+      },
+    ],
+  },
+  {
+    id: 'b1-german-garten-nachbarn',
+    level: 'b1',
+    scene: 'town',
+    cast: ['sabine', 'oma'],
+    languages: ['de'],
+    title: german('Der Garten der Nachbarn'),
+    beats: [
+      {
+        kind: 'narration',
+        text: german(
+          'Hinter dem Haus teilen sich sechs Familien einen alten Garten. Der Zaun ist kaputt, und der Komposthaufen steht genau vor Omas Fenster.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'oma',
+        text: german('Sabine, wir müssen etwas ändern. Im Sommer riecht der Kompost durch die ganze Wohnung.'),
+      },
+      {
+        kind: 'line',
+        speaker: 'sabine',
+        text: german(
+          'Die anderen Familien sagen, der Kompost gehört in den Garten. Sie bauen damit Tomaten und Kräuter an.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'oma',
+        text: german('Ich mag die Tomaten ja auch. Aber muss der Haufen direkt vor meinem Fenster stehen?'),
+      },
+      {
+        kind: 'line',
+        speaker: 'sabine',
+        text: german('Wir können einen neuen Platz suchen. Hinter der garage wäre mehr Schatten und Platz.'),
+      },
+      {
+        kind: 'narration',
+        text: german(
+          'Sabine zeichnet einen Plan. Sie markiert den Kompost, die drei Gemüsebeete und einen Weg aus alten Steinen.',
+        ),
+      },
+      { kind: 'line', speaker: 'oma', text: german('Und wer bezahlt den neuen Zaun?') },
+      {
+        kind: 'line',
+        speaker: 'sabine',
+        text: german(
+          'Jede Familie gibt etwas dazu. Die Stadt hat außerdem einen Zuschuss für gemeinschaftliche Gärten.',
+        ),
+      },
+      {
+        kind: 'narration',
+        text: german(
+          'Am Samstag treffen sich alle Nachbarn im Garten. Zuerst wird diskutiert, dann wird gearbeitet. Kinder tragen Steine, Erwachsene reparieren den Zaun.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'oma',
+        mood: 'happy',
+        text: german('Der Kompost ist umgezogen, und vor meinem Fenster blühen jetzt Sonnenblumen.'),
+      },
+      {
+        kind: 'line',
+        speaker: 'sabine',
+        text: german('Nächstes Jahr bauen wir eine Bank für alle. Dann können wir abends zusammen sitzen.'),
+      },
+      { kind: 'line', speaker: 'oma', text: german('{name}, hast du einen Garten oder einen Balkon?') },
+      {
+        kind: 'reply',
+        to: 'oma',
+        options: [
+          german('Ja, ich habe einen kleinen Balkon mit Blumen.'),
+          german('Nein, ich wohne in einer Mondkapsel.'),
+          german('Ja, mein Garten ist ein Parkplatz.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Was stört Oma im gemeinsamen Garten?'),
+        options: [
+          german('Der Komposthaufen vor ihrem Fenster'),
+          german('Die Kinder, die zu laut spielen'),
+          german('Der kaputte Fernseher'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Was schlägt Sabine vor?'),
+        options: [
+          german('Den Kompost hinter die Garage zu verlegen'),
+          german('Den Garten an einen Investor zu verkaufen'),
+          german('Alle Tomaten zu ernten'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Woher kommt Geld für den neuen Zaun?'),
+        options: [
+          german('Von jeder Familie und einem Zuschuss der Stadt'),
+          german('Nur von Oma'),
+          german('Aus einem Kredit der Bank'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Was machen die Nachbarn am Samstag?'),
+        options: [
+          german('Sie diskutieren und arbeiten gemeinsam im Garten.'),
+          german('Sie ziehen alle weg.'),
+          german('Sie pflanzen nur Plastikblumen.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Was wird für nächstes Jahr geplant?'),
+        options: [german('Eine Bank für alle'), german('Ein Parkhaus'), german('Ein Zaun mit Stacheldraht')],
+      },
+    ],
+  },
+  {
+    id: 'b1-german-altstadt',
+    level: 'b1',
+    scene: 'town',
+    cast: ['jana', 'ali'],
+    languages: ['de'],
+    title: german('Die Altstadt nach Ladenschluss'),
+    beats: [
+      {
+        kind: 'narration',
+        text: german(
+          'Nach sechs Uhr ist die Altstadt leer. Die Geschäfte schließen, die Straßen werden dunkel, und nur wenige Menschen gehen noch an den Schaufenstern vorbei.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'jana',
+        text: german(
+          'Ali, sieh dir das an. Vier Läden stehen leer. Die Vermieter warten auf große Ketten, aber es kommen keine.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'ali',
+        text: german(
+          'Große Ketten wollen nicht in eine alte Gasse mit kleinen Fenstern. Sie brauchen große Räume und viele Kunden.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'jana',
+        text: german(
+          'Was wäre, wenn wir junge Leute die leeren Läden für ein paar Monate nutzen lassen? Pop-up-Läden.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'ali',
+        text: german('Du meinst Kunst, Bücher, Fahrradreparatur? Es fehlt schon jetzt an Handwerkern.'),
+      },
+      {
+        kind: 'narration',
+        text: german(
+          'Jana und Ali sprechen mit einer Gruppe von Studenten und Handwerkern. Sie entwerfen einen Plan: drei Ladenlokale, niedrige Miete, gemeinsame Öffnungszeiten.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'jana',
+        text: german(
+          'Die Eigentümer haben Angst vor Verlusten. Vielleicht bezahlen sie für leerstehende Läden weniger Steuern?',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'ali',
+        text: german(
+          'Wir können auch zeigen, wie viel Umsatz entsteht. Am Samstag machen wir einen Markt auf der Straße.',
+        ),
+      },
+      {
+        kind: 'narration',
+        text: german(
+          'Der Samstagsmarkt füllt die Altstadt mit Ständen und Musik. Viele Anwohner bleiben zum ersten Mal seit Jahren wieder am Abend in der Gasse.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'jana',
+        mood: 'happy',
+        text: german('Die Eigentümer sehen den Erfolg. Zwei von ihnen bieten uns die Läden zu einem fairen Preis an.'),
+      },
+      {
+        kind: 'line',
+        speaker: 'ali',
+        text: german('Aus dem Experiment wird ein kleiner Laden mit lokalem Honig, Büchern und Fahrradservice.'),
+      },
+      { kind: 'line', speaker: 'jana', text: german('{name}, was fehlt in der Hauptstraße deiner Stadt am Abend?') },
+      {
+        kind: 'reply',
+        to: 'jana',
+        options: [
+          german('Geschäfte und Cafés, die auch am Abend offen haben.'),
+          german('Noch mehr leere Schaufenster.'),
+          german('Lautere Werbung für Autos.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Wie ist die Altstadt nach sechs Uhr?'),
+        options: [
+          german('Leer und dunkel'),
+          german('Voll mit großen Ketten'),
+          german('Ganz geschlossen wegen eines Umzugs'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Warum kommen große Ketten nicht in die Gasse?'),
+        options: [
+          german('Sie brauchen große Räume und viele Kunden.'),
+          german('Die Miete ist zu niedrig.'),
+          german('Die Straße ist zu eng.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Was ist ein Pop-up-Laden?'),
+        options: [
+          german('Ein Laden, der nur für kurze Zeit in einem leeren Raum öffnet.'),
+          german('Ein Laden, der nur im Keller verkauft.'),
+          german('Ein Laden für Popmusik.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Was machen Jana und Ali am Samstag?'),
+        options: [
+          german('Sie organisieren einen Markt auf der Straße.'),
+          german('Sie schließen die Altstadt abends.'),
+          german('Sie kaufen alle Gebäude.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Was entsteht aus dem Experiment?'),
+        options: [
+          german('Ein kleiner Laden mit Honig, Büchern und Fahrradservice.'),
+          german('Ein großes Kaufhaus.'),
+          german('Ein Parkhaus.'),
+        ],
+      },
+    ],
+  },
+  {
+    id: 'b2-german-glasfaser',
+    level: 'b2',
+    scene: 'town',
+    cast: ['simon', 'sabine'],
+    languages: ['de'],
+    title: german('Glasfaser für alle'),
+    beats: [
+      {
+        kind: 'narration',
+        text: german(
+          'In den Dörfern rund um die Stadt ist das Internet langsam. Simon und Sabine wollen herausfinden, warum der Ausbau so lange dauert.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'simon',
+        text: german(
+          'Die Anbieter wollen nur dort graben, wo viele Kunden wohnen. Für kleine Dörfer rechnet sich das nicht.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'sabine',
+        text: german(
+          'Aber ohne schnelles Internet können Bauern ihre Anträge nicht digital stellen und Schüler nicht zu Hause lernen.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'simon',
+        text: german(
+          'Die Gemeinde könnte selbst ein Netz bauen und es an einen Betreiber verpachten. Einige Kommunen machen das schon.',
+        ),
+      },
+      { kind: 'line', speaker: 'sabine', text: german('Das kostet Millionen. Woher soll das Geld kommen?') },
+      {
+        kind: 'line',
+        speaker: 'simon',
+        text: german(
+          'Aus Förderprogrammen des Bundes und aus einem Kredit. Langfristig spart die Gemeinde sogar, denn Betriebe bleiben nur, wenn sie schnelles Internet haben.',
+        ),
+      },
+      {
+        kind: 'narration',
+        text: german(
+          'Bei der Bürgerversammlung sitzen Landwirte, Eltern und Unternehmer zusammen. Ein Landwirt sagt, sein Hof könnte mit einem Stallroboter arbeiten, aber das Netz sei zu schwach.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'sabine',
+        text: german(
+          'Ein junger Mann fragt, ob der Staat wirklich das Internet bezahlen soll. Es sei doch eine private Sache.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'simon',
+        text: german(
+          'Im 19. Jahrhundert war der Bau der Eisenbahn auch eine öffentliche Aufgabe. Ohne Bahnhof blieb ein Dorf wirtschaftlich abgehängt.',
+        ),
+      },
+      {
+        kind: 'narration',
+        text: german(
+          'Die Gemeinde beschließt, ein eigenes Glasfasernetz zu bauen. Zwei Jahre später leuchtet in jedem Haus ein kleiner grüner Router.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'sabine',
+        mood: 'happy',
+        text: german(
+          'Jetzt können die Kinder im Dorf am Onlineunterricht teilnehmen, und der Landwirt hat seinen Roboter.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'simon',
+        text: german('Technik allein ist kein Luxus. Sie entscheidet, wer am öffentlichen Leben teilnehmen kann.'),
+      },
+      { kind: 'line', speaker: 'sabine', text: german('{name}, wie wichtig ist dir schnelles Internet auf dem Land?') },
+      {
+        kind: 'reply',
+        to: 'sabine',
+        options: [
+          german('Sehr wichtig, weil es Arbeit und Bildung überall möglich macht.'),
+          german('Unwichtig, ich schreibe alles auf Steine.'),
+          german('Nur für Videospiele wichtig.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Warum bauen Anbieter kein schnelles Internet in kleinen Dörfern?'),
+        options: [
+          german('Es lohnt sich für sie nicht finanziell.'),
+          german('Glasfaser ist dort verboten.'),
+          german('Die Dörfer haben kein Stromnetz.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Was schlägt Simon vor?'),
+        options: [
+          german('Die Gemeinde baut ein eigenes Netz und verpachtet es.'),
+          german('Die Dorfbewohner schreiben Briefe mit der Post.'),
+          german('Alle ziehen in die Stadt.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Woher soll das Geld kommen?'),
+        options: [
+          german('Aus Förderprogrammen und einem Kredit.'),
+          german('Von einem ausländischen Investor.'),
+          german('Durch höhere Eintrittspreise für den Bahnhof.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Mit welchem historischen Beispiel vergleicht Simon den Netzausbau?'),
+        options: [
+          german('Mit dem Bau der Eisenbahn im 19. Jahrhundert.'),
+          german('Mit dem Bau der Pyramiden.'),
+          german('Mit der Erfindung des Telefons.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Was ermöglicht das Glasfasernetz im Dorf?'),
+        options: [
+          german('Onlineunterricht und moderne Landwirtschaft.'),
+          german('Mehr Parkplätze.'),
+          german('Ein eigenes Kraftwerk.'),
+        ],
+      },
+    ],
+  },
+  {
+    id: 'b2-german-baum-bleibt',
+    level: 'b2',
+    scene: 'park',
+    cast: ['oma', 'fritz'],
+    languages: ['de'],
+    title: german('Der Baum, der bleibt'),
+    beats: [
+      {
+        kind: 'narration',
+        text: german(
+          'Seit über hundert Jahren steht eine alte Linde am Eingang des Parks. Nun soll eine neue Straße gebaut werden, und der Baum steht genau auf dem Plan.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'oma',
+        text: german('Diese Linde hat meine Großmutter gepflanzt. Im Sommer sitzen alle Kinder in ihrem Schatten.'),
+      },
+      {
+        kind: 'line',
+        speaker: 'fritz',
+        text: german(
+          'Ein alter Baum ist mehr als Holz. Seine Wurzeln halten den Boden, und in seiner Krone wohnen Vögel und Insekten.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'oma',
+        text: german(
+          'Die Stadt sagt, die Straße entlastet den Verkehr. Aber sie könnte auch an der alten Turnhalle vorbeiführen.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'fritz',
+        text: german(
+          'Dann würde sie an drei Häusern mehr vorbeiführen. Die Bewohner wollen keine Lastwagen vor ihren Fenstern.',
+        ),
+      },
+      {
+        kind: 'narration',
+        text: german(
+          'Oma und Fritz organisieren ein Treffen im Park. Kinder malen Plakate mit dem Gesicht der Linde. Ein Baumsachverständiger prüft den Stamm.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'fritz',
+        text: german(
+          'Der Baum ist gesund, aber seine Wurzeln reichen bis unter die geplante Fahrbahn. Eine Verpflanzung wäre ein Risiko.',
+        ),
+      },
+      { kind: 'line', speaker: 'oma', text: german('Könnte die Straße einen Bogen um den Baum machen?') },
+      {
+        kind: 'line',
+        speaker: 'fritz',
+        text: german(
+          'Das würde die Kurve enger machen. Für Busse wäre das schwierig, aber für normale Autos vielleicht machbar.',
+        ),
+      },
+      {
+        kind: 'narration',
+        text: german(
+          'Der Stadtrat prüft die Variante. Am Ende wird die Straße schmaler geplant und die Linde bleibt stehen. Neben ihr entsteht eine kleine Bank.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'oma',
+        mood: 'happy',
+        text: german(
+          'Der Baum bleibt. Und die Straße ist nicht verschwunden, sie hat nur gelernt, Rücksicht zu nehmen.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'fritz',
+        text: german(
+          'Nicht jeder Kompromiss ist eine Niederlage. Manchmal ist er die einzige Art, in einer Stadt zusammenzuleben.',
+        ),
+      },
+      { kind: 'line', speaker: 'oma', text: german('{name}, was würdest du tun, um einen alten Baum zu retten?') },
+      {
+        kind: 'reply',
+        to: 'oma',
+        options: [
+          german('Ich würde Unterschriften sammeln und einen anderen Plan vorschlagen.'),
+          german('Ich würde den Baum einfach in der Nacht klauen.'),
+          german('Ich würde die Straße mit Kuchen blockieren.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Warum ist die alte Linde bedroht?'),
+        options: [
+          german('Eine neue Straße soll über ihren Platz führen.'),
+          german('Sie ist krank und muss gefällt werden.'),
+          german('Ein Sturm hat sie umgeworfen.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Warum ist der Baum laut Fritz wertvoll?'),
+        options: [
+          german('Er hält den Boden und beherbergt Vögel und Insekten.'),
+          german('Er produziert Strom.'),
+          german('Er ist aus seltenem Metall.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Was prüft der Baumsachverständige?'),
+        options: [
+          german('Den Stamm und die Wurzeln des Baums.'),
+          german('Die Farbe der Straße.'),
+          german('Die Zahl der Parkplätze.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Was schlägt Oma vor?'),
+        options: [
+          german('Die Straße soll einen Bogen um den Baum machen.'),
+          german('Die Straße soll durch den See führen.'),
+          german('Der Baum soll in einen Topf gepflanzt werden.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Wie endet der Streit?'),
+        options: [
+          german('Die Straße wird schmaler geplant und der Baum bleibt stehen.'),
+          german('Der Baum wird gefällt und die Straße zweispurig gebaut.'),
+          german('Der Park wird geschlossen.'),
+        ],
+      },
+    ],
+  },
+  {
+    id: 'c1-german-ki-bewerbung',
+    level: 'c1',
+    scene: 'office',
+    cast: ['jana', 'simon'],
+    languages: ['de'],
+    title: german('Der Algorithmus entscheidet mit'),
+    beats: [
+      {
+        kind: 'narration',
+        text: german(
+          'Ein großes Unternehmen setzt bei Bewerbungen eine Software ein, die Lebensläufe nach Mustern sortiert. Jana und Simon sollen prüfen, ob das Verfahren fair ist.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'jana',
+        text: german(
+          'Das Programm liest tausend Bewerbungen in einer Stunde. Es erkennt Berufserfahrung, Sprachkenntnisse und Lücken im Lebenslauf.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'simon',
+        text: german(
+          'Und es hat in den letzten Jahren vor allem junge Männer eingestellt, die dieselbe Universität besucht haben. Automatisch lernt das System dieses Muster und bevorzugt es weiter.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'jana',
+        text: german('Dann reproduziert es nur, was Menschen vorher entschieden haben.'),
+      },
+      {
+        kind: 'line',
+        speaker: 'simon',
+        text: german(
+          'Ja, aber jetzt mit der Autorität einer neutralen Maschine. Das macht die Entscheidung noch schwerer zu hinterfragen.',
+        ),
+      },
+      {
+        kind: 'narration',
+        text: german(
+          'Sie analysieren einen Testlauf. Frauen mit denselben Qualifikationen werden um zwei Stufen schlechter bewertet, weil ihre Lebensläufe wegen eines fehlenden Schulpraktikums abgestraft werden.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'jana',
+        text: german(
+          'Das Praktikum war in den 1990er Jahren nur an einer bestimmten Schule üblich. Das Programm misst also nicht Können, sondern Gewohnheit.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'simon',
+        text: german(
+          'Wir müssen die Merkmale entfernen, die nur Herkunft abbilden, und die Auswahl regelmäßig auf Benachteiligung testen.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'jana',
+        text: german(
+          'Und die Bewerber sollten erfahren, welche Daten über sie verwendet werden und wer Einspruch einlegen kann.',
+        ),
+      },
+      {
+        kind: 'narration',
+        text: german(
+          'Das Unternehmen lenkt ein. Die Software darf nur noch vorsortieren; die Endauswahl treffen Menschen, die Protokolle schreiben.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'simon',
+        mood: 'happy',
+        text: german(
+          'Die Technik ist schneller geworden, aber die Verantwortung bleibt dort, wo sie hingehört: bei Personen, die man fragen kann.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'jana',
+        text: german('{name}, würdest du dich von einem Algorithmus auswählen lassen?'),
+      },
+      {
+        kind: 'reply',
+        to: 'jana',
+        options: [
+          german('Nur wenn seine Regeln offen sind und Menschen widersprechen können.'),
+          german('Ja, Maschinen sind immer gerecht.'),
+          german('Nein, ich schreibe Bewerbungen nur auf Papier.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Was macht die Software bei Bewerbungen?'),
+        options: [
+          german('Sie sortiert Lebensläufe nach gelernten Mustern.'),
+          german('Sie führt die Vorstellungsgespräche.'),
+          german('Sie schreibt die Arbeitsverträge.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Welches Problem entdeckt Simon im System?'),
+        options: [
+          german('Es bevorzugt Bewerber mit demselben Profil wie frühere Einstellungen.'),
+          german('Es kann keine Zahlen lesen.'),
+          german('Es löscht alle Bewerbungen.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Warum werden Frauen im Test schlechter bewertet?'),
+        options: [
+          german('Ihr Lebenslauf wird wegen eines früher üblichen Praktikums abgestraft.'),
+          german('Sie haben keine Sprachkenntnisse.'),
+          german('Sie schreiben zu kurze Briefe.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Was schlägt Jana für Bewerber vor?'),
+        options: [
+          german('Sie sollen wissen, welche Daten verwendet werden und Einspruch einlegen können.'),
+          german('Sie sollen keine Daten mehr angeben.'),
+          german('Sie sollen ihre Bewerbung von Hand malen.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Wie wird das Verfahren geändert?'),
+        options: [
+          german('Die Software sortiert nur vor, Menschen entscheiden und protokollieren.'),
+          german('Die Software entscheidet allein über alle Einstellungen.'),
+          german('Es werden keine Bewerbungen mehr angenommen.'),
+        ],
+      },
+    ],
+  },
+  {
+    id: 'c1-german-schwammstadt',
+    level: 'c1',
+    scene: 'town',
+    cast: ['simon', 'sabine'],
+    languages: ['de'],
+    title: german('Die Schwammstadt'),
+    beats: [
+      {
+        kind: 'narration',
+        text: german(
+          'Nach einem Gewitter steht die Innenstadt knietief unter Wasser. Keller laufen voll, und die Kanalisation kann die Wassermassen nicht mehr aufnehmen.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'sabine',
+        text: german(
+          'Die Stadtväter wollen die Kanäle vergrößern. Das kostet Hunderte Millionen und dauert zehn Jahre.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'simon',
+        text: german(
+          'Es gibt einen anderen Ansatz: die Schwammstadt. Böden, Dächer und Grünflächen speichern Regenwasser und geben es langsam ab.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'sabine',
+        text: german('Das klingt schön, aber reicht ein Park, um drei Straßenzüge zu entlasten?'),
+      },
+      {
+        kind: 'line',
+        speaker: 'simon',
+        text: german(
+          'Nicht allein. Aber wenn jeder Hof und jedes Dach Wasser zurückhält, sinkt die Spitze der Flutwelle. Die Kanalisation bekommt Zeit.',
+        ),
+      },
+      {
+        kind: 'narration',
+        text: german(
+          'Sabine und Simon gehen durch das Viertel. Viele Hinterhöfe sind betoniert, und Regenrinnen leiten das Wasser direkt in die Straße.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'sabine',
+        text: german('Die Hausbesitzer werden nicht freiwillig ihre Höfe aufreißen. Wer bezahlt das?'),
+      },
+      {
+        kind: 'line',
+        speaker: 'simon',
+        text: german(
+          'Die Stadt kann Zuschüsse geben und bei Neubauten begrünte Dächer vorschreiben. Außerdem sinkt die Versicherungsprämie, wenn ein Haus weniger überflutet wird.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'sabine',
+        text: german('Und wer kümmert sich um die Pflanzen im Sommer? Ein Schwamm, der austrocknet, wird zum Stein.'),
+      },
+      {
+        kind: 'line',
+        speaker: 'simon',
+        text: german(
+          'Anwohner und Schulen können Patenschaften übernehmen. Das schafft zugleich mehr Aufmerksamkeit für das Wasser in der Stadt.',
+        ),
+      },
+      {
+        kind: 'narration',
+        text: german(
+          'Im nächsten Frühjahr werden drei Straßen umgebaut: entsiegelte Flächen, Mulden und ein begrünter Platz. Bei einem Testregen bleibt das Wasser diesmal auf den Beeten.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'sabine',
+        mood: 'happy',
+        text: german('Der Keller unserer Bäckerei ist trocken geblieben. Zum ersten Mal seit Jahren.'),
+      },
+      {
+        kind: 'line',
+        speaker: 'simon',
+        text: german('{name}, was könnte deine Straße tun, um Regenwasser besser aufzunehmen?'),
+      },
+      {
+        kind: 'reply',
+        to: 'simon',
+        options: [
+          german('Bäume pflanzen und Höfe begrünen statt alles zu betonieren.'),
+          german('Jedes Haus mit einem Schwimmbad ausstatten.'),
+          german('Bei jedem Regen die Straße sperren.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Was passiert nach dem Gewitter in der Innenstadt?'),
+        options: [
+          german('Keller laufen voll und die Kanalisation ist überlastet.'),
+          german('Die Straßen werden zu Eis.'),
+          german('Es fällt kein Regen mehr.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Was ist eine Schwammstadt?'),
+        options: [
+          german('Eine Stadt, die Regenwasser in Böden, Dächern und Grünflächen speichert.'),
+          german('Eine Stadt, die komplett unter einem Dach liegt.'),
+          german('Ein Ort, an dem es nie regnet.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Warum entlastet die Schwammstadt die Kanalisation?'),
+        options: [
+          german('Sie hält Wasser zurück und nimmt die Spitze der Flutwelle.'),
+          german('Sie pumpt das Wasser ins Meer.'),
+          german('Sie schließt die Kanäle bei Regen.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Welche Anreize schlägt Simon für Hausbesitzer vor?'),
+        options: [
+          german('Zuschüsse und Vorschriften für begrünte Dächer.'),
+          german('Strafen für jedes Gartentor.'),
+          german('Kostenlose Steine für jeden Hof.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Was passiert beim Testregen?'),
+        options: [
+          german('Das Wasser bleibt auf den Beeten und der Keller bleibt trocken.'),
+          german('Die ganze Straße schwimmt weg.'),
+          german('Die Kanalisation explodiert.'),
+        ],
+      },
+    ],
+  },
+  {
+    id: 'c2-german-ozean-archiv',
+    level: 'c2',
+    scene: 'cliffs',
+    cast: ['hans', 'oma'],
+    languages: ['de'],
+    title: german('Der Ozean als Archiv'),
+    beats: [
+      {
+        kind: 'narration',
+        text: german(
+          'Bei Ebbe gehen Hans und Oma über die Felsen unter den Klippen. Zwischen den Steinen liegen Muscheln, alte Fischernetze und ein Stück Plastik mit einer Nummer.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'hans',
+        text: german(
+          'Mein Vater warf nichts ins Meer. Was kaputt war, wurde geflickt; was zu klein war, wurde weitergereicht.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'oma',
+        text: german(
+          'Und heute? Das Meer gibt alles zurück, was wir verloren haben. Nicht nur Flaschen, auch Chemikalien und winzige Fasern.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'hans',
+        text: german(
+          'Das Wasser vergisst nichts. Es trägt die Dinge an andere Küsten, wo niemand sie hergebracht hat.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'oma',
+        text: german(
+          'Vielleicht ist der Ozean das ehrlichste Archiv der Menschheit. Er bewahrt unseren Überfluss, ob wir wollen oder nicht.',
+        ),
+      },
+      {
+        kind: 'narration',
+        text: german(
+          'Oma hebt ein Stück Treibholz auf. In das Holz sind Buchstaben geritzt: ein Name und ein Datum von vor dreißig Jahren.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'hans',
+        text: german(
+          'Ich erinnere mich an solche Zeichen. Fischer ritzten ihre Namen in die Ruder, damit man sie nach einem Sturm wiedererkannte.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'oma',
+        text: german('Und jetzt ist das Ruder ein Stück Strandgut. Die See hat es umgeschrieben.'),
+      },
+      {
+        kind: 'narration',
+        text: german(
+          'Sie sammeln den Müll in Säcken und wiegen ihn am Abend. Vierzehn Kilogramm liegen auf dem Tisch. Ein Teil davon stammt von weit entfernten Ländern.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'hans',
+        text: german(
+          'Manchmal denke ich, wir sollten den Müll nicht nur aufräumen, sondern ausstellen. Damit die Menschen sehen, wie ihr Alltag im Wasser aussieht.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'oma',
+        text: german(
+          'Eine Ausstellung am Hafen wäre gut. Jeder Gegenstand bekommt ein Schild mit der Frage: Woher kommst du?',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'hans',
+        mood: 'happy',
+        text: german(
+          'Dann steht neben der Muschel bald eine Zahnbürste aus dem Jahr 1998 und daneben die Frage, welche Geschichte wir hinterlassen wollen.',
+        ),
+      },
+      { kind: 'line', speaker: 'oma', text: german('{name}, was würdest du ins Meer werfen? Gar nichts, hoffe ich.') },
+      {
+        kind: 'reply',
+        to: 'oma',
+        options: [
+          german('Gar nichts. Ich versuche, Dinge zu reparieren oder weiterzugeben.'),
+          german('Nur alte Briefe, die sollen reisen.'),
+          german('Alles, was kleiner als ein Finger ist.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Was finden Hans und Oma bei Ebbe?'),
+        options: [
+          german('Muscheln, Netze und Plastik mit einer Nummer'),
+          german('Eine Schatzkiste voller Gold'),
+          german('Ein U-Boot'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german("Was machte Hans' Vater mit kaputten Dingen?"),
+        options: [
+          german('Er reparierte sie oder reichte sie weiter.'),
+          german('Er warf sie ins Meer.'),
+          german('Er vergrub sie unter dem Haus.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Warum nennt Oma den Ozean ein Archiv?'),
+        options: [
+          german('Er bewahrt alles auf, was die Menschen verlieren oder wegwerfen.'),
+          german('Er speichert Daten in Computern.'),
+          german('Er ist ein Museum mit Eintritt.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Was entdecken sie auf dem Treibholz?'),
+        options: [
+          german('Einen eingeritzten Namen und ein Datum von vor dreißig Jahren'),
+          german('Eine Schatzkarte'),
+          german('Eine Nachricht von einem Schiff'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Was schlägt Hans für den Müll vor?'),
+        options: [
+          german('Eine Ausstellung am Hafen mit der Frage, woher die Gegenstände kommen'),
+          german('Den Müll wieder ins Meer zu werfen'),
+          german('Alles in der Bücherei zu verstecken'),
+        ],
+      },
+    ],
+  },
+  {
+    id: 'c2-german-werk-erbe',
+    level: 'c2',
+    scene: 'library',
+    cast: ['becker', 'oma'],
+    languages: ['de'],
+    title: german('Was bleibt von einem Werk?'),
+    beats: [
+      {
+        kind: 'narration',
+        text: german(
+          'Die Schriftstellerin Vera Lind ist gestorben. In ihrem Haus findet man Kisten voller unveröffentlichter Manuskripte, Briefe und ein Testament mit einer überraschenden Bedingung.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'becker',
+        text: german(
+          'Sie vermacht ihren literarischen Nachlass der Stadtbibliothek, aber nur unter einer Bedingung: Die Manuskripte dürfen erst nach dreißig Jahren geöffnet werden.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'oma',
+        text: german('Dreißig Jahre! Warum sollte jemand seine Arbeit so lange verstecken?'),
+      },
+      {
+        kind: 'line',
+        speaker: 'becker',
+        text: german(
+          'Vielleicht fürchtete sie, dass die Nachwelt nur nach ihr sucht, was sie erwartet. Oder sie hoffte, dass die Zeit eine gerechtere Leserin wird.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'oma',
+        text: german('Dann sitzen wir hier mit verschlossenen Kisten und dürfen nicht hineinsehen.'),
+      },
+      {
+        kind: 'narration',
+        text: german(
+          'Die Bibliothek plant eine Ausstellung über Leben und Werk. Ohne die Manuskripte bleibt nur das, was zu Lebzeiten veröffentlicht wurde: drei Romane, ein Essayband, ein Interview.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'becker',
+        text: german(
+          'Die Verlagswerbung nannte sie eine Außenseiterin. Die Kritiken waren geteilt. Heute lesen junge Menschen ihre Bücher in Lesekreisen.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'oma',
+        text: german(
+          'Interessant. Zu ihrer Zeit hat man sie belächelt, jetzt entdeckt man sie neu. Was für ein Glück, dass sie nicht alles verbrannt hat.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'becker',
+        text: german(
+          'Aber das Schweigen gehört auch zu ihrem Werk. Wir müssen diese dreißig Jahre als Teil ihrer Entscheidung respektieren.',
+        ),
+      },
+      {
+        kind: 'narration',
+        text: german(
+          'Oma und Becker gestalten die Ausstellung so, dass die verschlossenen Kisten sichtbar bleiben. Daneben liegen Briefe von Leserinnen und Lesern, die erzählen, was die Romane für sie bedeuten.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'oma',
+        text: german('So ist der Nachlass nicht nur ein Geheimnis, sondern ein Gespräch, das weitergeht.'),
+      },
+      {
+        kind: 'line',
+        speaker: 'becker',
+        mood: 'happy',
+        text: german(
+          'Am Eröffnungsabend liest eine Schauspielerin aus dem letzten veröffentlichten Roman. Danach schweigt der Saal lange, und niemand klatscht sofort.',
+        ),
+      },
+      { kind: 'line', speaker: 'oma', text: german('{name}, was würdest du der Nachwelt von dir hinterlassen?') },
+      {
+        kind: 'reply',
+        to: 'oma',
+        options: [
+          german('Briefe und Geschichten, die zeigen, was mir wichtig war.'),
+          german('Nur meine unbezahlten Rechnungen.'),
+          german('Nichts, ich verbrenne alles.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Was findet man im Haus von Vera Lind?'),
+        options: [
+          german('Kisten mit Manuskripten, Briefen und einem Testament'),
+          german('Ein neues Auto und einen Hund'),
+          german('Nur leere Regale'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Was ist die Bedingung ihres Testaments?'),
+        options: [
+          german('Die Manuskripte dürfen erst nach dreißig Jahren geöffnet werden.'),
+          german('Alle Bücher müssen sofort gedruckt werden.'),
+          german('Die Bibliothek muss das Haus abreißen.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Warum könnte Vera Lind die Manuskripte verborgen haben?'),
+        options: [
+          german('Vielleicht wollte sie nicht, dass man nur das Erwartete in ihr sucht.'),
+          german('Sie hatte vergessen, wo sie lagen.'),
+          german('Sie wollte sie an andere Verlage verkaufen.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Wie gehen Oma und Becker mit den verschlossenen Kisten um?'),
+        options: [
+          german('Sie lassen sie sichtbar und respektieren das Schweigen.'),
+          german('Sie öffnen sie heimlich in der Nacht.'),
+          german('Sie werfen sie in den Fluss.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: german('Was passiert am Eröffnungsabend?'),
+        options: [
+          german('Nach der Lesung bleibt es lange still, bevor jemand klatscht.'),
+          german('Die Gäste gehen sofort nach Hause.'),
+          german('Jemand öffnet gewaltsam eine Kiste.'),
+        ],
+      },
+    ],
+  },
 ];

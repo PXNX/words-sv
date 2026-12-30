@@ -6913,4 +6913,1447 @@ export const englishStories: Story[] = [
       },
     ],
   },
+  {
+    id: 'a1-english-sunflower-race',
+    level: 'a1',
+    scene: 'home',
+    cast: ['mia', 'tom'],
+    languages: ['en'],
+    title: english('The Sunflower Race'),
+    beats: [
+      {
+        kind: 'narration',
+        text: english('Mia and Tom put two flower pots on the kitchen window. Each pot gets one sunflower seed.'),
+      },
+      {
+        kind: 'line',
+        speaker: 'mia',
+        mood: 'happy',
+        text: english('My sunflower will be the tallest flower in the street!'),
+      },
+      { kind: 'line', speaker: 'tom', text: english('We will see. I give my seed water every morning.') },
+      {
+        kind: 'narration',
+        text: english("After five days, Tom's pot shows a tiny green shoot. Mia's pot is still brown and empty."),
+      },
+      { kind: 'line', speaker: 'mia', mood: 'sad', text: english('Oh no. Why does my seed not grow?') },
+      {
+        kind: 'line',
+        speaker: 'tom',
+        text: english('Maybe the soil is too dry. Put your finger in the earth. Is it wet?'),
+      },
+      {
+        kind: 'narration',
+        text: english('Mia touches the soil. It is as dry as a biscuit. She forgot to water her pot!'),
+      },
+      { kind: 'line', speaker: 'mia', text: english('You are right. I will give it water every day now.') },
+      {
+        kind: 'narration',
+        text: english(
+          "Two weeks later, both sunflowers are tall. Mia's flower is a little shorter, but it has a bright yellow face.",
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'tom',
+        mood: 'laughing',
+        text: english('It is a tie! We can put both pots on the balcony and call it a flower garden.'),
+      },
+      { kind: 'line', speaker: 'mia', text: english('{name}, do you grow plants at home?') },
+      {
+        kind: 'reply',
+        to: 'mia',
+        options: [
+          english('Yes, I grow herbs on my windowsill.'),
+          english('No, I grow only paper clips.'),
+          english('I water my shoes every day.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: english('What do Mia and Tom plant?'),
+        options: [english('Sunflower seeds'), english('Apple trees'), english('Potatoes')],
+      },
+      {
+        kind: 'question',
+        prompt: english("Why does Mia's seed not grow at first?"),
+        options: [
+          english('She forgets to water it.'),
+          english('It is made of plastic.'),
+          english('Tom takes it away.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: english('How does Mia know the soil is dry?'),
+        options: [
+          english('It feels like a biscuit.'),
+          english('The pot is on the balcony.'),
+          english('The seed sings.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: english('What happens two weeks later?'),
+        options: [english('Both sunflowers are tall.'), english('Only Tom has a flower.'), english('The pots break.')],
+      },
+      {
+        kind: 'question',
+        prompt: english('What does Tom suggest at the end?'),
+        options: [
+          english('Putting both pots on the balcony as a flower garden'),
+          english('Cutting both flowers down'),
+          english('Selling the pots'),
+        ],
+      },
+    ],
+  },
+  {
+    id: 'a1-english-shopping-list',
+    level: 'a1',
+    scene: 'market',
+    cast: ['oma', 'leo'],
+    languages: ['en'],
+    title: english('The Shopping List'),
+    beats: [
+      {
+        kind: 'narration',
+        text: english('Oma gives Leo a shopping list for the market: bread, tomatoes, cheese, apples and a lemon.'),
+      },
+      { kind: 'line', speaker: 'oma', text: english('Leo, please do not forget the lemon. We need it for the soup.') },
+      { kind: 'line', speaker: 'leo', text: english('One lemon. I will remember.') },
+      {
+        kind: 'narration',
+        text: english('Leo buys bread, tomatoes, cheese and apples. Then he meets a friend and talks about football.'),
+      },
+      {
+        kind: 'narration',
+        text: english('At home, Oma opens the bags and looks at the table. There are no lemons anywhere.'),
+      },
+      { kind: 'line', speaker: 'oma', mood: 'curious', text: english('Leo, where is the lemon?') },
+      {
+        kind: 'line',
+        speaker: 'leo',
+        mood: 'surprised',
+        text: english('Oh! I forgot it. I talked to Tom and the lemon went out of my head.'),
+      },
+      {
+        kind: 'line',
+        speaker: 'oma',
+        text: english('Do not worry. The baker on the corner sells lemons. We can go together.'),
+      },
+      {
+        kind: 'narration',
+        text: english(
+          'At the baker, Leo buys two lemons. The baker laughs when Leo tells him about the football conversation.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'leo',
+        mood: 'happy',
+        text: english('Now we have one for the soup and one for a lemon cake!'),
+      },
+      { kind: 'line', speaker: 'oma', text: english('{name}, what do you always buy at the market?') },
+      {
+        kind: 'reply',
+        to: 'oma',
+        options: [
+          english('I always buy fruit and fresh bread.'),
+          english('I always buy three old shoes.'),
+          english('I only buy invisible potatoes.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: english("What is on Oma's shopping list?"),
+        options: [
+          english('Bread, tomatoes, cheese, apples and a lemon'),
+          english('Fish, rice and coffee'),
+          english('Shoes, socks and a hat'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: english('What does Oma need the lemon for?'),
+        options: [english('For the soup'), english('For a birthday present'), english('For the baker')],
+      },
+      {
+        kind: 'question',
+        prompt: english('Why does Leo forget the lemon?'),
+        options: [
+          english('He talks about football with a friend.'),
+          english('The market is closed.'),
+          english('He falls asleep on a bench.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: english('Where does Oma buy lemons?'),
+        options: [english('At the baker on the corner'), english('At the station'), english('In the library')],
+      },
+      {
+        kind: 'question',
+        prompt: english('What will they make with the second lemon?'),
+        options: [english('A lemon cake'), english('A lemon hat'), english('A lemon bus')],
+      },
+    ],
+  },
+  {
+    id: 'a2-english-bread-class',
+    level: 'a2',
+    scene: 'bakery',
+    cast: ['ali', 'mia'],
+    languages: ['en'],
+    title: english('The Bread Class'),
+    beats: [
+      {
+        kind: 'narration',
+        text: english(
+          'Ali invites Mia to a bread class in the bakery behind his shop. Six people stand around a wooden table with flour on their hands.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'ali',
+        mood: 'happy',
+        text: english('Welcome! Today we make flatbread. It is easy, but the dough needs time to rest.'),
+      },
+      { kind: 'line', speaker: 'mia', text: english('I thought bread was just flour, water, salt and yeast.') },
+      {
+        kind: 'line',
+        speaker: 'ali',
+        text: english('Those are the four things. But how you wait and how you fold the dough make the difference.'),
+      },
+      {
+        kind: 'narration',
+        text: english(
+          'Ali shows them how to mix the flour and water. Then everyone covers the bowl with a cloth and waits twenty minutes.',
+        ),
+      },
+      { kind: 'line', speaker: 'mia', mood: 'curious', text: english('Can we do something while we wait?') },
+      { kind: 'line', speaker: 'ali', text: english('We can prepare the trays and talk about our favourite bread.') },
+      {
+        kind: 'narration',
+        text: english(
+          'When the cloth is lifted, the dough is twice as big as before. Mia touches it and laughs because it feels soft and alive.',
+        ),
+      },
+      { kind: 'line', speaker: 'mia', text: english('It is like a small pillow!') },
+      {
+        kind: 'narration',
+        text: english(
+          'They roll the dough flat and put it into the hot oven. After ten minutes, the flatbread is golden and smells wonderful.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'ali',
+        mood: 'happy',
+        text: english('Now the best part: we eat together with olive oil and tomatoes.'),
+      },
+      { kind: 'line', speaker: 'mia', text: english('I will bake flatbread for my family on Sunday!') },
+      { kind: 'line', speaker: 'ali', text: english('{name}, have you ever baked bread yourself?') },
+      {
+        kind: 'reply',
+        to: 'ali',
+        options: [
+          english('Yes, I once baked a simple loaf with my friends.'),
+          english('No, I think bread grows on trees.'),
+          english('I tried once, but I baked a bicycle.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: english('Where does the bread class take place?'),
+        options: [english("In a bakery behind Ali's shop"), english('In the library'), english('At the station')],
+      },
+      {
+        kind: 'question',
+        prompt: english('What do they need to make flatbread?'),
+        options: [
+          english('Flour, water, salt and yeast'),
+          english('Rice, milk and sugar'),
+          english('Fish, cheese and lemons'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: english('What happens to the dough while they wait?'),
+        options: [
+          english('It grows twice as big.'),
+          english('It turns blue.'),
+          english('It becomes hard like a stone.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: english('How long is the flatbread in the oven?'),
+        options: [english('About ten minutes'), english('Two hours'), english('One day')],
+      },
+      {
+        kind: 'question',
+        prompt: english('What does Mia want to do on Sunday?'),
+        options: [english('Bake flatbread for her family'), english('Open her own bakery'), english('Sell the oven')],
+      },
+    ],
+  },
+  {
+    id: 'a2-english-cable-car-camera',
+    level: 'a2',
+    scene: 'alps',
+    cast: ['leo', 'jana'],
+    languages: ['en'],
+    title: english('The Camera in the Cable Car'),
+    beats: [
+      {
+        kind: 'narration',
+        text: english(
+          'Leo and Jana ride a cable car up the mountain. The valley below looks very small, and the trees are covered in fresh snow.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'jana',
+        mood: 'happy',
+        text: english('Look at the lake! It is almost purple in the winter light.'),
+      },
+      { kind: 'line', speaker: 'leo', text: english('Wait, someone left a camera on the seat.') },
+      { kind: 'narration', text: english('The camera is small and red. On the strap is a name tag: "Anna M."') },
+      { kind: 'line', speaker: 'jana', text: english('Maybe Anna is in the next cabin or at the mountain station.') },
+      {
+        kind: 'narration',
+        text: english(
+          'At the top station, they ask the ticket office. A woman says that a school group came up earlier, and one teacher is called Anna.',
+        ),
+      },
+      { kind: 'line', speaker: 'leo', text: english('Where is the school group now?') },
+      {
+        kind: 'narration',
+        text: english(
+          'The woman points to the panorama restaurant. Leo and Jana walk through the snow and find a teacher in a red scarf.',
+        ),
+      },
+      { kind: 'line', speaker: 'jana', text: english('Excuse me, are you Anna? This camera was in our cable car.') },
+      {
+        kind: 'narration',
+        text: english(
+          'Anna opens her bag and sighs with relief. "Yes! It has all the photos from our class trip. Thank you so much!"',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'leo',
+        mood: 'happy',
+        text: english('We are glad we found you. The photos looked lovely.'),
+      },
+      {
+        kind: 'line',
+        speaker: 'jana',
+        text: english('{name}, what do you do when you find something that belongs to someone else?'),
+      },
+      {
+        kind: 'reply',
+        to: 'jana',
+        options: [
+          english('I try to find the owner or give it to the office.'),
+          english('I keep it and never say a word.'),
+          english('I throw it into the snow.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: english('Where are Leo and Jana?'),
+        options: [
+          english('In a cable car in the mountains'),
+          english('On a ferry in the harbour'),
+          english('In a library'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: english('What do they find on the seat?'),
+        options: [english('A small red camera'), english('A blue backpack'), english('A lost glove')],
+      },
+      {
+        kind: 'question',
+        prompt: english('Whose name is on the camera strap?'),
+        options: [english('Anna M.'), english('Mia T.'), english('Sabine K.')],
+      },
+      {
+        kind: 'question',
+        prompt: english('Where is the school group?'),
+        options: [english('In the panorama restaurant'), english('At the ticket office'), english('In the valley')],
+      },
+      {
+        kind: 'question',
+        prompt: english('Why is Anna so relieved?'),
+        options: [
+          english('The camera has all the photos from the class trip.'),
+          english('The camera is very expensive.'),
+          english('She thought Leo took her bag.'),
+        ],
+      },
+    ],
+  },
+  {
+    id: 'b1-english-choir',
+    level: 'b1',
+    scene: 'town',
+    cast: ['oma', 'kim', 'becker'],
+    languages: ['en'],
+    title: english('The Choir Without a Conductor'),
+    beats: [
+      {
+        kind: 'narration',
+        text: english(
+          'Every Thursday, twelve people meet in the community hall to sing in the town choir. Today their conductor, Mrs Lang, has sent a message that she is moving away.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'oma',
+        text: english('Without a conductor, we cannot continue. We have a concert in six weeks!'),
+      },
+      {
+        kind: 'line',
+        speaker: 'becker',
+        text: english('Why not lead the songs ourselves? Each person here knows at least one song well.'),
+      },
+      { kind: 'line', speaker: 'kim', mood: 'curious', text: english('You mean one of us stands in front and waves?') },
+      {
+        kind: 'line',
+        speaker: 'becker',
+        text: english(
+          'Not only waving. We can share the work: someone leads the warm-up, someone keeps the rhythm, someone listens carefully.',
+        ),
+      },
+      {
+        kind: 'narration',
+        text: english(
+          'At first it feels strange. Oma begins with a breathing exercise, and Kim claps the beat for a folk song. The singing is uneven, but nobody gives up.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'kim',
+        mood: 'happy',
+        text: english('I have never listened so closely to the other voices before.'),
+      },
+      {
+        kind: 'line',
+        speaker: 'oma',
+        text: english(
+          'That is the point. A choir is not a machine with one button. It is a group of people breathing together.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'becker',
+        text: english('We should also ask Mr Okafor from the music school to give us one lesson a week.'),
+      },
+      {
+        kind: 'narration',
+        text: english(
+          'On the evening of the concert, the hall is full. The choir sings three songs, and the audience joins the last one.',
+        ),
+      },
+      { kind: 'line', speaker: 'kim', mood: 'happy', text: english('We did it without a conductor!') },
+      { kind: 'line', speaker: 'oma', text: english('We had twelve conductors, one for each ear and heart.') },
+      { kind: 'line', speaker: 'becker', text: english('{name}, have you ever sung in a group?') },
+      {
+        kind: 'reply',
+        to: 'becker',
+        options: [
+          english('Yes, I sang in a school choir for a while.'),
+          english('No, I only sing to my soup.'),
+          english('I sing one note, but it lasts all year.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: english('What problem does the choir have?'),
+        options: [
+          english('Their conductor is moving away.'),
+          english('They have no songs to sing.'),
+          english('The hall is closed forever.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: english('What does Becker suggest?'),
+        options: [
+          english('The members share the leading and listening.'),
+          english('They cancel the choir immediately.'),
+          english('They hire an orchestra instead.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: english('What does Kim notice while singing?'),
+        options: [
+          english('She listens much more closely to the other voices.'),
+          english('Her voice becomes a trumpet.'),
+          english('The hall is too dark.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: english('Who do they ask for weekly lessons?'),
+        options: [english('Mr Okafor from the music school'), english('The mayor'), english("Mrs Lang's brother")],
+      },
+      {
+        kind: 'question',
+        prompt: english('What happens at the concert?'),
+        options: [
+          english('The audience joins the last song.'),
+          english('Only three people come.'),
+          english('The choir forgets every word.'),
+        ],
+      },
+    ],
+  },
+  {
+    id: 'b1-english-ferry-timetable',
+    level: 'b1',
+    scene: 'beach',
+    cast: ['paul', 'hans'],
+    languages: ['en'],
+    title: english('The Ferry Timetable'),
+    beats: [
+      {
+        kind: 'narration',
+        text: english(
+          'The ferry company has published a new timetable. In winter, the last boat from the island will leave at four instead of six in the afternoon.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'hans',
+        text: english('That is impossible. People who work on the mainland cannot get home before five.'),
+      },
+      {
+        kind: 'line',
+        speaker: 'paul',
+        text: english('The company says the route loses money in winter. They want to save fuel.'),
+      },
+      {
+        kind: 'line',
+        speaker: 'hans',
+        text: english('The mainland is not a foreign country. Students, nurses and teachers come home every evening.'),
+      },
+      {
+        kind: 'narration',
+        text: english(
+          'Hans and Paul write a letter and collect signatures. Within three days, more than four hundred islanders have signed.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'paul',
+        text: english(
+          'The local newspaper wants to interview us. Let us bring the timetable and a list of jobs on the island.',
+        ),
+      },
+      {
+        kind: 'narration',
+        text: english(
+          "At the meeting with the ferry company, Paul shows a chart of passengers by hour. The four o'clock boat is almost empty; the six o'clock boat is always full.",
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'hans',
+        text: english('You are cutting the busiest trip to save the quietest one. That makes no sense.'),
+      },
+      {
+        kind: 'line',
+        speaker: 'paul',
+        text: english(
+          'What if the ferry runs a smaller boat in the afternoon? Then you keep the service and use less fuel.',
+        ),
+      },
+      {
+        kind: 'narration',
+        text: english(
+          "The manager thinks for a long time. In the end, the company agrees to keep the six o'clock crossing with a smaller vessel.",
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'hans',
+        mood: 'happy',
+        text: english('Now I can visit my daughter after work without sleeping in the harbour.'),
+      },
+      { kind: 'line', speaker: 'paul', text: english('{name}, how do people travel to the island where you live?') },
+      {
+        kind: 'reply',
+        to: 'paul',
+        options: [
+          english('Mostly by bus or train, sometimes by ferry.'),
+          english('By catapult every morning.'),
+          english('We do not travel; we grow roots.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: english('What does the new winter timetable change?'),
+        options: [
+          english('The last ferry leaves at four instead of six.'),
+          english('The ferry stops running completely.'),
+          english('There will be two new ferries.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: english('Why does the company want to change the timetable?'),
+        options: [
+          english('The route loses money in winter and they want to save fuel.'),
+          english('The harbour is being rebuilt.'),
+          english('Nobody lives on the island.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: english('How do they protest?'),
+        options: [
+          english('They write a letter and collect over four hundred signatures.'),
+          english('They block the harbour with fishing boats.'),
+          english('They buy the ferry company.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: english("What do Paul's passenger numbers show?"),
+        options: [
+          english("The four o'clock boat is empty; the six o'clock boat is full."),
+          english('Nobody travels in the morning.'),
+          english('Many people swim instead.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: english('What compromise does the company accept?'),
+        options: [
+          english("Keeping the six o'clock crossing with a smaller boat"),
+          english('Raising ticket prices by fifty euros'),
+          english('Closing the island school'),
+        ],
+      },
+    ],
+  },
+  {
+    id: 'b2-english-night-market',
+    level: 'b2',
+    scene: 'market',
+    cast: ['ali', 'sabine'],
+    languages: ['en'],
+    title: english('The Night Market'),
+    beats: [
+      {
+        kind: 'narration',
+        text: english(
+          'Ali and Sabine are preparing a monthly night market in the empty square behind the station. Twenty food stalls, music and lights are planned.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'ali',
+        mood: 'happy',
+        text: english('This could bring people to the square on Friday evenings. My shop closes too early as it is.'),
+      },
+      {
+        kind: 'line',
+        speaker: 'sabine',
+        text: english(
+          'Residents in the nearby flats are worried about noise, smoke and rubbish. We need rules before we open.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'ali',
+        text: english(
+          'Fair rules. The stalls must stop cooking at eleven, and we can use electric grills instead of charcoal.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'sabine',
+        text: english('And who pays for cleaning? The city usually bills the organiser.'),
+      },
+      {
+        kind: 'line',
+        speaker: 'ali',
+        text: english(
+          'Each stall pays a small fee into a cleaning fund. Ali and his neighbours can sweep the square together at midnight.',
+        ),
+      },
+      {
+        kind: 'narration',
+        text: english(
+          'On the first Friday, the square is full. There is Turkish bread, Vietnamese soup, German cake and a stall selling second-hand books.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'sabine',
+        text: english(
+          'Look, the nearby residents came too. The woman from the second floor is buying soup with her grandchildren.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'ali',
+        text: english(
+          'That is because she can talk to us. When people share a table outside, they complain less and laugh more.',
+        ),
+      },
+      {
+        kind: 'narration',
+        text: english(
+          'At half past eleven, the music stops and the lights are turned down. The last visitors leave quietly, and the stalls are packed away.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'sabine',
+        mood: 'happy',
+        text: english(
+          'The square is clean, and nobody has called the police. I would call that a successful experiment.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'ali',
+        text: english(
+          'Next month we invite the youth theatre to perform at eight. Then the market is not only food, but also culture.',
+        ),
+      },
+      { kind: 'line', speaker: 'sabine', text: english('{name}, what would you sell or serve at a night market?') },
+      {
+        kind: 'reply',
+        to: 'sabine',
+        options: [
+          english('Homemade lemonade and simple sandwiches.'),
+          english('Nothing; I would only sleep.'),
+          english('Empty boxes at very high prices.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: english('What do Ali and Sabine plan?'),
+        options: [
+          english('A monthly night market with food and music'),
+          english('A new shopping centre'),
+          english('A car race through the square'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: english('What worries nearby residents?'),
+        options: [english('Noise, smoke and rubbish'), english('The price of bread'), english('Too many bicycles')],
+      },
+      {
+        kind: 'question',
+        prompt: english('What rules do they agree on?'),
+        options: [
+          english('Electric grills, cooking stops at eleven, and a cleaning fund.'),
+          english('Charcoal grills all night.'),
+          english('No residents allowed near the square.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: english('Why do the nearby residents join the market?'),
+        options: [
+          english('They can talk to the organisers and share a table.'),
+          english('They receive free holidays.'),
+          english('They are forced to come.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: english('What is planned for next month?'),
+        options: [
+          english('A performance by the youth theatre at eight.'),
+          english('A second market in another city.'),
+          english('Closing the market forever.'),
+        ],
+      },
+    ],
+  },
+  {
+    id: 'b2-english-digital-detox',
+    level: 'b2',
+    scene: 'office',
+    cast: ['jana', 'simon'],
+    languages: ['en'],
+    title: english('The Digital Detox Weekend'),
+    beats: [
+      {
+        kind: 'narration',
+        text: english(
+          'Jana and Simon sign up for a weekend without smartphones in a house in the countryside. At the entrance, every device is locked in a small box.',
+        ),
+      },
+      { kind: 'line', speaker: 'jana', text: english('This feels like leaving my second brain at the door.') },
+      {
+        kind: 'line',
+        speaker: 'simon',
+        text: english('You still have a first brain. The workshop says it works quite well without notifications.'),
+      },
+      { kind: 'line', speaker: 'jana', mood: 'worried', text: english('What if my mother needs me?') },
+      {
+        kind: 'line',
+        speaker: 'simon',
+        text: english('The house has an emergency phone in the hall. People can leave a message there.'),
+      },
+      {
+        kind: 'narration',
+        text: english(
+          'The first two hours are oddly quiet. Jana reaches for her pocket, finds nothing and laughs at herself.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'jana',
+        text: english('I did not realise I check my phone after every single thought.'),
+      },
+      {
+        kind: 'line',
+        speaker: 'simon',
+        text: english(
+          'A study says people touch their phones hundreds of times a day. Most of the time they do not even remember why.',
+        ),
+      },
+      {
+        kind: 'narration',
+        text: english(
+          'In the afternoon, they walk through the forest and play cards with other guests. By evening, Jana notices that she is less restless.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'jana',
+        mood: 'happy',
+        text: english('I read forty pages of a book without checking anything. It felt like slow food for my eyes.'),
+      },
+      {
+        kind: 'line',
+        speaker: 'simon',
+        text: english('Tomorrow the devices come back. The challenge is what we change afterwards.'),
+      },
+      {
+        kind: 'narration',
+        text: english(
+          'On Sunday evening, they open their boxes. Jana sets her phone to silent at night. Simon deletes two apps that only waste time.',
+        ),
+      },
+      { kind: 'line', speaker: 'jana', text: english('{name}, could you spend a weekend without your phone?') },
+      {
+        kind: 'reply',
+        to: 'jana',
+        options: [
+          english('Yes, if I had good company and books.'),
+          english('No, my phone is my only friend.'),
+          english('I would use a toaster as a phone instead.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: english('What is special about the weekend retreat?'),
+        options: [
+          english('Guests give up their phones until Sunday.'),
+          english('Guests must work in the kitchen the whole time.'),
+          english('There is no food and no water.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: english('How can people be reached in an emergency?'),
+        options: [
+          english('Through a phone in the hall.'),
+          english('By sending a letter.'),
+          english('They cannot be reached at all.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: english('What does Jana notice during the first hours?'),
+        options: [
+          english('She reaches for her phone automatically.'),
+          english('She is very hungry.'),
+          english('She wants to leave immediately.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: english('What does Simon say researchers have found?'),
+        options: [
+          english('People touch their phones hundreds of times a day.'),
+          english('Phones make people taller.'),
+          english('Nobody owns a phone in the countryside.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: english('What changes do they make afterwards?'),
+        options: [
+          english('Jana silences her phone at night; Simon deletes two apps.'),
+          english('They throw their phones into the lake.'),
+          english('They buy new phones immediately.'),
+        ],
+      },
+    ],
+  },
+  {
+    id: 'c1-english-second-opinion',
+    level: 'c1',
+    scene: 'office',
+    cast: ['simon', 'sabine'],
+    languages: ['en'],
+    title: english('The Second Opinion'),
+    beats: [
+      {
+        kind: 'narration',
+        text: english(
+          'The regional hospital has begun using an artificial intelligence system to help read chest X-rays. Simon is auditing the system; Sabine is responsible for patient communication.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'sabine',
+        text: english('The software detected a shadow that two doctors had missed. That is exactly why we bought it.'),
+      },
+      {
+        kind: 'line',
+        speaker: 'simon',
+        text: english(
+          'And in the test data it missed more small tumours in women under forty than in older patients, because that group was rare in its training sample.',
+        ),
+      },
+      { kind: 'line', speaker: 'sabine', text: english('So the average accuracy hides a dangerous gap.') },
+      {
+        kind: 'line',
+        speaker: 'simon',
+        text: english('Yes. A system can be correct on paper and unfair in practice.'),
+      },
+      {
+        kind: 'narration',
+        text: english(
+          'They visit the radiology department. A young doctor says she trusts the machine as a second reader, but not as the final decision.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'sabine',
+        text: english(
+          'Patients should be told when an algorithm is involved. Some will feel safer; others will be anxious.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'simon',
+        text: english(
+          'Both reactions are legitimate. Consent means nothing if the patient does not know who is looking at their scan.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'sabine',
+        text: english(
+          'Then let us write a clear note: the software marks suspicious areas, and a doctor always decides.',
+        ),
+      },
+      {
+        kind: 'narration',
+        text: english(
+          'Simon adds a monitoring rule: every quarter, the results are checked separately for age, sex and background. If a gap grows, the hospital must pause the system.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'sabine',
+        mood: 'happy',
+        text: english('That turns the machine into a colleague with limits, not an oracle.'),
+      },
+      {
+        kind: 'line',
+        speaker: 'simon',
+        text: english('And limits are not a weakness. They are what makes trust possible.'),
+      },
+      { kind: 'line', speaker: 'sabine', text: english('{name}, would you trust an AI to read your medical scan?') },
+      {
+        kind: 'reply',
+        to: 'sabine',
+        options: [
+          english('Yes, as a second pair of eyes with a doctor making the decision.'),
+          english('No, I only trust machines that can sing.'),
+          english('Only if it is shaped like a toaster.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: english('What does the AI system help with?'),
+        options: [
+          english('Reading chest X-rays'),
+          english('Writing patient letters'),
+          english('Cooking hospital meals'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: english('What weakness does Simon find?'),
+        options: [
+          english('It misses more small tumours in younger women.'),
+          english('It cannot save any images.'),
+          english('It only works at night.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: english('How does the young doctor use the machine?'),
+        options: [
+          english('As a second reader, not the final decision.'),
+          english('Instead of every doctor.'),
+          english('Only for paperwork.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: english('What do they decide patients should know?'),
+        options: [
+          english('When software is involved and that a doctor decides.'),
+          english('Nothing; the software is a secret.'),
+          english('The name of the software company.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: english('What monitoring rule does Simon add?'),
+        options: [
+          english('Quarterly checks for age, sex and background gaps.'),
+          english('A rule that only men are scanned.'),
+          english('Deleting all results after a week.'),
+        ],
+      },
+    ],
+  },
+  {
+    id: 'c1-english-dying-trades',
+    level: 'c1',
+    scene: 'library',
+    cast: ['oma', 'kim'],
+    languages: ['en'],
+    title: english('The Dictionary of Dying Trades'),
+    beats: [
+      {
+        kind: 'narration',
+        text: english(
+          "In the town museum storeroom, Oma and Kim are cataloguing tools from workshops that no longer exist: a cooper's adze, a saddler's needle, a miller's sieve.",
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'kim',
+        text: english('Nobody under fifty knows what half of these things are called. Should we write a dictionary?'),
+      },
+      {
+        kind: 'line',
+        speaker: 'oma',
+        text: english(
+          'A dictionary of hands, perhaps. Each word belongs to a gesture that people repeated for forty years.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'kim',
+        text: english(
+          'There is one retired basket maker still living at the edge of town. Her family has used these words for two centuries.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'oma',
+        text: english('Then let us visit her before the words are only printed on labels.'),
+      },
+      {
+        kind: 'narration',
+        text: english(
+          'They find the basket maker sitting in a room full of willow. She shows them how to split a rod and names each part in the old dialect. Kim records her voice.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'oma',
+        text: english('A book gives the spelling, but the recording keeps the music of the word.'),
+      },
+      {
+        kind: 'line',
+        speaker: 'kim',
+        text: english('Some tools have no English equivalent. Should we invent one or keep the local word?'),
+      },
+      {
+        kind: 'line',
+        speaker: 'oma',
+        text: english(
+          'Keep the local word. A translation can explain it, but the original name is a piece of the place.',
+        ),
+      },
+      {
+        kind: 'narration',
+        text: english(
+          'By spring, the museum opens a small room where visitors can touch the tools and hear the names. School classes come to try weaving a simple basket.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'kim',
+        mood: 'happy',
+        text: english('The children learn the words faster than the adults. They treat them like spells.'),
+      },
+      {
+        kind: 'line',
+        speaker: 'oma',
+        text: english('Perhaps they are. A word can wake a whole workshop in the mind.'),
+      },
+      {
+        kind: 'line',
+        speaker: 'kim',
+        text: english('{name}, is there a word or phrase in your family that other people do not use?'),
+      },
+      {
+        kind: 'reply',
+        to: 'kim',
+        options: [
+          english('Yes, my grandparents had a special name for their garden.'),
+          english('No, my family only speaks in numbers.'),
+          english('We use a secret word for breakfast every Tuesday.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: english('What are Oma and Kim cataloguing?'),
+        options: [
+          english('Tools from vanished workshops'),
+          english('Modern kitchen appliances'),
+          english('Maps of the town'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: english('Why do they visit the basket maker?'),
+        options: [
+          english('To record old trade words and how she works.'),
+          english('To buy a suitcase.'),
+          english('To ask her to close the museum.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: english('Why is her recorded voice important?'),
+        options: [
+          english('It keeps the sound and rhythm of the words.'),
+          english('It makes the museum look bigger.'),
+          english('It replaces the tools completely.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: english('What does Oma say about words without an English equivalent?'),
+        options: [
+          english('Keep the local word; its original name belongs to the place.'),
+          english('Invent a new English word for every tool.'),
+          english('Delete them from the dictionary.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: english('What happens by spring?'),
+        options: [
+          english('The museum opens a room where visitors touch tools and hear names.'),
+          english('The basket maker sells all her willows.'),
+          english('The dictionary is banned from schools.'),
+        ],
+      },
+    ],
+  },
+  {
+    id: 'c2-english-invisible-economy',
+    level: 'c2',
+    scene: 'home',
+    cast: ['sabine', 'kumar'],
+    languages: ['en'],
+    title: english('The Invisible Economy'),
+    beats: [
+      {
+        kind: 'narration',
+        text: english(
+          'Sabine and Kumar are preparing a public lecture on the economy of care. On the table lie supermarket receipts, school timetables and a list of unpaid obligations.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'sabine',
+        text: english(
+          'Gross domestic product counts a paid nurse caring for a child. It does not count a grandmother doing the same work for free.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'kumar',
+        text: english(
+          'Yet if the grandmother stopped, a hospital bed or a childcare crisis would appear, and suddenly the state would count the cost.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'sabine',
+        text: english('So the work is real. It becomes visible only when it collapses.'),
+      },
+      {
+        kind: 'line',
+        speaker: 'kumar',
+        text: english(
+          'The economist Diane Coyle calls this the value of things we do not price. Economists measure what is easy, not always what matters.',
+        ),
+      },
+      {
+        kind: 'narration',
+        text: english(
+          'They try a thought experiment. Imagine paying every person for cooking, cleaning, listening and looking after relatives. The number would be enormous.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'sabine',
+        text: english('But if we put a price on it, does it become a market? Should love be taxed?'),
+      },
+      {
+        kind: 'line',
+        speaker: 'kumar',
+        text: english(
+          'No. Valuing something does not mean selling it. A public library is valuable without being a commodity.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'sabine',
+        text: english(
+          'Then perhaps we should count care in the national accounts as well as support it with time and money.',
+        ),
+      },
+      {
+        kind: 'narration',
+        text: english(
+          'At the lecture, a father in the audience says he works fewer hours since his daughter was born, and his colleagues treat it as a lack of ambition.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'kumar',
+        text: english('That is the hidden penalty. Care is praised in speeches and punished in careers.'),
+      },
+      {
+        kind: 'line',
+        speaker: 'sabine',
+        mood: 'happy',
+        text: english(
+          'The first step is to name it. What is not counted in the budget tends to disappear from policy.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'kumar',
+        text: english('{name}, what kind of unpaid work do you think society depends on most?'),
+      },
+      {
+        kind: 'reply',
+        to: 'kumar',
+        options: [
+          english('Looking after children and elderly relatives.'),
+          english('Watching advertisements.'),
+          english('Collecting old receipts.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: english('What is the lecture about?'),
+        options: [
+          english('The economic value of unpaid care work'),
+          english('How to sell supermarket receipts'),
+          english('Why grandmothers should be taxed'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: english('What does GDP fail to count according to Sabine?'),
+        options: [english('Unpaid care done for free'), english('Medical treatments'), english('School lessons')],
+      },
+      {
+        kind: 'question',
+        prompt: english('What does Kumar mean by saying work becomes visible only when it collapses?'),
+        options: [
+          english('Care is noticed when it stops and creates a crisis.'),
+          english('Workers fall down when they are tired.'),
+          english('Buildings only count when they fall.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: english('Why does Kumar reject pricing everything?'),
+        options: [
+          english('Valuing something is not the same as selling it.'),
+          english('Prices are always illegal.'),
+          english('Only goods matter.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: english('What hidden penalty does the father describe?'),
+        options: [
+          english('Working fewer hours for family is seen as lacking ambition.'),
+          english('He must pay a childcare tax.'),
+          english('He is forbidden to attend the lecture.'),
+        ],
+      },
+    ],
+  },
+  {
+    id: 'c2-english-library-end-world',
+    level: 'c2',
+    scene: 'library',
+    cast: ['oma', 'kumar'],
+    languages: ['en'],
+    title: english('A Library for the End of the World'),
+    beats: [
+      {
+        kind: 'narration',
+        text: english(
+          'Above the town, inside an old stone storehouse, Oma and Kumar are helping to build a "library of last copies": books, seeds and recordings that exist in only a few places on earth.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'oma',
+        text: english('If a server fails or a species disappears, one copy is never enough.'),
+      },
+      {
+        kind: 'line',
+        speaker: 'kumar',
+        text: english(
+          'A library usually collects knowledge for readers. This one collects memory for a future that may not know what it needs.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'oma',
+        text: english('Then how do we choose? Every shelf is a judgement about what deserves to survive.'),
+      },
+      {
+        kind: 'line',
+        speaker: 'kumar',
+        text: english('We should not choose alone. Let the shelves remain open to things that seem useless today.'),
+      },
+      {
+        kind: 'narration',
+        text: english(
+          "He holds a manual for repairing mechanical looms and a children's book in a language with fewer than fifty speakers.",
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'oma',
+        text: english("A children's story may carry as much grammar as a dictionary. It lets a language laugh."),
+      },
+      {
+        kind: 'line',
+        speaker: 'kumar',
+        text: english('And a repair manual resists the idea that broken things should simply be replaced.'),
+      },
+      {
+        kind: 'narration',
+        text: english(
+          'They design the catalogue so that seeds, books and software are described in plain words, not only in technical codes that may become unreadable.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'oma',
+        text: english(
+          'Paper and ink are not eternal either. The work is not to freeze the world, but to keep handing it on.',
+        ),
+      },
+      {
+        kind: 'line',
+        speaker: 'kumar',
+        mood: 'happy',
+        text: english('Every generation must read the catalogue again and decide what to copy next.'),
+      },
+      {
+        kind: 'line',
+        speaker: 'oma',
+        text: english('So this library is less an ark than a letter addressed to people we will never meet.'),
+      },
+      {
+        kind: 'line',
+        speaker: 'kumar',
+        text: english('{name}, if you could save one book, one seed or one song for the future, what would it be?'),
+      },
+      {
+        kind: 'reply',
+        to: 'kumar',
+        options: [
+          english('A story my family tells, written down with all its mistakes.'),
+          english('A single receipt from the supermarket.'),
+          english('Nothing; the future should start from zero.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: english('What is the "library of last copies"?'),
+        options: [
+          english('A place preserving rare books, seeds and recordings.'),
+          english('A shop selling cheap copies of bestsellers.'),
+          english('A museum of modern computers.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: english('Why does Oma say one copy is never enough?'),
+        options: [
+          english('A server can fail or a species can disappear.'),
+          english('Readers always borrow books.'),
+          english('One shelf looks lonely.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: english('How do they deal with choosing what survives?'),
+        options: [
+          english('They leave shelves open to things that seem useless today.'),
+          english('They only keep technical manuals.'),
+          english('They let the government decide alone.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: english("Why does Kumar value the children's story in a rare language?"),
+        options: [
+          english('It carries grammar and lets a language laugh.'),
+          english('It has many pictures of machines.'),
+          english('It can be sold for a high price.'),
+        ],
+      },
+      {
+        kind: 'question',
+        prompt: english('What does Oma call the library at the end?'),
+        options: [
+          english('A letter to people we will never meet.'),
+          english('An ark that sinks.'),
+          english('A warehouse of dead things.'),
+        ],
+      },
+    ],
+  },
 ];
