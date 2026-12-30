@@ -14,7 +14,12 @@
   import type { Language } from '#lib/data/vocabulary.js';
   import { barkSupported, prepareBark, unloadBark } from '#lib/voice/bark.js';
   import { prepareTinyAsr, tinyAsrSupported, unloadTinyAsr } from '#lib/voice/tinyAsr.js';
-  import { tinyAsrDownloadBytes, tinyAsrMissingBytesCached, tinyAsrPackCached } from '#lib/voice/tinyAsrFiles.js';
+  import {
+    deleteTinyAsrLanguage,
+    tinyAsrDownloadBytes,
+    tinyAsrMissingBytesCached,
+    tinyAsrPackCached,
+  } from '#lib/voice/tinyAsrFiles.js';
   import { TINYASR_MODELS, TINYASR_LANGUAGES, tinyAsrModelFor } from '#lib/voice/tinyAsrModels.js';
   import { unloadWoof } from '#lib/voice/woof.js';
   import { runJob } from '#lib/audio/backgroundJobs.svelte.js';
@@ -322,7 +327,7 @@
   // --- stored data ------------------------------------------------------------------------------
   let sizes = $state<Partial<Record<StoredGroup, number>>>({});
   let stored = $state<Partial<Record<StoredGroup, boolean>>>({});
-  let confirming = $state<StoredGroup | null>(null);
+  let confirming = $state<StoredGroup | 'tinyasr-lang' | null>(null);
   let summary = $state({ usage: 0, quota: 0, persisted: false });
 
   async function refresh() {
@@ -342,6 +347,17 @@
     );
     tinyAsrCached = Object.fromEntries(tinyAsrEntries);
     summary = await storageSummary();
+  }
+
+  async function removeTinyAsrLanguage() {
+    if (confirming !== 'tinyasr-lang') {
+      confirming = 'tinyasr-lang';
+      return;
+    }
+    confirming = null;
+    unloadTinyAsr();
+    await deleteTinyAsrLanguage(lang);
+    await refresh();
   }
 
   async function remove(group: StoredGroup) {
@@ -630,14 +646,14 @@
               <button
                 type="button"
                 class="btn-play btn-play-sm btn-play-soft"
-                class:confirm={confirming === 'tinyasr'}
-                onclick={() => remove('tinyasr')}
+                class:confirm={confirming === 'tinyasr-lang'}
+                onclick={removeTinyAsrLanguage}
                 onblur={() => {
-                  if (confirming === 'tinyasr') confirming = null;
+                  if (confirming === 'tinyasr-lang') confirming = null;
                 }}
-                ><IconDelete aria-hidden="true" />{confirming === 'tinyasr'
+                ><IconDelete aria-hidden="true" />{confirming === 'tinyasr-lang'
                   ? m.models_confirm({}, { locale })
-                  : m.models_delete({}, { locale })}</button
+                  : m.models_delete_language({}, { locale })}</button
               >
             {:else}
               <span class="model-note" class:failed={Boolean(tinyAsrStatus?.error)}>

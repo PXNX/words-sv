@@ -52,7 +52,7 @@ describe('download consent', () => {
     expect(consent.downloadConsent.pending).toBeNull();
   });
 
-  it('asks on Wi-Fi when the caller requires confirmation', async () => {
+  it('asks on every Wi-Fi pack download when the caller requires confirmation', async () => {
     const consent = await fresh();
     setConnection({ type: 'wifi' });
     const first = consent.confirmDownload(35, 'TinyASR', { always: true });
@@ -63,7 +63,10 @@ describe('download consent', () => {
     expect(consent.downloadConsent.pending?.reason).toBe('confirm');
     consent.answerDownload(true);
     await expect(second).resolves.toBe(true);
-    await expect(consent.confirmDownload(35, 'TinyASR', { always: true })).resolves.toBe(true);
+    const third = consent.confirmDownload(38, 'TinyASR', { always: true });
+    expect(consent.downloadConsent.pending).toMatchObject({ megabytes: 38, reason: 'confirm' });
+    consent.answerDownload(true);
+    await expect(third).resolves.toBe(true);
     expect(consent.downloadConsent.pending).toBeNull();
   });
 

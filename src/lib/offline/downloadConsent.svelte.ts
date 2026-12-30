@@ -4,7 +4,8 @@
  * MobileDataDialog.svelte asks. Saying yes once covers the rest of the session.
  *
  * Callers that want an explicit confirmation on any connection (TinyASR's first-use model
- * download) pass `{ always: true }`; the dialog then asks without the mobile-data framing.
+ * download) pass `{ always: true }`; the dialog then asks without the mobile-data framing and
+ * ignores a session-wide approval, because each new pack is another 30–40 MB download.
  */
 import { currentConnection, meteredReason, type MeteredReason } from './meteredConnection.js';
 
@@ -32,7 +33,7 @@ export function confirmDownload(
 ): Promise<boolean> {
   const metered = meteredReason(currentConnection());
   const reason: DownloadConsentReason | null = metered ?? (options.always ? 'confirm' : null);
-  if (!reason || allowedThisSession) return Promise.resolve(true);
+  if (!reason || (allowedThisSession && !options.always)) return Promise.resolve(true);
   downloadConsent.pending?.resolve(false);
   return new Promise((resolve) => {
     downloadConsent.pending = { megabytes, name, reason, resolve };

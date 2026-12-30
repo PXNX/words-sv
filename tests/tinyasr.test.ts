@@ -16,8 +16,12 @@ import {
   TINYASR_WASM_FILES,
   sha256Hex,
   tinyAsrDownloadBytes,
+  tinyAsrLanguageBytes,
   tinyAsrMissingBytes,
   verifyTinyAsrSha256,
+  deleteTinyAsrLanguage,
+  tinyAsrModelUrl,
+  tinyAsrVadUrl,
 } from '../src/lib/voice/tinyAsrFiles';
 import { instantiateTinyAsr, loadTinyAsrModel } from '../src/lib/voice/tinyAsrCore';
 import {
@@ -145,6 +149,32 @@ describe('TinyASR integrity and download helpers', () => {
     expect(tinyAsrLanguageSupported(['en', 'ru'], 'de')).toBe(false);
     expect(() => assertTinyAsrLanguage(['en', 'ru'], 'de', 'en-ru-uk.tzf.gz')).toThrow(/no language de.*en, ru/u);
     expect(() => assertTinyAsrLanguage(['en'], 'en', 'en.tzf.gz')).not.toThrow();
+  });
+
+  it('deletes one language pack and keeps the shared VAD while another pack remains', async () => {
+    const entries = new Map<string, Response>();
+    const keyOf = (key: unknown) => (typeof key === 'string' ? key : (key as Request).url);
+    const cache = {
+      match: async (key: unknown) => entries.get(keyOf(key)),
+      keys: async () => [...entries.keys()].map((url) => ({ url }) as Request),
+      delete: async (key: unknown) => entries.delete(keyOf(key)),
+    };
+    vi.stubGlobal('caches', { open: async () => cache });
+    try {
+      entries.set(tinyAsrModelUrl('fr-de.tzf.gz'), new Response(new Uint8Array([1])));
+      entries.set(tinyAsrModelUrl('en-ru-uk.tzf.gz'), new Response(new Uint8Array([2])));
+      entries.set(tinyAsrVadUrl(), new Response(new Uint8Array([3])));
+      await expect(tinyAsrLanguageBytes('de')).resolves.toBe(TINYASR_MODELS.de.bytes);
+      await deleteTinyAsrLanguage('de');
+      expect(entries.has(tinyAsrModelUrl('fr-de.tzf.gz'))).toBe(false);
+      expect(entries.has(tinyAsrModelUrl('en-ru-uk.tzf.gz'))).toBe(true);
+      expect(entries.has(tinyAsrVadUrl())).toBe(true);
+      await deleteTinyAsrLanguage('en');
+      expect(entries.has(tinyAsrModelUrl('en-ru-uk.tzf.gz'))).toBe(false);
+      expect(entries.has(tinyAsrVadUrl())).toBe(false);
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 
   it('rejects a zero allocation before touching WASM memory', () => {

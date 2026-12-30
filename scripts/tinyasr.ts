@@ -99,10 +99,20 @@ function check(): void {
     'docs/voice-engines.md',
     'src/routes/credits/+page.svelte',
   ];
-  for (const file of noticeFiles) {
+  const attributionChecks: Record<string, string[]> = {
+    'static/tinyasr/README.md': ['Apache-2.0', 'Silero VAD', 'MIT', 'YODAS v3', 'CC BY 3.0'],
+    'src/routes/credits/+page.svelte': ['Apache-2.0', 'Silero VAD', 'MIT', 'YODAS', 'CC BY 3.0'],
+    'docs/voice-engines.md': ['Apache-2.0', 'Silero VAD', 'MIT', 'YODAS v3', 'CC BY 3.0'],
+  };
+  for (const file of new Set([...noticeFiles, ...Object.keys(attributionChecks)])) {
     const path = join(ROOT, file);
-    if (existsSync(path) && /GPL-3\.0-or-later/u.test(readFileSync(path, 'utf8')))
+    if (!existsSync(path)) continue;
+    const text = readFileSync(path, 'utf8');
+    if (/GPL-3\.0-or-later/u.test(text))
       problems.push(`${file}: contradicts Apache-2.0 TinyASR licence (found GPL-3.0-or-later)`);
+    for (const phrase of attributionChecks[file] ?? []) {
+      if (!text.includes(phrase)) problems.push(`${file}: missing attribution phrase "${phrase}"`);
+    }
   }
 
   if (problems.length) {

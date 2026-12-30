@@ -4,10 +4,10 @@
  * The modes create a recognizer with createRecognizer() and then use it exactly like the browser's:
  * same properties, same events.
  *
- * Which engine runs: the learner's choice (settings.recognitionEngine). Bark only hears English, so
- * every other language falls back to the browser or TinyASR. Where the browser has no recognizer, a
- * local model fills in: TinyASR (all app languages) unless the learner explicitly chose Bark for
- * English, because TinyASR is much smaller than Bark's 685 MB model.
+ * Which engine runs: the learner's choice (settings.recognitionEngine). Bark only hears English;
+ * choosing it for another language prefers the on-device TinyASR before the browser. Where the
+ * browser has no recognizer, a local model fills in: TinyASR (all app languages) unless the learner
+ * explicitly chose Bark for English, because TinyASR is much smaller than Bark's 685 MB model.
  */
 import { m } from '#lib/paraglide/messages.js';
 import { settings } from '#lib/state/settings.svelte.js';
@@ -73,8 +73,12 @@ export function recognitionEngine(
   available: { browser: boolean; bark: boolean; tinyasr: boolean },
 ): 'browser' | 'bark' | 'tinyasr' | null {
   if (chosen === 'tinyasr' && available.tinyasr) return 'tinyasr';
-  // Bark is an English model: choosing it only runs for English.
-  if (chosen === 'bark' && language === 'en' && available.bark) return 'bark';
+  // Bark is an English model: choosing it runs for English, and for other languages the on-device
+  // TinyASR is preferred over a browser recognizer that may send audio to a provider.
+  if (chosen === 'bark') {
+    if (language === 'en' && available.bark) return 'bark';
+    if (language !== 'en' && available.tinyasr) return 'tinyasr';
+  }
   if (available.browser) return 'browser';
   // No browser recognizer: TinyASR can hear every app language and downloads only 30-39 MB per
   // language group, so it fills in before Bark's ~685 MB English model.

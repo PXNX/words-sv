@@ -9,7 +9,9 @@ describe('choosing the speech recognizer', () => {
     expect(recognitionEngine('bark', 'en', both)).toBe('bark');
   });
 
-  it('keeps the browser recognizer for other languages when Bark is chosen (Bark hears English only)', () => {
+  it('prefers on-device TinyASR for other languages when Bark is chosen', () => {
+    expect(recognitionEngine('bark', 'de', both)).toBe('tinyasr');
+    expect(recognitionEngine('bark', 'fa', both)).toBe('tinyasr');
     expect(recognitionEngine('bark', 'de', { ...both, tinyasr: false })).toBe('browser');
     expect(recognitionEngine('bark', 'fa', { ...both, tinyasr: false })).toBe('browser');
   });

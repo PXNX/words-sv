@@ -18,7 +18,9 @@
  * Run `bun scripts/tinyasr.ts check` after changing any of these constants; it verifies the
  * checked-in WASM hashes and the mapping metadata without touching the network.
  */
-import { isCached } from '#lib/offline/resumableDownload.js';
+import { forgetDownload, isCached } from '#lib/offline/resumableDownload.js';
+import type { Language } from '#lib/data/vocabulary.js';
+import { TINYASR_MODELS, tinyAsrModelFor } from './tinyAsrModels.js';
 
 /** Upstream TinyASR commit the WASM binaries in static/tinyasr/ were built from. */
 export const TINYASR_UPSTREAM_COMMIT = 'c2e03f26442ab2e4b9e14c3919a85eede2f86d84';
@@ -94,6 +96,37 @@ export async function tinyAsrPackCached(file: string): Promise<boolean> {
 export async function tinyAsrMissingBytesCached(model: { file: string; bytes: number }): Promise<number> {
   const [packCached, vadCached] = await Promise.all([tinyAsrModelCached(model.file), tinyAsrVadCached()]);
   return tinyAsrMissingBytes(model, { packCached, vadCached });
+}
+
+/**
+ * Bytes of one language's model pack currently cached (the shared VAD is counted separately).
+ * Shared packs such as `fr-de.tzf.gz` report the same pack for each language they cover.
+ */
+export async function tinyAsrLanguageBytes(language: Language): Promise<number> {
+  const model = tinyAsrModelFor(language);
+  try {
+    return (await tinyAsrModelCached(model.file)) ? model.bytes : 0;
+  } catch {
+    return 0;
+  }
+}
+
+/**
+ * Deletes one language's model pack from the Cache API. Other languages that share that pack are
+ * removed with it; the shared VAD is only deleted once no model pack remains cached.
+ */
+export async function deleteTinyAsrLanguage(language: Language): Promise<void> {
+  if (typeof caches === 'undefined') return;
+  try {
+    const model = tinyAsrModelFor(language);
+    await forgetDownload(tinyAsrModelUrl(model.file), TINYASR_CACHE);
+    const remaining = await Promise.all(
+      [...new Set(Object.values(TINYASR_MODELS).map((entry) => entry.file))].map((file) => tinyAsrModelCached(file)),
+    );
+    if (!remaining.some(Boolean)) await forgetDownload(tinyAsrVadUrl(), TINYASR_CACHE);
+  } catch {
+    /* storage can be unavailable (private mode); nothing to delete then */
+  }
 }
 
 export async function sha256Hex(bytes: Uint8Array): Promise<string> {
