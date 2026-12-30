@@ -22,6 +22,7 @@ translated.
 
 - Many more English stories across every level (at least sixteen per level), from everyday life and small mysteries to community projects and debates, plus 42 new German stories
 - English reading texts for every level, from an everyday story at A1 to an essay at C2, each with questions and key words
+- Six more English stories with varied genres and question counts, from a fable at A1 to a museum debate at C2
 - Over a hundred new hand-checked German and English word-order sentences and a larger generated sentence pool, so the Satzbau rounds keep offering new material
 
 #### learning
@@ -38,7 +39,8 @@ translated.
 #### voice
 
 - TinyASR now asks before its first model download even on Wi-Fi, shows the actual remaining download size, and displays recognition errors in the speaking modes instead of failing silently
-- Choosing Bark for a language other than English uses the on-device TinyASR first when available, each new TinyASR language pack asks before downloading even after an earlier approval, and the current pack can be deleted on its own in the AI settings
+- Choosing Bark for a language other than English uses the on-device TinyASR first when available, each new TinyASR language pack asks before downloading even after an earlier approval, and the speaking modes show TinyASR download progress while a pack loads
+- The TinyASR card in the AI settings lists every cached language pack and deletes each one on its own
 
 #### play
 
@@ -58,12 +60,15 @@ translated.
 - English stories now call the character Grandma and use English animal sounds instead of the German Oma, Muh and Miau
 - Fixed grammar, logic and narration errors in several German and English stories, including duplicate titles and a sentence that described the learner from outside the story
 - Stories with Kumar no longer address the learner by a placeholder that collides with Kumar's name when the learner plays Kumar with their own character
+- Removed the 29 short legacy base stories that consisted mainly of word-list filler; every remaining story has a full narrative and the shared base stories stay
+- Replaced obviously absurd reply options in several stories with plausible wrong answers
 - Story checks now cover the whole corpus: minimum length, unique German and English titles, story structure and filler lines, with the 29 legacy short base stories kept on an explicit list
 
 #### learning
 
 - Word-order exercises no longer drop an adjective after "weil" or build implausible modal and "happy because" sentences or awkward negation and dative orders, and accept more valid fronted word orders
 - Corrected several unnatural hand-checked sentences in German and English word-order rounds
+- Clarified 13 German vocabulary definitions that repeated the word they explain, and removed repeated question prompts across stories
 
 #### voice
 

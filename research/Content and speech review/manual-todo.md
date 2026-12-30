@@ -7,10 +7,10 @@
 - Real browser + microphone E2E for TinyASR: worker/WASM load, Cache API resumable download,
   consent accept/decline, settings download/delete, English + one non-English + one CJK transcript,
   error/crash recovery, and mobile memory/latency/accuracy.
-- Native-speaker editorial review of the 29 legacy short base stories, remaining curated B2-C2
-  sentences and generated lexical combinations.
-- Decide and document English content parity, level-fit targets and whether to rewrite or retire
-  the 29 legacy short base stories.
+- Native-speaker editorial review of the remaining curated B2-C2 sentences and generated lexical
+  combinations (the 29 legacy short base stories were retired in the final cleanup pass).
+- Decide English content volume parity (currently 82 English vs 188 German stories) and
+  level-fit/length targets for C1/C2 stories.
 - Decide whether to add a B1-C2 generated sentence lexicon/structures beyond curated sentences.
 
 ## Blocked / inaccessible sources

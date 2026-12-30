@@ -367,6 +367,11 @@ No web query failed or was blocked. Queries run: Day & Bamford ten principles; l
   test added. Language-leak checker now case-insensitive and broader.
 - English reading texts added for all six levels; `de.c2.json` expanded from 3 to 79 entries;
   level-fit word/question stats and duplicate-prompt reporting added.
-- Open editorial debt: rewrite/retire the 29 legacy base fillers; English parity (105 vs 217
-  stories); template/absurd-distractor reduction; A1 vocabulary simplification; C1/C2 length and
-  syntax depth; genre/cast/scene expansion; story `keyWords` metadata.
+- Final cleanup: the 29 legacy base fillers were retired from the catalog (allowlist removed,
+  every story >=10 beats); six English genre stories (fable, mystery, adventure, non-fiction,
+  historical, speculative) added; flagged absurd reply distractors replaced; all 13 vocabulary
+  definitions and 22 duplicate prompts fixed (`qa:content` 0 errors / 0 warnings). Corpus: 260
+  stories, 188 German / 82 English.
+- Open editorial debt: English volume parity (82 vs 188), template/repetition and A1 vocabulary
+  simplification across older stories, C1/C2 length and syntax depth, cast/scene expansion, story
+  `keyWords` metadata.

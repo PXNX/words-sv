@@ -1123,19 +1123,24 @@ irrt sich` construction; aligned lexicon levels with the vocabulary packs and ad
   updated); added six original English reading texts (A1-C2, varied genres/questions/key words);
   added word/question/reading-text statistics and duplicate-prompt reporting to `content-stats`
   and duplicate-prompt warnings to `content-qa`; wrapped the consecutive banker lines in
-  `b1-banker` with narration. The 29 legacy short base stories stay allowlisted as explicit
-  editorial debt.
+  `b1-banker` with narration. In the final cleanup pass, **retired the 29 legacy short base filler
+  stories** from the catalog (allowlist removed; every remaining story has >=10 beats), added six
+  English-only stories with varied genres and question counts, fixed all 13 vocabulary definitions
+  and 22 duplicate prompts, and replaced the flagged absurd reply options with plausible wrong
+  answers, so `qa:content` is 0 errors / 0 warnings. Corpus: 260 stories (188 German, 82 English).
 - **Speech residuals:** corrected `Zapformer` -> `Zipformer`; extended `tinyasr:check` to assert
   the Apache-2.0 + Silero VAD MIT + YODAS v3 CC BY 3.0 attribution phrases in README/credits/docs;
   `confirmDownload({ always: true })` now asks for each new TinyASR pack instead of reusing the
   session-wide approval; choosing Bark for a non-English language now prefers on-device TinyASR
   before the browser; added per-language TinyASR storage helpers (`tinyAsrLanguageBytes`,
-  `deleteTinyAsrLanguage`), tests, and a current-language "Delete language pack" action in
-  settings while the storage list still deletes the whole `tinyasr` cache group.
-- **Verification:** `check:fast` 0 errors (553 files), `lint` 0 problems (535 files), `fmt:check`
-  all 930 files, `qa:content` 0 errors (13 vocabulary-definition warnings + 31 duplicate-prompt
-  warnings), `tinyasr:check` OK, full `bun --smol run test` **11,292 pass / 0 fail across 195
-  files**, and `content-stats` shows 0 duplicate titles, 0 language leaks, 1 reading text per
-  language and level, duplicate prompts de 21 / en 4. Full `bun run check`/`bun run build` and real
-  browser/microphone tests remain blocked by host memory (~2.4 GiB available at check time, below
-  the ~4 GiB rule) and the lack of a live microphone/device session.
+  `deleteTinyAsrLanguage`) with tests and a settings card list that deletes each cached pack
+  separately; added live TinyASR download progress in all five speaking modes via
+  `tinyAsrProgress.svelte.ts` / `SpeechModelProgress.svelte`. TinyASR init failure stays visible
+  and does not silently switch to the cloud-capable browser recognizer (documented decision).
+- **Verification:** `check:fast` 0 errors (554 files), `lint` 0 problems (536 files), `fmt:check`
+  all 932 files, `qa:content` **0 errors, 0 warnings**, `tinyasr:check` OK, full `bun --smol run test`
+  **11,293 pass / 0 fail across 195 files**, and `content-stats` shows 0 duplicate titles, 0 language
+  leaks, 0 duplicate prompts, 1 reading text per language and level, 260 stories (188 German, 82
+  English). Full `bun run check`/`bun run build` and real browser/microphone tests remain blocked by
+  host memory (~1.8 GiB available, below the ~4 GiB rule) and the lack of a live microphone/device
+  session.

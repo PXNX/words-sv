@@ -346,7 +346,10 @@ Additional alternative facts: `SenseVoice` covers zh/en/ja/ko/yue only (3/13 app
 - `confirmDownload({ always: true })` now asks per new pack download; Bark chosen for non-English
   prefers on-device TinyASR before browser; per-language TinyASR cache helpers (`tinyAsrLanguageBytes`,
   `deleteTinyAsrLanguage`) + tests and a current-language delete action in AI settings added.
-- Open external/UX debt: real browser/microphone E2E and mobile performance/accuracy; inline
-  download progress in speaking modes; automatic fallback to browser on TinyASR init failure;
-  whole-cache `tinyasr` storage group delete remains alongside per-language current-pack delete;
-  language variants/pack choices remain static.
+- Final cleanup: live download progress is shown in Speaking, Shadowing, Pronunciation,
+  Conversation and the mock test; the TinyASR card lists every cached pack with per-language
+  delete (shared packs cover their language group; storage group delete still removes all packs +
+  VAD). TinyASR init failure shows an error and deliberately does not silently fall back to the
+  cloud-capable browser recognizer (documented in `docs/voice-engines.md`).
+- Open external/UX debt: real browser/microphone E2E and mobile performance/accuracy; language
+  variants/pack choices remain static; browser runtime failure has no automatic local failover.

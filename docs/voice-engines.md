@@ -103,11 +103,14 @@ language it prefers the on-device TinyASR when available before falling back to 
 Choosing TinyASR or needing it as a fallback downloads the current language's pack through the same
 `offline/resumableDownload.ts` cache. When a pack or the shared VAD is not cached yet, a speaking
 mode asks for confirmation before downloading it, even on Wi-Fi (the settings page's download
-button is already explicit and shows progress). The worker checks the pinned SHA-256 of the
-fetched WASM, VAD and model pack before use, forgets a damaged cache entry so the next retry can
-succeed, rejects a pack that lacks the requested language, and gives up on a stalled load or
-transcription by restarting the worker and resetting the loaded-pack state. Recognition failures
-carry a message that the speaking modes show to the learner.
+button is already explicit). The speaking modes show the download percentage while the pack
+loads; progress is shared through `voice/tinyAsrProgress.svelte.ts`. The worker checks the pinned
+SHA-256 of the fetched WASM, VAD and model pack before use, forgets a damaged cache entry so the
+next retry can succeed, rejects a pack that lacks the requested language, and gives up on a stalled
+load or transcription by restarting the worker and resetting the loaded-pack state. Recognition
+failures carry a message that the speaking modes show to the learner. If TinyASR cannot
+initialize, the error is shown and the app does not silently switch to the browser recognizer,
+because that may send audio to a provider; choose Browser in the settings to use it.
 
 The front end (`voice/barkFeatures.ts`) is NeMo's log-mel: 128 mel bins, a 25 ms Povey window
 every 10 ms, pre-emphasis, the log guard `2^-24` and per-feature normalization. It is
@@ -121,9 +124,10 @@ utterance, not live.
 
 Bark's four model files and TinyASR's pack + VAD download through
 `offline/resumableDownload.ts` into the Cache API (a broken connection resumes where it stopped)
-and the settings' storage section counts them with the other models. The TinyASR card deletes the
-current language's pack (a shared pack covers its whole language group); deleting the `tinyasr`
-group in the storage list removes all packs and the shared VAD at once.
+and the settings' storage section counts them with the other models. The TinyASR card lists the
+cached language packs and deletes each one separately (a shared pack covers its whole language
+group); deleting the `tinyasr` group in the storage list removes all packs and the shared VAD at
+once.
 
 ## Pre-recorded engines
 

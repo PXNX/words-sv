@@ -152,3 +152,38 @@ Verification after the follow-up: `check:fast` 0 errors (553 files), `lint` 0 pr
 warnings), `tinyasr:check` OK, full `test` 11,292 pass / 0 fail across 195 files, and
 `content-stats` reports 0 duplicate titles, 0 language leaks, 1 reading text per language and level,
 duplicate prompt counts de 21 / en 4. Full `check`/`build` and browser E2E remain unrun locally.
+
+---
+
+## Final cleanup pass: all remaining actionable issues
+
+After the first follow-up, a second pass closed the remaining actionable items:
+
+- **Retired the 29 legacy short base stories** from `stories.ts` (they consisted of 3–5 beat
+  vocabulary fillers and were the only stories under 10 beats). `legacyShortBaseStoryIds` and the
+  allowlist were removed; story-corpus tests and QA now enforce the 10-beat minimum on every story,
+  and `content-stats` no longer reports legacy gaps. Remaining corpus: **260 stories** (13 base:
+  13 offered in German, 10 in English, 3 German-only; 175 German-file, 72 English-file entries).
+- **English diversity wave:** added six English-only stories (one per level, 12 per level total)
+  across a fable, mystery, alpine adventure, expository non-fiction, historical fiction and
+  speculative/philosophical fiction, with varied question counts (4–7), inference/evaluation items,
+  plausible wrong answers and some stories without `{name}` or without a reply beat. English-offered
+  stories are now **82** vs German **188**; full volume parity is still an open content decision.
+- **QA zero warnings:** fixed all 13 German vocabulary definitions that repeated the headword (level
+  files + catalog), rewrote all 22 remaining duplicate question prompts with unique wording, and
+  replaced the flagged absurd reply options in German and English stories with plausible wrong
+  answers. `bun run qa:content` is now **0 errors, 0 warnings**.
+- **Speech UX:** added shared TinyASR download progress (`voice/tinyAsrProgress.svelte.ts`,
+  `SpeechModelProgress.svelte`) shown in Speaking, Shadowing, Pronunciation, Conversation and the
+  mock test; the TinyASR settings card now lists every cached language pack and deletes each one
+  separately. TinyASR init failures still show the error and do not silently fall back to a
+  cloud-capable browser recognizer (documented design decision; choose Browser explicitly).
+- **Verification after this pass:** `check:fast` 0 errors (554 files), `lint` 0 problems (536
+  files), `fmt:check` all 932 files, `qa:content` **0 errors, 0 warnings**, `tinyasr:check` OK,
+  full `test` **11,293 pass / 0 fail across 195 files**, and `content-stats` shows 0 duplicate
+  titles, 0 language leaks, 0 duplicate prompts, 1 reading text per language and level.
+
+Still external/editorial: real browser/microphone E2E and mobile performance/accuracy; native-
+speaker pass over legacy-free corpus and generated sentences; B1–C2 generated lexicon/structures;
+English volume parity; story `keyWords` metadata; full `bun run check`/`build` locally (RAM below
+the ~4 GiB rule; CI runs the build).

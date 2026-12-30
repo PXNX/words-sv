@@ -329,3 +329,25 @@ curated B2–C2 sentences; B1–C2 generated lexicon/structures; English parity 
 rewriting or retiring the 29 legacy short base stories; inline download progress UI in speaking
 modes; automatic fallback to browser recognition if TinyASR initialisation fails; full `bun run
 check`/`bun run build` locally (host memory ~1.4 GiB available; CI validates the build).
+
+---
+
+## Final cleanup pass (2026-12-30)
+
+- Retired the 29 legacy short base filler stories; corpus is now 260 stories (188 German-offered,
+  82 English-offered) and every story has at least 10 beats with corpus-wide duplicate-title,
+  cast/reply/option, filler, language-leak and meta-narration guards.
+- Added six English-only stories (one per level) with varied genres and question counts, plus the
+  six English reading texts from the previous pass; added plausible replacements for the flagged
+  absurd reply options in German and English stories.
+- Fixed all 13 vocabulary definition warnings and all remaining duplicate question prompts, so
+  `qa:content` reports **0 errors, 0 warnings**.
+- Added live TinyASR download progress in all speaking modes and a per-language cached-pack list
+  with individual delete actions in the AI settings TinyASR card. TinyASR init errors remain
+  visible and do not silently switch to the cloud-capable browser recognizer; this is now a
+  documented decision in `docs/voice-engines.md`.
+- Final checks: `check:fast` 0 errors (554 files), `lint` 0 problems (536 files), `fmt:check` 932
+  files, `qa:content` 0/0, `tinyasr:check` OK, full `test` 11,293 pass / 0 fail across 195 files.
+- Remaining external/editorial items: browser/microphone E2E and mobile profiling, native-speaker
+  review, B1–C2 generated lexicon/structures, English volume parity (82 vs 188), and local full
+  `check`/`build` (host RAM below the ~4 GiB rule; CI validates).
