@@ -15,7 +15,7 @@ This review combined three parallel subagent audits with deterministic corpus/st
 | On-device speech recognition | **Functionally fixed, not release-verified** | All painpoints §9 fixes are present and pass static/pure tests, and the TinyASR licence was **Apache-2.0**, not GPL-3.0-or-later as previously documented (corrected during synthesis). There is still no real browser/microphone end-to-end test, no non-English accuracy data, and single-thread `beam=1` performance/memory is unmeasured.                                             |
 | Alternatives to TinyASR      | **No switch justified yet**                  | TinyASR remains the best fit for all 13 app languages at 30–39 MB per pack. Whisper via existing transformers.js and sherpa-onnx are the best benchmark candidates; Moonshine is English-only for verified MIT models; Parakeet is far larger and misses Arabic/Farsi/Japanese/Chinese; Vosk is older and per-model licensed. Benchmark before switching.                                 |
 
-**Recommendation:** before the next content wave or speech-recognition release, close the base-story loophole and sentence-builder generation gaps (P0), fix the remaining recognizer lifecycle/consent/error UX and run a real browser E2E smoke test (P0/P1), then measure mobile performance/accuracy and add browser checks (P1). Full evidence and exact numbers are in the three findings files under `research/Content and speech review/findings/`.
+**Recommendation:** before the next content wave or speech-recognition release, close the base-story loophole and sentence-builder generation gaps (P0), fix the remaining recognizer lifecycle/consent/error UX and run a real browser E2E smoke test (P0/P1), then measure mobile performance/accuracy and add browser checks (P1). Full evidence and exact numbers are in the three findings files under `research/Content and speech review/findings/`. **Implementation status:** the P0 fixes and most P1 code fixes were implemented after this review; see the final "Implementation update" section.
 
 ---
 
@@ -196,3 +196,98 @@ Fischerboote?` (`c2-german-letzte-faehre`), the meta narration "Then Grandma ask
 
 These addenda are reflected in the three findings files under
 `research/Content and speech review/findings/`; the core recommendations in §5 remain the priority.
+
+---
+
+## Implementation update (2026-12-30, after the review)
+
+Three implementation subagents worked on disjoint files; the main agent integrated, reviewed and
+verified the result. Full suite and static checks after integration: `bun --smol run check:fast`
+(0 errors, 553 files), `bun --smol run lint` (0 problems, 535 files), `bun --smol run fmt:check`
+(all 929 files), `bun --smol run qa:content` (0 errors, 13 pre-existing vocabulary warnings),
+`bun --smol run tinyasr:check` (OK), `bun --smol run test` (**11,209 pass, 0 fail** across 195
+files), and `bun --smol scripts/content-stats.ts` (0 duplicate de/en titles, 0 language leaks, 29
+legacy short base stories). Full `bun run check`/`bun run build` were not run locally because host
+memory stayed around 1.4 GiB available; CI remains the build validation.
+
+### Story corpus (P0/P1 closed or guarded)
+
+- Fixed concrete errors from the audit: `Hinter der garage` -> `Garage` (`b1-german-garten-nachbarn`),
+  `Was macht die Fischerboote?` -> `machen` (`c2-german-letzte-faehre`), the `müde und wacher`
+  sentence (`b2-german-schule-glocken`), the learner meta-narration (`a1-english-library-card`),
+  Ali's third-person self-reference (`b2-english-night-market`), the theatre umbrella motif
+  (`a1-german-regenschirm`), plus further logic/grammar fixes in `germanStories.ts` and
+  `englishStories.ts` (affordable/cheap parts, old/expensive power plant, "an drei Häusern",
+  camera-sticker/address-book logic, Aufführung/Vorhang consistency, windowsill, seed question,
+  egg count, foreign-country non-sequitur, "some eggs").
+- Renamed one story in each duplicate German title pair: `a1-buerostart` (`Toms erster Tag im
+Büro`), `a1-doctor` (`Tom ist krank`), `b2-german-theaterprobe` (`Theater in der Bäckerei`),
+  `c1-delay` (`Neunzig Minuten`), `c2-lohnen` (`Der Stand des Projekts`, translated into all
+  languages). Real English titles added for the three German-only base stories (`In the beer
+garden`, `Ninety minutes late`, `People on the tracks`).
+- Added `legacyShortBaseStoryIds` (the exact 29 legacy base stories) and a new corpus-wide
+  `tests/story-corpus.test.ts` enforcing the 10-beat minimum outside that allowlist, unique
+  German/English titles across all offered stories, cast/reply/option/prompt invariants,
+  filler-pattern rejection outside the allowlist, and no learner meta-narration. Extended
+  `scripts/content-qa.ts` with the same corpus-wide errors (plus per-language beat text and option
+  checks); `scripts/content-stats.ts` now reports `base` instead of misleading `multilingual`,
+  split base availability, legacy-short counts/ids, and duplicate titles per language.
+- **Still open:** the 29 legacy short base stories are classified/guarded but not rewritten; the
+  three de-only base stories only had `title.en` corrected (they stay hidden from English by
+  `languages: ['de']`); English parity (105 vs 217), missing scenes/casts, level-fit progression,
+  template repetition (5 MCQs + 1 reply) and six playable languages without stories remain content-
+  wave work.
+
+### Sentence builder (P0 fixed, P1 partially closed)
+
+- `weil` frames now keep the full subject noun phrase (adjective included) in German and English.
+- Semantic compatibility tightened: `need`/`find` exclude modal, `lose` (`unwelcome`) is excluded
+  from modal and `weil`, `weil` only admits plausible `happyCause` verbs, and dative requires a
+  recipient. Tests ban the audited nonsense combinations across every default pool.
+- Removed German negation-with-time and end-position dative-with-time generated orders; added
+  valid fronted orders to curated answer sets (including `Mit dem Hund gehen wir heute
+spazieren.`, `Eine Suppe kocht mein Vater am Sonntag.`, `Einen Brief habe ich gestern meiner
+Großmutter geschrieben.`, `Einen Schneemann haben die Kinder im Garten gebaut.`, `Meinen
+Schlüssel habe ich in der Tasche gefunden.`, `Unsere Freunde haben wir am Wochenende besucht.`,
+  `Nach Italien möchte er im Sommer fahren.` and English counterparts).
+- Generated pools stop at C1/C2 (curated only there), are capped at B1 (16) and B2 (12), and use
+  balanced per-structure quotas instead of skewed random sampling; curated spillover was removed so
+  pools contain only the current level's curated sentences (default pool sizes de 46/51/40/42/29/29,
+  en 47/45/32/27/15/15). A new `tests/sentence-pools.test.ts` checks size/IDs, quotas, stability,
+  token multiplicity, comma placement, semantic bans, awkward orders and curated completeness.
+- Keyboard access: multi-digit tile numbers with timeout/Enter commit in `orderKeyboardStep`/
+  `orderKeyboardCommit` and the grammar page, plus a pending-number hint; tests cover tiles up to 17. Added a small extra fix from the audit: `pickRandomSection` avoids the previous fresh
+  round's keys when enough other keys exist (new test in `tests/grammar-round.test.ts`).
+- **Still open:** generated pools still use only the A1/A2 lexicon (no B1-C2 lexemes added); some
+  grammatically valid lexical combinations may still benefit from native-speaker review; the
+  multi-digit/Enter hint wording is not localized in all languages; English high-level curated sets
+  were not expanded.
+
+### Speech recognition (P1 lifecycle/UX/integrity fixed)
+
+- `LocalRecognizer`: `fail()` now cancels the session and drops queued utterances, suppresses late
+  results/errors/end events and fires error/end once; `abort()` ignores in-flight success/failure.
+  Covered by new tests in `tests/bark-recognizer.test.ts`.
+- Worker reliability: `tinyAsr.ts` resets `loadedFile`/`loads` on every worker restart via
+  `onRestart` (crash, timeout, unload, idle release), adds load (180 s) and transcribe (60 s)
+  timeouts, probes SIMD128, transfers an owned PCM copy to the worker, and forwards progress.
+  Tested with fake timers/fake port in `tests/tinyasr.test.ts`.
+- Runtime integrity: the worker verifies pinned SHA-256 for fetched WASM, VAD and model packs,
+  forgets damaged cache entries, validates pack metadata and the requested language against the
+  loaded pack; `tinyAsrCore.ts` checks allocation failures, bounds the NUL scan and frees buffers in
+  `finally`. Helpers and allocation failure have tests.
+- Consent/UX: first use in speaking modes asks for confirmation even on Wi-Fi (`{ always: true }`)
+  using the actual missing bytes (cached VAD not counted twice); settings uses missing bytes and
+  passes `{ confirm: false }` after its own confirmation. `recognitionErrorMessage()` maps
+  download-declined and timeout errors to localized messages; Speaking, Shadowing, Pronunciation,
+  Conversation and the mock speaking test display the message (`messages/de.json`/`en.json` add
+  keys). `tests/download-consent.test.ts` covers Wi-Fi confirmation.
+- **Still open:** no real browser/microphone E2E or mobile performance/RAM/accuracy run; speaking
+  modes do not render an inline download progress bar (API progress is forwarded, settings shows
+  progress); no automatic fallback to browser recognition if TinyASR init fails; per-language
+  storage deletion is still whole-cache (`tinyasr` group); Bark chosen for non-English still falls
+  back to browser rather than TinyASR; CJK/Arabic/Japanese variants and pack choice remain static.
+
+Docs updated alongside: `docs/voice-engines.md` now describes confirmation, integrity checks,
+timeouts/restart reset, error display and whole-cache deletion accurately; `CHANGELOG.md`
+Unreleased has the user-visible entries.

@@ -1008,3 +1008,91 @@ historical text above is kept as a record of what was believed at the time.
   Moonshine verified models are English-only (legacy multilingual models have a non-commercial
   licence carve-out); Parakeet TDT 0.6B is much larger and misses Arabic/Farsi/Japanese/Chinese;
   Vosk is older with per-model licences. No switch is justified before a measured benchmark.
+
+---
+
+## 15. Implemented fixes after the deep review (2026-12-30)
+
+Three implementation subagents worked on disjoint files (story corpus, sentence builder, speech
+recognition); the main agent integrated and reviewed their changes, added the previous-round
+avoidance tweak, updated docs/changelog and ran the checks below.
+
+### 15.1 Story corpus
+
+- Fixed the audit's concrete errors: `Hinter der Garage` (`b1-german-garten-nachbarn`), `Was machen
+die Fischerboote?` (`c2-german-letzte-faehre`), the `müde und wacher` sentence
+  (`b2-german-schule-glocken`), the learner meta-narration in `a1-english-library-card`, Ali's
+  third-person self-reference in `b2-english-night-market`, the theatre-umbrella motif in
+  `a1-german-regenschirm`, and additional logic/grammar issues in `germanStories.ts` /
+  `englishStories.ts`.
+- Renamed duplicate German titles: `a1-buerostart` (`Toms erster Tag im Büro`), `a1-doctor` (`Tom
+ist krank`), `b2-german-theaterprobe` (`Theater in der Bäckerei`), `c1-delay` (`Neunzig
+Minuten`), `c2-lohnen` (`Der Stand des Projekts`, translated). De-only base stories got real
+  English titles (`In the beer garden`, `Ninety minutes late`, `People on the tracks`).
+- Added `legacyShortBaseStoryIds` (exact 29 legacy short base stories) and corpus-wide guards:
+  new `tests/story-corpus.test.ts` enforces the 10-beat minimum outside the allowlist, unique
+  de/en titles, cast/reply/option/prompt invariants, filler rejection outside the allowlist and no
+  learner meta-narration; `scripts/content-qa.ts` gained the same corpus-wide errors plus
+  per-language beat text/option checks; `scripts/content-stats.ts` now labels base stories
+  correctly, splits base availability, reports legacy-short counts/ids and duplicate titles per
+  language.
+- Still open: the 29 legacy short base stories are guarded but not rewritten; the three de-only
+  base stories keep German in non-English slots (hidden by `languages: ['de']`); English parity,
+  missing scenes/casts, level-fit progression, template repetition and six languages without
+  stories remain content-wave work.
+
+### 15.2 Sentence builder
+
+- `weil` frames keep the full subject noun phrase (adjective included) in German and English.
+- Semantic fixes: `need`/`find` exclude modal, `lose` (`unwelcome`) is excluded from modal and
+  `weil`, `weil` uses a `happyCause` allowlist, dative requires a recipient. Tests ban the audited
+  nonsense combinations across every default pool.
+- Removed German negation-with-time and end-position dative-with-time generated orders; added
+  valid fronted alternatives to curated answers (including `Mit dem Hund gehen wir heute
+spazieren.` and the other audited orders).
+- Pools stop generating at C1/C2 (curated only) and cap generation at B1 (16) / B2 (12), with
+  balanced structure quotas and current-level curated only (no spillover duplicate IDs). Default
+  pool sizes are now de 46/51/40/42/29/29, en 47/45/32/27/15/15. New `tests/sentence-pools.test.ts`
+  covers size/IDs, quotas, stability, token multiplicity, comma placement, semantic bans, awkward
+  orders and curated completeness.
+- Multi-digit keyboard tile numbers work with timeout/Enter commit (`orderKeyboardStep`/
+  `orderKeyboardCommit`, grammar page, pending hint); tests cover up to 17 tiles. Additionally
+  `pickRandomSection` now avoids the previous fresh round's keys when enough alternatives exist
+  (test in `tests/grammar-round.test.ts`).
+- Still open: generated pools remain A1/A2-only (no B1-C2 lexicon); some valid lexical combinations
+  may need native-speaker review; multi-digit/Enter hint localization is not added; English
+  high-level curated sets were not expanded.
+
+### 15.3 Speech recognition
+
+- `LocalRecognizer.fail()` cancels the session, drops queued utterances, suppresses late
+  results/errors/end and reports error/end once; `abort()` ignores in-flight success/failure
+  (`tests/bark-recognizer.test.ts`).
+- Worker restarts (crash, timeout, unload, idle release) reset `loadedFile`/`loads` via
+  `onRestart`; load (180 s) and transcribe (60 s) timeouts; SIMD128 probe; PCM copy transferred to
+  worker; progress forwarded (`tests/tinyasr.test.ts` fake-timer/fake-port tests).
+- Runtime downloads (WASM, VAD, model packs) are SHA-256 verified against pinned values; damaged
+  cache entries are forgotten; packs are validated by file metadata and language list before use;
+  `tinyAsrCore.ts` checks zero allocations, bounds NUL scans and frees buffers in `finally`.
+- First use in speaking modes asks for confirmation even on Wi-Fi (`{ always: true }`) with
+  cached-aware missing bytes; settings uses missing bytes and avoids double prompting. Error
+  messages (download declined, timeout, other engine errors) surface in Speaking, Shadowing,
+  Pronunciation, Conversation and the mock speaking test; new de/en message keys added.
+- Still open: no real browser/microphone E2E or mobile performance/memory/accuracy measurements;
+  speaking modes do not render an inline download progress bar (settings does); no automatic
+  fallback to browser recognition if TinyASR init fails; per-language storage deletion remains
+  whole-cache; Bark chosen for non-English still falls back to browser; language variants/pack
+  choice remain static. `docs/voice-engines.md` was updated to match the new behavior.
+
+### 15.4 Verification
+
+- `bun --smol run check:fast`: 0 errors (553 files).
+- `bun --smol run lint`: 0 problems (535 files).
+- `bun --smol run fmt:check`: all 929 files formatted.
+- `bun --smol run qa:content`: 0 errors, 13 pre-existing vocabulary warnings.
+- `bun --smol run tinyasr:check`: OK (2 WASM builds, 13 app languages, 8 packs).
+- `bun --smol run test`: **11,209 pass, 0 fail** across 195 files.
+- `bun --smol scripts/content-stats.ts`: 0 duplicate titles (de/en), 0 language leaks, 29 legacy
+  short base stories; updated pool sizes above.
+- Full `bun run check` / `bun run build` were not run locally because available host RAM stayed
+  around 1.4 GiB (below the ~4 GiB rule); CI remains the build check.

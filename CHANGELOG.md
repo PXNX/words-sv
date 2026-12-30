@@ -25,6 +25,14 @@ translated.
 
 ### Improved
 
+#### learning
+
+- Satzbau rounds are more balanced across sentence structures, use only hand-checked sentences at C1 and C2, and a new round no longer repeats the previous one's cards when there are enough others; on a keyboard, multi-digit tile numbers pick tiles past 9
+
+#### voice
+
+- TinyASR now asks before its first model download even on Wi-Fi, shows the actual remaining download size, and displays recognition errors in the speaking modes instead of failing silently
+
 #### play
 
 - A new item for your character waits until the round, the test or the match is over instead of covering an open card, and several new items come one after the other
@@ -41,6 +49,16 @@ translated.
 #### stories
 
 - English stories now call the character Grandma and use English animal sounds instead of the German Oma, Muh and Miau
+- Fixed grammar, logic and narration errors in several German and English stories, including duplicate titles and a sentence that described the learner from outside the story
+- Story checks now cover the whole corpus: minimum length, unique German and English titles, story structure and filler lines, with the 29 legacy short base stories kept on an explicit list
+
+#### learning
+
+- Word-order exercises no longer drop an adjective after "weil" or build implausible modal and "happy because" sentences or awkward negation and dative orders, and accept more valid fronted word orders
+
+#### voice
+
+- A failed, aborted or stalled TinyASR attempt now cancels its queued work and resets cleanly, downloaded model files are verified against their pinned hashes before use, and a worker crash or timeout loads the next attempt from a clean state
 
 #### home
 

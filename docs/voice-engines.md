@@ -100,7 +100,13 @@ The fallback order in `voice/speechRecognition.ts` is: the chosen engine where i
 language; then the browser's recognizer; then TinyASR for any language; then Bark for English
 (only when TinyASR cannot run). Explicitly choosing Bark still wins for English. Choosing TinyASR
 or needing it as a fallback downloads the current language's pack through the same
-`offline/resumableDownload.ts` cache and asks for consent on metered connections.
+`offline/resumableDownload.ts` cache. When a pack or the shared VAD is not cached yet, a speaking
+mode asks for confirmation before downloading it, even on Wi-Fi (the settings page's download
+button is already explicit and shows progress). The worker checks the pinned SHA-256 of the
+fetched WASM, VAD and model pack before use, forgets a damaged cache entry so the next retry can
+succeed, rejects a pack that lacks the requested language, and gives up on a stalled load or
+transcription by restarting the worker and resetting the loaded-pack state. Recognition failures
+carry a message that the speaking modes show to the learner.
 
 The front end (`voice/barkFeatures.ts`) is NeMo's log-mel: 128 mel bins, a 25 ms Povey window
 every 10 ms, pre-emphasis, the log guard `2^-24` and per-feature normalization. It is
@@ -114,7 +120,8 @@ utterance, not live.
 
 Bark's four model files and TinyASR's pack + VAD download through
 `offline/resumableDownload.ts` into the Cache API (a broken connection resumes where it stopped)
-and the settings' storage section counts and deletes them with the other models.
+and the settings' storage section counts them with the other models; deleting the `tinyasr` group
+removes all downloaded TinyASR languages at once.
 
 ## Pre-recorded engines
 
