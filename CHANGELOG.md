@@ -18,6 +18,11 @@ translated.
 
 - TinyASR joins the speech recognizers: a small on-device model for all app languages (30–39 MB per language pack, chosen in the settings; the browser's recognizer stays the default)
 
+#### stories
+
+- Many more English stories across every level (at least ten per level), from everyday life and small mysteries to community projects and debates, plus 18 new German stories
+- More hand-checked German and English word-order sentences and a larger sentence pool, so the Satzbau rounds keep offering new material
+
 ### Improved
 
 #### play

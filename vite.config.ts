@@ -16,7 +16,12 @@ export default defineConfig({
   define: { __APP_VERSION__: JSON.stringify(buildDay) },
   plugins: [
     // `<file>?level=a1` loads a corpus file with only that level's entries (src/lib/story/storyCorpus.ts).
-    levelSlicePlugin(['src/lib/story/stories.ts', 'src/lib/story/germanStories.ts', 'src/lib/story/readingTexts.ts']),
+    levelSlicePlugin([
+      'src/lib/story/stories.ts',
+      'src/lib/story/germanStories.ts',
+      'src/lib/story/englishStories.ts',
+      'src/lib/story/readingTexts.ts',
+    ]),
     tailwindcss(),
     sveltekit({
       preprocess: vitePreprocess(),

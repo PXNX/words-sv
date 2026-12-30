@@ -10,7 +10,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { TENSE_GAPS } from '../src/lib/grammar/tenseGaps';
 import { curatedExercises } from '../src/lib/grammar/sentenceBuilder';
-import { germanStories } from '../src/lib/story/germanStories';
+import { stories } from '../src/lib/story/stories';
 
 type Finding = { severity: 'error' | 'warning'; where: string; problem: string };
 const findings: Finding[] = [];
@@ -57,7 +57,7 @@ for (const file of readdirSync(data).sort()) {
 }
 
 const storyIds = new Set<string>();
-for (const story of germanStories) {
+for (const story of stories) {
   if (storyIds.has(story.id)) error(`story:${story.id}`, 'duplicate story id');
   storyIds.add(story.id);
   story.beats.forEach((beat, index) => {

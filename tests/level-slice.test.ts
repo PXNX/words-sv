@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { sliceByLevel } from '../scripts/level-slice.js';
 import { stories } from '../src/lib/story/stories.js';
+import { englishStories } from '../src/lib/story/englishStories.js';
 import { germanStories } from '../src/lib/story/germanStories.js';
 import { readingTexts } from '../src/lib/story/readingTexts.js';
 import { vocabularyLevels } from '../src/lib/data/vocabulary.js';
@@ -61,8 +62,12 @@ export function pick() { return items; }
 
 describe('the corpus, cut by level', () => {
   const corpora = [
-    { name: 'stories', all: stories.filter((story) => !germanStories.includes(story)) },
+    {
+      name: 'stories',
+      all: stories.filter((story) => !germanStories.includes(story) && !englishStories.includes(story)),
+    },
     { name: 'germanStories', all: germanStories },
+    { name: 'englishStories', all: englishStories },
     { name: 'readingTexts', all: readingTexts },
   ];
 

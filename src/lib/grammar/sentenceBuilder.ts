@@ -1347,6 +1347,104 @@ const CURATED: Record<SentenceLanguage, CuratedSentence[]> = {
     { level: 'c2', answers: ['Kaum dass er angekommen war, musste er schon wieder aufbrechen.'] },
     { level: 'c2', answers: ['Was auch immer geschehen mag, ich stehe zu dir.'] },
     { level: 'c2', answers: ['Gesetzt den Fall, er sagt ab, wer übernimmt dann die Leitung?'] },
+    {
+      level: 'a1',
+      answers: ['Am Morgen trinkt sie einen warmen Tee.', 'Sie trinkt am Morgen einen warmen Tee.'],
+    },
+    {
+      level: 'a1',
+      answers: ['Meine Schwester wohnt in einer kleinen Stadt.', 'In einer kleinen Stadt wohnt meine Schwester.'],
+    },
+    {
+      level: 'a1',
+      answers: ['Der Zug fährt um acht Uhr ab.', 'Um acht Uhr fährt der Zug ab.'],
+    },
+    {
+      level: 'a1',
+      answers: ['Wir gehen heute mit dem Hund spazieren.', 'Heute gehen wir mit dem Hund spazieren.'],
+    },
+    {
+      level: 'a1',
+      answers: ['Die Katze schläft auf dem warmen Sofa.', 'Auf dem warmen Sofa schläft die Katze.'],
+    },
+    { level: 'a1', answers: ['Kannst du mir bitte das Fenster öffnen?'] },
+    {
+      level: 'a2',
+      answers: [
+        'Ich habe gestern meiner Großmutter einen Brief geschrieben.',
+        'Gestern habe ich meiner Großmutter einen Brief geschrieben.',
+        'Meiner Großmutter habe ich gestern einen Brief geschrieben.',
+      ],
+    },
+    {
+      level: 'a2',
+      answers: [
+        'Wir müssen noch die Fahrkarten am Schalter kaufen.',
+        'Wir müssen die Fahrkarten noch am Schalter kaufen.',
+      ],
+    },
+    {
+      level: 'a2',
+      answers: ['Nach dem Frühstück räumt er die Küche auf.', 'Er räumt nach dem Frühstück die Küche auf.'],
+    },
+    {
+      level: 'a2',
+      answers: [
+        'Die Kinder haben im Garten einen Schneemann gebaut.',
+        'Im Garten haben die Kinder einen Schneemann gebaut.',
+      ],
+    },
+    {
+      level: 'a2',
+      answers: ['Ich freue mich schon auf den nächsten Urlaub.', 'Auf den nächsten Urlaub freue ich mich schon.'],
+    },
+    { level: 'a2', answers: ['Wohin hast du meine blaue Jacke gelegt?'] },
+    {
+      level: 'b1',
+      answers: [
+        'Nachdem wir zu Abend gegessen hatten, gingen wir noch eine Runde spazieren.',
+        'Wir gingen noch eine Runde spazieren, nachdem wir zu Abend gegessen hatten.',
+      ],
+    },
+    { level: 'b1', answers: ['Ich habe ihn gefragt, ob er uns am Samstag helfen kann.'] },
+    { level: 'b1', answers: ['Der Mann, dessen Auto vor unserem Haus steht, ist mein Nachbar.'] },
+    { level: 'b1', answers: ['Je früher wir losfahren, desto eher erreichen wir den Berg.'] },
+    { level: 'b1', answers: ['Sie hat sich entschieden, ein Jahr im Ausland zu arbeiten.'] },
+    { level: 'b1', answers: ['Während ich den Tisch deckte, klingelte plötzlich das Telefon.'] },
+    { level: 'b2', answers: ['Trotz der schlechten Wettervorhersage entschieden wir uns für eine Wanderung.'] },
+    { level: 'b2', answers: ['Der Antrag, den sie gestern eingereicht hat, wird nächste Woche geprüft.'] },
+    { level: 'b2', answers: ['Infolge des starken Regens wurden mehrere Straßen gesperrt.'] },
+    { level: 'b2', answers: ['Es wird erwartet, dass die Verhandlungen bis Freitag abgeschlossen werden.'] },
+    { level: 'b2', answers: ['Nicht nur die Mieten, sondern auch die Lebensmittel sind teurer geworden.'] },
+    {
+      level: 'b2',
+      answers: [
+        'Anstatt die Fehler zu vertuschen, sollte die Firma offen darüber sprechen.',
+        'Die Firma sollte offen darüber sprechen, anstatt die Fehler zu vertuschen.',
+      ],
+    },
+    {
+      level: 'b2',
+      answers: [
+        'Wenn ich mehr Geld hätte, würde ich eine Weltreise machen.',
+        'Ich würde eine Weltreise machen, wenn ich mehr Geld hätte.',
+      ],
+    },
+    { level: 'c1', answers: ['Je länger die Verhandlungen dauerten, desto größer wurde das Misstrauen.'] },
+    { level: 'c1', answers: ['Es sei darauf hingewiesen, dass die Frist nicht verlängert wird.'] },
+    { level: 'c1', answers: ['Der Bericht, auf den sich die Ministerin beruft, ist umstritten.'] },
+    { level: 'c1', answers: ['Hätte die Gemeinde frühzeitig investiert, wäre der Schaden geringer ausgefallen.'] },
+    { level: 'c1', answers: ['Die Maßnahme ist sowohl wirtschaftlich als auch ökologisch sinnvoll.'] },
+    { level: 'c1', answers: ['Kaum war das Konzert beendet, strömten die Besucher auf den Platz.'] },
+    { level: 'c2', answers: ['Die zur Abstimmung gestellte Reform wurde mit knapper Mehrheit angenommen.'] },
+    { level: 'c2', answers: ['Mag die Kritik auch berechtigt sein, so ändert sie nichts an der Entscheidung.'] },
+    {
+      level: 'c2',
+      answers: ['Nicht zuletzt deshalb, weil die Kosten explodiert sind, fordert die Opposition einen Neuanfang.'],
+    },
+    { level: 'c2', answers: ['Dem Gutachten zufolge hätte die Sanierung deutlich günstiger ausfallen können.'] },
+    { level: 'c2', answers: ['Wer glaubt, eine solche Frage lasse sich mit einer Statistik beantworten, irrt.'] },
+    { level: 'c2', answers: ['Ohne dass die Öffentlichkeit davon erfahren hätte, wurde der Vertrag unterzeichnet.'] },
   ],
   en: [
     { level: 'a1', answers: ['I learn English every day.', 'Every day, I learn English.'] },
@@ -1380,6 +1478,88 @@ const CURATED: Record<SentenceLanguage, CuratedSentence[]> = {
       level: 'c2',
       answers: ['Never have I seen such a beautiful sunset.', 'I have never seen such a beautiful sunset.'],
     },
+    { level: 'a1', answers: ['My sister lives in a small town.'] },
+    {
+      level: 'a1',
+      answers: ['We go to school by bus every morning.', 'Every morning, we go to school by bus.'],
+    },
+    {
+      level: 'a1',
+      answers: ['The cat is sleeping on the warm sofa.', 'On the warm sofa, the cat is sleeping.'],
+    },
+    { level: 'a1', answers: ['Can you open the window for me, please?'] },
+    { level: 'a1', answers: ['My brother has a red bike and a blue helmet.'] },
+    { level: 'a1', answers: ['Do you like green tea or black coffee?'] },
+    { level: 'a1', answers: ['There is a small park behind our house.'] },
+    {
+      level: 'a2',
+      answers: [
+        'Yesterday, we visited our grandmother in the countryside.',
+        'We visited our grandmother in the countryside yesterday.',
+      ],
+    },
+    {
+      level: 'a2',
+      answers: ['She is going to start her new job next Monday.', 'Next Monday, she is going to start her new job.'],
+    },
+    { level: 'a2', answers: ['I have already finished my homework, but I still need to practise the piano.'] },
+    { level: 'a2', answers: ['The train was so late that we missed the last bus.'] },
+    { level: 'a2', answers: ['Could you tell me where the nearest pharmacy is?'] },
+    { level: 'a2', answers: ['If it rains tomorrow, we will stay at home and watch a film.'] },
+    {
+      level: 'b1',
+      answers: [
+        'I have been learning Spanish for three years, and I still make mistakes.',
+        'For three years, I have been learning Spanish, and I still make mistakes.',
+      ],
+    },
+    { level: 'b1', answers: ['The man who lives next door works as a nurse at the local hospital.'] },
+    {
+      level: 'b1',
+      answers: [
+        'Although the museum was crowded, we managed to see every exhibition.',
+        'We managed to see every exhibition, although the museum was crowded.',
+      ],
+    },
+    { level: 'b1', answers: ['My parents asked me whether I wanted to study abroad next year.'] },
+    { level: 'b1', answers: ['You should recharge the battery before it goes completely flat.'] },
+    { level: 'b1', answers: ['The café that opened last month serves excellent homemade cake.'] },
+    { level: 'b2', answers: ['Not only did the company cut costs, but it also reduced its carbon emissions.'] },
+    {
+      level: 'b2',
+      answers: [
+        'Had the council acted earlier, the bridge would not have collapsed.',
+        'The bridge would not have collapsed had the council acted earlier.',
+      ],
+    },
+    { level: 'b2', answers: ['The report, which was published yesterday, criticises the lack of affordable housing.'] },
+    {
+      level: 'b2',
+      answers: [
+        'Despite having little experience, she was offered the position of team leader.',
+        'She was offered the position of team leader despite having little experience.',
+      ],
+    },
+    { level: 'b2', answers: ['It is essential that every employee be informed about the new safety rules.'] },
+    {
+      level: 'b2',
+      answers: ['The more we invest in public transport, the fewer cars there will be in the city centre.'],
+    },
+    { level: 'c1', answers: ['Scarcely had the meeting begun when the fire alarm went off.'] },
+    { level: 'c1', answers: ['Were the government to raise taxes again, public support would fall sharply.'] },
+    { level: 'c1', answers: ['The proposal, having been rejected twice, was finally withdrawn by its author.'] },
+    { level: 'c1', answers: ['It is by no means certain that the new policy will reduce inequality.'] },
+    {
+      level: 'c1',
+      answers: ['What the committee failed to recognise was that the data had been collected inconsistently.'],
+    },
+    { level: 'c1', answers: ['Seldom have so many people relied on a single fragile system.'] },
+    { level: 'c2', answers: ['Only after the last witness had spoken did the jury begin its deliberations.'] },
+    { level: 'c2', answers: ['But for the intervention of a passing stranger, the outcome might have been fatal.'] },
+    { level: 'c2', answers: ['The extent to which social media shapes public opinion remains fiercely contested.'] },
+    { level: 'c2', answers: ['It is not so much the cost that worries residents as the loss of green space.'] },
+    { level: 'c2', answers: ['Having been warned about the storm, the sailors decided to remain in harbour.'] },
+    { level: 'c2', answers: ['Under no circumstances should such sensitive information be shared without consent.'] },
   ],
 };
 
@@ -1449,7 +1629,7 @@ export function orderExercisePool(
   options: PoolOptions = {},
 ): OrderExercise[] {
   const random = options.random ?? seededRandom(`${language}:${level}`);
-  const count = options.count ?? 18;
+  const count = options.count ?? 24;
   const metadata = options.metadata;
   const nounIds = Object.keys(NOUNS).filter((id) => {
     const entry = NOUNS[id]!;

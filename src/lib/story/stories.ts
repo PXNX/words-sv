@@ -1,5 +1,6 @@
 import type { Language, VocabularyLevel } from '#lib/data/vocabulary.js';
 import type { SoundEffect } from '#lib/feedback/sounds.js';
+import { englishStories } from './englishStories';
 import { german, germanStories } from './germanStories';
 import { selectStories } from './levelSelect';
 
@@ -6742,6 +6743,7 @@ export const stories: Story[] = [
     ],
   },
   ...germanStories,
+  ...englishStories,
 ];
 
 /** The learner's stories out of the whole corpus (see `selectStories`); the app itself loads them per level (storyPacks.svelte.ts). */
