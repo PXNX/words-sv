@@ -162,6 +162,41 @@ export type Story = {
   ball?: string | undefined;
 };
 
+// The 29 legacy base stories with only 3-5 beats. They predate the 10-beat story standard and stay
+// in the corpus so existing progress and translations keep working, but are excluded from the
+// corpus-wide beat minimum and filler checks. New stories must meet both checks.
+export const legacyShortBaseStoryIds = [
+  'a1-abfahrt',
+  'a1-alone',
+  'a1-antwort',
+  'a1-arzt',
+  'a1-abflug',
+  'a2-abschlus',
+  'a2-angst',
+  'a2-app',
+  'a2-anzug',
+  'a2-ampel',
+  'b1-abitur',
+  'b1-abfall',
+  'b1-architektur',
+  'b1-adventure',
+  'b1-abbildung',
+  'b2-abschlus',
+  'b2-abhangen',
+  'b2-absatz',
+  'b2-analyse',
+  'b2-abschlus-final',
+  'c1-anwalt',
+  'c1-dativ',
+  'c1-autonom',
+  'c1-kasus',
+  'c1-jura',
+  'c2-lohnen',
+  'c2-stand',
+  'c2-wertlos',
+  'c2-lohnen2',
+] as const;
+
 // The days of the week, as they appear inside a sentence ("Es ist Sonntag", "c’est dimanche").
 export const weekdays: Text[] = [
   { de: 'Montag', en: 'Monday', fr: 'lundi', it: 'lunedì', es: 'lunes', pt: 'segunda-feira', uk: 'понеділок' },
@@ -3618,7 +3653,7 @@ export const stories: Story[] = [
     cast: ['mia', 'hans', 'albert'],
     languages: ['de'],
     weathers: ['sunny', 'cloudy'],
-    title: german('Im Biergarten'),
+    title: { ...german('Im Biergarten'), en: 'In the beer garden' },
     beats: [
       {
         kind: 'narration',
@@ -3748,7 +3783,7 @@ export const stories: Story[] = [
     scene: 'station',
     cast: ['albert', 'hans'],
     languages: ['de'],
-    title: german('Verspätung'),
+    title: { ...german('Neunzig Minuten'), en: 'Ninety minutes late' },
     beats: [
       {
         kind: 'narration',
@@ -3902,7 +3937,7 @@ export const stories: Story[] = [
     scene: 'station',
     cast: ['sabine', 'enzo', 'jana', 'becker'],
     languages: ['de'],
-    title: german('Personen im Gleis'),
+    title: { ...german('Personen im Gleis'), en: 'People on the tracks' },
     beats: [
       {
         kind: 'narration',
@@ -6364,13 +6399,13 @@ export const stories: Story[] = [
     scene: 'office',
     cast: ['mia', 'kim'],
     title: {
-      de: 'Es lohnt sich',
-      en: 'It is worth it',
-      fr: 'Cela vaut la peine',
-      it: 'Vale la pena',
-      es: 'Vale la pena',
-      pt: 'Vale a pena',
-      uk: 'Це того варте',
+      de: 'Der Stand des Projekts',
+      en: 'The status of the project',
+      fr: 'L’état du projet',
+      it: 'Lo stato del progetto',
+      es: 'El estado del proyecto',
+      pt: 'O estado do projeto',
+      uk: 'Стан проєкту',
     },
     beats: [
       {

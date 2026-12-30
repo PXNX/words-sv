@@ -13,7 +13,7 @@ describe('english stories', () => {
 
   it('gives every story a unique title and a real title', () => {
     const titles = new Map<string, string>();
-    for (const story of selectStories(stories, 'en', 'a1', true)) {
+    for (const story of stories.filter((story) => !story.languages || story.languages.includes('en'))) {
       const title = story.title.en;
       expect(titles.get(title), `${story.id} repeats ${titles.get(title)}`).toBeUndefined();
       titles.set(title, story.id);

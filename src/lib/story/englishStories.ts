@@ -35,7 +35,7 @@ export const englishStories: Story[] = [
         kind: 'narration',
         text: english('Tom opens the cupboard. There is flour and sugar, but there are no eggs.'),
       },
-      { kind: 'line', speaker: 'mia', text: english('Oh no. I can borrow two eggs from Grandma next door.') },
+      { kind: 'line', speaker: 'mia', text: english('Oh no. I can borrow some eggs from Grandma next door.') },
       {
         kind: 'narration',
         text: english(
@@ -156,7 +156,7 @@ export const englishStories: Story[] = [
       {
         kind: 'narration',
         text: english(
-          'They sit by the window for a while. Grandma reads the first page, and Kim draws the mouse. Then Grandma asks the learner a question.',
+          'They sit by the window for a while. Grandma reads the first page, and Kim draws the mouse. Then Grandma looks up from her book and asks a question.',
         ),
       },
       {
@@ -6931,7 +6931,7 @@ export const englishStories: Story[] = [
     beats: [
       {
         kind: 'narration',
-        text: english('Mia and Tom put two flower pots on the kitchen window. Each pot gets one sunflower seed.'),
+        text: english('Mia and Tom put two flower pots on the kitchen windowsill. Each pot gets one sunflower seed.'),
       },
       {
         kind: 'line',
@@ -6944,7 +6944,7 @@ export const englishStories: Story[] = [
         kind: 'narration',
         text: english("After five days, Tom's pot shows a tiny green shoot. Mia's pot is still brown and empty."),
       },
-      { kind: 'line', speaker: 'mia', mood: 'sad', text: english('Oh no. Why does my seed not grow?') },
+      { kind: 'line', speaker: 'mia', mood: 'sad', text: english("Oh no. Why isn't my seed growing?") },
       {
         kind: 'line',
         speaker: 'tom',
@@ -7448,7 +7448,7 @@ export const englishStories: Story[] = [
       {
         kind: 'line',
         speaker: 'hans',
-        text: english('The mainland is not a foreign country. Students, nurses and teachers come home every evening.'),
+        text: english('The mainland is not a distant place. Students, nurses and teachers come home every evening.'),
       },
       {
         kind: 'narration',
@@ -7593,7 +7593,7 @@ export const englishStories: Story[] = [
         kind: 'line',
         speaker: 'ali',
         text: english(
-          'Each stall pays a small fee into a cleaning fund. Ali and his neighbours can sweep the square together at midnight.',
+          'Each stall pays a small fee into a cleaning fund. My neighbours and I can sweep the square together at midnight.',
         ),
       },
       {

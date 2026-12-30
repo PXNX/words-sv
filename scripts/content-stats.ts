@@ -7,7 +7,7 @@ import { vocabularyLevels } from '../src/lib/data/vocabulary';
 import { englishStories } from '../src/lib/story/englishStories';
 import { germanStories } from '../src/lib/story/germanStories';
 import { findLanguageLeaks } from '../src/lib/story/languageLeak';
-import { stories, type Story } from '../src/lib/story/stories';
+import { legacyShortBaseStoryIds, stories, type Story } from '../src/lib/story/stories';
 
 const asJson = process.argv.includes('--json');
 const languages = ['de', 'en'] as const;
@@ -23,13 +23,15 @@ function countBy<T extends string>(values: readonly T[]): Record<string, number>
   return Object.fromEntries([...values].sort().map((value) => [value, values.filter((item) => item === value).length]));
 }
 
+const baseStories = stories.filter((story) => !germanStories.includes(story) && !englishStories.includes(story));
+const legacyShort = new Set<string>(legacyShortBaseStoryIds);
 const storyStats = Object.fromEntries(
   languages.map((language) => {
     const available = availableStories(language);
     const byLevel = Object.fromEntries(
       levels.map((level) => {
         const list = available.filter((story) => story.level === level);
-        const base = list.filter((story) => !germanStories.includes(story) && !englishStories.includes(story));
+        const base = list.filter((story) => baseStories.includes(story));
         const germanOnly = list.filter((story) => germanStories.includes(story));
         const englishOnly = list.filter((story) => englishStories.includes(story));
         const beats = list.map((story) => story.beats.length);
@@ -37,9 +39,11 @@ const storyStats = Object.fromEntries(
           level,
           {
             total: list.length,
-            multilingual: base.length,
-            germanOnly: germanOnly.length,
-            englishOnly: englishOnly.length,
+            base: base.length,
+            baseGermanOnly: base.filter((story) => story.languages?.length === 1 && story.languages[0] === 'de').length,
+            germanFile: germanOnly.length,
+            englishFile: englishOnly.length,
+            legacyShort: base.filter((story) => legacyShort.has(story.id)).length,
             beats: {
               min: beats.length ? Math.min(...beats) : 0,
               max: beats.length ? Math.max(...beats) : 0,
@@ -97,11 +101,19 @@ const report = {
     storiesInCorpus: stories.length,
     germanStoriesFile: germanStories.length,
     englishStoriesFile: englishStories.length,
+    baseStories: baseStories.length,
+    baseOfferedDe: availableStories('de').filter((story) => baseStories.includes(story)).length,
+    baseOfferedEn: availableStories('en').filter((story) => baseStories.includes(story)).length,
+    baseGermanOnly: baseStories.filter((story) => story.languages?.length === 1 && story.languages[0] === 'de').length,
+    germanOffered: availableStories('de').length,
+    englishOffered: availableStories('en').length,
+    legacyShortBaseStories: legacyShortBaseStoryIds.length,
     storyLanguageLeaks: leaks.length,
   },
   stories: storyStats,
   sentences: sentenceStats,
   duplicateTitles: { de: titleCounts('de'), en: titleCounts('en') },
+  legacyShortBaseStoryIds: [...legacyShortBaseStoryIds],
   languageLeaks: leaks,
 };
 
@@ -109,8 +121,12 @@ if (asJson) {
   console.log(JSON.stringify(report, null, 2));
 } else {
   console.log(
-    `Stories: ${report.totals.storiesInCorpus} total (${report.totals.germanStoriesFile} German-only file entries, ` +
-      `${report.totals.englishStoriesFile} English-only file entries); language leaks: ${report.totals.storyLanguageLeaks}`,
+    `Stories: ${report.totals.storiesInCorpus} total (base ${report.totals.baseStories}: ` +
+      `${report.totals.baseOfferedDe} offered in German, ${report.totals.baseOfferedEn} in English, ` +
+      `${report.totals.baseGermanOnly} German-only; ${report.totals.germanStoriesFile} German-file entries, ` +
+      `${report.totals.englishStoriesFile} English-file entries); ` +
+      `legacy short base stories: ${report.totals.legacyShortBaseStories}; ` +
+      `language leaks: ${report.totals.storyLanguageLeaks}`,
   );
   for (const language of languages) {
     const stats = storyStats[language]!;
@@ -118,8 +134,8 @@ if (asJson) {
     for (const level of levels) {
       const row = stats.byLevel[level]!;
       console.log(
-        `  ${level}: ${row.total} (multilingual ${row.multilingual}, German-only ${row.germanOnly}, ` +
-          `English-only ${row.englishOnly}); beats ${row.beats.min}-${row.beats.max}; ` +
+        `  ${level}: ${row.total} (base ${row.base}, German file ${row.germanFile}, ` +
+          `English file ${row.englishFile}); beats ${row.beats.min}-${row.beats.max}; ` +
           `sentences curated ${sentenceStats[language]![level]!.curated}, pool ${sentenceStats[language]![level]!.pool}`,
       );
     }
@@ -135,8 +151,11 @@ if (asJson) {
         .join(', ')} ...`,
     );
   }
-  const dups = [...report.duplicateTitles.de, ...report.duplicateTitles.en];
-  console.log(`\nDuplicate titles: ${dups.length ? dups.map((d) => `${d.title} x${d.count}`).join('; ') : 'none'}`);
+  const dupsText = (language: 'de' | 'en') => {
+    const list = report.duplicateTitles[language];
+    return list.length ? list.map((d) => `${d.title} x${d.count}`).join('; ') : 'none';
+  };
+  console.log(`\nDuplicate titles: de: ${dupsText('de')}; en: ${dupsText('en')}`);
   if (leaks.length) {
     console.log('\nLanguage leaks:');
     for (const leak of leaks.slice(0, 50))

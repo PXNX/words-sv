@@ -5844,7 +5844,7 @@ export const germanStories: Story[] = [
     scene: 'home',
     cast: ['mia', 'tom'],
     languages: ['de'],
-    title: german('Beim Arzt'),
+    title: german('Tom ist krank'),
     beats: [
       { kind: 'narration', text: german('Tom ist krank. Er hat Fieber und Kopfschmerzen.') },
       { kind: 'line', speaker: 'tom', text: german('Mia, ich fühle mich nicht gut. Mein Bauch tut weh.') },
@@ -9055,7 +9055,7 @@ export const germanStories: Story[] = [
     scene: 'office',
     cast: ['tom', 'mia'],
     languages: ['de'],
-    title: german('Der erste Arbeitstag'),
+    title: german('Toms erster Tag im Büro'),
     beats: [
       {
         kind: 'narration',
@@ -16607,7 +16607,9 @@ export const germanStories: Story[] = [
       {
         kind: 'line',
         speaker: 'mia',
-        text: german('Und meiner ist rot mit weißen Punkten. Oben steht ein kleines Theater.'),
+        text: german(
+          'Und meiner ist rot mit weißen Punkten und einem braunen Griff. Oben ist ein Bild von einem kleinen Theater.',
+        ),
       },
       {
         kind: 'narration',
@@ -16639,7 +16641,7 @@ export const germanStories: Story[] = [
       {
         kind: 'narration',
         text: german(
-          'Am nächsten Tag ist die Sonne da. Die Frau im Café lächelt und zeigt auf einen roten Regenschirm mit Theater.',
+          'Am nächsten Tag ist die Sonne da. Die Frau im Café lächelt und zeigt auf einen roten Regenschirm mit weißen Punkten und einem kleinen Theater.',
         ),
       },
       {
@@ -16671,7 +16673,11 @@ export const germanStories: Story[] = [
       {
         kind: 'question',
         prompt: german('Wie sieht Omas Regenschirm aus?'),
-        options: [german('Grün mit braunem Griff'), german('Rot mit weißen Punkten'), german('Blau mit einem Theater')],
+        options: [
+          german('Grün mit braunem Griff'),
+          german('Rot mit weißen Punkten'),
+          german('Blau mit einem Bild von einem Theater'),
+        ],
       },
       {
         kind: 'question',
@@ -17617,7 +17623,7 @@ export const germanStories: Story[] = [
         kind: 'line',
         speaker: 'robert',
         text: german(
-          'Es war zu dünn für die Hitze. Viele Geräte werden auf billige Teile hin gebaut, damit man sie nach ein paar Jahren ersetzt.',
+          'Es war zu dünn für die Hitze. Viele Geräte werden mit billigen Teilen gebaut, damit man sie nach ein paar Jahren ersetzt.',
         ),
       },
       {
@@ -17724,7 +17730,7 @@ export const germanStories: Story[] = [
       {
         kind: 'narration',
         text: german(
-          'Die kleine Insel vor der Küste hat ein Problem: Das alte Dieselkraftwerk ist alt und teuer. Nun soll eine Genossenschaft Windräder und Solaranlagen bauen.',
+          'Die kleine Insel vor der Küste hat ein Problem: Das alte Dieselkraftwerk ist teuer und störanfällig. Nun soll eine Genossenschaft Windräder und Solaranlagen bauen.',
         ),
       },
       {
@@ -17877,7 +17883,7 @@ export const germanStories: Story[] = [
     scene: 'town',
     cast: ['sabine', 'becker', 'kumar'],
     languages: ['de'],
-    title: german('Die Probe fällt aus'),
+    title: german('Theater in der Bäckerei'),
     beats: [
       {
         kind: 'narration',
@@ -17889,7 +17895,7 @@ export const germanStories: Story[] = [
         kind: 'line',
         speaker: 'sabine',
         text: german(
-          'Die Generalprobe ist für Samstag geplant. Aber die Stadt hat die Heizung im Saal abgestellt, um Energie zu sparen.',
+          'Die Aufführung ist für Samstag geplant. Aber die Stadt hat die Heizung im Saal abgestellt, um Energie zu sparen.',
         ),
       },
       {
@@ -17933,7 +17939,7 @@ export const germanStories: Story[] = [
       {
         kind: 'narration',
         text: german(
-          'Sie gehen zu dritt zur Bäckerei. Die Bäckerin hört sich den Plan an und lacht: „Proben dürft ihr hier machen, aber nur bis Mitternacht.“',
+          'Sie gehen zu dritt zur Bäckerei. Die Bäckerin hört sich den Plan an und lacht: „Spielen dürft ihr hier, aber nur bis Mitternacht.“',
         ),
       },
       {
@@ -17952,7 +17958,7 @@ export const germanStories: Story[] = [
       {
         kind: 'narration',
         text: german(
-          'Am Samstag sitzen achtzig Menschen zwischen Brotregalen und Ofenwärme. Als der Vorhang fällt, riechen sie nicht nur Theaterluft, sondern auch frisches Brot.',
+          'Am Samstag sitzen achtzig Menschen zwischen Brotregalen und Ofenwärme. Als das Stück zu Ende ist, riechen sie nicht nur Theaterluft, sondern auch frisches Brot.',
         ),
       },
       {
@@ -17982,7 +17988,7 @@ export const germanStories: Story[] = [
       },
       {
         kind: 'question',
-        prompt: german('Warum kann die Probe nicht im Stadttheater stattfinden?'),
+        prompt: german('Warum kann die Aufführung nicht im Stadttheater stattfinden?'),
         options: [
           german('Die Heizung ist abgestellt und Scheinwerfer sind kaputt.'),
           german('Der Saal ist zu klein.'),
@@ -18000,7 +18006,7 @@ export const germanStories: Story[] = [
       },
       {
         kind: 'question',
-        prompt: german('Wo findet die Probe dann statt?'),
+        prompt: german('Wo findet die Aufführung dann statt?'),
         options: [german('Im hinteren Raum der Bäckerei'), german('In der Schule von Herrn Becker'), german('Im Park')],
       },
       {
@@ -18765,7 +18771,7 @@ export const germanStories: Story[] = [
       },
       {
         kind: 'question',
-        prompt: german('Was macht die Fischerboote?'),
+        prompt: german('Was machen die Fischerboote?'),
         options: [
           german('Sie begleiten die Fähre ein Stück.'),
           german('Sie versperren den Hafen.'),
@@ -19385,7 +19391,7 @@ export const germanStories: Story[] = [
       {
         kind: 'line',
         speaker: 'leo',
-        text: german('Wir dürfen sie nicht einfach mitnehmen. Lass uns die Polizei oder das Fundbüro informieren.'),
+        text: german('Wir dürfen sie nicht einfach mitnehmen. Schauen wir zuerst, ob ein Name darin steht.'),
       },
       {
         kind: 'narration',
@@ -19406,14 +19412,14 @@ export const germanStories: Story[] = [
       {
         kind: 'narration',
         text: german(
-          'Leo findet im Adressbuch seines Handys einen Eintrag für eine Fotografin mit dem Namen Mila. Sie hat eine kleine Ausstellung im Café am Fluss.',
+          'Auf der Kamera klebt ein Aufkleber: „Meine Fotos vom Fluss – Ausstellung im Café am Fluss, heute Abend um sieben.“ Leo kennt das Café.',
         ),
       },
       { kind: 'line', speaker: 'leo', mood: 'happy', text: german('Wir gehen ins Café und fragen nach ihr.') },
       {
         kind: 'narration',
         text: german(
-          'Im Café hängt ein Plakat: „Meine Fotos vom Fluss. Heute Abend um sieben.“ Die Frau hinter der Theke nickt, als Leo die Tasche zeigt.',
+          'Im Café hängt dasselbe Plakat: „Meine Fotos vom Fluss. Heute Abend um sieben.“ Die Frau hinter der Theke nickt, als Leo die Tasche zeigt.',
         ),
       },
       {
@@ -19642,7 +19648,7 @@ export const germanStories: Story[] = [
         kind: 'line',
         speaker: 'becker',
         text: german(
-          'Die Schlafforschung ist eindeutig: Jugendliche sind am Morgen biologisch später müde und wacher als Erwachsene.',
+          'Die Schlafforschung ist eindeutig: Jugendliche sind am Morgen biologisch schläfriger und werden erst später richtig wach als Erwachsene.',
         ),
       },
       {
@@ -20901,7 +20907,7 @@ export const germanStories: Story[] = [
       {
         kind: 'line',
         speaker: 'sabine',
-        text: german('Wir können einen neuen Platz suchen. Hinter der garage wäre mehr Schatten und Platz.'),
+        text: german('Wir können einen neuen Platz suchen. Hinter der Garage wäre mehr Schatten und Platz.'),
       },
       {
         kind: 'narration',
@@ -21297,7 +21303,7 @@ export const germanStories: Story[] = [
         kind: 'line',
         speaker: 'fritz',
         text: german(
-          'Dann würde sie an drei Häusern mehr vorbeiführen. Die Bewohner wollen keine Lastwagen vor ihren Fenstern.',
+          'Dann würde sie zusätzlich an drei Häusern vorbeiführen. Die Bewohner wollen keine Lastwagen vor ihren Fenstern.',
         ),
       },
       {

@@ -11,7 +11,7 @@ import { join } from 'node:path';
 import { TENSE_GAPS } from '../src/lib/grammar/tenseGaps';
 import { curatedExercises } from '../src/lib/grammar/sentenceBuilder';
 import { findLanguageLeaks } from '../src/lib/story/languageLeak';
-import { stories } from '../src/lib/story/stories';
+import { legacyShortBaseStoryIds, stories } from '../src/lib/story/stories';
 
 type Finding = { severity: 'error' | 'warning'; where: string; problem: string };
 const findings: Finding[] = [];
@@ -58,23 +58,55 @@ for (const file of readdirSync(data).sort()) {
 }
 
 const storyIds = new Set<string>();
+const legacyShort = new Set<string>(legacyShortBaseStoryIds);
+const storyLanguages = (story: (typeof stories)[number]): Array<'de' | 'en'> =>
+  story.languages
+    ? story.languages.filter((language): language is 'de' | 'en' => language === 'de' || language === 'en')
+    : ['de', 'en'];
 for (const story of stories) {
   if (storyIds.has(story.id)) error(`story:${story.id}`, 'duplicate story id');
   storyIds.add(story.id);
-  story.beats.forEach((beat, index) => {
-    const where = `story:${story.id}:${index}`;
-    if (beat.kind === 'line' || beat.kind === 'narration') {
-      if (!beat.text.de.trim()) error(where, 'empty text');
-      if (/\s{2,}/u.test(beat.text.de)) warning(where, 'doubled space');
-    } else {
-      const options = beat.options.map((option) => option.de.trim());
-      if (options.some((option) => !option)) error(where, 'empty option');
-      if (new Set(options.map(fold)).size !== options.length) error(where, 'the same option twice');
-      if (options.length < 2) error(where, 'fewer than two options');
-      if (beat.kind === 'question' && !beat.prompt.de.trim().endsWith('?'))
-        warning(where, 'question without a question mark');
-    }
-  });
+  const languages = storyLanguages(story);
+  if (languages.length && story.beats.length < 10 && !legacyShort.has(story.id))
+    error(`story:${story.id}`, `only ${story.beats.length} beats; German/English stories need at least 10`);
+  for (const language of languages) {
+    const titleWhere = `story:${story.id}:${language}`;
+    if (!story.title[language]?.trim()) error(titleWhere, 'empty title');
+    story.beats.forEach((beat, index) => {
+      const where = `story:${story.id}:${language}:${index}`;
+      if (beat.kind === 'line' || beat.kind === 'narration') {
+        const text = beat.text[language] ?? '';
+        if (!text.trim()) error(where, 'empty text');
+        if (/\s{2,}/u.test(text)) warning(where, 'doubled space');
+        if (/\blearner\b/iu.test(text)) error(where, 'meta narration about the learner');
+      } else {
+        if (beat.kind === 'question') {
+          const prompt = beat.prompt[language] ?? '';
+          if (!prompt.trim()) error(where, 'empty prompt');
+          if (/\s{2,}/u.test(prompt)) warning(where, 'doubled space');
+          if (/\blearner\b/iu.test(prompt)) error(where, 'meta narration about the learner');
+          if (!prompt.trim().endsWith('?')) warning(where, 'question without a question mark');
+        }
+        const options = beat.options.map((option) => (option[language] ?? '').trim());
+        if (options.some((option) => !option)) error(where, 'empty option');
+        if (new Set(options.map(fold)).size !== options.length) error(where, 'the same option twice');
+        if (options.length < 2) error(where, 'fewer than two options');
+        if (options.some((option) => /\blearner\b/iu.test(option))) error(where, 'meta narration about the learner');
+      }
+    });
+  }
+}
+
+for (const language of ['de', 'en'] as const) {
+  const titles = new Map<string, string>();
+  for (const story of stories) {
+    if (story.languages && !story.languages.includes(language)) continue;
+    const title = story.title[language]?.trim() ?? '';
+    if (!title) continue;
+    const previous = titles.get(title);
+    if (previous) error(`story:${story.id}`, `duplicate ${language} title "${title}" (also ${previous})`);
+    else titles.set(title, story.id);
+  }
 }
 
 for (const leak of findLanguageLeaks(stories)) {
