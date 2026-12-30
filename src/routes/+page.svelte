@@ -12,7 +12,7 @@
   import UpdateAppHint from '#lib/pwa/UpdateAppHint.svelte';
   import { playSoundEffect } from '#lib/feedback/sounds.js';
   import { haptic } from '#lib/feedback/haptics.js';
-  import { type Language } from '#lib/data/vocabulary.js';
+  import { playableLanguages, type Language } from '#lib/data/vocabulary.js';
   import { REPAIR_WORDS, dateKey, modeDone, type StreakRepair } from '#lib/streak/clientStreak.js';
   import { radioStep } from '#lib/learn/choiceNav.js';
   import TodayBadge from '#lib/streak/TodayBadge.svelte';
@@ -77,6 +77,9 @@
   import type { Component } from 'svelte';
 
   const interfaceDirection = $derived(getTextDirection(settings.interfaceLocale));
+  const learningLanguageLabel = $derived(
+    playableLanguages.find((language) => language.code === settings.lang)?.label ?? settings.lang,
+  );
 
   const ROOT_ONBOARDING_KEY = 'wordcircle-root-onboarding-v1';
 
@@ -578,133 +581,182 @@
       />
     {/await}
   {:else}
-    <!-- Side and main are invisible wrappers on phones (display: contents); a landscape tablet turns
-         them into a sticky left column (cast, daily card, mix) beside the exercise cards. -->
-    <div class="home-side">
+    <div class="home-notices">
       <UpdateAppHint />
       <InstallAppHint />
-      <HomeCast {repairOffer} />
-      <!-- One daily card: the streak, the next best step and what is waiting to be continued. -->
-      <MissedStreakSheet repair={repairOffer} />
-      <section class="panel-play home-daily" aria-label={labels.dailyChallenge}>
-        {#if celebratedMilestone > 0}
-          <ConfettiBurst active={true} />
-          <p class="home-milestone pop-in" role="status" aria-live="polite">
-            <span class="home-milestone-badge" aria-hidden="true"><IconTrophy class="home-milestone-icon" /></span
-            >{m.home_streak_milestone({ count: num(celebratedMilestone) }, { locale: settings.interfaceLocale })}
-          </p>
-        {/if}
-        <StreakStrip />
-        {#if celebratedRoundMilestone > 0}
-          <ConfettiBurst active={true} />
-          <p class="home-round-milestone pop-in" role="status" aria-live="polite">
-            🎉 {m.home_round_milestone({ count: num(celebratedRoundMilestone) }, { locale: settings.interfaceLocale })}
-          </p>
-        {/if}
-        {#if todayPlan}
-          <a
-            class="home-daily-row home-today"
-            class:needs-practice={todayTime.seconds === 0 && todayTime.rounds === 0}
-            href={session.href}
-          >
-            <span class="home-today-icon" aria-hidden="true"><IconExplore /></span>
-            <span class="home-today-copy">
-              <small>{labels.todayKicker}</small>
-              <strong>{todayTitle(todayPlan)}</strong>
-              <span class="home-today-session">{labels.todaySession(session.steps, session.minutes)}</span>
-            </span>
-            <span class="home-today-start"
-              >{labels.todayStart}<IconChevronRight aria-hidden="true" class="rtl:rotate-180" /></span
-            >
-          </a>
-        {/if}
-        {#if repairOffer}
-          <div class="home-daily-row home-repair">
-            <p>{labels.streakRepairHint(repairOffer.streakCount, REPAIR_WORDS)}</p>
-            <a class="btn-play btn-play-ink btn-play-sm" href="/vocab?repair=1">{labels.streakRepairCta}</a>
-          </div>
-        {/if}
-        {#each homeContinue as item (item.href)}
-          <a class="home-daily-row home-continue" href={item.href}>
-            <span class="home-continue-label">{item.label}</span>
-            <span class="home-continue-detail">{item.detail}</span>
-            <IconChevronRight class="home-continue-arrow rtl:rotate-180" aria-hidden="true" />
-          </a>
-        {/each}
-        {#if missedPreview.length > 0}
-          <a class="home-daily-row home-tricky" href="/repeat">
-            <span class="home-tricky-copy">
-              <span class="home-continue-label">{m.home_tricky_words({}, { locale: settings.interfaceLocale })}</span>
-              <span class="home-tricky-chips"
-                >{#each missedPreview as word (word)}<span class="home-tricky-chip">{word}</span>{/each}</span
-              >
-            </span>
-            <IconChevronRight class="home-continue-arrow rtl:rotate-180" aria-hidden="true" />
-          </a>
-        {/if}
-        <button type="button" class="home-daily-row home-surprise" onclick={surpriseMe}>
-          <span class="home-surprise-icon" aria-hidden="true"><IconShuffle /></span>
-          <span class="home-surprise-copy">
-            <strong>{labels.surprise}</strong>
-            <small>{labels.surpriseHint}</small>
-          </span>
-          <IconChevronRight class="home-continue-arrow rtl:rotate-180" aria-hidden="true" />
-        </button>
-      </section>
-      <HomeMix {mix} {mixDone} celebrated={mixCelebrated} {modeCards} />
     </div>
-    <div class="home-main">
-      <div class="home-chips" role="radiogroup" aria-label={m.channel_filter({}, { locale: settings.interfaceLocale })}>
-        {#each CHANNEL_OPTIONS as option (option)}
-          <button
-            type="button"
-            role="radio"
-            aria-checked={channel === option}
-            tabindex={channel === option ? 0 : -1}
-            class:selected={channel === option}
-            style={option === 'all' ? '' : `--skill:var(--skill-${option})`}
-            onclick={() => chooseChannel(option)}
-            onkeydown={(event) => onChannelKeydown(event, option)}
-            >{#if option !== 'all'}<i aria-hidden="true"></i>{/if}{channelLabels[option]}</button
-          >
-        {/each}
+
+    <div class="home-hero">
+      <div class="home-hero-top">
+        <p class="home-hero-kicker">{labels.homeTitle}</p>
+        <div class="home-hero-meta">
+          <span class="home-pill"><i class="home-pill-dot" aria-hidden="true"></i>{learningLanguageLabel}</span>
+          <span class="home-pill home-pill-level">{settings.vocabularyLevel.toUpperCase()}</span>
+        </div>
       </div>
-      {#each cardGroups as entry (entry.group ?? channel)}
-        <section class="home-group" class:solo={!entry.group}>
-          {#if entry.group}<h2 class="home-group-heading">{groupLabels[entry.group]}</h2>{/if}
-          {#if entry.group === 'games' || channel === 'play'}<PlayTogetherCard />{/if}
-          <div class="home-games">
-            {#each entry.modes as mode (mode.id)}
-              {@const card = modeCards[mode.id]}
-              {@const CardIcon = card.icon}
-              {@const done = mode.streak ? modeDone(settings.streak, mode.streak) : false}
-              {@const due = dueFor(mode.id)}
-              {@const isNew = seenModes.size > 0 && !done && !seenModes.has(mode.id)}
-              <a
-                class="card-play"
-                class:streak-done={done}
-                href={mode.href}
-                style={`--skill:var(--skill-${mode.channels[0]})`}
+      <HomeCast {repairOffer} />
+    </div>
+
+    <!-- On phones the side and main columns flow as one vertical page; on a tablet or desktop the side
+         column with the daily card and mix stays beside the exercise cards. -->
+    <div class="home-body">
+      <div class="home-side">
+        <MissedStreakSheet repair={repairOffer} />
+        <section class="panel-play home-daily" aria-labelledby="home-daily-heading">
+          <header class="home-daily-head">
+            <div class="home-daily-heading">
+              <span class="home-daily-kicker">{labels.todayKicker}</span>
+              <h2 id="home-daily-heading" class="home-daily-title">{labels.dailyChallenge}</h2>
+            </div>
+            <span class="home-daily-dot" aria-hidden="true"></span>
+          </header>
+          {#if celebratedMilestone > 0}
+            <ConfettiBurst active={true} />
+            <p class="home-milestone pop-in" role="status" aria-live="polite">
+              <span class="home-milestone-badge" aria-hidden="true"><IconTrophy class="home-milestone-icon" /></span
+              >{m.home_streak_milestone({ count: num(celebratedMilestone) }, { locale: settings.interfaceLocale })}
+            </p>
+          {/if}
+          <StreakStrip />
+          {#if celebratedRoundMilestone > 0}
+            <ConfettiBurst active={true} />
+            <p class="home-round-milestone pop-in" role="status" aria-live="polite">
+              🎉 {m.home_round_milestone(
+                { count: num(celebratedRoundMilestone) },
+                { locale: settings.interfaceLocale },
+              )}
+            </p>
+          {/if}
+          {#if todayPlan}
+            <a
+              class="home-daily-row home-today"
+              class:needs-practice={todayTime.seconds === 0 && todayTime.rounds === 0}
+              href={session.href}
+            >
+              <span class="home-today-icon" aria-hidden="true"><IconExplore /></span>
+              <span class="home-today-copy">
+                <small>{labels.todayKicker}</small>
+                <strong>{todayTitle(todayPlan)}</strong>
+                <span class="home-today-session">{labels.todaySession(session.steps, session.minutes)}</span>
+              </span>
+              <span class="home-today-start"
+                >{labels.todayStart}<IconChevronRight aria-hidden="true" class="rtl:rotate-180" /></span
               >
-                {#if isNew}<span class="home-new-badge"
-                    ><span>{m.home_new_mode({}, { locale: settings.interfaceLocale })}</span></span
-                  >{/if}
-                <span class="home-icon" aria-hidden="true"><CardIcon /></span>
-                <h3>{card.title}</h3>
-                <p>{card.text}</p>
-                {#if due > 0}<span class="home-due-badge">{labels.repeatDue(due)}</span>{/if}
-                <TodayBadge {done} label={labels.streakModeDone} />
-              </a>
+            </a>
+          {/if}
+          {#if repairOffer}
+            <div class="home-daily-row home-repair">
+              <p>{labels.streakRepairHint(repairOffer.streakCount, REPAIR_WORDS)}</p>
+              <a class="btn-play btn-play-ink btn-play-sm" href="/vocab?repair=1">{labels.streakRepairCta}</a>
+            </div>
+          {/if}
+          {#each homeContinue as item (item.href)}
+            <a class="home-daily-row home-continue" href={item.href}>
+              <span class="home-continue-label">{item.label}</span>
+              <span class="home-continue-detail">{item.detail}</span>
+              <IconChevronRight class="home-continue-arrow rtl:rotate-180" aria-hidden="true" />
+            </a>
+          {/each}
+          {#if missedPreview.length > 0}
+            <a class="home-daily-row home-tricky" href="/repeat">
+              <span class="home-tricky-copy">
+                <span class="home-continue-label">{m.home_tricky_words({}, { locale: settings.interfaceLocale })}</span>
+                <span class="home-tricky-chips"
+                  >{#each missedPreview as word (word)}<span class="home-tricky-chip">{word}</span>{/each}</span
+                >
+              </span>
+              <IconChevronRight class="home-continue-arrow rtl:rotate-180" aria-hidden="true" />
+            </a>
+          {/if}
+          <button type="button" class="home-daily-row home-surprise" onclick={surpriseMe}>
+            <span class="home-surprise-icon" aria-hidden="true"><IconShuffle /></span>
+            <span class="home-surprise-copy">
+              <strong>{labels.surprise}</strong>
+              <small>{labels.surpriseHint}</small>
+            </span>
+            <IconChevronRight class="home-continue-arrow rtl:rotate-180" aria-hidden="true" />
+          </button>
+        </section>
+        <div class="home-mix-card">
+          <HomeMix {mix} {mixDone} celebrated={mixCelebrated} {modeCards} />
+        </div>
+      </div>
+
+      <div class="home-main">
+        <div class="home-toolbar">
+          <div class="home-toolbar-head">
+            <h2 class="home-toolbar-title">{m.channel_filter({}, { locale: settings.interfaceLocale })}</h2>
+            <span class="home-toolbar-count" aria-hidden="true">{num(visibleModes.length)}</span>
+          </div>
+          <div
+            class="home-chips"
+            role="radiogroup"
+            aria-label={m.channel_filter({}, { locale: settings.interfaceLocale })}
+          >
+            {#each CHANNEL_OPTIONS as option (option)}
+              <button
+                type="button"
+                role="radio"
+                aria-checked={channel === option}
+                tabindex={channel === option ? 0 : -1}
+                class:selected={channel === option}
+                style={option === 'all' ? '' : `--skill:var(--skill-${option})`}
+                onclick={() => chooseChannel(option)}
+                onkeydown={(event) => onChannelKeydown(event, option)}
+                >{#if option !== 'all'}<i aria-hidden="true"></i>{/if}{channelLabels[option]}</button
+              >
             {/each}
           </div>
-        </section>
-      {/each}
+        </div>
+
+        {#each cardGroups as entry (entry.group ?? channel)}
+          <section
+            class="home-group"
+            class:solo={!entry.group}
+            aria-labelledby={entry.group ? `home-group-${entry.group}` : undefined}
+          >
+            {#if entry.group}
+              <div class="home-group-head">
+                <h2 id={`home-group-${entry.group}`} class="home-group-heading">{groupLabels[entry.group]}</h2>
+                <span class="home-group-rule" aria-hidden="true"></span>
+                <span class="home-group-count" aria-hidden="true">{num(entry.modes.length)}</span>
+              </div>
+            {/if}
+            {#if entry.group === 'games' || channel === 'play'}<PlayTogetherCard />{/if}
+            <div class="home-games">
+              {#each entry.modes as mode (mode.id)}
+                {@const card = modeCards[mode.id]}
+                {@const CardIcon = card.icon}
+                {@const done = mode.streak ? modeDone(settings.streak, mode.streak) : false}
+                {@const due = dueFor(mode.id)}
+                {@const isNew = seenModes.size > 0 && !done && !seenModes.has(mode.id)}
+                <a
+                  class="card-play"
+                  class:streak-done={done}
+                  href={mode.href}
+                  style={`--skill:var(--skill-${mode.channels[0]})`}
+                >
+                  {#if isNew}<span class="home-new-badge"
+                      ><span>{m.home_new_mode({}, { locale: settings.interfaceLocale })}</span></span
+                    >{/if}
+                  <span class="home-icon" aria-hidden="true"><CardIcon /></span>
+                  <h3>{card.title}</h3>
+                  <p>{card.text}</p>
+                  {#if due > 0}<span class="home-due-badge">{labels.repeatDue(due)}</span>{/if}
+                  <TodayBadge {done} label={labels.streakModeDone} />
+                </a>
+              {/each}
+            </div>
+          </section>
+        {/each}
+      </div>
     </div>
   {/if}
 </section>
 
 <style>
   .home-view {
+    --home-gutter: clamp(0.9rem, 4vw, 1.8rem);
     flex: 1 1 auto;
     min-height: 0;
     width: 100%;
@@ -713,93 +765,194 @@
     display: grid;
     grid-auto-rows: max-content;
     align-content: start;
-    gap: 1.5rem;
-    padding: clamp(2rem, 7vh, 3.4rem) clamp(1rem, 4.4vw, 1.4rem) 1.8rem;
-    overflow-x: hidden;
+    gap: clamp(0.9rem, 2.2vw, 1.4rem);
+    padding: clamp(0.85rem, 2.8vw, 1.8rem) var(--home-gutter) 1.8rem;
+    overflow-x: clip;
     overflow-y: auto;
+    color: var(--text);
     font-family: var(--font-body);
   }
-  /* the welcome card sits in the middle of the screen instead of hanging at the top */
   .home-view.welcoming {
     align-content: safe center;
   }
-  .home-side,
-  .home-main {
-    display: contents;
+  .home-notices {
+    display: grid;
+    gap: 0.5rem;
+  }
+  .home-notices:empty {
+    display: none;
   }
 
-  /* overflow clips the row backgrounds to the rounded corners; min-height keeps the scrolling grid from squeezing the card */
+  /* The editorial cover: greeting and cast on a warm paper band with language and level pills. */
+  .home-hero {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    gap: 0.55rem;
+    padding: clamp(0.9rem, 2.4vw, 1.5rem) clamp(1rem, 2.8vw, 1.8rem) clamp(0.85rem, 2.2vw, 1.35rem);
+    overflow: clip;
+    border: 2px solid var(--line);
+    border-radius: 28px 19px 25px 21px / 21px 25px 19px 28px;
+    background:
+      radial-gradient(circle at 88% 6%, color-mix(in oklch, var(--sun) 44%, transparent), transparent 36%),
+      radial-gradient(circle at 6% 100%, color-mix(in oklch, var(--clay) 16%, transparent), transparent 34%),
+      linear-gradient(135deg, color-mix(in oklch, var(--sun-soft) 78%, var(--surface)), var(--surface) 64%);
+    box-shadow: 5px 5px 0 var(--line);
+  }
+  .home-hero::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset-block-start: -3.5rem;
+    inset-inline-end: clamp(1rem, 5vw, 3.5rem);
+    width: 11rem;
+    height: 11rem;
+    border: 1.5px dashed color-mix(in oklch, var(--clay) 34%, transparent);
+    border-radius: 50%;
+    opacity: 0.65;
+    pointer-events: none;
+  }
+  .home-hero-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.45rem 1rem;
+  }
+  .home-hero-kicker {
+    margin: 0;
+    color: var(--clay-text);
+    font-size: 0.6875rem;
+    font-weight: 900;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .home-hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .home-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 1.8rem;
+    padding: 0.2rem 0.65rem;
+    border: 1.5px solid color-mix(in oklch, var(--line) 45%, transparent);
+    border-radius: 999px;
+    background: color-mix(in oklch, var(--surface) 78%, transparent);
+    color: var(--text);
+    font-size: 0.75rem;
+    font-weight: 800;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  .home-pill-dot {
+    width: 0.42rem;
+    height: 0.42rem;
+    border-radius: 50%;
+    background: var(--sun);
+    box-shadow: 0 0 0 2px color-mix(in oklch, var(--sun) 25%, transparent);
+  }
+  .home-pill-level {
+    border-color: var(--text);
+    background: var(--text);
+    color: var(--surface);
+    letter-spacing: 0.06em;
+  }
+  .home-hero :global(.home-header) {
+    margin-bottom: 0;
+  }
+
+  /* Layout: one column on phones, side dashboard plus cards from 960px. */
+  .home-body {
+    display: grid;
+    gap: clamp(0.9rem, 2.2vw, 1.3rem);
+    min-width: 0;
+  }
+  .home-side,
+  .home-main {
+    display: grid;
+    align-content: start;
+    gap: clamp(0.85rem, 2vw, 1.15rem);
+    min-width: 0;
+  }
+
+  /* Daily planner card */
   .home-daily {
     position: relative;
     z-index: 1;
     display: grid;
     min-height: min-content;
-    overflow: hidden;
+    overflow: clip;
+    border-radius: 23px 15px 21px 17px / 17px 21px 15px 23px;
+    background: var(--surface);
+    box-shadow: 4px 4px 0 var(--line);
+  }
+  .home-daily-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.85rem 1rem 0.55rem;
+    border-bottom: 1.5px dashed var(--line-soft);
+  }
+  .home-daily-heading {
+    display: grid;
+    gap: 0.05rem;
+  }
+  .home-daily-kicker {
+    color: var(--clay-text);
+    font-size: 0.6875rem;
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .home-daily-title {
+    margin: 0;
+    color: var(--text);
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    line-height: 1;
+  }
+  .home-daily-dot {
+    width: 0.7rem;
+    height: 0.7rem;
+    flex: none;
+    border-radius: 50%;
+    background: var(--sun);
+    box-shadow: 0 0 0 3px color-mix(in oklch, var(--sun) 22%, transparent);
+  }
+  .home-daily :global(.streak-strip) {
+    padding: 0.9rem 1rem 0.75rem;
+  }
+  .home-daily > :global(* + *) {
+    border-top: 1.5px dashed var(--line-soft);
   }
   .home-milestone,
   .home-round-milestone {
-    margin: 0;
     display: flex;
     align-items: center;
     gap: 0.5rem;
+    margin: 0;
     padding: 0.7rem 0.9rem;
-    background: linear-gradient(90deg, rgba(251, 191, 36, 0.22), rgba(94, 196, 131, 0.12));
-    color: #7a4b00;
+    border-bottom: 1.5px dashed var(--line-soft);
+    background: linear-gradient(90deg, color-mix(in oklch, var(--sun) 24%, var(--surface)), transparent);
+    color: var(--text);
     font-size: var(--text-sm);
     font-weight: 900;
-    border-bottom: 1.5px solid rgba(217, 119, 6, 0.18);
-  }
-  :global(html.dark) .home-milestone,
-  :global(html.dark) .home-round-milestone {
-    color: #fcd34d;
-    background: linear-gradient(90deg, rgba(251, 191, 36, 0.12), rgba(94, 196, 131, 0.08));
   }
   .home-milestone :global(.home-milestone-icon) {
     width: 1.3rem;
     height: 1.3rem;
     flex: none;
-    animation: milestone-bounce 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
   }
   .home-milestone-badge {
     display: grid;
     place-items: center;
     flex: none;
-  }
-  @keyframes milestone-bounce {
-    0% {
-      transform: scale(0.4) rotate(-10deg);
-      opacity: 0;
-    }
-    60% {
-      transform: scale(1.15) rotate(6deg);
-    }
-    100% {
-      transform: scale(1) rotate(0);
-      opacity: 1;
-    }
-  }
-  @keyframes homeMilestoneWiggle {
-    0%,
-    100% {
-      transform: rotate(0) scale(1);
-    }
-    25% {
-      transform: rotate(-8deg) scale(1.1);
-    }
-    75% {
-      transform: rotate(8deg) scale(1.1);
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .home-milestone :global(.home-milestone-icon) {
-      animation: none;
-    }
-    .home-milestone:hover .home-milestone-badge {
-      animation: none;
-    }
-  }
-  .home-daily > :global(* + *) {
-    border-top: 1.5px dashed var(--line-soft);
   }
   .home-daily-row {
     color: inherit;
@@ -813,224 +966,177 @@
     display: grid;
     justify-items: center;
     gap: 0.4rem;
-    padding: 0.7rem 0.9rem;
-    background: #fff4d9;
+    padding: 0.75rem 0.9rem;
+    background: color-mix(in oklch, var(--sun-soft) 72%, var(--surface));
     text-align: center;
   }
   .home-repair p {
     margin: 0;
-    color: var(--ink);
+    color: var(--text);
     font-size: var(--text-xs);
     font-weight: 800;
     line-height: 1.4;
   }
   .home-today {
     display: grid;
-    grid-template-columns: auto 1fr auto;
+    grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: center;
-    gap: 0.7rem;
-    padding: 0.75rem 0.9rem;
-    background: var(--sun-soft);
+    gap: 0.75rem;
+    padding: 0.9rem 1rem;
+    background: linear-gradient(
+      135deg,
+      color-mix(in oklch, var(--sun) 26%, var(--surface)),
+      color-mix(in oklch, var(--sun-soft) 45%, var(--surface))
+    );
     transition:
-      transform 0.2s ease,
-      box-shadow 0.2s ease;
-    will-change: transform;
+      translate var(--dur-move) var(--ease-spring),
+      background-color var(--dur-quick) ease;
   }
   .home-today.needs-practice {
-    animation: todayNeedsPulse 2.5s ease-in-out infinite;
+    background: linear-gradient(
+      135deg,
+      color-mix(in oklch, var(--sun) 34%, var(--surface)),
+      color-mix(in oklch, var(--sun-soft) 58%, var(--surface))
+    );
   }
-  @keyframes todayNeedsPulse {
-    0%,
-    100% {
-      box-shadow: 0 0 0 0 rgba(230, 165, 39, 0);
+  @media (hover: hover) {
+    .home-today:hover {
+      translate: 0 -2px;
     }
-    50% {
-      box-shadow: 0 0 0 6px rgba(230, 165, 39, 0.25);
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .home-today.needs-practice {
-      animation: none;
-    }
-  }
-  .home-today:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(230, 165, 39, 0.18);
   }
   .home-today:active {
-    transform: translateY(0) scale(0.995);
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .home-today {
-      transition: none;
-    }
-    .home-today:hover {
-      transform: none;
-      box-shadow: none;
-    }
-    .home-today:hover .home-today-start {
-      transform: none;
-      filter: none;
-      animation: none;
-    }
+    translate: 0 1px;
   }
   .home-today-icon {
     display: grid;
     place-items: center;
-    width: 2.4rem;
-    height: 2.4rem;
+    width: 2.85rem;
+    height: 2.85rem;
     flex: none;
-    border: 2px solid var(--ink);
-    border-radius: 50% 46% 52% 48% / 48% 52% 46% 50%;
-    background: var(--paper);
-    color: var(--clay);
-  }
-  @media (hover: hover) {
-    .home-today.needs-practice:hover {
-      animation: none;
-    }
+    border: 2px solid var(--line);
+    border-radius: 50%;
+    background: var(--surface);
+    color: var(--clay-text);
+    box-shadow: 2px 2px 0 var(--line);
   }
   .home-today-icon :global(svg) {
-    width: 1.3rem;
-    height: 1.3rem;
+    width: 1.45rem;
+    height: 1.45rem;
   }
   .home-today-copy {
     display: grid;
-    gap: 0.1rem;
+    gap: 0.12rem;
     min-width: 0;
   }
   .home-today-copy small {
-    color: var(--clay);
+    color: var(--clay-text);
     font-size: 0.6875rem;
     font-weight: 900;
     letter-spacing: 0.1em;
     text-transform: uppercase;
   }
   .home-today-copy strong {
-    color: var(--ink);
+    color: var(--text);
     font-size: var(--text-sm);
     font-weight: 800;
-    line-height: 1.3;
-    transition: transform 0.2s ease;
+    line-height: 1.35;
   }
   .home-today-session {
     color: var(--text-soft);
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     font-weight: 700;
     line-height: 1.35;
   }
   .home-today-start {
     display: inline-flex;
     align-items: center;
-    gap: 0.1rem;
+    gap: 0.15rem;
     flex: none;
-    padding: 0.35rem 0.45rem 0.35rem 0.7rem;
-    border: 2px solid var(--ink);
+    min-height: 2.15rem;
+    padding: 0.35rem 0.45rem 0.35rem 0.75rem;
+    border: 2px solid var(--text);
     border-radius: 999px;
-    background: var(--ink);
-    color: var(--paper);
+    background: var(--text);
+    color: var(--surface);
     font-size: var(--text-xs);
     font-weight: 900;
     white-space: nowrap;
-    transition:
-      transform 0.2s ease,
-      filter 0.2s ease;
-    will-change: transform;
+    transition: translate var(--dur-quick) ease;
   }
   .home-today:hover .home-today-start {
-    transform: scale(1.06);
-    filter: brightness(1.1);
-    animation: startBtnBounce 0.5s ease;
+    translate: 2px 0;
   }
-  @keyframes startBtnBounce {
-    0%,
-    100% {
-      transform: scale(1.06);
-    }
-    50% {
-      transform: scale(1.12);
-    }
+  :global([dir='rtl']) .home-today:hover .home-today-start {
+    translate: -2px 0;
   }
   .home-today-start :global(svg) {
     width: 1rem;
     height: 1rem;
-    animation: home-nudge 1.6s ease-in-out infinite;
   }
-  @keyframes home-nudge {
-    0%,
-    100% {
-      translate: 0 0;
-    }
-    50% {
-      translate: 0.2rem 0;
-    }
-  }
-  :global([dir='rtl']) .home-today-start :global(svg) {
-    animation-name: home-nudge-rtl;
-  }
-  @keyframes home-nudge-rtl {
-    0%,
-    100% {
-      translate: 0 0;
-    }
-    50% {
-      translate: -0.2rem 0;
-    }
-  }
+
   .home-continue {
     display: grid;
-    grid-template-columns: 1fr auto auto;
+    grid-template-columns: minmax(0, 1fr) auto auto;
     align-items: center;
     gap: 0.55rem;
-    padding: 0.65rem 0.9rem;
-    transition:
-      translate 0.2s ease,
-      background 0.2s ease;
+    min-height: 2.8rem;
+    padding: 0.65rem 1rem;
+    transition: background-color var(--dur-quick) ease;
   }
   @media (hover: hover) {
-    .home-continue:hover {
-      background: color-mix(in oklch, var(--sun) 14%, transparent);
-      translate: 2px 0;
+    .home-continue:hover,
+    .home-tricky:hover,
+    .home-surprise:hover {
+      background: color-mix(in oklch, var(--sun) 12%, transparent);
     }
-    :global([dir='rtl']) .home-continue:hover {
-      translate: -2px 0;
+    .home-continue:hover .home-continue-label,
+    .home-surprise:hover .home-surprise-copy strong {
+      color: var(--clay-text);
     }
-    .home-continue:hover .home-continue-label {
-      color: var(--color-accent);
+    .home-continue:hover :global(.home-continue-arrow),
+    .home-tricky:hover :global(.home-continue-arrow),
+    .home-surprise:hover :global(.home-continue-arrow) {
+      translate: 3px 0;
     }
-    .home-continue:hover :global(.home-continue-arrow) {
-      translate: 4px 0;
+    :global([dir='rtl']) .home-continue:hover :global(.home-continue-arrow),
+    :global([dir='rtl']) .home-tricky:hover :global(.home-continue-arrow),
+    :global([dir='rtl']) .home-surprise:hover :global(.home-continue-arrow) {
+      translate: -3px 0;
     }
-    :global([dir='rtl']) .home-continue:hover :global(.home-continue-arrow) {
-      translate: -4px 0;
-    }
-    .home-continue:hover .home-continue-detail {
-      transform: scale(1.08);
-    }
-    .home-today:hover {
-      background: color-mix(in oklch, var(--sun-soft) 80%, var(--sun));
-    }
-    .home-today:hover .home-today-copy strong {
-      transform: scale(1.03);
-    }
+  }
+  .home-continue-label {
+    color: var(--text);
+    font-size: var(--text-xs);
+    font-weight: 800;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+    transition: color var(--dur-quick) ease;
+  }
+  .home-continue-detail {
+    color: var(--text-soft);
+    font-size: var(--text-xs);
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+  }
+  .home-continue :global(.home-continue-arrow),
+  .home-tricky :global(.home-continue-arrow),
+  .home-surprise :global(.home-continue-arrow) {
+    width: 1.1rem;
+    height: 1.1rem;
+    color: var(--clay-text);
+    transition: translate var(--dur-quick) ease;
   }
   .home-tricky {
     display: grid;
-    grid-template-columns: 1fr auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
     gap: 0.6rem;
-    padding: 0.65rem 0.9rem;
-    transition: background 0.2s ease;
-  }
-  .home-tricky:hover {
-    background: rgba(217, 84, 106, 0.05);
-  }
-  :global(html.dark) .home-tricky:hover {
-    background: rgba(240, 138, 128, 0.08);
+    padding: 0.7rem 1rem;
+    transition: background-color var(--dur-quick) ease;
   }
   .home-tricky-copy {
     display: grid;
-    gap: 0.3rem;
+    gap: 0.35rem;
     min-width: 0;
   }
   .home-tricky-chips {
@@ -1039,66 +1145,27 @@
     gap: 0.3rem;
   }
   .home-tricky-chip {
-    padding: 0.12rem 0.45rem;
+    padding: 0.12rem 0.5rem;
     border-radius: 999px;
-    background: rgba(217, 84, 106, 0.1);
-    color: #a23a4c;
+    background: color-mix(in oklch, var(--no) 12%, var(--surface));
+    color: color-mix(in oklch, var(--no) 78%, var(--text));
     font-size: var(--text-xs);
     font-weight: 800;
-    transition: transform 0.2s cubic-bezier(0.2, 1.4, 0.4, 1);
-    will-change: transform;
-  }
-  .home-tricky-chip:hover {
-    transform: scale(1.08);
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .home-tricky-chip:hover {
-      transform: none;
-    }
-  }
-  :global(html.dark) .home-tricky-chip {
-    background: rgba(240, 138, 128, 0.14);
-    color: #f3b2aa;
-  }
-  .home-continue-label {
-    overflow: hidden;
-    color: var(--text);
-    font-size: var(--text-xs);
-    font-weight: 800;
-    line-height: 1.3;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    transition: color 0.2s ease;
-  }
-  .home-continue-detail {
-    color: var(--text-soft);
-    font-size: var(--text-xs);
-    font-weight: 900;
-    font-variant-numeric: tabular-nums;
-    transition: transform 0.2s ease;
-    will-change: transform;
-  }
-  .home-continue :global(.home-continue-arrow),
-  .home-tricky :global(.home-continue-arrow),
-  .home-surprise :global(.home-continue-arrow) {
-    width: 1.1rem;
-    height: 1.1rem;
-    color: var(--clay-text);
-    transition: translate 0.2s ease;
   }
   .home-surprise {
     display: grid;
-    grid-template-columns: auto 1fr auto;
+    grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: center;
     gap: 0.7rem;
-    padding: 0.65rem 0.9rem;
+    width: 100%;
+    padding: 0.7rem 1rem;
     border: 0;
     background: transparent;
-    width: 100%;
-    cursor: pointer;
-    text-align: start;
-    font: inherit;
     color: inherit;
+    cursor: pointer;
+    font: inherit;
+    text-align: start;
+    transition: background-color var(--dur-quick) ease;
     -webkit-tap-highlight-color: transparent;
   }
   .home-surprise-icon {
@@ -1107,12 +1174,10 @@
     width: 2.2rem;
     height: 2.2rem;
     flex: none;
-    border: 2px solid var(--ink);
-    border-radius: 50% 46% 52% 48% / 48% 52% 46% 50%;
-    background: color-mix(in oklch, var(--sun) 28%, var(--paper));
-    color: var(--ink);
-    transition: transform var(--dur-move) var(--ease-spring);
-    will-change: transform;
+    border: 2px solid var(--line);
+    border-radius: 50%;
+    background: color-mix(in oklch, var(--sun) 28%, var(--surface));
+    color: var(--text);
   }
   .home-surprise-icon :global(svg) {
     width: 1.2rem;
@@ -1128,177 +1193,173 @@
     font-size: var(--text-sm);
     font-weight: 800;
     line-height: 1.3;
-    transition: color 0.2s ease;
+    transition: color var(--dur-quick) ease;
   }
   .home-surprise-copy small {
     color: var(--text-soft);
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     font-weight: 700;
     line-height: 1.35;
   }
-  @media (hover: hover) {
-    .home-surprise:hover {
-      background: color-mix(in oklch, var(--sun) 14%, transparent);
-    }
-    .home-surprise:hover .home-surprise-icon {
-      animation: homeSurpriseWiggle 0.5s ease both;
-    }
-    .home-surprise:hover .home-surprise-copy strong {
-      color: var(--color-accent);
-    }
-  }
-  @keyframes homeSurpriseWiggle {
-    0% {
-      transform: rotate(0deg) scale(1);
-    }
-    25% {
-      transform: rotate(-30deg) scale(1.08);
-    }
-    55% {
-      transform: rotate(-10deg) scale(1.05);
-    }
-    80% {
-      transform: rotate(-24deg) scale(1.06);
-    }
-    100% {
-      transform: rotate(-18deg) scale(1.06);
-    }
-  }
-  .home-surprise:active .home-surprise-icon {
-    animation: none;
-    transform: rotate(18deg) scale(0.96);
+
+  .home-mix-card {
+    padding: 0.95rem 1rem 0.9rem;
+    border: 2px solid var(--line);
+    border-radius: 23px 15px 21px 17px / 17px 21px 15px 23px;
+    background: var(--surface);
+    box-shadow: 4px 4px 0 var(--line);
   }
 
-  /* Filter chips: a row that scrolls sideways and bleeds to the screen's edge */
+  /* Skill filter toolbar */
+  .home-toolbar {
+    display: grid;
+    gap: 0.6rem;
+    padding: 0.85rem 1rem 0.95rem;
+    border: 2px solid var(--line);
+    border-radius: 23px 15px 21px 17px / 17px 21px 15px 23px;
+    background: color-mix(in oklch, var(--surface) 88%, var(--sun-soft));
+    box-shadow: 4px 4px 0 var(--line);
+  }
+  .home-toolbar-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.6rem;
+  }
+  .home-toolbar-title {
+    margin: 0;
+    color: var(--clay-text);
+    font-size: 0.6875rem;
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .home-toolbar-count {
+    min-width: 1.5rem;
+    padding: 0.05rem 0.4rem;
+    border-radius: 999px;
+    background: color-mix(in oklch, var(--line) 10%, transparent);
+    color: var(--text-soft);
+    font-size: 0.75rem;
+    font-weight: 900;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
   .home-chips {
     display: flex;
-    gap: 0.45rem;
-    margin: 0 calc(clamp(1rem, 4.4vw, 1.4rem) * -1);
-    padding: 0.15rem clamp(1rem, 4.4vw, 1.4rem) 0.35rem;
-    overflow-x: auto;
-    scrollbar-width: none;
-    scroll-snap-type: x proximity;
-  }
-  .home-chips::-webkit-scrollbar {
-    display: none;
+    flex-wrap: wrap;
+    gap: 0.4rem;
   }
   .home-chips button {
-    flex: none;
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
-    min-height: 2.4rem;
-    padding: 0.3rem 0.85rem;
-    border: 2px solid var(--ink);
+    min-height: 2.3rem;
+    padding: 0.3rem 0.8rem;
+    border: 1.5px solid color-mix(in oklch, var(--line) 55%, transparent);
     border-radius: 999px;
     background: var(--surface);
     color: var(--text);
+    cursor: pointer;
     font: inherit;
     font-size: var(--text-sm);
     font-weight: 800;
-    scroll-snap-align: start;
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
     transition:
       background-color var(--dur-quick) ease,
       color var(--dur-quick) ease,
-      scale var(--dur-move) var(--ease-spring),
-      box-shadow var(--dur-move) var(--ease-spring),
-      transform 0.2s ease;
+      border-color var(--dur-quick) ease,
+      scale var(--dur-move) var(--ease-spring);
+    -webkit-tap-highlight-color: transparent;
   }
   .home-chips button i {
-    width: 0.6rem;
-    height: 0.6rem;
+    width: 0.55rem;
+    height: 0.55rem;
     border-radius: 50%;
     background: var(--skill);
-    transition: transform 0.2s ease;
   }
   .home-chips button:active {
-    scale: 0.94;
-  }
-  @media (hover: hover) {
-    .home-chips button:hover:not(.selected) {
-      transform: translateY(-2px);
-    }
-    .home-chips button:hover i {
-      transform: scale(1.4);
-    }
+    scale: 0.95;
   }
   .home-chips button.selected {
-    background: var(--ink);
-    color: var(--paper);
+    border-color: var(--text);
+    background: var(--text);
+    color: var(--surface);
     box-shadow: 2px 2px 0 var(--sun);
   }
   .home-chips button:focus-visible {
     outline: 3px dashed var(--sun);
     outline-offset: 2px;
   }
+  @media (hover: hover) {
+    .home-chips button:hover:not(.selected) {
+      border-color: var(--line);
+      background: color-mix(in oklch, var(--sun) 14%, var(--surface));
+    }
+  }
 
-  /* Exercise cards: each takes the colour of what it trains */
+  /* Grouped exercise cards */
   .home-group {
     display: grid;
     align-content: start;
-    gap: 0.6rem;
+    gap: 0.65rem;
+    min-width: 0;
+  }
+  .home-group-head {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
     min-width: 0;
   }
   .home-group-heading {
     margin: 0;
+    color: var(--text);
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    line-height: 1;
+  }
+  .home-group-rule {
+    flex: 1;
+    height: 1.5px;
+    background: linear-gradient(90deg, var(--line-soft), transparent);
+  }
+  .home-group-count {
+    min-width: 1.45rem;
+    padding: 0.05rem 0.35rem;
+    border: 1.5px solid var(--line-soft);
+    border-radius: 999px;
+    color: var(--text-soft);
+    font-size: 0.6875rem;
+    font-weight: 900;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
   }
   .home-games {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.7rem;
+    gap: 0.75rem;
   }
   .home-games .card-play {
     position: relative;
     display: grid;
     grid-template-rows: auto auto 1fr auto;
     justify-items: start;
-    gap: 0.3rem;
-    padding: 0.85rem 0.8rem 0.8rem;
+    gap: 0.35rem;
+    padding: 0.9rem 0.85rem 0.85rem;
     color: inherit;
     text-align: start;
     text-decoration: none;
     cursor: pointer;
-    background: linear-gradient(160deg, color-mix(in srgb, var(--skill) 15%, var(--surface)), var(--surface) 58%);
-    animation: home-card-pop 0.5s var(--ease-spring) both;
-  }
-  @supports (animation-delay: calc(sibling-index() * 0.05s)) {
-    .home-games .card-play {
-      animation-delay: calc(min(sibling-index() - 1, 4) * 0.05s);
-    }
-  }
-  @supports not (animation-delay: calc(sibling-index() * 0.05s)) {
-    .home-games .card-play:nth-child(2) {
-      animation-delay: 0.05s;
-    }
-    .home-games .card-play:nth-child(3) {
-      animation-delay: 0.1s;
-    }
-    .home-games .card-play:nth-child(4) {
-      animation-delay: 0.15s;
-    }
-    .home-games .card-play:nth-child(n + 5) {
-      animation-delay: 0.2s;
-    }
-  }
-  @keyframes home-card-pop {
-    from {
-      opacity: 0;
-      transform: translateY(0.9rem) scale(0.94);
-    }
-  }
-  .home-games > :nth-child(4n + 1) {
-    --tilt: -.6deg;
-  }
-  .home-games > :nth-child(4n + 2) {
-    --tilt: .5deg;
-  }
-  .home-games > :nth-child(4n + 3) {
-    --tilt: .4deg;
-  }
-  .home-games > :nth-child(4n) {
-    --tilt: -.5deg;
+    border: 2px solid var(--line);
+    border-radius: 19px 14px 18px 15px / 15px 18px 14px 19px;
+    background: linear-gradient(160deg, color-mix(in oklch, var(--skill) 16%, var(--surface)), var(--surface) 62%);
+    box-shadow: 3px 3px 0 var(--line);
+    rotate: 0deg;
+    transition:
+      translate var(--dur-move) var(--ease-spring),
+      box-shadow var(--dur-move) var(--ease-spring),
+      border-color var(--dur-quick) ease;
   }
   .home-games .card-play.streak-done {
     background: color-mix(in oklch, var(--go-soft) 55%, var(--surface));
@@ -1306,12 +1367,13 @@
   .home-icon {
     display: grid;
     place-items: center;
-    width: 2.7rem;
-    height: 2.7rem;
-    border: 2px solid var(--ink);
-    border-radius: 48% 52% 46% 54% / 54% 46% 52% 48%;
-    background: color-mix(in oklch, var(--skill) 26%, var(--paper));
-    color: color-mix(in oklch, var(--skill) 62%, var(--ink));
+    width: 2.65rem;
+    height: 2.65rem;
+    border: 2px solid var(--line);
+    border-radius: 14px 10px 13px 11px / 11px 13px 10px 14px;
+    background: color-mix(in oklch, var(--skill) 22%, var(--surface));
+    color: color-mix(in oklch, var(--skill) 64%, var(--text));
+    box-shadow: 2px 2px 0 var(--line);
     transition: rotate var(--dur-move) var(--ease-spring);
   }
   .home-icon :global(svg) {
@@ -1332,325 +1394,201 @@
     color: var(--text-soft);
     font-size: var(--text-xs);
     font-weight: 600;
-    line-height: 1.35;
+    line-height: 1.4;
   }
   .home-games .card-play :global(.today-check) {
     top: 0.6rem;
     inset-inline: auto 0.6rem;
   }
   .home-due-badge {
-    margin-top: 0.2rem;
+    margin-top: 0.15rem;
     padding: 0.12rem 0.5rem;
-    border: 1.5px solid var(--clay);
+    border: 1.5px solid color-mix(in oklch, var(--clay) 55%, var(--line-soft));
     border-radius: 999px;
-    background: #fff2e8;
-    color: #8e4322;
+    background: color-mix(in oklch, var(--sun-soft) 55%, var(--surface));
+    color: var(--clay-text);
     font-size: 0.6875rem;
     font-weight: 900;
     line-height: 1.3;
     white-space: nowrap;
-    animation:
-      homeBadgePop 0.35s cubic-bezier(0.2, 1.4, 0.4, 1) both,
-      dueBadgePulse 2.2s ease-in-out 0.4s 3;
-  }
-  @keyframes dueBadgePulse {
-    0%,
-    100% {
-      transform: scale(1);
-    }
-    50% {
-      transform: scale(1.06);
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .home-due-badge {
-      animation: none;
-    }
   }
   .home-new-badge {
     position: absolute;
-    top: 0.55rem;
-    inset-inline-end: 0.55rem;
+    top: 0.6rem;
+    inset-inline-end: 0.6rem;
     padding: 0.12rem 0.45rem;
     border-radius: 999px;
-    background: #5fc26f;
+    background: var(--go);
     color: #fffdf7;
     font-size: 0.625rem;
     font-weight: 900;
     letter-spacing: 0.04em;
     text-transform: uppercase;
-    box-shadow: 0 4px 10px rgba(47, 143, 91, 0.25);
-    animation:
-      new-badge-pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both,
-      new-badge-pulse 2.8s ease-in-out 1.2s 3;
   }
   .home-new-badge > span {
     display: inline-block;
   }
-  @keyframes new-badge-pop {
-    0% {
-      transform: scale(0.5);
-      opacity: 0;
-    }
-    100% {
-      transform: scale(1);
-      opacity: 1;
-    }
-  }
-  @keyframes new-badge-pulse {
-    0%,
-    100% {
-      transform: scale(1);
-    }
-    50% {
-      transform: scale(1.08);
-    }
-  }
-  @keyframes new-badge-wiggle {
-    0%,
-    100% {
-      transform: rotate(0) scale(1);
-    }
-    25% {
-      transform: rotate(-6deg) scale(1.1);
-    }
-    75% {
-      transform: rotate(6deg) scale(1.1);
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .home-new-badge {
-      animation: none;
-    }
-  }
   @media (hover: hover) {
     .home-games .card-play:hover {
-      rotate: calc(var(--tilt, 0deg) * 1.6);
-      translate: 0 -2px;
-      box-shadow: var(--play-shadow-lift);
+      translate: 0 -3px;
+      box-shadow: 4px 5px 0 var(--line);
     }
     .home-games .card-play:hover .home-icon {
-      rotate: -8deg;
-      animation: home-icon-wiggle 0.55s ease-in-out;
-    }
-    .home-games .card-play:hover .home-new-badge > span {
-      animation: new-badge-wiggle 0.4s ease;
-    }
-    .home-games .card-play:active {
-      translate: 2px 2px;
-      scale: 0.97;
-      box-shadow: var(--play-shadow-press);
-    }
-    .home-milestone:hover .home-milestone-badge {
-      animation: homeMilestoneWiggle 0.5s ease;
-    }
-  }
-  @keyframes home-icon-wiggle {
-    0% {
-      rotate: 0deg;
-    }
-    35% {
-      rotate: -14deg;
-    }
-    70% {
       rotate: -5deg;
     }
-    100% {
-      rotate: -8deg;
+    .home-games .card-play:active {
+      translate: 1px 2px;
+      scale: 0.99;
+      box-shadow: 1px 1px 0 var(--line);
     }
+  }
+  .home-games .card-play:focus-visible {
+    outline: 3px dashed var(--sun);
+    outline-offset: 4px;
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .home-today,
+    .home-today-start,
     .home-games .card-play,
-    .home-today-icon,
-    .home-today-start :global(svg) {
-      animation: none;
+    .home-icon,
+    .home-continue,
+    .home-tricky,
+    .home-surprise,
+    .home-chips button,
+    .home-continue :global(.home-continue-arrow),
+    .home-tricky :global(.home-continue-arrow),
+    .home-surprise :global(.home-continue-arrow) {
+      transition: none;
     }
-    .home-chips button:hover {
-      transform: none;
-    }
-    .home-chips button:hover i {
-      transform: none;
-    }
-    .home-continue:hover,
-    .home-continue:hover :global(.home-continue-arrow) {
-      translate: none;
-    }
-    .home-continue:hover .home-continue-detail {
-      transform: none;
-    }
-    .home-today:hover .home-today-copy strong {
-      transform: none;
-    }
-    .home-today:hover .home-today-start {
-      transform: none;
-      filter: none;
-      animation: none;
-    }
-    .home-games .card-play:hover {
-      rotate: 0deg;
-      translate: none;
-      box-shadow: var(--play-shadow);
-    }
-    .home-games .card-play:active {
-      translate: none;
-      scale: 1;
-    }
-    .home-games .card-play:hover .home-new-badge > span {
-      animation: none;
-    }
-    .home-milestone:hover .home-milestone-badge {
-      animation: none;
-    }
-    .home-games .card-play:hover {
-      rotate: none;
-      translate: none;
-      box-shadow: var(--play-shadow);
-    }
+    .home-today:hover,
+    .home-today:hover .home-today-start,
+    .home-games .card-play:hover,
     .home-games .card-play:hover .home-icon {
+      translate: none;
       rotate: none;
-      animation: none;
-    }
-    .home-surprise:hover .home-surprise-icon {
-      animation: none;
-      transform: none;
-    }
-  }
-  @media (min-width: 640px) {
-    .home-view {
-      gap: 1.7rem;
-    }
-    .home-games {
-      gap: 0.9rem;
-    }
-  }
-  @media (min-width: 760px) {
-    .home-games {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-  }
-  @media (min-width: 700px) and (min-height: 560px) {
-    .home-view {
-      padding: clamp(1.4rem, 3vw, 2.2rem) clamp(1.5rem, 4vw, 3rem) 1.6rem;
-    }
-    .home-chips {
-      margin-inline: 0;
-      padding-inline: 0;
-      flex-wrap: wrap;
-      overflow: visible;
-    }
-  }
-  /* Tablets and desktops with the width for it: cast, daily card and mix stay in a sticky column on
-     the left while the exercise cards fill the width on the right. */
-  @media (min-width: 900px) and (min-height: 560px) {
-    .home-view {
-      grid-template-columns: minmax(19rem, 23rem) minmax(0, 1fr);
-      align-items: start;
-      column-gap: clamp(1.5rem, 3.5vw, 3rem);
-    }
-    /* The sticky column scrolls on its own when it is taller than a short window (1024x768),
-       so the bottom of the mix card can still be reached instead of hanging below the viewport.
-       A percentage max-height would resolve against the grid area (as tall as the longest column),
-       not the window, so the cap is the window minus the shell frame and this page's padding. */
-    .home-side {
-      /* Room inside the scrolling column for the letters above the family and the card's shadow. */
-      --room: 1.3rem;
-      position: sticky;
-      top: calc(-1 * var(--room));
-      display: grid;
-      align-content: start;
-      gap: 1.2rem;
-      max-height: calc(100svh - 9rem + var(--room) - var(--tg-inset-top, 0px) - var(--tg-inset-bottom, 0px));
-      margin: calc(-1 * var(--room)) -0.5rem 0;
-      padding: var(--room) 0.5rem 0.5rem;
-      overflow-y: auto;
-      overscroll-behavior: contain;
-    }
-    .home-main {
-      display: grid;
-      align-content: start;
-      gap: 1.2rem;
-    }
-    .home-games {
-      grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
-    }
-  }
-  /* Desktops: the cards sit in two columns beside the sticky day column, so a wide screen shows
-     far more at once than one long strip. A grid reads row by row and leaves a tall group whole,
-     where CSS columns filled one column first and could not split a group that was too tall. */
-  @media (min-width: 1280px) and (min-height: 560px) {
-    .home-view {
-      grid-template-columns: minmax(21rem, 25rem) minmax(0, 1fr);
-      column-gap: clamp(1.5rem, 3vw, 2.6rem);
-    }
-    .home-main {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      align-content: start;
-      gap: 1.1rem;
-    }
-    /* A filter shows one plain group: it takes both columns instead of one narrow strip. */
-    .home-chips,
-    .home-group.solo {
-      grid-column: 1 / -1;
-    }
-    .home-games {
-      grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr));
     }
   }
 
-  :global(html.dark) .home-repair {
-    background: #2b4a73;
+  @media (min-width: 700px) {
+    .home-games {
+      grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+      gap: 0.85rem;
+    }
   }
-  :global(html.dark) .home-repair p {
-    color: var(--paper);
+
+  /* Tablets and desktops: the daily column sits beside the exercise catalogue. The page scrolls as
+     one flow instead of trapping a second scrollbar inside the side column. */
+  @media (min-width: 960px) and (min-height: 560px) {
+    .home-body {
+      grid-template-columns: minmax(19rem, 23rem) minmax(0, 1fr);
+      align-items: start;
+      column-gap: clamp(1.2rem, 3vw, 2.2rem);
+    }
+  }
+
+  @media (min-width: 700px) and (min-height: 560px) {
+    .home-view {
+      padding-inline: clamp(1.2rem, 3vw, 2.2rem);
+      padding-block-start: clamp(1rem, 2.4vw, 1.8rem);
+    }
+  }
+
+  /* Dark theme: keep the cover and cards warm but adapt the surfaces and outlines. */
+  :global(html.dark) .home-hero {
+    background:
+      radial-gradient(circle at 88% 6%, color-mix(in oklch, var(--sun) 20%, transparent), transparent 38%),
+      radial-gradient(circle at 6% 100%, color-mix(in oklch, var(--clay) 18%, transparent), transparent 34%),
+      linear-gradient(135deg, var(--surface-2), var(--surface) 68%);
+    border-color: var(--ink-deep);
+    box-shadow: 5px 5px 0 var(--ink-deep);
+  }
+  :global(html.dark) .home-pill {
+    border-color: color-mix(in oklch, var(--paper) 24%, transparent);
+    background: color-mix(in oklch, var(--surface-2) 72%, transparent);
+  }
+  :global(html.dark) .home-pill-level {
+    border-color: var(--sun);
+    background: var(--sun);
+    color: var(--ink);
+  }
+  :global(html.dark) .home-daily,
+  :global(html.dark) .home-mix-card,
+  :global(html.dark) .home-toolbar {
+    border-color: var(--ink-deep);
+    box-shadow: 4px 4px 0 var(--ink-deep);
   }
   :global(html.dark) .home-today {
-    background: #2b4a73;
+    background: linear-gradient(
+      135deg,
+      color-mix(in oklch, var(--sun) 20%, var(--surface)),
+      color-mix(in oklch, var(--sun) 8%, var(--surface))
+    );
+  }
+  :global(html.dark) .home-today.needs-practice {
+    background: linear-gradient(
+      135deg,
+      color-mix(in oklch, var(--sun) 28%, var(--surface)),
+      color-mix(in oklch, var(--sun) 12%, var(--surface))
+    );
   }
   :global(html.dark) .home-today-icon {
     border-color: var(--ink-deep);
-    background: var(--surface);
+    background: var(--surface-2);
     color: var(--sun);
-  }
-  :global(html.dark) .home-today-copy small,
-  :global(html.dark) .home-group-heading {
-    color: #f0c06a;
-  }
-  :global(html.dark) .home-today-copy strong {
-    color: var(--paper);
-  }
-  :global(html.dark) .home-today-session {
-    color: #d6dfeb;
+    box-shadow: 2px 2px 0 var(--ink-deep);
   }
   :global(html.dark) .home-today-start {
     border-color: var(--sun);
     background: var(--sun);
     color: var(--ink);
   }
-  :global(html.dark) .home-continue :global(.home-continue-arrow),
-  :global(html.dark) .home-tricky :global(.home-continue-arrow) {
-    color: var(--sun);
+  :global(html.dark) .home-group-rule {
+    background: linear-gradient(90deg, color-mix(in oklch, var(--paper) 24%, transparent), transparent);
   }
-  :global(html.dark) .home-chips button {
+  :global(html.dark) .home-games .card-play {
     border-color: var(--ink-deep);
-  }
-  :global(html.dark) .home-chips button.selected {
-    background: var(--sun);
-    color: var(--ink);
-    box-shadow: 2px 2px 0 var(--ink-deep);
-  }
-  :global(html.dark) .home-icon {
-    border-color: var(--ink-deep);
-    background: color-mix(in oklch, var(--skill) 30%, var(--surface-2));
-    color: var(--skill);
+    box-shadow: 3px 3px 0 var(--ink-deep);
+    background: linear-gradient(160deg, color-mix(in oklch, var(--skill) 18%, var(--surface)), var(--surface) 62%);
   }
   :global(html.dark) .home-games .card-play.streak-done {
     background: color-mix(in oklch, var(--go) 28%, var(--surface));
   }
+  :global(html.dark) .home-games .card-play:hover {
+    box-shadow: 4px 5px 0 var(--ink-deep);
+  }
+  :global(html.dark) .home-games .card-play:active {
+    box-shadow: 1px 1px 0 var(--ink-deep);
+  }
+  :global(html.dark) .home-icon {
+    border-color: var(--ink-deep);
+    background: color-mix(in oklch, var(--skill) 26%, var(--surface-2));
+    box-shadow: 2px 2px 0 var(--ink-deep);
+  }
   :global(html.dark) .home-due-badge {
-    border-color: var(--sun);
-    background: #3a4f30;
+    background: color-mix(in oklch, var(--sun) 18%, var(--surface));
     color: #f7e2b0;
+  }
+  :global(html.dark) .home-surprise-icon {
+    border-color: var(--ink-deep);
+  }
+  :global(html.dark) .home-toolbar-count {
+    background: color-mix(in oklch, var(--paper) 10%, transparent);
+  }
+  :global(html.dark) .home-chips button {
+    border-color: color-mix(in oklch, var(--paper) 24%, transparent);
+    background: var(--surface-2);
+  }
+  :global(html.dark) .home-chips button.selected {
+    border-color: var(--sun);
+    background: var(--sun);
+    color: var(--ink);
+  }
+  :global(html.dark) .home-daily-head,
+  :global(html.dark) .home-daily > :global(* + *) {
+    border-color: color-mix(in oklch, var(--paper) 18%, transparent);
+  }
+  :global(html.dark) .home-tricky-chip {
+    color: #f3b2aa;
   }
 </style>

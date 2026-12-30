@@ -18,6 +18,10 @@ translated.
 
 - TinyASR joins the speech recognizers: a small on-device model for all app languages (30–39 MB per language pack, chosen in the settings; the browser's recognizer stays the default)
 
+#### changelog
+
+- Version history is now its own page at `/changelog`, linked from the settings and from "Everything new" after an update, instead of a bottom sheet
+
 #### stories
 
 - Many more English stories across every level (at least sixteen per level), from everyday life and small mysteries to community projects and debates, plus 42 new German stories
@@ -41,6 +45,10 @@ translated.
 - TinyASR now asks before its first model download even on Wi-Fi, shows the actual remaining download size, and displays recognition errors in the speaking modes instead of failing silently
 - Choosing Bark for a language other than English uses the on-device TinyASR first when available, each new TinyASR language pack asks before downloading even after an earlier approval, and the speaking modes show TinyASR download progress while a pack loads
 - The TinyASR card in the AI settings lists every cached language pack and deletes each one on its own
+
+#### home
+
+- The home page has a new editorial layout: a warm header with your language and level, a focused daily plan and mix beside clearer exercise cards, and calmer skill filters
 
 #### play
 
