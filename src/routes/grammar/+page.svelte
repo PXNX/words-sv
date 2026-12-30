@@ -1024,8 +1024,9 @@
     }
   }
 
-  /* On a phone held upright, the answers sit in the thumb zone above the bottom edge while the
-     verdict's room stays reserved, so choosing an answer never shifts the row under the finger. */
+  /* On a phone held upright, the exercise card sits centered between the header and the answers.
+     The answers stay in the bottom thumb zone, and the verdict grows upward, so choosing an answer
+     never shifts the row under the finger. */
   @media (max-width: 720px) and (min-height: 560px) {
     .grammar-stage {
       display: flex;
@@ -1047,18 +1048,18 @@
     .grammar-play > :global(*) {
       flex-shrink: 0;
     }
+    .grammar-card-wrap,
+    .grammar-play > :global(article),
+    .grammar-play > :global(.run-result),
+    .grammar-play > :global(.grammar-notice) {
+      margin-block: auto;
+    }
     .grammar-card-wrap {
       align-content: start;
     }
     .grammar-feedback:not(.is-filled) {
       display: none;
     }
-    .grammar-choices,
-    .forms-card {
-      margin-block-start: auto;
-    }
-    /* The verdict grows upward while the answers stay pinned to the bottom edge, so choosing an
-       answer never shifts the row under the finger. */
     .grammar-choices {
       display: flex;
       flex-direction: column-reverse;
@@ -1077,10 +1078,6 @@
     }
     .forms-row {
       order: 3;
-    }
-    .grammar-play > :global(.order-tiles),
-    .grammar-feedback-order {
-      margin-block-start: auto;
     }
     .grammar-rule {
       min-height: 0;

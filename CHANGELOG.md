@@ -38,7 +38,7 @@ translated.
 
 #### mobile
 
-- Controls across the app are easier to reach on a phone: grammar answers sit at the bottom of the screen and stay still when the verdict appears, and buttons, chips, inputs, settings options, tutorial dots, conversation controls and game tools have larger touch targets with safe-area padding
+- Controls across the app are easier to reach on a phone: grammar answers sit at the bottom of the screen with the exercise card centered above them and stay still when the verdict appears, and buttons, chips, inputs, settings options, tutorial dots, conversation controls and game tools have larger touch targets with safe-area padding
 
 #### learning
 
