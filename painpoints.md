@@ -970,9 +970,9 @@ Three retried subagents completed their research batches and wrote findings unde
 ### 14.1 Erratum: TinyASR licence is Apache-2.0
 
 Earlier entries in this file (§1 item 8, §3.1, §3.5, §9.4, §12) claimed TinyASR and its model
-packs were GPL-3.0-or-later. That was factually wrong: upstream TinyASR (library, WASM builds and
-model packs) is **Apache-2.0**, and `static/tinyasr/LICENSE.txt` was already the Apache License 2.0
-text. The GPL claims were corrected in `src/lib/voice/tinyAsrFiles.ts`,
+packs were GPL-3.0-or-later. Upstream TinyASR relicensed to **Apache-2.0** on 2026-12-29; the
+pinned commit `c2e03f26` and HF revision `0b8ad96c` are Apache-2.0, and `static/tinyasr/LICENSE.txt`
+is the Apache License 2.0 text. The GPL claims were corrected in `src/lib/voice/tinyAsrFiles.ts`,
 `src/lib/voice/tinyAsrModels.ts`, `docs/voice-engines.md`, `static/tinyasr/README.md`,
 `src/routes/credits/+page.svelte` and `todo.md`; attribution notes for Silero VAD (MIT) and YODAS
 v3 training data (CC BY 3.0) were added, and `scripts/tinyasr.ts check` now verifies the Apache

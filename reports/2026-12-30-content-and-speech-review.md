@@ -164,3 +164,35 @@ Upstream evidence (HF model card frontmatter/API and GitHub commit `c2e03f26…`
   - `research/Content and speech review/findings/speech-recognition-review.md` (225 lines; includes full source/access ledger and cached upstream URLs accessed 2026-12-30)
 - Deterministic checks run during synthesis/audits: `bun scripts/content-stats.ts --json`, `bun run qa:content`, `bun run check:fast`, `bun run lint`, `bun run fmt:check`, `bun --smol test` (full suite), `bun run tinyasr:check`, targeted speech/sentence tests (`47 pass` sentence-builder; `34 pass` speech/surrounding tests).
 - Limitations: no live microphone/browser run in this host session; speech review retry used cached upstream files (no live fetch); CEFR/readability findings are word/beat proxies, not human review; some external alternative specs (exact quantized sizes/RAM for Whisper/Moonshine/Parakeet ONNX in this app) remain unverified; full `bun run check`/`build` were not run locally due host memory pressure (~2.8 GiB available) and await CI.
+
+---
+
+## Addendum after resumed subagent retries (2026-12-30)
+
+The original rate-limited subagents were retried directly and extended the findings files after the
+initial synthesis; key additions:
+
+- **Story corpus:** all 66 English-only and 42 newest German stories share the same `5 multiple-choice
+questions + 1 reply` structure with recurring absurd distractors and repeated prompts; concrete
+  content errors found include `Hinter der garage` (`b1-german-garten-nachbarn`), `Was macht die
+Fischerboote?` (`c2-german-letzte-faehre`), the meta narration "Then Grandma asks the learner a
+  question" (`a1-english-library-card`), and `Ali and his neighbours` spoken by Ali himself
+  (`b2-english-night-market`). Six playable languages (ru, el, ar, fa, ja, zh) still have no stories.
+- **Sentence builder:** `weil` silently drops supplied subject adjectives (e.g. `young` becomes
+  `Die Frau ist glücklich, weil sie ein neues Buch liest.`); modal generation produces nonsense such
+  as `Der Student muss ein Brot brauchen.` / `The student must need fresh bread.`; 204/792 default
+  pool exercises have more than 9 tiles, so keyboard number shortcuts cannot reach tile 10+;
+  curated answer sets reject valid orders such as `Mit dem Hund gehen wir heute spazieren.`
+  despite comments claiming exhaustiveness; fixed-seed pools repeat cards against the previous
+  6-card round with 36–59% probability.
+- **Speech recognition:** pinned WASM is byte-identical to upstream commit `c2e03f26`; all 8 packs /
+  13 language mappings match the pinned HF revision bytes and SHA-256. A Bun host probe on the
+  11 s JFK sample achieved exact transcription at `beam=1` (RTF 0.085, ~11.8× realtime) and
+  `beam=4` (RTF 0.099), 146 ms load, 232 MB RSS — host-only, not browser/mobile. Upstream TinyASR
+  relicensed GPL-3.0 → Apache-2.0 on 2026-12-29; pinned artifacts and all in-repo notices are now
+  Apache-2.0. Open risks remain (browser/mic E2E, error-message UX, first-use Wi-Fi download
+  progress, crash/timeout stale state, queued-utterance cancellation, runtime SHA verification,
+  whole-cache deletion, Bark non-English fallback).
+
+These addenda are reflected in the three findings files under
+`research/Content and speech review/findings/`; the core recommendations in §5 remain the priority.

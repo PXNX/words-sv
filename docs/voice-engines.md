@@ -92,8 +92,9 @@ same properties and events whichever engine runs underneath:
   paragraph model is not loaded). The microphone asks for raw audio (no browser echo
   cancellation/AGC) and the worker resamples to 16 kHz with the demo's 3-tap average plus linear
   interpolation (`voice/tinyAsrAudio.ts`). Chinese/Japanese word pieces use TinyASR's `join` flag,
-  so characters are not space-separated. `static/tinyasr/LICENSE.txt` carries the Apache-2.0 notice (plus Silero VAD MIT and YODAS v3 CC BY 3.0 attribution); the
-  credits page names the engine.
+  so characters are not space-separated. `static/tinyasr/LICENSE.txt` carries the Apache-2.0 licence;
+  attribution for Silero VAD (MIT) and the YODAS v3 training data (CC BY 3.0) lives in
+  `static/tinyasr/README.md` and on the credits page, which also names the engine.
 
 The fallback order in `voice/speechRecognition.ts` is: the chosen engine where it can hear the
 language; then the browser's recognizer; then TinyASR for any language; then Bark for English
