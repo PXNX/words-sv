@@ -12,6 +12,8 @@
   import { m } from '#lib/paraglide/messages.js';
   import { settings, type RecognitionEngine } from '#lib/state/settings.svelte.js';
   import { barkSupported, prepareBark, unloadBark } from '#lib/voice/bark.js';
+  import { prepareTinyAsr, tinyAsrSupported, unloadTinyAsr } from '#lib/voice/tinyAsr.js';
+  import { tinyAsrModelFor } from '#lib/voice/tinyAsrModels.js';
   import { unloadWoof } from '#lib/voice/woof.js';
   import { runJob } from '#lib/audio/backgroundJobs.svelte.js';
   import { forgetWordAudio } from '#lib/audio/wordBank.svelte.js';
@@ -95,6 +97,7 @@
     kitten: () => voiceEngines.kitten.name,
     woof: () => voiceEngines.woof.name,
     bark: () => m.ai_recognition_bark({}, { locale }),
+    tinyasr: () => m.ai_recognition_tinyasr({}, { locale }),
     conversation: () => m.models_conversation({}, { locale }),
     wordAudio: () => m.models_group_word_audio({}, { locale }),
     listening: () => m.models_group_listening({}, { locale }),
@@ -270,6 +273,30 @@
     await refresh();
   }
 
+  // TinyASR covers every app language with one model pack per language group (~30-38 MB).
+  const tinyAsrAvailable = $derived(typeof window !== 'undefined' && tinyAsrSupported());
+  const tinyAsrModel = $derived(tinyAsrModelFor(lang));
+  let tinyAsrDownload = $state<{ progress: number; loaded: number; total: number; error?: string } | null>(null);
+  async function downloadTinyAsr() {
+    const model = tinyAsrModel;
+    if (!(await confirmDownload(model.mb, m.ai_recognition_tinyasr({}, { locale })))) return;
+    tinyAsrDownload = { progress: 0, loaded: 0, total: model.mb * 1e6 };
+    try {
+      await prepareTinyAsr(lang, (loaded, total) => {
+        tinyAsrDownload = { progress: total ? loaded / total : 0, loaded, total };
+      });
+      tinyAsrDownload = null;
+    } catch (error) {
+      tinyAsrDownload = {
+        progress: 0,
+        loaded: 0,
+        total: model.mb * 1e6,
+        error: error instanceof Error ? error.message : String(error),
+      };
+    }
+    await refresh();
+  }
+
   // --- stored data ------------------------------------------------------------------------------
   let sizes = $state<Partial<Record<StoredGroup, number>>>({});
   let stored = $state<Partial<Record<StoredGroup, boolean>>>({});
@@ -305,6 +332,7 @@
       unloadNaturalVoices();
     if (group === 'kokoro' || group === 'kitten') unloadStyleTts();
     if (group === 'bark') unloadBark();
+    if (group === 'tinyasr') unloadTinyAsr();
     if (group === 'woof') unloadWoof();
     if (group === 'supertonic' || group === 'supertonic3') unloadSupertonic();
     if (group === 'conversation') unloadLocalModel();
@@ -525,6 +553,65 @@
               </span>
               <button type="button" class="btn-play btn-play-sm btn-play-go" onclick={downloadBark}
                 ><IconDownload aria-hidden="true" />{barkDownload?.error
+                  ? m.models_retry({}, { locale })
+                  : m.models_download({}, { locale })}</button
+              >
+            {/if}
+          </div>
+        </li>
+      {/if}
+      {#if tinyAsrAvailable}
+        <li class="model-card" class:chosen={settings.recognitionEngine === 'tinyasr'}>
+          <button
+            type="button"
+            class="model-pick"
+            role="radio"
+            aria-checked={settings.recognitionEngine === 'tinyasr'}
+            tabindex={settings.recognitionEngine === 'tinyasr' ? 0 : -1}
+            onclick={() => chooseRecognition('tinyasr')}
+            onkeydown={onModelRowKeydown}
+          >
+            <span class="model-radio" aria-hidden="true"></span>
+            <span class="model-text">
+              <span class="model-name">{m.ai_recognition_tinyasr({}, { locale })}</span>
+              <span class="model-facts">{[mb(tinyAsrModel.mb), m.ai_on_device({}, { locale })].join(' · ')}</span>
+              <span class="model-about">{m.ai_recognition_tinyasr_hint({}, { locale })}</span>
+            </span>
+          </button>
+          <div class="model-foot">
+            {#if tinyAsrDownload && !tinyAsrDownload.error}
+              <DownloadProgress
+                progress={tinyAsrDownload.progress}
+                phase="download"
+                detail={`${mb(tinyAsrDownload.loaded / 1e6)} / ${mb(tinyAsrDownload.total / 1e6)}`}
+              />
+            {:else if stored.tinyasr}
+              <span class="model-ok"
+                ><IconCheck aria-hidden="true" />
+                {settings.recognitionEngine === 'tinyasr'
+                  ? m.models_in_use({}, { locale })
+                  : m.models_downloaded({}, { locale })}</span
+              >
+              <button
+                type="button"
+                class="btn-play btn-play-sm btn-play-soft"
+                class:confirm={confirming === 'tinyasr'}
+                onclick={() => remove('tinyasr')}
+                onblur={() => {
+                  if (confirming === 'tinyasr') confirming = null;
+                }}
+                ><IconDelete aria-hidden="true" />{confirming === 'tinyasr'
+                  ? m.models_confirm({}, { locale })
+                  : m.models_delete({}, { locale })}</button
+              >
+            {:else}
+              <span class="model-note" class:failed={Boolean(tinyAsrDownload?.error)}>
+                {#if tinyAsrDownload?.error}<IconWarning aria-hidden="true" />
+                  {m.models_download_failed({}, { locale })}<span class="model-error">{tinyAsrDownload.error}</span>
+                {:else}{m.models_not_downloaded({}, { locale })}{/if}
+              </span>
+              <button type="button" class="btn-play btn-play-sm btn-play-go" onclick={downloadTinyAsr}
+                ><IconDownload aria-hidden="true" />{tinyAsrDownload?.error
                   ? m.models_retry({}, { locale })
                   : m.models_download({}, { locale })}</button
               >

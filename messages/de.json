@@ -569,6 +569,8 @@
   "ai_recognition_browser_hint": "Der Spracherkennungsdienst deines Browsers. Er kann deine Aufnahme an seinen Anbieter senden.",
   "ai_recognition_bark": "Bark",
   "ai_recognition_bark_hint": "Conway Researchs englisches Sprachmodell: einmal heruntergeladen, dann erkennt es Text auf deinem Gerät. Nur Englisch.",
+  "ai_recognition_tinyasr": "TinyASR (Telegram)",
+  "ai_recognition_tinyasr_hint": "Telegrams kleines Sprachmodell: einmal heruntergeladen, transkribiert es dann auf deinem Gerät. Funktioniert für jede Sprache in der App.",
   "ai_chat_title": "Dein Chat-Partner",
   "ai_chat_lead": "Die KI, mit der du Gespräche übst – sie läuft auf diesem Gerät. Kleinere Modelle starten schneller, größere schreiben besser.",
   "ai_cloud_title": "Eine größere KI aus der Cloud (optional)",

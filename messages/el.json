@@ -414,5 +414,7 @@
   "speaking_prompts_good": "Ωραία! Χρησιμοποίησες {count} λέξεις-κλειδιά.",
   "speaking_prompts_try": "Προσπάθησε να συμπεριλάβεις μερικές από τις λέξεις-κλειδιά στην απάντησή σου.",
   "speaking_prompts_empty": "Δεν υπάρχουν ακόμα θέματα για αυτή τη γλώσσα.",
-  "listening_lab_slow": "Αργή αναπαραγωγή"
+  "listening_lab_slow": "Αργή αναπαραγωγή",
+  "ai_recognition_tinyasr": "TinyASR (Telegram)",
+  "ai_recognition_tinyasr_hint": "Το μικρό μοντέλο ομιλίας του Telegram: κατεβαίνει μία φορά και μετά μεταγράφει στη συσκευή σου. Λειτουργεί για όλες τις γλώσσες της εφαρμογής."
 }

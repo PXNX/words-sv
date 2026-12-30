@@ -82,10 +82,10 @@ export type WordleLength = 2 | 3 | 4 | 5 | 6 | 7;
 // Story voices: one engine from voice/engines.ts, which describes each of them.
 export type VoiceQuality = VoiceEngineId;
 export const voiceQualities: readonly VoiceQuality[] = voiceEngineIds;
-// Speech recognition for the speaking modes: the browser's own recognizer, or the on-device Bark
-// model (voice/bark.ts, English only - other languages always use the browser).
-export type RecognitionEngine = 'browser' | 'bark';
-export const recognitionEngines: readonly RecognitionEngine[] = ['browser', 'bark'];
+// Speech recognition for the speaking modes: the browser's own recognizer, or an on-device model
+// (Bark for English, TinyASR for the app's languages).
+export type RecognitionEngine = 'browser' | 'bark' | 'tinyasr';
+export const recognitionEngines: readonly RecognitionEngine[] = ['browser', 'bark', 'tinyasr'];
 // Natural voice packs. Both run on the device; the high packs are larger and take longer to load.
 export type NaturalModel = 'standard' | 'high';
 
@@ -217,7 +217,7 @@ class SettingsStore {
   naturalModel = $state<NaturalModel>(readNaturalModel());
   // Which Kartoffel-TinyVoca release speaks (engines.ts kartoffelModels); each has its own bank.
   kartoffelModel = $state<KartoffelModel>(readStored(KARTOFFEL_MODEL_KEY, kartoffelModels, '0.6'));
-  // The speech recognizer the speaking modes use (browser's own, or the local Bark model).
+  // The speech recognizer the speaking modes use (browser's own, or a local on-device model).
   recognitionEngine = $state<RecognitionEngine>(readStored(RECOGNITION_ENGINE_KEY, recognitionEngines, 'browser'));
   // Whether the browser's own voices can speak at all (voice/browserVoices.ts reports it once at
   // startup); without them the `standard` engine hands over to a rendered one. Optimistic until

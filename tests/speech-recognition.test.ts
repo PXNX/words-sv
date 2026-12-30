@@ -1,20 +1,21 @@
 import { describe, expect, it } from 'vitest';
 import { recognitionEngine } from '../src/lib/voice/speechRecognition';
 
-const both = { browser: true, bark: true };
+const both = { browser: true, bark: true, tinyasr: true };
+const none = { browser: false, bark: false, tinyasr: false };
 
 describe('choosing the speech recognizer', () => {
   it('runs Bark when it is chosen and the language is English', () => {
     expect(recognitionEngine('bark', 'en', both)).toBe('bark');
   });
 
-  it('keeps the browser recognizer for other languages (Bark hears English only)', () => {
-    expect(recognitionEngine('bark', 'de', both)).toBe('browser');
-    expect(recognitionEngine('bark', 'fa', both)).toBe('browser');
+  it('keeps the browser recognizer for other languages when Bark is chosen (Bark hears English only)', () => {
+    expect(recognitionEngine('bark', 'de', { ...both, tinyasr: false })).toBe('browser');
+    expect(recognitionEngine('bark', 'fa', { ...both, tinyasr: false })).toBe('browser');
   });
 
   it('falls back to the browser when Bark cannot run here', () => {
-    expect(recognitionEngine('bark', 'en', { browser: true, bark: false })).toBe('browser');
+    expect(recognitionEngine('bark', 'en', { browser: true, bark: false, tinyasr: false })).toBe('browser');
   });
 
   it('uses the browser when it is chosen', () => {
@@ -22,12 +23,27 @@ describe('choosing the speech recognizer', () => {
   });
 
   it('lets Bark fill in where the browser has no recognizer', () => {
-    expect(recognitionEngine('bark', 'en', { browser: false, bark: true })).toBe('bark');
-    expect(recognitionEngine('browser', 'en', { browser: false, bark: true })).toBe('bark');
+    expect(recognitionEngine('bark', 'en', { browser: false, bark: true, tinyasr: false })).toBe('bark');
+    expect(recognitionEngine('browser', 'en', { browser: false, bark: true, tinyasr: false })).toBe('bark');
   });
 
   it('answers null when nothing can hear the learner', () => {
-    expect(recognitionEngine('browser', 'en', { browser: false, bark: false })).toBeNull();
-    expect(recognitionEngine('bark', 'de', { browser: false, bark: true })).toBeNull();
+    expect(recognitionEngine('browser', 'en', none)).toBeNull();
+    expect(recognitionEngine('bark', 'de', { browser: false, bark: true, tinyasr: false })).toBeNull();
+  });
+
+  it('runs TinyASR when it is chosen and available', () => {
+    expect(recognitionEngine('tinyasr', 'en', both)).toBe('tinyasr');
+    expect(recognitionEngine('tinyasr', 'de', both)).toBe('tinyasr');
+    expect(recognitionEngine('tinyasr', 'ja', both)).toBe('tinyasr');
+  });
+
+  it('falls back from TinyASR to the browser when TinyASR is unavailable', () => {
+    expect(recognitionEngine('tinyasr', 'de', { browser: true, bark: false, tinyasr: false })).toBe('browser');
+  });
+
+  it('lets TinyASR fill in for any language when the browser has no recognizer', () => {
+    expect(recognitionEngine('browser', 'de', { browser: false, bark: false, tinyasr: true })).toBe('tinyasr');
+    expect(recognitionEngine('tinyasr', 'fa', { browser: false, bark: false, tinyasr: true })).toBe('tinyasr');
   });
 });

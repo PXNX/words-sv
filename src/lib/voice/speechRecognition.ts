@@ -1,16 +1,19 @@
 /*
  * One way to hear the learner, whichever engine does it: the browser's own SpeechRecognition
- * (Chrome, Edge, Safari) or the on-device Bark model (bark.ts). The modes create a recognizer with
- * createRecognizer() and then use it exactly like the browser's: same properties, same events.
+ * (Chrome, Edge, Safari), the on-device Bark model (English only), or TinyASR (all languages).
+ * The modes create a recognizer with createRecognizer() and then use it exactly like the browser's:
+ * same properties, same events.
  *
- * Which engine runs: the learner's choice (settings.recognitionEngine), but Bark only hears
- * English, so every other language keeps the browser's recognizer. Where the browser has none,
- * Bark fills in for English.
+ * Which engine runs: the learner's choice (settings.recognitionEngine). Bark only hears English, so
+ * every other language falls back to the browser or TinyASR. Where the browser has no recognizer, a
+ * local model fills in.
  */
 import { settings } from '#lib/state/settings.svelte.js';
 import type { Language } from '#lib/data/vocabulary.js';
 import { barkSupported } from './bark.js';
 import { BarkRecognizer } from './barkRecognizer.js';
+import { tinyAsrSupported } from './tinyAsr.js';
+import { TinyAsrRecognizer } from './tinyAsrRecognizer.js';
 
 export type RecognitionResult = ArrayLike<{ transcript: string }> & { isFinal: boolean };
 // `resultIndex` is the first result that changed, as the browser's events carry it.
@@ -48,22 +51,28 @@ export function browserRecognitionCtor(): RecognitionCtor | null {
  * tests; the app asks recognitionEngineFor().
  */
 export function recognitionEngine(
-  chosen: 'browser' | 'bark',
+  chosen: 'browser' | 'bark' | 'tinyasr',
   language: Language,
-  available: { browser: boolean; bark: boolean },
-): 'browser' | 'bark' | null {
+  available: { browser: boolean; bark: boolean; tinyasr: boolean },
+): 'browser' | 'bark' | 'tinyasr' | null {
+  if (chosen === 'tinyasr' && available.tinyasr) return 'tinyasr';
   // Bark is an English model: other languages always go to the browser's recognizer. It also
   // fills in when the browser has no recognizer at all, like Piper does for the browser's voices.
   const bark = language === 'en' && available.bark && (chosen === 'bark' || !available.browser);
   if (bark) return 'bark';
-  return available.browser ? 'browser' : null;
+  if (available.browser) return 'browser';
+  // No browser recognizer: TinyASR can hear any language, Bark can hear English.
+  if (available.tinyasr) return 'tinyasr';
+  if (language === 'en' && available.bark) return 'bark';
+  return null;
 }
 
 /** The engine that hears `language` on this device now. */
-export function recognitionEngineFor(language: Language): 'browser' | 'bark' | null {
+export function recognitionEngineFor(language: Language): 'browser' | 'bark' | 'tinyasr' | null {
   return recognitionEngine(settings.recognitionEngine, language, {
     browser: browserRecognitionCtor() !== null,
     bark: barkSupported(),
+    tinyasr: tinyAsrSupported(),
   });
 }
 
@@ -77,12 +86,14 @@ export function recognitionSupported(language: Language): boolean {
  * microphone for its own waveform at the same time.
  */
 export function recognitionOwnsMic(language: Language): boolean {
-  return recognitionEngineFor(language) === 'bark';
+  const engine = recognitionEngineFor(language);
+  return engine === 'bark' || engine === 'tinyasr';
 }
 
 /** A recognizer for `language`, read aloud in `lang` (a BCP 47 tag like en-US). */
 export function createRecognizer(options: { language: Language; lang: string }): Recognition | null {
   const engine = recognitionEngineFor(options.language);
+  if (engine === 'tinyasr') return new TinyAsrRecognizer(options);
   if (engine === 'bark') return new BarkRecognizer();
   const Ctor = browserRecognitionCtor();
   return Ctor ? new Ctor() : null;

@@ -414,5 +414,7 @@
   "speaking_prompts_good": "いいですね！{count}個のキーワードを使いました。",
   "speaking_prompts_try": "答えにいくつかキーワードを入れてみましょう。",
   "speaking_prompts_empty": "この言語にはまだお題がありません。",
-  "listening_lab_slow": "ゆっくり再生"
+  "listening_lab_slow": "ゆっくり再生",
+  "ai_recognition_tinyasr": "TinyASR (Telegram)",
+  "ai_recognition_tinyasr_hint": "Telegram の小さな音声モデルです。一度ダウンロードすれば、端末上で文字起こしします。アプリ内のすべての言語に対応します。"
 }

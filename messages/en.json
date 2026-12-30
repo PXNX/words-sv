@@ -569,6 +569,8 @@
   "ai_recognition_browser_hint": "Your browser's own speech service. It may send your recording to its provider.",
   "ai_recognition_bark": "Bark",
   "ai_recognition_bark_hint": "Conway Research's English speech model: downloaded once, then it transcribes on your device. English only.",
+  "ai_recognition_tinyasr": "TinyASR (Telegram)",
+  "ai_recognition_tinyasr_hint": "Telegram's small speech model: downloaded once, then it transcribes on your device. Works for every language in the app.",
   "ai_chat_title": "Your chat partner",
   "ai_chat_lead": "The AI you practise conversations with, running on this device. Smaller models start faster; bigger ones write better.",
   "ai_cloud_title": "A bigger AI from the cloud (optional)",

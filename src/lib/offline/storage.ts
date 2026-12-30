@@ -13,6 +13,7 @@ export type StoredGroup =
   | 'kitten'
   | 'woof'
   | 'bark'
+  | 'tinyasr'
   | 'conversation'
   | 'wordAudio'
   | 'listening';
@@ -31,6 +32,8 @@ export const storedGroups: Record<StoredGroup, Store> = {
   kitten: { caches: [{ cache: 'transformers-cache', match: (url) => url.includes('kitten-tts') }] },
   // voice/bark.worker.ts downloads its four model files there (offline/resumableDownload.ts).
   bark: { caches: [{ cache: 'bark-models-v1' }] },
+  // voice/tinyAsr.worker.ts downloads the model pack and VAD there (offline/resumableDownload.ts).
+  tinyasr: { caches: [{ cache: 'tinyasr-models-v1' }] },
   // voice/woof.worker.ts keeps its three graphs and the voice file in its own cache.
   woof: { caches: [{ cache: 'woof-models-v1' }] },
   // WebLLM (conversation/llm.worker.ts)
