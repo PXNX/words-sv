@@ -220,9 +220,8 @@
     overflow-y: auto;
     display: grid;
     align-content: start;
-    gap: 1rem;
-    /* The home button sits in the top corner: the heading starts below it. */
-    padding: clamp(2.9rem, 10vw, 3.6rem) clamp(1rem, 5vw, 2rem) 2rem;
+    gap: var(--layout-gap);
+    padding: var(--mode-pad-top) max(var(--layout-gutter), calc((100% - 72rem) / 2)) var(--mode-pad-bottom);
     color: var(--text);
     font-family: var(--font-body);
   }

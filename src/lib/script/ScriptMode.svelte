@@ -200,10 +200,7 @@
   {#if medal}{@const Medal = MEDALS[medal]}<Medal aria-hidden="true" />{/if}
 {/snippet}
 
-<main
-  class="script relative isolate flex-1 min-h-0 overflow-y-auto w-full px-[clamp(1rem,5vw,2rem)] pb-6"
-  data-script={language}
->
+<main class="script mode-page relative isolate w-full" data-script={language}>
   {#if !info?.letters.length}
     <div class="script-empty panel-play">
       <h1 class="sr-only">{m.mode_script({}, locale)}</h1>
@@ -212,7 +209,7 @@
       <a class="btn-play btn-play-soft btn-play-sm" href="/settings">{m.settings({}, locale)}</a>
     </div>
   {:else}
-    <div class="script-theatre">
+    <div class="script-theatre mode-inner">
       <div class="script-panel">
         <header class="script-header">
           <h1>{stage === 'learn' ? m.script_learn({}, locale) : m.script_quiz({}, locale)}</h1>
@@ -376,6 +373,7 @@
     --desk-ink: #172a45;
     --desk-ink-soft: rgba(23, 42, 69, .6);
     --desk-sun: var(--skill-words, #e6a527);
+    --script-max: 38rem;
     font-family: 'DM Sans', sans-serif;
   }
   :global(html.dark) .script {
@@ -387,50 +385,45 @@
   }
 
   /* ---- layout ------------------------------------------------------------------------------- */
-  .script {
-    padding-block-start: 0.6rem;
-  }
   .script-theatre {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     justify-items: center;
-    gap: clamp(1rem, 3vw, 1.6rem);
+    gap: var(--mode-gap);
     width: 100%;
-    max-width: 58rem;
+    max-width: var(--script-max);
     margin-inline: auto;
   }
   .script-panel {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     align-content: start;
-    gap: 0.8rem;
+    gap: var(--mode-gap);
     width: 100%;
-    max-width: 36rem;
+    max-width: var(--script-max);
     min-width: 0;
   }
-  /* The home button sits at the start of this line. */
   .script-header {
     display: flex;
     align-items: flex-end;
     justify-content: center;
     gap: 0.6rem;
-    min-height: 3.1rem;
-    padding-inline: 2.4rem;
+    min-height: 0;
   }
   h1 {
-    margin: 0 0 0.4rem;
+    margin: 0 0 0.2rem;
     font-family: var(--font-display);
-    font-size: clamp(1.45rem, 5vw, 2rem);
+    font-size: var(--layout-title);
     font-weight: 400;
-    line-height: 1.1;
+    line-height: 1.05;
     text-align: center;
   }
   .script-empty {
     display: grid;
     justify-items: center;
     gap: 0.8rem;
-    max-width: 26rem;
-    margin: clamp(4rem, 20vh, 10rem) auto 0;
+    width: min(100%, 30rem);
+    margin: auto;
     padding: 1.4rem;
     font-weight: 700;
     line-height: 1.45;
@@ -444,8 +437,8 @@
   .script-sheets {
     display: flex;
     gap: 0.45rem;
-    margin-inline: calc(clamp(1rem, 5vw, 2rem) * -1);
-    padding: 0.2rem clamp(1rem, 5vw, 2rem) 0.4rem;
+    margin-inline: calc(var(--layout-gutter) * -1);
+    padding: 0.2rem var(--layout-gutter) 0.4rem;
     overflow-x: auto;
     scrollbar-width: none;
   }
@@ -915,7 +908,7 @@
   }
   @media (min-width: 1024px) {
     .script {
-      padding-block-start: 1.2rem;
+      --script-max: 44rem;
     }
   }
 

@@ -1523,14 +1523,16 @@
     min-height: 0;
     display: flex;
     flex-direction: column;
-    gap: 0.65rem;
-    padding: clamp(0.6rem, 3vw, 1rem) clamp(0.7rem, 3.4vw, 1.2rem) clamp(0.7rem, 3vw, 1rem);
+    gap: var(--mode-gap);
+    width: 100%;
+    max-width: calc(44rem + var(--layout-gutter) + var(--layout-gutter));
+    margin-inline: auto;
+    padding: var(--mode-pad-top) var(--layout-gutter) var(--mode-pad-bottom);
     overflow-y: auto;
   }
   .listen-header {
     display: grid;
     gap: 0.2rem;
-    padding-top: 0.35rem;
     text-align: center;
   }
   .listen-header p {
@@ -1550,12 +1552,6 @@
     font-weight: 400;
     letter-spacing: -0.03em;
     line-height: 1;
-  }
-  /* As high as the round buttons beside it, so a long title starts below them. */
-  .listen-header p {
-    display: grid;
-    place-content: center;
-    min-height: 1.9rem;
   }
   .listen-card {
     display: flex;
@@ -1608,6 +1604,11 @@
     .listen-asking:has(:global(.run-result)) > .listen-text {
       flex: 1;
       align-content: center;
+    }
+  }
+  @media (max-height: 700px) {
+    .listen-header p {
+      display: none;
     }
   }
   .listen-text {
@@ -1765,7 +1766,7 @@
   .listen-history {
     display: grid;
     gap: 0.5rem;
-    padding: 0.1rem 0 0.5rem;
+    padding: 0.1rem 0 0;
   }
   .listen-history-head {
     display: flex;

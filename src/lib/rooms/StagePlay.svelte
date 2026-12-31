@@ -259,6 +259,8 @@
     flex-direction: column;
     gap: 0.7rem;
     width: min(100%, 34rem);
+    min-width: 0;
+    min-height: 0;
     margin-inline: auto;
   }
   .top {
@@ -403,7 +405,8 @@
     border: 0;
   }
   .canvas {
-    width: min(100%, 52svh);
+    width: min(100%, clamp(12rem, 44svh, 30rem));
+    max-width: 100%;
     margin-inline: auto;
   }
   .clues {
@@ -428,7 +431,8 @@
     max-width: 88%;
     padding: 0.5rem 0.9rem;
     border: 2px solid var(--play-line);
-    border-radius: 1.1rem 1.1rem 1.1rem 0.25rem;
+    border-radius: 1.1rem;
+    border-end-start-radius: 0.25rem;
     background: #dceafb;
     color: #172a45;
     font-size: 1.05rem;
@@ -437,6 +441,9 @@
     overflow-wrap: anywhere;
     transform-origin: left bottom;
     animation: clue-in 0.35s var(--ease-spring);
+  }
+  .clue:dir(rtl) {
+    transform-origin: right bottom;
   }
   .clue:nth-child(even) {
     background: #fff3cf;

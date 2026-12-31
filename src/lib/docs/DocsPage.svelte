@@ -23,22 +23,15 @@
   <title>{title} · WordCircle</title>
 </svelte:head>
 
-<section
-  class="docs-page flex-1 min-h-0 m-0 px-[clamp(1rem,5vw,2rem)] pb-[clamp(1rem,5vw,2rem)] pt-[clamp(2.9rem,10vw,3.6rem)] overflow-x-hidden overflow-y-auto bg-transparent"
-  aria-label={title}
->
-  <p class="m-0 text-center text-accent text-[.8125rem] font-black tracking-[.14em] uppercase">
-    {m.docs_title({}, locale)}
-  </p>
-  <h1
-    class="m-0 mt-[.2rem] text-center text-base-content font-['DM_Serif_Display',serif] text-[clamp(1.7rem,7vw,2.4rem)] font-normal tracking-[-.03em] leading-none"
-  >
-    {title}
-  </h1>
-  {#if summary}
-    <p class="docs-summary">{summary}</p>
-  {/if}
-  <article class="panel-play docs-article mx-auto max-w-[46rem] px-[clamp(.9rem,4vw,1.4rem)] py-4" lang="en" dir="ltr">
+<section class="hub-page docs-page" aria-label={title}>
+  <header class="hub-header">
+    <p class="hub-kicker">{m.docs_title({}, locale)}</p>
+    <h1 class="hub-title">{title}</h1>
+    {#if summary}
+      <p class="hub-lead">{summary}</p>
+    {/if}
+  </header>
+  <article class="panel-play docs-article" lang="en" dir="ltr">
     {@render children()}
   </article>
   <nav class="docs-nav" aria-label={m.docs_title({}, locale)}>
@@ -52,19 +45,16 @@
 </section>
 
 <style>
-  .docs-summary {
-    margin: 0.5rem auto 0;
-    max-width: 46rem;
-    text-align: center;
-    color: color-mix(in srgb, var(--color-base-content) 70%, transparent);
-    font-size: 0.9rem;
-    font-weight: 600;
-    line-height: 1.45;
+  .docs-page {
+    --hub-max: 52rem;
+    display: grid;
+    align-content: start;
+    gap: var(--layout-gap);
   }
   .docs-article {
-    margin-top: 1.2rem;
-    font-size: 0.9rem;
-    line-height: 1.55;
+    padding: clamp(1rem, 3.2vw, 1.5rem);
+    font-size: 0.95rem;
+    line-height: 1.6;
   }
   .docs-article :global(h1) {
     margin: 0 0 0.6rem;
@@ -149,15 +139,18 @@
   .docs-nav {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.4rem 1rem;
-    margin-top: 1rem;
+    justify-content: flex-start;
+    gap: 0.4rem 0.75rem;
+    margin-top: 0;
     font-size: 0.84rem;
     font-weight: 800;
   }
   .docs-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
     color: var(--color-base-content);
-    opacity: 0.7;
+    opacity: 0.75;
   }
   .docs-nav a[aria-current='page'] {
     color: var(--color-accent);

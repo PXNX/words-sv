@@ -36,6 +36,10 @@ translated.
 
 ### Improved
 
+#### layout
+
+- The whole app now follows one mobile-first layout system: hub pages share a consistent editorial header, content width and bottom dock (now also on insights, voices, docs and legal pages), settings has a profile sidebar on wide screens, the dictionary puts the word of the day beside the results, the home page keeps the daily plan and today's mix together beside the exercise filters and cards, and all learning and game modes use consistent gutters, top clearance and centered controls
+
 #### mobile
 
 - Controls across the app are easier to reach on a phone: grammar answers sit at the bottom of the screen with the exercise card centered above them and stay still when the verdict appears, and buttons, chips, inputs, settings options, tutorial dots, conversation controls and game tools have larger touch targets with safe-area padding

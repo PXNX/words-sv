@@ -175,6 +175,7 @@
 <style>
   .topics-stage {
     --mode-accent: var(--skill-grammar);
+    --grammar-max: 36rem;
     position: relative;
     isolation: isolate;
     flex: 1;
@@ -182,14 +183,20 @@
     min-height: 0;
     overflow: hidden;
   }
+  @media (min-width: 1024px) {
+    .topics-stage {
+      --grammar-max: 42rem;
+    }
+  }
   .topics-scroll {
-    /* A focused stop never ends up behind the title that stays put. */
-    scroll-padding-block-start: 4rem;
+    /* A focused stop never ends up behind the corner buttons. */
+    scroll-padding-block: var(--mode-pad-top) var(--mode-pad-bottom);
     position: relative;
     z-index: 1;
     display: flex;
     flex-direction: column;
     min-height: 0;
+    padding: var(--mode-pad-top) var(--layout-gutter) var(--mode-pad-bottom);
     overflow-x: hidden;
     overflow-y: auto;
   }
@@ -197,7 +204,9 @@
     flex-shrink: 0;
   }
   .topics-end {
-    padding: 3.4rem 1rem 1.2rem;
+    width: min(100%, var(--grammar-max));
+    margin-inline: auto;
+    padding: 0;
   }
   .end-topic {
     margin: 0;

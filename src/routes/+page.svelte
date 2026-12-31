@@ -756,17 +756,14 @@
 
 <style>
   .home-view {
-    --home-gutter: clamp(0.9rem, 4vw, 1.8rem);
     flex: 1 1 auto;
     min-height: 0;
     width: 100%;
-    max-inline-size: 100rem;
-    margin-inline: auto;
     display: grid;
     grid-auto-rows: max-content;
     align-content: start;
-    gap: clamp(0.9rem, 2.2vw, 1.4rem);
-    padding: clamp(0.85rem, 2.8vw, 1.8rem) var(--home-gutter) 1.8rem;
+    gap: var(--layout-gap);
+    padding: var(--layout-top) max(var(--layout-gutter), calc((100% - 84rem) / 2)) var(--layout-bottom);
     overflow-x: clip;
     overflow-y: auto;
     color: var(--text);
@@ -874,7 +871,7 @@
   .home-main {
     display: grid;
     align-content: start;
-    gap: clamp(0.85rem, 2vw, 1.15rem);
+    gap: var(--layout-gap);
     min-width: 0;
   }
 
@@ -1486,20 +1483,12 @@
     }
   }
 
-  /* Tablets and desktops: the daily column sits beside the exercise catalogue. The page scrolls as
-     one flow instead of trapping a second scrollbar inside the side column. */
+  /* Tablets and desktops: the daily planner and today's mix sit beside the exercise catalogue. */
   @media (min-width: 960px) and (min-height: 560px) {
     .home-body {
       grid-template-columns: minmax(19rem, 23rem) minmax(0, 1fr);
       align-items: start;
       column-gap: clamp(1.2rem, 3vw, 2.2rem);
-    }
-  }
-
-  @media (min-width: 700px) and (min-height: 560px) {
-    .home-view {
-      padding-inline: clamp(1.2rem, 3vw, 2.2rem);
-      padding-block-start: clamp(1rem, 2.4vw, 1.8rem);
     }
   }
 

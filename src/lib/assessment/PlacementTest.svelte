@@ -335,8 +335,8 @@
   }}
 />
 
-<section class="placement" dir={getTextDirection(settings.interfaceLocale)} lang={settings.interfaceLocale}>
-  <div class="placement-inner" class:resting={phase !== 'test'}>
+<section class="placement mode-page" dir={getTextDirection(settings.interfaceLocale)} lang={settings.interfaceLocale}>
+  <div class="placement-inner mode-inner" class:resting={phase !== 'test'}>
     <header class="placement-head">
       <p class="placement-kicker">
         <span class="placement-kicker-star" aria-hidden="true">✦</span>{m.placement_title({}, locale)}
@@ -526,25 +526,18 @@
   /* The page keeps the scrolling, the inner column holds the test. */
   .placement {
     position: relative;
-    flex: 1;
-    min-height: 0;
-    overflow-y: auto;
+    --placement-max: 38rem;
   }
   .placement-inner {
-    position: relative;
-    z-index: 1;
-    display: grid;
-    align-content: start;
-    justify-items: center;
-    gap: 0.9rem;
-    width: min(100%, 28rem);
+    width: 100%;
+    max-width: var(--placement-max);
     margin-inline: auto;
-    padding: clamp(2.9rem, 10vw, 3.6rem) clamp(1rem, 5vw, 2rem) 1.5rem;
+    justify-items: center;
     text-align: center;
   }
   /* The start and the result stand in the middle of the hall instead of hanging from its top. */
   .placement-inner.resting {
-    min-height: 100%;
+    flex: 1 0 auto;
     align-content: safe center;
   }
   .placement-head {
@@ -587,14 +580,14 @@
   }
   .placement-panel {
     display: grid;
-    gap: 0.75rem;
+    gap: var(--mode-gap);
     width: 100%;
   }
   .placement h1 {
     margin: 0;
     color: #172a45;
     font-family: 'DM Serif Display', serif;
-    font-size: clamp(1.7rem, 8vw, 2.3rem);
+    font-size: var(--layout-title);
     font-weight: 400;
     line-height: 1;
   }
@@ -1078,8 +1071,8 @@
 
   /* On a desktop the booklet gets a wider page instead of staying a phone column. */
   @media (min-width: 1024px) {
-    .placement-inner {
-      width: min(100%, 40rem);
+    .placement {
+      --placement-max: 44rem;
     }
     .exam-options button {
       min-height: 3.1rem;
@@ -1087,9 +1080,6 @@
   }
 
   @media (max-width: 420px) {
-    .placement-inner {
-      padding-inline: 0.8rem;
-    }
     .placement-word-card {
       padding-inline: 0.8rem;
     }

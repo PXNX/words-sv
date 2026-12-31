@@ -165,7 +165,6 @@
     gap: 0.8rem;
     width: min(100%, 34rem);
     margin-inline: auto;
-    padding-block-start: 0.4rem;
   }
   .head {
     display: flex;
@@ -206,12 +205,13 @@
     flex-wrap: wrap;
     justify-content: center;
     gap: 0.4rem;
+    width: 100%;
   }
   .slot,
   .tile {
     display: grid;
     place-items: center;
-    width: clamp(2.35rem, calc((min(100vw, 34rem) - 5.2rem) / var(--count, 6)), 4.1rem);
+    width: clamp(2.35rem, calc((min(100%, 34rem) - 5.2rem) / var(--count, 6)), 4.1rem);
     aspect-ratio: 1 / 1.12;
     padding: 0;
     border-radius: 0.7rem 0.5rem 0.65rem 0.55rem;
@@ -221,7 +221,6 @@
     background: color-mix(in oklch, var(--text) 5%, transparent);
   }
   .tile {
-    width: clamp(2.7rem, 14.5vw, 4.1rem);
     border: 2px solid var(--play-line);
     background: #fff3cf;
     box-shadow: 0 4px 0 var(--play-line);

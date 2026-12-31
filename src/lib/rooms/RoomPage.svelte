@@ -251,15 +251,18 @@
 <style>
   .room {
     position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(min-content, 1fr);
+    align-items: stretch;
     flex: 1;
+    min-width: 0;
     min-height: 0;
     overflow-x: hidden;
     overflow-y: auto;
-    padding: 0.6rem clamp(0.8rem, 4vw, 1.6rem) clamp(0.8rem, 3vw, 1.4rem);
+    padding-block: var(--mode-pad-top) var(--mode-pad-bottom);
+    padding-inline: var(--layout-gutter);
     color: var(--text);
-  }
-  .room.in-room {
-    padding-block-start: 0.4rem;
   }
   .leave {
     position: absolute;
@@ -299,9 +302,10 @@
     justify-items: center;
     gap: 0.85rem;
     width: min(100%, 34rem);
+    min-width: 0;
     min-height: 100%;
     margin-inline: auto;
-    padding-block: clamp(0.4rem, 4vh, 2.4rem) 0.6rem;
+    padding-block: 0.25rem 0;
   }
   header {
     display: grid;
@@ -397,7 +401,10 @@
   }
   .by-code div {
     display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 0.6rem;
+    max-width: 100%;
   }
   .by-code input {
     width: 9rem;

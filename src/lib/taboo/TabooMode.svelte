@@ -210,7 +210,7 @@
 />
 
 <section
-  class="taboo-page relative flex-1 min-h-0 grid gap-[clamp(.6rem,2svh,1.1rem)] pt-[1.1rem] px-[clamp(.8rem,3vw,1.25rem)] pb-[clamp(1rem,3vw,1.5rem)] overflow-x-hidden overflow-y-auto"
+  class="taboo-page relative flex-1 min-h-0 grid overflow-x-hidden overflow-y-auto"
   aria-label={m.mode_taboo({}, locale)}
 >
   <h1 class="sr-only">{m.mode_taboo({}, locale)}</h1>
@@ -464,8 +464,16 @@
   .taboo-page {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto minmax(min-content, 1fr);
+    gap: var(--mode-gap);
+    padding-block: var(--mode-pad-top) var(--mode-pad-bottom);
+    padding-inline: var(--layout-gutter);
   }
 
+  .taboo-empty {
+    grid-row: 1 / -1;
+    place-self: center;
+    width: min(100%, 28rem);
+  }
   .taboo-set {
     position: relative;
     z-index: 1;
@@ -475,6 +483,7 @@
     align-items: center;
     width: 100%;
     max-width: 64rem;
+    min-width: 0;
     justify-self: center;
     gap: clamp(1rem, 3vw, 2rem);
   }
@@ -485,19 +494,13 @@
     justify-items: center;
     gap: 0.55rem;
   }
-  /* On a phone the score line goes below the corner buttons, so a combo has room beside it. */
-  @media (max-width: 40rem) {
-    .taboo-top {
-      gap: 1.1rem;
-    }
-  }
   .taboo-over {
     position: relative;
     z-index: 1;
     grid-row: 1 / -1;
     display: grid;
     align-content: center;
-    padding-block: 2rem 1rem;
+    padding-block: 0.5rem;
   }
   /* Below a wide desktop there is no room for the wings; the panel takes the whole width. */
   .taboo-wing {
@@ -625,11 +628,11 @@
     pointer-events: none;
   }
   .taboo-side-curtain-l {
-    left: 0;
+    inset-inline-start: 0;
     clip-path: polygon(0 0, 100% 0, 68% 12%, 100% 30%, 64% 50%, 100% 72%, 72% 88%, 100% 100%, 0 100%);
   }
   .taboo-side-curtain-r {
-    right: 0;
+    inset-inline-end: 0;
     clip-path: polygon(100% 0, 0 0, 32% 12%, 0 30%, 36% 50%, 0 72%, 28% 88%, 0 100%, 100% 100%);
   }
   :global(html.dark) .taboo-side-curtain {
@@ -665,10 +668,10 @@
   .taboo-card-tape {
     position: absolute;
     top: -0.6rem;
-    left: 50%;
+    inset-inline: 0;
     width: 4.2rem;
     height: 1.1rem;
-    translate: -50% 0;
+    margin-inline: auto;
     rotate: -3deg;
     border-radius: 2px;
     background: color-mix(in oklch, var(--sun) 55%, transparent);
@@ -706,8 +709,8 @@
   /* The buzzer in the corner of the stage: idle grey-red, then flashing on a fail. */
   .taboo-buzzer {
     position: absolute;
-    right: 0.7rem;
-    bottom: 0.55rem;
+    inset-inline-end: 0.7rem;
+    inset-block-end: 0.55rem;
     width: 2.5rem;
     height: 2.5rem;
     filter: drop-shadow(1px 2px 0 rgba(23, 42, 69, 0.25));
@@ -857,8 +860,7 @@
   /* A marker scrawl under the word instead of a full blackout: the word stays readable. */
   .taboo-redact {
     position: absolute;
-    left: 0.4rem;
-    right: 0.4rem;
+    inset-inline: 0.4rem;
     bottom: 0.24rem;
     height: 2px;
     border-radius: 2px;
@@ -908,15 +910,10 @@
 
   .taboo-pad-sheet {
     position: relative;
+    isolation: isolate;
     border: 2px solid rgba(23, 42, 69, 0.5);
     border-radius: 10px 7px 11px 8px;
     background:
-      linear-gradient(
-        90deg,
-        transparent 0 2.1rem,
-        rgba(192, 57, 43, 0.32) 2.1rem calc(2.1rem + 1.5px),
-        transparent calc(2.1rem + 1.5px)
-      ),
       repeating-linear-gradient(
         180deg,
         transparent 0 calc(1.65rem - 1px),
@@ -926,15 +923,19 @@
     box-shadow: 2px 3px 0 rgba(23, 42, 69, 0.14);
     overflow: hidden;
   }
+  .taboo-pad-sheet::before {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 2.1rem;
+    z-index: 0;
+    width: 1.5px;
+    background: rgba(192, 57, 43, 0.32);
+    pointer-events: none;
+  }
   :global(html.dark) .taboo-pad-sheet {
     border-color: rgba(255, 253, 247, 0.3);
     background:
-      linear-gradient(
-        90deg,
-        transparent 0 2.1rem,
-        rgba(240, 138, 128, 0.3) 2.1rem calc(2.1rem + 1.5px),
-        transparent calc(2.1rem + 1.5px)
-      ),
       repeating-linear-gradient(
         180deg,
         transparent 0 calc(1.65rem - 1px),
@@ -943,11 +944,14 @@
       #172a45;
     box-shadow: 2px 3px 0 rgba(0, 0, 0, 0.3);
   }
+  :global(html.dark) .taboo-pad-sheet::before {
+    background: rgba(240, 138, 128, 0.3);
+  }
   .taboo-pad-holes {
     position: absolute;
-    top: 0.6rem;
-    bottom: 0.6rem;
-    left: 0.55rem;
+    inset-block: 0.6rem;
+    inset-inline-start: 0.55rem;
+    z-index: 2;
     width: 0.5rem;
     background: radial-gradient(circle, rgba(23, 42, 69, 0.28) 0 0.16rem, transparent 0.17rem) 0 0 / 0.5rem 1.1rem
       repeat-y;
@@ -959,11 +963,14 @@
   }
 
   .taboo-input {
+    position: relative;
+    z-index: 1;
     display: block;
     width: 100%;
     height: 100%;
     min-height: 6.6rem;
-    padding: 0.55rem 0.8rem 0.55rem 2.6rem;
+    padding-block: 0.55rem;
+    padding-inline: 2.6rem 0.8rem;
     border: 0;
     background: transparent;
     color: #172a45;
@@ -1412,6 +1419,23 @@
     }
     .taboo-chip-forbidden {
       font-size: 0.76rem;
+    }
+  }
+  @media (max-height: 44rem) {
+    .taboo-panel {
+      grid-template-rows: auto minmax(7rem, 1.4fr) auto minmax(min-content, 1fr);
+      gap: 0.5rem;
+      padding-block: 0.7rem 0.8rem;
+    }
+    .taboo-showcase {
+      min-height: 7rem;
+      padding-block: 1rem 1.6rem;
+    }
+    .taboo-pad {
+      gap: 0.3rem;
+    }
+    .taboo-input {
+      min-height: 5rem;
     }
   }
 

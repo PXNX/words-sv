@@ -863,23 +863,20 @@
     min-height: 0;
     display: flex;
     flex-direction: column;
-    gap: 0.8rem;
-    --side: clamp(0.7rem, 3.4vw, 1.35rem);
-    padding: 0 var(--side) clamp(1rem, 3vw, 1.3rem);
+    gap: var(--mode-gap);
+    width: 100%;
+    max-width: calc(48rem + var(--layout-gutter) + var(--layout-gutter));
+    margin-inline: auto;
+    padding: var(--mode-pad-top) var(--layout-gutter) var(--mode-pad-bottom);
     overflow-y: auto;
   }
   .reading-header {
     display: grid;
     justify-items: center;
     gap: 0.28rem;
-    padding-block-start: 0.75rem;
     text-align: center;
   }
-  /* As high as the round buttons beside it, so a long title starts below them. */
   .reading-kicker {
-    display: grid;
-    place-content: center;
-    min-height: 2.2rem;
     margin: 0;
     color: #a45e38;
     font-family: 'DM Sans', sans-serif;
@@ -1325,7 +1322,6 @@
     gap: 0.45rem;
     width: min(100%, 44rem);
     margin: 0 auto;
-    padding-bottom: 0.4rem;
   }
   .reading-nav {
     display: inline-flex;

@@ -181,6 +181,18 @@ html.dark :where(.text-error) {
   --dur-show: 420ms;
   --ease-out: cubic-bezier(.2, .8, .2, 1);
   --ease-spring: cubic-bezier(.34, 1.4, .64, 1);
+
+  /* Layout: one mobile-first spacing scale for every page. Hub pages scroll inside the paper,
+     while mode pages keep their controls clear of the floating corner buttons. */
+  --layout-gutter: clamp(0.9rem, 4vw, 2rem);
+  --layout-top: clamp(1.15rem, 4vw, 2.25rem);
+  --layout-bottom: clamp(1.15rem, 3.5vw, 2rem);
+  --layout-gap: clamp(0.85rem, 2.2vw, 1.25rem);
+  --layout-title: clamp(1.8rem, 6.5vw, 2.5rem);
+  --mode-pad-top: clamp(3.55rem, 8svh, 4.9rem);
+  --mode-pad-bottom: max(0.95rem, env(safe-area-inset-bottom, 0px));
+  --mode-gap: clamp(0.65rem, 1.8svh, 1rem);
+  --hub-max: 72rem;
 }
 html.dark {
   /* Anything that inherits its colour (lists, the dictionary, the changelog) reads light on the dark paper. */
@@ -649,6 +661,70 @@ html.dark {
   .field-play:focus-visible {
     outline: 3px dashed #e6a527;
     outline-offset: 2px;
+  }
+
+  /* Shared page layout building blocks. Hubs keep one editorial header and one reading column
+     that widens on desktop; modes use the same gutters but reserve the corner bar at the top. */
+  .hub-page {
+    flex: 1 1 auto;
+    min-height: 0;
+    width: 100%;
+    padding: var(--layout-top) max(var(--layout-gutter), calc((100% - var(--hub-max, 72rem)) / 2)) var(--layout-bottom);
+    overflow-x: clip;
+    overflow-y: auto;
+    color: var(--text);
+    font-family: var(--font-body);
+  }
+  .hub-header {
+    display: grid;
+    gap: 0.25rem;
+    padding: 0;
+    text-align: start;
+  }
+  .hub-kicker {
+    margin: 0;
+    color: var(--clay-text);
+    font-size: 0.75rem;
+    font-weight: 900;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .hub-title {
+    margin: 0;
+    color: var(--text);
+    font-family: var(--font-display);
+    font-size: var(--layout-title);
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    text-align: start;
+    text-wrap: balance;
+  }
+  .hub-lead {
+    margin: 0;
+    max-width: 44rem;
+    color: var(--text-soft);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  .mode-page {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding: var(--mode-pad-top) var(--layout-gutter) var(--mode-pad-bottom);
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+  .mode-inner {
+    display: grid;
+    align-content: start;
+    gap: var(--mode-gap);
+    width: 100%;
+    max-width: 38rem;
+    margin-inline: auto;
   }
 
   /*

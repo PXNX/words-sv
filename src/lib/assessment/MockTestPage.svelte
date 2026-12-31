@@ -609,8 +609,8 @@
 
 <svelte:window onkeydown={handleKeydown} />
 
-<section class="mock" dir={getTextDirection(settings.interfaceLocale)} lang={settings.interfaceLocale}>
-  <div class="mock-inner" class:resting={phase === 'intro' || phase === 'section-intro'}>
+<section class="mock mode-page" dir={getTextDirection(settings.interfaceLocale)} lang={settings.interfaceLocale}>
+  <div class="mock-inner mode-inner" class:resting={phase === 'intro' || phase === 'section-intro'}>
     <header class="mock-head">
       {#if phase !== 'intro'}<p class="mock-kicker">{m.mock_title({ level: level.toUpperCase() }, locale)}</p>{/if}
       {#if running}
@@ -928,25 +928,18 @@
 <style>
   .mock {
     position: relative;
-    flex: 1;
-    min-height: 0;
-    overflow-y: auto;
+    --mock-max: 38rem;
   }
   .mock-inner {
-    position: relative;
-    z-index: 1;
-    display: grid;
-    align-content: start;
-    justify-items: center;
-    gap: 0.9rem;
-    width: min(100%, 30rem);
+    width: 100%;
+    max-width: var(--mock-max);
     margin-inline: auto;
-    padding: clamp(2.9rem, 10vw, 3.6rem) clamp(1rem, 5vw, 2rem) 1.5rem;
+    justify-items: center;
     text-align: center;
   }
   /* The start page and the card before a part are short: they sit in the middle of the screen. */
   .mock-inner.resting {
-    min-height: 100%;
+    flex: 1 0 auto;
     align-content: safe center;
   }
   /* The slip under the stairs: what the test is made of, how long it is, and off you go. */
@@ -1066,8 +1059,8 @@
   }
   /* On a desktop the exam paper gets a wider page instead of staying a phone column. */
   @media (min-width: 1024px) {
-    .mock-inner {
-      width: min(100%, 42rem);
+    .mock {
+      --mock-max: 44rem;
     }
   }
   .mock-head {
@@ -1084,7 +1077,7 @@
     text-transform: uppercase;
   }
   .mock-loading {
-    margin-top: 4rem;
+    margin-block-start: 1.5rem;
   }
   .mock-clock-row {
     display: flex;
@@ -1165,14 +1158,14 @@
   .mock-panel {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 0.75rem;
+    gap: var(--mode-gap);
     width: 100%;
   }
   .mock h1 {
     margin: 0;
     color: #172a45;
     font-family: 'DM Serif Display', serif;
-    font-size: clamp(1.7rem, 8vw, 2.3rem);
+    font-size: var(--layout-title);
     font-weight: 400;
     line-height: 1.05;
   }
@@ -1283,7 +1276,7 @@
   }
   .mock-card {
     display: grid;
-    gap: 0.7rem;
+    gap: var(--mode-gap);
     width: 100%;
   }
 

@@ -731,6 +731,24 @@
                 >{formLemma(currentKey)}</span
               >
             </p>
+            <!-- The verdict and Continue, above the input so the input stays put when it appears. -->
+            <div class="grammar-feedback grammar-feedback-forms" class:is-filled={answerStatus !== null}>
+              {#if answerStatus && formScore && prompt}
+                <GrammarFeedback
+                  status={formScore.verdict === 'exact' ? 'correct' : formScore.credit >= 0.75 ? 'partial' : 'wrong'}
+                  title={formScore.verdict === 'exact'
+                    ? labels.correct
+                    : labels.formsVerdict(formScore.verdict, prompt.correct)}
+                >
+                  <button
+                    type="button"
+                    class="btn-play btn-play-ink"
+                    onclick={continueLearning}
+                    bind:this={continueButton}>{labels.continue}</button
+                  >
+                </GrammarFeedback>
+              {/if}
+            </div>
             <div class="forms-row">
               <!-- svelte-ignore a11y_autofocus -->
               <input
@@ -761,48 +779,10 @@
                   >{/if}
               </span>
             </div>
-            <!-- The verdict and Continue, with their room reserved once they appear. -->
-            <div class="grammar-feedback grammar-feedback-forms" class:is-filled={answerStatus !== null}>
-              {#if answerStatus && formScore && prompt}
-                <GrammarFeedback
-                  status={formScore.verdict === 'exact' ? 'correct' : formScore.credit >= 0.75 ? 'partial' : 'wrong'}
-                  title={formScore.verdict === 'exact'
-                    ? labels.correct
-                    : labels.formsVerdict(formScore.verdict, prompt.correct)}
-                >
-                  <button
-                    type="button"
-                    class="btn-play btn-play-ink"
-                    onclick={continueLearning}
-                    bind:this={continueButton}>{labels.continue}</button
-                  >
-                </GrammarFeedback>
-              {/if}
-            </div>
           </form>
         {:else if prompt.choices.length >= 2}
           <section class="grammar-choices" aria-label={labels.chooseArticle}>
-            {#key `${roundId}-${position}`}
-              <div
-                class="grammar-choices-grid {choiceStand.size}"
-                style={`grid-template-columns:repeat(${choiceStand.columns},minmax(0,1fr));`}
-              >
-                {#each prompt.choices as choice, index}
-                  {@const flag = slipFlag(choice)}
-                  <GrammarSlip
-                    {choice}
-                    state={slipState(choice)}
-                    {flag}
-                    disabled={answerStatus !== null}
-                    lang={grammarMode === 'falsefriends' ? falseFriends?.source : undefined}
-                    {index}
-                    verdictLabel={flag === 'check' ? labels.correct : labels.tryAgain}
-                    onpick={() => chooseAnswer(choice)}
-                  />
-                {/each}
-              </div>
-            {/key}
-            <!-- The verdict slot stays below the choices; it only takes height once answered. -->
+            <!-- The verdict sits above the choices, so answering never moves the row under a finger. -->
             <div class="grammar-feedback" class:is-filled={answerStatus !== null}>
               {#if answerStatus}
                 <GrammarFeedback
@@ -823,6 +803,26 @@
                 </GrammarFeedback>
               {/if}
             </div>
+            {#key `${roundId}-${position}`}
+              <div
+                class="grammar-choices-grid {choiceStand.size}"
+                style={`grid-template-columns:repeat(${choiceStand.columns},minmax(0,1fr));`}
+              >
+                {#each prompt.choices as choice, index}
+                  {@const flag = slipFlag(choice)}
+                  <GrammarSlip
+                    {choice}
+                    state={slipState(choice)}
+                    {flag}
+                    disabled={answerStatus !== null}
+                    lang={grammarMode === 'falsefriends' ? falseFriends?.source : undefined}
+                    {index}
+                    verdictLabel={flag === 'check' ? labels.correct : labels.tryAgain}
+                    onpick={() => chooseAnswer(choice)}
+                  />
+                {/each}
+              </div>
+            {/key}
           </section>
         {/if}
       {/if}
@@ -994,6 +994,9 @@
 
   /* ---- feedback slot: room is reserved only once a verdict exists, so an unanswered card
      stays compact while the verdict still gets its space -------------------------------- */
+  .grammar-feedback:not(.is-filled) {
+    display: none;
+  }
   .grammar-feedback {
     display: grid;
     align-content: start;
@@ -1024,64 +1027,52 @@
     }
   }
 
-  /* On a phone held upright, the exercise card sits centered between the header and the answers.
+  /* The exercise card sits centered between the header and the answers on every screen size.
      The answers stay in the bottom thumb zone, and the verdict grows upward, so choosing an answer
-     never shifts the row under the finger. */
-  @media (max-width: 720px) and (min-height: 560px) {
-    .grammar-stage {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding-inline: clamp(0.85rem, 4vw, 1.25rem) !important;
-      padding-bottom: max(0.85rem, env(safe-area-inset-bottom, 0px)) !important;
-      scroll-padding-bottom: max(0.85rem, env(safe-area-inset-bottom, 0px));
-    }
-    .grammar-play {
-      flex: 1 0 auto;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: clamp(0.55rem, 1.6svh, 0.9rem);
-      min-height: 0;
-      margin-block-start: calc(0.55rem - clamp(3.4rem, 9vh, 5.5rem));
-    }
-    .grammar-play > :global(*) {
-      flex-shrink: 0;
-    }
-    .grammar-card-wrap,
-    .grammar-play > :global(article),
-    .grammar-play > :global(.run-result),
-    .grammar-play > :global(.grammar-notice) {
-      margin-block: auto;
-    }
-    .grammar-card-wrap {
-      align-content: start;
-    }
-    .grammar-feedback:not(.is-filled) {
-      display: none;
-    }
-    .grammar-choices {
-      display: flex;
-      flex-direction: column-reverse;
-    }
-    .forms-card {
-      display: flex;
-      flex-direction: column;
-      gap: 0.45rem;
-    }
-    .forms-prompt {
-      order: 1;
-    }
-    .forms-card .grammar-feedback-forms {
-      order: 2;
-      width: 100%;
-    }
-    .forms-row {
-      order: 3;
-    }
-    .grammar-rule {
-      min-height: 0;
-    }
+     never shifts the row under the finger or the cursor. */
+  .grammar-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-inline: var(--layout-gutter) !important;
+    padding-bottom: var(--mode-pad-bottom) !important;
+    scroll-padding-bottom: var(--mode-pad-bottom);
+  }
+  .grammar-play {
+    flex: 1 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(0.55rem, 1.6svh, 0.9rem);
+    min-height: 0;
+    margin-block-start: calc(0.55rem - clamp(3.4rem, 9vh, 5.5rem));
+  }
+  .grammar-play > :global(*) {
+    flex-shrink: 0;
+  }
+  .grammar-card-wrap,
+  .grammar-play > :global(article),
+  .grammar-play > :global(.run-result),
+  .grammar-play > :global(.grammar-notice) {
+    margin-block: auto;
+  }
+  .grammar-card-wrap {
+    align-content: start;
+  }
+  .grammar-choices {
+    display: flex;
+    flex-direction: column;
+  }
+  .forms-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+  .forms-card .grammar-feedback-forms {
+    width: 100%;
+  }
+  .grammar-rule {
+    min-height: 0;
   }
 
   /* A short landscape screen keeps the exercise compact enough that the whole answer area fits. */

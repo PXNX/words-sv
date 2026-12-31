@@ -192,11 +192,11 @@
     grid-auto-rows: max-content;
     align-content: safe center;
     justify-items: center;
-    gap: 1.1rem;
+    gap: var(--layout-gap);
     width: 100%;
-    max-width: 30rem;
+    max-width: 32rem;
     margin-inline: auto;
-    padding: clamp(2.9rem, 10vw, 3.6rem) clamp(1rem, 5vw, 2rem) clamp(1.2rem, 5vw, 2rem);
+    padding: var(--mode-pad-top) var(--layout-gutter) var(--mode-pad-bottom);
     overflow-x: hidden;
     overflow-y: auto;
     font-family: var(--font-body);

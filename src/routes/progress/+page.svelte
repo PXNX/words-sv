@@ -131,19 +131,14 @@
 </script>
 
 <section
-  class="flex-1 min-h-0 m-0 px-[clamp(1rem,5vw,2rem)] pb-[clamp(1rem,5vw,2rem)] pt-[clamp(2.9rem,10vw,3.6rem)] overflow-x-hidden overflow-y-auto bg-transparent"
+  class="progress-page hub-page"
   dir={interfaceDirection}
   lang={settings.interfaceLocale}
   aria-label={labels.title}
 >
-  <h1
-    class="m-0 text-center text-base-content font-['DM_Serif_Display',serif] text-[clamp(1.6rem,7vw,2.2rem)] font-normal tracking-[-.03em] leading-none"
-  >
-    {labels.title}
-  </h1>
+  <h1 class="hub-title">{labels.title}</h1>
 
-  <!-- A tablet or desktop shows the panels in two columns; a phone keeps the single scroll.
-       The two wrappers disappear on a phone (display:contents), so the reading order is unchanged. -->
+  <!-- A tablet or desktop shows the panels in two columns; a phone stacks the same groups in reading order. -->
   <div class="progress-columns">
     <div class="progress-col">
       <ProgressProfile />
@@ -300,42 +295,38 @@
 </section>
 
 <style>
-  /* A phone keeps the single column: the wrappers vanish from the layout entirely. */
+  .progress-page {
+    --hub-max: 76rem;
+  }
+  .progress-page > .hub-title {
+    margin-block-end: var(--layout-gap);
+  }
   .progress-columns,
   .progress-col {
-    display: contents;
+    display: grid;
+    align-content: start;
+    gap: var(--layout-gap);
+    min-width: 0;
   }
-  /* Two columns from tablet width up: the panels find a place next to each other instead of
-     trailing down one long phone column. */
+  .progress-col > :global(*) {
+    margin-top: 0 !important;
+  }
+  /* Two columns from tablet width up: profile and coach beside the streak and weekly recap. */
   @media (min-width: 900px) {
     .progress-columns {
-      display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       align-items: start;
-      column-gap: 1rem;
-      margin-top: 1.1rem;
-    }
-    .progress-col {
-      display: block;
-    }
-    .progress-col > :global(*) {
-      margin-top: 0;
-    }
-    .progress-col > :global(* + *) {
-      margin-top: 0.9rem;
-    }
-    .progress-columns > .progress-col:last-child > :global(:first-child) {
-      margin-top: 0;
+      gap: clamp(1rem, 2.2vw, 1.5rem);
     }
   }
   .progress-group {
-    margin: 1.6rem 0 0;
+    margin: 0;
     color: var(--color-accent);
     font-size: 0.84rem;
     font-weight: 900;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    text-align: center;
+    text-align: start;
   }
   .week-chart {
     margin: 0.7rem 0 0.2rem;

@@ -228,154 +228,158 @@
 </script>
 
 <main class="dictionary" dir={getTextDirection(settings.interfaceLocale)} lang={settings.interfaceLocale}>
-  <header class="dictionary-header">
-    <span class="dictionary-icon" aria-hidden="true"><IconBook /></span>
-    <div>
-      <p class="dictionary-kicker">{m.dictionary_kicker({}, locale)}</p>
-      <h1>{m.dictionary_title({}, locale)}</h1>
-      <small
-        >{index
-          ? m.dictionary_count({ count: num(index.entries.length) }, locale)
-          : loadFailed
-            ? ''
-            : m.dictionary_loading({}, locale)}</small
-      >
-    </div>
-  </header>
-
-  <label class="dictionary-search panel-play">
-    <IconSearch aria-hidden="true" />
-    <!-- svelte-ignore a11y_autofocus -->
-    <input
-      type="search"
-      bind:value={query}
-      onkeydown={onSearchKeydown}
-      placeholder={m.dictionary_search({}, locale)}
-      aria-label={m.dictionary_search({}, locale)}
-      lang={settings.lang}
-      dir={direction}
-      autocomplete="off"
-      spellcheck="false"
-      autofocus
-    />
-    <!-- Stumble on a word: one tap opens a random entry. -->
-    <button
-      type="button"
-      class="dictionary-dice"
-      onclick={() => {
-        const entry = index ? randomEntry(index.entries) : null;
-        if (entry) show(entry);
-      }}
-      aria-label={m.dictionary_random({}, locale)}
-      title={m.dictionary_random({}, locale)}><IconDice aria-hidden="true" /></button
-    >
-  </label>
-
-  <!-- The word of the day gives way while searching, so results start at the top. -->
-  {#if !query.trim()}<WordOfDay />{/if}
-
-  <!-- The results area keeps a minimum height, so typing never makes the page jump. -->
-  <section class="dictionary-results" aria-live="polite">
-    {#if loadFailed}
-      <div class="dictionary-failed" role="alert">
-        <p class="dictionary-empty">{m.dictionary_load_failed({}, locale)}</p>
-        <button
-          type="button"
-          class="btn-play btn-play-soft btn-play-sm dictionary-more"
-          onclick={() => void load(settings.lang)}>{m.dictionary_retry({}, locale)}</button
+  <div class="dictionary-shell">
+    <header class="hub-header dictionary-header">
+      <span class="dictionary-icon" aria-hidden="true"><IconBook /></span>
+      <div class="dictionary-heading">
+        <p class="hub-kicker dictionary-kicker">{m.dictionary_kicker({}, locale)}</p>
+        <h1 class="hub-title">{m.dictionary_title({}, locale)}</h1>
+        <small
+          >{index
+            ? m.dictionary_count({ count: num(index.entries.length) }, locale)
+            : loadFailed
+              ? ''
+              : m.dictionary_loading({}, locale)}</small
         >
       </div>
-    {:else if query.trim()}
-      {#if hits.length}
-        <ul>
-          {#each hits as hit, position (hit.entry.word)}
-            <li in:fly={{ y: 6, duration: ms(160), delay: ms(Math.min(position, 8) * 18), easing: cubicOut }}>
-              <!-- Hover keeps its own index for a real mouse; it never moves the keyboard's hit. -->
+    </header>
+
+    <label class="dictionary-search panel-play">
+      <IconSearch aria-hidden="true" />
+      <!-- svelte-ignore a11y_autofocus -->
+      <input
+        type="search"
+        bind:value={query}
+        onkeydown={onSearchKeydown}
+        placeholder={m.dictionary_search({}, locale)}
+        aria-label={m.dictionary_search({}, locale)}
+        lang={settings.lang}
+        dir={direction}
+        autocomplete="off"
+        spellcheck="false"
+        autofocus
+      />
+      <!-- Stumble on a word: one tap opens a random entry. -->
+      <button
+        type="button"
+        class="dictionary-dice"
+        onclick={() => {
+          const entry = index ? randomEntry(index.entries) : null;
+          if (entry) show(entry);
+        }}
+        aria-label={m.dictionary_random({}, locale)}
+        title={m.dictionary_random({}, locale)}><IconDice aria-hidden="true" /></button
+      >
+    </label>
+
+    <div class="dictionary-grid">
+      <!-- The word of the day gives way while searching, so results start at the top. -->
+      {#if !query.trim()}<div class="dictionary-aside"><WordOfDay /></div>{/if}
+
+      <!-- The results area keeps a minimum height, so typing never makes the page jump. -->
+      <section class="dictionary-results" aria-live="polite">
+        {#if loadFailed}
+          <div class="dictionary-failed" role="alert">
+            <p class="dictionary-empty">{m.dictionary_load_failed({}, locale)}</p>
+            <button
+              type="button"
+              class="btn-play btn-play-soft btn-play-sm dictionary-more"
+              onclick={() => void load(settings.lang)}>{m.dictionary_retry({}, locale)}</button
+            >
+          </div>
+        {:else if query.trim()}
+          {#if hits.length}
+            <ul>
+              {#each hits as hit, position (hit.entry.word)}
+                <li in:fly={{ y: 6, duration: ms(160), delay: ms(Math.min(position, 8) * 18), easing: cubicOut }}>
+                  <!-- Hover keeps its own index for a real mouse; it never moves the keyboard's hit. -->
+                  <button
+                    type="button"
+                    class="dictionary-hit"
+                    class:active={position === active}
+                    onclick={() => show(hit.entry)}
+                    onpointerenter={(event) => {
+                      if (event.pointerType === 'mouse') hovered = position;
+                    }}
+                    onpointerleave={() => {
+                      if (hovered === position) hovered = -1;
+                    }}
+                  >
+                    <span class="dictionary-word" lang={settings.lang} dir={direction}>{headword(hit.entry)}</span>
+                    <span class="dictionary-level">{hit.entry.level.toUpperCase()}</span>
+                    <small lang={settings.lang} dir={direction}
+                      >{hit.match === 'form'
+                        ? m.dictionary_form({ form: query.trim() }, locale)
+                        : hit.entry.definition}</small
+                    >
+                  </button>
+                </li>
+              {/each}
+            </ul>
+          {:else if index}
+            <p class="dictionary-empty">{m.dictionary_none({}, locale)}</p>
+          {/if}
+        {:else}
+          {#if recentEntries.length}
+            <h2>{m.dictionary_recent({}, locale)}</h2>
+            <div class="dictionary-recent">
+              {#each recentEntries as entry (entry.word)}<button
+                  type="button"
+                  onclick={() => show(entry)}
+                  lang={settings.lang}
+                  dir={direction}>{entry.spelling}</button
+                >{/each}
+            </div>
+          {/if}
+          <!-- Without a query the whole dictionary can be browsed, one level at a time. -->
+          <h2>{m.dictionary_browse({}, locale)}</h2>
+          <div class="dictionary-levels" role="group" aria-label={m.dictionary_browse({}, locale)}>
+            {#each vocabularyLevels as entry (entry)}
               <button
                 type="button"
-                class="dictionary-hit"
-                class:active={position === active}
-                onclick={() => show(hit.entry)}
-                onpointerenter={(event) => {
-                  if (event.pointerType === 'mouse') hovered = position;
+                class="dictionary-level-chip"
+                class:active={browseLevel === entry}
+                aria-pressed={browseLevel === entry}
+                onclick={() => {
+                  browseLevel = browseLevel === entry ? null : entry;
+                  browseShown = 60;
                 }}
-                onpointerleave={() => {
-                  if (hovered === position) hovered = -1;
-                }}
+                onkeydown={(event) => onLevelKeydown(event, entry)}>{entry.toUpperCase()}</button
               >
-                <span class="dictionary-word" lang={settings.lang} dir={direction}>{headword(hit.entry)}</span>
-                <span class="dictionary-level">{hit.entry.level.toUpperCase()}</span>
-                <small lang={settings.lang} dir={direction}
-                  >{hit.match === 'form'
-                    ? m.dictionary_form({ form: query.trim() }, locale)
-                    : hit.entry.definition}</small
-                >
-              </button>
-            </li>
-          {/each}
-        </ul>
-      {:else if index}
-        <p class="dictionary-empty">{m.dictionary_none({}, locale)}</p>
-      {/if}
-    {:else}
-      {#if recentEntries.length}
-        <h2>{m.dictionary_recent({}, locale)}</h2>
-        <div class="dictionary-recent">
-          {#each recentEntries as entry (entry.word)}<button
-              type="button"
-              onclick={() => show(entry)}
-              lang={settings.lang}
-              dir={direction}>{entry.spelling}</button
-            >{/each}
-        </div>
-      {/if}
-      <!-- Without a query the whole dictionary can be browsed, one level at a time. -->
-      <h2>{m.dictionary_browse({}, locale)}</h2>
-      <div class="dictionary-levels" role="group" aria-label={m.dictionary_browse({}, locale)}>
-        {#each vocabularyLevels as entry (entry)}
-          <button
-            type="button"
-            class="dictionary-level-chip"
-            class:active={browseLevel === entry}
-            aria-pressed={browseLevel === entry}
-            onclick={() => {
-              browseLevel = browseLevel === entry ? null : entry;
-              browseShown = 60;
-            }}
-            onkeydown={(event) => onLevelKeydown(event, entry)}>{entry.toUpperCase()}</button
-          >
-        {/each}
-      </div>
-      {#if browseLevel && index}
-        {@const browsing = byLevel(index.entries, browseLevel, browseShown)}
-        <p class="dictionary-browse-note">
-          {m.dictionary_browse_note({ shown: num(browsing.list.length), total: num(browsing.total) }, locale)}
-        </p>
-        <ul>
-          {#each browsing.list as entry, at (entry.word)}
-            <li in:fly={{ y: 6, duration: ms(160), delay: ms(Math.min(at, 8) * 18), easing: cubicOut }}>
-              <button type="button" class="dictionary-hit" onclick={() => show(entry)}>
-                <span class="dictionary-word" lang={settings.lang} dir={direction}>{headword(entry)}</span>
-                <span class="dictionary-level">{entry.level.toUpperCase()}</span>
-                <small lang={settings.lang} dir={direction}>{entry.definition}</small>
-              </button>
-            </li>
-          {/each}
-        </ul>
-        {#if browsing.list.length < browsing.total}
-          <button
-            type="button"
-            class="btn-play btn-play-soft btn-play-sm dictionary-more"
-            onclick={() => (browseShown += 60)}
-            >{m.dictionary_more_words(
-              { count: num(Math.min(60, browsing.total - browsing.list.length)) },
-              locale,
-            )}</button
-          >
+            {/each}
+          </div>
+          {#if browseLevel && index}
+            {@const browsing = byLevel(index.entries, browseLevel, browseShown)}
+            <p class="dictionary-browse-note">
+              {m.dictionary_browse_note({ shown: num(browsing.list.length), total: num(browsing.total) }, locale)}
+            </p>
+            <ul>
+              {#each browsing.list as entry, at (entry.word)}
+                <li in:fly={{ y: 6, duration: ms(160), delay: ms(Math.min(at, 8) * 18), easing: cubicOut }}>
+                  <button type="button" class="dictionary-hit" onclick={() => show(entry)}>
+                    <span class="dictionary-word" lang={settings.lang} dir={direction}>{headword(entry)}</span>
+                    <span class="dictionary-level">{entry.level.toUpperCase()}</span>
+                    <small lang={settings.lang} dir={direction}>{entry.definition}</small>
+                  </button>
+                </li>
+              {/each}
+            </ul>
+            {#if browsing.list.length < browsing.total}
+              <button
+                type="button"
+                class="btn-play btn-play-soft btn-play-sm dictionary-more"
+                onclick={() => (browseShown += 60)}
+                >{m.dictionary_more_words(
+                  { count: num(Math.min(60, browsing.total - browsing.list.length)) },
+                  locale,
+                )}</button
+              >
+            {/if}
+          {/if}
         {/if}
-      {/if}
-    {/if}
-  </section>
+      </section>
+    </div>
+  </div>
 </main>
 
 <BottomSheet bind:open title={chosen ? headword(chosen) : ''}>
@@ -438,27 +442,51 @@
     min-height: 0;
     overflow-y: auto;
     width: 100%;
-    max-width: 40rem;
-    margin-inline: auto;
-    padding: clamp(3.2rem, 10vw, 3.8rem) clamp(1rem, 5vw, 2rem) 2rem;
-    display: grid;
-    align-content: start;
-    gap: 0.9rem;
+    padding: var(--layout-top) max(var(--layout-gutter), calc((100% - 72rem) / 2)) var(--layout-bottom);
     font-family: 'DM Sans', sans-serif;
   }
-  /* A desktop has the room: the dictionary spreads out and its hits read in two columns. */
+  .dictionary-shell {
+    display: grid;
+    align-content: start;
+    gap: var(--layout-gap);
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+  }
+  .dictionary-grid {
+    display: grid;
+    align-items: start;
+    gap: var(--layout-gap);
+    min-width: 0;
+  }
+  .dictionary-aside {
+    display: grid;
+    gap: var(--layout-gap);
+    min-width: 0;
+  }
+  /* A desktop has room for the word of the day beside the results and two result columns. */
   @media (min-width: 900px) {
-    .dictionary {
-      max-width: 52rem;
+    .dictionary-grid:has(.dictionary-aside) {
+      grid-template-columns: minmax(16rem, 19rem) minmax(0, 1fr);
+    }
+    .dictionary-aside {
+      position: sticky;
+      top: 4.6rem;
     }
     .dictionary-results ul {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+      column-gap: 0.5rem;
     }
   }
   .dictionary-header {
     display: flex;
     align-items: center;
-    gap: 0.8rem;
+    gap: 0.85rem;
+  }
+  .dictionary-heading {
+    display: grid;
+    gap: 0.12rem;
+    min-width: 0;
   }
   .dictionary-icon {
     display: grid;
@@ -491,21 +519,10 @@
   }
   .dictionary-kicker {
     margin: 0;
-    color: #a45e38;
-    font-size: 0.8125rem;
-    font-weight: 900;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    color: var(--clay-text);
   }
   :global(html.dark) .dictionary-kicker {
     color: #e6a527;
-  }
-  .dictionary-header h1 {
-    margin: 0;
-    font-family: 'DM Serif Display', serif;
-    font-size: 1.8rem;
-    font-weight: 400;
-    line-height: 1.05;
   }
   .dictionary-header small {
     font-size: 0.84rem;
@@ -514,7 +531,7 @@
   }
   .dictionary-search {
     position: sticky;
-    top: 0;
+    top: 0.5rem;
     z-index: 2;
     display: flex;
     align-items: center;
@@ -824,18 +841,9 @@
   }
   /* Tablets and desktops: wider page, and the hits in two columns instead of one long list. */
   @media (min-width: 900px) {
-    .dictionary {
-      max-width: 52rem;
-    }
     .dictionary-results ul {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
       column-gap: 0.5rem;
-    }
-  }
-  /* Very large screens have the room for a wider page and longer result rows. */
-  @media (min-width: 1600px) {
-    .dictionary {
-      max-width: 64rem;
     }
   }
   @media (pointer: coarse), (max-width: 720px), (max-height: 520px) {

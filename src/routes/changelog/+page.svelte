@@ -94,10 +94,11 @@
 
 <style>
   .changelog-page {
+    --hub-max: 56rem;
     flex: 1 1 auto;
     min-height: 0;
     width: 100%;
-    padding: clamp(1.1rem, 4vw, 2.2rem) clamp(1rem, 4.5vw, 2.6rem) 2rem;
+    padding: var(--layout-top) max(var(--layout-gutter), calc((100% - var(--hub-max)) / 2)) var(--layout-bottom);
     overflow-x: clip;
     overflow-y: auto;
     color: var(--text);
@@ -105,10 +106,8 @@
   }
   .changelog-inner {
     display: grid;
-    gap: 1rem;
+    gap: var(--layout-gap);
     width: 100%;
-    max-width: 52rem;
-    margin-inline: auto;
   }
   .changelog-header {
     display: grid;
@@ -128,7 +127,7 @@
     margin: 0;
     color: var(--text);
     font-family: var(--font-display);
-    font-size: clamp(2rem, 7vw, 2.8rem);
+    font-size: var(--layout-title);
     font-weight: 400;
     letter-spacing: -0.03em;
     line-height: 1;

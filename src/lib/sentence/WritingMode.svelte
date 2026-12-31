@@ -187,7 +187,7 @@
   });
 </script>
 
-<section class="writing-view" aria-labelledby="writing-title" bind:this={view}>
+<section class="writing-view mode-page" aria-labelledby="writing-title" bind:this={view}>
   <header class="writing-header">
     <h1 id="writing-title">{title}</h1>
     <WritingHud />
@@ -318,32 +318,39 @@
   /* The shell is a fixed-height flex column that hides overflow, so the page itself has to scroll. The
      desk takes the height that is left, and the writing page grows with it. */
   .writing-view {
+    --writing-max: 38rem;
     display: flex;
     flex-direction: column;
-    flex: 1;
-    gap: 0.6rem;
+    flex: 1 1 auto;
+    gap: var(--mode-gap);
     width: 100%;
     min-height: 0;
     margin: 0 auto;
-    padding: 0.4rem clamp(0.7rem, 3vw, 1.4rem) clamp(0.9rem, 3vw, 1.4rem);
     overflow-x: hidden;
     overflow-y: auto;
   }
-  /* Beside the round corner buttons, never under them. */
+  @media (min-width: 1024px) {
+    .writing-view {
+      --writing-max: 44rem;
+    }
+  }
   .writing-header {
     display: flex;
     flex: none;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: center;
     gap: 0.6rem;
-    min-height: 2.8rem;
-    padding-inline: 2.8rem;
+    width: min(100%, var(--writing-max));
+    margin-inline: auto;
+    min-height: 2.2rem;
+    padding-inline: 0;
   }
   h1 {
     margin: 0;
     color: var(--color-base-content);
     font-family: var(--font-display);
-    font-size: clamp(1.4rem, 6vw, 2rem);
+    font-size: var(--layout-title);
     font-weight: 400;
     letter-spacing: -0.02em;
     line-height: 1.05;
@@ -353,8 +360,8 @@
     display: flex;
     flex: 1 0 auto;
     flex-direction: column;
-    gap: 0.8rem;
-    width: min(100%, 44rem);
+    gap: var(--mode-gap);
+    width: min(100%, var(--writing-max));
     margin-inline: auto;
   }
   /* The sheet takes the height that is left over. */
@@ -369,8 +376,8 @@
   .links {
     display: flex;
     gap: 0.4rem;
-    margin-inline: -0.75rem;
-    padding: 0.25rem 0.75rem 0.35rem;
+    margin-inline: calc(var(--layout-gutter) * -1);
+    padding: 0.25rem var(--layout-gutter) 0.35rem;
     overflow-x: auto;
     scrollbar-width: none;
   }
@@ -411,10 +418,18 @@
   }
 
   .writing-actions {
+    position: sticky;
+    inset-block-end: 0;
+    z-index: 2;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 0.6rem;
+    padding-block: 0.5rem max(0.4rem, env(safe-area-inset-bottom, 0px));
+    background: linear-gradient(transparent, var(--writing-wall, #ede4d5) 0.55rem);
+  }
+  :global(html.dark) .writing-actions {
+    --writing-wall: #213a5d;
   }
   .writing-actions .btn-play {
     min-height: 3rem;
@@ -452,8 +467,8 @@
   .writing-end {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 1.1rem;
-    width: min(100%, 34rem);
+    gap: var(--mode-gap);
+    width: min(100%, var(--writing-max));
     margin-inline: auto;
     outline: none;
   }

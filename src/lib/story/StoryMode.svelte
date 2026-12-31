@@ -1371,13 +1371,15 @@
     min-height: 0;
     display: flex;
     flex-direction: column;
-    gap: 0.65rem;
-    padding: clamp(0.6rem, 3vw, 1rem) clamp(0.7rem, 3.4vw, 1.2rem) clamp(0.7rem, 3vw, 1rem);
+    gap: var(--mode-gap);
+    width: 100%;
+    max-width: calc(44rem + var(--layout-gutter) + var(--layout-gutter));
+    margin-inline: auto;
+    padding: var(--mode-pad-top) var(--layout-gutter) var(--mode-pad-bottom);
   }
   .story-header {
     display: grid;
     gap: 0.2rem;
-    padding-top: 0.15rem;
     text-align: center;
   }
   .story-header :global(.run-hud) {
@@ -1390,8 +1392,11 @@
     min-height: 0;
     display: grid;
     align-content: safe center;
-    gap: 0.9rem;
-    padding: 3.4rem 0.9rem 1.2rem;
+    gap: var(--mode-gap);
+    width: 100%;
+    max-width: calc(44rem + var(--layout-gutter) + var(--layout-gutter));
+    margin-inline: auto;
+    padding: var(--mode-pad-top) var(--layout-gutter) var(--mode-pad-bottom);
     overflow-y: auto;
   }
   .story-end .story-header {
@@ -1421,11 +1426,12 @@
     width: 1rem;
     height: 1rem;
   }
-  /* As high as the round buttons beside it, so a long title starts below them. */
+  @media (pointer: coarse), (max-width: 720px), (max-height: 520px) {
+    .story-auto-read {
+      inset-inline-end: calc(0.62rem + 2.75rem + 0.45rem);
+    }
+  }
   .story-header p {
-    display: grid;
-    place-content: center;
-    min-height: 1.9rem;
     margin: 0;
     color: #a45e38;
     font-family: 'DM Sans', sans-serif;
@@ -2093,8 +2099,17 @@
       display: none;
     }
     .story-view > .story-header h1 {
-      padding-inline: 2.4rem 4.8rem;
       font-size: 1.3rem;
+    }
+  }
+  @media (max-height: 520px) {
+    .story-view {
+      overflow-y: auto;
+    }
+    .story-transcript {
+      flex: 0 0 auto;
+      min-height: 6rem;
+      overflow-y: visible;
     }
   }
   .story-finished {

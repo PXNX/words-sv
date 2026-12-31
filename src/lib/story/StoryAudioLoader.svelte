@@ -125,7 +125,7 @@
     width: 100%;
     display: grid;
     place-items: center;
-    padding: 3.4rem 0.9rem 0.9rem;
+    padding: var(--mode-pad-top) var(--layout-gutter) var(--mode-pad-bottom);
     overflow-y: auto;
   }
   .story-loader-card {

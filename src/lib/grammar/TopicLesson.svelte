@@ -52,11 +52,11 @@
   .lesson {
     display: flex;
     flex-direction: column;
-    gap: 0.8rem;
-    width: min(100%, 32rem);
+    gap: var(--mode-gap);
+    width: min(100%, var(--grammar-max, 36rem));
     flex: 1 0 auto;
     margin-inline: auto;
-    padding: 3.6rem 1rem 0;
+    padding: 0;
   }
   .page {
     display: grid;
@@ -170,10 +170,15 @@
   .go {
     position: sticky;
     inset-block-end: 0;
+    z-index: 2;
     display: flex;
     gap: 0.6rem;
     margin-block-start: auto;
-    padding-block: 1rem;
+    padding-block: 1rem max(0.5rem, env(safe-area-inset-bottom, 0px));
+    background: linear-gradient(transparent, var(--lesson-wall, #ede4d5) 45%);
+  }
+  :global(html.dark) .go {
+    --lesson-wall: #213a5d;
   }
   .start {
     flex: 1;

@@ -15,27 +15,16 @@
 </svelte:head>
 
 <!-- The legal pages are written in English for every interface language; German law still governs them. -->
-<section
-  class="legal-page flex-1 min-h-0 m-0 px-[clamp(1rem,5vw,2rem)] pb-[clamp(1rem,5vw,2rem)] pt-[clamp(2.9rem,10vw,3.6rem)] overflow-x-hidden overflow-y-auto bg-transparent"
-  {lang}
-  dir="ltr"
-  aria-label={title}
->
-  <p class="m-0 text-center text-accent text-[.8125rem] font-black tracking-[.14em] uppercase">{kicker}</p>
-  <h1
-    class="m-0 mt-[.2rem] text-center text-base-content font-['DM_Serif_Display',serif] text-[clamp(1.7rem,7vw,2.4rem)] font-normal tracking-[-.03em] leading-none"
-  >
-    {title}
-  </h1>
-  <article class="panel-play mt-[1.2rem] mx-auto max-w-[40rem] px-[clamp(.9rem,4vw,1.4rem)] py-4">
+<section class="hub-page legal-page" {lang} dir="ltr" aria-label={title}>
+  <header class="hub-header">
+    <p class="hub-kicker">{kicker}</p>
+    <h1 class="hub-title">{title}</h1>
+  </header>
+  <article class="panel-play legal-article">
     {@render children()}
     <p class="legal-updated" lang="en">Last updated: {operator.updated}</p>
   </article>
-  <nav
-    class="mt-4 flex flex-wrap justify-center gap-x-4 gap-y-2 text-[.84rem] font-extrabold"
-    aria-label="Legal"
-    lang="en"
-  >
+  <nav class="legal-nav" aria-label="Legal" lang="en">
     <a href="/imprint">Legal notice</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/withdrawal"
       >Withdrawal</a
     >
@@ -43,6 +32,33 @@
 </section>
 
 <style>
+  .legal-page {
+    --hub-max: 48rem;
+    display: grid;
+    align-content: start;
+    gap: var(--layout-gap);
+  }
+  .legal-article {
+    padding: clamp(1rem, 3.2vw, 1.5rem);
+  }
+  .legal-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    font-size: 0.84rem;
+    font-weight: 800;
+  }
+  .legal-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--color-base-content);
+    opacity: 0.75;
+  }
+  .legal-nav a:hover {
+    opacity: 1;
+    text-decoration: underline;
+  }
   .legal-page :global(h2) {
     margin: 1.1rem 0 0.35rem;
     color: var(--color-base-content);

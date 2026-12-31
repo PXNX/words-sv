@@ -227,18 +227,18 @@
     display: grid;
     grid-auto-rows: max-content;
     align-content: start;
-    gap: 1rem;
-    padding: clamp(2.9rem, 10vw, 3.6rem) clamp(1rem, 5vw, 2rem) clamp(1.2rem, 5vw, 2rem);
+    gap: var(--layout-gap);
+    padding: var(--layout-top) max(var(--layout-gutter), calc((100% - 68rem) / 2)) var(--layout-bottom);
     overflow-x: hidden;
     overflow-y: auto;
     font-family: var(--font-body);
   }
   .profile-title {
     margin: 0;
-    text-align: center;
+    text-align: start;
     color: var(--text);
     font-family: var(--font-display);
-    font-size: clamp(1.6rem, 7vw, 2.2rem);
+    font-size: var(--layout-title);
     font-weight: 400;
     letter-spacing: -0.03em;
     line-height: 1;
@@ -258,8 +258,9 @@
   .profile-card {
     position: relative;
     display: grid;
-    gap: 0.6rem;
-    padding: 0.9rem 0.95rem 1rem;
+    gap: 0.7rem;
+    padding: 1rem;
+    min-width: 0;
   }
   /* Pro members get a warmer, gold-trimmed card; it is only a look, nothing moves. */
   .profile-card.pro {

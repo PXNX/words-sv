@@ -24,6 +24,20 @@
     { href: '/progress', label: m.dock_progress({}, locale), icon: IconProgress },
     { href: '/settings', label: m.dock_settings({}, locale), icon: IconSettings },
   ]);
+  function activeTab(href: string, current: string): boolean {
+    if (href === current) return true;
+    if (href === '/settings')
+      return (
+        current.startsWith('/settings') ||
+        current === '/profile' ||
+        current === '/changelog' ||
+        current === '/docs' ||
+        current.startsWith('/docs/') ||
+        ['/imprint', '/privacy', '/terms', '/withdrawal', '/credits'].includes(current)
+      );
+    if (href === '/progress') return current === '/insights';
+    return false;
+  }
   // Read again on every page change: a finished round elsewhere may have cleared or added reviews.
   const due = $derived.by(() => {
     void path;
@@ -34,7 +48,11 @@
 <nav class="app-dock" aria-label={m.dock_nav({}, locale)}>
   {#each tabs as tab (tab.href)}
     {@const Icon = tab.icon}
-    <a href={tab.href} class:current={path === tab.href} aria-current={path === tab.href ? 'page' : undefined}>
+    <a
+      href={tab.href}
+      class:current={activeTab(tab.href, path)}
+      aria-current={activeTab(tab.href, path) ? 'page' : undefined}
+    >
       <span class="dock-icon"
         ><Icon aria-hidden="true" />{#if tab.href === '/repeat' && due > 0}<b class="dock-badge"
             >{due > 99 ? '99+' : num(due)}</b

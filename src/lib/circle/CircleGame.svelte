@@ -961,18 +961,10 @@
           {/each}
         </div>
       </div>
-      <div
-        class="absolute z-[2] w-[13px] h-[13px] border-primary [border-style:solid] pointer-events-none top-[7px] left-[7px] [border-width:2px_0_0_2px]"
-      ></div>
-      <div
-        class="absolute z-[2] w-[13px] h-[13px] border-primary [border-style:solid] pointer-events-none top-[7px] right-[7px] [border-width:2px_2px_0_0]"
-      ></div>
-      <div
-        class="absolute z-[2] w-[13px] h-[13px] border-primary [border-style:solid] pointer-events-none bottom-[7px] left-[7px] [border-width:0_0_2px_2px]"
-      ></div>
-      <div
-        class="absolute z-[2] w-[13px] h-[13px] border-primary [border-style:solid] pointer-events-none right-[7px] bottom-[7px] [border-width:0_2px_2px_0]"
-      ></div>
+      <div class="circle-reg circle-reg-tl"></div>
+      <div class="circle-reg circle-reg-tr"></div>
+      <div class="circle-reg circle-reg-bl"></div>
+      <div class="circle-reg circle-reg-br"></div>
     </div>
 
     <div
@@ -1228,7 +1220,11 @@
     display: flex;
     flex-direction: column;
     flex: 1 1 auto;
+    min-width: 0;
     min-height: 0;
+    padding-block-start: var(--mode-pad-top);
+    overflow-x: hidden;
+    overflow-y: auto;
   }
   /* The content rows keep their own stacking context above the stage background. */
   .circle-board-area,
@@ -1240,10 +1236,13 @@
   }
 
   .circle-board-area {
+    --board-pad-block: clamp(0.35rem, 1.2vw, 0.65rem);
     display: flex;
     flex-direction: column;
     gap: 0.4rem;
-    padding: clamp(0.35rem, 1.6vw, 0.7rem);
+    min-width: 0;
+    padding-block: var(--board-pad-block);
+    padding-inline: var(--layout-gutter);
     background-color: color-mix(in oklch, #ede4d5 52%, transparent);
     background-image:
       linear-gradient(rgba(23, 42, 69, 0.022) 1px, transparent 1px),
@@ -1258,26 +1257,64 @@
       linear-gradient(90deg, rgba(255, 253, 247, 0.028) 1px, transparent 1px);
     border-bottom-color: color-mix(in oklch, var(--sun) 55%, transparent);
   }
+  .circle-reg {
+    position: absolute;
+    z-index: 2;
+    width: 13px;
+    height: 13px;
+    border: 0 solid var(--color-primary);
+    pointer-events: none;
+  }
+  .circle-reg-tl,
+  .circle-reg-tr {
+    top: calc(var(--board-pad-block) + 1px);
+  }
+  .circle-reg-bl,
+  .circle-reg-br {
+    bottom: calc(var(--board-pad-block) + 1px);
+  }
+  .circle-reg-tl,
+  .circle-reg-bl {
+    inset-inline-start: max(calc(var(--layout-gutter) + 1px), calc(50% - 20rem + 1px));
+  }
+  .circle-reg-tr,
+  .circle-reg-br {
+    inset-inline-end: max(calc(var(--layout-gutter) + 1px), calc(50% - 20rem + 1px));
+  }
+  .circle-reg-tl,
+  .circle-reg-tr {
+    border-block-start-width: 2px;
+  }
+  .circle-reg-bl,
+  .circle-reg-br {
+    border-block-end-width: 2px;
+  }
+  .circle-reg-tl,
+  .circle-reg-bl {
+    border-inline-start-width: 2px;
+  }
+  .circle-reg-tr,
+  .circle-reg-br {
+    border-inline-end-width: 2px;
+  }
 
-  /* ---- Points and the words still missing, between the corner buttons ------------------ */
+  /* ---- Points and the words still missing, below the corner buttons -------------------- */
   .circle-top {
     position: relative;
     z-index: 1;
     display: grid;
     flex: none;
     justify-items: center;
-    gap: 0.45rem;
-    padding: 1.1rem 0.8rem 0.45rem;
-  }
-  /* On a phone the score line goes below the corner buttons, so a combo has room beside it. */
-  @media (max-width: 40rem) {
-    .circle-top {
-      gap: 1.1rem;
-    }
+    gap: 0.55rem;
+    padding-block: 0 0.45rem;
+    padding-inline: var(--layout-gutter);
   }
 
   /* The squares grow with the free space, so a small crossword does not get lost on the board. */
   .board-frame {
+    width: 100%;
+    max-width: 40rem;
+    margin-inline: auto;
     container-type: size;
   }
   [data-circle-grid] {
@@ -1347,8 +1384,8 @@
 
   .cell-number {
     position: absolute;
-    top: 1px;
-    left: 2px;
+    inset-block-start: 1px;
+    inset-inline-start: 2px;
     z-index: 2;
     color: rgba(23, 42, 69, 0.55);
     font-family: 'DM Sans', sans-serif;
@@ -1397,6 +1434,7 @@
 
   /* ---- Clue slip / index card -------------------------------------------------------- */
   .circle-selection {
+    padding-inline: var(--layout-gutter);
     background:
       linear-gradient(90deg, transparent, rgba(23, 42, 69, 0.025) 22%, rgba(23, 42, 69, 0.025) 78%, transparent),
       color-mix(in oklch, #fffdf7 88%, transparent);
@@ -1407,6 +1445,7 @@
       color-mix(in oklch, #172a45 90%, transparent);
   }
   .clue-card {
+    width: min(100%, 36rem);
     border: 1.5px solid rgba(23, 42, 69, 0.25);
     border-radius: 10px 8px 11px 7px / 8px 11px 7px 10px;
     background: linear-gradient(180deg, rgba(255, 253, 247, 0.96), rgba(255, 253, 247, 0.82));
@@ -1421,7 +1460,8 @@
   .clue-card::before {
     content: '';
     position: absolute;
-    inset: 4px -4px -4px 4px;
+    inset-block: 4px -4px;
+    inset-inline: 4px -4px;
     z-index: -1;
     border: 1px solid rgba(23, 42, 69, 0.16);
     border-radius: inherit;
@@ -1527,7 +1567,8 @@
     display: grid;
     align-content: center;
     min-height: 0;
-    padding: 0.6rem 0.8rem max(0.9rem, env(safe-area-inset-bottom));
+    padding-block: 0.5rem max(0.9rem, var(--mode-pad-bottom));
+    padding-inline: var(--layout-gutter);
     overflow-y: auto;
   }
   .round-time {
@@ -1539,6 +1580,10 @@
 
   /* ---- Keyboard / wheel trays -------------------------------------------------------- */
   .circle-keyboard {
+    grid-template-columns: minmax(0, 38rem);
+    justify-content: center;
+    padding-inline: var(--layout-gutter);
+    padding-block-end: max(0.65rem, var(--mode-pad-bottom));
     background: color-mix(in oklch, #fffdf7 92%, transparent);
   }
   :global(html.dark) .circle-keyboard {
@@ -1550,7 +1595,8 @@
   }
   .definitions-hint {
     justify-self: end;
-    margin: 0 0.8rem 0.5rem;
+    margin-block: 0 0.5rem;
+    margin-inline: 0 0.8rem;
   }
   /* The letters stand a little outside the drawing's box, so it stays smaller than its tray. */
   .circle-wheel {
@@ -1562,14 +1608,14 @@
   .wheel-start,
   .wheel-end {
     position: absolute;
-    inset-block-end: 0.7rem;
+    inset-block-end: max(0.7rem, var(--mode-pad-bottom));
     z-index: 2;
   }
   .wheel-start {
-    inset-inline-start: 0.7rem;
+    inset-inline-start: max(0.7rem, calc(50% - 15rem));
   }
   .wheel-end {
-    inset-inline-end: 0.7rem;
+    inset-inline-end: max(0.7rem, calc(50% - 15rem));
   }
   /* On the narrowest phones the outer letters need the corners, so the icons have to do. */
   @media (max-width: 24rem) {

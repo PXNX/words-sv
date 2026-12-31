@@ -591,9 +591,13 @@
     display: grid;
     grid-template-rows: auto 1fr auto;
     align-content: stretch;
-    gap: clamp(0.75rem, 2.8vw, 1.2rem);
+    gap: var(--mode-gap);
+    width: 100%;
+    max-width: 38rem;
     min-height: 100%;
-    padding: clamp(1.25rem, 7svh, 4rem) clamp(0.8rem, 3vw, 1.25rem) clamp(1rem, 3vw, 1.5rem);
+    margin-inline: auto;
+    padding-block: var(--mode-pad-top) var(--mode-pad-bottom);
+    padding-inline: var(--layout-gutter);
   }
   .wordle-head,
   .wordle-play,
@@ -848,26 +852,33 @@
   .wordle-keys > :global(.wordle-keyboard) {
     width: 100%;
   }
-  /* On a bigger sheet the head moves up between the corner buttons and the keys are taller. */
+  /* On a bigger sheet the board gets more room. */
   @container wordle (min-width: 40rem) {
     .wordle-inner {
       --board-room: calc(100cqb - 29.4rem);
-      padding-block-start: 0.7rem;
     }
   }
   /* A wide but low one has no height for both: the keys go beside the board instead of under it. */
-  @container wordle (min-width: 44rem) and (max-height: 44rem) {
+  @container wordle (min-width: 36rem) and (max-height: 44rem) {
     .wordle-inner {
-      --board-room: calc(100cqb - 11.5rem);
+      --board-room: calc(100cqb - 12.5rem);
+      max-width: 56rem;
       grid-template-columns: auto minmax(0, 1fr);
       grid-template-rows: auto 1fr;
-      column-gap: clamp(1.2rem, 4cqi, 3rem);
+      gap: 0.5rem clamp(1.2rem, 4cqi, 3rem);
+      padding-block-end: max(0.35rem, env(safe-area-inset-bottom, 0px));
     }
     .wordle-head {
       grid-column: 1 / -1;
     }
     .wordle-keys {
       align-content: center;
+    }
+    .wordle-play {
+      gap: 0.45rem;
+    }
+    .wordle-notice {
+      min-height: 0;
     }
   }
   /* A small phone keeps the end of a round on one screen without the chart. */

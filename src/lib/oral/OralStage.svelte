@@ -120,15 +120,12 @@
   .oral-top {
     display: grid;
     gap: 0.45rem;
-    padding: 0.62rem 0.9rem 0;
+    padding: var(--mode-pad-top) var(--layout-gutter) 0;
   }
-  /* In line with the home button at the start and the settings at the end. */
   .oral-name {
     display: grid;
     place-content: center;
-    min-height: 2.2rem;
     margin: 0;
-    padding-inline: 2.9rem;
     color: var(--text);
     font-size: var(--text-xs);
     font-weight: 900;
@@ -142,8 +139,8 @@
     display: grid;
     justify-items: center;
     gap: 0.35rem;
-    width: min(100% - 1.8rem, 34rem);
-    margin: 0.9rem auto 0;
+    width: min(calc(100% - var(--layout-gutter) - var(--layout-gutter)), 38rem);
+    margin: var(--mode-gap) auto 0;
     padding: clamp(0.8rem, 3.4vw, 1.2rem) clamp(0.9rem, 4vw, 1.5rem);
     border: 2px solid var(--play-line);
     border-radius: 1.5rem 1.3rem 1.6rem 1.25rem;
@@ -172,8 +169,12 @@
     flex: 1 1 0;
     grid-template: minmax(0, 1fr) / minmax(0, 1fr);
     place-items: end center;
+    width: 100%;
+    max-width: 44rem;
     min-height: 8rem;
+    margin-inline: auto;
     padding-block-start: 1rem;
+    padding-inline: var(--layout-gutter);
   }
   .oral-who {
     position: relative;
@@ -223,7 +224,7 @@
     display: grid;
     gap: 0.6rem;
     justify-items: center;
-    padding: 0.9rem 1rem calc(1rem + env(safe-area-inset-bottom, 0px));
+    padding: 0.9rem var(--layout-gutter) var(--mode-pad-bottom);
     border-block-start: 3px solid var(--play-line);
     border-radius: 1.8rem 1.8rem 0 0;
     background: var(--surface);
@@ -233,7 +234,10 @@
     display: grid;
     flex: 1 1 auto;
     align-content: center;
-    padding: 0.8rem 0.9rem 1.2rem;
+    width: 100%;
+    max-width: calc(44rem + var(--layout-gutter) + var(--layout-gutter));
+    margin-inline: auto;
+    padding: 0.8rem var(--layout-gutter) var(--mode-pad-bottom);
   }
   @keyframes oral-hop {
     30% {
@@ -270,6 +274,18 @@
     .oral-floor {
       min-height: 6rem;
       padding-block-start: 0.8rem;
+    }
+  }
+  @media (max-height: 620px) {
+    .oral-bubble {
+      margin-block-start: 0.4rem;
+    }
+    .oral-floor {
+      min-height: 4.5rem;
+    }
+    .oral-deck {
+      gap: 0.45rem;
+      padding-block-start: 0.7rem;
     }
   }
   @media (prefers-reduced-motion: reduce) {

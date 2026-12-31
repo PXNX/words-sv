@@ -95,15 +95,23 @@
   const isHome = $derived(routePath === '/');
   const isListPage = $derived(
     routePath === '/settings' ||
+      routePath === '/settings/voices' ||
       routePath === '/progress' ||
       routePath === '/repeat' ||
       routePath === '/dictionary' ||
       routePath === '/insights' ||
       routePath === '/profile' ||
-      routePath === '/changelog',
+      routePath === '/changelog' ||
+      routePath === '/docs' ||
+      routePath.startsWith('/docs/') ||
+      routePath === '/imprint' ||
+      routePath === '/privacy' ||
+      routePath === '/terms' ||
+      routePath === '/withdrawal' ||
+      routePath === '/credits',
   );
   // The hub pages share the dock; inside a mode the corner's home button leads back instead.
-  const isHub = $derived(isHome || (isListPage && routePath !== '/insights'));
+  const isHub = $derived(isHome || isListPage);
   // A game opened from Telegram's Play button stays that game: no way out into the rest of the app.
   const fromTelegramGame = $derived(Boolean(groupGame.session));
   // The first run's introduction takes the whole sheet: no dock, nothing else to tap.

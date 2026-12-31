@@ -312,23 +312,25 @@
 <style>
   /* The section paints the wall base colour and its table. */
   .pairs-page {
-    --pad: clamp(0.8rem, 3vw, 1.25rem);
     position: relative;
     isolation: isolate;
     container: pairs / inline-size;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-rows: auto minmax(min-content, 1fr) auto;
     flex: 1;
+    min-width: 0;
     min-height: 0;
-    gap: 0.8rem;
-    padding: 0.95rem var(--pad) clamp(0.8rem, 2.4svh, 1.4rem);
+    gap: var(--mode-gap);
+    padding-block: var(--mode-pad-top) var(--mode-pad-bottom);
+    padding-inline: var(--layout-gutter);
     overflow-x: hidden;
     overflow-y: auto;
   }
   .pairs-empty {
     grid-row: 2;
     place-self: center;
+    width: min(100%, 28rem);
     padding: 1.25rem;
     color: var(--clay-text);
     font-size: 0.9rem;
@@ -338,8 +340,9 @@
   .pairs-over {
     grid-row: 1 / -1;
     display: grid;
+    justify-items: center;
     align-content: center;
-    padding-block: 2rem 1rem;
+    padding-block: 0.5rem;
   }
   .pairs-recap {
     margin: 0;
@@ -351,12 +354,6 @@
     display: grid;
     gap: 0.6rem;
     justify-items: center;
-  }
-  /* On a phone the score line goes below the corner buttons, so a combo has room beside it. */
-  @media (max-width: 40rem) {
-    .pairs-top {
-      gap: 1.1rem;
-    }
   }
   .pairs-chips {
     display: flex;

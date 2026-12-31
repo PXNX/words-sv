@@ -197,17 +197,21 @@
 
 <style>
   .repeat {
+    --hub-max: 44rem;
     display: grid;
     flex: 1;
     align-content: start;
     justify-items: center;
-    gap: 0.9rem;
+    gap: var(--layout-gap);
     min-height: 0;
-    padding: 1rem clamp(1rem, 5vw, 2rem) 1.6rem;
+    padding: var(--layout-top) max(var(--layout-gutter), calc((100% - var(--hub-max)) / 2)) var(--layout-bottom);
     overflow: hidden auto;
   }
-  .repeat > :global(*) {
-    width: min(100%, 30rem);
+  .repeat > h1,
+  .repeat > .headline,
+  .repeat > .groups,
+  .repeat > :global(.week) {
+    width: 100%;
   }
   .repeat.done {
     grid-template-rows: auto minmax(max-content, 1fr);
@@ -216,13 +220,18 @@
   .headline {
     margin: 0;
     font-family: var(--font-display);
-    font-size: 1.45rem;
     font-weight: 400;
-    line-height: 1.2;
+    line-height: 1.05;
     text-align: center;
   }
+  h1 {
+    color: var(--text);
+    font-size: var(--layout-title);
+    letter-spacing: -0.03em;
+    text-align: start;
+  }
   .headline {
-    font-size: clamp(1.6rem, 7vw, 2rem);
+    font-size: clamp(1.5rem, 5.5vw, 1.9rem);
     text-wrap: balance;
   }
   .hint {
@@ -234,7 +243,9 @@
     text-align: center;
   }
   .go {
-    min-height: 3.4rem;
+    justify-self: center;
+    width: min(100%, 24rem);
+    min-height: 3.3rem;
     font-size: 1rem;
   }
 
@@ -338,7 +349,7 @@
     .repeat > .groups {
       grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
       align-items: start;
-      width: min(100%, 44rem);
+      width: 100%;
     }
   }
   /* At least 24px tall, so a chip is a comfortable target on a phone. */

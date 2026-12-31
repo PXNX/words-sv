@@ -298,7 +298,7 @@
   <h1 class="sr-only">{m.mode_hangman({}, { locale })}</h1>
 
   {#if candidates.length === 0}
-    <div class="note-play p-[1.25rem] text-accent text-[.9rem] font-extrabold text-center">
+    <div class="hm-empty note-play p-[1.25rem] text-accent text-[.9rem] font-extrabold text-center">
       {m.hangman_empty({}, { locale })}
     </div>
   {:else if over}
@@ -605,25 +605,26 @@
     --hm-star: #e6a527;
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto minmax(min-content, 1fr) auto;
-    gap: clamp(0.6rem, 2svh, 1.1rem);
-    padding: 1.1rem clamp(0.8rem, 3vw, 1.25rem) clamp(0.8rem, 2.4svh, 1.4rem);
+    gap: var(--mode-gap);
+    padding-block: var(--mode-pad-top) var(--mode-pad-bottom);
+    padding-inline: var(--layout-gutter);
+  }
+  .hm-empty {
+    grid-row: 1 / -1;
+    place-self: center;
+    width: min(100%, 28rem);
   }
   .hm-over {
     grid-row: 1 / -1;
     display: grid;
+    justify-items: center;
     align-content: center;
-    padding-block: 2rem 1rem;
+    padding-block: 0.5rem;
   }
   .hm-top {
     display: grid;
     gap: 0.55rem;
     justify-items: center;
-  }
-  /* On a phone the score line goes below the corner buttons, so a combo has room beside it. */
-  @media (max-width: 40rem) {
-    .hm-top {
-      gap: 1.1rem;
-    }
   }
   /* The stage grows into whatever the word and the keys leave free. */
   .hm-panel {
@@ -636,7 +637,9 @@
     display: grid;
     align-items: center;
     justify-items: center;
+    justify-self: center;
     width: 100%;
+    max-width: 34rem;
     min-height: 10.5rem;
   }
   .hm-keys > :global(.wordle-keyboard) {
@@ -984,8 +987,8 @@
   .hm-slot::before {
     content: '';
     position: absolute;
-    top: 0.16em;
-    left: 0.2em;
+    inset-block-start: 0.16em;
+    inset-inline-start: 0.2em;
     width: 0.16em;
     height: 0.16em;
     border-radius: 50%;
@@ -1297,7 +1300,7 @@
   .hm-ticket-hole {
     position: absolute;
     top: 50%;
-    left: -0.5rem;
+    inset-inline-start: -0.5rem;
     width: 1rem;
     height: 1rem;
     border: 2px solid currentColor;
@@ -1371,6 +1374,17 @@
     }
   }
 
+  @media (max-height: 40rem) {
+    .hm-panel {
+      grid-template-rows: minmax(7rem, 1fr) auto;
+    }
+    .hm-board {
+      gap: 0.35rem;
+    }
+    .hm-keys {
+      min-height: 8.5rem;
+    }
+  }
   @media (max-width: 420px) {
     .hm-panel {
       padding: 0.55rem 0.5rem 0.75rem;

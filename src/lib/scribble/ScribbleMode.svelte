@@ -622,22 +622,19 @@
     position: relative;
     isolation: isolate;
     display: grid;
-    gap: 1rem;
+    grid-template-rows: auto minmax(min-content, 1fr);
+    gap: var(--layout-gap);
     width: 100%;
     max-width: 64rem;
     /* The shell is a fixed-height, overflow:hidden flex column: fill it and scroll inside, so a
        short window can still reach the bottom of the draw pad and its Done button. */
     flex: 1;
+    min-width: 0;
     min-height: 0;
     overflow-y: auto;
     margin-inline: auto;
-    padding: clamp(1rem, 4vw, 2rem) clamp(0.8rem, 3vw, 1.5rem) 2.5rem;
-  }
-  /* On a phone the title and the way back stay below the home button, however short the screen is. */
-  @media (max-width: 44rem) {
-    .scribble {
-      padding-block-start: 3.4rem;
-    }
+    padding-block: var(--mode-pad-top) var(--mode-pad-bottom);
+    padding-inline: var(--layout-gutter);
   }
   .scribble-head,
   .scribble-play,
@@ -648,6 +645,7 @@
 
   .scribble-head h1 {
     flex: 1;
+    min-width: 0;
     margin: 0;
     font-family: 'DM Serif Display', serif;
     font-size: clamp(1.8rem, 5vw, 2.3rem);
@@ -699,16 +697,19 @@
     display: grid;
     gap: 0.85rem;
     width: min(100%, 40rem);
+    min-width: 0;
     margin-inline: auto;
-    align-content: start;
+    align-content: safe center;
   }
   .scribble-menu {
     max-width: 34rem;
+    align-content: start;
   }
   .scribble-group {
     width: min(100%, 40rem);
   }
   .scribble-empty {
+    align-self: center;
     width: min(100%, 34rem);
     margin-inline: auto;
     padding: 1.2rem;
@@ -754,7 +755,7 @@
     content: '';
     position: absolute;
     top: -0.45rem;
-    left: 1.3rem;
+    inset-inline-start: 1.3rem;
     width: 2.4rem;
     height: 0.8rem;
     background: rgba(230, 165, 39, 0.5);
@@ -762,8 +763,8 @@
     transform: rotate(-4deg);
   }
   .scribble-card:nth-child(2)::before {
-    left: auto;
-    right: 1.3rem;
+    inset-inline-start: auto;
+    inset-inline-end: 1.3rem;
     transform: rotate(3deg);
   }
   .scribble-card-icon {
@@ -863,23 +864,24 @@
   .scribble-pin {
     position: absolute;
     top: -0.55rem;
-    left: 50%;
+    inset-inline: 0;
     width: 0.9rem;
     height: 0.9rem;
+    margin-inline: auto;
     border-radius: 50%;
     background: radial-gradient(circle at 35% 30%, #f6a1a1, #b54442 65%, #7d2422);
     box-shadow: 1px 2px 2px rgba(23, 42, 69, 0.3);
-    transform: translateX(-50%);
   }
   .scribble-pin::after {
     content: '';
     position: absolute;
-    left: 50%;
+    inset-inline: 0;
     top: 60%;
     width: 2px;
     height: 0.35rem;
+    margin-inline: auto;
     background: rgba(23, 42, 69, 0.4);
-    transform: translateX(-50%) rotate(18deg);
+    transform: rotate(18deg);
   }
   .scribble-level {
     padding: 0.15rem 0.6rem;
@@ -994,6 +996,9 @@
     justify-items: center;
     padding-top: 0.5rem;
   }
+  .scribble-easel :global(.sketch-frame) {
+    max-width: min(24rem, max(14rem, 40svh));
+  }
   .scribble-easel::after {
     content: '';
     width: 72%;
@@ -1009,18 +1014,19 @@
   .scribble-easel-clip {
     position: absolute;
     top: -0.15rem;
-    left: 50%;
+    inset-inline: 0;
     z-index: 2;
     width: 1.1rem;
     height: 1.5rem;
+    margin-inline: auto;
     border: 2px solid #172a45;
     border-radius: 0.2rem;
     background: linear-gradient(180deg, #e8c896, #c69a5e);
-    transform: translateX(-50%) rotate(-2deg);
+    transform: rotate(-2deg);
   }
   .scribble-stamp {
     position: absolute;
-    right: 0.2rem;
+    inset-inline-end: 0.2rem;
     bottom: 1.1rem;
     z-index: 3;
     display: grid;
@@ -1195,6 +1201,9 @@
   }
 
   /* ---- drawing: the word label, the pad and the done button --------------------------------- */
+  .scribble-draw-stage :global(.draw-frame) {
+    max-width: min(30rem, max(14rem, 46svh));
+  }
   .scribble-word-label {
     position: relative;
     display: flex;
@@ -1221,6 +1230,7 @@
   /* ---- pass the phone: a note tucked under the easel ---------------------------------------- */
   .scribble-pass {
     place-items: center;
+    align-content: center;
   }
   .scribble-pass-card {
     display: grid;
@@ -1250,6 +1260,7 @@
     position: relative;
     justify-self: center;
     width: min(100%, 24rem);
+    max-width: max(14rem, 40svh);
     padding: 0.7rem;
     border: 2px solid #172a45;
     border-radius: 1rem;
@@ -1285,12 +1296,12 @@
   }
   .scribble-tape.tape-a {
     top: -0.45rem;
-    left: -0.7rem;
+    inset-inline-start: -0.7rem;
     transform: rotate(-38deg);
   }
   .scribble-tape.tape-b {
     bottom: -0.45rem;
-    right: -0.7rem;
+    inset-inline-end: -0.7rem;
     transform: rotate(-38deg);
   }
 

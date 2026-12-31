@@ -383,7 +383,7 @@
 
 <style>
   .anagram-stage {
-    --pad: clamp(0.8rem, 3vw, 1.25rem);
+    --pad: var(--layout-gutter);
     --wood: color-mix(in srgb, color-mix(in srgb, var(--clay) 45%, var(--sun)) 34%, var(--paper-2));
     --wood-edge: color-mix(in srgb, var(--clay) 62%, var(--ink));
     position: relative;
@@ -391,10 +391,12 @@
     container-type: inline-size;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-rows: auto minmax(min-content, 1fr) auto;
+    gap: var(--mode-gap);
     flex: 1;
     min-height: 0;
-    padding: 1.1rem var(--pad) 0;
+    padding-block: var(--mode-pad-top) 0;
+    padding-inline: var(--layout-gutter);
     overflow-x: hidden;
     overflow-y: auto;
     background-color: #f3ebdb;
@@ -416,6 +418,7 @@
   .anagram-empty {
     grid-row: 2;
     place-self: center;
+    width: min(100%, 28rem);
     padding: 1.25rem;
     color: var(--clay-text);
     font-size: 0.9rem;
@@ -426,7 +429,7 @@
     grid-row: 1 / -1;
     display: grid;
     align-content: center;
-    padding-block: 2rem 1.5rem;
+    padding-block: 0.5rem max(0.5rem, var(--mode-pad-bottom));
   }
 
   .anagram-top {
@@ -435,20 +438,16 @@
     justify-items: center;
     color: var(--text);
   }
-  /* On a phone the score line goes below the corner buttons, so a combo has room beside it. */
-  @media (max-width: 40rem) {
-    .anagram-top {
-      gap: 1.1rem;
-    }
-  }
 
   /* The word being built, in the middle of the free wall. */
   .anagram-word {
     display: grid;
     align-content: center;
     justify-items: center;
-    gap: clamp(1rem, 4.5svh, 2.6rem);
-    padding-block: 0.8rem 1.4rem;
+    gap: clamp(0.9rem, 3.5svh, 2rem);
+    width: 100%;
+    min-width: 0;
+    padding-block: 0.5rem 1rem;
   }
   .anagram-clue {
     display: grid;
@@ -508,7 +507,8 @@
     gap: 1.1rem;
     min-height: clamp(12.5rem, 33svh, 18rem);
     margin-inline: calc(-1 * var(--pad));
-    padding: 1.7rem var(--pad) clamp(0.9rem, 3svh, 1.6rem);
+    padding-block: 1.4rem max(clamp(0.9rem, 3svh, 1.6rem), var(--mode-pad-bottom));
+    padding-inline: var(--pad);
     border-block-start: 3px solid var(--wood-edge);
     border-radius: 50% 50% 0 0 / 1.6rem 1.6rem 0 0;
     background:

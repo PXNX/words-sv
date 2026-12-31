@@ -278,27 +278,27 @@
 
 <style>
   .insights {
+    --hub-max: 76rem;
     flex: 1;
     min-height: 0;
     overflow-y: auto;
     display: grid;
     align-content: start;
-    gap: 1rem;
-    padding: clamp(1rem, 4vw, 1.6rem) clamp(1rem, 5vw, 2rem) 1.6rem;
+    gap: var(--layout-gap);
+    padding: var(--layout-top) max(var(--layout-gutter), calc((100% - var(--hub-max)) / 2)) var(--layout-bottom);
     color: var(--text);
     font-family: var(--font-body);
   }
-  /* A desktop has the width for two panels side by side; the heading and lead span both. */
+  /* A desktop puts the memory map beside the summary panels; the header spans both. */
   @media (min-width: 900px) {
     .insights {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      grid-template-rows: repeat(7, max-content) 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       align-items: start;
-      column-gap: 1rem;
+      column-gap: var(--layout-gap);
     }
     /* The memory map is by far the tallest: it takes the second column, the rest stacks beside it. */
     .insights > :global(.memory) {
-      grid-row: 3 / span 6;
+      grid-row: 3 / span 5;
       grid-column: 2;
     }
     .insights > header,
@@ -306,17 +306,20 @@
       grid-column: 1 / -1;
     }
   }
-  /* The layout's home button sits in the top corner; the heading starts beside it. */
   .insights header {
-    padding-inline-start: 2.4rem;
+    display: grid;
+    gap: 0.22rem;
+    padding: 0;
   }
   .insights h1 {
     margin: 0;
+    color: var(--text);
     font-family: var(--font-display);
-    font-size: clamp(1.6rem, 7vw, 2.2rem);
+    font-size: var(--layout-title);
     font-weight: 400;
     letter-spacing: -0.03em;
     line-height: 1;
+    text-align: start;
   }
   .insights-kicker,
   .insights h2 {
@@ -327,7 +330,19 @@
     letter-spacing: 0.12em;
     text-transform: uppercase;
   }
-  .insights-lead,
+  .insights-kicker {
+    color: var(--clay-text);
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+  }
+  .insights-lead {
+    margin: 0;
+    max-width: 46rem;
+    color: var(--text-soft);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    line-height: 1.5;
+  }
   .insights-note {
     margin: 0;
     color: var(--text-soft);
@@ -337,8 +352,8 @@
   }
   .insights section {
     display: grid;
-    gap: 0.7rem;
-    padding: 0.9rem 1rem 1rem;
+    gap: 0.75rem;
+    padding: 1rem 1.05rem 1.1rem;
   }
   /* Fixed cells keep this a compact contribution graph instead of stretching to the panel width. */
   .heat {

@@ -230,7 +230,7 @@
     --right: #276b3e;
     --wrong: #a33734;
     position: relative;
-    display: grid;
+    display: flex;
     flex: 1;
     min-height: 0;
     overflow: hidden;
@@ -244,32 +244,44 @@
   .scroll {
     position: relative;
     z-index: 1;
-    display: grid;
-    grid-template-columns: minmax(0, 34rem);
-    grid-auto-rows: max-content;
-    justify-content: center;
-    align-content: start;
-    gap: 0.6rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--mode-gap);
+    width: 100%;
     min-height: 0;
-    padding: 0.7rem 1rem 1.2rem;
+    padding: var(--mode-pad-top) var(--layout-gutter) var(--mode-pad-bottom);
     overflow: hidden auto;
   }
-  /* The home button sits at the start of this line. */
+  .scroll > * {
+    flex: none;
+    width: min(100%, 34rem);
+  }
   h1 {
     margin: 0;
-    padding-inline: 2.4rem;
+    color: var(--text);
     font-family: var(--font-display);
-    font-size: 1.45rem;
+    font-size: clamp(1.45rem, 5.5vw, 2rem);
     font-weight: 400;
-    line-height: 2rem;
+    line-height: 1.05;
     text-align: center;
+  }
+  /* The postcard floats in the space between the HUD and the answers; the empty state sits
+     in the same middle position. */
+  .postcard,
+  .scroll > :global(.run-result) {
+    margin-block: auto;
+  }
+  .scroll > :global(.run-result) {
+    width: min(100%, 34rem);
   }
 
   /* ---- the tram line: ten stops, green or amber once they are behind you ---- */
   .line {
     position: relative;
+    width: min(calc(100% - 2.2rem), 31.8rem);
     height: 2.1rem;
-    margin-inline: 1.1rem;
+    margin-inline: 0;
     container-type: inline-size;
   }
   .rail {
@@ -664,9 +676,11 @@
   }
 
   @media (min-width: 700px) {
-    .scroll {
-      gap: 0.8rem;
-      padding-block-start: 1.2rem;
+    .scroll > * {
+      width: min(100%, 36rem);
+    }
+    .scroll > .line {
+      width: min(calc(100% - 2.2rem), 33.8rem);
     }
     .options.pictures {
       grid-template-columns: repeat(4, 1fr);
@@ -674,8 +688,10 @@
     .postcard.big-word {
       height: clamp(12.5rem, 36vh, 20rem);
     }
-    h1 {
-      font-size: 1.9rem;
+  }
+  @media (max-height: 680px) {
+    .scroll {
+      gap: 0.45rem;
     }
   }
   @media (prefers-reduced-motion: reduce) {

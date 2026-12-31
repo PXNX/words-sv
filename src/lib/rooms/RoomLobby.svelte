@@ -156,8 +156,11 @@
   .lobby {
     display: grid;
     align-content: space-evenly;
-    gap: 1.1rem;
+    gap: var(--layout-gap);
+    width: min(100%, 40rem);
+    min-width: 0;
     min-height: 100%;
+    margin-inline: auto;
   }
   .ticket {
     display: grid;

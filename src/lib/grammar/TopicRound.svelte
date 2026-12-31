@@ -128,24 +128,29 @@
     grid-template-columns: minmax(0, 1fr);
     justify-items: center;
     align-content: start;
-    gap: clamp(0.6rem, 1.8svh, 1.1rem);
-    padding: 0.7rem 1rem 1.2rem;
+    gap: var(--mode-gap);
+    width: min(100%, var(--grammar-max, 36rem));
+    margin-inline: auto;
+    padding: 0;
+  }
+  .round :global(.worksheet) {
+    width: 100%;
   }
   header {
     display: flex;
     align-items: center;
     gap: 0.5rem;
+    width: 100%;
     min-height: 2.6rem;
-    /* Clear of the home button on a phone. */
-    padding-inline: 2.9rem 1rem;
   }
   h1 {
+    flex: 1;
     margin: 0;
     font-family: var(--font-display);
     font-size: clamp(1.1rem, 4.6vw, 1.7rem);
     font-weight: 400;
     line-height: 1.1;
-    text-align: center;
+    text-align: start;
     text-wrap: balance;
   }
   .back {
@@ -183,7 +188,7 @@
     display: grid;
     grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
     gap: 0.6rem;
-    width: min(100%, 28rem);
+    width: 100%;
   }
   .slips.small {
     --slip-size: 1rem;
@@ -202,11 +207,6 @@
   @media (pointer: coarse) {
     .keys {
       display: none;
-    }
-  }
-  @media (min-width: 1024px) {
-    .slips {
-      width: min(100%, 36rem);
     }
   }
 </style>

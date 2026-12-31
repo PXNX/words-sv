@@ -647,21 +647,12 @@
 
 <svelte:window onkeydown={handleKeydown} />
 
-<section
-  class="quiz-stage flex-1 min-h-0 grid grid-cols-[minmax(0,1fr)] justify-items-center gap-4 p-[clamp(1rem,4vw,2rem)] overflow-x-hidden overflow-y-auto bg-[color:#ede4d5] dark:bg-[color:#213a5d] bg-[image:radial-gradient(circle_at_50%_15%,rgba(230,165,39,.18),transparent_34%),linear-gradient(rgba(23,42,69,.018)_1px,transparent_1px),linear-gradient(90deg,rgba(23,42,69,.018)_1px,transparent_1px)] bg-[length:auto,24px_24px,24px_24px]"
-  aria-label={labels.title}
->
-  <header class="flex items-end justify-center gap-[.6rem]">
-    <div class="text-center">
-      <span class="text-accent text-[.8125rem] font-extrabold tracking-[.14em] uppercase"
-        >{labels.section} · {settings.vocabularyLevel.toUpperCase()}</span
-      >
-      <h1
-        class="my-[.16rem] text-base-content font-['DM_Serif_Display'] text-[clamp(1.7rem,7vw,2.65rem)] font-normal leading-none"
-      >
-        {labels.title}
-      </h1>
-      {#if audioReady}<div class="mt-[.35rem] text-base-content/70">
+<section class="vocab-page" aria-label={labels.title}>
+  <header class="vocab-head">
+    <div class="vocab-heading">
+      <span class="vocab-kicker">{labels.section} · {settings.vocabularyLevel.toUpperCase()}</span>
+      <h1 class="vocab-title">{labels.title}</h1>
+      {#if audioReady}<div class="vocab-dots">
           <SessionDots
             {dots}
             label={`${sessionDone ? queue.length : Math.min(position + 1, queue.length)} / ${queue.length || 6}`}
@@ -676,79 +667,65 @@
   </header>
   {#if audioReady && !sessionDone && currentWord}<RunHud {run} />{/if}
   {#if audioReady && repairMode && !sessionDone}
-    <div class="w-[min(100%,28rem)] grid gap-[.3rem] px-[.9rem] py-[.65rem] panel-play text-center" aria-live="polite">
-      <p class="m-0 text-accent text-[.8125rem] font-black tracking-[.12em] uppercase">{labels.repairTitle}</p>
+    <div class="vocab-repair panel-play" aria-live="polite">
+      <p class="vocab-repair-title">{labels.repairTitle}</p>
       {#if repairAvailable}
-        <p class="m-0 text-base-content/70 text-[.875rem] font-bold leading-[1.4]">
-          {labels.repairHint(repairLength, REPAIR_WORDS)}
-        </p>
-        <p class="m-0 text-base-content text-[.9rem] font-extrabold tabular-nums">
-          {labels.repairProgress(repairCount, REPAIR_WORDS)}
-        </p>
+        <p class="vocab-repair-hint">{labels.repairHint(repairLength, REPAIR_WORDS)}</p>
+        <p class="vocab-repair-progress">{labels.repairProgress(repairCount, REPAIR_WORDS)}</p>
       {:else}
-        <p class="m-0 text-base-content/60 text-[.875rem] font-bold">{labels.repairNone}</p>
+        <p class="vocab-repair-hint">{labels.repairNone}</p>
       {/if}
     </div>
   {/if}
   {#if !audioReady}
-    <WordBankLoader
-      level={settings.vocabularyLevel}
-      label={labels.bankLoading}
-      progress={bankProgress}
-      done={bankDone}
-      total={bankTotal}
-      voice={bankVoice}
-      eta={bankEta}
-      oncontinue={skipAudioPrep}
-    />
+    <div class="vocab-stage">
+      <WordBankLoader
+        level={settings.vocabularyLevel}
+        label={labels.bankLoading}
+        progress={bankProgress}
+        done={bankDone}
+        total={bankTotal}
+        voice={bankVoice}
+        eta={bankEta}
+        oncontinue={skipAudioPrep}
+      />
+    </div>
   {:else if repairMode && repairDone}
-    <div
-      class="w-[min(100%,28rem)] grid justify-items-center gap-[.7rem] p-[clamp(1.2rem,6vw,2rem)] panel-play text-center"
-    >
-      <p class="m-0 text-accent text-[.8125rem] font-black tracking-[.12em] uppercase">{labels.repairTitle}</p>
-      <p class="m-0 text-base-content font-['DM_Serif_Display'] text-[clamp(1.3rem,6vw,1.9rem)] leading-[1.15]">
-        {labels.repairDone(settings.streak.streakCount)}
-      </p>
-      <div class="flex flex-wrap justify-center gap-[.5rem]">
+    <div class="vocab-stage repair-done panel-play">
+      <p class="vocab-repair-title">{labels.repairTitle}</p>
+      <p class="repair-done-title">{labels.repairDone(settings.streak.streakCount)}</p>
+      <div class="repair-done-actions">
         <a class="btn-play btn-play-ink" href="/progress">{labels.progress}</a>
         <a class="btn-play btn-play-soft" href="/">{labels.home}</a>
       </div>
     </div>
   {:else if sessionDone}
-    <RunResult {run}>
-      {#if firstTry.length}<PhysicsTiles mode="rain" letters={[...(firstTry[0] ?? '')].slice(0, 9)} size={30} />{/if}
-      <p class="m-0 text-base-content/70 text-[.9rem] font-extrabold">
-        {labels.recapScore(firstTry.length, attempted.length)}
-      </p>
-      {#if tricky.length}
-        <p class="m-0 text-base-content/70 text-[.875rem] font-extrabold">{labels.recapTricky}</p>
-        <ul class="flex flex-wrap justify-center gap-[.35rem] m-0 p-0 list-none">
-          {#each tricky as word (word)}<li
-              class="px-[.55rem] py-[.25rem] border border-accent/35 rounded-full bg-[#f7e2b0] text-[#172a45] text-[.875rem] font-extrabold"
-              lang={settings.lang}
-              dir={direction}
-            >
-              {displayWord(word)}
-            </li>{/each}
-        </ul>
-      {:else}
-        <p class="m-0 text-success text-[.9rem] font-extrabold">{labels.recapNone}</p>
-      {/if}
-      {#snippet actions()}
-        {#if tricky.length}<button type="button" class="btn-play btn-play-go" onclick={startTricky}
-            >{labels.recapPractise(tricky.length)}</button
-          >{/if}
-        <button type="button" class="btn-play {tricky.length ? 'btn-play-soft' : 'btn-play-go'}" onclick={startSection}
-          >{labels.recapNew}</button
-        >
-      {/snippet}
-    </RunResult>
-  {:else if !currentWord}
-    <div
-      class="max-w-[24rem] m-0 p-[1.2rem] border border-accent/42 bg-[rgba(255,253,247,.8)] text-accent text-[.9rem] font-bold leading-[1.45] text-center"
-    >
-      {labels.unavailable}
+    <div class="vocab-stage">
+      <RunResult {run}>
+        {#if firstTry.length}<PhysicsTiles mode="rain" letters={[...(firstTry[0] ?? '')].slice(0, 9)} size={30} />{/if}
+        <p class="recap-score">{labels.recapScore(firstTry.length, attempted.length)}</p>
+        {#if tricky.length}
+          <p class="recap-label">{labels.recapTricky}</p>
+          <ul class="recap-tricky">
+            {#each tricky as word (word)}<li lang={settings.lang} dir={direction}>{displayWord(word)}</li>{/each}
+          </ul>
+        {:else}
+          <p class="recap-none">{labels.recapNone}</p>
+        {/if}
+        {#snippet actions()}
+          {#if tricky.length}<button type="button" class="btn-play btn-play-go" onclick={startTricky}
+              >{labels.recapPractise(tricky.length)}</button
+            >{/if}
+          <button
+            type="button"
+            class="btn-play {tricky.length ? 'btn-play-soft' : 'btn-play-go'}"
+            onclick={startSection}>{labels.recapNew}</button
+          >
+        {/snippet}
+      </RunResult>
     </div>
+  {:else if !currentWord}
+    <div class="vocab-stage vocab-notice">{labels.unavailable}</div>
   {:else}
     {#key `${position}|${sessionId}`}
       <article
@@ -961,6 +938,167 @@
 </section>
 
 <style>
+  .vocab-page {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--mode-gap);
+    padding: var(--mode-pad-top) var(--layout-gutter) var(--mode-pad-bottom);
+    overflow-x: hidden;
+    overflow-y: auto;
+    background-color: #ede4d5;
+    background-image:
+      radial-gradient(circle at 50% 15%, rgba(230, 165, 39, 0.18), transparent 34%),
+      linear-gradient(rgba(23, 42, 69, 0.018) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(23, 42, 69, 0.018) 1px, transparent 1px);
+    background-size:
+      auto,
+      24px 24px,
+      24px 24px;
+  }
+  :global(html.dark) .vocab-page {
+    background-color: #213a5d;
+  }
+  .vocab-head {
+    display: flex;
+    flex: none;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 0.6rem;
+    text-align: center;
+  }
+  .vocab-heading {
+    display: grid;
+    justify-items: center;
+    gap: 0.16rem;
+  }
+  .vocab-kicker {
+    color: var(--color-accent);
+    font-size: 0.8125rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .vocab-title {
+    margin: 0;
+    color: var(--text);
+    font-family: var(--font-display);
+    font-size: clamp(1.7rem, 7vw, 2.4rem);
+    font-weight: 400;
+    line-height: 1;
+  }
+  .vocab-dots {
+    margin-block-start: 0.35rem;
+    color: color-mix(in srgb, var(--text) 70%, transparent);
+  }
+  .vocab-repair {
+    flex: none;
+    display: grid;
+    gap: 0.3rem;
+    width: min(100%, 28rem);
+    padding: 0.65rem 0.9rem;
+    text-align: center;
+  }
+  .vocab-repair-title {
+    margin: 0;
+    color: var(--color-accent);
+    font-size: 0.8125rem;
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .vocab-repair-hint {
+    margin: 0;
+    color: color-mix(in srgb, var(--text) 70%, transparent);
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+  .vocab-repair-progress {
+    margin: 0;
+    color: var(--text);
+    font-size: 0.9rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .vocab-stage {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 0.7rem;
+    width: min(100%, 30rem);
+    margin-block: auto;
+  }
+  .repair-done {
+    width: min(100%, 28rem);
+    padding: clamp(1.2rem, 6vw, 2rem);
+    text-align: center;
+  }
+  .repair-done-title {
+    margin: 0;
+    color: var(--text);
+    font-family: var(--font-display);
+    font-size: clamp(1.3rem, 6vw, 1.9rem);
+    line-height: 1.15;
+  }
+  .repair-done-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+  .vocab-notice {
+    max-width: 24rem;
+    padding: 1.2rem;
+    border: 1px solid color-mix(in srgb, var(--color-accent) 42%, transparent);
+    background: rgba(255, 253, 247, 0.8);
+    color: var(--color-accent);
+    font-size: 0.9rem;
+    font-weight: 700;
+    line-height: 1.45;
+    text-align: center;
+  }
+  :global(html.dark) .vocab-notice {
+    background: rgba(33, 58, 93, 0.85);
+  }
+  .recap-score,
+  .recap-label,
+  .recap-none {
+    margin: 0;
+    font-weight: 800;
+    text-align: center;
+  }
+  .recap-score,
+  .recap-label {
+    color: color-mix(in srgb, var(--text) 70%, transparent);
+    font-size: 0.9rem;
+  }
+  .recap-none {
+    color: var(--color-success);
+  }
+  :global(html.dark) .recap-none {
+    color: #8ed8a2;
+  }
+  .recap-tricky {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.35rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .recap-tricky li {
+    padding: 0.25rem 0.55rem;
+    border: 1px solid color-mix(in srgb, var(--color-accent) 35%, transparent);
+    border-radius: 999px;
+    background: #f7e2b0;
+    color: #172a45;
+    font-size: 0.875rem;
+    font-weight: 800;
+  }
   .answer-slot {
     min-height: 5.4rem;
     display: grid;
@@ -983,8 +1121,11 @@
     width: 2.9rem;
     height: 2.9rem;
   }
-  /* One height for every kind of card, before and after the answer. */
+  /* One height for every kind of card, before and after the answer. On phones the card sits
+     centered between the header and the answers, which stay pinned to the bottom edge. */
   .quiz-card {
+    flex: none;
+    margin-block: auto;
     width: min(100%, 28rem);
     height: clamp(13.2rem, 29svh, 17rem);
     display: grid;
@@ -1124,6 +1265,7 @@
     font-size: 1.1rem;
   }
   .quiz-answer {
+    flex: none;
     width: min(100%, 28rem);
     display: grid;
     gap: 0.65rem;
@@ -1325,6 +1467,41 @@
     }
     .quiz-definition {
       max-width: 28rem;
+    }
+  }
+  @media (max-width: 480px) and (max-height: 700px) {
+    .vocab-page {
+      gap: 0.45rem;
+    }
+    .vocab-kicker {
+      display: none;
+    }
+    .vocab-title {
+      font-size: 1.45rem;
+    }
+    .quiz-card {
+      height: 9rem;
+      padding-block: 0.65rem;
+      gap: 0.35rem;
+    }
+    .quiz-definition {
+      min-height: 2.5em;
+      line-height: 1.35;
+    }
+    .quiz-keys {
+      display: none;
+    }
+    .quiz-answer {
+      gap: 0.4rem;
+    }
+    .quiz-answer > :global(div.grid) {
+      gap: 0.4rem;
+    }
+    .quiz-answer :global(.btn-play-choice) {
+      min-height: 2.85rem;
+    }
+    .answer-slot {
+      min-height: 4.6rem;
     }
   }
   @media (prefers-reduced-motion: reduce) {

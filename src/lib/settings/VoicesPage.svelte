@@ -114,13 +114,18 @@
   });
 </script>
 
-<section class="voices-view" dir={interfaceDirection} lang={settings.interfaceLocale} aria-labelledby="voices-title">
+<section
+  class="voices-view hub-page"
+  dir={interfaceDirection}
+  lang={settings.interfaceLocale}
+  aria-labelledby="voices-title"
+>
   <a class="voices-back" href="/settings"
     ><IconChevronLeft aria-hidden="true" class="rtl:rotate-180" />{m.settings({}, locale)}</a
   >
-  <header class="voices-head">
-    <h1 id="voices-title">{m.settings_voices_link({}, locale)}</h1>
-    <p class="voices-lead">{m.ai_page_lead({}, locale)}</p>
+  <header class="voices-head hub-header">
+    <h1 id="voices-title" class="hub-title">{m.settings_voices_link({}, locale)}</h1>
+    <p class="voices-lead hub-lead">{m.ai_page_lead({}, locale)}</p>
   </header>
 
   <AiSettings onvoicechange={stopVoiceTest}>
@@ -172,14 +177,10 @@
 
 <style>
   .voices-view {
-    flex: 1;
-    min-height: 0;
+    --hub-max: 48rem;
     display: grid;
-    grid-auto-rows: max-content;
-    gap: 0.85rem;
-    overflow-y: auto;
-    margin: 0;
-    padding: clamp(2.9rem, 10vw, 3.6rem) clamp(1rem, 5vw, 2rem) clamp(1.2rem, 5vw, 2rem);
+    align-content: start;
+    gap: var(--layout-gap);
     color: var(--color-base-content, #172a45);
     font-family: 'DM Sans', sans-serif;
   }
@@ -188,7 +189,12 @@
     align-items: center;
     gap: 0.15rem;
     justify-self: start;
-    color: #a45e38;
+    min-height: 2.75rem;
+    padding-block: 0.3rem;
+    padding-inline: 0.5rem 0.8rem;
+    border: 1.5px solid color-mix(in srgb, var(--clay-text) 45%, transparent);
+    border-radius: 999px;
+    color: var(--clay-text);
     font-size: 0.875rem;
     font-weight: 900;
     text-decoration: none;
@@ -201,24 +207,7 @@
     height: 1.1rem;
   }
   .voices-head {
-    display: grid;
     gap: 0.35rem;
-  }
-  .voices-view h1 {
-    margin: 0;
-    font-family: 'DM Serif Display', serif;
-    font-size: clamp(1.6rem, 7vw, 2.2rem);
-    font-weight: 400;
-    letter-spacing: -0.03em;
-    line-height: 1;
-  }
-  .voices-lead {
-    margin: 0;
-    max-width: 38rem;
-    color: color-mix(in srgb, currentColor 68%, transparent);
-    font-size: 0.95rem;
-    font-weight: 700;
-    line-height: 1.45;
   }
   .voices-test {
     display: flex;

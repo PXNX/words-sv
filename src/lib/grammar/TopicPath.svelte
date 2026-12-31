@@ -105,52 +105,27 @@
 </div>
 
 <style>
-  /* Stays put while the path scrolls under it, so nothing slides beneath the home button. */
+  /* The title and star counter sit on the same column as the path below. */
   .path-head {
-    position: sticky;
-    inset-block-start: 0;
-    z-index: 3;
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    justify-content: center;
-    gap: 0.7rem;
-    width: 100%;
-    min-height: 3.6rem;
-    padding: 0.5rem 3.4rem;
-  }
-  /* The paper's own colour behind the title. It fades in as the path scrolls under it, so the light
-     on the paper shows until then; a browser without scroll timelines always has it. */
-  .path-head::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: linear-gradient(#ede4d5 72%, transparent);
-  }
-  :global(html.dark) .path-head::before {
-    background: linear-gradient(#213a5d 72%, transparent);
-  }
-  @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
-    .path-head::before {
-      animation: path-under auto linear both;
-      animation-timeline: scroll();
-      animation-range: 0 2rem;
-    }
-  }
-  @keyframes path-under {
-    from {
-      opacity: 0;
-    }
+    justify-content: space-between;
+    gap: 0.5rem 0.7rem;
+    width: min(100%, var(--grammar-max, 36rem));
+    margin-inline: auto;
+    padding: 0 0 0.4rem;
   }
   h1 {
     margin: 0;
     color: var(--color-base-content);
     font-family: var(--font-display);
-    font-size: clamp(1.4rem, 5.5vw, 2rem);
+    font-size: var(--layout-title);
     font-weight: 400;
     line-height: 1.05;
   }
   .path-stars {
+    flex: none;
     display: inline-flex;
     align-items: center;
     gap: 0.25rem;
@@ -176,9 +151,9 @@
     --stone: 4.6rem;
     --step: 1.35rem;
     --row: 7.4rem;
-    width: min(100%, 30rem);
+    width: min(100%, var(--grammar-max, 36rem));
     margin-inline: auto;
-    padding: 0 1rem 7rem;
+    padding: 0 0 1rem;
   }
   ol {
     margin: 0;
@@ -415,7 +390,6 @@
       --stone: 5.4rem;
       --step: 2.4rem;
       --row: 8.4rem;
-      width: min(100%, 36rem);
     }
     .stone b {
       font-size: 1.6rem;

@@ -765,7 +765,7 @@
 
 <svelte:window onkeydown={handleKeydown} />
 
-<section class="talk" aria-label={labels.title}>
+<section class="talk mode-page" aria-label={labels.title}>
   {#if phase === 'setup'}
     <article class="talk-intro">
       {#if partner}
@@ -911,17 +911,24 @@
           {#if turn.speaker === 'partner' && partner}<span class="talk-face" aria-hidden="true"
               ><StoryCharacter id={partner.id} mood="happy" still /></span
             >{/if}
+          {#if turn.speaker === 'learner'}<button
+              type="button"
+              class="talk-replay"
+              class:playing={playingTurn === index}
+              onclick={() => (playingTurn === index ? stopAudio() : replay(index))}
+              aria-label={labels.replay}><IconVolume aria-hidden="true" /></button
+            >{/if}
           <div class="talk-bubble" class:playing={playingTurn === index}>
             <span class="talk-who">{turn.speaker === 'learner' ? labels.you : partner?.name}</span>
             <p {lang} dir="auto">{turn.text}</p>
           </div>
-          <button
-            type="button"
-            class="talk-replay"
-            class:playing={playingTurn === index}
-            onclick={() => (playingTurn === index ? stopAudio() : replay(index))}
-            aria-label={labels.replay}><IconVolume aria-hidden="true" /></button
-          >
+          {#if turn.speaker !== 'learner'}<button
+              type="button"
+              class="talk-replay"
+              class:playing={playingTurn === index}
+              onclick={() => (playingTurn === index ? stopAudio() : replay(index))}
+              aria-label={labels.replay}><IconVolume aria-hidden="true" /></button
+            >{/if}
         </li>
       {/each}
       {#if phase === 'thinking'}
@@ -1063,15 +1070,19 @@
 
 <style>
   .talk {
-    flex: 1;
+    flex: 1 1 auto;
     min-height: 0;
+    --talk-max: 38rem;
     display: flex;
     flex-direction: column;
-    gap: 0.7rem;
-    /* Everything starts below the round buttons in the corners. */
-    padding: 3.5rem clamp(0.9rem, 4vw, 1.6rem) clamp(0.9rem, 4vw, 1.6rem);
+    gap: var(--mode-gap);
     overflow-y: auto;
     color: #172a45;
+  }
+  @media (min-width: 1024px) {
+    .talk {
+      --talk-max: 44rem;
+    }
   }
   :global(html.dark) .talk {
     color: #fffdf7;
@@ -1079,7 +1090,7 @@
 
   /* Start screen: meet today's partner. */
   .talk-intro {
-    width: min(100%, 26rem);
+    width: min(100%, 32rem);
     margin: auto;
     display: grid;
     justify-items: center;
@@ -1297,7 +1308,7 @@
   /* In conversation: the partner on stage, the words to use, the transcript. */
   .talk-header {
     position: relative;
-    width: min(100%, 40rem);
+    width: min(100%, var(--talk-max));
     margin: 0 auto;
     display: flex;
     align-items: flex-end;
@@ -1351,7 +1362,7 @@
   }
 
   .talk-words {
-    width: min(100%, 40rem);
+    width: min(100%, var(--talk-max));
     margin: 0 auto;
     display: grid;
     gap: 0.4rem;
@@ -1410,7 +1421,7 @@
   }
 
   .talk-transcript {
-    width: min(100%, 40rem);
+    width: min(100%, var(--talk-max));
     margin: 0 auto;
     flex: 1;
     display: flex;
@@ -1428,7 +1439,6 @@
   }
   .talk-turn.mine {
     align-self: flex-end;
-    flex-direction: row-reverse;
   }
   .talk-face {
     flex: none;
@@ -1556,13 +1566,13 @@
   /* A solid colour matching the foot of the page gradient, so the sticky bar doesn't repaint it. */
   .talk-controls {
     position: sticky;
-    bottom: 0;
-    width: min(100%, 40rem);
+    inset-block-end: 0;
+    width: min(100%, var(--talk-max));
     margin: 0 auto;
     display: grid;
     gap: 0.55rem;
     justify-items: center;
-    padding: 1rem 0 max(0.35rem, env(safe-area-inset-bottom, 0px));
+    padding: 1rem 0 max(0.5rem, env(safe-area-inset-bottom, 0px));
     /* The paper's own colour, so the talk fades out behind the controls. */
     --wall: #ede4d5;
     background: linear-gradient(transparent, var(--wall) 1rem);

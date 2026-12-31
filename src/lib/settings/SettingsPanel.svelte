@@ -253,235 +253,242 @@
   dir={interfaceDirection}
   lang={settings.interfaceLocale}
 >
-  <h1 class="sr-only">{m.settings({}, locale)}</h1>
-
-  <header class="settings-brand">
-    <span class="settings-logo" aria-hidden="true"><i></i><b></b></span>
-    <strong>WordCircle</strong>
-  </header>
-
-  <div class="settings-columns stagger-in">
-    <!-- Who is learning, and whether their progress is saved to an account -->
-    <section class="settings-me-card panel-play" aria-label={m.profile_title({}, locale)}>
-      <a class="settings-me" href="/profile">
-        <span class="settings-me-avatar" aria-hidden="true"
-          ><StoryCharacter id="kumar" avatar={settings.avatar ?? defaultAvatar} mood="happy" /></span
-        >
-        <span class="settings-me-text">
-          <span class="settings-kicker">{m.profile_title({}, locale)}</span>
-          <strong>{settings.firstName || m.profile_name_empty({}, locale)}</strong>
-          <small>{m.profile_edit({}, locale)}</small>
-        </span>
-        <IconChevronRight aria-hidden="true" class="settings-me-arrow rtl:rotate-180" />
-      </a>
-      <div class="settings-me-account"><TelegramAccount /></div>
-    </section>
-
-    <SettingsGroup id="learning" index={1} accent="#34824d" title={m.settings_section_learning({}, locale)}>
-      {#snippet icon()}<IconSchool />{/snippet}
-      <div class="settings-language-pair">
-        <SettingRow
-          label={m.onboarding_learning_language({}, locale)}
-          hint={m.learning_language_hint({}, locale)}
-          stacked
-          >{#snippet icon()}<IconSchool />{/snippet}<SelectMenu
-            class="w-full"
-            value={settings.lang}
-            options={languageOptions}
-            label={m.onboarding_learning_language({}, locale)}
-            busy={languageBusy}
-            onchange={selectLanguage}
-          /></SettingRow
-        >
-        <SettingRow label={m.interface_language({}, locale)} hint={m.interface_language_hint({}, locale)} stacked
-          >{#snippet icon()}<IconLanguage />{/snippet}<SelectMenu
-            class="w-full"
-            value={settings.interfaceLocale}
-            options={interfaceOptions}
-            label={m.interface_language({}, locale)}
-            busy={interfaceBusy}
-            onchange={selectInterfaceLocale}
-          /></SettingRow
-        >
+  <div class="settings-shell">
+    <header class="settings-brand">
+      <span class="settings-logo" aria-hidden="true"><i></i><b></b></span>
+      <div class="settings-brand-text">
+        <span class="settings-brand-kicker">WordCircle</span>
+        <h1>{m.settings({}, locale)}</h1>
       </div>
-      <SettingRow label={m.vocabulary({}, locale)} stacked>
-        <Segmented
-          value={settings.vocabularyLevel}
-          options={levelOptions}
-          label={m.vocabulary({}, locale)}
-          pending={pendingLevel}
-          onchange={selectVocabularyLevel}
-        />
-        {#if pendingLevel}<span class="sr-only" role="status">{m.loading({}, locale)}</span>{/if}
-        <a class="settings-link" href="/placement"
-          >{m.placement_link({}, locale)}<IconChevronRight aria-hidden="true" class="rtl:rotate-180" /></a
-        >
-      </SettingRow>
-      {#if settings.vocabularyLevel !== 'a1'}
-        <SettingRow label={m.include_lower({}, locale)} labelFor="setting-include-lower"
-          ><label class="toggle-hit"
-            ><input
-              id="setting-include-lower"
-              type="checkbox"
-              class="toggle toggle-sm toggle-primary"
-              checked={settings.includeLowerVocabulary}
-              onchange={(event) => toggleIncludeLower((event.currentTarget as HTMLInputElement).checked)}
-            /></label
-          ></SettingRow
-        >
-      {/if}
-      <SettingRow label={m.style_title({}, locale)} stacked><LearningStylePicker /></SettingRow>
-    </SettingsGroup>
+    </header>
 
-    <SettingsGroup id="reminders" index={2} accent="#d9546a" title={m.settings_section_reminders({}, locale)}>
-      {#snippet icon()}<IconBell />{/snippet}
-      <SettingRow label={m.notifications({}, locale)} hint={remindersHint} labelFor="setting-reminders"
-        >{#snippet icon()}<IconBell />{/snippet}<label class="toggle-hit"
-          ><input
-            id="setting-reminders"
-            type="checkbox"
-            class="toggle toggle-sm toggle-primary"
-            checked={remindersOn}
-            disabled={remindersBusy}
-            onchange={(event) => void toggleReminders(event.currentTarget as HTMLInputElement)}
-          /></label
-        ></SettingRow
-      >
-    </SettingsGroup>
+    <div class="settings-layout">
+      <div class="settings-side">
+        <!-- Who is learning, and whether their progress is saved to an account -->
+        <section class="settings-me-card panel-play" aria-label={m.profile_title({}, locale)}>
+          <a class="settings-me" href="/profile">
+            <span class="settings-me-avatar" aria-hidden="true"
+              ><StoryCharacter id="kumar" avatar={settings.avatar ?? defaultAvatar} mood="happy" /></span
+            >
+            <span class="settings-me-text">
+              <span class="settings-kicker">{m.profile_title({}, locale)}</span>
+              <strong>{settings.firstName || m.profile_name_empty({}, locale)}</strong>
+              <small>{m.profile_edit({}, locale)}</small>
+            </span>
+            <IconChevronRight aria-hidden="true" class="settings-me-arrow rtl:rotate-180" />
+          </a>
+          <div class="settings-me-account"><TelegramAccount /></div>
+        </section>
+      </div>
 
-    <SettingsGroup id="behavior" index={3} accent="#4b78c2" title={m.settings_section_look({}, locale)}>
-      {#snippet icon()}<IconPalette />{/snippet}
-      <SettingRow label={m.appearance({}, locale)}>
-        <Segmented
-          value={settings.theme}
-          options={themeOptions}
-          label={m.appearance({}, locale)}
-          onchange={(value) => settings.setTheme(value)}
-        >
-          {#snippet optionIcon(value)}{#if value === 'light'}<IconLight />{:else}<IconDark />{/if}{/snippet}
-        </Segmented>
-      </SettingRow>
-      <SettingRow label={m.sound({}, locale)} labelFor="setting-sound"
-        >{#snippet icon()}{#if settings.sound}<IconVolume />{:else}<IconVolumeOff />{/if}{/snippet}<label
-          class="toggle-hit"
-          ><input
-            id="setting-sound"
-            type="checkbox"
-            class="toggle toggle-sm toggle-primary"
-            checked={settings.sound}
-            onchange={(event) => settings.setSound((event.currentTarget as HTMLInputElement).checked)}
-          /></label
-        ></SettingRow
-      >
-      <SettingRow label={m.vibration({}, locale)} labelFor="setting-vibration"
-        >{#snippet icon()}<IconVibrate />{/snippet}<label class="toggle-hit"
-          ><input
-            id="setting-vibration"
-            type="checkbox"
-            class="toggle toggle-sm toggle-primary"
-            checked={settings.vibration}
-            onchange={(event) => settings.setVibration((event.currentTarget as HTMLInputElement).checked)}
-          /></label
-        ></SettingRow
-      >
-      <h3 class="settings-sub">{m.settings_section_formats({}, locale)}</h3>
-      <SettingRow label={m.format_as({}, locale)} hint={m.format_hint({}, locale)}
-        ><SelectMenu
-          class="w-[9.6rem]"
-          value={settings.formatSource}
-          options={formatSourceOptions}
-          label={m.format_as({}, locale)}
-          onchange={(value) => settings.setFormatSource(value as FormatSource)}
-        /></SettingRow
-      >
-      {#if settings.formatSource === 'interface' && offersCalendarChoice(settings.interfaceLocale)}
-        <SettingRow label={m.format_calendar({}, locale)}
-          ><SelectMenu
-            class="w-[9.6rem]"
-            value={settings.interfaceCalendar}
-            options={calendarOptions}
-            label={m.format_calendar({}, locale)}
-            onchange={(value) => settings.setInterfaceCalendar(value as FormatCalendar)}
-          /></SettingRow
-        >
-      {/if}
-      {#if settings.formatSource === 'interface' && nativeDigitsFor(settings.interfaceLocale)}
-        <SettingRow label={m.format_digits({}, locale)}
-          ><SelectMenu
-            class="w-[9.6rem]"
-            value={settings.interfaceDigits}
-            options={digitOptions}
-            label={m.format_digits({}, locale)}
-            onchange={(value) => settings.setInterfaceDigits(value as FormatDigits)}
-          /></SettingRow
-        >
-      {/if}
-      <a class="settings-nav" href="/settings/voices"
-        ><IconVoices aria-hidden="true" /><span
-          >{m.settings_voices_link({}, locale)}<small>{m.settings_voices_hint({}, locale)}</small></span
-        ><IconChevronRight aria-hidden="true" class="rtl:rotate-180" /></a
-      >
-    </SettingsGroup>
+      <div class="settings-groups stagger-in">
+        <SettingsGroup id="learning" index={1} accent="#34824d" title={m.settings_section_learning({}, locale)}>
+          {#snippet icon()}<IconSchool />{/snippet}
+          <div class="settings-language-pair">
+            <SettingRow
+              label={m.onboarding_learning_language({}, locale)}
+              hint={m.learning_language_hint({}, locale)}
+              stacked
+              >{#snippet icon()}<IconSchool />{/snippet}<SelectMenu
+                class="w-full"
+                value={settings.lang}
+                options={languageOptions}
+                label={m.onboarding_learning_language({}, locale)}
+                busy={languageBusy}
+                onchange={selectLanguage}
+              /></SettingRow
+            >
+            <SettingRow label={m.interface_language({}, locale)} hint={m.interface_language_hint({}, locale)} stacked
+              >{#snippet icon()}<IconLanguage />{/snippet}<SelectMenu
+                class="w-full"
+                value={settings.interfaceLocale}
+                options={interfaceOptions}
+                label={m.interface_language({}, locale)}
+                busy={interfaceBusy}
+                onchange={selectInterfaceLocale}
+              /></SettingRow
+            >
+          </div>
+          <SettingRow label={m.vocabulary({}, locale)} stacked>
+            <Segmented
+              value={settings.vocabularyLevel}
+              options={levelOptions}
+              label={m.vocabulary({}, locale)}
+              pending={pendingLevel}
+              onchange={selectVocabularyLevel}
+            />
+            {#if pendingLevel}<span class="sr-only" role="status">{m.loading({}, locale)}</span>{/if}
+            <a class="settings-link" href="/placement"
+              >{m.placement_link({}, locale)}<IconChevronRight aria-hidden="true" class="rtl:rotate-180" /></a
+            >
+          </SettingRow>
+          {#if settings.vocabularyLevel !== 'a1'}
+            <SettingRow label={m.include_lower({}, locale)} labelFor="setting-include-lower"
+              ><label class="toggle-hit"
+                ><input
+                  id="setting-include-lower"
+                  type="checkbox"
+                  class="toggle toggle-sm toggle-primary"
+                  checked={settings.includeLowerVocabulary}
+                  onchange={(event) => toggleIncludeLower((event.currentTarget as HTMLInputElement).checked)}
+                /></label
+              ></SettingRow
+            >
+          {/if}
+          <SettingRow label={m.style_title({}, locale)} stacked><LearningStylePicker /></SettingRow>
+        </SettingsGroup>
 
-    <SettingsGroup id="privacy" index={4} accent="#7a5cc2" title={m.settings_section_privacy({}, locale)}>
-      {#snippet icon()}<IconPrivacy />{/snippet}
-      <SettingRow
-        label={m.settings_usage_stats({}, locale)}
-        hint={m.settings_usage_stats_hint({}, locale)}
-        labelFor="setting-usage-stats"
-        >{#snippet icon()}<IconStats />{/snippet}<label class="toggle-hit"
-          ><input
-            id="setting-usage-stats"
-            type="checkbox"
-            class="toggle toggle-sm toggle-primary"
-            checked={usageStats}
-            onchange={(event) => toggleUsageStats((event.currentTarget as HTMLInputElement).checked)}
-          /></label
-        ></SettingRow
-      >
-      <h3 class="settings-sub">{m.settings_section_backup({}, locale)}</h3>
-      <BackupSettings />
-    </SettingsGroup>
+        <SettingsGroup id="reminders" index={2} accent="#d9546a" title={m.settings_section_reminders({}, locale)}>
+          {#snippet icon()}<IconBell />{/snippet}
+          <SettingRow label={m.notifications({}, locale)} hint={remindersHint} labelFor="setting-reminders"
+            >{#snippet icon()}<IconBell />{/snippet}<label class="toggle-hit"
+              ><input
+                id="setting-reminders"
+                type="checkbox"
+                class="toggle toggle-sm toggle-primary"
+                checked={remindersOn}
+                disabled={remindersBusy}
+                onchange={(event) => void toggleReminders(event.currentTarget as HTMLInputElement)}
+              /></label
+            ></SettingRow
+          >
+        </SettingsGroup>
 
-    <SettingsGroup id="about" index={5} accent="#e86a9a" title={m.settings_section_support({}, locale)}>
-      {#snippet icon()}<IconInfo />{/snippet}
-      <button type="button" class="settings-nav" onclick={shareApp}
-        ><IconShare aria-hidden="true" /><span>{m.share_app({}, locale)}</span><IconChevronRight
-          aria-hidden="true"
-          class="rtl:rotate-180"
-        /></button
-      >
-      {#if telegramHref}<a class="settings-nav" href={telegramHref} target="_blank" rel="noreferrer"
-          ><IconTelegram aria-hidden="true" /><span>{m.telegram_share({}, locale)}</span><IconChevronRight
-            aria-hidden="true"
-            class="rtl:rotate-180"
-          /></a
-        >{/if}
-      <a class="settings-nav" href="/changelog">
-        <IconUpdate aria-hidden="true" />
-        <span
-          >{m.changelog_settings({}, locale)}{#if hasUnseenRelease}<i
-              class="settings-dot"
-              aria-label={m.changelog_unseen({}, locale)}
-            ></i>{/if}<small dir="ltr">{m.changelog_version({ date: __APP_VERSION__ }, locale)}</small></span
-        >
-        <IconChevronRight aria-hidden="true" class="rtl:rotate-180" />
-      </a>
-      <a class="settings-nav" href="/docs"
-        ><IconDocs aria-hidden="true" /><span>{m.settings_docs({}, locale)}</span><IconChevronRight
-          aria-hidden="true"
-          class="rtl:rotate-180"
-        /></a
-      >
-      <div class="settings-donate"><DonateButton /></div>
-      <nav class="settings-legal" aria-label={m.legal_nav({}, locale)}>
-        <a href="/imprint">{m.legal_imprint({}, locale)}</a><a href="/privacy">{m.legal_privacy({}, locale)}</a><a
-          href="/terms">{m.legal_terms({}, locale)}</a
-        ><a href="/withdrawal">{m.account_terms_withdrawal({}, locale)}</a><a href="/credits"
-          >{m.legal_credits({}, locale)}</a
-        >
-      </nav>
-    </SettingsGroup>
+        <SettingsGroup id="behavior" index={3} accent="#4b78c2" title={m.settings_section_look({}, locale)}>
+          {#snippet icon()}<IconPalette />{/snippet}
+          <SettingRow label={m.appearance({}, locale)}>
+            <Segmented
+              value={settings.theme}
+              options={themeOptions}
+              label={m.appearance({}, locale)}
+              onchange={(value) => settings.setTheme(value)}
+            >
+              {#snippet optionIcon(value)}{#if value === 'light'}<IconLight />{:else}<IconDark />{/if}{/snippet}
+            </Segmented>
+          </SettingRow>
+          <SettingRow label={m.sound({}, locale)} labelFor="setting-sound"
+            >{#snippet icon()}{#if settings.sound}<IconVolume />{:else}<IconVolumeOff />{/if}{/snippet}<label
+              class="toggle-hit"
+              ><input
+                id="setting-sound"
+                type="checkbox"
+                class="toggle toggle-sm toggle-primary"
+                checked={settings.sound}
+                onchange={(event) => settings.setSound((event.currentTarget as HTMLInputElement).checked)}
+              /></label
+            ></SettingRow
+          >
+          <SettingRow label={m.vibration({}, locale)} labelFor="setting-vibration"
+            >{#snippet icon()}<IconVibrate />{/snippet}<label class="toggle-hit"
+              ><input
+                id="setting-vibration"
+                type="checkbox"
+                class="toggle toggle-sm toggle-primary"
+                checked={settings.vibration}
+                onchange={(event) => settings.setVibration((event.currentTarget as HTMLInputElement).checked)}
+              /></label
+            ></SettingRow
+          >
+          <h3 class="settings-sub">{m.settings_section_formats({}, locale)}</h3>
+          <SettingRow label={m.format_as({}, locale)} hint={m.format_hint({}, locale)}
+            ><SelectMenu
+              class="w-[9.6rem]"
+              value={settings.formatSource}
+              options={formatSourceOptions}
+              label={m.format_as({}, locale)}
+              onchange={(value) => settings.setFormatSource(value as FormatSource)}
+            /></SettingRow
+          >
+          {#if settings.formatSource === 'interface' && offersCalendarChoice(settings.interfaceLocale)}
+            <SettingRow label={m.format_calendar({}, locale)}
+              ><SelectMenu
+                class="w-[9.6rem]"
+                value={settings.interfaceCalendar}
+                options={calendarOptions}
+                label={m.format_calendar({}, locale)}
+                onchange={(value) => settings.setInterfaceCalendar(value as FormatCalendar)}
+              /></SettingRow
+            >
+          {/if}
+          {#if settings.formatSource === 'interface' && nativeDigitsFor(settings.interfaceLocale)}
+            <SettingRow label={m.format_digits({}, locale)}
+              ><SelectMenu
+                class="w-[9.6rem]"
+                value={settings.interfaceDigits}
+                options={digitOptions}
+                label={m.format_digits({}, locale)}
+                onchange={(value) => settings.setInterfaceDigits(value as FormatDigits)}
+              /></SettingRow
+            >
+          {/if}
+          <a class="settings-nav" href="/settings/voices"
+            ><IconVoices aria-hidden="true" /><span
+              >{m.settings_voices_link({}, locale)}<small>{m.settings_voices_hint({}, locale)}</small></span
+            ><IconChevronRight aria-hidden="true" class="rtl:rotate-180" /></a
+          >
+        </SettingsGroup>
+
+        <SettingsGroup id="privacy" index={4} accent="#7a5cc2" title={m.settings_section_privacy({}, locale)}>
+          {#snippet icon()}<IconPrivacy />{/snippet}
+          <SettingRow
+            label={m.settings_usage_stats({}, locale)}
+            hint={m.settings_usage_stats_hint({}, locale)}
+            labelFor="setting-usage-stats"
+            >{#snippet icon()}<IconStats />{/snippet}<label class="toggle-hit"
+              ><input
+                id="setting-usage-stats"
+                type="checkbox"
+                class="toggle toggle-sm toggle-primary"
+                checked={usageStats}
+                onchange={(event) => toggleUsageStats((event.currentTarget as HTMLInputElement).checked)}
+              /></label
+            ></SettingRow
+          >
+          <h3 class="settings-sub">{m.settings_section_backup({}, locale)}</h3>
+          <BackupSettings />
+        </SettingsGroup>
+
+        <SettingsGroup id="about" index={5} accent="#e86a9a" title={m.settings_section_support({}, locale)}>
+          {#snippet icon()}<IconInfo />{/snippet}
+          <button type="button" class="settings-nav" onclick={shareApp}
+            ><IconShare aria-hidden="true" /><span>{m.share_app({}, locale)}</span><IconChevronRight
+              aria-hidden="true"
+              class="rtl:rotate-180"
+            /></button
+          >
+          {#if telegramHref}<a class="settings-nav" href={telegramHref} target="_blank" rel="noreferrer"
+              ><IconTelegram aria-hidden="true" /><span>{m.telegram_share({}, locale)}</span><IconChevronRight
+                aria-hidden="true"
+                class="rtl:rotate-180"
+              /></a
+            >{/if}
+          <a class="settings-nav" href="/changelog">
+            <IconUpdate aria-hidden="true" />
+            <span
+              >{m.changelog_settings({}, locale)}{#if hasUnseenRelease}<i
+                  class="settings-dot"
+                  aria-label={m.changelog_unseen({}, locale)}
+                ></i>{/if}<small dir="ltr">{m.changelog_version({ date: __APP_VERSION__ }, locale)}</small></span
+            >
+            <IconChevronRight aria-hidden="true" class="rtl:rotate-180" />
+          </a>
+          <a class="settings-nav" href="/docs"
+            ><IconDocs aria-hidden="true" /><span>{m.settings_docs({}, locale)}</span><IconChevronRight
+              aria-hidden="true"
+              class="rtl:rotate-180"
+            /></a
+          >
+          <div class="settings-donate"><DonateButton /></div>
+          <nav class="settings-legal" aria-label={m.legal_nav({}, locale)}>
+            <a href="/imprint">{m.legal_imprint({}, locale)}</a><a href="/privacy">{m.legal_privacy({}, locale)}</a><a
+              href="/terms">{m.legal_terms({}, locale)}</a
+            ><a href="/withdrawal">{m.account_terms_withdrawal({}, locale)}</a><a href="/credits"
+              >{m.legal_credits({}, locale)}</a
+            >
+          </nav>
+        </SettingsGroup>
+      </div>
+    </div>
   </div>
 </aside>
 
@@ -491,23 +498,47 @@
     min-height: 0;
     overflow-y: auto;
     margin: 0;
-    padding: clamp(2.9rem, 10vw, 3.6rem) clamp(1rem, 5vw, 2rem) clamp(1.2rem, 5vw, 2rem);
+    padding: var(--layout-top) max(var(--layout-gutter), calc((100% - 72rem) / 2)) var(--layout-bottom);
     color: var(--color-base-content, #172a45);
     font-family: 'DM Sans', sans-serif;
+  }
+  .settings-shell {
+    display: grid;
+    align-content: start;
+    gap: var(--layout-gap);
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
   }
   .settings-brand {
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 0.75rem;
+    justify-content: flex-start;
+    gap: 0.85rem;
     animation: settings-brand-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
   }
-  .settings-brand strong {
+  .settings-brand-text {
+    display: grid;
+    gap: 0.12rem;
+    min-width: 0;
+  }
+  .settings-brand-kicker {
+    color: var(--clay-text);
+    font-size: 0.75rem;
+    font-weight: 900;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  :global(html.dark) .settings-brand-kicker {
+    color: #e6a527;
+  }
+  .settings-brand h1 {
+    margin: 0;
     font-family: 'DM Serif Display', serif;
-    font-size: clamp(1.45rem, 6vw, 2rem);
+    font-size: var(--layout-title);
     font-weight: 400;
-    letter-spacing: -0.04em;
-    line-height: 0.9;
+    letter-spacing: -0.03em;
+    line-height: 1;
   }
   .settings-logo {
     position: relative;
@@ -537,23 +568,26 @@
     border-color: var(--color-primary, #e6a527);
     animation: settings-orbit 6s ease-in-out infinite reverse;
   }
-  .settings-columns {
+  .settings-layout {
     display: grid;
+    align-items: start;
+    gap: var(--layout-gap);
+  }
+  .settings-side,
+  .settings-groups {
+    display: grid;
+    align-content: start;
     gap: 0.85rem;
-    max-width: 36rem;
-    margin: 1.2rem auto 0;
+    min-width: 0;
   }
   @media (min-width: 900px) {
-    /* Let the column count follow the width; a fixed count stretched each card to ~590 px at 1920. */
-    .settings-columns {
-      display: block;
-      max-width: none;
-      columns: 22rem;
-      column-gap: clamp(1.5rem, 3vw, 2.5rem);
+    .settings-layout {
+      grid-template-columns: minmax(17rem, 20rem) minmax(0, 1fr);
+      gap: clamp(1.25rem, 2.6vw, 2rem);
     }
-    .settings-columns > :global(*) {
-      break-inside: avoid;
-      margin-bottom: 0.85rem;
+    .settings-side {
+      position: sticky;
+      top: 0.25rem;
     }
   }
   .settings-me-card {
