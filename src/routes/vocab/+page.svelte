@@ -1480,13 +1480,24 @@
       font-size: 1.45rem;
     }
     .quiz-card {
-      height: 9rem;
+      height: auto;
+      min-height: 9rem;
       padding-block: 0.65rem;
       gap: 0.35rem;
+    }
+    .quiz-picture {
+      font-size: 3.6rem;
+    }
+    .quiz-picture.small {
+      font-size: 2rem;
     }
     .quiz-definition {
       min-height: 2.5em;
       line-height: 1.35;
+    }
+    .quiz-definition.cue {
+      -webkit-line-clamp: 3;
+      line-clamp: 3;
     }
     .quiz-keys {
       display: none;

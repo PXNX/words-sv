@@ -1451,14 +1451,16 @@
     gap: 0.15rem;
     padding: 0.55rem 0.8rem;
     border: 2px solid #172a45;
-    border-radius: 16px 16px 16px 4px;
+    border-radius: 16px;
+    border-end-start-radius: 4px;
     background: #fffdf7;
     color: #172a45;
     box-shadow: 2px 2px 0 #172a45;
     transition: background 0.2s ease;
   }
   .mine .talk-bubble {
-    border-radius: 16px 16px 4px 16px;
+    border-end-start-radius: 16px;
+    border-end-end-radius: 4px;
     background: #fbe6b5;
   }
   .talk-bubble.playing {

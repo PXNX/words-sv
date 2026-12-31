@@ -105,7 +105,7 @@
 <svelte:window {onkeydown} />
 
 {#if words.length > 0}
-  <div class="anagram-race">
+  <div class="anagram-race" style:--count={current.letters.length}>
     <div class="head">
       <span class="step">{m.room_step({ current: num(index + 1), total: num(words.length) }, locale)}</span>
       {#if combo >= 2}{#key combo}<span class="combo"
@@ -115,14 +115,7 @@
     <!-- The meaning is the clue: the race is about knowing the word, not only about juggling letters. -->
     <p class="clue" lang={language} dir={scriptDirection(language)}>{definition}</p>
     {#key index}
-      <div
-        class="slots"
-        class:wrong
-        class:right={answered === 'right'}
-        lang={language}
-        dir={scriptDirection(language)}
-        style:--count={current.letters.length}
-      >
+      <div class="slots" class:wrong class:right={answered === 'right'} lang={language} dir={scriptDirection(language)}>
         {#each current.letters as _, at (at)}
           {@const letter = answer[at]}
           <button class="slot" type="button" disabled={!letter || !open} onclick={() => back(at)}

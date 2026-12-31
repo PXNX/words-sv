@@ -1376,6 +1376,7 @@
     max-width: calc(44rem + var(--layout-gutter) + var(--layout-gutter));
     margin-inline: auto;
     padding: var(--mode-pad-top) var(--layout-gutter) var(--mode-pad-bottom);
+    overflow-y: auto;
   }
   .story-header {
     display: grid;

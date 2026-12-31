@@ -1029,7 +1029,8 @@
 
   /* The exercise card sits centered between the header and the answers on every screen size.
      The answers stay in the bottom thumb zone, and the verdict grows upward, so choosing an answer
-     never shifts the row under the finger or the cursor. */
+     never shifts the row under the finger or the cursor. In order mode the tiles are only removed
+     once all words are placed, so the remaining sentence line is free to recenter. */
   .grammar-stage {
     display: flex;
     flex-direction: column;

@@ -1,7 +1,8 @@
 <!--
   The dock at the bottom of the hub pages (home, repeat, dictionary, progress, settings): the five
-  places a learner returns to, one thumb away. Game modes do not show it, so nothing competes with
-  the exercise. The repeat tab carries the number of reviews that are due.
+  places a learner returns to, one thumb away, with the owning tab kept lit on hub subpages.
+  Game modes do not show it, so nothing competes with the exercise. The repeat tab carries the
+  number of reviews that are due.
 -->
 <script lang="ts">
   import { num } from '#lib/format/num.svelte.js';
@@ -24,19 +25,19 @@
     { href: '/progress', label: m.dock_progress({}, locale), icon: IconProgress },
     { href: '/settings', label: m.dock_settings({}, locale), icon: IconSettings },
   ]);
-  function activeTab(href: string, current: string): boolean {
-    if (href === current) return true;
+  function activeTab(href: string, current: string): 'page' | 'true' | undefined {
+    if (href === current) return 'page';
     if (href === '/settings')
-      return (
-        current.startsWith('/settings') ||
+      return current.startsWith('/settings') ||
         current === '/profile' ||
         current === '/changelog' ||
         current === '/docs' ||
         current.startsWith('/docs/') ||
         ['/imprint', '/privacy', '/terms', '/withdrawal', '/credits'].includes(current)
-      );
-    if (href === '/progress') return current === '/insights';
-    return false;
+        ? 'true'
+        : undefined;
+    if (href === '/progress') return current === '/insights' ? 'true' : undefined;
+    return undefined;
   }
   // Read again on every page change: a finished round elsewhere may have cleared or added reviews.
   const due = $derived.by(() => {
@@ -48,11 +49,7 @@
 <nav class="app-dock" aria-label={m.dock_nav({}, locale)}>
   {#each tabs as tab (tab.href)}
     {@const Icon = tab.icon}
-    <a
-      href={tab.href}
-      class:current={activeTab(tab.href, path)}
-      aria-current={activeTab(tab.href, path) ? 'page' : undefined}
-    >
+    <a href={tab.href} class:current={activeTab(tab.href, path) !== undefined} aria-current={activeTab(tab.href, path)}>
       <span class="dock-icon"
         ><Icon aria-hidden="true" />{#if tab.href === '/repeat' && due > 0}<b class="dock-badge"
             >{due > 99 ? '99+' : num(due)}</b

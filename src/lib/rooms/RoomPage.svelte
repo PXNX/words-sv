@@ -145,7 +145,7 @@
   });
 </script>
 
-<section class="room" class:in-room={room !== null} aria-label={m.room_title({}, locale)}>
+<section class="room" aria-label={m.room_title({}, locale)}>
   {#if room}
     <h1 class="sr-only">{m.room_title({}, locale)}</h1>
     <button

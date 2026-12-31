@@ -210,6 +210,7 @@
   .repeat > h1,
   .repeat > .headline,
   .repeat > .groups,
+  .repeat > .clear,
   .repeat > :global(.week) {
     width: 100%;
   }

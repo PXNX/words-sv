@@ -728,10 +728,9 @@ html.dark {
   }
 
   /*
-   * Quiz pages keep still: the stage is anchored at the top instead of centred, cards have a set
-   * height and every piece of feedback has its place reserved, so nothing jumps when an answer
-   * lands or the next card comes. The verdict is always the same mark: a check on green or a
-   * cross on red, inside the answer's own button or in the spot where the check button stood.
+   * Quiz pages that still use this stage (grammar overrides it with its own centered flex layout)
+   * keep the top anchored and reserve the floating corner buttons, so the page does not jump
+   * while answering. The verdict is always the same mark: a check on green or a cross on red.
    */
   .quiz-stage {
     align-content: start;

@@ -356,7 +356,6 @@
     justify-items: center;
     gap: 0.4rem;
     height: clamp(12.5rem, 38vh, 21rem);
-    margin-block-start: 0.7rem;
     padding: 1.5rem 1rem 0.7rem;
     border: 2px solid var(--play-line);
     border-radius: 8px 14px 7px 12px / 12px 8px 14px 7px;
@@ -677,6 +676,9 @@
 
   @media (min-width: 700px) {
     .scroll > * {
+      width: min(100%, 36rem);
+    }
+    .scroll > :global(.run-result) {
       width: min(100%, 36rem);
     }
     .scroll > .line {

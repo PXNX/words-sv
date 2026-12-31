@@ -585,7 +585,7 @@
   }
   .wordle-inner {
     /* What the sheet leaves for the rows once the head and the keys have their place. */
-    --board-room: calc(100cqb - 25.5rem);
+    --board-room: calc(100cqb - 27rem);
     position: relative;
     isolation: isolate;
     display: grid;
@@ -852,14 +852,37 @@
   .wordle-keys > :global(.wordle-keyboard) {
     width: 100%;
   }
-  /* On a bigger sheet the board gets more room. */
+  /* On a wide sheet the keyboard takes a little more vertical room. */
   @container wordle (min-width: 40rem) {
     .wordle-inner {
-      --board-room: calc(100cqb - 29.4rem);
+      --board-room: calc(100cqb - 31rem);
     }
   }
-  /* A wide but low one has no height for both: the keys go beside the board instead of under it. */
-  @container wordle (min-width: 36rem) and (max-height: 44rem) {
+  /* A short landscape phone breaks the game into two columns: board left, keys right.
+     A wider low window does the same once both columns have room. */
+  @container wordle (min-width: 36rem) and (max-height: 28rem) {
+    .wordle-inner {
+      --board-room: calc(100cqb - 12.5rem);
+      max-width: 56rem;
+      grid-template-columns: auto minmax(0, 1fr);
+      grid-template-rows: auto 1fr;
+      gap: 0.5rem clamp(1.2rem, 4cqi, 3rem);
+      padding-block-end: max(0.35rem, env(safe-area-inset-bottom, 0px));
+    }
+    .wordle-head {
+      grid-column: 1 / -1;
+    }
+    .wordle-keys {
+      align-content: center;
+    }
+    .wordle-play {
+      gap: 0.45rem;
+    }
+    .wordle-notice {
+      min-height: 0;
+    }
+  }
+  @container wordle (min-width: 48rem) and (max-height: 44rem) {
     .wordle-inner {
       --board-room: calc(100cqb - 12.5rem);
       max-width: 56rem;
