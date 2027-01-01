@@ -1,9 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": null,
   "bunVersion": "1.5.x",
-  "installCommand": "bun install --frozen-lockfile",
-  "buildCommand": "bun run build",
+  "framework": null,
+  "installCommand": "bunx bun@1.5.0 install --frozen-lockfile",
+  "buildCommand": "bunx bun@1.5.0 run build",
   "outputDirectory": "build",
   "routes": [
     {
@@ -18,18 +18,49 @@
     },
     {
       "src": "/_app/immutable/(.*)",
-      "headers": { "Cache-Control": "public, max-age=31536000, immutable" },
+      "headers": {
+        "Cache-Control": "public, max-age=31536000, immutable"
+      },
       "continue": true
     },
-    { "handle": "filesystem" },
+    {
+      "handle": "filesystem"
+    },
     {
       "src": "/(circle(?:/definitions)?|wordle|hangman|anagram|pairs|scribble|taboo|vocab|sentence(?:/full)?|pronunciation|shadowing|speaking|conversation|alltag|grammar(?:/topics)?|stories|reading|listen|listening-lab|profile|invite|join|play|progress|repeat|stats|settings(?:/voices)?|script|placement|mock|dictionary|insights|admin|credits|privacy|imprint|terms|withdrawal)/?",
       "dest": "/$1/index.html"
     },
-    { "src": "/datenschutz/?", "status": 308, "headers": { "Location": "/privacy" } },
-    { "src": "/impressum/?", "status": 308, "headers": { "Location": "/imprint" } },
-    { "src": "/bedingungen/?", "status": 308, "headers": { "Location": "/terms" } },
-    { "src": "/widerruf/?", "status": 308, "headers": { "Location": "/withdrawal" } },
-    { "src": "/api/(.*)", "dest": "/api/proxy?path=$1" }
+    {
+      "src": "/datenschutz/?",
+      "status": 308,
+      "headers": {
+        "Location": "/privacy"
+      }
+    },
+    {
+      "src": "/impressum/?",
+      "status": 308,
+      "headers": {
+        "Location": "/imprint"
+      }
+    },
+    {
+      "src": "/bedingungen/?",
+      "status": 308,
+      "headers": {
+        "Location": "/terms"
+      }
+    },
+    {
+      "src": "/widerruf/?",
+      "status": 308,
+      "headers": {
+        "Location": "/withdrawal"
+      }
+    },
+    {
+      "src": "/api/(.*)",
+      "dest": "/api/proxy?path=$1"
+    }
   ]
 }
