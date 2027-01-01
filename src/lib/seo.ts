@@ -152,8 +152,8 @@ export const pages: Record<string, PageMeta> = {
     icon: 'mic-rounded',
   },
   '/alltag': {
-    title: 'Emoji',
-    description: 'Präpositionen, Zahlen und Farben für den Alltag.',
+    title: 'Alltag',
+    description: 'Farben, Tiere, Zahlen und Präpositionen für den Alltag – in deiner Lernsprache.',
     kicker: 'Vokabeln',
     icon: 'sentiment-satisfied-rounded',
   },

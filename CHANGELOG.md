@@ -27,6 +27,7 @@ translated.
 
 #### learning
 
+- The Everyday mode now works for every learning language, with colours, animals, numbers and prepositions in that language and meaning options in the interface language
 - The German C2 vocabulary pack now has 79 words instead of 3
 - More hand-checked English Satzbau sentences at A2–C2, including want to / would like to modal rounds and dative sentences with time phrases
 
@@ -38,7 +39,7 @@ translated.
 
 #### app
 
-- Removed decorative and duplicate learner UI: the home cast petting toy and non-interactive mix preview, the repeat card deck and week forecast, the dictionary random dice and word-of-the-day card, the progress exam coach and personal-best shelf, the profile gift and invite reward ladder and achievements grid, the insights content-flag console, and the changelog and developer docs pages
+- Removed decorative and duplicate learner UI: the non-interactive home mix preview, the repeat card deck and week forecast, the dictionary random dice and word-of-the-day card, the progress exam coach and personal-best shelf, the profile gift and invite reward ladder and achievements grid, the insights content-flag console, and the changelog and developer docs pages
 - Mode cards now hide when they have no content for the chosen learning language, with route guards; mock-test practice links point to the matching practice modes; Circle and Definitions keep separate saved rounds and tutorials; Scribble rounds count in the learning log; reading no longer mass-marks every key word
 - Per-mode voice and model sheets stay only in conversation and writing, with a direct link to all voices and models, and the settings no longer show the WebGPU benchmark card
 
@@ -58,7 +59,8 @@ translated.
 
 #### home
 
-- The home page has a new editorial layout: a warm header with your language and level, a focused daily plan and mix beside clearer exercise cards, and calmer skill filters
+- The home page has a new editorial layout: a warm header with your language and level, a focused daily plan beside clearer exercise cards, and calmer skill filters
+- Lilith and the cast are back on the home header, with petting by tap or a longer hold for hearts
 
 #### play
 

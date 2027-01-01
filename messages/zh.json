@@ -414,5 +414,6 @@
   "speaking_prompts_good": "很好！你用了 {count} 个关键词。",
   "speaking_prompts_try": "试着在回答中加入一些关键词。",
   "speaking_prompts_empty": "这种语言暂时没有提示。",
-  "listening_lab_slow": "慢速播放"
+  "listening_lab_slow": "慢速播放",
+  "alltag_page_title": "日常"
 }

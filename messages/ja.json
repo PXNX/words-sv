@@ -414,5 +414,6 @@
   "speaking_prompts_good": "いいですね！{count}個のキーワードを使いました。",
   "speaking_prompts_try": "答えにいくつかキーワードを入れてみましょう。",
   "speaking_prompts_empty": "この言語にはまだお題がありません。",
-  "listening_lab_slow": "ゆっくり再生"
+  "listening_lab_slow": "ゆっくり再生",
+  "alltag_page_title": "日常"
 }

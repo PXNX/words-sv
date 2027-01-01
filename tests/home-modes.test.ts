@@ -26,7 +26,7 @@ describe('home mode catalogue', () => {
 
   it('hides modes that have no content for the learning language', () => {
     const french = new Set(modesForLanguage('fr').map((mode) => mode.id));
-    expect(french.has('alltag')).toBe(false);
+    expect(french.has('alltag')).toBe(true);
     expect(french.has('sentence')).toBe(false);
     expect(french.has('shadowing')).toBe(false);
     expect(french.has('listeningLab')).toBe(false);
@@ -36,6 +36,7 @@ describe('home mode catalogue', () => {
 
     const japanese = new Set(modesForLanguage('ja').map((mode) => mode.id));
     expect(japanese.has('conversation')).toBe(false);
+    expect(japanese.has('alltag')).toBe(true);
     expect(japanese.has('script')).toBe(true);
   });
 

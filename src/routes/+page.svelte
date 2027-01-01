@@ -562,7 +562,7 @@
           <span class="home-pill home-pill-level">{settings.vocabularyLevel.toUpperCase()}</span>
         </div>
       </div>
-      <HomeCast />
+      <HomeCast {repairOffer} />
     </div>
 
     <!-- On phones the side and main columns flow as one vertical page; on a tablet or desktop the side

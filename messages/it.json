@@ -121,5 +121,6 @@
   "speaking_prompts_good": "Good! You used {count} keywords.",
   "speaking_prompts_try": "Try to include some of the keywords in your answer.",
   "speaking_prompts_empty": "No prompts available for this language yet.",
-  "listening_lab_slow": "Riproduci lento"
+  "listening_lab_slow": "Riproduci lento",
+  "alltag_page_title": "Quotidiano"
 }

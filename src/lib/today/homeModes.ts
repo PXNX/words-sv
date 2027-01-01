@@ -142,7 +142,7 @@ export const HOME_MODES: readonly HomeMode[] = [
     streak: null,
     languages: ['uk', 'ru', 'el', 'ar', 'fa', 'ja'],
   },
-  { id: 'alltag', href: '/alltag', group: 'vocabulary', channels: ['words'], streak: 'alltag', languages: ['de'] },
+  { id: 'alltag', href: '/alltag', group: 'vocabulary', channels: ['words'], streak: 'alltag' },
   {
     id: 'falseFriends',
     href: '/grammar?mode=falsefriends',

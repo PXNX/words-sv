@@ -41,34 +41,34 @@
     <span class="sheet"><i></i><b>{sheet.day}</b><small>{sheet.month}</small></span>
   {:else if card.kind === 'drill' && card.drill === 'price'}
     <span class="price"><b>{card.prompt}</b></span>
-  {:else if card.kind === 'drill' || card.category === 'Zahlen'}
+  {:else if card.kind === 'drill' || card.category === 'number'}
     <span class="tiles"
       >{#each tiles as tile, at (at)}<b style:--at={at}>{card.kind === 'word' && card.reverse ? '?' : tile}</b
         >{/each}</span
     >
-  {:else if card.category === 'Präpositionen'}
+  {:else if card.category === 'preposition'}
     <svg viewBox="0 0 200 116" class="stage">
       <path class="ground" d="M6 104H194" />
-      {#if card.word === 'an'}
+      {#if card.scene === 'an'}
         <rect class="wall" x="142" y="12" width="16" height="92" rx="2" />
         {@render pip('an')}
-      {:else if card.word === 'auf'}
+      {:else if card.scene === 'auf'}
         <rect class="box" x="76" y="62" width="48" height="42" rx="4" />
         <path class="tape" d="M100 62v42" />
         {@render pip('auf')}
-      {:else if card.word === 'aus'}
+      {:else if card.scene === 'aus'}
         <path class="box" d="M112 104V44l32-22 32 22v60Z" />
         <path class="hole" d="M124 104V70a14 14 0 0 1 28 0v34Z" />
         {@render pip('aus')}
-      {:else if card.word === 'bei'}
+      {:else if card.scene === 'bei'}
         <path class="box" d="M96 104V44l32-22 32 22v60Z" />
         <path class="hole" d="M116 104V80a12 12 0 0 1 24 0v24Z" />
         {@render pip('bei')}
-      {:else if card.word === 'durch'}
+      {:else if card.scene === 'durch'}
         <path class="wall" d="M78 104V18h44v86h-6V84a16 16 0 0 0-32 0v20Z" />
         {@render pip('durch')}
         <path class="wall" d="M106 104V18h16v86Z" />
-      {:else if card.word === 'für'}
+      {:else if card.scene === 'für'}
         {@render pip('one')}
         {@render pip('two')}
         <g class="gift">
@@ -76,24 +76,24 @@
           <path class="tape" d="M0-9V9M-10 0H10" />
           <path class="bow" d="M0-9q-8-9-9-2 1 4 9 2 8 2 9-2-1-7-9 2" />
         </g>
-      {:else if card.word === 'gegen'}
+      {:else if card.scene === 'gegen'}
         <rect class="wall" x="142" y="12" width="16" height="92" rx="2" />
         <path class="bang" d="M136 62l-9-7M134 76h-11M136 90l-9 7" />
         {@render pip('gegen')}
-      {:else if card.word === 'mit'}
+      {:else if card.scene === 'mit'}
         <path class="bow" d="M91 92q9 9 18 0" />
         {@render pip('mit-one')}
         {@render pip('mit-two')}
-      {:else if card.word === 'nach'}
+      {:else if card.scene === 'nach'}
         <path class="box" d="M142 104V56l22-18 22 18v48Z" />
         <path class="hole" d="M156 104V84h16v20Z" />
         <path class="way" d="M26 90H132M122 82l11 8-11 8" />
         {@render pip('nach')}
-      {:else if card.word === 'ohne'}
+      {:else if card.scene === 'ohne'}
         {@render pip('one')}
         <circle class="ghost" cx="134" cy="90" r="14" />
         <path class="bang" d="M124 80l20 20M144 80l-20 20" />
-      {:else if card.word === 'über'}
+      {:else if card.scene === 'über'}
         <rect class="box" x="76" y="72" width="48" height="32" rx="4" />
         <path class="tape" d="M100 72v32" />
         {@render pip('ueber')}

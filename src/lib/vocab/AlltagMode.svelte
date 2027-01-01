@@ -18,7 +18,8 @@
   import IconCheck from '~icons/material-symbols/check-rounded';
   import IconClose from '~icons/material-symbols/close-rounded';
   import IconTram from '~icons/fluent-emoji-flat/tram-car';
-  import { ALLTAG_WORDS, alltagRound, type AlltagCard } from './alltag.js';
+  import { alltagGlossLanguage, alltagRound, type AlltagCard } from './alltag.js';
+  import { scriptDirection } from '#lib/script/script.js';
   import AlltagPicture from './AlltagPicture.svelte';
   import AlltagScene from './AlltagScene.svelte';
 
@@ -30,11 +31,9 @@
   let done = $state(false);
 
   const locale = $derived({ locale: settings.interfaceLocale });
-  // In German and English every other card is an everyday drill: a time, date, number or price.
-  const spoken = $derived(settings.lang === 'de' || settings.lang === 'en' ? settings.lang : null);
+  const gloss = $derived(alltagGlossLanguage(settings.interfaceLocale, settings.lang));
+  const direction = $derived(scriptDirection(settings.lang));
   const card = $derived(cards[step]);
-  /** The word cards are German whatever the learning language is; the drills speak the learning language. */
-  const cardLang = $derived(card?.kind === 'drill' ? (spoken ?? 'de') : 'de');
   const pictures = $derived(card?.kind === 'word' && card.pictures);
   const verdict = $derived(answer === null || !card ? null : answer === card.answer ? 'right' : 'wrong');
   // Short answers sit two by two, the long spoken numbers keep a line each.
@@ -47,18 +46,15 @@
         {},
         locale,
       );
-    if (card.category !== 'Zahlen') return m.alltag_choose_meaning({}, locale);
+    if (card.category !== 'number') return m.alltag_choose_meaning({}, locale);
     return card.reverse ? m.alltag_which_number({}, locale) : m.alltag_spell_number({}, locale);
   });
-  /** The German word a picture stands for, shown under every picture once the card is answered. */
-  const wordFor = (meaning: string) =>
-    card?.kind === 'word'
-      ? ALLTAG_WORDS.find((item) => item.category === card.category && item.meaning === meaning)?.word
-      : undefined;
+  /** The learning-language word a picture stands for, shown under every picture once answered. */
+  const wordFor = (meaning: string) => (card?.kind === 'word' ? card.optionWords?.[meaning] : undefined);
 
   function start() {
     run.restart();
-    cards = alltagRound(spoken, Math.random);
+    cards = alltagRound(settings.lang, gloss, Math.random);
     step = 0;
     answer = null;
     results = [];
@@ -66,6 +62,7 @@
   }
   $effect(() => {
     settings.lang;
+    gloss;
     untrack(start);
   });
 
@@ -78,7 +75,8 @@
     const combo = run.answer(right);
     if (right) playComboSound(settings.sound, combo);
     else playErrorSound(settings.sound, 'vocab');
-    if (card.kind === 'drill') logAnswer(settings.lang, 'alltag', `EVERYDAY:${card.drill}:${card.prompt}`, right);
+    const kind = card.kind === 'drill' ? card.drill : card.category;
+    logAnswer(settings.lang, 'alltag', `EVERYDAY:${kind}:${card.prompt}`, right, { level: settings.vocabularyLevel });
     if (right) void settings.recordStreak('alltag_correct');
   }
   function next() {
@@ -123,9 +121,9 @@
         {#if missed.length}
           <ul class="missed">
             {#each missed as item (item.prompt)}
-              <li lang={item.kind === 'drill' ? (spoken ?? 'de') : 'de'} dir="ltr">
+              <li lang={settings.lang} dir={direction}>
                 <b>{item.prompt}</b>
-                {item.answer}
+                {item.answerLabel ?? item.answer}
               </li>
             {/each}
           </ul>
@@ -159,23 +157,23 @@
               >{/if}
           </span>
           {#if !pictures}<AlltagScene {card} />{/if}
-          <div class="says" lang={cardLang} dir="ltr">
+          <div class="says" lang={settings.lang} dir={direction}>
             <p
               class="prompt"
               class:sr-only={card.kind === 'drill'
                 ? card.drill === 'price' || card.drill === 'number'
-                : card.prompt === '7'}
+                : card.category === 'number' && !card.reverse}
             >
               {card.prompt}
             </p>
             <!-- Always in place, so nothing moves when the answer lands here. -->
             <p class="answer" aria-live="polite">
-              {#if verdict}<span>{card.answer}</span>{/if}
+              {#if verdict}<span>{card.answerLabel ?? card.answer}</span>{/if}
             </p>
           </div>
         </article>
 
-        <div class="options" class:pictures class:pairs lang={cardLang} dir="ltr">
+        <div class="options" class:pictures class:pairs lang={settings.lang} dir={direction}>
           {#each card.options as option, at (option)}
             {@const isRight = verdict !== null && option === card.answer}
             {@const isWrong = answer === option && !isRight}
