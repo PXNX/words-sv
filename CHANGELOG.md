@@ -28,6 +28,7 @@ translated.
 #### app
 
 - The version history page is back at `/changelog`, linked from the settings with a New badge when a release has not been opened yet; the What's New sheet stays brief with up to three shortened feature lines and a link to the full history
+- The admin statistics page is auth gated: it shows no dashboard controls or data until the server confirms the device is linked to an admin Telegram account, with separate checking, denied and retry screens and a noindex tag
 
 #### home
 
