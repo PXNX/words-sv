@@ -27,20 +27,17 @@
     buildIndex,
     byLevel,
     nextHitIndex,
-    randomEntry,
     search,
     splitCompound,
     type DictionaryEntry,
     type DictionaryIndex,
   } from './dictionary.js';
   import { radioStep } from '#lib/learn/choiceNav.js';
-  import WordOfDay from './WordOfDay.svelte';
   import IconSearch from '~icons/material-symbols/search-rounded';
   import IconVolume from '~icons/material-symbols/volume-up-rounded';
   import IconRepeat from '~icons/material-symbols/repeat-rounded';
   import IconOpen from '~icons/material-symbols/open-in-new-rounded';
   import IconBook from '~icons/material-symbols/menu-book-rounded';
-  import IconDice from '~icons/material-symbols/casino-rounded';
 
   const RECENT_KEY = 'wordcircle-dictionary-recent-v1';
   const locale = $derived({ locale: settings.interfaceLocale });
@@ -259,23 +256,9 @@
         spellcheck="false"
         autofocus
       />
-      <!-- Stumble on a word: one tap opens a random entry. -->
-      <button
-        type="button"
-        class="dictionary-dice"
-        onclick={() => {
-          const entry = index ? randomEntry(index.entries) : null;
-          if (entry) show(entry);
-        }}
-        aria-label={m.dictionary_random({}, locale)}
-        title={m.dictionary_random({}, locale)}><IconDice aria-hidden="true" /></button
-      >
     </label>
 
     <div class="dictionary-grid">
-      <!-- The word of the day gives way while searching, so results start at the top. -->
-      {#if !query.trim()}<div class="dictionary-aside"><WordOfDay /></div>{/if}
-
       <!-- The results area keeps a minimum height, so typing never makes the page jump. -->
       <section class="dictionary-results" aria-live="polite">
         {#if loadFailed}
@@ -459,20 +442,8 @@
     gap: var(--layout-gap);
     min-width: 0;
   }
-  .dictionary-aside {
-    display: grid;
-    gap: var(--layout-gap);
-    min-width: 0;
-  }
-  /* A desktop has room for the word of the day beside the results and two result columns. */
+  /* A desktop puts the results in columns. */
   @media (min-width: 900px) {
-    .dictionary-grid:has(.dictionary-aside) {
-      grid-template-columns: minmax(16rem, 19rem) minmax(0, 1fr);
-    }
-    .dictionary-aside {
-      position: sticky;
-      top: 4.6rem;
-    }
     .dictionary-results ul {
       grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
       column-gap: 0.5rem;
@@ -560,42 +531,6 @@
     outline: 3px dashed var(--sun);
     outline-offset: 2px;
     border-radius: 0.35rem;
-  }
-  .dictionary-dice {
-    display: grid;
-    place-items: center;
-    flex: none;
-    width: 1.9rem;
-    height: 1.9rem;
-    padding: 0;
-    border: 0;
-    border-radius: 50%;
-    background: color-mix(in oklch, currentColor 8%, transparent);
-    color: inherit;
-    cursor: pointer;
-    transition:
-      rotate 0.25s var(--ease-spring),
-      background-color 0.2s ease;
-  }
-  .dictionary-dice:hover {
-    rotate: -18deg;
-    background: color-mix(in oklch, currentColor 14%, transparent);
-  }
-  .dictionary-dice:active {
-    rotate: 12deg;
-  }
-  .dictionary-dice :global(svg) {
-    width: 1.15rem;
-    height: 1.15rem;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .dictionary-dice {
-      transition: none;
-    }
-    .dictionary-dice:hover,
-    .dictionary-dice:active {
-      rotate: none;
-    }
   }
   .dictionary-results {
     min-height: 16rem;
@@ -852,10 +787,6 @@
     }
     .dictionary-search input {
       min-height: 2.75rem;
-    }
-    .dictionary-dice {
-      width: 2.75rem;
-      height: 2.75rem;
     }
     .dictionary-level-chip,
     .dictionary-recent button {

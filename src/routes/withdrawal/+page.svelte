@@ -7,7 +7,7 @@
   <h2>1. Your account</h2>
   <p>
     WordCircle is free to use. If you sign in with Telegram, you can unlink your account at any time: in the app under
-    your profile → Sign out. The progress on your device stays; we delete the copy in your account on request.
+    Settings → Account → Sign out. The progress on your device stays; we delete the copy in your account on request.
   </p>
 
   <h2>2. Cancelling Pro</h2>

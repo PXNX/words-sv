@@ -31,6 +31,24 @@ describe('readContinuations', () => {
     expect(readContinuations(input(saved))).toEqual([{ id: 'circle', href: '/circle', detail: '1/3', savedAt: 1234 }]);
   });
 
+  test('a definitions round continues on its own route and storage key', () => {
+    const saved = {
+      'wordcircle-definitions-active-round-v1': JSON.stringify({
+        version: 1,
+        language: 'de',
+        roundNumber: 1,
+        words: ['HAUS', 'BUCH'],
+        letters: ['H', 'A', 'U', 'S'],
+        placements: [],
+        solvedWords: ['HAUS'],
+        startedAt: 99,
+      }),
+    };
+    expect(readContinuations(input(saved))).toEqual([
+      { id: 'definitions', href: '/circle/definitions', detail: '1/2', savedAt: 99 },
+    ]);
+  });
+
   test('a fully solved crossword is not offered again', () => {
     const saved = {
       'wordcircle-active-round-v1': JSON.stringify({

@@ -5,18 +5,7 @@
   import { settings } from '#lib/state/settings.svelte.js';
   import { spokenWord } from '#lib/data/vocabulary.js';
   import { scriptDirection } from '#lib/script/script.js';
-  import {
-    dueReviewEntries,
-    groupReviewEntries,
-    ledgerEntriesFor,
-    readReviewLedger,
-    type ReviewSource,
-  } from '#lib/review/ledger.js';
-  import { reviewForecast, type ForecastDay } from '#lib/review/forecast.js';
-  import RepeatDeck from '#lib/review/RepeatDeck.svelte';
-  import RepeatWeek from '#lib/review/RepeatWeek.svelte';
-  import ConfettiBurst from '#lib/feedback/ConfettiBurst.svelte';
-  import StoryCharacter from '#lib/story/StoryCharacter.svelte';
+  import { dueReviewEntries, groupReviewEntries, type ReviewSource } from '#lib/review/ledger.js';
   import { DUE_SESSION_SIZE, dueLevelWords } from '#lib/review/dueWords.js';
   import IconChevronRight from '~icons/material-symbols/chevron-right-rounded';
   import IconReplay from '~icons/material-symbols/replay-rounded';
@@ -26,7 +15,6 @@
   import IconPronunciation from '~icons/fluent-emoji-flat/studio-microphone';
   import IconStory from '~icons/fluent-emoji-flat/speech-balloon';
   import IconListening from '~icons/fluent-emoji-flat/headphone';
-  import IconDone from '~icons/fluent-emoji-flat/check-mark-button';
   import GenderedWord from '#lib/learn/GenderedWord.svelte';
 
   type DueEntry = ReturnType<typeof dueReviewEntries>[number];
@@ -59,18 +47,6 @@
   const groups = $derived(groupReviewEntries(entries));
   // The word quiz only asks the current level; without such a word another mode has the next step.
   const elsewhere = $derived(groups.find(({ source }) => source !== 'vocab' && source !== 'reading')?.source);
-  // The pile shows what the big button opens: the due words, or the items of the other mode.
-  const deck = $derived.by(() => {
-    const isWord = ({ entry }: DueEntry) => entry.source === 'vocab' || entry.source === 'reading';
-    const words = entries.filter(isWord);
-    const others = entries.filter(({ entry }) => entry.source === elsewhere);
-    const shown = sessionWords > 0 || !others.length ? words : others;
-    return (shown.length ? shown : entries).map(({ item }) => itemLabel(item));
-  });
-  let week = $state.raw<ForecastDay[]>([]);
-  const upcoming = $derived(week.some(({ count }) => count > 0));
-  /** Something was answered today and nothing is left: that is worth a cheer. */
-  let earned = $state(false);
 
   const ICONS = {
     vocab: IconVocab,
@@ -104,10 +80,7 @@
   }
   function refresh() {
     const now = Date.now();
-    const all = ledgerEntriesFor(readReviewLedger(), settings.lang).map(({ entry }) => entry);
     entries = dueReviewEntries(settings.lang, now);
-    week = reviewForecast(all, now);
-    earned = !entries.length && all.some(({ updatedAt }) => updatedAt >= week[0]!.date.getTime());
     sessionWords = Math.min(DUE_SESSION_SIZE, dueLevelWords(settings.lang, settings.vocabularyLevel).length);
     ready = true;
   }
@@ -135,19 +108,10 @@
 
   {#if ready && entries.length === 0}
     <div class="clear">
-      <ConfettiBurst active={earned} />
-      <span class="who" aria-hidden="true"
-        ><StoryCharacter id="tom" mood="happy" />{#if upcoming}<IconDone />{/if}</span
-      >
-      {#if upcoming}
-        <p class="headline">{labels.done}</p>
-      {:else}
-        <p class="hint">{labels.empty}</p>
-      {/if}
+      <p class="hint">{labels.empty}</p>
       <a class="btn-play btn-play-go go" href="/vocab">{labels.fresh}</a>
     </div>
   {:else if ready}
-    <RepeatDeck words={deck} due={entries.length} />
     <p class="headline">{labels.due(entries.length)}</p>
     {#if sessionWords > 0}
       <a class="btn-play btn-play-go go" href="/vocab?due=1"
@@ -192,7 +156,6 @@
       {/each}
     </ul>
   {/if}
-  {#if ready && upcoming}<RepeatWeek days={week} />{/if}
 </section>
 
 <style>
@@ -210,8 +173,7 @@
   .repeat > h1,
   .repeat > .headline,
   .repeat > .groups,
-  .repeat > .clear,
-  .repeat > :global(.week) {
+  .repeat > .clear {
     width: 100%;
   }
   .repeat.done {
@@ -250,7 +212,7 @@
     font-size: 1rem;
   }
 
-  /* Nothing is due: Tom celebrates. */
+  /* Nothing is due. */
   .clear {
     position: relative;
     display: grid;
@@ -261,34 +223,6 @@
   }
   .clear .go {
     width: min(100%, 20rem);
-  }
-  .who {
-    position: relative;
-    display: block;
-    width: 8.5rem;
-    height: 10.5rem;
-    transform-origin: 50% 100%;
-    animation: tom-jump 0.6s 0.3s ease-in-out 3;
-  }
-  .who :global(.story-character) {
-    width: 100%;
-    height: 100%;
-  }
-  /* The check mark beside him, which is not always there. */
-  .who > :global(.story-character + svg) {
-    position: absolute;
-    inset-block-end: 0.2rem;
-    inset-inline-end: -1.2rem;
-    width: 3.2rem;
-    height: 3.2rem;
-    rotate: 8deg;
-    animation: play-pop 0.5s 0.6s var(--ease-spring) backwards;
-  }
-  @keyframes tom-jump {
-    50% {
-      translate: 0 -0.8rem;
-      scale: 0.97 1.04;
-    }
   }
 
   ul {
@@ -378,11 +312,5 @@
     border-color: transparent;
     background: none;
     padding-inline: 0.2rem;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .who,
-    .who > :global(.story-character + svg) {
-      animation: none;
-    }
   }
 </style>

@@ -1,11 +1,9 @@
 <!--
   Shown once after an update: a joyful Lilith, the release's highlight and its new features, with
-  one button to carry on, plus a link to the full version history in the settings. It waits for a
-  menu page, so a link into a game, a lesson or a friend's room opens without it. Opening it marks
-  the release as seen.
+  one button to carry on. It waits for a menu page, so a link into a game, a lesson or a friend's
+  room opens without it. Opening it marks the release as seen.
 -->
 <script lang="ts">
-  import { goto } from '$app/navigation';
   import { num } from '#lib/format/num.svelte.js';
   import { onMount } from 'svelte';
   import { m } from '#lib/paraglide/messages.js';
@@ -13,6 +11,7 @@
   import { settings } from '#lib/state/settings.svelte.js';
   import StoryCharacter from '#lib/story/StoryCharacter.svelte';
   import { haptic } from '#lib/feedback/haptics.js';
+  import { inertBehind, trapFocus } from './modal.js';
   import { lastSeenVersion, markVersionSeen } from './changelogSeen.js';
   import { releases } from './releases.js';
   import { whatsNew, type WhatsNew } from './whatsNew.js';
@@ -23,6 +22,7 @@
   let waiting = $state.raw<WhatsNew | null>(null);
   let news = $state<WhatsNew | null>(null);
   let button = $state<HTMLButtonElement | null>(null);
+  let sheet = $state<HTMLElement | null>(null);
   const locale = $derived({ locale: settings.interfaceLocale });
   // Confetti in the storybook palette; each piece gets its own lane, delay and spin.
   const CONFETTI = ['#e6a527', '#e86a9a', '#4b78c2', '#34824d', '#d64b45', '#8a62b6'];
@@ -57,13 +57,12 @@
   $effect(() => {
     if (news) button?.focus();
   });
+  $effect(() => {
+    if (!news || !sheet) return;
+    return inertBehind(sheet);
+  });
   function close() {
     news = null;
-  }
-  // "Everything new" closes the sheet and opens the full version history page.
-  function showChangelog() {
-    close();
-    void goto('/changelog');
   }
 </script>
 
@@ -77,7 +76,15 @@
   {@const newest = news.releases[0]!}
   <div class="news-layer" dir={getTextDirection(settings.interfaceLocale)} lang={settings.interfaceLocale}>
     <button type="button" class="news-backdrop" aria-label={m.whats_new_go({}, locale)} onclick={close}></button>
-    <div class="news-sheet" role="dialog" aria-modal="true" aria-labelledby="news-title">
+    <div
+      class="news-sheet"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="news-title"
+      tabindex="-1"
+      bind:this={sheet}
+      onkeydown={(event) => trapFocus(event, sheet ?? undefined)}
+    >
       <div class="news-confetti" aria-hidden="true">
         {#each pieces as piece}<i style={`--c:${piece.color};--x:${piece.left}%;--d:${piece.delay}s;--s:${piece.spin}`}
           ></i>{/each}
@@ -92,11 +99,8 @@
           {#each news.features as feature, index}<li style={`--i:${index}`}>{feature}</li>{/each}
         </ul>
       {/if}
-      {#if news.fixes || news.moreFeatures}
-        <p class="news-extra">
-          {#if news.fixes}{m.whats_new_fixes({ count: num(news.fixes) }, locale)}{/if}
-          <button type="button" class="news-more" onclick={showChangelog}>{m.whats_new_more({}, locale)}</button>
-        </p>
+      {#if news.fixes}
+        <p class="news-extra">{m.whats_new_fixes({ count: num(news.fixes) }, locale)}</p>
       {/if}
       <button type="button" class="btn-play btn-play-ink news-go" bind:this={button} onclick={close}
         >{m.whats_new_go({}, locale)}</button
@@ -235,16 +239,6 @@
     font-weight: 800;
     opacity: 0.75;
   }
-  .news-more {
-    color: #a45e38;
-    padding: 0;
-    border: 0;
-    background: none;
-    font: inherit;
-    font-weight: 800;
-    text-decoration: underline;
-    cursor: pointer;
-  }
   .news-go {
     width: 100%;
     justify-content: center;
@@ -336,8 +330,5 @@
   :global(html.dark) .news-highlight,
   :global(html.dark) .news-features {
     color: #fffdf7;
-  }
-  :global(html.dark) .news-more {
-    color: #e6a527;
   }
 </style>

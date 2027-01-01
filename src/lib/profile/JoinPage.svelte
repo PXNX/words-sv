@@ -138,6 +138,7 @@
             >
           {:else}
             <small class="join-friend-note">{m.join_friend_sign_in({}, locale)}</small>
+            <a class="btn-play btn-play-soft join-cta" href="/settings">{m.sync_connect({}, locale)}</a>
           {/if}
         {/if}
         <a class="join-browse" href="/">{m.join_browse({}, locale)}</a>

@@ -635,15 +635,7 @@
     choiceKey = nextChoiceKey;
     untrack(() => resetPrompt());
   });
-  import GameToolbar from '#lib/app/GameToolbar.svelte';
-  import AiModeSettings from '#lib/app/AiModeSettings.svelte';
-  import LearningStylePicker from '#lib/learn/LearningStylePicker.svelte';
-  import FlagButton from '#lib/content/FlagButton.svelte';
 </script>
-
-<GameToolbar>
-  {#snippet gameSettings()}<LearningStylePicker /><AiModeSettings voice />{/snippet}
-</GameToolbar>
 
 <svelte:window onkeydown={handleKeydown} />
 
@@ -776,13 +768,6 @@
           <p class="quiz-definition cue" lang={settings.lang} dir={direction}>{currentDefinition}</p>
         {/if}
         <p class="quiz-status" aria-live="polite">{speechStatus}</p>
-        <span class="quiz-flag"
-          ><FlagButton
-            item={`${settings.lang}:${currentWord}`}
-            kind="word"
-            text={`${currentDisplayWord}: ${currentDefinition}`}
-          /></span
-        >
       </article>
     {/key}
     <section class="quiz-answer" aria-label={promptLabel}>
@@ -1146,11 +1131,6 @@
   /* Pinned to the card's foot, so a message about the voice never pushes the word. */
   .quiz-card {
     position: relative;
-  }
-  .quiz-flag {
-    position: absolute;
-    top: 0.2rem;
-    inset-inline-end: 0.2rem;
   }
   .quiz-status {
     position: absolute;

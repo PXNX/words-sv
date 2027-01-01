@@ -5,7 +5,7 @@
 import { HANGMAN_STATE_KEY, isHangmanLost, isHangmanWon } from '#lib/hangman/hangman.js';
 import { WORDLE_STATE_KEY } from '#lib/wordle/wordleState.js';
 
-export type ContinuationId = 'circle' | 'wordle' | 'hangman' | 'pronunciation' | 'listen';
+export type ContinuationId = 'circle' | 'definitions' | 'wordle' | 'hangman' | 'pronunciation' | 'listen';
 
 export type Continuation = {
   id: ContinuationId;
@@ -23,6 +23,7 @@ export type ContinuationInput = {
 };
 
 const CIRCLE_KEY = 'wordcircle-active-round-v1';
+const DEFINITIONS_KEY = 'wordcircle-definitions-active-round-v1';
 const PRONUNCIATION_KEY = 'wordcircle-pronunciation-progress-v1';
 const LISTEN_KEY = 'wordcircle-listen-progress-v1';
 
@@ -45,8 +46,13 @@ function fingerprint(input: ContinuationInput): string {
   return `${input.language}|${input.level}|${input.includeLowerVocabulary}`;
 }
 
-function circleContinuation(input: ContinuationInput): Continuation | null {
-  const saved = parse(input.read, CIRCLE_KEY);
+function circleContinuation(
+  input: ContinuationInput,
+  key: string,
+  id: 'circle' | 'definitions',
+  href: string,
+): Continuation | null {
+  const saved = parse(input.read, key);
   if (!saved || saved.version !== 1 || saved.language !== input.language) return null;
   const words = strings(saved.words);
   const solved = strings(saved.solvedWords);
@@ -57,8 +63,8 @@ function circleContinuation(input: ContinuationInput): Continuation | null {
   if (new Set(solved).size === 0) return null;
   const startedAt = Number(saved.startedAt);
   return {
-    id: 'circle',
-    href: '/circle',
+    id,
+    href,
     detail: `${new Set(solved).size}/${words.length}`,
     savedAt: Number.isSafeInteger(startedAt) && startedAt > 0 ? startedAt : 0,
   };
@@ -102,7 +108,8 @@ function listenContinuation(input: ContinuationInput): Continuation | null {
 }
 
 const READERS: readonly ((input: ContinuationInput) => Continuation | null)[] = [
-  circleContinuation,
+  (input) => circleContinuation(input, CIRCLE_KEY, 'circle', '/circle'),
+  (input) => circleContinuation(input, DEFINITIONS_KEY, 'definitions', '/circle/definitions'),
   wordleContinuation,
   hangmanContinuation,
   pronunciationContinuation,

@@ -85,10 +85,31 @@ export const HOME_MODES: readonly HomeMode[] = [
   { id: 'stories', href: '/stories', group: 'stories', channels: ['read', 'hear'], streak: 'story' },
   { id: 'reading', href: '/reading', group: 'stories', channels: ['read'], streak: 'reading' },
   { id: 'listen', href: '/listen', group: 'stories', channels: ['hear'], streak: 'listen' },
-  { id: 'listeningLab', href: '/listening-lab', group: 'stories', channels: ['hear', 'read'], streak: 'listen' },
-  { id: 'conversation', href: '/conversation', group: 'stories', channels: ['speak', 'hear', 'write'], streak: null },
-  { id: 'sentence', href: '/sentence', group: 'writing', channels: ['write'], streak: 'sentence' },
-  { id: 'fullText', href: '/sentence/full', group: 'writing', channels: ['write'], streak: 'sentence' },
+  {
+    id: 'listeningLab',
+    href: '/listening-lab',
+    group: 'stories',
+    channels: ['hear', 'read'],
+    streak: 'listen',
+    languages: ['de', 'en'],
+  },
+  {
+    id: 'conversation',
+    href: '/conversation',
+    group: 'stories',
+    channels: ['speak', 'hear', 'write'],
+    streak: null,
+    languages: ['de', 'en', 'fr', 'it', 'es', 'pt', 'uk'],
+  },
+  { id: 'sentence', href: '/sentence', group: 'writing', channels: ['write'], streak: 'sentence', languages: ['de'] },
+  {
+    id: 'fullText',
+    href: '/sentence/full',
+    group: 'writing',
+    channels: ['write'],
+    streak: 'sentence',
+    languages: ['de'],
+  },
   { id: 'vocab', href: '/vocab', group: 'vocabulary', channels: ['words', 'hear', 'read'], streak: 'vocab' },
   {
     id: 'pronunciation',
@@ -97,13 +118,21 @@ export const HOME_MODES: readonly HomeMode[] = [
     channels: ['speak', 'hear'],
     streak: 'pronunciation',
   },
-  { id: 'shadowing', href: '/shadowing', group: 'vocabulary', channels: ['speak', 'hear'], streak: 'pronunciation' },
+  {
+    id: 'shadowing',
+    href: '/shadowing',
+    group: 'vocabulary',
+    channels: ['speak', 'hear'],
+    streak: 'pronunciation',
+    languages: ['de', 'en'],
+  },
   {
     id: 'speakingPrompts',
     href: '/speaking',
     group: 'vocabulary',
     channels: ['speak', 'hear'],
     streak: 'pronunciation',
+    languages: ['de', 'en'],
   },
   {
     id: 'script',
@@ -113,7 +142,7 @@ export const HOME_MODES: readonly HomeMode[] = [
     streak: null,
     languages: ['uk', 'ru', 'el', 'ar', 'fa', 'ja'],
   },
-  { id: 'alltag', href: '/alltag', group: 'vocabulary', channels: ['words'], streak: 'alltag' },
+  { id: 'alltag', href: '/alltag', group: 'vocabulary', channels: ['words'], streak: 'alltag', languages: ['de'] },
   {
     id: 'falseFriends',
     href: '/grammar?mode=falsefriends',
@@ -121,13 +150,21 @@ export const HOME_MODES: readonly HomeMode[] = [
     channels: ['words'],
     streak: 'grammar',
   },
-  { id: 'grammarFill', href: '/grammar?mode=fill', group: 'grammar', channels: ['grammar'], streak: 'grammar' },
+  {
+    id: 'grammarFill',
+    href: '/grammar?mode=fill',
+    group: 'grammar',
+    channels: ['grammar'],
+    streak: 'grammar',
+    languages: ['de', 'fr', 'it', 'es', 'pt'],
+  },
   {
     id: 'grammarDetermine',
     href: '/grammar?mode=determine',
     group: 'grammar',
     channels: ['grammar', 'read'],
     streak: 'grammar',
+    languages: ['de'],
   },
   {
     id: 'grammarOrder',
@@ -135,6 +172,7 @@ export const HOME_MODES: readonly HomeMode[] = [
     group: 'grammar',
     channels: ['grammar', 'write'],
     streak: 'grammar',
+    languages: ['de', 'en'],
   },
   {
     id: 'grammarForms',
@@ -158,6 +196,12 @@ export const HOME_GROUPS: readonly HomeGroup[] = ['games', 'stories', 'writing',
 
 export function modesForLanguage(language: string): HomeMode[] {
   return HOME_MODES.filter((mode) => !mode.languages || mode.languages.includes(language));
+}
+
+/** Whether a mode has content for this learning language (used by its route guard). */
+export function modeAvailable(id: HomeModeId, language: string): boolean {
+  const mode = HOME_MODES.find((entry) => entry.id === id);
+  return Boolean(mode && (!mode.languages || mode.languages.includes(language)));
 }
 
 /** The modes a filter chip shows; `all` keeps the catalogue's order, a channel puts its main modes first. */

@@ -38,6 +38,7 @@ export const EVENT_MODES = [
   'pairs',
   'alltag',
   'conversation',
+  'scribble',
   'placement',
   'checkpoint',
 ] as const;
@@ -215,6 +216,7 @@ export function skillForMode(mode: EventMode): Skill {
     case 'anagram':
     case 'pairs':
     case 'alltag':
+    case 'scribble':
     case 'dictionary':
     case 'duel':
     case 'mock':

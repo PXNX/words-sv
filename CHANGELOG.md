@@ -18,10 +18,6 @@ translated.
 
 - TinyASR joins the speech recognizers: a small on-device model for all app languages (30–39 MB per language pack, chosen in the settings; the browser's recognizer stays the default)
 
-#### changelog
-
-- Version history is now its own page at `/changelog`, linked from the settings and from "Everything new" after an update, instead of a bottom sheet
-
 #### stories
 
 - Many more English stories across every level (at least sixteen per level), from everyday life and small mysteries to community projects and debates, plus 42 new German stories
@@ -38,7 +34,13 @@ translated.
 
 #### layout
 
-- The whole app now follows one mobile-first layout system: hub pages share a consistent editorial header, content width and bottom dock (now also on insights, voices, docs and legal pages), settings has a profile sidebar on wide screens, the dictionary puts the word of the day beside the results, the home page keeps the daily plan and today's mix together beside the exercise filters and cards, and all learning and game modes use consistent gutters, top clearance and centered controls
+- The whole app now follows one mobile-first layout system: hub pages share a consistent editorial header, content width and bottom dock (now also on insights, voices and legal pages), settings has a profile sidebar on wide screens, the home page keeps the daily plan beside the exercise filters and cards, and all learning and game modes use consistent gutters, top clearance and centered controls
+
+#### app
+
+- Removed decorative and duplicate learner UI: the home cast petting toy and non-interactive mix preview, the repeat card deck and week forecast, the dictionary random dice and word-of-the-day card, the progress exam coach and personal-best shelf, the profile gift and invite reward ladder and achievements grid, the insights content-flag console, and the changelog and developer docs pages
+- Mode cards now hide when they have no content for the chosen learning language, with route guards; mock-test practice links point to the matching practice modes; Circle and Definitions keep separate saved rounds and tutorials; Scribble rounds count in the learning log; reading no longer mass-marks every key word
+- Per-mode voice and model sheets stay only in conversation and writing, with a direct link to all voices and models, and the settings no longer show the WebGPU benchmark card
 
 #### mobile
 
@@ -103,7 +105,6 @@ translated.
 
 - The title of a reading text keeps its distance from the top edge and the round buttons
 - In the conversation the round buttons no longer lie on the card of the person you talk to
-- Tom stands at full size again on the repeat page when nothing is due
 - The letters quiz no longer shows the answers beside it on wide screens
 - The writing sheet and its goals use the full width of the screen again instead of a narrow strip
 - Brown labels are readable in the dark: the word in the gap of a test question, "Today you meet" in the conversation, the small headings in reading and more

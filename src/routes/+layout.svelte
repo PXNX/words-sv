@@ -101,9 +101,6 @@
       routePath === '/dictionary' ||
       routePath === '/insights' ||
       routePath === '/profile' ||
-      routePath === '/changelog' ||
-      routePath === '/docs' ||
-      routePath.startsWith('/docs/') ||
       routePath === '/imprint' ||
       routePath === '/privacy' ||
       routePath === '/terms' ||

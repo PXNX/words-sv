@@ -75,10 +75,14 @@
     return [engine.tier ? sizeNames[engine.tier] : '', download ? `~${mb(download)}` : ''].filter(Boolean).join(' · ');
   }
 
-  // Which model answers in this mode: none (the default) or the chosen one, once it can run.
-  const usable = $derived(localModel.status === 'ready' || localModel.cached);
+  // Which model answers in this mode: none when the learner switched AI off in this mode or the
+  // device cannot run one; otherwise the chosen model stays selected, even before its download.
   const llmValue = $derived(
-    llm && (prefersWithoutAi(llm) || !usable) ? NO_LLM : localModel.provider === 'cloud' ? 'cloud' : settings.chatModel,
+    llm && (prefersWithoutAi(llm) || localModel.status === 'unsupported')
+      ? NO_LLM
+      : localModel.provider === 'cloud'
+        ? 'cloud'
+        : settings.chatModel,
   );
   const onDevice = (id: ChatModelId) => localModel.downloaded.includes(id) || localModel.loaded === id;
 
@@ -247,7 +251,7 @@
     </ul>
   </section>
 {/if}
-<a class="mode-ai-more" href="/settings">{m.mode_ai_more({}, locale)}</a>
+<a class="mode-ai-more" href="/settings/voices">{m.mode_ai_more({}, locale)}</a>
 
 <style>
   .ai-group {

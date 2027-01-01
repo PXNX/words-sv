@@ -24,6 +24,21 @@ describe('home mode catalogue', () => {
     expect(modesForLanguage('en').some((mode) => mode.id === 'grammarForms')).toBe(false);
   });
 
+  it('hides modes that have no content for the learning language', () => {
+    const french = new Set(modesForLanguage('fr').map((mode) => mode.id));
+    expect(french.has('alltag')).toBe(false);
+    expect(french.has('sentence')).toBe(false);
+    expect(french.has('shadowing')).toBe(false);
+    expect(french.has('listeningLab')).toBe(false);
+    expect(french.has('grammarDetermine')).toBe(false);
+    expect(french.has('grammarOrder')).toBe(false);
+    expect(french.has('grammarFill')).toBe(true);
+
+    const japanese = new Set(modesForLanguage('ja').map((mode) => mode.id));
+    expect(japanese.has('conversation')).toBe(false);
+    expect(japanese.has('script')).toBe(true);
+  });
+
   it("puts a channel's main modes first", () => {
     const hear = modesForChannel('hear', 'de');
     expect(hear[0]!.channels[0]).toBe('hear');

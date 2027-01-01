@@ -91,8 +91,9 @@
         onchange={(event) => (event.currentTarget.checked ? agree() : undefined)}
       />
       <span
-        >{m.account_terms_before({}, locale)}{m.legal_terms({}, locale)}, {m.account_terms_privacy({}, locale)}
-        {m.account_terms_and({}, locale)}{m.account_terms_withdrawal({}, locale)}.</span
+        >{m.account_terms_before({}, locale)}<a href="/terms">{m.legal_terms({}, locale)}</a>,
+        <a href="/privacy">{m.account_terms_privacy({}, locale)}</a>
+        {m.account_terms_and({}, locale)}<a href="/withdrawal">{m.account_terms_withdrawal({}, locale)}</a>.</span
       >
     </label>
     <button
@@ -168,6 +169,11 @@
     flex: none;
     margin-top: 0.15rem;
     accent-color: #34824d;
+  }
+  .account-terms a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
   }
   .account-action :global(svg) {
     width: 0.85rem;

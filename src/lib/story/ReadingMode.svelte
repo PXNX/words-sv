@@ -94,7 +94,6 @@
     plural: m.reading_word_plural({}, { locale: settings.interfaceLocale }),
     currentCase: m.reading_word_current_case({}, { locale: settings.interfaceLocale }),
     character: m.reading_character({}, { locale: settings.interfaceLocale }),
-    recapMark: m.reading_recap_mark({}, { locale: settings.interfaceLocale }),
     recapNext: m.reading_recap_next({}, { locale: settings.interfaceLocale }),
     allSolved: m.reading_all_solved({}, { locale: settings.interfaceLocale }),
   });
@@ -320,17 +319,6 @@
     } else {
       markWordForRepeat(settings.lang, info.word);
       recordMissedWord(settings.lang, info.word);
-    }
-    markedWords = new Set(readMissedWords(settings.lang).map((entry) => entry.word));
-  }
-
-  // The end of a text offers its key words as tomorrow's review, without touching words the
-  // learner already marked while reading.
-  function markKeyWords() {
-    for (const word of current?.keyWords ?? []) {
-      if (markedWords.has(word.toLocaleUpperCase())) continue;
-      markWordForRepeat(settings.lang, word);
-      recordMissedWord(settings.lang, word);
     }
     markedWords = new Set(readMissedWords(settings.lang).map((entry) => entry.word));
   }
@@ -595,9 +583,6 @@
   <button type="button" class="btn-play btn-play-soft reading-nav" onclick={() => void again()}
     >{m.run_again({}, { locale: settings.interfaceLocale })}</button
   >
-  {#if current?.keyWords.length}
-    <button type="button" class="btn-play btn-play-soft reading-nav" onclick={markKeyWords}>{labels.recapMark}</button>
-  {/if}
 {/snippet}
 
 <svelte:head>

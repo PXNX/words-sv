@@ -1,10 +1,8 @@
 <!--
   Puts together the learner's own story character: a big preview that reacts to every pick, a row of
   parts (face, skin, eyes, …) and the choices for the open part, drawn as little previews or swatches.
-  Used in the intro and on the profile page; `onchange` gets every new look.
-  Colours sold for Telegram Stars carry a star instead of a lock; tapping one tries it on and the
-  information bar shows its price. With `shop` (the profile page) that bar also has the buy button,
-  and an extra "Sets" category lists the colour sets. Pro subscribers get a shimmering golden stage.
+  Used in the intro and on the profile page; `onchange` gets every new look. Reward items unlock
+  through practice and achievements; Pro subscribers get a shimmering golden stage.
 -->
 <script lang="ts">
   import { num } from '#lib/format/num.svelte.js';
@@ -26,15 +24,10 @@
   import type { AchievementId } from '#lib/progress/achievements.js';
   import IconCasino from '~icons/material-symbols/casino-rounded';
   import IconLock from '~icons/material-symbols/lock-rounded';
-  import IconCheck from '~icons/material-symbols/check-rounded';
   import { haptic } from '#lib/feedback/haptics.js';
-  import { network } from '#lib/offline/network.svelte.js';
-  import { cloudSync } from '#lib/sync/cloudSync.svelte.js';
-  import { PRODUCTS, SHOP_ITEMS, product as findProduct, withProduct, type Product } from '#lib/store/catalog.js';
-  import { buy, proActive, storeState } from '#lib/store/storeClient.svelte.js';
-  import StoreSignIn from '#lib/store/StoreSignIn.svelte';
+  import { proActive } from '#lib/store/storeClient.svelte.js';
 
-  let { value, onchange, shop = false }: { value: Avatar; onchange: (next: Avatar) => void; shop?: boolean } = $props();
+  let { value, onchange }: { value: Avatar; onchange: (next: Avatar) => void } = $props();
   // Unique per instance, so several editors on one page never share tab and panel ids.
   const uid = $props.id();
 
@@ -95,7 +88,7 @@
     if (source.kind === 'mode') return modeHints[source.mode];
     if (source.kind === 'achievement')
       return m.cosmetic_hint_achievement({ name: achievementNames[source.achievement] }, locale);
-    if (source.kind === 'shop') return m.cosmetic_hint_shop({}, locale);
+    if (source.kind === 'shop') return lockedLabel;
     if (source.kind === 'invite') return m.cosmetic_hint_invite({ count: num(source.target) }, locale);
     if (source.kind === 'language')
       return m.cosmetic_hint_language(
@@ -117,12 +110,6 @@
   const colourParts: AvatarPart[] = ['skin', 'hair', 'top'];
   const bodyParts: AvatarPart[] = ['shirt'];
 
-  // --- for sale ------------------------------------------------------------------------------------
-  // What is tried on shows on the stage only; picking anything that is free ends the try-on.
-  let trying = $state<Product | null>(null);
-  let notice = $state('');
-  const stage = $derived(withProduct(value, trying));
-  const linked = $derived(cloudSync.linked === true || storeState.linked === true);
   const pro = $derived(proActive());
   const SPARKLES = [
     [8, 18],
@@ -132,56 +119,16 @@
     [64, 76],
     [36, 10],
   ] as const;
-  const sets = PRODUCTS.filter((entry) => entry.kind === 'set');
-  const setNames = $derived<Record<string, string>>({
-    set_neon: m.store_set_neon({}, locale),
-    set_dusk: m.store_set_dusk({}, locale),
-    set_rose: m.store_set_rose({}, locale),
-  });
-  const productName = (entry: Product) =>
-    entry.kind === 'set'
-      ? (setNames[entry.id] ?? entry.id)
-      : partLabels[SHOP_ITEMS.find((item) => item.id === entry.id)!.part];
-  function forSale(choicePart: AvatarPart, choice: string): boolean {
-    const id = rewardFor(choicePart, choice);
-    return id !== null && cosmetics[id].source.kind === 'shop';
-  }
-  const owns = (entry: Product) => entry.unlocks.every((id) => cosmeticState.unlocked.includes(id));
-  // A set counts as picked when it is being tried on, or when every piece it unlocks is worn.
-  function setPicked(entry: Product): boolean {
-    if (trying?.id === entry.id) return true;
-    if (!owns(entry)) return false;
-    return entry.unlocks.every((id) => {
-      const item = SHOP_ITEMS.find((shopItem) => shopItem.id === id)!;
-      return value[item.part] === item.choice;
+  // Shop-only colours have no shop surface any more; hide them until owned, keep earned ones.
+  function visibleChoices(part: AvatarPart): string[] {
+    return avatarChoices[part].filter((choice) => {
+      if (!isLocked(part, choice, cosmeticState.unlocked)) return true;
+      const id = rewardFor(part, choice);
+      return !id || cosmetics[id].source.kind !== 'shop';
     });
   }
-  function tryProduct(entry: Product) {
-    lockedHint = null;
-    notice = '';
-    if (owns(entry)) {
-      trying = null;
-      onchange(withProduct(value, entry));
-      playSoundEffect(settings.sound, 'pop');
-      react('surprised');
-      return;
-    }
-    trying = trying?.id === entry.id ? null : entry;
-    haptic('tap');
-    react('curious');
-  }
-  async function purchase(entry: Product) {
-    notice = m.store_waiting({}, locale);
-    const done = await buy(entry.id);
-    notice = done ? m.store_thanks({}, locale) : storeState.failed ? m.store_failed({}, locale) : '';
-    if (!done) return;
-    haptic('win');
-    trying = null;
-    onchange(withProduct(value, entry));
-    react('laughing');
-  }
 
-  let part = $state<AvatarPart | 'sets'>('face');
+  let part = $state<AvatarPart>('face');
   let mood = $state<Mood>('happy');
   let bump = $state(0);
   let rolling = $state(false);
@@ -197,13 +144,6 @@
   $effect(() => () => window.clearTimeout(moodTimer));
 
   function choose(choice: string) {
-    if (part === 'sets') return;
-    if (isLocked(part, choice, cosmeticState.unlocked) && forSale(part, choice)) {
-      tryProduct(findProduct(rewardFor(part, choice)!)!);
-      return;
-    }
-    trying = null;
-    notice = '';
     if (isLocked(part, choice, cosmeticState.unlocked)) {
       lockedHint = rewardFor(part, choice);
       playSoundEffect(settings.sound, 'pop');
@@ -217,7 +157,6 @@
     react(part === 'extra' || part === 'hairStyle' ? 'surprised' : part === 'nose' ? 'laughing' : 'curious');
   }
   function roll() {
-    trying = null;
     onchange(randomAvatar(cosmeticState.unlocked));
     playSoundEffect(settings.sound, 'pop');
     rolling = false;
@@ -228,7 +167,7 @@
   // --- keyboard ------------------------------------------------------------------------------------
   // The part tabs and the choice rows follow the ARIA patterns: arrows move (and pick), and only one
   // item of each is in the tab order.
-  function selectPart(next: AvatarPart | 'sets') {
+  function selectPart(next: AvatarPart) {
     part = next;
     lockedHint = null;
   }
@@ -273,19 +212,10 @@
     radios[next]?.click();
   }
   // Which radio gets the single tab stop: the picked one, or the first when nothing is picked.
-  const firstChoice = $derived.by(() => {
-    const key = part;
-    return key === 'sets'
-      ? 0
-      : Math.max(
-          0,
-          avatarChoices[key].findIndex((choice) => stage[key] === choice),
-        );
-  });
-  const firstSet = $derived(
+  const firstChoice = $derived(
     Math.max(
       0,
-      sets.findIndex((entry) => setPicked(entry)),
+      visibleChoices(part).findIndex((choice) => value[part] === choice),
     ),
   );
 </script>
@@ -299,7 +229,7 @@
             style:top={`${spot[1]}%`}>✦</i
           >{/each}</span
       >{/if}
-    {#key bump}<span class="avatar-preview" aria-hidden="true"><StoryCharacter id="kumar" avatar={stage} {mood} /></span
+    {#key bump}<span class="avatar-preview" aria-hidden="true"><StoryCharacter id="kumar" avatar={value} {mood} /></span
       >{/key}
     <button
       type="button"
@@ -326,132 +256,58 @@
         onclick={() => selectPart(key)}>{partLabels[key]}</button
       >
     {/each}
-    {#if shop}<button
-        type="button"
-        role="tab"
-        id={`avatar-tab-${uid}-sets`}
-        aria-controls={`avatar-panel-${uid}`}
-        class="avatar-part"
-        class:active={part === 'sets'}
-        aria-selected={part === 'sets'}
-        tabindex={part === 'sets' ? 0 : -1}
-        onclick={() => selectPart('sets')}>{m.store_sets({}, locale)}</button
-      >{/if}
   </div>
-  <div
-    class="avatar-panel"
-    id={`avatar-panel-${uid}`}
-    role="tabpanel"
-    aria-labelledby={part === 'sets' ? `avatar-tab-${uid}-sets` : `avatar-tab-${uid}-${part}`}
-  >
-    {#if part === 'sets'}
-      <div
-        class="avatar-choices avatar-sets"
-        role="radiogroup"
-        tabindex="-1"
-        aria-label={m.store_sets({}, locale)}
-        onkeydown={choiceKeys}
-      >
-        {#each sets as entry, index (entry.id)}
-          {@const mine = owns(entry)}
-          {@const picked = setPicked(entry)}
+  <div class="avatar-panel" id={`avatar-panel-${uid}`} role="tabpanel" aria-labelledby={`avatar-tab-${uid}-${part}`}>
+    <div
+      class="avatar-choices"
+      class:swatches={colourParts.includes(part)}
+      role="radiogroup"
+      tabindex="-1"
+      aria-label={partLabels[part]}
+      onkeydown={choiceKeys}
+    >
+      {#each visibleChoices(part) as choice, index (choice)}
+        {@const picked = value[part] === choice}
+        {@const locked = isLocked(part, choice, cosmeticState.unlocked)}
+        {#if colourParts.includes(part)}
           <button
             type="button"
             role="radio"
-            class="avatar-tile avatar-set"
+            class="avatar-swatch"
             class:picked
-            class:locked={!mine}
+            class:locked
             aria-checked={picked}
-            tabindex={index === firstSet ? 0 : -1}
-            aria-label={mine
-              ? productName(entry)
-              : `${productName(entry)}: ${m.store_buy_label({ stars: num(entry.stars) }, locale)}`}
-            onclick={() => tryProduct(entry)}
+            tabindex={index === firstChoice ? 0 : -1}
+            aria-label={locked
+              ? `${partLabels[part]} ${index + 1}: ${lockedLabel}`
+              : `${partLabels[part]} ${index + 1}`}
+            style:--swatch={choice}
+            onclick={() => choose(choice)}
+            >{#if locked}<IconLock class="avatar-lock" aria-hidden="true" />{/if}</button
           >
-            <StoryCharacter id="kumar" avatar={withProduct(value, entry)} still />
-            <span class="avatar-set-name">{productName(entry)}</span>
-            {#if !mine}<img class="avatar-star" src="/telegram-star.svg" alt="" />{/if}
+        {:else}
+          <button
+            type="button"
+            role="radio"
+            class="avatar-tile"
+            class:picked
+            class:locked
+            class:zoom={!bodyParts.includes(part)}
+            aria-checked={picked}
+            tabindex={index === firstChoice ? 0 : -1}
+            aria-label={locked
+              ? `${partLabels[part]} ${index + 1}: ${lockedLabel}`
+              : `${partLabels[part]} ${index + 1}`}
+            onclick={() => choose(choice)}
+          >
+            <StoryCharacter id="kumar" avatar={{ ...value, [part]: choice }} still />
+            {#if locked}<IconLock class="avatar-lock" aria-hidden="true" />{/if}
           </button>
-        {/each}
-      </div>
-    {:else}
-      <div
-        class="avatar-choices"
-        class:swatches={colourParts.includes(part)}
-        role="radiogroup"
-        tabindex="-1"
-        aria-label={partLabels[part]}
-        onkeydown={choiceKeys}
-      >
-        {#each avatarChoices[part] as choice, index (choice)}
-          {@const picked = stage[part] === choice}
-          {@const locked = isLocked(part, choice, cosmeticState.unlocked)}
-          {@const sale = locked && forSale(part, choice)}
-          {#if colourParts.includes(part)}
-            <button
-              type="button"
-              role="radio"
-              class="avatar-swatch"
-              class:picked
-              class:locked
-              class:sale
-              aria-checked={picked}
-              tabindex={index === firstChoice ? 0 : -1}
-              aria-label={locked
-                ? `${partLabels[part]} ${index + 1}: ${sale ? m.store_buy_label({ stars: num(findProduct(rewardFor(part, choice)!)!.stars) }, locale) : lockedLabel}`
-                : `${partLabels[part]} ${index + 1}`}
-              style:--swatch={choice}
-              onclick={() => choose(choice)}
-              >{#if sale}<img class="avatar-star" src="/telegram-star.svg" alt="" />{:else if locked}<IconLock
-                  class="avatar-lock"
-                  aria-hidden="true"
-                />{/if}</button
-            >
-          {:else}
-            <button
-              type="button"
-              role="radio"
-              class="avatar-tile"
-              class:picked
-              class:locked
-              class:zoom={!bodyParts.includes(part)}
-              aria-checked={picked}
-              tabindex={index === firstChoice ? 0 : -1}
-              aria-label={locked
-                ? `${partLabels[part]} ${index + 1}: ${lockedLabel}`
-                : `${partLabels[part]} ${index + 1}`}
-              onclick={() => choose(choice)}
-            >
-              <StoryCharacter id="kumar" avatar={{ ...value, [part]: choice }} still />
-              {#if sale}<img class="avatar-star" src="/telegram-star.svg" alt="" />{:else if locked}<IconLock
-                  class="avatar-lock"
-                  aria-hidden="true"
-                />{/if}
-            </button>
-          {/if}
-        {/each}
-      </div>
-    {/if}
-  </div>
-  {#if trying}
-    <div class="avatar-locked-hint avatar-sale" role="status">
-      <img class="avatar-sale-star" src="/telegram-star.svg" alt="" />
-      <span class="avatar-sale-text"
-        ><strong>{productName(trying)} · {num(trying.stars)}</strong><small
-          >{notice || (shop && !linked ? '' : m.cosmetic_hint_shop({}, locale))}</small
-        ></span
-      >
-      {#if shop && linked}<button
-          type="button"
-          class="btn-play btn-play-ink btn-play-sm"
-          disabled={storeState.buying !== null || !network.online}
-          onclick={() => purchase(trying!)}>{m.store_buy_now({}, locale)}</button
-        >{/if}
+        {/if}
+      {/each}
     </div>
-    {#if shop && !linked}<div class="avatar-signin"><StoreSignIn /></div>{/if}
-  {:else if notice}
-    <p class="avatar-locked-hint" role="status"><IconCheck aria-hidden="true" /> {notice}</p>
-  {:else if lockedHint}<p class="avatar-locked-hint" role="status">
+  </div>
+  {#if lockedHint}<p class="avatar-locked-hint" role="status">
       <IconLock aria-hidden="true" />
       {rewardHint(lockedHint)}
     </p>{/if}

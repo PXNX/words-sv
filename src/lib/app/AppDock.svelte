@@ -30,9 +30,6 @@
     if (href === '/settings')
       return current.startsWith('/settings') ||
         current === '/profile' ||
-        current === '/changelog' ||
-        current === '/docs' ||
-        current.startsWith('/docs/') ||
         ['/imprint', '/privacy', '/terms', '/withdrawal', '/credits'].includes(current)
         ? 'true'
         : undefined;

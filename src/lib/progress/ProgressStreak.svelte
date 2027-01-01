@@ -17,15 +17,10 @@
   } from '#lib/streak/clientStreak.js';
   import IconFlame from '~icons/material-symbols/local-fire-department-rounded';
   import Companion from '#lib/story/Companion.svelte';
-  import ProCard from '#lib/store/ProCard.svelte';
-  import StoreSignIn from '#lib/store/StoreSignIn.svelte';
-  import { cloudSync } from '#lib/sync/cloudSync.svelte.js';
-  import { storeState } from '#lib/store/storeClient.svelte.js';
   import { formatNumber } from '#lib/format/format.js';
   import type { Mood } from '#lib/story/stories.js';
 
   const locale = $derived({ locale: settings.interfaceLocale });
-  const linked = $derived(cloudSync.linked === true || storeState.linked === true);
   // Lilith turns loving at five days, happy once today is qualified, sad about a broken streak and
   // playfully shocked while the current one still waits for its session.
   const lilith = $derived(lilithMood(settings.streak));
@@ -175,11 +170,6 @@
       </p>
     {/if}
   </div>
-  <!-- Signed in with Telegram: WordCircle Pro, which keeps the streak through one missed day a week. -->
-  <div class="mt-[.7rem] grid gap-[.6rem]">
-    <ProCard showSignIn={false} />{#if !linked}<StoreSignIn />{/if}
-  </div>
-
   <dl
     class="m-0 mt-[.8rem] pt-[.7rem] grid grid-cols-2 border-t border-base-content/[.14] dark:border-base-content/[.22]"
   >

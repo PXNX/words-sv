@@ -64,6 +64,7 @@
   </h2>
   {#if linked === false}
     <p class="friends-note">{m.friends_sign_in({}, locale)}</p>
+    <a class="btn-play btn-play-sm friends-signin" href="/settings">{m.sync_connect({}, locale)}</a>
   {:else if friends && friends.length === 0}
     <p class="friends-note">{m.friends_empty({}, locale)}</p>
   {:else if friends}
@@ -116,6 +117,11 @@
     font-size: 0.9rem;
     font-weight: 700;
     opacity: 0.65;
+  }
+  .friends-signin {
+    justify-self: start;
+    text-transform: none;
+    letter-spacing: 0;
   }
   .friends-grid {
     display: grid;

@@ -40,8 +40,6 @@
   import IconProgressActivity from '~icons/material-symbols/progress-activity';
   import { tick, untrack } from 'svelte';
 
-  const CIRCLE_TUTORIAL_STATE_KEY = 'wordcircle-tutorial-state-v1';
-
   /**
    * A tutorial round is hand-picked, so its words are not guaranteed to be spellable
    * from a single base word the way a generated round is. The wheel must instead carry
@@ -96,8 +94,12 @@
   const CIRCLE = 146;
   const LETTER_RADIUS = 120;
   const LETTER_BUBBLE_OUTWARD = 8;
-  const GAME_STORAGE_KEY = 'wordcircle-active-round-v1';
-  const ROUND_HISTORY_KEY = 'wordcircle-recent-base-words-v1';
+  // Circle and definitions keep their own saved round and recent base words, so a round from one
+  // mode never resumes as the other.
+  const GAME_STORAGE_KEY = showDefinitions ? 'wordcircle-definitions-active-round-v1' : 'wordcircle-active-round-v1';
+  const ROUND_HISTORY_KEY = showDefinitions
+    ? 'wordcircle-definitions-recent-base-words-v1'
+    : 'wordcircle-recent-base-words-v1';
 
   // Definitions mode is played on the on-screen keyboard, so a word with a letter that has no key
   // there (e.g. CAFÉ on the German keys) could never be typed and would leave the round unsolvable.
@@ -184,14 +186,8 @@
     }
   }
 
-  if (startingPracticeLanguage) settings.setLang(startingPracticeLanguage);
-
   const storedGame = startingPracticeLanguage ? null : readStoredGame();
-  // /circle and /circle/definitions share the same saved-round storage key, so a round begun in
-  // regular Circle mode (or before this mode existed) can be full of words with no definition.
-  // Only resume a stored round in definitions mode if every one of its words actually has one.
-  const initialGame =
-    storedGame && untrack(() => showDefinitions) && !storedGame.words.every(isDefinitionsWord) ? null : storedGame;
+  const initialGame = storedGame;
   const initialRecentBases = readRecentBases();
   const isPractice = Boolean(startingPracticeLanguage);
   const initialRound: Round = startingPracticeLanguage
@@ -555,7 +551,6 @@
     scheduleIdleHint();
   }
   function completeTutorial() {
-    localStorage.setItem(CIRCLE_TUTORIAL_STATE_KEY, 'complete');
     tutorialPractice = false;
     newRound(true);
   }

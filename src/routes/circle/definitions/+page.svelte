@@ -15,7 +15,7 @@
   }
 </script>
 
-<GameToolbar game="circle" onfirststart={startPractice}>
+<GameToolbar game="definitions" onfirststart={startPractice}>
   {#snippet tutorial({ start, skip })}<CircleTutorial definitions onstart={start} onskip={skip} />{/snippet}
   {#snippet gameSettings()}<CircleSettings />{/snippet}
 </GameToolbar>

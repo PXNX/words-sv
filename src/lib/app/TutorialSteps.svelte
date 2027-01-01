@@ -63,11 +63,7 @@
         aria-hidden={position !== index}
         inert={position !== index}
       >
-        {#if position === index}
-          <div class="tutorial-demo" aria-hidden="true">{@render item.demo()}</div>
-        {:else}
-          <div class="tutorial-demo" aria-hidden="true">{@render item.demo()}</div>
-        {/if}
+        <div class="tutorial-demo" aria-hidden="true">{@render item.demo()}</div>
         <p class="tutorial-text" aria-live={position === index ? 'polite' : 'off'}>
           <b>{num(position + 1)}</b><span>{item.text}</span>
         </p>

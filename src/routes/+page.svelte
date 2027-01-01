@@ -7,7 +7,6 @@
   import { settings } from '#lib/state/settings.svelte.js';
   import HomeCast from '#lib/home/HomeCast.svelte';
   import PlayTogetherCard from '#lib/rooms/PlayTogetherCard.svelte';
-  import HomeMix from '#lib/home/HomeMix.svelte';
   import InstallAppHint from '#lib/pwa/InstallAppHint.svelte';
   import UpdateAppHint from '#lib/pwa/UpdateAppHint.svelte';
   import { playSoundEffect } from '#lib/feedback/sounds.js';
@@ -87,16 +86,6 @@
   let streakTimer: number | null = null;
   let todayTime = $state({ seconds: 0, rounds: 0, correct: 0, wrong: 0 });
   let seenModes = $state<Set<string>>(new Set());
-  let mixCelebrated = $state(false);
-  $effect(() => {
-    if (typeof localStorage === 'undefined') return;
-    if (mixDone < mix.length) return;
-    const key = `wordcircle-mix-celebrated-${settings.streak.dateKey || dayKey()}`;
-    if (localStorage.getItem(key)) return;
-    localStorage.setItem(key, '1');
-    mixCelebrated = true;
-  });
-
   const STREAK_MILESTONES = new Set([3, 7, 14, 21, 30, 50, 75, 100]);
   const streakMilestone = $derived(
     STREAK_MILESTONES.has(settings.streak.streakCount) ? settings.streak.streakCount : 0,
@@ -338,7 +327,6 @@
       isDone: (mode) => modeDone(settings.streak, mode),
     }),
   );
-  const mixDone = $derived(mix.filter((entry) => entry.done).length);
   // The card's one action: the ready-made round, then whatever the daily mix still leaves open.
   const session = $derived(
     todaySession(
@@ -544,26 +532,6 @@
   });
 </script>
 
-<svelte:head>
-  <title>Words-SV - Learn German</title>
-  <meta name="description" content="Practice German vocabulary, grammar and stories with interactive exercises." />
-  <meta property="og:title" content="Words-SV - Learn German" />
-  <meta
-    property="og:description"
-    content="Practice German vocabulary, grammar and stories with interactive exercises."
-  />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://words-sv.vercel.app/" />
-  <meta property="og:image" content="https://words-sv.vercel.app/pwa-512x512.png" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Words-SV - Learn German" />
-  <meta
-    name="twitter:description"
-    content="Practice German vocabulary, grammar and stories with interactive exercises."
-  />
-  <meta name="twitter:image" content="https://words-sv.vercel.app/pwa-512x512.png" />
-</svelte:head>
-
 <section
   class="home-view"
   class:welcoming={rootOnboarding || needsName || pickingLook}
@@ -594,7 +562,7 @@
           <span class="home-pill home-pill-level">{settings.vocabularyLevel.toUpperCase()}</span>
         </div>
       </div>
-      <HomeCast {repairOffer} />
+      <HomeCast />
     </div>
 
     <!-- On phones the side and main columns flow as one vertical page; on a tablet or desktop the side
@@ -677,9 +645,6 @@
             <IconChevronRight class="home-continue-arrow rtl:rotate-180" aria-hidden="true" />
           </button>
         </section>
-        <div class="home-mix-card">
-          <HomeMix {mix} {mixDone} celebrated={mixCelebrated} {modeCards} />
-        </div>
       </div>
 
       <div class="home-main">
@@ -1199,14 +1164,6 @@
     line-height: 1.35;
   }
 
-  .home-mix-card {
-    padding: 0.95rem 1rem 0.9rem;
-    border: 2px solid var(--line);
-    border-radius: 23px 15px 21px 17px / 17px 21px 15px 23px;
-    background: var(--surface);
-    box-shadow: 4px 4px 0 var(--line);
-  }
-
   /* Skill filter toolbar */
   .home-toolbar {
     display: grid;
@@ -1511,7 +1468,6 @@
     color: var(--ink);
   }
   :global(html.dark) .home-daily,
-  :global(html.dark) .home-mix-card,
   :global(html.dark) .home-toolbar {
     border-color: var(--ink-deep);
     box-shadow: 4px 4px 0 var(--ink-deep);

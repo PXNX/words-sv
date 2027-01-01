@@ -173,11 +173,11 @@
   const practiceHref = (key: MockSection) =>
     (
       ({
-        reading: '/alltag',
+        reading: '/vocab',
         text: '/reading',
         listening: '/listen',
-        language: '/grammar/topics',
-        writing: '/write',
+        language: '/grammar',
+        writing: '/sentence',
         speaking: '/speaking',
       }) as const
     )[key];

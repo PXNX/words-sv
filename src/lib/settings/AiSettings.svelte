@@ -6,7 +6,6 @@
 -->
 <script lang="ts">
   import CloudModelSettings from './CloudModelSettings.svelte';
-  import WebGpuStatus from './WebGpuStatus.svelte';
   import { prefersWithoutAi, setWithoutAi } from '#lib/conversation/aiChoice.svelte.js';
   import { onMount, type Snippet } from 'svelte';
   import { m } from '#lib/paraglide/messages.js';
@@ -416,10 +415,6 @@
 </script>
 
 <div class="ai-stack">
-  <section class="panel-play ai-card ai-device">
-    <WebGpuStatus />
-  </section>
-
   <section class="panel-play ai-card" aria-labelledby="models-voices-heading">
     <h2 id="models-voices-heading" class="ai-heading">{m.ai_voices_title({}, { locale })}</h2>
     <p class="model-hint">{m.ai_voices_lead({}, { locale })}</p>

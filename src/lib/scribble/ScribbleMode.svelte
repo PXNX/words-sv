@@ -11,6 +11,8 @@
   import { m } from '#lib/paraglide/messages.js';
   import { learnLocale } from '#lib/i18n/messages.js';
   import { settings } from '#lib/state/settings.svelte.js';
+  import { logAnswer } from '#lib/progress/eventLog.js';
+  import { recordMissedWord } from '#lib/story/missedWords.js';
   import { num } from '#lib/format/num.svelte.js';
   import { haptic } from '#lib/feedback/haptics.js';
   import { playComboSound, playErrorSound, playSuccessSound } from '#lib/feedback/sounds.js';
@@ -196,7 +198,12 @@
     stopTimer();
     picked = word;
     rounds += 1;
-    if (word === target) {
+    const right = word === target;
+    if (target) {
+      logAnswer(lang, 'scribble', `SCRIBBLE:${target}`, right, { level: settings.vocabularyLevel });
+      if (!right) recordMissedWord(lang, target);
+    }
+    if (right) {
       lastPoints = roundPoints(difficulty, timeLeft / timing.seconds);
       score += lastPoints;
       combo += 1;
