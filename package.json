@@ -45,10 +45,8 @@
     "@tailwindcss/vite": "^4.3.5",
     "@types/bun": "^1.5.0",
     "@types/node": "^26.6.12",
-    "@types/pg": "^8.23.1",
     "@types/web-push": "^3.6.4",
     "daisyui": "^5.8.3",
-    "marked": "^18.4.4",
     "potrace": "^2.1.8",
     "svelte": "~5.60.2",
     "tailwindcss": "^4.3.5",
@@ -64,7 +62,6 @@
     "@huggingface/transformers": "4.3.2",
     "@mlc-ai/web-llm": "0.2.89",
     "onnxruntime-web": "1.31.1",
-    "pg": "^8.23.1",
     "phonemizer": "1.2.1",
     "valibot": "^1.6.0",
     "web-push": "^4.0.0"

@@ -1,4 +1,4 @@
-import pg from 'pg';
+import { SQL } from 'bun';
 
 /**
  * A row as Postgres returns it. SQL strings carry the columns, so the endpoints narrow each field where
@@ -16,11 +16,6 @@ export interface Database {
   execute: (...args: any[]) => Promise<any>;
 }
 
-// BIGINT (Telegram ids, COUNT(*)) and NUMERIC come back as numbers, as the endpoints compare them so.
-// Telegram ids stay well below 2^53.
-pg.types.setTypeParser(pg.types.builtins.INT8, (value) => Number(value));
-pg.types.setTypeParser(pg.types.builtins.NUMERIC, (value) => Number(value));
-
 /** `?` → `$1, $2, …`, skipping quoted strings so a literal question mark stays one. */
 export function numberPlaceholders(sql: string): string {
   let index = 0;
@@ -33,16 +28,17 @@ export function numberPlaceholders(sql: string): string {
   return out;
 }
 
-let pool: pg.Pool | undefined;
+let client: SQL | undefined;
 
 export function getDatabase(): Database {
   if (!process.env.DATABASE_URL) throw new Error('database_not_configured');
-  pool ??= new pg.Pool({ connectionString: process.env.DATABASE_URL, max: 5, idleTimeoutMillis: 30_000 });
-  const db = pool;
+  client ??= new SQL({ url: process.env.DATABASE_URL, max: 5, idleTimeout: 30 });
+  const db = client;
   return {
     async execute(sql: string, params: unknown[] = []) {
-      const result = await db.query(numberPlaceholders(sql), params);
-      return [Object.assign(result.rows ?? [], { affectedRows: result.rowCount ?? 0 })];
+      const result = await db.unsafe(numberPlaceholders(sql), params);
+      const rows = Array.isArray(result) ? result : [];
+      return [Object.assign(rows, { affectedRows: (result as { affectedRows?: number }).affectedRows ?? 0 })];
     },
   };
 }
