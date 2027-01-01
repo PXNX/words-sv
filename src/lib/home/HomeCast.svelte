@@ -65,18 +65,20 @@
   }
 </script>
 
-<header class="home-header">
+<header
+  class="home-header max-[380px]:flex-col! max-[380px]:items-stretch! max-[380px]:gap-[0.35rem]! max-[380px]:min-h-0!"
+>
   <PhysicsTiles letters={FLOATING_TILES} />
   <div class="home-hello">
     <a class="home-me" href="/profile" aria-label={m.profile_title({}, locale)}
       ><StoryCharacter id="kumar" avatar={settings.avatar ?? defaultAvatar} mood="happy" /></a
     >
     <div class="home-hello-text">
-      <h1 class="home-title">{m.home_greeting({ name: settings.firstName }, locale)}</h1>
+      <h1 class="home-title text-balance">{m.home_greeting({ name: settings.firstName }, locale)}</h1>
       <span class="home-cast-note">{m.home_cast({}, locale)}</span>
     </div>
   </div>
-  <div class="home-family">
+  <div class="home-family max-[380px]:self-end!">
     <span class="home-family-people" aria-hidden="true"><StoryCharacter id="mia" /><StoryCharacter id="tom" /></span
     ><button
       type="button"

@@ -80,7 +80,7 @@
                   >{/if}
               </span>
               <span class="words">
-                <span class="title">{text(stop.topic.title)}</span>
+                <span class="title max-w-full wrap-anywhere">{text(stop.topic.title)}</span>
                 {#if stop.stars > 0}
                   <span
                     class="stars"
@@ -92,7 +92,7 @@
                       >{/each}
                   </span>
                 {:else}
-                  <span class="summary">{text(stop.topic.summary)}</span>
+                  <span class="summary max-w-full wrap-anywhere">{text(stop.topic.summary)}</span>
                 {/if}
                 {#if stop.next}<span class="open">{m.grammar_topics_open({}, locale)}</span>{/if}
               </span>
