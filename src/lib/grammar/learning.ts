@@ -7,9 +7,10 @@ export const GRAMMAR_REVIEW_STORAGE_PREFIX = 'wordcircle-grammar-review-v1';
 export const grammarArticles: Partial<Record<Language, string[]>> = {
   de: ['der', 'die', 'das'],
   fr: ['le', 'la', 'l’'],
-  it: ['il', 'la', 'l’'],
+  it: ['il', 'la', 'l’', 'i'],
   es: ['el', 'la'],
   pt: ['o', 'a'],
+  el: ['ο', 'η', 'το'],
 };
 
 // The blank always sits at the start of the sentence, directly before the noun.
@@ -19,6 +20,7 @@ export const gapSentenceSuffixes: Partial<Record<Language, (word: string) => str
   it: (word) => `${word} è qui.`,
   es: (word) => `${word} está aquí.`,
   pt: (word) => `${word} está aqui.`,
+  el: (word) => `${word} είναι εδώ.`,
 };
 
 export function shuffled<T>(values: T[], random: () => number): T[] {

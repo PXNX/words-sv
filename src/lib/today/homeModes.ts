@@ -156,7 +156,6 @@ export const HOME_MODES: readonly HomeMode[] = [
     group: 'grammar',
     channels: ['grammar'],
     streak: 'grammar',
-    languages: ['de', 'fr', 'it', 'es', 'pt'],
   },
   {
     id: 'grammarDetermine',
@@ -188,7 +187,6 @@ export const HOME_MODES: readonly HomeMode[] = [
     group: 'grammar',
     channels: ['grammar', 'read'],
     streak: 'grammar',
-    languages: ['de', 'en'],
   },
 ];
 

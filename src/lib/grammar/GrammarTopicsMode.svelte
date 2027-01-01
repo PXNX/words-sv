@@ -22,7 +22,7 @@
   type Phase = 'list' | 'learn' | 'practice' | 'done';
 
   const locale = $derived({ locale: settings.interfaceLocale });
-  const lang = $derived((settings.lang === 'en' ? 'en' : 'de') as 'de' | 'en');
+  const lang = $derived(settings.lang);
   const text = (value: { de: string; en: string }) => (settings.interfaceLocale === 'de' ? value.de : value.en);
 
   let best = $state.raw<Record<string, number>>({});
@@ -61,7 +61,10 @@
   function startPractice() {
     if (!selected) return;
     // A fresh choice order per visit, so the right answer is not always the first one.
-    questions = topicRound(selected).map((entry) => ({ ...entry, choices: shuffleChoices(entry.choices) }));
+    questions = topicRound(selected, settings.interfaceLocale).map((entry) => ({
+      ...entry,
+      choices: shuffleChoices(entry.choices),
+    }));
     at = 0;
     picked = null;
     run.restart();

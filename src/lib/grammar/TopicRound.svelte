@@ -5,6 +5,7 @@
 <script lang="ts">
   import { m } from '#lib/paraglide/messages.js';
   import { settings } from '#lib/state/settings.svelte.js';
+  import { scriptDirection } from '#lib/script/script.js';
   import type { PlayRun } from '#lib/play/run.svelte.js';
   import GrammarFeedback from './GrammarFeedback.svelte';
   import GrammarHud from './GrammarHud.svelte';
@@ -38,15 +39,19 @@
 
   const locale = $derived({ locale: settings.interfaceLocale });
   const text = (value: { de: string; en: string }) => (settings.interfaceLocale === 'de' ? value.de : value.en);
+  const direction = $derived(scriptDirection(topic.lang));
   const right = $derived(picked === question.correct);
   const status = $derived(picked === null ? null : right ? 'correct' : 'wrong');
   const gap = $derived(question.prompt.indexOf('___'));
   // Whole sentences to choose from stand below each other, forms side by side.
   const long = $derived(question.choices.some((choice) => choice.length > 12));
   const stand = $derived(long ? { columns: 1, size: 'small' } : choiceGrid(question.choices));
-  const gloss = $derived(
-    question.gloss && settings.interfaceLocale !== topic.lang ? question.gloss[topic.lang === 'de' ? 'en' : 'de'] : '',
-  );
+  const gloss = $derived.by(() => {
+    if (!question.gloss || settings.interfaceLocale === topic.lang) return '';
+    const key = settings.interfaceLocale === 'de' ? 'de' : 'en';
+    const value = question.gloss[key] || question.gloss[key === 'de' ? 'en' : 'de'];
+    return value.trim() === question.prompt.trim() ? '' : value;
+  });
   let nextButton = $state<HTMLButtonElement | null>(null);
   $effect(() => nextButton?.focus());
 
@@ -77,6 +82,7 @@
       fill={picked === null ? null : question.correct}
       struck={status === 'wrong' ? picked : null}
       lang={question.kind === 'example' ? undefined : topic.lang}
+      direction={question.kind === 'example' ? 'ltr' : direction}
       {status}
     />
     {#if gloss}<p class="gloss">{gloss}</p>{/if}
@@ -96,6 +102,7 @@
           flag={look.flag}
           disabled={picked !== null}
           lang={topic.lang}
+          {direction}
           {index}
           verdictLabel={look.flag === 'check' ? m.learning_correct({}, locale) : m.learning_try_again({}, locale)}
           onpick={() => onpick(choice)}

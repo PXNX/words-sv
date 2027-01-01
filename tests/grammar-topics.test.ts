@@ -1,11 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { GRAMMAR_TOPICS, shuffleChoices, topicById, topicsForLang, topicLangs } from '../src/lib/grammar/topics';
+import { playableLanguages } from '../src/lib/data/vocabulary';
 
 describe('grammar topics', () => {
-  it('has topics for de and en', () => {
+  it('has topics for every learning language', () => {
+    for (const { code } of playableLanguages) {
+      expect(topicsForLang(code).length, code).toBeGreaterThan(0);
+      expect(topicLangs(), code).toContain(code);
+    }
     expect(topicLangs()).toEqual(expect.arrayContaining(['de', 'en']));
-    expect(topicsForLang('de').length).toBeGreaterThan(0);
-    expect(topicsForLang('en').length).toBeGreaterThan(0);
   });
 
   it('finds topic by id', () => {
@@ -22,10 +25,16 @@ describe('grammar topics', () => {
       expect(t.rule.de.length).toBeGreaterThan(10);
       expect(t.examples.length).toBeGreaterThan(0);
       expect(t.practice.length).toBeGreaterThan(0);
+      for (const example of t.examples) {
+        expect(example.de, t.id).toBeTruthy();
+        expect(example.en, t.id).toBeTruthy();
+        if (t.lang !== 'de' && t.lang !== 'en') expect(example.target, t.id).toBeTruthy();
+      }
       for (const p of t.practice) {
         expect(p.choices).toContain(p.correct);
         expect(p.prompt.de).toBeTruthy();
         expect(p.explanation.en).toBeTruthy();
+        if (t.lang !== 'de' && t.lang !== 'en') expect(p.target, t.id).toContain('___');
       }
     }
   });

@@ -25,8 +25,13 @@ translated.
 - Six more English stories with varied genres and question counts, from a fable at A1 to a museum debate at C2
 - Over a hundred new hand-checked German and English word-order sentences and a larger generated sentence pool, so the Satzbau rounds keep offering new material
 
+#### home
+
+- The fixed Word of the Day card is back on the home page: one word per day with its article, pronunciation, explanation, review button and dictionary link
+
 #### learning
 
+- Grammar now works in every learning language: grammar topics cover French, Italian, Spanish, Portuguese, Russian, Ukrainian, Greek, Arabic, Persian, Japanese and Chinese with rules, examples and practice rounds, and the grammar fill mode has gap-fill items in every language (including Greek articles and hand-checked sentences)
 - False friends is much deeper: every learning language and source set now has at least 20 pairs, with many new German–English, English–German, Portuguese, Russian, Ukrainian, Greek, Arabic, Persian, Japanese and Chinese traps and explanations
 - The Everyday mode now works for every learning language, with colours, animals, numbers and prepositions in that language and meaning options in the interface language
 - The German C2 vocabulary pack now has 79 words instead of 3
@@ -41,7 +46,7 @@ translated.
 #### app
 
 - Every interface language now carries the complete message catalogue instead of falling back to German for missing keys
-- Removed decorative and duplicate learner UI: the non-interactive home mix preview, the repeat card deck and week forecast, the dictionary random dice and word-of-the-day card, the progress exam coach and personal-best shelf, the profile gift and invite reward ladder and achievements grid, the insights content-flag console, and the changelog and developer docs pages
+- Removed decorative and duplicate learner UI: the non-interactive home mix preview, the repeat card deck and week forecast, the dictionary random dice, the progress exam coach and personal-best shelf, the profile gift and invite reward ladder and achievements grid, the insights content-flag console, and the changelog and developer docs pages
 - Mode cards now hide when they have no content for the chosen learning language, with route guards; mock-test practice links point to the matching practice modes; Circle and Definitions keep separate saved rounds and tutorials; Scribble rounds count in the learning log; reading no longer mass-marks every key word
 - Per-mode voice and model sheets stay only in conversation and writing, with a direct link to all voices and models, and the settings no longer show the WebGPU benchmark card
 

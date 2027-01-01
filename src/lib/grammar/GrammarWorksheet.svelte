@@ -79,7 +79,7 @@
           class:is-written={Boolean(fill) && !status}
           class:is-solved={Boolean(fill) && Boolean(status)}
           >{#if fill}<span class="worksheet-word">{fill}</span>{:else}___{/if}</span
-        >{(/^[.,!?]/u.test(after) ? '' : ' ')}{after}
+        >{(/^[.,!?;:。、！？，；：؛؟]/u.test(after) ? '' : ' ')}{after}
       {/if}
     </p>
   {/if}

@@ -75,7 +75,7 @@
           >
             <button type="button" onclick={() => onopen(stop.topic)}>
               <span class="stone">
-                <b lang={stop.topic.lang}>{topicSign(stop.topic.id)}</b>
+                <b lang={stop.topic.lang} dir="auto">{topicSign(stop.topic.id)}</b>
                 {#if stop.next}<span class="walker" aria-hidden="true"><StoryCharacter id="tom" mood="happy" /></span
                   >{/if}
               </span>

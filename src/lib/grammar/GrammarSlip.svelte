@@ -14,6 +14,7 @@
     disabled = false,
     lang = undefined,
     index = 0,
+    direction = undefined,
     verdictLabel = '',
     onpick,
   }: {
@@ -22,6 +23,7 @@
     flag?: 'check' | 'cross' | null;
     disabled?: boolean;
     lang?: string | undefined;
+    direction?: 'ltr' | 'rtl' | undefined;
     index?: number;
     verdictLabel?: string;
     onpick: () => void;
@@ -38,6 +40,7 @@
   style={`--tilt:${tilt};--i:${index}`}
   {disabled}
   {lang}
+  dir={direction}
   aria-label={label}
   onclick={onpick}
 >

@@ -38,6 +38,16 @@ describe('home mode catalogue', () => {
     expect(japanese.has('conversation')).toBe(false);
     expect(japanese.has('alltag')).toBe(true);
     expect(japanese.has('script')).toBe(true);
+    expect(japanese.has('grammarFill')).toBe(true);
+    expect(japanese.has('grammarTopics')).toBe(true);
+  });
+
+  it('offers grammar fill and topics in every learning language', () => {
+    for (const language of ['de', 'en', 'fr', 'it', 'es', 'pt', 'uk', 'ru', 'el', 'ar', 'fa', 'ja', 'zh']) {
+      const ids = new Set(modesForLanguage(language).map((mode) => mode.id));
+      expect(ids.has('grammarFill'), language).toBe(true);
+      expect(ids.has('grammarTopics'), language).toBe(true);
+    }
   });
 
   it("puts a channel's main modes first", () => {

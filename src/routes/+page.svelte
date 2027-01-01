@@ -6,6 +6,7 @@
   import { getTextDirection } from '#lib/paraglide/runtime.js';
   import { settings } from '#lib/state/settings.svelte.js';
   import HomeCast from '#lib/home/HomeCast.svelte';
+  import WordOfDay from '#lib/dictionary/WordOfDay.svelte';
   import PlayTogetherCard from '#lib/rooms/PlayTogetherCard.svelte';
   import InstallAppHint from '#lib/pwa/InstallAppHint.svelte';
   import UpdateAppHint from '#lib/pwa/UpdateAppHint.svelte';
@@ -645,6 +646,7 @@
             <IconChevronRight class="home-continue-arrow rtl:rotate-180" aria-hidden="true" />
           </button>
         </section>
+        <WordOfDay />
       </div>
 
       <div class="home-main">

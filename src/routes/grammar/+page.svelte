@@ -6,6 +6,7 @@
   import { num } from '#lib/format/num.svelte.js';
   import { settings } from '#lib/state/settings.svelte.js';
   import { topicsForLang } from '#lib/grammar/topics.js';
+  import { curatedForLanguage, curatedItemById } from '#lib/grammar/curated.js';
   import { scriptDirection } from '#lib/script/script.js';
   import { haptic } from '#lib/feedback/haptics.js';
   import { isTypingTarget, quizKeyAction } from '#lib/learn/keyboard.js';
@@ -140,6 +141,7 @@
       : [],
   );
   const articleUniverse = $derived(grammarArticles[settings.lang] ?? []);
+  const curatedItems = $derived(curatedForLanguage(settings.lang, settings.vocabularyLevel));
   const words = $derived(wordPools[settings.lang][settings.vocabularyLevel]);
 
   const nounPool = $derived(
@@ -176,7 +178,7 @@
                   ...verbPool.map((word) => `verb:${word}`),
                   ...tenseGapsFor(settings.vocabularyLevel).map((gap) => `tense:${gap.id}`),
                 ]
-            : legacyArticleWords.map((word) => `article:${word}`),
+            : [...legacyArticleWords.map((word) => `article:${word}`), ...curatedItems.map((item) => `g:${item.id}`)],
   );
   const isSupported = $derived(
     grammarMode === 'falsefriends'
@@ -187,7 +189,7 @@
           ? isGerman && verbPool.length + adjectivePool.length > 0
           : isGerman
             ? nounPool.length + adjectivePool.length + verbPool.length > 0
-            : articleUniverse.length > 0,
+            : articleUniverse.length > 0 || curatedItems.length > 0,
   );
 
   let section = $state<string[]>([]);
@@ -356,6 +358,16 @@
             m.false_friends_question({}, { locale: settings.interfaceLocale }),
           )
         : null;
+    }
+    if (kind === 'g') {
+      const item = curatedItemById(word);
+      if (!item) return null;
+      return {
+        before: item.before,
+        after: item.after,
+        correct: item.correct,
+        choices: shuffled(item.choices, random),
+      };
     }
     if (kind === 'article') {
       const article = metadata[word]?.article;
@@ -815,7 +827,8 @@
                     state={slipState(choice)}
                     {flag}
                     disabled={answerStatus !== null}
-                    lang={grammarMode === 'falsefriends' ? falseFriends?.source : undefined}
+                    lang={grammarMode === 'falsefriends' ? falseFriends?.source : settings.lang}
+                    direction={grammarMode === 'falsefriends' ? undefined : scriptDirection(settings.lang)}
                     {index}
                     verdictLabel={flag === 'check' ? labels.correct : labels.tryAgain}
                     onpick={() => chooseAnswer(choice)}

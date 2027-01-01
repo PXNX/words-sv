@@ -105,6 +105,10 @@ describe('the topic path', () => {
     }
     expect(topicRound(topicsForLang('de')[0]!)[0]!.kind).toBe('example');
     expect(topicRound(topicsForLang('en')[0]!).every((question) => question.kind === 'practice')).toBe(true);
+    const french = topicRound(topicsForLang('fr')[0]!, 'de');
+    expect(french[0]!.kind).toBe('example');
+    expect(french.some((question) => question.kind === 'practice')).toBe(true);
+    expect(french[0]!.prompt).toMatch(/Ich bin Student/);
   });
 });
 

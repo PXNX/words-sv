@@ -4,7 +4,7 @@
  */
 import { answerRun, EMPTY_RUN, runStars } from '#lib/play/run.js';
 import type { GrammarPrompt } from './cases.js';
-import type { GrammarTopic } from './topics.js';
+import { exampleMeaning, exampleSentence, practiceGloss, practiceSentence, type GrammarTopic } from './topics.js';
 
 /** How often one card is asked in a round, so a hard one does not keep the round from ending. */
 const MAX_SHOWS = 3;
@@ -108,25 +108,26 @@ const ROUND_EXAMPLES = 2;
  * the rule card come first as a warm-up: read the meaning, pick the sentence. Examples whose two sides
  * are the same (English sentences without a translation) cannot be asked this way.
  */
-export function topicRound(topic: GrammarTopic): TopicQuestion[] {
-  const other = topic.lang === 'de' ? 'en' : 'de';
-  const pairs = topic.examples.filter((example) => example.de !== example.en);
+export function topicRound(topic: GrammarTopic, interfaceLocale = 'en'): TopicQuestion[] {
+  const pairs = topic.examples.filter(
+    (example) => exampleMeaning(example, topic.lang, interfaceLocale) !== exampleSentence(example, topic.lang),
+  );
   const warmUp = pairs.length < 3 ? [] : pairs.slice(0, ROUND_EXAMPLES);
   return [
     ...warmUp.map<TopicQuestion>((example, index) => ({
       id: `${topic.id}:example-${index}`,
       kind: 'example',
-      prompt: example[other],
+      prompt: exampleMeaning(example, topic.lang, interfaceLocale),
       gloss: null,
-      choices: pairs.map((pair) => pair[topic.lang]),
-      correct: example[topic.lang],
+      choices: pairs.map((pair) => exampleSentence(pair, topic.lang)),
+      correct: exampleSentence(example, topic.lang),
       explanation: example.note ?? null,
     })),
     ...topic.practice.map<TopicQuestion>((practice, index) => ({
       id: `${topic.id}:${index}`,
       kind: 'practice',
-      prompt: practice.prompt[topic.lang],
-      gloss: { de: practice.prompt.de, en: practice.prompt.en },
+      prompt: practiceSentence(practice, topic.lang),
+      gloss: practiceGloss(practice, topic.lang),
       choices: practice.choices,
       correct: practice.correct,
       explanation: practice.explanation,
@@ -155,5 +156,27 @@ const TOPIC_SIGNS: Record<string, string> = {
   'en-present-perfect': 'have',
   'en-conditionals': 'if',
   'en-comparatives': '-er',
+  'fr-present': 'suis',
+  'fr-passe-compose': 'ai',
+  'it-present': 'sono',
+  'it-passato-prossimo': 'ho',
+  'es-present': 'soy',
+  'es-pasado': 'comí',
+  'pt-present': 'sou',
+  'pt-passado': 'comi',
+  'ru-present': 'живу',
+  'ru-past': '-л',
+  'uk-present': 'живе',
+  'uk-past': '-в',
+  'el-present': 'είμαι',
+  'el-aorist': '-σα',
+  'ar-present': 'أشرب',
+  'ar-past': 'كتب',
+  'fa-present': 'می‌رود',
+  'fa-past': 'رفت',
+  'ja-particles': 'は',
+  'ja-past': 'ました',
+  'zh-basic': '是',
+  'zh-past': '了',
 };
 export const topicSign = (id: string) => TOPIC_SIGNS[id] ?? '…';

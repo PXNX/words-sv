@@ -5,20 +5,22 @@
 <script lang="ts">
   import { m } from '#lib/paraglide/messages.js';
   import { settings } from '#lib/state/settings.svelte.js';
+  import { scriptDirection } from '#lib/script/script.js';
   import { topicSign } from './round.js';
-  import type { GrammarTopic } from './topics.js';
+  import { exampleMeaning, exampleSentence, type GrammarTopic } from './topics.js';
   import IconArrowBack from '~icons/material-symbols/arrow-back-rounded';
 
   let { topic, onback, onstart }: { topic: GrammarTopic; onback: () => void; onstart: () => void } = $props();
 
   const locale = $derived({ locale: settings.interfaceLocale });
   const text = (value: { de: string; en: string }) => (settings.interfaceLocale === 'de' ? value.de : value.en);
+  const direction = $derived(scriptDirection(topic.lang));
 </script>
 
 <div class="lesson">
   <article class="page">
     <header>
-      <span class="sign" lang={topic.lang} aria-hidden="true">{topicSign(topic.id)}</span>
+      <span class="sign" lang={topic.lang} dir="auto" aria-hidden="true">{topicSign(topic.id)}</span>
       <div>
         <p class="level">{topic.level}</p>
         <h1>{text(topic.title)}</h1>
@@ -30,9 +32,10 @@
   <h2>{m.grammar_topics_examples({}, locale)}</h2>
   <ul>
     {#each topic.examples as example, index (index)}
+      {@const meaning = exampleMeaning(example, topic.lang, settings.interfaceLocale)}
       <li style:--i={index}>
-        <p class="sentence" lang={topic.lang}>{example[topic.lang]}</p>
-        {#if example.de !== example.en}<p class="meaning">{example[topic.lang === 'de' ? 'en' : 'de']}</p>{/if}
+        <p class="sentence" lang={topic.lang} dir={direction}>{exampleSentence(example, topic.lang)}</p>
+        {#if meaning !== exampleSentence(example, topic.lang)}<p class="meaning">{meaning}</p>{/if}
         {#if example.note}<span class="note">{text(example.note)}</span>{/if}
       </li>
     {/each}

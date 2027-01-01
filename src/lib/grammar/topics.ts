@@ -1,13 +1,20 @@
-export type TopicLang = 'de' | 'en';
+import type { Language } from '#lib/data/vocabulary.js';
+import { WORLD_TOPICS } from './worldTopics.js';
+
+export type TopicLang = Language;
 
 export interface GrammarExample {
   de: string;
   en: string;
+  /** The sentence in the language being learned, when that is neither German nor English. */
+  target?: string;
   note?: { de: string; en: string };
 }
 
 export interface GrammarPractice {
   prompt: { de: string; en: string };
+  /** The sentence with its gap in the language being learned, when that is neither German nor English. */
+  target?: string;
   choices: string[];
   correct: string;
   explanation: { de: string; en: string };
@@ -24,7 +31,7 @@ export interface GrammarTopic {
   practice: GrammarPractice[];
 }
 
-export const GRAMMAR_TOPICS: GrammarTopic[] = [
+const BASE_TOPICS: GrammarTopic[] = [
   {
     id: 'de-articles',
     lang: 'de',
@@ -829,6 +836,35 @@ export const GRAMMAR_TOPICS: GrammarTopic[] = [
     ],
   },
 ];
+
+export const GRAMMAR_TOPICS: GrammarTopic[] = [...BASE_TOPICS, ...WORLD_TOPICS];
+
+/** The sentence in the language being learned. */
+export function exampleSentence(example: GrammarExample, lang: TopicLang): string {
+  if (example.target) return example.target;
+  return lang === 'de' ? example.de : example.en;
+}
+
+/** The meaning shown on the other side of an example, in the interface language when known. */
+export function exampleMeaning(example: GrammarExample, lang: TopicLang, interfaceLocale: string): string {
+  if (lang === 'de') return example.en;
+  if (lang === 'en') return example.de;
+  return interfaceLocale === 'de' ? example.de : example.en;
+}
+
+export function practiceSentence(practice: GrammarPractice, lang: TopicLang): string {
+  if (practice.target) return practice.target;
+  return lang === 'de' ? practice.prompt.de : practice.prompt.en;
+}
+
+/** The translation of a practice sentence, or null when there is none beyond the sentence itself. */
+export function practiceGloss(practice: GrammarPractice, lang: TopicLang): { de: string; en: string } | null {
+  const sentence = practiceSentence(practice, lang);
+  const de = practice.prompt.de === sentence ? '' : practice.prompt.de;
+  const en = practice.prompt.en === sentence ? '' : practice.prompt.en;
+  if (!de && !en) return null;
+  return { de: de || en, en: en || de };
+}
 
 export function topicsForLang(lang: string): GrammarTopic[] {
   return GRAMMAR_TOPICS.filter((t) => t.lang === lang);
