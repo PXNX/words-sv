@@ -16,7 +16,6 @@
  * `--shard i/n` renders only every n-th line (parallel runs); run once more without it at the
  * end so `clips.json` lists every clip. Existing clips are kept, so an interrupted run resumes.
  */
-import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { AutoTokenizer, StyleTextToSpeech2Model, Tensor } from '@huggingface/transformers';
@@ -98,7 +97,7 @@ function wav(samples: Float32Array): Buffer {
 const clips: { speaker: string; text: string; file: string; voice: string }[] = [];
 for (const [index, line] of lines.entries()) {
   const voice = cast.get(line.speaker) ?? voiceEngines.kokoro.voices![0]!.id;
-  const digest = createHash('sha1').update(line.text).digest('hex').slice(0, 10);
+  const digest = new Bun.CryptoHasher('sha1').update(line.text).digest('hex').slice(0, 10);
   const file = `${line.speaker}-${digest}.wav`;
   const path = join(output, file);
   if (!existsSync(path)) {

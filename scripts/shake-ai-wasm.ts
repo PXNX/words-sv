@@ -16,7 +16,6 @@
  *
  *   bun scripts/shake-ai-wasm.ts   -> static/ort/ (generated, git-ignored)
  */
-import { createHash } from 'node:crypto';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -46,7 +45,7 @@ function onnxRuntimeFiles(): { wasm: string; mjs: string } {
   throw new Error(`shake-ai-wasm: ${NAME}.wasm not found in ${dirs.join(' or ')} (run bun install)`);
 }
 
-const sha256 = (bytes: Uint8Array): string => createHash('sha256').update(bytes).digest('hex');
+const sha256 = (bytes: Uint8Array): string => new Bun.CryptoHasher('sha256').update(bytes).digest('hex');
 
 function shakeOnnxRuntime(): void {
   const { wasm, mjs } = onnxRuntimeFiles();

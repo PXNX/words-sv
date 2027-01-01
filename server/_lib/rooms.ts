@@ -11,7 +11,6 @@
  * is looking at it. A page keeps one request open that answers as soon as the room changes
  * (`waitForChange`); a player whose page stopped asking counts as away after AWAY_MS.
  */
-import { randomBytes } from 'node:crypto';
 import {
   BUZZ_PENALTY,
   CHOOSE_SECONDS,
@@ -146,7 +145,7 @@ export function clueHits(word: string, clue: string): boolean {
 export function createRooms({
   now = Date.now,
   random = Math.random,
-  token = () => randomBytes(16).toString('hex'),
+  token = () => Buffer.from(crypto.getRandomValues(new Uint8Array(16))).toString('hex'),
 }: { now?: () => number; random?: () => number; token?: () => string } = {}) {
   const rooms = new Map<string, Room>();
 

@@ -11,7 +11,6 @@
  * DATABASE_URL or bot token is needed, and sign-in links the device straight away. The mock is ignored
  * with NODE_ENV=production or a DATABASE_URL set (server/_lib/telegram.ts).
  */
-import { randomBytes } from 'node:crypto';
 import { getDatabase } from './_lib/database.js';
 import type { ApiRequest, ApiResponse } from './_lib/http.js';
 import cronReminders from './cron/reminders.js';
@@ -193,7 +192,7 @@ async function readTextFile(url: URL) {
 
 if ((import.meta as { main?: boolean }).main) {
   // Without a configured secret, the in-process job still authorizes itself; outside calls cannot.
-  process.env.CRON_SECRET ||= randomBytes(32).toString('hex');
+  process.env.CRON_SECRET ||= Buffer.from(crypto.getRandomValues(new Uint8Array(32))).toString('hex');
   // Mock mode runs the Telegram flow against an in-memory fake database, so there is no schema to apply.
   if (process.env.TELEGRAM_MOCK && !telegramMock())
     console.warn('TELEGRAM_MOCK is ignored in production and with DATABASE_URL set');

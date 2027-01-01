@@ -9,7 +9,6 @@
  *
  *   bun scripts/train-onnx-voice.ts
  */
-import { createHash } from 'node:crypto';
 import { existsSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
@@ -58,7 +57,7 @@ type TransformersWeb = {
 };
 type Trace = { wasmSha256: string; definedFuncs: number; executed_funcs: number[] };
 
-const sha256 = (bytes: Uint8Array): string => createHash('sha256').update(bytes).digest('hex');
+const sha256 = (bytes: Uint8Array): string => new Bun.CryptoHasher('sha256').update(bytes).digest('hex');
 
 function onnxRuntimeFiles(): { wasm: string; mjs: string } {
   const dirs = [

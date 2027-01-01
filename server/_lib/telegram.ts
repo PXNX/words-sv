@@ -1,4 +1,4 @@
-import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
+import { timingSafeEqual } from 'node:crypto';
 import * as v from 'valibot';
 import { getDatabase } from './database.js';
 import { getMockDatabase } from './mockDatabase.js';
@@ -34,7 +34,7 @@ export function startLink(payload: string) {
 
 // Codes ride in /start payloads, which Telegram limits to [A-Za-z0-9_-]{1,64}.
 export function newCode(bytes: number) {
-  return randomBytes(bytes).toString('base64url');
+  return Buffer.from(crypto.getRandomValues(new Uint8Array(bytes))).toString('base64url');
 }
 
 export function bridgeAuthorized(authorization: unknown, secret = process.env.TELEGRAM_BRIDGE_SECRET ?? '') {
@@ -81,8 +81,8 @@ export function verifyInitData(
     .map(([key, value]) => `${key}=${value}`)
     .sort()
     .join('\n');
-  const secret = createHmac('sha256', 'WebAppData').update(token).digest();
-  const expected = createHmac('sha256', secret).update(checkString).digest('hex');
+  const secret = new Bun.CryptoHasher('sha256', 'WebAppData').update(token).digest();
+  const expected = new Bun.CryptoHasher('sha256', secret).update(checkString).digest('hex');
   // Compared as bytes: a multibyte hash would pass a character-length check and then make
   // timingSafeEqual throw.
   const provided = Buffer.from(hash);

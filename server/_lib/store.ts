@@ -1,4 +1,3 @@
-import { randomBytes } from 'node:crypto';
 import type { Database } from './database.js';
 
 // The store's prices and what each product is, for the invoice and the payment check. The app's copy
@@ -11,7 +10,7 @@ export const GIFT_DAYS = 30;
 
 /** A short code for a bought gift; the friend opens it as `t.me/<bot>?start=g_<code>`. */
 export function newGiftCode() {
-  return randomBytes(9).toString('base64url');
+  return Buffer.from(crypto.getRandomValues(new Uint8Array(9))).toString('base64url');
 }
 
 export const STORE_PRODUCTS: readonly StoreProduct[] = [

@@ -13,7 +13,6 @@
  * page asks for the state (every second); a closed page drops out after ACTIVE_SECONDS like a Leave,
  * and a round only starts with MIN_PLAYERS there, one of whom draws.
  */
-import { createHash } from 'node:crypto';
 import { checkGuess } from '../../src/lib/scribble/guess.js';
 import type { Database, Row } from './database.js';
 
@@ -48,9 +47,7 @@ export type Table = { key: number; messageId: number; inlineMessageId: string | 
  */
 export function tableKey(chatId: number | null | undefined, inlineMessageId: string | null | undefined): number {
   if (chatId) return chatId;
-  const hash = createHash('sha256')
-    .update(String(inlineMessageId ?? ''))
-    .digest();
+  const hash = new Bun.CryptoHasher('sha256').update(String(inlineMessageId ?? '')).digest();
   return -(5e15 + hash.readUIntBE(0, 6));
 }
 

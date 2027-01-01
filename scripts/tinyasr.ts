@@ -10,7 +10,6 @@
 // ~/.cache/words-sv/tinyasr/<hf-revision>/), checks their SHA-256, resamples a 16 kHz WAV with the
 // same pure helper the worker uses, runs the same WASM core and prints the transcript. With
 // --expect it exits non-zero unless the normalized transcript matches.
-import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { dirname, join } from 'node:path';
@@ -42,7 +41,7 @@ const ROOT = join(import.meta.dir, '..');
 const STATIC_DIR = join(ROOT, 'static', 'tinyasr');
 
 function sha256(bytes: Uint8Array): string {
-  return createHash('sha256').update(bytes).digest('hex');
+  return new Bun.CryptoHasher('sha256').update(bytes).digest('hex');
 }
 
 function check(): void {

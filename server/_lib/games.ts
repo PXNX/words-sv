@@ -1,4 +1,3 @@
-import { randomBytes } from 'node:crypto';
 import * as v from 'valibot';
 import type { Database } from './database.js';
 
@@ -48,7 +47,7 @@ export const CARD_SESSION_TTL_MS = 30 * 24 * 60 * 60 * 1000;
 export const SessionIdSchema = v.pipe(v.string(), v.regex(/^[0-9a-f]{32}$/u));
 
 export function newSessionId(): string {
-  return randomBytes(16).toString('hex');
+  return Buffer.from(crypto.getRandomValues(new Uint8Array(16))).toString('hex');
 }
 
 export function gameUrl(origin: string, game: GroupGame, session: string): string {

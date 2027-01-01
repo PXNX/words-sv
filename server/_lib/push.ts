@@ -1,4 +1,3 @@
-import { createHash } from 'node:crypto';
 import { sendNotification, setVapidDetails } from 'web-push';
 
 /** A Web Push subscription as the browser hands it to `pushManager.subscribe()`. */
@@ -8,7 +7,7 @@ export interface PushSubscriptionJson {
 }
 
 export function endpointHash(endpoint: string) {
-  return createHash('sha256').update(endpoint).digest('hex');
+  return new Bun.CryptoHasher('sha256').update(endpoint).digest('hex');
 }
 
 // The browsers' push services. The server POSTs to whatever endpoint a device hands in, so anything
