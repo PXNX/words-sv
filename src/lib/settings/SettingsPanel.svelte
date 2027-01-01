@@ -19,6 +19,7 @@
   import Segmented from './ui/Segmented.svelte';
   import SelectMenu from './SelectMenu.svelte';
   import BackupSettings from './BackupSettings.svelte';
+  import LearningStylePicker from '#lib/learn/LearningStylePicker.svelte';
   import { onMount } from 'svelte';
   import { unseenReleases } from '#lib/app/changelog.js';
   import { lastSeenVersion } from '#lib/app/changelogSeen.js';
@@ -333,6 +334,7 @@
               ></SettingRow
             >
           {/if}
+          <SettingRow label={m.style_title({}, locale)} stacked><LearningStylePicker /></SettingRow>
         </SettingsGroup>
 
         <SettingsGroup id="reminders" index={2} accent="#d9546a" title={m.settings_section_reminders({}, locale)}>

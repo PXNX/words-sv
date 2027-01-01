@@ -15,6 +15,7 @@
   import type { ActivityKind } from '#lib/progress/activity.js';
   import { formatWeekday } from '#lib/format/format.js';
   import ProgressStreak from '#lib/progress/ProgressStreak.svelte';
+  import ProgressAchievements from '#lib/progress/ProgressAchievements.svelte';
   import ExamCoach from '#lib/progress/ExamCoach.svelte';
 
   const interfaceDirection = $derived(getTextDirection(settings.interfaceLocale));
@@ -114,6 +115,8 @@
     <ExamCoach />
 
     <ProgressStreak />
+
+    <ProgressAchievements />
 
     <!-- Weekly recap: what actually happened this week, not a guessed average. -->
     <section class="panel-play" aria-labelledby="progress-week-heading">
