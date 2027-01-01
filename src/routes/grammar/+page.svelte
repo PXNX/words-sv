@@ -99,7 +99,7 @@
   // nominative-article drill, since only German has case, adjective-ending and
   // hand-checked verb-conjugation data to draw on.
   const isGerman = $derived(settings.lang === 'de');
-  // False friends exist for learning German and English, seen from the interface language.
+  // False friends exist for every learning language, seen from the interface language.
   const falseFriends = $derived(falseFriendsFor(settings.lang, settings.interfaceLocale));
   const falseFriendPairs = $derived(falseFriends?.pairs ?? []);
   const grammarMode = $derived(

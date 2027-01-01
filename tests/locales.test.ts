@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 
-// German is the base locale; English is kept complete; the other locales may fall back to German
-// for missing keys but must never carry keys German does not have, or different placeholders.
+// German is the base locale; every other locale is kept complete, so no screen falls back to
+// German, and no locale carries keys German does not have or different placeholders.
 const LOCALES = ['de', 'en', 'fa', 'pt', 'ru', 'ar', 'uk', 'hi', 'ml', 'fr', 'it', 'es', 'el', 'ja', 'zh'] as const;
 const messages = Object.fromEntries(
   LOCALES.map((locale) => [
@@ -15,7 +15,17 @@ const placeholders = (text: string) => [...text.matchAll(/\{(\w+)\}/gu)].map((ma
 
 describe('interface messages', () => {
   it('has every German key in English', () => {
-    expect(Object.keys(base).filter((key) => !(key in messages.en!))).toEqual([]);
+    expect(Object.keys(base).filter((key) => key !== '$schema' && !(key in messages.en!))).toEqual([]);
+  });
+
+  it('has every German key in every locale', () => {
+    const keys = Object.keys(base).filter((key) => key !== '$schema');
+    for (const locale of LOCALES) {
+      expect(
+        keys.filter((key) => !(key in messages[locale]!)),
+        locale,
+      ).toEqual([]);
+    }
   });
 
   for (const locale of LOCALES) {

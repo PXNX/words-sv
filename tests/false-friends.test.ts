@@ -23,6 +23,14 @@ describe('false friends', () => {
     }
   });
 
+  it('keeps every false-friend set deep enough for varied rounds', () => {
+    for (const [language, sets] of Object.entries(falseFriendSets)) {
+      for (const [source, pairs] of Object.entries(sets)) {
+        expect(pairs!.length, `${language}/${source}`).toBeGreaterThanOrEqual(20);
+      }
+    }
+  });
+
   it('has no duplicate words and never the trap as the answer', () => {
     for (const sets of Object.values(falseFriendSets)) {
       for (const pairs of Object.values(sets)) {
