@@ -148,6 +148,14 @@ export function orderStrokes(points: readonly Point[], jump = 6, minLength = 3):
  * part of the picture. Harder rounds give more time and multiply the points.
  */
 export type Difficulty = 'easy' | 'medium' | 'hard';
+/**
+ * Only Lilith's single-player guessing round is language practice. In the friend mode and the
+ * live Telegram group, other players draw, so the result says nothing about the learner's language
+ * skill and is not logged as a learning event or missed word.
+ */
+export function tracksScribblePractice(view: string): boolean {
+  return view === 'guess';
+}
 export type DifficultyRule = {
   seconds: number;
   drawShare: number;

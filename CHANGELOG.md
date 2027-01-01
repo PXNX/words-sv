@@ -43,6 +43,7 @@ translated.
 
 - Achievements are back on the progress page: all twenty badges with meters, the character item each one unlocks, and earned badges kept even after the activity log moves on
 - The learning style picker is back in the settings: choose a bit of everything, listening, pictures and colours, reading and writing, or trying and building, and the daily mix and word quiz follow that choice
+- Scribble only counts as language practice in single-player rounds with Lilith; guesses while a friend or the group draws are not logged as learning progress or missed words
 - Grammar now works in every learning language: grammar topics cover French, Italian, Spanish, Portuguese, Russian, Ukrainian, Greek, Arabic, Persian, Japanese and Chinese with rules, examples and practice rounds, and the grammar fill mode has gap-fill items in every language (including Greek articles and hand-checked sentences)
 - False friends is much deeper: every learning language and source set now has at least 20 pairs, with many new German–English, English–German, Portuguese, Russian, Ukrainian, Greek, Arabic, Persian, Japanese and Chinese traps and explanations
 - The Everyday mode now works for every learning language, with colours, animals, numbers and prepositions in that language and meaning options in the interface language

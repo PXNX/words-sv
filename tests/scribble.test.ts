@@ -9,6 +9,7 @@ import {
   orderStrokes,
   outlinePoints,
   pickWords,
+  tracksScribblePractice,
 } from '../src/lib/scribble/scribble';
 
 const seeded =
@@ -57,6 +58,13 @@ describe('Scribble guesses', () => {
     expect(guessPoints(0)).toBe(200);
     expect(guessPoints(1)).toBe(100);
     expect(guessPoints(0.5)).toBe(150);
+  });
+
+  it('counts only single-player rounds with Lilith as language practice', () => {
+    expect(tracksScribblePractice('guess')).toBe(true);
+    expect(tracksScribblePractice('friend')).toBe(false);
+    expect(tracksScribblePractice('group')).toBe(false);
+    expect(tracksScribblePractice('draw')).toBe(false);
   });
 });
 

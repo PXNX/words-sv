@@ -271,6 +271,7 @@
       }
       showBubbles(next.guesses, next.round?.id ?? 0);
       notePlayers(next.match.standings);
+      // Only the match wins for the Scribble achievements; group guesses are not learning events.
       recordScribbleWins(next.me.wins);
       if (leaving) return;
       game = next;

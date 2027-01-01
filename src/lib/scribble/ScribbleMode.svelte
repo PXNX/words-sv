@@ -33,6 +33,7 @@
     pickWords,
     roundPoints,
     roundTiming,
+    tracksScribblePractice,
     type Difficulty,
     type ScribbleSpeed,
     type ScribbleTime,
@@ -199,7 +200,8 @@
     picked = word;
     rounds += 1;
     const right = word === target;
-    if (target) {
+    // Only Lilith's rounds count as language practice; friend and group rounds depend on other players.
+    if (tracksScribblePractice(view) && target) {
       logAnswer(lang, 'scribble', `SCRIBBLE:${target}`, right, { level: settings.vocabularyLevel });
       if (!right) recordMissedWord(lang, target);
     }
@@ -254,6 +256,7 @@
     view = 'pass';
   }
 
+  // Drawing for a friend is not logged as language practice: their drawing decides the guess.
   function friendGuess(word: string) {
     if (finished) return;
     picked = word;
