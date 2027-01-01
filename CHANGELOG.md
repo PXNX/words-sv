@@ -25,6 +25,10 @@ translated.
 - Six more English stories with varied genres and question counts, from a fable at A1 to a museum debate at C2
 - Over a hundred new hand-checked German and English word-order sentences and a larger generated sentence pool, so the Satzbau rounds keep offering new material
 
+#### app
+
+- The version history page is back at `/changelog`, linked from the settings with a New badge when a release has not been opened yet; the What's New sheet stays brief with up to three shortened feature lines and a link to the full history
+
 #### home
 
 - The fixed Word of the Day card is back on the home page: one word per day with its article, pronunciation, explanation, review button and dictionary link
@@ -51,9 +55,9 @@ translated.
 #### app
 
 - Every interface language now carries the complete message catalogue instead of falling back to German for missing keys
-- Removed decorative and duplicate learner UI: the non-interactive home mix preview, the repeat card deck and week forecast, the dictionary random dice, the personal-best shelf, the profile gift and achievements grid, the insights content-flag console, and the changelog and developer docs pages
+- Removed decorative and duplicate learner UI: the non-interactive home mix preview, the repeat card deck and week forecast, the dictionary random dice, the personal-best shelf, the profile gift and achievements grid, the insights content-flag console, and the developer docs pages
 - Mode cards now hide when they have no content for the chosen learning language, with route guards; mock-test practice links point to the matching practice modes; Circle and Definitions keep separate saved rounds and tutorials; Scribble rounds count in the learning log; reading no longer mass-marks every key word
-- Per-mode voice and model sheets stay only in conversation and writing, with a direct link to all voices and models, and the settings no longer show the WebGPU benchmark card
+- Per-mode voice and model sheets stay only in conversation and writing, with a direct link to all voices and models
 
 #### mobile
 

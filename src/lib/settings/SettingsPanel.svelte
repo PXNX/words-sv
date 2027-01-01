@@ -20,6 +20,9 @@
   import SelectMenu from './SelectMenu.svelte';
   import BackupSettings from './BackupSettings.svelte';
   import { onMount } from 'svelte';
+  import { unseenReleases } from '#lib/app/changelog.js';
+  import { lastSeenVersion } from '#lib/app/changelogSeen.js';
+  import { releases } from '#lib/app/releases.js';
   import {
     nativeDigitsFor,
     offersCalendarChoice,
@@ -37,6 +40,7 @@
   import IconPrivacy from '~icons/material-symbols/shield-person-rounded';
   import IconInfo from '~icons/material-symbols/info-rounded';
   import IconVoices from '~icons/material-symbols/graphic-eq-rounded';
+  import IconUpdate from '~icons/material-symbols/update-rounded';
   import IconChevronRight from '~icons/material-symbols/chevron-right-rounded';
   import IconDark from '~icons/material-symbols/dark-mode-rounded';
   import IconLight from '~icons/material-symbols/light-mode-rounded';
@@ -224,7 +228,11 @@
     if (typeof navigator !== 'undefined' && navigator.clipboard) navigator.clipboard.writeText(url).catch(() => {});
   }
 
+  // A dot on the version row until the learner has opened the version history for the newest release.
+  let hasUnseenRelease = $state(false);
+
   onMount(() => {
+    hasUnseenRelease = unseenReleases(releases, lastSeenVersion()).length > 0;
     void pushEnabled().then((enabled) => (notificationsEnabled = enabled));
     usageStats = telemetryEnabled();
     refreshTelegram();
@@ -451,6 +459,16 @@
                 class="rtl:rotate-180"
               /></a
             >{/if}
+          <a class="settings-nav" href="/changelog">
+            <IconUpdate aria-hidden="true" />
+            <span
+              >{m.changelog_settings({}, locale)}{#if hasUnseenRelease}<i
+                  class="settings-dot"
+                  aria-label={m.changelog_unseen({}, locale)}
+                ></i>{/if}<small dir="ltr">{m.changelog_version({ date: __APP_VERSION__ }, locale)}</small></span
+            >
+            <IconChevronRight aria-hidden="true" class="rtl:rotate-180" />
+          </a>
           <div class="settings-donate"><DonateButton /></div>
           <nav class="settings-legal" aria-label={m.legal_nav({}, locale)}>
             <a href="/imprint">{m.legal_imprint({}, locale)}</a><a href="/privacy">{m.legal_privacy({}, locale)}</a><a
@@ -725,6 +743,16 @@
     font-weight: 700;
     opacity: 0.6;
   }
+  .settings-dot {
+    display: inline-block;
+    width: 0.45rem;
+    height: 0.45rem;
+    margin-inline-start: 0.35rem;
+    border-radius: 50%;
+    background: var(--color-primary, #e6a527);
+    vertical-align: middle;
+    animation: settings-pulse 1.6s ease-in-out infinite;
+  }
   .settings-donate {
     padding: 0.6rem 0;
     border-top: 1px solid color-mix(in srgb, currentColor 12%, transparent);
@@ -792,6 +820,7 @@
     .settings-me-card,
     .settings-logo i,
     .settings-logo b,
+    .settings-dot,
     .settings-me:hover .settings-me-avatar {
       animation: none;
     }

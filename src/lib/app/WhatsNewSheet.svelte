@@ -4,6 +4,7 @@
   room opens without it. Opening it marks the release as seen.
 -->
 <script lang="ts">
+  import { goto } from '$app/navigation';
   import { num } from '#lib/format/num.svelte.js';
   import { onMount } from 'svelte';
   import { m } from '#lib/paraglide/messages.js';
@@ -64,6 +65,11 @@
   function close() {
     news = null;
   }
+  // "Everything new" closes the sheet and opens the full version history page.
+  function showChangelog() {
+    close();
+    void goto('/changelog');
+  }
 </script>
 
 <svelte:window
@@ -99,8 +105,11 @@
           {#each news.features as feature, index}<li style={`--i:${index}`}>{feature}</li>{/each}
         </ul>
       {/if}
-      {#if news.fixes}
-        <p class="news-extra">{m.whats_new_fixes({ count: num(news.fixes) }, locale)}</p>
+      {#if news.fixes || news.moreFeatures}
+        <p class="news-extra">
+          {#if news.fixes}{m.whats_new_fixes({ count: num(news.fixes) }, locale)}{/if}
+          <button type="button" class="news-more" onclick={showChangelog}>{m.whats_new_more({}, locale)}</button>
+        </p>
       {/if}
       <button type="button" class="btn-play btn-play-ink news-go" bind:this={button} onclick={close}
         >{m.whats_new_go({}, locale)}</button
@@ -239,6 +248,16 @@
     font-weight: 800;
     opacity: 0.75;
   }
+  .news-more {
+    color: #a45e38;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-weight: 800;
+    text-decoration: underline;
+    cursor: pointer;
+  }
   .news-go {
     width: 100%;
     justify-content: center;
@@ -330,5 +349,8 @@
   :global(html.dark) .news-highlight,
   :global(html.dark) .news-features {
     color: #fffdf7;
+  }
+  :global(html.dark) .news-more {
+    color: #e6a527;
   }
 </style>
