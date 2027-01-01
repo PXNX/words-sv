@@ -7,7 +7,7 @@
     "bun": ">=1.5.0"
   },
   "scripts": {
-    "dev": "bun --smol scripts/shake-ai-wasm.ts && bun --smol x vite dev --host 0.0.0.0",
+    "dev": "BUN_JSC_forceRAMSize=268435456 bun --smol scripts/shake-ai-wasm.ts && BUN_JSC_forceRAMSize=268435456 bun --smol x vite dev --host 0.0.0.0",
     "build": "bun --smol scripts/shake-ai-wasm.ts && bun --smol x vite build && bun --smol scripts/og.ts",
     "preview": "bun --smol x vite preview --host 0.0.0.0",
     "messages:compile": "bun --smol x paraglide-js compile --project ./project.inlang --outdir ./src/lib/paraglide --output-structure locale-modules",
