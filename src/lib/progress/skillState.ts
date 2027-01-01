@@ -93,18 +93,19 @@ const PRODUCTIVE: ReadonlySet<Skill> = new Set(['writing', 'speaking']);
 
 /**
  * readiness = coverage × retained accuracy for receptive skills and grammar; writing and speaking
- * blend in the rubric average. The range is ±25 points with no data and narrows with confidence.
+ * blend in the rubric average. A skill without any answer of its own has no readiness yet (0,
+ * with a wide 0–25 % uncertainty range) instead of an assumed 50 % accuracy.
  */
 export function readiness(
   skill: Skill,
   input: { coverage: number; accuracy: number | null; attempts: number; rubric?: number | null },
 ): ReadinessRange {
   const confidence = confidenceFor(input.attempts);
+  const hasRubric = PRODUCTIVE.has(skill) && input.rubric !== undefined && input.rubric !== null;
+  if (input.attempts === 0 && !hasRubric) return { low: 0, high: 0.25, point: 0, confidence: 0 };
   const accuracy = input.accuracy ?? 0.5;
   let point = input.coverage * accuracy;
-  if (PRODUCTIVE.has(skill) && input.rubric !== undefined && input.rubric !== null)
-    point = point * 0.5 + input.rubric * 0.5;
-  else if (PRODUCTIVE.has(skill) && input.attempts === 0) point = input.coverage * 0.5;
+  if (hasRubric) point = point * 0.5 + input.rubric! * 0.5;
   const spread = 0.05 + 0.2 * (1 - confidence);
   const clamp = (value: number) => Math.min(1, Math.max(0, value));
   return { low: clamp(point - spread), high: clamp(point + spread), point: clamp(point), confidence };

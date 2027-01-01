@@ -914,7 +914,7 @@
   "readiness_how_coverage_title": "1. Couvrir.",
   "readiness_how_coverage": "La proportion de {level} mots que vous avez déjà commencés : Vous ne comprenez pas un texte dont vous n'avez jamais vu les mots. Même : {percent} %.",
   "readiness_how_accuracy_title": "2. Précision.",
-  "readiness_how_accuracy": "Par compétence, la proportion de vos réponses correctes au cours des {days} derniers jours. Les nouvelles réponses comptent davantage : une réponse d’il y a dix jours compte pour la moitié. Sans réponses, 50% sont acceptés.",
+  "readiness_how_accuracy": "Par compétence, la proportion de vos réponses correctes au cours des {days} derniers jours. Les nouvelles réponses comptent davantage : une réponse d’il y a dix jours compte pour la moitié. Sans réponses, une compétence n’est pas encore considérée comme prête.",
   "readiness_how_skill_title": "3. Par compétence.",
   "readiness_how_skill": "Préparation = Couverture × Précision. Pour l’écrit et l’oral, la moitié de cette somme correspond à la note moyenne de vos trois derniers textes ou prononciations.",
   "readiness_how_range_title": "4. Une fourchette au lieu d’une estimation.",

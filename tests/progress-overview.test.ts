@@ -44,6 +44,9 @@ describe('progress overview', () => {
     expect(overview.skills.vocab.point).toBeCloseTo(0.5);
     expect(overview.skills.reading.point).toBe(0);
     expect(overview.skills.writing.attempts).toBe(0);
+    expect(overview.skills.writing.point).toBe(0);
+    expect(overview.skills.listening.attempts).toBe(0);
+    expect(overview.skills.listening.point).toBe(0);
     // The mean of the six skills: above the untested ones, below vocabulary.
     const points = Object.values(overview.skills).map((skill) => skill.point);
     expect(overview.readiness.point).toBeCloseTo(points.reduce((sum, point) => sum + point, 0) / points.length);

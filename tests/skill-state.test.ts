@@ -75,7 +75,18 @@ describe('skill state', () => {
     expect(readiness('writing', { coverage: 1, accuracy: 0.8, attempts: 50, rubric: 0.4 }).point).toBeCloseTo(0.6);
   });
 
-  it('weights exam sections and forecasts with a range', () => {
+  it('counts a skill without answers as not ready yet instead of assuming 50 %', () => {
+    expect(readiness('reading', { coverage: 1, accuracy: null, attempts: 0 })).toEqual({
+      low: 0,
+      high: 0.25,
+      point: 0,
+      confidence: 0,
+    });
+    expect(readiness('writing', { coverage: 1, accuracy: null, attempts: 0 }).point).toBe(0);
+    expect(readiness('writing', { coverage: 1, accuracy: null, attempts: 0, rubric: 0.6 }).point).toBeCloseTo(0.55);
+  });
+
+  it('weights the six skills equally and forecasts with a range', () => {
     const full = { low: 0.6, high: 0.8, point: 0.7, confidence: 0.9 };
     const all = { vocab: full, grammar: full, reading: full, listening: full, writing: full, speaking: full };
     expect(levelReadiness(all).point).toBeCloseTo(0.7);

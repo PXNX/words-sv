@@ -1,9 +1,10 @@
 <!--
   The profile page: who the learner is and how they look, their streak, and the friends they can
-  invite (with the Pro gift they can buy for one). Progress details stay on the progress page,
-  which this page links to.
+  invite (with their invite rewards). Progress details stay on the progress page, which this page
+  links to.
 -->
 <script lang="ts">
+  import { num } from '#lib/format/num.svelte.js';
   import { onMount, tick } from 'svelte';
   import { m } from '#lib/paraglide/messages.js';
   import { getTextDirection } from '#lib/paraglide/runtime.js';
@@ -14,6 +15,7 @@
   import { myFriendCode } from './players.js';
   import { publishInviteCard, telegramDevice, type TelegramStatus } from '#lib/settings/telegramClient.js';
   import { checkInviteRewards } from './cosmetics.svelte.js';
+  import { INVITE_REWARD_TARGET } from './cosmetics.js';
   import { noteLinked } from '#lib/sync/cloudSync.svelte.js';
   import { proActive } from '#lib/store/storeClient.svelte.js';
   import ProBadge from './ProBadge.svelte';
@@ -183,12 +185,21 @@
     <h2 id="profile-friends-heading" class="profile-kicker">{m.invite_title({}, locale)}</h2>
     {#if telegram?.inviteUrl}
       <div class="profile-invite">
+        <span>🔥 {m.invite_count({ count: num(telegram.invited) }, locale)}</span>
         <button type="button" class="btn-play btn-play-sm" onclick={shareInvite}
           ><IconShare aria-hidden="true" />{inviteCopied
             ? m.invite_copied({}, locale)
             : m.invite_share({}, locale)}</button
         >
       </div>
+      {#if telegram.invited < INVITE_REWARD_TARGET}
+        <div class="profile-invite-goal" style:--share={telegram.invited / INVITE_REWARD_TARGET}>
+          <span aria-hidden="true"></span><small
+            >{m.invite_goal({ count: num(telegram.invited), target: num(INVITE_REWARD_TARGET) }, locale)}</small
+          >
+        </div>
+      {/if}
+      <small class="profile-invite-pro">{m.invite_pro_hint({ days: num(7) }, locale)}</small>
     {/if}
     {#if friendCode}
       <div class="profile-invite profile-invite-friend">
@@ -367,6 +378,33 @@
   .profile-invite :global(svg) {
     width: 0.85rem;
     height: 0.85rem;
+  }
+  .profile-invite-goal {
+    display: grid;
+    gap: 0.3rem;
+  }
+  .profile-invite-goal span {
+    height: 0.35rem;
+    border-radius: 999px;
+    background: linear-gradient(
+      90deg,
+      #2aabee calc(var(--share) * 100%),
+      color-mix(in srgb, currentColor 12%, transparent) 0
+    );
+  }
+  .profile-invite-goal small {
+    font-size: 0.8125rem;
+    font-weight: 800;
+    color: #2a6fa8;
+  }
+  :global(html.dark) .profile-invite-goal small {
+    color: #9cc8ec;
+  }
+  .profile-invite-pro {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--text-soft);
   }
   @media (pointer: coarse), (max-width: 720px), (max-height: 520px) {
     .profile-edit {

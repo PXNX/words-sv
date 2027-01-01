@@ -915,7 +915,7 @@
   "readiness_how_coverage_title": "1. カバーをします。",
   "readiness_how_coverage": "すでに読み始めている {level} 語の割合: 初めて単語を含むテキストは理解できません。偶数: {percent} %。",
   "readiness_how_accuracy_title": "2. 正確さ。",
-  "readiness_how_accuracy": "スキルごとの、過去 {days} 日間の正答率。新しい回答はさらにカウントされます。10 日前の回答は半分としてカウントされます。無回答の場合は 50% が受け入れられます。",
+  "readiness_how_accuracy": "スキルごとの、過去 {days} 日間の正答率。新しい回答はさらにカウントされます。10 日前の回答は半分としてカウントされます。回答がないスキルはまだ準備できたとはみなしません。",
   "readiness_how_skill_title": "3. スキルごと。",
   "readiness_how_skill": "対応力 = カバレッジ × 精度。ライティングとスピーキングの場合、この半分は過去 3 つのテキストまたは発音の平均評価です。",
   "readiness_how_range_title": "4. 推定値ではなく範囲。",

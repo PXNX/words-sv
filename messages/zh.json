@@ -915,7 +915,7 @@
   "readiness_how_coverage_title": "1. 覆盖率。",
   "readiness_how_coverage": "你已开始的 {level} 词的比例：你无法理解一个你从未见过的文本。目前：{percent} %。",
   "readiness_how_accuracy_title": "2. 准确率。",
-  "readiness_how_accuracy": "每项技能在过去 {days} 天的正确回答比例。新回答权重更高：十天前的回答计为一半。无回答时按 50 % 计算。",
+  "readiness_how_accuracy": "每项技能在过去 {days} 天的正确回答比例。新回答权重更高：十天前的回答计为一半。没有回答的技能暂不计为已准备好。",
   "readiness_how_skill_title": "3. 每项技能。",
   "readiness_how_skill": "准备度 = 覆盖率 × 命中率。在写作和口语中，其中一半是你最近三篇文本或发音的平均评分。",
   "readiness_how_range_title": "4. 一个范围而非一个估算。",

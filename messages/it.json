@@ -914,7 +914,7 @@
   "readiness_how_coverage_title": "1. Copertina.",
   "readiness_how_coverage": "La proporzione di {level} parole che hai già iniziato: non capisci un testo di cui non hai mai visto le parole. Pari: {percent}%.",
   "readiness_how_accuracy_title": "2. Precisione.",
-  "readiness_how_accuracy": "Per abilità, la proporzione delle tue risposte corrette negli ultimi {days} giorni. Le nuove risposte contano di più: una risposta di dieci giorni fa conta la metà. Senza risposte, il 50% viene accettato.",
+  "readiness_how_accuracy": "Per abilità, la proporzione delle tue risposte corrette negli ultimi {days} giorni. Le nuove risposte contano di più: una risposta di dieci giorni fa conta la metà. Senza risposte, un'abilità non viene ancora considerata pronta.",
   "readiness_how_skill_title": "3. Per competenza.",
   "readiness_how_skill": "Prontezza = Copertura × Precisione. Per quanto riguarda la scrittura e la conversazione, la metà è la valutazione media dei tuoi ultimi tre testi o pronunce.",
   "readiness_how_range_title": "4. Un intervallo invece di una stima.",

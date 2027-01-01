@@ -915,7 +915,7 @@
   "readiness_how_coverage_title": "1. Cobertura.",
   "readiness_how_coverage": "A porcentagem de palavras {level} que você já começou: Um texto cujas palavras você nunca viu, você não entende. Atualmente: {percent} %.",
   "readiness_how_accuracy_title": "2. Precisão.",
-  "readiness_how_accuracy": "Por habilidade, a proporção de suas respostas corretas nos últimos {days} dias. Novas respostas contam mais: Uma resposta de dez dias atrás conta metade. Sem respostas, considera-se 50 %.",
+  "readiness_how_accuracy": "Por habilidade, a proporção de suas respostas corretas nos últimos {days} dias. Novas respostas contam mais: Uma resposta de dez dias atrás conta metade. Sem respostas, a habilidade ainda não conta como preparada.",
   "readiness_how_skill_title": "3. Por habilidade.",
   "readiness_how_skill": "Prontidão = Cobertura × Precisão. Ao escrever e falar, a metade disso é a avaliação média dos seus últimos três textos ou pronúncias.",
   "readiness_how_range_title": "4. Uma faixa em vez de uma estimativa.",

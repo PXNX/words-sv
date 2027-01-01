@@ -29,6 +29,11 @@ translated.
 
 - The fixed Word of the Day card is back on the home page: one word per day with its article, pronunciation, explanation, review button and dictionary link
 
+#### progress
+
+- Exam readiness is back on the progress page: per-skill readiness, today's next steps, the level ladder with checkpoints and a goal date, now following language and level changes and counting skills without answers as not ready yet instead of assuming 50 %
+- Invite rewards are back on the profile: invited friends, the progress bar toward the exclusive Telegram-blue top and the Pro reward hint for every five friends
+
 #### learning
 
 - Grammar now works in every learning language: grammar topics cover French, Italian, Spanish, Portuguese, Russian, Ukrainian, Greek, Arabic, Persian, Japanese and Chinese with rules, examples and practice rounds, and the grammar fill mode has gap-fill items in every language (including Greek articles and hand-checked sentences)
@@ -46,7 +51,7 @@ translated.
 #### app
 
 - Every interface language now carries the complete message catalogue instead of falling back to German for missing keys
-- Removed decorative and duplicate learner UI: the non-interactive home mix preview, the repeat card deck and week forecast, the dictionary random dice, the progress exam coach and personal-best shelf, the profile gift and invite reward ladder and achievements grid, the insights content-flag console, and the changelog and developer docs pages
+- Removed decorative and duplicate learner UI: the non-interactive home mix preview, the repeat card deck and week forecast, the dictionary random dice, the personal-best shelf, the profile gift and achievements grid, the insights content-flag console, and the changelog and developer docs pages
 - Mode cards now hide when they have no content for the chosen learning language, with route guards; mock-test practice links point to the matching practice modes; Circle and Definitions keep separate saved rounds and tutorials; Scribble rounds count in the learning log; reading no longer mass-marks every key word
 - Per-mode voice and model sheets stay only in conversation and writing, with a direct link to all voices and models, and the settings no longer show the WebGPU benchmark card
 
