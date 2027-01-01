@@ -65,9 +65,7 @@
   }
 </script>
 
-<header
-  class="home-header max-[380px]:flex-col! max-[380px]:items-stretch! max-[380px]:gap-[0.35rem]! max-[380px]:min-h-0!"
->
+<header class="home-header max-sm:flex-col! max-sm:items-stretch! max-sm:gap-1.5! max-sm:min-h-0!">
   <PhysicsTiles letters={FLOATING_TILES} />
   <div class="home-hello">
     <a class="home-me" href="/profile" aria-label={m.profile_title({}, locale)}
@@ -78,7 +76,7 @@
       <span class="home-cast-note">{m.home_cast({}, locale)}</span>
     </div>
   </div>
-  <div class="home-family max-[380px]:self-end!">
+  <div class="home-family max-sm:self-end!">
     <span class="home-family-people" aria-hidden="true"><StoryCharacter id="mia" /><StoryCharacter id="tom" /></span
     ><button
       type="button"

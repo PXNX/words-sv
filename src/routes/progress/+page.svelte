@@ -119,7 +119,7 @@
     <ProgressAchievements />
 
     <!-- Weekly recap: what actually happened this week, not a guessed average. -->
-    <section class="panel-play mt-4 px-4 pt-[.9rem] pb-4" aria-labelledby="progress-week-heading">
+    <section class="panel-play mt-4 p-4" aria-labelledby="progress-week-heading">
       <h2 id="progress-week-heading" class="m-0 text-accent text-[.8125rem] font-extrabold tracking-[.12em] uppercase">
         {labels.weekTitle}
       </h2>
@@ -204,7 +204,7 @@
     </section>
 
     <!-- Your words in the learning language: the tricky ones to repeat and the most practised -->
-    <section class="panel-play mt-4 px-4 pt-[.9rem] pb-4" aria-labelledby="progress-words-heading">
+    <section class="panel-play mt-4 p-4" aria-labelledby="progress-words-heading">
       <div class="flex items-baseline justify-between gap-3">
         <h2
           id="progress-words-heading"

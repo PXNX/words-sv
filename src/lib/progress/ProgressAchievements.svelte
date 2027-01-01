@@ -60,7 +60,7 @@
   }
 </script>
 
-<section class="panel-play mt-4 px-4 pt-[.9rem] pb-4" aria-labelledby="progress-achievements-heading">
+<section class="panel-play mt-4 p-4" aria-labelledby="progress-achievements-heading">
   <div class="flex items-baseline justify-between gap-3">
     <h2
       id="progress-achievements-heading"

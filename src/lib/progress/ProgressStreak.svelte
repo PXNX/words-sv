@@ -73,7 +73,7 @@
   });
 </script>
 
-<section class="panel-play mt-[1.2rem] px-4 pt-[.9rem] pb-4" aria-labelledby="progress-streak-heading">
+<section class="panel-play mt-4 p-4" aria-labelledby="progress-streak-heading">
   <div class="flex items-end justify-between gap-3">
     <div class="min-w-0">
       <h2

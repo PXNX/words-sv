@@ -43,12 +43,12 @@
   });
 </script>
 
-<nav class="app-dock max-[380px]:gap-[0.05rem]! max-[380px]:px-[0.15rem]!" aria-label={m.dock_nav({}, locale)}>
+<nav class="app-dock max-sm:gap-px! max-sm:px-0.5!" aria-label={m.dock_nav({}, locale)}>
   {#each tabs as tab (tab.href)}
     {@const Icon = tab.icon}
     <a
       href={tab.href}
-      class="max-[380px]:px-0!"
+      class="max-sm:px-0!"
       class:current={activeTab(tab.href, path) !== undefined}
       aria-current={activeTab(tab.href, path)}
     >
@@ -57,7 +57,7 @@
             >{due > 99 ? '99+' : num(due)}</b
           >{/if}</span
       >
-      <span class="dock-label max-[380px]:text-[0.625rem]! max-[380px]:tracking-[-0.01em]!">{tab.label}</span>
+      <span class="dock-label max-sm:text-[0.625rem]! max-sm:tracking-tight!">{tab.label}</span>
     </a>
   {/each}
 </nav>
