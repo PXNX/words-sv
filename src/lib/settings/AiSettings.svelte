@@ -6,6 +6,8 @@
 -->
 <script lang="ts">
   import CloudModelSettings from './CloudModelSettings.svelte';
+  import WebGpuStatus from './WebGpuStatus.svelte';
+  import { webgpu } from '#lib/app/webgpuCheck.svelte.js';
   import { prefersWithoutAi, setWithoutAi } from '#lib/conversation/aiChoice.svelte.js';
   import { onMount, type Snippet } from 'svelte';
   import { m } from '#lib/paraglide/messages.js';
@@ -41,7 +43,6 @@
     deleteModel,
     downloadModelFiles,
     localModel,
-    modelGpuMB,
     unloadLocalModel,
   } from '#lib/conversation/localModel.svelte.js';
   import { chatModels, isRecommended, likelyFits, type ChatModel } from '#lib/conversation/models.js';
@@ -56,7 +57,6 @@
     type VoiceEngineId,
   } from '#lib/voice/engines.js';
   import DownloadProgress from '#lib/offline/DownloadProgress.svelte';
-  import ModelStatus from '#lib/offline/ModelStatus.svelte';
   import { confirmDownload } from '#lib/offline/downloadConsent.svelte.js';
   import { loadingPhase } from '#lib/offline/progressPhase.js';
   import {
@@ -93,7 +93,7 @@
     kitten: () => voiceEngines.kitten.name,
     woof: () => voiceEngines.woof.name,
     kartoffel: () => voiceEngines.kartoffel.name,
-    edge: () => 'Edge',
+    edge: () => m.voice_quality_edge({}, { locale }),
   };
   const groupNames: Record<StoredGroup, () => string> = {
     piper: () => m.models_group_piper({}, { locale }),
@@ -135,30 +135,25 @@
     woof: 'woof',
   };
   // Engines that can speak the learning language on this device, plus the chosen one in any case.
-  const voiceChoices = $derived(
-    voiceEngineIds.filter(
+  const voiceChoices = $derived.by(() => {
+    // Re-run when the device check finishes, so engines that need WebGPU appear or disappear.
+    void webgpu.result;
+    return voiceEngineIds.filter(
       (id) =>
         id === settings.voiceQuality ||
         (speaksLanguage(id, lang) && (!voiceEngines[id].webgpu || deviceAbilities().webgpu)),
-    ),
-  );
+    );
+  });
+  // The easy choices stay in front; the extra styles sit folded under "More voices".
+  const BASIC_VOICES: readonly VoiceEngineId[] = ['standard', 'natural', 'recorded'];
+  const mainVoices = $derived(voiceChoices.filter((id) => BASIC_VOICES.includes(id)));
+  const moreVoices = $derived(voiceChoices.filter((id) => !BASIC_VOICES.includes(id)));
+  const chosenInMain = $derived(mainVoices.includes(settings.voiceQuality));
+  const chosenInMore = $derived(moreVoices.includes(settings.voiceQuality));
+  let moreVoicesOpen = $state(!BASIC_VOICES.includes(settings.voiceQuality));
   // Sizes for this device: an engine that runs on WebAssembly without WebGPU downloads its WASM build.
   const voiceDownloadMB = (id: VoiceEngineId) =>
     engineFootprint(id)?.megabytes ?? (voiceGroups[id] === 'piper' ? piperMegabytes(lang) : 0);
-  // One line per engine like the chat models': size class, voices, and the languages it speaks.
-  function voiceMeta(id: VoiceEngineId): string {
-    const engine = voiceEngines[id];
-    const parts: string[] = [];
-    if (engine.tier) parts.push(sizeNames[engine.tier]);
-    if (engine.voices?.length) parts.push(m.models_voices_count({ count: String(engine.voices.length) }, { locale }));
-    // What it can speak: every language the app teaches, or the few it covers.
-    parts.push(
-      engine.languages === 'all'
-        ? m.models_all_languages({}, { locale })
-        : engine.languages.map((code) => code.toUpperCase()).join(' · '),
-    );
-    return parts.join(' · ');
-  }
   function voiceHint(id: VoiceEngineId): string {
     const size = String(voiceDownloadMB(id));
     if (id === 'standard') return m.voice_quality_standard_hint({}, { locale });
@@ -231,6 +226,10 @@
     if (localModel.loaded === model.id && localModel.status === 'ready') return 'loaded';
     return localModel.downloaded.includes(model.id) ? 'downloaded' : 'none';
   }
+  const conversationChoices = $derived(
+    chatModels.filter((model) => isRecommended(model, settings.lang) || settings.chatModel === model.id),
+  );
+  const chosenConversation = $derived(!noLlm && conversationChoices.some((model) => model.id === settings.chatModel));
   function pickModel(model: ChatModel) {
     chooseModel(model.id);
     chooseNoLlm(false);
@@ -238,7 +237,7 @@
   // Downloads only (no GPU), so several can run side by side; the conversation loads the chosen one.
   // Downloading never chooses the model: picking its card does.
   async function downloadModel(model: ChatModel) {
-    if (!(await confirmDownload(model.downloadMB, model.label))) return;
+    if (!(await confirmDownload(model.downloadMB, sizeNames[model.size]))) return;
     void downloadModelFiles(model.id).finally(refresh);
   }
   let confirmingModel = $state<string | null>(null);
@@ -415,6 +414,93 @@
 </script>
 
 <div class="ai-stack">
+  {#snippet voiceCard(id: VoiceEngineId, tabbable: boolean)}
+    {@const state = voiceState(id)}
+    {@const chosen = settings.voiceQuality === id}
+    {@const group = voiceGroups[id]}
+    <li class="model-card" class:chosen>
+      <button
+        type="button"
+        class="model-pick"
+        role="radio"
+        aria-checked={chosen}
+        tabindex={tabbable ? 0 : -1}
+        onclick={() => chooseVoice(id)}
+        onkeydown={onModelRowKeydown}
+      >
+        <span class="model-radio" aria-hidden="true"></span>
+        <span class="model-text">
+          <span class="model-name"
+            >{engineNames[id]()}{#if id === 'edge'}<span class="model-online">{m.ai_online({}, { locale })}</span
+              >{#if !settings.edgeKey.trim()}<span class="model-needs-key"
+                  >{m.edge_key_missing_short({}, { locale })}</span
+                >{/if}{/if}{#if id === 'standard'}<span class="model-default">{m.models_default({}, { locale })}</span
+              >{/if}</span
+          >
+          <span class="model-about">{voiceHint(id)}</span>
+        </span>
+      </button>
+      {#if group}
+        <div class="model-foot">
+          {#if state === 'downloading' && voiceDownloads[id]}
+            {@const download = voiceDownloads[id]!}
+            <DownloadProgress
+              progress={download.progress}
+              phase="download"
+              bytesPerSecond={download.bytesPerSecond}
+              detail={`${mb(download.downloaded)} / ${mb(download.total)}`}
+            />
+          {:else if state === 'downloading'}
+            <DownloadProgress
+              progress={naturalState.progress[lang] ?? 0}
+              phase="download"
+              bytesPerSecond={naturalState.bytesPerSecond[lang] ?? 0}
+              detail={`${mb(naturalState.downloaded[lang] ?? 0)} / ${mb(naturalState.total[lang] ?? voiceDownloadMB(id))}`}
+            />
+          {:else if state === 'downloaded'}
+            <span class="model-ok"
+              ><IconCheck aria-hidden="true" />
+              {chosen ? m.models_in_use({}, { locale }) : m.models_downloaded({}, { locale })}</span
+            >
+            <button
+              type="button"
+              class="btn-play btn-play-sm btn-play-soft"
+              class:confirm={confirming === group}
+              onclick={() => remove(group)}
+              onblur={() => {
+                if (confirming === group) confirming = null;
+              }}
+              ><IconDelete aria-hidden="true" />{confirming === group
+                ? m.models_confirm({}, { locale })
+                : m.models_delete({}, { locale })}</button
+            >
+          {:else}
+            <span class="model-note" class:failed={state === 'failed'}>
+              {#if state === 'failed'}<IconWarning aria-hidden="true" />
+                {m.models_download_failed({}, { locale })}{@const error =
+                  voiceDownloads[id]?.error ?? naturalState.error[lang]}{#if error}<span class="model-error"
+                    >{error}</span
+                  >{/if}
+              {:else if chosen}{m.models_voice_fallback({}, { locale })}{:else}{m.models_voice_not_downloaded(
+                  {},
+                  { locale },
+                )}{/if}
+            </span>
+            <button type="button" class="btn-play btn-play-sm btn-play-go" onclick={() => downloadVoice(id)}
+              ><IconDownload aria-hidden="true" />{state === 'failed'
+                ? m.models_retry({}, { locale })
+                : m.models_voice_download({ size: mb(voiceDownloadMB(id)) }, { locale })}</button
+            >
+          {/if}
+        </div>
+      {/if}
+    </li>
+  {/snippet}
+
+  <section class="panel-play ai-card ai-device">
+    <WebGpuStatus />
+  </section>
+
   <section class="panel-play ai-card" aria-labelledby="models-voices-heading">
     <h2 id="models-voices-heading" class="ai-heading">{m.ai_voices_title({}, { locale })}</h2>
     <p class="model-hint">{m.ai_voices_lead({}, { locale })}</p>
@@ -422,98 +508,25 @@
 
     {#if voicesSupported}
       <ul class="model-list" role="radiogroup" aria-labelledby="models-voices-heading">
-        {#each voiceChoices as id (id)}
-          {@const state = voiceState(id)}
+        {#each mainVoices as id, index (id)}
           {@const chosen = settings.voiceQuality === id}
-          {@const group = voiceGroups[id]}
-          <li class="model-card" class:chosen>
-            <button
-              type="button"
-              class="model-pick"
-              role="radio"
-              aria-checked={chosen}
-              tabindex={chosen ? 0 : -1}
-              onclick={() => chooseVoice(id)}
-              onkeydown={onModelRowKeydown}
-            >
-              <span class="model-radio" aria-hidden="true"></span>
-              <span class="model-text">
-                <span class="model-name"
-                  >{engineNames[id]()}{#if id === 'edge'}<span class="model-online">{m.ai_online({}, { locale })}</span
-                    >{#if !settings.edgeKey.trim()}<span class="model-needs-key"
-                        >{m.edge_key_missing_short({}, { locale })}</span
-                      >{/if}{/if}{#if id === 'standard'}<span class="model-default"
-                      >{m.models_default({}, { locale })}</span
-                    >{/if}</span
-                >
-                <span class="model-facts"
-                  >{[
-                    voiceDownloadMB(id) ? mb(voiceDownloadMB(id)) : m.models_no_download({}, { locale }),
-                    voiceMeta(id),
-                  ]
-                    .filter(Boolean)
-                    .join(' · ')}</span
-                >
-                <span class="model-about">{voiceHint(id)}</span>
-              </span>
-            </button>
-            {#if group}
-              <div class="model-foot">
-                {#if state === 'downloading' && voiceDownloads[id]}
-                  {@const download = voiceDownloads[id]!}
-                  <DownloadProgress
-                    progress={download.progress}
-                    phase="download"
-                    bytesPerSecond={download.bytesPerSecond}
-                    detail={`${mb(download.downloaded)} / ${mb(download.total)}`}
-                  />
-                {:else if state === 'downloading'}
-                  <DownloadProgress
-                    progress={naturalState.progress[lang] ?? 0}
-                    phase="download"
-                    bytesPerSecond={naturalState.bytesPerSecond[lang] ?? 0}
-                    detail={`${mb(naturalState.downloaded[lang] ?? 0)} / ${mb(naturalState.total[lang] ?? voiceDownloadMB(id))}`}
-                  />
-                {:else if state === 'downloaded'}
-                  <span class="model-ok"
-                    ><IconCheck aria-hidden="true" />
-                    {chosen ? m.models_in_use({}, { locale }) : m.models_downloaded({}, { locale })}</span
-                  >
-                  <button
-                    type="button"
-                    class="btn-play btn-play-sm btn-play-soft"
-                    class:confirm={confirming === group}
-                    onclick={() => remove(group)}
-                    onblur={() => {
-                      if (confirming === group) confirming = null;
-                    }}
-                    ><IconDelete aria-hidden="true" />{confirming === group
-                      ? m.models_confirm({}, { locale })
-                      : m.models_delete({}, { locale })}</button
-                  >
-                {:else}
-                  <span class="model-note" class:failed={state === 'failed'}>
-                    {#if state === 'failed'}<IconWarning aria-hidden="true" />
-                      {m.models_download_failed({}, { locale })}{@const error =
-                        voiceDownloads[id]?.error ?? naturalState.error[lang]}{#if error}<span class="model-error"
-                          >{error}</span
-                        >{/if}
-                    {:else if chosen}{m.models_voice_fallback({}, { locale })}{:else}{m.models_voice_not_downloaded(
-                        {},
-                        { locale },
-                      )}{/if}
-                  </span>
-                  <button type="button" class="btn-play btn-play-sm btn-play-go" onclick={() => downloadVoice(id)}
-                    ><IconDownload aria-hidden="true" />{state === 'failed'
-                      ? m.models_retry({}, { locale })
-                      : m.models_voice_download({ size: mb(voiceDownloadMB(id)) }, { locale })}</button
-                  >
-                {/if}
-              </div>
-            {/if}
-          </li>
+          {@render voiceCard(id, chosen || (!chosenInMain && index === 0))}
         {/each}
       </ul>
+      {#if moreVoices.length > 0}
+        <details class="voice-more" bind:open={moreVoicesOpen}>
+          <summary>{m.ai_voices_more({}, { locale })}</summary>
+          <p class="model-hint">{m.ai_voices_more_hint({}, { locale })}</p>
+          <ul class="model-list" role="radiogroup" aria-label={m.ai_voices_more({}, { locale })}>
+            {#each moreVoices as id, index (id)}
+              {@const chosen = settings.voiceQuality === id}
+              {@render voiceCard(id, chosen || (!chosenInMore && index === 0))}
+            {/each}
+          </ul>
+        </details>
+      {/if}
+      {@render voiceOptions?.()}
+    {:else}
       {@render voiceOptions?.()}
     {/if}
   </section>
@@ -721,7 +734,7 @@
             </span>
           </button>
         </li>
-        {#each chatModels as model (model.id)}
+        {#each conversationChoices as model (model.id)}
           {@const state = modelState(model)}
           {@const chosen = !noLlm && settings.chatModel === model.id}
           <li class="model-card" class:chosen>
@@ -730,15 +743,14 @@
               class="model-pick"
               role="radio"
               aria-checked={chosen}
-              tabindex={chosen ? 0 : -1}
+              tabindex={chosen ? 0 : !chosenConversation && model.id === conversationChoices[0]?.id ? 0 : -1}
               onclick={() => pickModel(model)}
               onkeydown={onModelRowKeydown}
             >
               <span class="model-radio" aria-hidden="true"></span>
               <span class="model-text">
                 <span class="model-name"
-                  >{sizeNames[model.size]}<span class="model-label">{model.label}</span
-                  >{#if isRecommended(model, settings.lang)}<span
+                  >{sizeNames[model.size]}{#if isRecommended(model, settings.lang)}<span
                       class="model-best"
                       title={m.models_best_for({ language: languageName }, { locale })}
                       ><IconStar aria-hidden="true" /> {m.models_best_for({ language: languageName }, { locale })}</span
@@ -778,18 +790,11 @@
                     : ''}
                 />
               {:else if state === 'loaded' || state === 'downloaded'}
-                <span class="model-state">
-                  <ModelStatus
-                    downloaded
-                    inMemory={state === 'loaded'}
-                    downloadMB={model.downloadMB}
-                    memoryMB={modelGpuMB(model)}
-                    hint={false}
-                  />
-                  {#if state === 'loaded' && localModel.tokensPerSecond}<span class="model-facts"
-                      >{Math.round(localModel.tokensPerSecond)} tok/s</span
-                    >{/if}
-                </span>
+                <span class="model-ok"
+                  ><IconCheck aria-hidden="true" />{state === 'loaded'
+                    ? m.models_in_use({}, { locale })
+                    : m.models_downloaded({}, { locale })}</span
+                >
                 <button
                   type="button"
                   class="btn-play btn-play-sm btn-play-soft"
@@ -828,7 +833,10 @@
       {m.ai_cloud_title({}, { locale })}<span class="ai-badge cloud">{m.ai_cloud({}, { locale })}</span>
     </h2>
     <p class="model-hint">{m.ai_cloud_lead({}, { locale })}</p>
-    <CloudModelSettings />
+    <details class="advanced-details">
+      <summary>{m.ai_cloud_open({}, { locale })}</summary>
+      <div class="advanced-body"><CloudModelSettings /></div>
+    </details>
   </section>
 
   <section class="panel-play ai-card" aria-labelledby="ai-space-heading">
@@ -885,6 +893,7 @@
 <style>
   .ai-stack {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.85rem;
     align-items: start;
   }
@@ -973,6 +982,35 @@
     padding: 0.35rem 0.55rem;
     border-radius: 0.55rem;
     background: color-mix(in srgb, currentColor 5%, transparent);
+  }
+  .voice-more,
+  .advanced-details {
+    margin-top: 0.55rem;
+    padding-top: 0.45rem;
+    border-top: 1px dashed color-mix(in srgb, currentColor 16%, transparent);
+  }
+  .voice-more summary,
+  .advanced-details summary {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.5rem;
+    padding-inline: 0.15rem;
+    color: color-mix(in srgb, currentColor 82%, transparent);
+    font-size: 0.9rem;
+    font-weight: 900;
+    cursor: pointer;
+  }
+  .voice-more summary:focus-visible,
+  .advanced-details summary:focus-visible {
+    outline: 2px dashed #e6a527;
+    outline-offset: 2px;
+    border-radius: 0.4rem;
+  }
+  .voice-more .model-hint {
+    margin-bottom: 0.4rem;
+  }
+  .advanced-body {
+    margin-top: 0.35rem;
   }
   .model-facts {
     font-size: 0.875rem;
@@ -1116,11 +1154,6 @@
     font-size: 0.95rem;
     font-weight: 900;
   }
-  .model-label {
-    font-size: 0.8125rem;
-    font-weight: 700;
-    opacity: 0.6;
-  }
   .model-default {
     display: inline-flex;
     align-items: center;
@@ -1189,13 +1222,16 @@
   }
   .model-stored li {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 0.6rem;
+    gap: 0.4rem 0.6rem;
     font-size: 0.9rem;
     font-weight: 800;
   }
   .model-stored li > span:first-child {
-    flex: 1;
+    flex: 1 1 8rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
   .model-size {
     opacity: 0.6;

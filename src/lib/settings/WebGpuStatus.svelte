@@ -1,7 +1,8 @@
 <!--
-  The device's hardware at the top of "Voices & models": the WebGPU check (app/webgpuCheck.ts) that
-  decides whether on-device AI can run, the graphics and shader precision the chat model (WebLLM)
-  sees, memory and processor cores, when it was checked, and a button to check again.
+  The device check at the top of "AI and voices": a plain-language answer to whether the better
+  voices and the chat partner can run here, a short speed check, and the hardware facts folded
+  under "Technical details" for anyone who wants them. The check itself lives in
+  app/webgpuCheck.ts; checking again also refreshes what the chat model sees.
 -->
 <script lang="ts">
   import { fade } from 'svelte/transition';
@@ -36,25 +37,25 @@
     await checkWebGpu(true);
     await checkLocalModel(true);
   }
-  // A quick benchmark of what the AI check measured (adapter, device, a small compute round trip):
-  // a plain verdict helps non-technical learners pick a model without reading milliseconds.
+  // A plain verdict for the speed check; the milliseconds stay under the technical details.
   const benchmark = $derived.by(() => {
-    if (webgpu.running) return { text: m.benchmark_running({}, locale), verdict: '' };
+    if (webgpu.running) return { verdict: '', detail: m.benchmark_running({}, locale), ms: '' };
     if (!result) return null;
-    if (result.status !== 'ok') return { text: m.benchmark_unavailable({}, locale), verdict: '' };
+    if (result.status !== 'ok') return { verdict: '', detail: m.benchmark_unavailable({}, locale), ms: '' };
     const ms = Math.max(1, Math.round(result.ms));
     return {
-      text: m.benchmark_ms({ ms: num(ms) }, locale),
       verdict:
         ms <= 150
           ? m.benchmark_fast({}, locale)
           : ms <= 600
             ? m.benchmark_fine({}, locale)
             : m.benchmark_slow({}, locale),
+      detail: '',
+      ms: m.benchmark_ms({ ms: num(ms) }, locale),
     };
   });
   onMount(() => {
-    // A fresh, short benchmark each time the card opens; the model list checks itself separately.
+    // A fresh, short check each time the card opens; the model list checks itself separately.
     void checkWebGpu(true);
   });
 </script>
@@ -75,28 +76,37 @@
   </p>
   <div class="webgpu-bench" aria-live="polite">
     <strong>{m.benchmark_title({}, locale)}</strong>
-    {#if benchmark}<span>{benchmark.text}</span>{#if benchmark.verdict}<small>{benchmark.verdict}</small
-        >{/if}{:else}<span>{m.benchmark_waiting({}, locale)}</span>{/if}
+    {#if benchmark}
+      <span>{benchmark.verdict || benchmark.detail}</span>
+    {:else}<span>{m.benchmark_waiting({}, locale)}</span>{/if}
   </div>
-  <dl class="webgpu-facts">
-    {#if result && result.status !== 'no-api' && (device?.gpu || result.gpu)}
-      <div transition:fade={{ duration: 150 }}>
-        <dt>{m.webgpu_gpu({}, locale)}</dt>
-        <dd dir="ltr">{device?.gpu || result.gpu}</dd>
-      </div>
-    {/if}
-    {#if ramGB}<div>
-        <dt>{m.hardware_ram({}, locale)}</dt>
-        <dd>{num(ramGB)}{ramGB >= 8 ? '+' : ''} GB</dd>
-      </div>{/if}
-    {#if cores}<div>
-        <dt>{m.hardware_cores({}, locale)}</dt>
-        <dd>{num(cores)}</dd>
-      </div>{/if}
-  </dl>
-  <div class="webgpu-foot">
-    {#if result}<small>{m.webgpu_checked({ time: formatMoment(settings.formatContext, result.at) }, locale)}</small
+  <details class="webgpu-details">
+    <summary>{m.ai_details({}, locale)}</summary>
+    <dl class="webgpu-facts">
+      {#if result && result.status !== 'no-api' && (device?.gpu || result.gpu)}
+        <div transition:fade={{ duration: 150 }}>
+          <dt>{m.webgpu_gpu({}, locale)}</dt>
+          <dd dir="ltr">{device?.gpu || result.gpu}</dd>
+        </div>
+      {/if}
+      {#if ramGB}<div>
+          <dt>{m.hardware_ram({}, locale)}</dt>
+          <dd>{num(ramGB)}{ramGB >= 8 ? '+' : ''} GB</dd>
+        </div>{/if}
+      {#if cores}<div>
+          <dt>{m.hardware_cores({}, locale)}</dt>
+          <dd>{num(cores)}</dd>
+        </div>{/if}
+      {#if benchmark?.ms}<div>
+          <dt>{m.benchmark_title({}, locale)}</dt>
+          <dd>{benchmark.ms}</dd>
+        </div>{/if}
+    </dl>
+    {#if result}<small class="webgpu-checked"
+        >{m.webgpu_checked({ time: formatMoment(settings.formatContext, result.at) }, locale)}</small
       >{/if}
+  </details>
+  <div class="webgpu-foot">
     <button
       type="button"
       class="btn-play btn-play-sm btn-play-soft"
@@ -111,7 +121,6 @@
 </div>
 
 <style>
-  /* Matches the section sub-headings (settings-sub), first in its section so without the divider. */
   .webgpu-title {
     margin: 0 0 0.4rem;
     color: var(--clay-text);
@@ -148,7 +157,7 @@
     display: flex;
     gap: 0.45rem;
     margin: 0;
-    font-size: 0.875rem;
+    font-size: 0.9rem;
     font-weight: 800;
     line-height: 1.4;
   }
@@ -168,13 +177,6 @@
   .failed .webgpu-icon {
     color: #b5762a;
   }
-  .webgpu-facts {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.35rem 0.9rem;
-    margin: 0;
-    font-size: 0.8125rem;
-  }
   .webgpu-bench {
     display: flex;
     flex-wrap: wrap;
@@ -183,8 +185,9 @@
     padding: 0.4rem 0.55rem;
     border-radius: 0.6rem;
     background: color-mix(in srgb, currentColor 6%, transparent);
-    font-size: 0.84rem;
+    font-size: 0.875rem;
     font-weight: 800;
+    line-height: 1.4;
   }
   .webgpu-bench strong {
     font-weight: 900;
@@ -193,11 +196,31 @@
     font-size: 0.8125rem;
     opacity: 0.6;
   }
-  .webgpu-bench small {
-    flex-basis: 100%;
-    font-size: 0.84rem;
-    font-weight: 700;
-    opacity: 0.75;
+  .webgpu-details {
+    border-top: 1px dashed color-mix(in srgb, currentColor 16%, transparent);
+    padding-top: 0.45rem;
+  }
+  .webgpu-details summary {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.2rem;
+    padding-inline: 0.1rem;
+    color: color-mix(in srgb, currentColor 72%, transparent);
+    font-size: 0.8125rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .webgpu-details summary:focus-visible {
+    outline: 2px dashed #e6a527;
+    outline-offset: 2px;
+    border-radius: 0.4rem;
+  }
+  .webgpu-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.9rem;
+    margin: 0.35rem 0 0.2rem;
+    font-size: 0.8125rem;
   }
   .webgpu-facts div {
     display: grid;
@@ -213,16 +236,15 @@
     margin: 0;
     font-weight: 800;
   }
-  .webgpu-foot {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.6rem;
-  }
-  .webgpu-foot small {
+  .webgpu-checked {
+    display: block;
     font-size: 0.8125rem;
     font-weight: 700;
     opacity: 0.6;
+  }
+  .webgpu-foot {
+    display: flex;
+    justify-content: flex-end;
   }
   .webgpu-foot :global(svg) {
     width: 0.85rem;

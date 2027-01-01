@@ -65,6 +65,7 @@ translated.
 
 #### voice
 
+- The AI and voices page is simpler for beginners: the everyday voice choices come first, extra voices and online AI settings fold away, technical model names and numbers are hidden, and the device check is back with a plain-language result, a speed check, a retry button and optional technical details
 - TinyASR now asks before its first model download even on Wi-Fi, shows the actual remaining download size, and displays recognition errors in the speaking modes instead of failing silently
 - Choosing Bark for a language other than English uses the on-device TinyASR first when available, each new TinyASR language pack asks before downloading even after an earlier approval, and the speaking modes show TinyASR download progress while a pack loads
 - The TinyASR card in the AI settings lists every cached language pack and deletes each one on its own

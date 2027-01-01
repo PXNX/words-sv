@@ -179,10 +179,14 @@
   .voices-view {
     --hub-max: 48rem;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     align-content: start;
     gap: var(--layout-gap);
     color: var(--color-base-content, #172a45);
     font-family: 'DM Sans', sans-serif;
+  }
+  .voices-view > :global(*) {
+    min-width: 0;
   }
   .voices-back {
     display: inline-flex;
