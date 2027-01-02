@@ -55,7 +55,7 @@ translated.
 #### layout
 
 - The whole app now follows one mobile-first layout system: hub pages share a consistent editorial header, content width and bottom dock (now also on insights, voices, legal and version history pages), settings has a profile sidebar on wide screens, the home page keeps the daily plan beside the exercise filters and cards, and all learning and game modes use consistent gutters, top clearance and centered controls
-- Small-phone fixes: the home greeting and cast stack on the narrowest screens, long grammar topic words wrap instead of clipping, the bottom dock labels fit at 320 px, and the weekly recap and word list cards on the progress page keep their inner padding
+- Small-phone fixes: the home greeting and cast stack on the narrowest screens, the first-start welcome keeps its title, text, start button and cast inside the card at 320 px, long grammar topic words wrap instead of clipping, the bottom dock labels fit at 320 px, and the weekly recap and word list cards on the progress page keep their inner padding
 
 #### app
 

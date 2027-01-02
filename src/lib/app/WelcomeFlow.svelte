@@ -140,7 +140,7 @@
   }));
 </script>
 
-<div class="welcome" class:still>
+<div class="welcome grid-cols-1" class:still>
   {#if step !== 'hello' && step !== 'done'}
     <ol class="welcome-dots" aria-hidden="true">
       {#each steps as entry, index (entry)}<li class:active={index <= position}></li>{/each}
@@ -149,7 +149,7 @@
 
   {#key step}
     <div
-      class="welcome-step"
+      class="welcome-step grid-cols-1"
       bind:this={stepEl}
       in:fly={{ x: 40, duration: ms(380), delay: ms(120), easing: cubicOut }}
       out:fly={{ x: -40, duration: ms(180) }}
@@ -169,14 +169,14 @@
           />
         </label>
         <span class="welcome-rings" aria-hidden="true"><i></i><b></b></span>
-        <div class="welcome-parade">
+        <div class="welcome-parade max-w-full max-sm:origin-bottom max-sm:scale-90">
           <span class="walk-in left" aria-hidden="true" style="--d:.25s"><StoryCharacter id="mia" mood="happy" /></span>
           <span class="welcome-stroll"><WalkingLilith from="right" label={m.pet_lilith({}, locale)} onpet={pet} /></span
           >
           <span class="walk-in right" style="--d:.5s" aria-hidden="true"><StoryCharacter id="tom" mood="happy" /></span>
         </div>
         <p class="welcome-kicker rise" style="--d:1s">{m.welcome_kicker({}, locale)}</p>
-        <h1 class="rise" style="--d:1.1s">{m.welcome_title({}, locale)}</h1>
+        <h1 class="rise text-balance wrap-anywhere" style="--d:1.1s">{m.welcome_title({}, locale)}</h1>
         <span class="welcome-body rise" style="--d:1.2s">{m.welcome_body({}, locale)}</span>
         <button
           type="button"
@@ -219,7 +219,7 @@
       {:else if step === 'language'}
         <span class="welcome-solo" aria-hidden="true"><StoryCharacter id="lilith" mood="curious" /></span>
         <p class="welcome-kicker">{m.onboarding_learning_language({}, locale)}</p>
-        <h1>{m.onboarding_title({}, locale)}</h1>
+        <h1 class="text-balance wrap-anywhere">{m.onboarding_title({}, locale)}</h1>
         <div class="welcome-languages">
           {#each playableLanguages as language, index (language.code)}
             <button
@@ -240,7 +240,7 @@
           <span class="welcome-friend wave" style="--d:.2s"><StoryCharacter id="tom" mood="happy" /></span>
         </div>
         <form class="welcome-form" onsubmit={submitName}>
-          <h1>{m.onboarding_name_title({}, locale)}</h1>
+          <h1 class="text-balance wrap-anywhere">{m.onboarding_name_title({}, locale)}</h1>
           <label class="welcome-field">
             <span>{m.onboarding_name_label({}, locale)}</span>
             <!-- svelte-ignore a11y_autofocus -->
@@ -265,7 +265,7 @@
         <QuickPlacement language={settings.lang} ondone={afterLevel} onskip={afterLevel} />
       {:else if step === 'look'}
         <form class="welcome-form" onsubmit={submitLook}>
-          <h1>{m.avatar_title({}, locale)}</h1>
+          <h1 class="text-balance wrap-anywhere">{m.avatar_title({}, locale)}</h1>
           <span class="welcome-body">{m.avatar_hint({}, locale)}</span>
           <AvatarEditor value={lookDraft} onchange={(next) => (lookDraft = next)} />
           <button type="submit" class="btn-play btn-play-ink welcome-cta">{m.continue_button({}, locale)}</button>
@@ -287,7 +287,10 @@
           >
           <span class="hop" style="--d:.36s"><StoryCharacter id="tom" mood="laughing" /></span>
         </div>
-        <h1 in:scale={{ start: 0.7, delay: ms(250), duration: ms(420), easing: backOut }}>
+        <h1
+          class="text-balance wrap-anywhere"
+          in:scale={{ start: 0.7, delay: ms(250), duration: ms(420), easing: backOut }}
+        >
           {m.welcome_done_title({ name: settings.firstName }, locale)}
         </h1>
         <span class="welcome-body" in:fade={{ delay: ms(450), duration: ms(300) }}
