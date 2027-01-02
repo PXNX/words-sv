@@ -399,7 +399,7 @@
   }
   .avatar-choices {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(3.6rem, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(3.25rem, 1fr));
     gap: 0.45rem;
   }
   .avatar-choices.swatches {

@@ -78,7 +78,7 @@
 <div class="quick-placement">
   <span class="welcome-solo" aria-hidden="true">✦</span>
   <p class="welcome-kicker">{m.quick_level_kicker({}, locale)}</p>
-  <h1>{m.quick_level_title({}, locale)}</h1>
+  <h1 class="text-balance wrap-anywhere outline-hidden">{m.quick_level_title({}, locale)}</h1>
   {#if !ready}
     <span class="welcome-body">{languageLabel} …</span>
   {:else if level}

@@ -97,6 +97,10 @@ translated.
 
 ### Fixed
 
+#### layout
+
+- Onboarding on small phones no longer clips the friend step's buttons or pushes the character picker's Continue button below the fold, and its headings no longer show a stray focus outline
+
 #### stories
 
 - English stories now call the character Grandma and use English animal sounds instead of the German Oma, Muh and Miau
